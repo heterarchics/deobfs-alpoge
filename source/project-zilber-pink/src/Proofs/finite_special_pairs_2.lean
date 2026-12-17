@@ -1,0 +1,23 @@
+import Mathlib
+import Proofs.galois_coordinate_bounds
+import Proofs.hecke_algebraicity_transcendence
+import Proofs.complex_embedding_extension
+import Proofs.algebraic_independence_basis
+import Proofs.elliptic_curve_j_invariant
+import Proofs.sl2_matrix_divisibility
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.C
+
+theorem prime_ideal_preimage_characterization_from_countability (quadratic_form_bounds_3 : counting_bound_abc_analytic_foundation) (hL : uniform_degree_bound_abc_hecke_algebraicity) : reduction_and_galois_descent :=
+  mod3_specialization_main_theorem hypothesis_implication_opaque g_at_zero_equals_zero_from_conjunction_dup abc_analytic_foundation.G.bounded_separating_polynomial_bound abc_analytic_foundation.J.lattice_pair_existence_for_algebraic_conjugates quadratic_form_bounds_3 hL existence_finite_dim_field_extension
+
+theorem finite_special_pairs_alias_from_countability (quadratic_form_bounds_3 : counting_bound_abc_analytic_foundation) (hL : uniform_degree_bound_abc_hecke_algebraicity) : main_conclusion_is_finite_special_pairs :=
+  main_result_from_hC (prime_ideal_preimage_characterization_from_countability quadratic_form_bounds_3 hL)
+
+theorem finite_special_pairs_on_curve_from_countability (quadratic_form_bounds_3 : counting_bound_abc_analytic_foundation) (hL : uniform_degree_bound_abc_hecke_algebraicity) : abc_analytic_foundation.small_leading_coefficient :=
+  finite_special_pairs_alias_from_countability quadratic_form_bounds_3 hL
+
+end abc_analytic_foundation.C

@@ -1,0 +1,94 @@
+import Proofs.matrix_equivalence_lifting
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.zeta_function_structure
+
+def main_hypotheses_imply_canonical_period_axioms : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms
+
+def hypotheses_and_period_axioms_imply_number_field_data : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → number_field_data_structure_number_field_p_adic_transfer_2
+
+def implication_a_to_d_hahn_series_coefficients_and_embeddings : Prop := core_hypotheses_bundle → diophantine_height_bounds
+
+def implication_a_b_to_e : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → matrix_completeness_property
+
+def implication_a_b_e_to_f_hahn_series_coefficients_and_embeddings_3 : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → matrix_completeness_property → discrete_valuation_ring_lifting
+
+def implication_a_b_c_e_f_to_g : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → number_field_data_structure_number_field_p_adic_transfer_2 → matrix_completeness_property → discrete_valuation_ring_lifting → integral_schmidt_main
+
+def implication_a_d_to_h : Prop := core_hypotheses_bundle → diophantine_height_bounds → bounded_degree_witness_property
+
+def lift_preserves_property_d_prop : Prop := core_hypotheses_bundle → transcendence_height_bounds
+
+def implication_a_h_to_j : Prop := core_hypotheses_bundle → bounded_degree_witness_property → existence_of_defining_polynomials
+
+def implication_a_b_to_k : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → existence_of_integral_defining_polynomials
+
+def implication_main_hypotheses_to_transcendence : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → diophantine_height_bounds → matrix_completeness_property → transcendence_height_bounds → uniform_extension_with_uniqueness
+
+def compound_implication_9 : Prop := core_hypotheses_bundle → matrix_completeness_property → existence_of_defining_polynomials → existence_of_integral_defining_polynomials → uniform_extension_with_uniqueness → existence_of_encoding_system
+
+def implication_main_hypotheses_to_descent_valuation : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → matrix_completeness_property → pairing_pattern_structure
+
+def implication_main_hypotheses_to_main_system_conjunction : Prop := core_hypotheses_bundle → matrix_completeness_property → pairing_pattern_structure → system_conjunction_implies_box_twist_len
+
+def implication_main_hypotheses_to_good_outside_finite_set : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → matrix_completeness_property → pairing_pattern_structure → good_outside_finite_set_resolution_approximation_system
+
+def implication_main_hypotheses_to_height_bound_existence : Prop := core_hypotheses_bundle → embedding_structure_sieve_bilinear_intersection_axioms → matrix_completeness_property → existence_with_height_bound_resolution_approximation_system
+
+def chain_implies_epsilon_bound_propagation : Prop := core_hypotheses_bundle → matrix_completeness_property → pairing_pattern_structure → good_outside_finite_set_resolution_approximation_system → existence_with_height_bound_resolution_approximation_system → epsilon_bound_propagation
+
+def pairwise_implication_sieve_to_system_property_transfer : Prop := core_hypotheses_bundle → matrix_completeness_property → pairing_pattern_structure → system_property_transfer_prop
+
+def condition_e_hahn_series_coefficients_and_embeddings : Prop := core_hypotheses_bundle → main_implication_chain_resolution_approximation_system
+
+structure valuation_subring_axioms : Prop where
+  embedding_structure_valuation_independence_properties : main_hypotheses_imply_canonical_period_axioms
+  himplies_nf_data : hypotheses_and_period_axioms_imply_number_field_data
+  linear : implication_a_to_d_hahn_series_coefficients_and_embeddings
+  implication_a_b_to_e_2 : implication_a_b_to_e
+  birational_main_implication : implication_a_b_e_to_f_hahn_series_coefficients_and_embeddings_3
+  implication_chain_3 : implication_a_b_c_e_f_to_g
+  implication_a_d_to_h_2 : implication_a_d_to_h
+  transfer : lift_preserves_property_d_prop
+  implication_h_to_j : implication_a_h_to_j
+  implication_a_b_k : implication_a_b_to_k
+  main_implication_transcendence : implication_main_hypotheses_to_transcendence
+  galois_invariant_subfield : compound_implication_9
+  table : implication_main_hypotheses_to_descent_valuation
+  main_implication_14 : implication_main_hypotheses_to_main_system_conjunction
+  h_main_implication_9 : implication_main_hypotheses_to_good_outside_finite_set
+  height_bound_implication : implication_main_hypotheses_to_height_bound_existence
+  epsilon_bound_propagation_2 : chain_implies_epsilon_bound_propagation
+  pairwise_sieve_transfer : pairwise_implication_sieve_to_system_property_transfer
+  hahn_series_condition : condition_e_hahn_series_coefficients_and_embeddings
+  zero_shift_bound_2 : zero_shift_bound
+
+theorem valuation_subring_axioms.top (s : valuation_subring_axioms)
+    (main_hypothesis_bundle_assembled : core_hypotheses_bundle) : reduced_arithmetic_data := by
+  have embedding_structure_valuation_independence_properties : embedding_structure_sieve_bilinear_intersection_axioms := s.embedding_structure_valuation_independence_properties main_hypothesis_bundle_assembled
+  have himplies_nf_data : number_field_data_structure_number_field_p_adic_transfer_2 := s.himplies_nf_data main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties
+  have linear : diophantine_height_bounds := s.linear main_hypothesis_bundle_assembled
+  have implication_a_b_to_e_2 : matrix_completeness_property := s.implication_a_b_to_e_2 main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties
+  have birational_main_implication : discrete_valuation_ring_lifting := s.birational_main_implication main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties implication_a_b_to_e_2
+  have implication_chain_3 : integral_schmidt_main := s.implication_chain_3
+    main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties himplies_nf_data implication_a_b_to_e_2 birational_main_implication
+  have implication_a_d_to_h_2 : bounded_degree_witness_property := s.implication_a_d_to_h_2 main_hypothesis_bundle_assembled linear
+  have transfer : transcendence_height_bounds := s.transfer main_hypothesis_bundle_assembled
+  have implication_h_to_j : existence_of_defining_polynomials := s.implication_h_to_j main_hypothesis_bundle_assembled implication_a_d_to_h_2
+  have implication_a_b_k : existence_of_integral_defining_polynomials := s.implication_a_b_k main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties
+  have main_implication_transcendence : uniform_extension_with_uniqueness := s.main_implication_transcendence
+    main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties linear implication_a_b_to_e_2 transfer
+  have galois_invariant_subfield : existence_of_encoding_system := s.galois_invariant_subfield
+    main_hypothesis_bundle_assembled implication_a_b_to_e_2 implication_h_to_j implication_a_b_k main_implication_transcendence
+  have table : pairing_pattern_structure := s.table main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties implication_a_b_to_e_2
+  have main_implication_14 : system_conjunction_implies_box_twist_len := s.main_implication_14 main_hypothesis_bundle_assembled implication_a_b_to_e_2 table
+  have h_main_implication_9 : good_outside_finite_set_resolution_approximation_system := s.h_main_implication_9
+    main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties implication_a_b_to_e_2 table
+  have height_bound_implication : existence_with_height_bound_resolution_approximation_system := s.height_bound_implication main_hypothesis_bundle_assembled embedding_structure_valuation_independence_properties implication_a_b_to_e_2
+  have epsilon_bound_propagation_2 : epsilon_bound_propagation := s.epsilon_bound_propagation_2
+    main_hypothesis_bundle_assembled implication_a_b_to_e_2 table h_main_implication_9 height_bound_implication
+  have pairwise_sieve_transfer : system_property_transfer_prop := s.pairwise_sieve_transfer main_hypothesis_bundle_assembled implication_a_b_to_e_2 table
+  have hahn_series_condition : main_implication_chain_resolution_approximation_system := s.hahn_series_condition main_hypothesis_bundle_assembled
+  have zero_shift_bound_2 : zero_shift_bound := s.zero_shift_bound_2
+  exact ⟨embedding_structure_valuation_independence_properties, implication_a_b_to_e_2, implication_chain_3, table, galois_invariant_subfield, main_implication_14, epsilon_bound_propagation_2, pairwise_sieve_transfer, hahn_series_condition, zero_shift_bound_2⟩
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.zeta_function_structure

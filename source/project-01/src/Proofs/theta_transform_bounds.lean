@@ -1,0 +1,55 @@
+import Proofs.theta_transformation_bounds
+import Proofs.ackermann_growth_bound_2
+import Proofs.ackermann_power_bound
+import Proofs.double_exponential_bound_2
+import Proofs.exp_quadratic_sum_bound
+import Proofs.symplectic_int_matrix_cast
+import Proofs.theta_function_identity
+import Proofs.theta_transform_continuity
+import Proofs.theta_transformation_law_4
+import Proofs.gaussian_sum_bounds_4
+import Proofs.frame_bound_estimates
+import Proofs.gaussian_sum_bounds_2
+import Proofs.congruent_block_cocycle
+import Proofs.theta_multiplier_identity
+import Proofs.inductive_bound_step
+import Proofs.double_exponential_bound
+import Proofs.ackermann_four_bounds
+import Proofs.ackermann_growth_bounds_3
+import Proofs.power_of_two_bounds
+import Proofs.root_unity_sum_nonvanish
+
+
+namespace bounded_height_framework_2.gaussian_theta_transformations
+
+theorem bounded_ceiling_implies_nonvanishing : bounded_ceiling_implies_nonvanishing_solution_gaussian_theta_transformations_2 :=
+  bounded_ceiling_implies_nonvanishing_solution_gaussian_theta_transformations_3 main_result_real_bound_implies_nonvanishing
+
+theorem doubling_implies_continuous_theta_transform_gaussian_theta_transformations_3 : doubling_implies_continuous_theta_transform_gaussian_theta_transformations_2 :=
+  theta_transformation_implies_doubling_property theta_transformation_law_instance
+    theta_transformation_implies_doubling
+
+theorem four_case_theta_transform_verification :
+    ∀ g : ℕ, 0 < 4 ∧ height_discriminant_degree_bounds.continuous_theta_transform_law g 2 4 :=
+  theta_existence_with_bound_four theta_transformation_law_instance
+    theta_transformation_implies_doubling
+
+theorem injectivity_nonvanishing_implies_twelve_property (hInj : even_congruence_implies_lattice_membership)
+    (hnz : theta_nonvanishing_gaussian_theta_transformations_5) : automorphy_factor_determinant_identity_at_twelve :=
+  six_hypotheses_imply_twelve_property implication_chain_1_holds main_implication_chain_to_level_four
+    theta_constant_identity_from_level_two_and_four theta_function_identity hInj hnz
+
+theorem twelve_case_automorphy_determinant_verification (hInj : even_congruence_implies_lattice_membership)
+    (hnz : theta_nonvanishing_gaussian_theta_transformations_5) :
+    ∀ g : ℕ, 0 < 12 ∧ height_discriminant_degree_bounds.automorphy_factor_determinant_identity g 12 :=
+  six_hypotheses_existence_with_bound_twelve implication_chain_1_holds main_implication_chain_to_level_four
+    theta_constant_identity_from_level_two_and_four theta_function_identity hInj hnz
+
+theorem all_bounds_conjunction_established : all_bounds_conjunction :=
+  twelve_hypotheses_imply_all_bounds_conjunction ackermann_growth_bound_gaussian_theta_transformations_2 ackermann_power_bound_result gaussian_sum_main_result_restated
+    opaque_lower_bound_main_result opaque_param_upper_bound_result parametrized_polynomial_exponential_bound
+    instance_gaussian_theta_transformations_2 second_bound_implies_opaque_le third_bound_implies_opaque_le_result
+    scaled_opaque_le_holds trivial_ackermann_wrapper inductive_step_bound_conclusion
+
+end bounded_height_framework_2.gaussian_theta_transformations
+

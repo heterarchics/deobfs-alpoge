@@ -1,0 +1,214 @@
+module
+
+public import Proofs.place_type_minkowski
+public import Proofs.perturbation_independence
+
+@[expose] public section
+
+open Filter Topology Asymptotics MeasureTheory
+open scoped NNReal BigOperators
+
+namespace entropy_decomposition_determinant.measure_minkowski_constructions
+
+theorem top_sum_eq_last {n : ℕ} (hn : 0 < n) (t : ℝ≥0) (f : ℕ → ℝ) :
+    ∑ j : Fin n, (top n t j : ℝ) * f j = t * f (n - 1) := by
+  rw [Finset.sum_eq_single (⟨n - 1, by omega⟩ : Fin n)]
+  · rw [top, ite_eq_left (by simp only; omega)]
+  · intro j _ hj
+    rw [top, ite_eq_right fun h => hj (Fin.ext (by simp only; omega)), NNReal.coe_zero, zero_mul]
+  · simp
+theorem top_sum_scaled {n : ℕ} (κ : ℝ) (t : ℝ≥0) : top_val n κ (top n t) = t * (n * κ) := by
+  cases n with
+  | zero => simp [top_val]
+  | succ m => simpa [top_val, mul_assoc] using top_sum_eq_last m.succ_pos t fun j => (j + 1) * κ
+theorem tail_sum_vanishes_beyond_n {n l : ℕ} (a : Fin n → ℝ≥0) (h : n ≤ l) : tag_of a l = 0 :=
+  Finset.sum_eq_zero fun j _ => ite_eq_right (by omega)
+theorem tail_sum_recursion {n : ℕ} (a : Fin n → ℝ≥0) (l : Fin n) : tag_of a l = a l + tag_of a (l + 1) := by
+  rw [tag_of, tag_of, ← Finset.sum_ite_eq_of_mem' Finset.univ l a (Finset.mem_univ l), ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  simp only [Fin.ext_iff]
+  split_ifs <;> first | omega | simp
+theorem to_stepFunction_add {n : ℕ} (a a' : Fin n → ℝ≥0) (l : ℕ) : tag_of (a + a') l = tag_of a l + tag_of a' l := by
+  rw [tag_of, tag_of, tag_of, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun j _ => by split_ifs <;> simp
+theorem top_tail_sum_bounded (n : ℕ) (t : ℝ≥0) (l : ℕ) : tag_of (top n t) l ≤ t := by
+  rcases n.eq_zero_or_pos with rfl | hn
+  · simp [tag_of]
+  · refine (Finset.sum_le_sum fun j _ => ite_le_sup _ _ _).trans (le_of_eq (NNReal.eq ?_))
+    simpa using top_sum_eq_last hn t fun _ => 1
+theorem wt_succ_decomposition (n i : ℕ) : wt n (i + 1) = wt n i + top n 1 := by
+  funext j
+  simp only [wt, top, Pi.add_apply]
+  split_ifs <;> simp
+theorem wt_succ_dominates (n i : ℕ) : interleave_condition (wt n (i + 1)) (wt n i) := fun l => by
+  have up : ∀ l, tag_of (wt n (i + 1)) l ≤ tag_of (wt n i) l + 1 := fun l => by
+    rw [wt_succ_decomposition, to_stepFunction_add]
+    exact add_le_add le_rfl (top_tail_sum_bounded n 1 l)
+  refine ⟨?_, up l, ?_⟩
+  · rw [wt_succ_decomposition, to_stepFunction_add]
+    exact le_self_add
+  · rcases lt_or_ge (l + 1) n with h | h
+    · have := tail_sum_recursion (wt n i) ⟨l, by omega⟩
+      rw [wt, ite_eq_right h.ne, add_comm] at this
+      exact (up (l + 1)).trans this.ge
+    · rw [tail_sum_vanishes_beyond_n _ h]
+      exact zero_le
+theorem bilinear_form_expansion_measure_minkowski_constructions_2 {σ : Type} [Fintype σ] [DecidableEq σ] (n : ℕ) (κ : ℝ) (f g : σ × Fin n → ℝ) :
+    ∑ p, ∑ q, f p * bilinear_form_matrix σ n κ p q * g q =
+      ∑ α, ∑ j : Fin n, ∑ j' : Fin n, f (α, j) * g (α, j') * ((min (j : ℕ) j' + 1) * κ) := by
+  simp only [Fintype.sum_prod_type, bilinear_form_matrix, mul_ite, ite_mul, mul_zero, zero_mul, Finset.sum_ite_irrel,
+    Finset.sum_const_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true, mul_right_comm (f _)]
+theorem sum_min_plus_one_formula_measure_minkowski_constructions_2 (m : ℕ) : ∑ j ∈ Finset.range m, ∑ j' ∈ Finset.range m, ((min j j' : ℕ) + 1 : ℝ) =
+    m * (m + 1) * (2 * m + 1) / 6 := by
+  have side : ∀ m : ℕ, ∑ j ∈ Finset.range m, ((j : ℝ) + 1) = m * (m + 1) / 2 := fun m => by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.sum_range_succ, ih]
+      push_cast
+      ring
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have row : ∑ j ∈ Finset.range m, ((min j m : ℕ) + 1 : ℝ) = m * (m + 1) / 2 := by
+      rw [← side]
+      exact Finset.sum_congr rfl fun j hj => by rw [min_eq_left (Finset.mem_range.1 hj).le]
+    simp only [Finset.sum_range_succ, Finset.sum_add_distrib (g := fun j => ((min j m : ℕ) + 1 : ℝ)), ih, row,
+      min_comm m, min_self]
+    push_cast
+    ring
+theorem weighted_double_sum_bound (n i : ℕ) : ∑ j : Fin n, ∑ j' : Fin n,
+    ((wt n i j : ℝ) - top n i j) * (wt n i j' - top n i j') * (min (j : ℕ) j' + 1) ≤ n ^ 3 / 3 := by
+  cases n with
+  | zero => simp
+  | succ m =>
+    have last : (wt (m + 1) i (Fin.last m) : ℝ) - top (m + 1) i (Fin.last m) = 0 := by simp [wt, top]
+    have init : ∀ j : Fin m, (wt (m + 1) i j.castSucc : ℝ) - top (m + 1) i j.castSucc = 1 := fun j => by
+      simp [wt, top, j.2.ne]
+    simp only [Fin.sum_univ_castSucc, last, init, Fin.val_castSucc, mul_zero, zero_mul, add_zero, one_mul,
+      Finset.sum_const_zero]
+    have := sum_min_plus_one_formula_measure_minkowski_constructions_2 m
+    simp only [Finset.sum_range] at this
+    rw [this]
+    have hm : (0 : ℝ) ≤ m := m.cast_nonneg
+    push_cast
+    nlinarith [mul_nonneg hm hm]
+
+namespace cone_framework
+variable {R : ultrafilter_growth_data} (W : cone_framework R)
+def good_tuple_structure_truncated_gauge_approximation {σ : Type} [Fintype σ] (R : ultrafilter_growth_data) (Z : σ → indexed_integer_family_abbrev) : Prop := (∀ α, ∃ z, R.distribution_approximation (Z α) z) ∧ R.modular_asymptotic_boundedness Z
+variable {σ τ : Type} [Fintype σ] [Fintype τ] {Z : σ → indexed_integer_family_abbrev}
+theorem good_tuple_structure_truncated_gauge_approximation.is_good_family_intro {z} (h : R.indexed_family_independence Z z) : good_tuple_structure_truncated_gauge_approximation R Z := ⟨fun α => ⟨_, h.implies_pointwise α⟩, h.independence_implies⟩
+theorem good_tuple_structure_truncated_gauge_approximation.implies_loc (h : good_tuple_structure_truncated_gauge_approximation R Z) (α i) : Loc (Z α i) := (h.1 α).elim fun _ hz => hz.1 () i
+theorem good_tuple_structure_truncated_gauge_approximation.comp (h : good_tuple_structure_truncated_gauge_approximation R Z) (e : τ ↪ σ) : good_tuple_structure_truncated_gauge_approximation R (Z ∘ e) := ⟨fun β => h.1 (e β), h.2.comp h.implies_loc e⟩
+theorem good_tuple_structure_truncated_gauge_approximation.eval_succ_poly [DecidableEq σ] (h : good_tuple_structure_truncated_gauge_approximation R Z) {α γ : σ} (kernel_nonzero : α ≠ γ) {β χ : integer_sequences} (hβ : R.subexponential_growth_ultrafilter_limit_independence β)
+    (h0 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0) (hs : ∃ z, R.distribution_approximation (β • Z α + χ • Z γ) z) :
+    good_tuple_structure_truncated_gauge_approximation R (Function.update Z α (β • Z α + χ • Z γ)) := by
+  refine ⟨fun δ => ?_, h.2.eval_succ_poly h.implies_loc kernel_nonzero hβ h0⟩
+  by_cases hδ : δ = α
+  · rwa [hδ, Function.update_self]
+  · rw [Function.update_of_ne hδ]
+    exact h.1 δ
+theorem smul_zero_eq_zero_indexed_family_kernel_2 (g : ideal_saturation_main_theorems) : g • (0 : W.X) = 0 := by
+  rw [← normed_lattice_class.zero_smul' (0 : W.X), W.smul_commute, normed_lattice_class.zero_smul', normed_lattice_class.zero_smul']
+theorem smul_isometry_indexed_family_kernel (g : ideal_saturation_main_theorems) (x y : W.X) : dist (g • x) (g • y) = dist x y := by
+  rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, normed_lattice_class.rep_distance_squared, normed_lattice_class.rep_distance_squared, W.smul_invariant_pairing, W.smul_invariant_pairing, W.smul_invariant_pairing]
+theorem K_zero_eq_zero (h : good_tuple_structure_truncated_gauge_approximation R Z) : W.K Z 0 = 0 := by
+  classical
+  obtain ⟨c, hc⟩ := W.K_is_combination Z h.1 h.2
+  rw [← hc, c.comb_zero_eq_zero]
+theorem K_additive (h : good_tuple_structure_truncated_gauge_approximation R Z) (a b) : W.K Z (a + b) = W.K Z a ⊞ W.K Z b := by
+  classical
+  obtain ⟨c, hc⟩ := W.K_is_combination Z h.1 h.2
+  rw [← hc, c.construction_additive]
+theorem K_smul (h : good_tuple_structure_truncated_gauge_approximation R Z) (t : ℝ≥0) (a) : W.K Z (t • a) = t • W.K Z a := by
+  classical
+  obtain ⟨c, hc⟩ := W.K_is_combination Z h.1 h.2
+  rw [← hc, c.construction_scalar_mul]
+theorem K_inner_product_formula (h : good_tuple_structure_truncated_gauge_approximation R Z) (a b) : inner_product_form (W.K Z a) (W.K Z b) =
+    ∑ α, ∑ j : Fin R.n, ∑ j' : Fin R.n, (a (α, j) : ℝ) * b (α, j') * ((min (j : ℕ) j' + 1) * W.κ) := by
+  classical
+  obtain ⟨c, hc⟩ := W.K_is_combination Z h.1 h.2
+  rw [← hc, c.weighted_sum_bilinear_form, bilinear_form_expansion_measure_minkowski_constructions_2]
+theorem K_distance_formula (h : good_tuple_structure_truncated_gauge_approximation R Z) (a b) : dist (W.K Z a) (W.K Z b) ^ 2 = ∑ α, ∑ j : Fin R.n, ∑ j' : Fin R.n,
+    ((a (α, j) : ℝ) - b (α, j)) * (a (α, j') - b (α, j')) * ((min (j : ℕ) j' + 1) * W.κ) := by
+  classical
+  obtain ⟨c, hc⟩ := W.K_is_combination Z h.1 h.2
+  rw [← hc, c.comb_dist_squared_gram, bilinear_form_expansion_measure_minkowski_constructions_2]
+theorem K_continuous (h : good_tuple_structure_truncated_gauge_approximation R Z) : Continuous (W.K Z) := by
+  classical
+  obtain ⟨c, hc⟩ := W.K_is_combination Z h.1 h.2
+  exact hc ▸ c.comb_continuous
+theorem K_equiv_invariant (h : good_tuple_structure_truncated_gauge_approximation R Z) (e : τ ≃ σ) (a) : W.K (Z ∘ e) (fun p => a (e p.1, p.2)) = W.K Z a :=
+  (W.K_embedding_invariance Z e.toEmbedding a h.1 h.2 fun p hp => absurd (e.surjective p.1) hp).symm
+theorem kernel_well_defined_on_agreement {Z' : σ → indexed_integer_family_abbrev} (h : good_tuple_structure_truncated_gauge_approximation R Z) (h' : good_tuple_structure_truncated_gauge_approximation R Z') (a) (e : ∀ α, (∃ j, a (α, j) ≠ 0) → Z α = Z' α) :
+    W.K Z a = W.K Z' a := by
+  classical
+  let i : {α // ∃ j, a (α, j) ≠ 0} ↪ σ := Function.Embedding.subtype _
+  have off : ∀ p, p.1 ∉ Set.range i → a p = 0 := fun p hp => by
+    by_contra kernel_nonzero
+    exact hp ⟨⟨p.1, p.2, kernel_nonzero⟩, rfl⟩
+  rw [W.K_embedding_invariance Z i a h.1 h.2 off, W.K_embedding_invariance Z' i a h'.1 h'.2 off]
+  exact congrArg (W.K · _) (funext fun α => e α α.2)
+theorem kernel_single_coordinate_decompose [DecidableEq σ] (h : good_tuple_structure_truncated_gauge_approximation R Z) (α : σ) (y : Fin R.n → ℝ≥0) :
+    W.K Z (fun p => if p.1 = α then y p.2 else 0) = W.K (fun _ : Unit => Z α) fun p => y p.2 := by
+  rw [W.K_embedding_invariance Z ⟨fun _ : Unit => α, fun _ _ _ => rfl⟩ _ h.1 h.2 fun p hp => ite_eq_right fun e => hp ⟨(), e.symm⟩]
+  exact congrArg (W.K _) (funext fun p => ite_eq_left rfl)
+theorem kernel_pair_decompose_indexed_family_kernel_2 {X Y : indexed_integer_family_abbrev} (h : good_tuple_structure_truncated_gauge_approximation R ![X, Y]) (a : Fin 2 × Fin R.n → ℝ≥0) : W.K ![X, Y] a =
+    W.K (fun _ : Unit => X) (fun p => a (0, p.2)) ⊞ W.K (fun _ : Unit => Y) fun p => a (1, p.2) := by
+  have split : a = (fun p => if p.1 = 0 then a (0, p.2) else 0) + fun p => if p.1 = 1 then a (1, p.2) else 0 := by
+    funext ⟨α, j⟩
+    fin_cases α <;> simp
+  conv_lhs => rw [split]
+  rw [W.K_additive h, W.kernel_single_coordinate_decompose h 0 fun j => a (0, j), W.kernel_single_coordinate_decompose h 1 fun j => a (1, j)]
+  rfl
+theorem zeta_scaling {X z} (h : R.distribution_approximation X z) (t : ℝ≥0) : W.ζ t X = t • W.ζ 1 X := by
+  rw [ζ, ζ, ← W.K_smul (good_tuple_structure_truncated_gauge_approximation.is_good_family_intro h)]
+  refine congrArg (W.K _) (funext fun p => ?_)
+  simp [top]
+theorem kernel_zeta_interaction (h : good_tuple_structure_truncated_gauge_approximation R Z) (a) (α : σ) : inner_product_form (W.K Z a) (W.ζ 1 (Z α)) = top_val R.n W.κ fun j => a (α, j) := by
+  classical
+  rw [ζ, ← W.kernel_single_coordinate_decompose h α (top R.n 1), W.K_inner_product_formula h, Finset.sum_eq_single α (fun β _ hβ => by simp [hβ]) (by simp)]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have last := top_sum_eq_last j.pos 1 fun j' => ((min (j : ℕ) j' : ℕ) + 1) * W.κ
+  rw [min_eq_left (by omega), NNReal.coe_one, one_mul] at last
+  simp only [ite_true, mul_assoc, ← Finset.mul_sum, last]
+theorem zeta_norm_formula {X z} (h : R.distribution_approximation X z) (t : ℝ≥0) : norm_from_origin (W.ζ t X) = t * √W.total_scale := by
+  have one : norm_from_origin (W.ζ 1 X) ^ 2 = W.total_scale := by
+    rw [normed_lattice_class.rep_norm_squared]
+    exact (W.kernel_zeta_interaction (good_tuple_structure_truncated_gauge_approximation.is_good_family_intro h) _ ()).trans ((top_sum_scaled _ _).trans (one_mul _))
+  rw [W.zeta_scaling h, normed_lattice_class.norm_smul_normed_cone_structure, ← one, Real.sqrt_sq dist_nonneg]
+theorem depth_triangle_inequality (x y : W.X) : W.D (x ⊞ y) ≤ W.D x + W.D y := by
+  have := W.col (ι := Empty) (fun a => a.elim) (fun a => a.elim) x y (fun a => a.elim) fun a => a.elim
+  simp only [Finset.univ_eq_empty, Finset.sum_empty] at this
+  linarith
+theorem diameter_zero : W.D 0 = 0 := by
+  rw [← normed_lattice_class.zero_smul' (0 : W.X), W.depth_scalar_mul_exact, NNReal.coe_zero, zero_mul]
+theorem kernel_diameter_bound {z : σ → ℕ → ℝ} (h : ∀ α, R.distribution_approximation (Z α) (z α)) (hi : R.modular_asymptotic_boundedness Z) (a) :
+    W.D (W.K Z a) ≤ ∑ α, top_val R.n W.κ (fun j => a (α, j)) * R.S_bound (z α) := by
+  classical
+  have morphism_evaluation_at_points : good_tuple_structure_truncated_gauge_approximation R Z := ⟨fun α => ⟨_, h α⟩, hi⟩
+  have part : ∀ s : Finset σ, W.D (W.K Z fun p => if p.1 ∈ s then a p else 0) ≤
+      ∑ α ∈ s, top_val R.n W.κ (fun j => a (α, j)) * R.S_bound (z α) := fun s => by
+    induction s using Finset.induction_on with
+    | empty => exact ((congrArg W.D (W.K_zero_eq_zero morphism_evaluation_at_points)).trans W.diameter_zero).le
+    | insert α s hα ih =>
+      have split : (fun p : σ × Fin R.n => if p.1 ∈ insert α s then a p else 0) =
+          (fun p => if p.1 = α then a (α, p.2) else 0) + fun p => if p.1 ∈ s then a p else 0 := by
+        funext ⟨β, j⟩
+        by_cases hβ : β = α <;> simp [hβ, hα]
+      rw [split, W.K_additive morphism_evaluation_at_points, W.kernel_single_coordinate_decompose morphism_evaluation_at_points α fun j => a (α, j), Finset.sum_insert hα]
+      exact (W.depth_triangle_inequality _ _).trans (add_le_add (W.K_single_degree_bound _ _ (fun j => a (α, j)) (h α)) ih)
+  simpa using part Finset.univ
+theorem inv_2 {Z' : σ → indexed_integer_family_abbrev} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i)) (hl : R.vector_disagreement_negligible Z Z') :
+    ∃ g : ideal_saturation_main_theorems, ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ),
+      (∀ γ, ∃ y, R.distribution_approximation (fun i ω => f γ i fun α => Z α i ω) y) → ∀ a,
+      g • W.K (fun γ i ω => f γ i fun α => Z α i ω) a = W.K (fun γ i ω => f γ i fun α => Z' α i ω) a := by
+  obtain ⟨g, hg⟩ := ultrafilter_growth_data.equal_in_law_implies_scalar_witness l l' hl
+  refine ⟨g, fun f hf a => ?_⟩
+  rw [W.K_scalar_compatibility _ g a hf]
+  exact W.K_equivalence_invariance _ _ a (fun γ => (hf γ).imp fun _ hy => hy.smul g)
+    (fun γ i => (probabilistic_independence_bounds.Loc.Sub_prod fun α => l' α i).comp (f γ i)) fun γ => ultrafilter_growth_data.disagreement_measure_negligible.comp hg (f γ)
+end cone_framework
+
+end entropy_decomposition_determinant.measure_minkowski_constructions

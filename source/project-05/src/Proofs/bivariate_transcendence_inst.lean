@@ -1,0 +1,72 @@
+module
+public import Proofs.bivariate_linear_substitution
+public import Proofs.iterated_aeval_continuity
+public import Proofs.lagrange_sum_recurrence
+public import Proofs.monic_poly_specialization
+public import Proofs.aeval_embedding_properties
+public import Proofs.integral_element_construction
+public import Proofs.wronskian_derivative_linear
+public import Proofs.formal_derivative_lift
+public import Proofs.iterated_derivative_pairing
+public import Proofs.alg_hom_transcendence
+public import Proofs.norm_module_rank_valuation
+public import Proofs.taylor_series_derivation
+public import Proofs.shift_trunc_divisibility
+public import Proofs.poly_ring_hom_unique
+public import Proofs.fraction_ring_trivial_extension
+public import Proofs.squarefree_polynomial_derivative
+public import Proofs.bivariate_eval_subalgebra
+public import Proofs.derivations_differential_resultants
+public import Proofs.algebraic_closure_derivations
+public import Proofs.pi_transcendence_valuation
+public import Proofs.valuation_ring_derivations
+public import Proofs.derivation_valuation_properties
+public import Proofs.valuation_poly_evaluation
+public import Proofs.valuation_ring_properties
+public import Proofs.split_derivation_elliptic
+public import Proofs.homogeneous_form_evaluation
+public import Proofs.aeval_rational_transcendence
+public import Proofs.aeval_localization_transfer
+public import Proofs.cubic_monomial_substitution
+public import Proofs.cubic_sub_eval_nonvanishing
+
+@[expose] public section
+
+namespace bounded_height_framework.valid_construction.bivariate_transcendence_valuation
+
+theorem seq_elem : composite_hypothesis_structure_bivariate_transcendence_valuation where
+  eval_succ_poly := eval_succ_poly
+  instance_weighted_homogeneous_ideal_bound := instance_weighted_homogeneous_ideal_bound
+  min_formula := min_formula
+  puiseux_to_infinite_nonvanishing_bivariate_transcendence_valuation_3 := puiseux_to_infinite_nonvanishing_bivariate_transcendence_valuation_3
+  main_result_23 := main_result_23
+  integral_construction_package := integral_construction_package
+  derivation_wronskian_nonsingularity_result := derivation_wronskian_nonsingularity_result
+  special_derivation_existence_result := special_derivation_existence_result
+  wronskian_to_derivation_independence_instance := wronskian_to_derivation_independence_instance
+  algHom_aeval_bundle := algHom_aeval_bundle
+  valuation_ideal_codimension_result := valuation_ideal_codimension_result
+  taylor := truncated_binomial_matrix
+  trunc_divisibility_corollary := trunc_divisibility_corollary
+  main_theorem_instance_bivariate_transcendence_valuation := main_theorem_instance_bivariate_transcendence_valuation
+  main_theorem_bivariate_transcendence_valuation := main_theorem_bivariate_transcendence_valuation
+  simple := weighted_family_from_matrix_and_coefficients
+  main_theorem_41 := main_theorem_41
+  aeval_mod_eq_aeval_when_root_bundle := aeval_mod_eq_aeval_when_root_bundle
+  lift := lift
+  uniformizer_existence_main_result := uniformizer_existence_main_result
+  main_theorem_27 := main_theorem_27
+  bezout_alg_closed_key_lemma := bezout_alg_closed_key_lemma
+  bezout_implies_valuation_relation_bivariate_transcendence_valuation_3 := bezout_implies_valuation_relation_bivariate_transcendence_valuation_3
+  namespace_instance_bivariate_transcendence_valuation := namespace_instance_bivariate_transcendence_valuation
+  cover := def_structured_instance
+  independent := algebraic_independence_of_ratios_bivariate_transcendence_valuation
+  second_hypotheses_bundle := second_hypotheses_bundle
+  primitive_element_existence_statement := primitive_element_existence_statement
+  cubic_scaling_ratio_is_cube := cubic_scaling_ratio_is_cube
+  main_result_129 := main_result_129
+
+theorem implication_chain_bivariate_transcendence_valuation : main_transcendence_statement_bivariate_transcendence_valuation_2 → derivation_valuation_preservation_bivariate_transcendence_valuation_2 → transcendental_integral_basis_or_valuation_bivariate_transcendence_valuation_2 → no_bivariate_bijection :=
+  seq_elem.top
+
+end bounded_height_framework.valid_construction.bivariate_transcendence_valuation

@@ -1,0 +1,22 @@
+import Proofs.modular_form_instance
+import Proofs.conjunction_bundle_props
+import Proofs.conjunction_intermediate
+import Proofs.noetherian_fiber_instance
+import Proofs.opaque_order_implication
+import Proofs.opaque_instance_construction
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+theorem f_is_additive : entropy_admissibility := submodule_generation_predicate.seq_elem.f_is_additive pole_instance
+
+theorem group_object_instance_result : structure_embedding := (main_implication_framework.seq_elem.opaque_conjunction f_is_additive).1
+
+theorem bump_function_estimate_result : bump_function_estimate := (main_implication_framework.seq_elem.opaque_conjunction f_is_additive).2
+
+theorem fiber_count_table : full_structural_bundle_height_bound_conjectures_3 := noetherian_fiberwise_analysis.seq_elem.top f_is_additive group_object_instance_result bump_function_estimate_result
+
+theorem degree_growth_realization_height_bound_conjectures_3_3 : auxiliary_transfer_statement := Order.order_structure_implies_implication Order.seq_elem f_is_additive
+
+theorem positivity : perturbation_of_weight_function := valuation_dimension_and_covering_bounds.seq_elem.top f_is_additive fiber_count_table group_object_instance_result bump_function_estimate_result degree_growth_realization_height_bound_conjectures_3_3
+
+end bounded_height_framework.height_bound_conjectures_2

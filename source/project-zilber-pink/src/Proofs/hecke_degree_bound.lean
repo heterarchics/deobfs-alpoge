@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.bounded_height_exponent_2
+import Proofs.bounded_height_exponent
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.C
+
+theorem uniform_degree_bound_corollary : abc_analytic_foundation.C.uniform_degree_bound_abc_hecke_algebraicity :=
+  abc_analytic_foundation.C.implies_target_property abc_analytic_foundation.G.bounded_height_exponent_conjecture_holds
+
+end abc_analytic_foundation.C

@@ -1,0 +1,16 @@
+import Proofs.residue_type_well_defined
+import Proofs.countable_analytic_group_repr
+import Proofs.iterated_tower_growth_2
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem def_complement_element : composite_structure := residue_type_well_defined finite_ideal_generator_completeness_group_representation_bounds height_one_spectrum_of_maximal
+
+theorem over_implies : instantiated_finiteness_property := implies_group_representation_bounds_3 def_complement_element
+
+theorem good_implies_target : main_theorem_matrix_variety ∧ main_theorem_lie_variety := property_from_good def_complement_element
+
+end good_triples_height.J

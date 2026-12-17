@@ -1,0 +1,20 @@
+import Proofs.diophantine_growth_bounds
+import Proofs.tower_function_bounds_2
+
+namespace bounded_height_framework.eventually_rat_approximation_pow4
+open diophantine_approximation_height_bounds
+
+theorem diophantine_approximation_prop_ramsey_complexity_bounds : diophantine_approximation_prop_growth_bounds_diophantine := by
+  intro n A x hA h
+  refine tower_data_probabilistic_independence_bounds.monotone_in_K_of_property ?_ (E.weak_weight_structure.alias_diophantine_approximation n A h)
+  have h₁ : sub_fin_succ 1 x + 1 ≤ sub_fin_succ 1 (x + 1) := E.hydra_growth_complexity_bounds.tower_function_add_monotonicity 1 x 1
+  have h₂ : 2 * sub_fin_succ 2 x ≤ sub_fin_succ 2 (x + 1) :=
+    calc 2 * sub_fin_succ 2 x = 2 ^ (sub_fin_succ 1 x + 1) := by rw [pow_succ, mul_comm]; rfl
+      _ ≤ 2 ^ sub_fin_succ 1 (x + 1) := Nat.pow_le_pow_right two_pos h₁
+  have h₃ : 3 ^ A ≤ sub_fin_succ 3 (x + 1) :=
+    calc 3 ^ A ≤ 4 ^ A := Nat.pow_le_pow_left (by norm_num) A
+      _ = 2 ^ (2 * A) := by rw [pow_mul]; norm_num
+      _ ≤ 2 ^ sub_fin_succ 2 (x + 1) := Nat.pow_le_pow_right two_pos ((Nat.mul_le_mul_left 2 hA.le).trans h₂)
+  exact_mod_cast h₃
+
+end bounded_height_framework.eventually_rat_approximation_pow4

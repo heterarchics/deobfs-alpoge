@@ -1,0 +1,23 @@
+module
+public import Proofs.j_invariant_surjectivity
+public import Proofs.eisenstein_analytic_order
+public import Proofs.eisenstein_j_invariant
+public import Proofs.integrality_condition
+public import Proofs.sl2z_stabilizer_cardinality
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+open UpperHalfPlane Real Complex Filter Topology
+open scoped MatrixGroups
+
+theorem conjunction_of_four_results : j_invariant_surjective_equiv ∧ j_invariant_ramification_order_valuation_height_bounds_5_2 ∧ j_invariant_growth_bound_valuation_height_bounds_5_3 ∧ j_equals_analytic_j_valuation_height_bounds_5 :=
+  ⟨j_invariant_surjectivity, j_invariant_ramification_order_valuation_height_bounds_5_3, j_invariant_growth_bound_valuation_height_bounds_5_2, j_invariant_two_definitions_agree⟩
+
+theorem conjunction_of_six_results :
+    j_invariant_surjective_equiv ∧ j_invariant_ramification_order_valuation_height_bounds_5_2 ∧ j_invariant_growth_bound_valuation_height_bounds_5_3 ∧ j_equals_analytic_j_valuation_height_bounds_5 ∧ integrality_condition_valuation_height_bounds_5 ∧ stabilizer_cardinality_formula :=
+  ⟨j_invariant_surjectivity, j_invariant_ramification_order_valuation_height_bounds_5_3, j_invariant_growth_bound_valuation_height_bounds_5_2, j_invariant_two_definitions_agree, integrality_condition_holds,
+    stabilizer_cardinality_in_sl2z⟩
+
+end valuation_height_bounds_4

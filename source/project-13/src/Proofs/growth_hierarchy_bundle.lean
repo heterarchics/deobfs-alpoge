@@ -1,0 +1,24 @@
+import Proofs.successor_property_lift
+import Proofs.polynomial_l1_norm_bounds
+import Proofs.resultant_divisibility_bezout
+import Proofs.number_field_height_encoding
+import Proofs.jacobian_determinant_bounds
+import Proofs.mv_polynomial_equiv
+import Proofs.irreducible_factor_vanishing
+import Proofs.growth_function_lower_bounds
+
+namespace bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results
+open bounded_height_framework.V.four_distinct_indices
+
+theorem growth_hierarchy_bundle_construction (f_is_additive : good_function_property_number_field_approximation_and_witt_vectors) : main_result_hypotheses_bundle where
+  f_is_additive := f_is_additive
+  height := main_result_5
+  root := prop_def_2_trivial
+  kernel := prop_def_3_trivial
+  inverse := prop_def_4_auxiliary_vanishing_and_main_results
+  parameters := base_case_implication_holds_number_field_approximation_and_witt_vectors
+  factor := divisor_height_bound_from_growth
+  generator := inductive_step_weighted_sum_change inductive_step_property_theorem main_theorem_11 alias_irreducible_root_degree_bound
+  model := bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results.namespace_auxiliary_vanishing_and_main_results
+
+end bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results

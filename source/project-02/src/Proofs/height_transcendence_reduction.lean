@@ -1,0 +1,83 @@
+import Proofs.constructible_set_data
+import Proofs.genus_bound_extension
+import Proofs.integral_closure_powers
+import Proofs.trivial_prop_implication
+import Proofs.field_hom_factorization
+import Proofs.curve_morphism_compatibility
+import Proofs.modular_form_hypothesis
+import Proofs.modular_axiom_implication
+import Proofs.modular_axioms_implication
+import Proofs.regular_invertible_closure
+import Proofs.formal_unramified_division
+import Proofs.modular_form_namespace
+import Proofs.valuation_ring_approximation_2
+import Proofs.valuation_comap_field_extension
+import Proofs.modular_form_specialization
+import Proofs.transcendental_valuation
+import Proofs.finite_type_ring_hom_separated
+import Proofs.modular_form_compatibility
+import Proofs.axiom_conclusion_chain
+import Proofs.reduction_compatibility_uniqueness
+import Proofs.log_quotient_modular_bound
+import Proofs.reduction_compatibility_uniqueness_2
+import Proofs.valuation_comap_adjoin
+import Proofs.valuation_point_uniqueness
+import Proofs.stalk_height_transfer
+import Proofs.modular_form_uniform_bound
+import Proofs.place_evaluation_vanishing
+import Proofs.valuation_pullback_construction
+import Proofs.modular_height_monotonicity
+import Proofs.kahler_differential_height_2
+import Proofs.power_integral_inequalities
+import Proofs.modular_form_containment
+import Proofs.modular_form_main_implication
+import Proofs.valuation_comap_adjoin_transfer
+import Proofs.formally_unramified_derivation
+import Proofs.modular_form_regularity
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+namespace extended_curve_data
+
+theorem seq_elem : valuation_subring_axioms where
+  implies_limit_exists := modular_form_axioms_implies_conclusion
+  implies_uniqueness := modular_form_axioms_imply_conclusion_b
+  implies_limits_compat := modular_form_axioms_implies_compatibility
+  full_chain_conclusion := sub_namespace_modular_form_theorem
+  implies_specialization := modular_form_axioms_imply_specialization
+  axioms_imply_transfer := implies_chain_of_conclusions_holds
+  base_change_invariance_2 := opaque_conclusion
+  axioms_imply_classification := implies_conclusion_g_main_result
+  axioms_imply_chart_completeness_2 := implies_conclusion_h_statement
+  lifted_discrete_value := ring_homomorphism_preservation
+  birational_main_implication_2 := prop_implication_b
+  axioms_imply_infinite_orbit := prop_implication_c_trivial
+  prop_implication_16 := main_result_181
+  prop_implication_e_modular := prop_implication_e_main
+  modular_axioms_implication := prop_implication_f_holds_unconditionally
+  modular_axioms_implication_2 := main_result_78
+  prop_implication_h_modular_axioms := trivial_proposition_instance_modular_axioms_implications
+  prop_implication_i := modular_form_uniform_bound_instance
+  axioms_imply_unramified := formally_unramified_nonvanishing_from_modular_forms
+  function_range_axioms := opaque_property_implies
+  axiom_implication := modular_form_implication_main
+  modular_axioms_implications := scaled_tuple_construction
+  axioms_imply_regularity := modular_form_implies_power_regularity
+  birational_implication := prop_implication_o_holds_modular_axioms_implications
+  transcendental_bound := prop_implication_p_trivial
+  det_norm_bound := modular_form_to_determinant_norm_implication
+  triple_implication := triple_implication_alternate_proof
+  axioms_imply_local_section_height_bound_2 := instance_modular_axioms_implications
+  vanishing_height_bound := modular_form_axioms_to_height_bound
+  five_hyp_implication := five_hypothesis_implication_holds
+  modular_axioms_implication_3 := five_hypothesis_implication_2_modular_axioms_implications_3
+  triple_impl_2 := triple_implication_2_main_result
+
+end extended_curve_data
+
+theorem main_reduction_theorem : main_reduction_theorem_field_extension_valuation := extended_curve_data.seq_elem.top (extended_curve_data.pole_instance derivation_interpolation_data.seq_elem main_construction)
+
+theorem genus_ge_two_main_implication : genus_ge_two_main_implication_2 := extended_curve_data.genus_ge_two_main_implication_result main_construction derivation_interpolation_data.seq_elem
+
+theorem base_case_hypothesis : base_case_hypothesis_field_extension_valuation := extended_curve_data.main_result_wrapper_modular_axioms_implications main_construction derivation_interpolation_data.seq_elem
+
+end bounded_height_framework.smooth_proper_integral_curve

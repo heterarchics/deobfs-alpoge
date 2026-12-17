@@ -1,0 +1,165 @@
+import Proofs.place_multiplicity_product_formula
+import Proofs.curve_affine_open_dedekind
+import Proofs.noetherian_geometric_setup
+import Proofs.factorial_divisibility_hyper
+import Proofs.beta_divisibility_dot_product
+import Proofs.dvr_ideal_membership
+import Proofs.infinite_place_height_bound
+import Proofs.adjoin_height_scaling
+import Proofs.derivation_vanishing_bounded
+import Proofs.scheme_valuation_ring
+import Proofs.subring_subfield_closure
+import Proofs.log_height_product_formula
+import Proofs.polynomial_shift_transcendence
+import Proofs.jacobian_resultant_identities
+import Proofs.derivation_fraction_extension
+import Proofs.localization_fiber_degree_bound
+import Proofs.max_norm_inv_power_bound
+import Proofs.derivation_append_extension
+import Proofs.intermediate_field_hom
+import Proofs.monotone_predicate_scheme
+import Proofs.number_field_arakelov
+import Proofs.opaque_implication_chain_4
+import Proofs.stalk_derivation_scheme
+import Proofs.scheme_germ_valuation
+import Proofs.valuation_regularity_transfer
+import Proofs.valuation_span_bound
+import Proofs.spec_evaluation_injectivity
+import Proofs.valuation_subring_directed
+import Proofs.function_field_regularity
+import Proofs.opaque_prop_implication
+import Proofs.jacobi_derivation_determinant
+import Proofs.filtration_beta_bounds
+import Proofs.adjoin_intermediate_field
+import Proofs.monomial_span_finite_extension
+import Proofs.ultrafilter_limit_ideal
+import Proofs.transcendence_field_extension
+import Proofs.ultraproduct_function_field
+import Proofs.ultraproduct_transfer_3
+import Proofs.transcendental_adjoin_eval
+import Proofs.ultraproduct_valuation
+import Proofs.dvr_factorization
+import Proofs.derivative_subring_integrality
+import Proofs.kahler_differential_bounds
+import Proofs.real_power_inequality
+import Proofs.transcendence_witness_scheme
+import Proofs.aeval_snoc_evaluation
+import Proofs.elliptic_curve_presentation
+import Proofs.derivation_dual_number_hom
+import Proofs.laurent_series_derivative_3
+import Proofs.valuation_transcendence
+import Proofs.discriminant_permutation_sign
+import Proofs.transcendental_degree_bound
+import Proofs.field_fraction_rewrite
+import Proofs.opaque_implication_chain_2
+import Proofs.scheme_stalk_valuation
+import Proofs.spec_morphism_sections
+import Proofs.directional_derivative_eval
+import Proofs.bivariate_vanishing_degree
+import Proofs.minpoly_degree_preserved
+import Proofs.stalk_function_field_integral_scheme
+import Proofs.transcendental_fiber_finiteness
+import Proofs.nonarchimedean_root_bound_2
+import Proofs.log_height_field_bounds
+import Proofs.bordered_matrix_det
+import Proofs.scalar_norm_derivation_bound
+import Proofs.stalk_closed_point_map
+import Proofs.delta_image_ideal
+import Proofs.function_field_regular_div
+import Proofs.resultant_jacobian_determinant
+import Proofs.smooth_relative_dim_domain
+import Proofs.standard_smoothness
+import Proofs.valuation_subring_germ
+import Proofs.resultant_local_smoothness
+import Proofs.rank_one_proportionality
+import Proofs.scheme_function_field
+import Proofs.stalk_function_field
+import Proofs.fiber_integral_change_vars
+import Proofs.diophantine_approx_bound_6
+import Proofs.height_periodicity
+
+namespace bounded_height_framework.smooth_proper_integral_curve.derivation_interpolation_data
+
+theorem seq_elem : valuation_subring_axioms where
+  scheme_field_implication := jacobian_derivation
+  scheme_field_construction_3 := bordered_matrix_determinant
+  scheme_function_field_main := implies_snoc_extension_preservation
+  scheme_field_impl_chain := main_implies_derivation_compatible
+  scheme_field_construction_2 := fin_append_properties
+  lift_preserves_bound_2 := lift_preserves_bounded_linear_system_solvability
+  birational_main_implies := directional_derivative_presentation
+  main_implication_17 := ideal_image_rank_one_proportionality
+  birational_implies_main := implies_local_smoothness
+  scheme_construction := coordinate_ring_property_assertion
+  scheme_construction_implies := ideal_generator_reduction_from_main_structure
+  implies_construction := curve_presentation_derivations
+  main_construction_14 := main_structure_implies_uniform_bounded_fiber_degree
+  scheme_field_impl := derivation_unit_vanishing
+  prop_implies_field_construction := dvr_factorization_pir
+  prop_implies_construction := main_result_86
+  scheme_field := main_structure_implies_ultraproduct_transfer
+  prop_implies_main_construction := opaque_theorem_instance
+  scheme_function_field_construction := transcendental_adjoin_evaluation
+  scheme_func_field := algebraic_element_adjoin_decomposition_implication
+  main_implication_2_3 := ultraproduct_algebraic_decomposition_consequence
+  scheme_field_construction := trivial_placeholder_theorem_scheme_function_field_main_construction
+  chart_ring_implies_interp := main_result_142
+  scheme_func_field_2 := ultraproduct_transcendence_transfer_scheme_function_field_main_construction_2
+  main_construction_10 := polynomial_shift_transcendence
+  prop_impl_chain_2 := cardinality_embedding
+  cond_a_implies_bde := transcendental_fiber_finiteness
+  clearS := bounded_exponent_polynomials
+  main_implication_2_2 := main_2
+  log_height_coeff := prop_implies_instance_scheme_function_field_main_construction
+  ultraproduct_valuation_prop := field_adjoin_height_contradiction
+  hypothesis_implies_conclusion := opaque_prop_implication_instance
+  implies_conclusion_b_3 := prop_implication_c_result
+  base_implies_conclusion_2 := main_result_10
+  birational_impl_main := holomorphic_change_of_variables
+  base_hyp_impl_conclusion := opaque_implication_f_holds
+  h_main_impl := power_product_inequalities
+  base_implies_conclusion := kaehler_differential_basic
+  dual_space_heights := log_height_main_result
+  valuation_ring_impl := scheme_function_field_main_result
+  analytic_growth_bounds_4 := main_result_223
+  lift_preserves_height_bound := main_result_cone_prop_implication
+  valuation_ring_implication := opaque_prop_implication_m
+  valuation_ring_impl_2 := implication_n_second_proof
+  valuation_ring_imp := valuation_subring_germ_compat
+  valuation_ring_implication_4 := six_hypotheses_implication_p
+  alias_prop_d := scheme_morphism_section_maps
+  h_double_cover := prop_multi_hyp_to_holds
+  nonarch_ext_prop := stalk_function_field_integral_scheme
+  curve_over_field := prop_three_hypotheses_implication_holds
+  h_affine_open_gen := affine_open_ring_of_curve
+  implies_transcendental_deriv := main_implication
+  smooth_relative_dim_one := scheme_irreducible_components
+  poly_degree_scaling_2 := adjoin_composition_height_scaling
+  implies_bounded_lifting_2 := aeval_homogeneous_scaling_2
+  eight_hyp_to_height_bound := restated_height_difference_bound_result
+  pos_power_mem := dvr_unit_product
+  nonvanishing_deriv_chain := derivation_quotient_extension
+  h_specialized_bound := prop_implies_result
+  birational_implies_open := valuation_ring_local_properties
+  birational_implies_basis := main_theorem_holds_5
+  local_ring_hom_ext := six_hypothesis_local_ring_hom_extension
+  affine_open_finite := opaque_prop_implication_chain_1
+  h_implication_chain_5 := prop_implication_chain_holds_scheme_function_field_main_construction
+  prop_a8_implication := opaque_prop_a8_holds
+  h_chain_nine_hypotheses := implication_chain_four_conclusion
+  smoothness_hypothesis := main_smoothness_conclusion
+  chain_five_integrality := opaque_implication_chain_theorem_scheme_function_field_main_construction
+  term_ogjhqo := implication_chain_7_holds
+  chain_five_hypotheses := prop_implication_chain_8_holds
+  h_local_covering := unconditional_prop_implication_chain_9
+  chain_hypotheses := implication_chain_10_holds
+  chain_four_hyp := opaque_implication_chain_scheme_function_field_main_construction
+  chain_hypotheses_2 := prop_implication_chain_12_theorem
+  chain_fourteen_hyp := trivial_instance_scheme_function_field_main_construction
+  chain_six_hypotheses := implication_chain_result
+  h_five_hypotheses := main_result_110
+
+theorem extend_nnreal_function : constructible_set_conclusion_bundle := seq_elem.top (main_construction instance_field_extension_valuation_5 (conjunction_of_all_conditions_bundle.opaque_instance_construction (smooth_proper_integral_curve.seq_elem.before basic_structure_holds))
+  height_bound_conjectures_2.adelic_structure.place_multiplicity_product_formula)
+
+end bounded_height_framework.smooth_proper_integral_curve.derivation_interpolation_data

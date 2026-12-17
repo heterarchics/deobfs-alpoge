@@ -1,0 +1,23 @@
+module
+public import Proofs.discriminant_height_bounds
+public import Proofs.galois_bounded_degree
+public import Proofs.galois_extension_normal
+public import Proofs.p_adic_integral_norm
+public import Proofs.height_one_norm_bound
+public import Proofs.discriminant_ratio_bound
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem discriminant_bound_implies_log_bound (h : discriminant_bound_with_ramified_primes) : discriminant_log_bound_statement :=
+  six_hypotheses_imply_discriminant_log_bound galois_extension_with_bounded_degree_exists galois_extension_from_stability
+    unramified_in_statement_gaussian_theta_transformations_2 main_theorem_gaussian_theta_transformations_10 discriminant_ratio_monotone h
+
+theorem hT_hA_h_implies (hT : height_bound_conjecture_gaussian_theta_transformations_3) (hA : height_bound_with_extension_statement)
+    (h : discriminant_bound_with_ramified_primes) : height_bound_main_statement_gaussian_theta_transformations :=
+  three_hypotheses_imply_height_bound_main hT hA (discriminant_bound_implies_log_bound h)
+
+end bounded_height_framework.gaussian_theta_transformations

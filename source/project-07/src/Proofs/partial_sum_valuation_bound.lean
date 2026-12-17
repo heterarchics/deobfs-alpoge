@@ -1,0 +1,86 @@
+module
+public import Proofs.galois_torsion_weierstrass
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+open diophantine_approximation_height_bounds IsDedekindDomain NumberField Real Module UpperHalfPlane Matrix
+open scoped MatrixGroups Classical
+
+private lemma sum_first_n_integers (K : ℕ) : 2 * ∑ k ∈ Finset.Icc 1 K, k = K * (K + 1) := by
+  induction K with
+  | zero => simp
+  | succ K ih =>
+    rw [Finset.sum_Icc_succ_top (by omega), mul_add, ih]
+    ring
+
+private lemma bound_k_n2_lt_p {p n₁ n₂ k : ℕ} (hn₁ : 0 < n₁) (h₂ : n₂ ^ 2 < p)
+    (hk : (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3) : k * n₂ < p := by
+  have hp : 0 < p := lt_of_le_of_lt (Nat.zero_le _) h₂
+  have h4 : (k * n₂) ^ 4 < p ^ 4 := by
+    calc (k * n₂) ^ 4 = (k ^ 2 * 1 * n₂) ^ 2 * n₂ ^ 2 := by ring
+      _ ≤ (k ^ 2 * n₁ * n₂) ^ 2 * n₂ ^ 2 := by gcongr; omega
+      _ ≤ p ^ 3 * n₂ ^ 2 := by gcongr
+      _ < p ^ 3 * p := by gcongr
+      _ = p ^ 4 := by ring
+  exact lt_of_pow_lt_pow_left₀ 4 (Nat.zero_le _) h4
+
+theorem partial_sum_lower_bound_valuation_height_bounds_5 {p n₁ n₂ : ℕ} (hp : 1000 ≤ p) (hn₁ : 0 < n₁) (hn₂ : 0 < n₂)
+    (h₁ : n₁ ^ 2 < p) (h₂ : n₂ ^ 2 < p) :
+    ∃ K : ℕ, (∀ k ∈ Finset.Icc 1 K, k * n₂ < p ∧ (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3) ∧
+      (p : ℝ) ^ (1 / 2 : ℝ) / 10 ≤ ∑ k ∈ Finset.Icc 1 K, (k : ℝ) * n₂ * n₁ / p := by
+  have hp0 : 0 < p := by omega
+  have hm : n₁ * n₂ < p := by
+    have : (n₁ * n₂) ^ 2 < p ^ 2 := by
+      rw [mul_pow, sq p]
+      exact Nat.mul_lt_mul'' h₁ h₂
+    exact lt_of_pow_lt_pow_left₀ 2 (Nat.zero_le _) this
+  have h1 : (1 ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3 := by
+    calc (1 ^ 2 * n₁ * n₂) ^ 2 = (n₁ * n₂) ^ 2 * 1 := by ring
+      _ ≤ p ^ 2 * p := by gcongr; omega
+      _ = p ^ 3 := by ring
+  obtain ⟨K, hK⟩ : ∃ K, K = Nat.findGreatest (fun k => (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3) p :=
+    ⟨_, rfl⟩
+  have hKP : (K ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3 := by
+    rw [hK]
+    exact Nat.findGreatest_spec (P := fun k => (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3)
+      (by omega : 1 ≤ p) h1
+  have hK1 : 1 ≤ K := by
+    rw [hK]
+    exact Nat.le_findGreatest (P := fun k => (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3) (by omega) h1
+  have h_val_equiv_2 : K < p :=
+    lt_of_le_of_lt (Nat.le_mul_of_pos_right K hn₂) (bound_k_n2_lt_p hn₁ h₂ hKP)
+  have hnext : ¬((K + 1) ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3 := by
+    have := Nat.findGreatest_is_greatest (P := fun k => (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3)
+      (n := p) (k := K + 1) (by omega) (by omega)
+    exact this
+  refine ⟨K, fun k hk => ?_, ?_⟩
+  · have hk' := Finset.mem_Icc.mp hk
+    have build_W_prime_M_F_from_E : (k ^ 2 * n₁ * n₂) ^ 2 ≤ p ^ 3 := le_trans (by gcongr; exact hk'.2) hKP
+    exact ⟨bound_k_n2_lt_p hn₁ h₂ build_W_prime_M_F_from_E, build_W_prime_M_F_from_E⟩
+  · obtain ⟨S, hS⟩ : ∃ S, S = ∑ k ∈ Finset.Icc 1 K, k := ⟨_, rfl⟩
+    have hS2 : 2 * S = K * (K + 1) := hS ▸ sum_first_n_integers K
+    have logHeight_nat_bound : p ^ 3 < 16 * S ^ 2 * (n₁ * n₂) ^ 2 := by
+      have h4 : (K + 1) ^ 2 ≤ 4 * S := by nlinarith
+      calc p ^ 3 < ((K + 1) ^ 2 * n₁ * n₂) ^ 2 := not_le.mp hnext
+        _ = ((K + 1) ^ 2) ^ 2 * (n₁ * n₂) ^ 2 := by ring
+        _ ≤ (4 * S) ^ 2 * (n₁ * n₂) ^ 2 := by gcongr
+        _ = 16 * S ^ 2 * (n₁ * n₂) ^ 2 := by ring
+    have hsum : ∑ k ∈ Finset.Icc 1 K, (k : ℝ) * n₂ * n₁ / p = (S : ℝ) * n₂ * n₁ / p := by
+      rw [← Finset.sum_div, ← Finset.sum_mul, ← Finset.sum_mul, hS, Nat.cast_sum]
+    have h_has_fderiv_2 : (0 : ℝ) < p := by exact_mod_cast hp0
+    have finrank_eq_2 : (p : ℝ) ^ 3 < 16 * (S : ℝ) ^ 2 * ((n₁ : ℝ) * n₂) ^ 2 := by
+      exact_mod_cast logHeight_nat_bound
+    have hsq : (√(p : ℝ) * p) ^ 2 = (p : ℝ) ^ 3 := by
+      rw [mul_pow, Real.sq_sqrt h_has_fderiv_2.le]
+      ring
+    have hlt : √(p : ℝ) * p < 4 * ((S : ℝ) * n₂ * n₁) := by
+      apply lt_of_pow_lt_pow_left₀ 2 (by positivity)
+      rw [hsq]
+      nlinarith
+    have hnn : (0 : ℝ) ≤ (S : ℝ) * n₂ * n₁ := by positivity
+    rw [← Real.sqrt_eq_rpow, hsum, div_le_div_iff₀ (by norm_num) h_has_fderiv_2]
+    linarith
+
+end valuation_height_bounds_4

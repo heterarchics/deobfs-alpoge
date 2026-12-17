@@ -1,0 +1,326 @@
+module
+public import Proofs.witt_vector_approximation_3
+public import Proofs.witt_vector_evaluation_2
+public import Proofs.graded_ideal_witt_constructions
+public import Proofs.witt_vector_variables
+public import Auxiliary.witt_teichmuller_twist
+public import Auxiliary.mv_poly_weight_bounds
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.graded_valuation_witt_vectors
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial bounded_height_framework.V.height_bound_assembly
+open bounded_height_framework.height_bound_implications.Core (auxiliary_polynomial_system_height_bound_transcendence)
+
+namespace weight_filtration
+
+section Tower
+variable {γ Φ B : Type} {s : ℕ} (𝓜 : auxiliary_polynomial_system_height_bound_transcendence γ s Φ B) (κ : combinatorial_data_structure Φ B s)
+
+theorem kappa_multiplicative {R : Type} [CommRing R] (v w : Φ → R) (u : Bool → Rˣ) :
+    κ.sub_fin_succ 𝓜 (v * w) u = κ.sub_fin_succ 𝓜 v u * κ.sub_fin_succ 𝓜 w 1 := by
+  funext i
+  rcases i with (_ | g) | (_ | i) | i <;> simp [combinatorial_data_structure.sub_fin_succ] <;> ring
+
+theorem kappa_truncated_multiplicative {R : Type} [CommRing R] (l D : ℕ) (v w : Φ → R) (u : Bool → Rˣ) :
+    κ.modified_energy_functional 𝓜 l D (v * w) u = κ.modified_energy_functional 𝓜 l D v u * κ.modified_energy_functional 𝓜 l D w 1 := by
+  simp [combinatorial_data_structure.modified_energy_functional]
+  ring
+
+theorem kappa_truncated_additive_degree {R : Type} [CommRing R] (l D D' : ℕ) (v : Φ → R) (u : Bool → Rˣ) :
+    κ.modified_energy_functional 𝓜 l (D + D') v u = κ.modified_energy_functional 𝓜 l D v u * v κ.top ^ D' := by
+  simp only [combinatorial_data_structure.modified_energy_functional, pow_add]
+  ring
+
+theorem kappa_ring_homomorphism_compat {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (v : Φ → R) (u : Bool → Rˣ)
+    (i : dynamical_system_data Φ s) : κ.sub_fin_succ 𝓜 (fun g => f (v g)) (fun b => Units.map f (u b)) i = f (κ.sub_fin_succ 𝓜 v u i) := by
+  rcases i with (_ | g) | (_ | i) | i <;> simp [combinatorial_data_structure.sub_fin_succ, ← map_zpow]
+
+theorem d_map_commutes {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (l D : ℕ) (v : Φ → R) (u : Bool → Rˣ) :
+    κ.modified_energy_functional 𝓜 l D (fun g => f (v g)) (fun b => Units.map f (u b)) = f (κ.modified_energy_functional 𝓜 l D v u) := by
+  simp [combinatorial_data_structure.modified_energy_functional, ← map_inv, ← map_pow]
+
+theorem kappa_witt_vector_truncation_compat {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] (n : ℕ) {v v' : Φ → WittVector p R}
+    (u : Bool → (WittVector p R)ˣ) (h : ∀ g, WittVector.truncate n (v g) = WittVector.truncate n (v' g))
+    (i : dynamical_system_data Φ s) : WittVector.truncate n (κ.sub_fin_succ 𝓜 v u i) = WittVector.truncate n (κ.sub_fin_succ 𝓜 v' u i) := by
+  rcases i with (_ | g) | (_ | i) | i <;> simp [combinatorial_data_structure.sub_fin_succ, h]
+
+theorem d_coeff_zero_formula {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] (l D : ℕ) (v : Φ → WittVector p R)
+    (u : Bool → (WittVector p R)ˣ) : (κ.modified_energy_functional 𝓜 l D v u).coeff 0 = (v (𝓜.lattice_elem_from_scalars κ.frame)).coeff 0 ^ l *
+      (v κ.top).coeff 0 ^ D * ((((u κ.side)⁻¹ ^ κ.N : (WittVector p R)ˣ) : WittVector p R)).coeff 0 := by
+  simp only [combinatorial_data_structure.modified_energy_functional, ← WittVector.constantCoeff_apply, map_mul, map_pow]
+end Tower
+
+section Weight
+variable (p : ℕ)
+
+def weight_of_element {ι : Type} {dep : ι → ℕ} (a : grid_index_type dep) : ℤ :=
+  Finsupp.weight (fun v : tree_node_tree_pullback_submodule dep => (p : ℤ) ^ v.1.2) a
+
+theorem weight_additive_witt_vector_weighted_filtration {ι : Type} {dep : ι → ℕ} (a b : grid_index_type dep) :
+    weight_of_element p (a + b) = weight_of_element p a + weight_of_element p b := map_add _ _ _
+
+theorem zero_eq_zero_kappa_filtration_witt {ι : Type} {dep : ι → ℕ} : weight_of_element p (0 : grid_index_type dep) = 0 := map_zero _
+
+variable [Fact p.Prime]
+
+theorem p_pow_relation {ι : Type} (n : ℕ) (a : grid_index_type fun _ : ι => n) :
+    degree_2 p 1 a * (p : ℝ) ^ n = p * (weight_of_element p a : ℝ) := by
+  have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
+  simp only [degree_2, weight_of_element, Finsupp.weight_apply, Finsupp.sum, Int.cast_sum, Finset.sum_mul, Finset.mul_sum,
+    nsmul_eq_mul, Int.cast_mul, Int.cast_natCast, Int.cast_pow, Pi.one_apply, one_mul, monomial_weight]
+  refine Finset.sum_congr rfl fun v _ => ?_
+  field_simp
+  ring
+
+theorem le_iff_bound {ι : Type} {n : ℕ} (hn : 0 < n) (a : grid_index_type fun _ : ι => n) (k : ℝ) :
+    degree_2 p 1 a ≤ k ↔ (weight_of_element p a : ℝ) ≤ k * (p : ℝ) ^ (n - 1) := by
+  have hp : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos
+  have e := p_pow_relation p n a
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  rw [pow_succ'] at e
+  have e' : (weight_of_element p a : ℝ) = degree_2 p 1 a * (p : ℝ) ^ m :=
+    mul_left_cancel₀ hp.ne' (by rw [← e]; ring)
+  rw [Nat.add_sub_cancel, e']
+  exact ⟨fun h => mul_le_mul_of_nonneg_right h (pow_pos hp m).le, fun h => le_of_mul_le_mul_right h (pow_pos hp m)⟩
+
+theorem C_mem {K ι : Type} [CommRing K] {dep : ι → ℕ} (c : K) : (C c : computable_with_exp_bound K dep) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K 1 0 := by
+  classical
+  rw [mem_closed_sublevel_iff]
+  intro a ha
+  rw [mem_support_iff, coeff_C] at ha
+  split_ifs at ha with h
+  · rw [← h]; exact (map_zero _).le
+  · exact absurd rfl ha
+end Weight
+
+section Filtration
+variable (p : ℕ) [Fact p.Prime] {K : Type} [CommRing K] {Φ ι κ : Type} (n : ℕ) (N : ℝ)
+
+def filtered_add_subgroup (x : ℤ) : AddSubgroup (computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) where
+  carrier := {G | ∀ J a, (G.coeff J).coeff a ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 (N * degree_2 p 1 J) ∧
+    (x < weight_of_element p a → (G.coeff J).coeff a = 0)}
+  zero_mem' := fun J a => ⟨by simp, fun _ => by simp⟩
+  add_mem' := fun {G H} hG hH J a => by
+    refine ⟨?_, fun h => ?_⟩
+    · rw [MvPolynomial.coeff_add, MvPolynomial.coeff_add]; exact add_mem (hG J a).1 (hH J a).1
+    · rw [MvPolynomial.coeff_add, MvPolynomial.coeff_add, (hG J a).2 h, (hH J a).2 h, add_zero]
+  neg_mem' := fun {G} hG J a => by
+    refine ⟨?_, fun h => ?_⟩
+    · rw [coeff_neg, coeff_neg]; exact neg_mem (hG J a).1
+    · rw [coeff_neg, coeff_neg, (hG J a).2 h, neg_zero]
+
+variable {p n N}
+
+theorem C_C_mem_filtered_subgroup {h : computable_with_exp_bound K fun _ : Φ => n} (hh : h ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 0) {x : ℤ} (hx : 0 ≤ x) :
+    (C (C h) : computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) ∈ filtered_add_subgroup p n N x := by
+  classical
+  intro J a
+  rw [coeff_C]
+  split_ifs with left_kernel_of_one_minus_eps
+  · rw [coeff_C]
+    split_ifs with ha
+    · subst left_kernel_of_one_minus_eps ha
+      refine ⟨by simpa [degree_2] using hh, fun h => ?_⟩
+      rw [zero_eq_zero_kappa_filtration_witt] at h
+      exact absurd hx (not_le.2 h)
+    · exact ⟨zero_mem _, fun _ => rfl⟩
+  · exact ⟨by simp, fun _ => by simp⟩
+
+theorem mv_polynomial_map_C_mem_filtered {P : computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : κ => n} (hP : ∀ J, P.coeff J ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 (N * degree_2 p 1 J)) :
+    (MvPolynomial.map C P : computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) ∈ filtered_add_subgroup p n N 0 := by
+  classical
+  intro J a
+  rw [coeff_map, coeff_C]
+  split_ifs with ha
+  · subst ha
+    exact ⟨hP J, fun h => absurd h (by rw [zero_eq_zero_kappa_filtration_witt]; exact lt_irrefl 0)⟩
+  · exact ⟨zero_mem _, fun _ => rfl⟩
+
+theorem C_X_mem_filtered_subgroup (v : tree_node_tree_pullback_submodule fun _ : ι => n) :
+    (C (X v) : computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) ∈ filtered_add_subgroup p n N ((p : ℤ) ^ v.1.2) := by
+  classical
+  intro J a
+  rw [coeff_C]
+  split_ifs with left_kernel_of_one_minus_eps
+  · subst left_kernel_of_one_minus_eps
+    rw [coeff_X]
+    split_ifs with ha
+    · exact ⟨by simpa [degree_2] using C_mem p (1 : K),
+        fun h => absurd h (by subst ha; simp [weight_of_element, Finsupp.weight_single])⟩
+    · exact ⟨zero_mem _, fun _ => rfl⟩
+  · exact ⟨by simp, fun _ => by simp⟩
+
+variable (p n N) in
+def filtration_is_ring_filter : valuation_weight_filtration.step_function_structure_entropy_decomposition_determinant (computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) where
+  F := filtered_add_subgroup p n N
+  one := by simpa using C_C_mem_filtered_subgroup (ι := ι) (κ := κ) (N := N) (C_mem p (1 : K)) le_rfl
+  mul := by
+    classical
+    intro x y G H hG hH J a
+    rw [coeff_mul, coeff_sum]
+    refine ⟨sum_mem fun q hq => ?_, fun h => Finset.sum_eq_zero fun q hq => ?_⟩
+    · rw [coeff_mul]
+      refine sum_mem fun r _ => ?_
+      have left_kernel_of_one_minus_eps := Finset.HasAntidiagonal.mem_antidiagonal.1 hq
+      have := mul_mem_valuation_set_graded_ideal_witt_constructions_2 (hG q.1 r.1).1 (hH q.2 r.2).1
+      rwa [← mul_add, ← add_is_additive, left_kernel_of_one_minus_eps] at this
+    · rw [coeff_mul]
+      refine Finset.sum_eq_zero fun r hr => ?_
+      rw [← Finset.HasAntidiagonal.mem_antidiagonal.1 hr, weight_additive_witt_vector_weighted_filtration] at h
+      rcases lt_or_ge x (weight_of_element p r.1) with h1 | h1
+      · rw [(hG q.1 r.1).2 h1, zero_mul]
+      · rw [(hH q.2 r.2).2 (by linarith), mul_zero]
+
+theorem filtration_monotone_witt_vector_weighted_filtration : Monotone (filtration_is_ring_filter (K := K) (Φ := Φ) (ι := ι) (κ := κ) p n N).F :=
+  fun _ _ hxy _ hG J a => ⟨(hG J a).1, fun h => (hG J a).2 (lt_of_le_of_lt hxy h)⟩
+
+theorem algebraMap_mem_F_zero (c : K) :
+    algebraMap K (computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) c ∈ (filtration_is_ring_filter p n N).F 0 := by
+  have : algebraMap K (computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : ι => n) fun _ : κ => n) c = C (C (C c)) := rfl
+  rw [this]
+  exact C_C_mem_filtered_subgroup (C_mem p c) le_rfl
+
+theorem pow_mem_f_zero {S : Type} [CommRing S] (Ψ : valuation_weight_filtration.step_function_structure_entropy_decomposition_determinant S) {a : S} (ha : a ∈ Ψ.F 0) (r : ℕ) : a ^ r ∈ Ψ.F 0 := by
+  induction r with
+  | zero => simpa using Ψ.one
+  | succ r ih => simpa [pow_succ] using Ψ.mul ih ha
+end Filtration
+
+section Universal
+variable (p : ℕ) [Fact p.Prime] {K : Type} [CommRing K] {γ Φ B : Type} {s : ℕ} (𝓜 : auxiliary_polynomial_system_height_bound_transcendence γ s Φ B)
+  (κ : combinatorial_data_structure Φ B s) (n : ℕ)
+
+def witt_vector_lift_witt_vector_weighted_filtration (ρ : tree_truncation_data p Φ (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : Fin s => n)) :
+    tree_truncation_data p Φ (computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : dynamical_system_data Φ s => n) fun _ : Fin s => n) :=
+  fun f => 1 + WittVector.map (MvPolynomial.map C) (ρ f)
+
+def witt_frobenius_map : tree_truncation_data p (dynamical_system_data Φ s) (computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : dynamical_system_data Φ s => n) fun _ : Fin s => n) :=
+  tree_truncation_data.map C (teichm_ller_lift p (fun _ : dynamical_system_data Φ s => n) (computable_with_exp_bound K fun _ : Φ => n))
+
+def coeff_power_times_eval (l E : ℕ) (ρ : tree_truncation_data p Φ (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : Fin s => n)) (R : computable_with_exp_bound K fun _ : dynamical_system_data Φ s => n) :
+    computable_with_exp_bound (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : dynamical_system_data Φ s => n) fun _ : Fin s => n :=
+  (κ.modified_energy_functional 𝓜 l E (witt_vector_lift_witt_vector_weighted_filtration p n ρ) 1).coeff 0 ^ p ^ (n - 1) * ev K _ (witt_frobenius_map p n * κ.sub_fin_succ 𝓜 (witt_vector_lift_witt_vector_weighted_filtration p n ρ) 1) R
+
+variable {p} in
+theorem witt_coeff_vanishes_under_hypothesis {S : Type} [CommRing S] {Ψ : valuation_weight_filtration.step_function_structure_entropy_decomposition_determinant S} {m : ℕ} {w : Φ → WittVector p S}
+    (hw : ∀ f, valuation_weight_filtration.coeff_in_filter_scaled Ψ 0 m (w f)) (i : dynamical_system_data Φ s) : valuation_weight_filtration.coeff_in_filter_scaled Ψ 0 m (κ.sub_fin_succ 𝓜 w 1 i) := by
+  rcases i with (_ | g) | (_ | i) | i
+  · simpa [combinatorial_data_structure.sub_fin_succ] using hw (𝓜.inv κ.top)
+  · simpa [combinatorial_data_structure.sub_fin_succ] using (hw g).mul (hw (𝓜.inv κ.top))
+  · simpa [combinatorial_data_structure.sub_fin_succ] using (valuation_weight_filtration.coeff_in_filter_scaled.multiset_nil : valuation_weight_filtration.coeff_in_filter_scaled Ψ 0 m (1 : WittVector p S))
+  · simpa [combinatorial_data_structure.sub_fin_succ] using hw (𝓜.fr κ.frame i)
+  · simpa [combinatorial_data_structure.sub_fin_succ] using hw (𝓜.inv (𝓜.fr κ.frame i))
+
+variable {p κ n} in
+theorem norm_bound_teichmuller_power_eval (hn : 0 < n) (N : ℝ) (ρ : tree_truncation_data p Φ (computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : Fin s => n))
+    (hρ : ∀ f, ∀ j < n, ∀ J, ((ρ f).coeff j).coeff J ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 (N * degree_2 p 1 J)) (l E k : ℕ)
+    (R : computable_with_exp_bound K fun _ : dynamical_system_data Φ s => n) (hR : R ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 k) :
+    coeff_power_times_eval p 𝓜 κ n l E ρ R ∈ (filtration_is_ring_filter p n N).F ((k : ℤ) * (p : ℤ) ^ (n - 1)) := by
+  set Ψ := filtration_is_ring_filter (K := K) (Φ := Φ) (ι := dynamical_system_data Φ s) (κ := Fin s) p n N
+  have hw : ∀ f, valuation_weight_filtration.coeff_in_filter_scaled Ψ 0 (n - 1) (witt_vector_lift_witt_vector_weighted_filtration p n ρ f) := fun f =>
+    valuation_weight_filtration.coeff_in_filter_scaled.multiset_nil.add fun j hj => by
+      rw [WittVector.map_coeff, zero_mul]
+      exact mv_polynomial_map_C_mem_filtered (hρ f j (by omega))
+  have morphism_evaluation_at_points : ∀ i, valuation_weight_filtration.coeff_in_filter_scaled Ψ 1 (n - 1) (witt_frobenius_map p n i) := fun i j hj => by
+    rw [witt_frobenius_map, tree_truncation_data.map, WittVector.map_coeff, variable_filtration_witt_coefficient.artin_schreier_polynomial_coeff (by omega : j < n), one_mul]
+    exact C_X_mem_filtered_subgroup _
+  have hg : valuation_weight_filtration.coeff_in_filter_scaled Ψ 0 (n - 1) (κ.modified_energy_functional 𝓜 l E (witt_vector_lift_witt_vector_weighted_filtration p n ρ) 1) := by
+    simp only [combinatorial_data_structure.modified_energy_functional, Pi.one_apply, inv_one, one_pow, Units.val_one, mul_one]
+    exact (((hw _).pow l).mul ((hw _).pow E)).approx_eq_gamma (by ring)
+  have scaled_eval_bound_2 : (κ.modified_energy_functional 𝓜 l E (witt_vector_lift_witt_vector_weighted_filtration p n ρ) 1).coeff 0 ^ p ^ (n - 1) ∈ Ψ.F 0 :=
+    pow_mem_f_zero Ψ (by simpa using hg 0 (Nat.zero_le _)) _
+  have hz : ∀ i, valuation_weight_filtration.coeff_in_filter_scaled Ψ 1 (n - 1) (witt_frobenius_map p n i * κ.sub_fin_succ 𝓜 (witt_vector_lift_witt_vector_weighted_filtration p n ρ) 1 i) := fun i =>
+    ((morphism_evaluation_at_points i).mul (witt_coeff_vanishes_under_hypothesis 𝓜 κ hw i)).approx_eq_gamma (by ring)
+  have homogeneous_form_eval_diophantine_approximation_main_2 : ev K _ (witt_frobenius_map p n * κ.sub_fin_succ 𝓜 (witt_vector_lift_witt_vector_weighted_filtration p n ρ) 1) R ∈ Ψ.F ((k : ℤ) * (p : ℤ) ^ (n - 1)) := by
+    refine valuation_weight_filtration.step_function_structure_entropy_decomposition_determinant.aeval_in_filtered_ring_bounded_weight Ψ filtration_monotone_witt_vector_weighted_filtration algebraMap_mem_F_zero (fun v => (p : ℤ) ^ v.1.2) _ _ R (fun v _ => ?_)
+      fun a ha => ?_
+    · have := hz v.1.1 v.1.2 (by have h := v.2; change _ < n at h; omega)
+      rw [one_mul] at this
+      exact this
+    · have := (le_iff_bound p hn a k).1 (mem_closed_sublevel_iff.1 hR a ha)
+      change weight_of_element p a ≤ _
+      exact_mod_cast this
+  unfold coeff_power_times_eval
+  simpa only [zero_add] using Ψ.mul scaled_eval_bound_2 homogeneous_form_eval_diophantine_approximation_main_2
+end Universal
+
+section Clear
+variable (p : ℕ) [Fact p.Prime] {K : Type} [Field K] [CharP K p] {γ Φ B : Type} [Fintype Φ] {s : ℕ}
+  (𝓜 : auxiliary_polynomial_system_height_bound_transcendence γ s Φ B) (κ : combinatorial_data_structure Φ B s)
+
+def option_to_sum_algebra_map (n : ℕ) : computable_with_exp_bound K (fun _ : Option Φ => n) →ₐ[K] computable_with_exp_bound K fun _ : dynamical_system_data Φ s => n :=
+  ev K _ fun o => teichm_ller_lift p (fun _ : dynamical_system_data Φ s => n) K (Sum.inl o)
+
+variable {p} in
+theorem eval_sum_inl_map {n : ℕ} {S : Type} [CommRing S] [Algebra K S] (z : tree_truncation_data p (dynamical_system_data Φ s) S)
+    (X : computable_with_exp_bound K fun _ : Option Φ => n) : ev K _ z (option_to_sum_algebra_map p n X) = ev K _ (fun o => z (Sum.inl o)) X := by
+  have h : (ev K _ z).comp (option_to_sum_algebra_map (s := s) p n) = ev K _ (fun o => z (Sum.inl o)) := by
+    refine algHom_ext fun v => ?_
+    simp only [AlgHom.comp_apply, option_to_sum_algebra_map, ev_X_eq_phi]
+    rw [variable_filtration_witt_coefficient.artin_schreier_polynomial_coeff (dep := fun _ : dynamical_system_data Φ s => n) (l := Sum.inl v.1.1) v.2, ev_X_eq_phi]
+    rfl
+  exact DFunLike.congr_fun h X
+
+variable {p} in
+theorem map_preserves_filtration {n : ℕ} (hn : 0 < n) {X : computable_with_exp_bound K fun _ : Option Φ => n} {c : ℝ} (hX : X ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 c) :
+    option_to_sum_algebra_map (s := s) p n X ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 c := by
+  have h : aeval (fun v : tree_node_tree_pullback_submodule (fun _ : Option Φ => n) =>
+      (teichm_ller_lift p (fun _ : dynamical_system_data Φ s => n) K (Sum.inl v.1.1)).coeff v.1.2) X ∈
+      (valuation_weight_filtration.weight_filtration_valuation_weight_filtration K fun v : tree_node_tree_pullback_submodule (fun _ : dynamical_system_data Φ s => n) => (p : ℤ) ^ v.1.2).F ⌊c * (p : ℝ) ^ (n - 1)⌋ := by
+    refine valuation_weight_filtration.step_function_structure_entropy_decomposition_determinant.aeval_in_filtered_ring_bounded_weight _ (valuation_weight_filtration.weight_filtration_monotone _) (fun a => by rw [MvPolynomial.algebraMap_eq]; exact valuation_weight_filtration.constant_in_weight_filtration_zero _ a)
+      (fun v : tree_node_tree_pullback_submodule (fun _ : Option Φ => n) => (p : ℤ) ^ v.1.2) _ _ X (fun v _ => ?_) fun a ha => ?_
+    · rw [variable_filtration_witt_coefficient.artin_schreier_polynomial_coeff v.2]
+      exact valuation_weight_filtration.variable_in_weight_filtration_valuation_weight_filtration _ _
+    · exact Int.le_floor.2 (by exact_mod_cast (le_iff_bound p hn a c).1 (mem_closed_sublevel_iff.1 hX a ha))
+  have e : option_to_sum_algebra_map (s := s) p n X = aeval (fun v : tree_node_tree_pullback_submodule (fun _ : Option Φ => n) =>
+      (teichm_ller_lift p (fun _ : dynamical_system_data Φ s => n) K (Sum.inl v.1.1)).coeff v.1.2) X := rfl
+  rw [e, mem_closed_sublevel_iff]
+  intro b hb
+  rw [le_iff_bound p hn]
+  exact (Int.cast_le.2 (h b hb)).trans (Int.floor_le _)
+
+variable {p 𝓜 κ} in
+theorem exists_polynomial_witt_evaluation (clear : evaluation_extension_property_graded_valuation_witt_vectors) {n : ℕ} (hn : 0 < n) (c k : ℕ)
+    (H : computable_with_exp_bound (computable_with_exp_bound K fun _ : Φ => n) fun _ : dynamical_system_data Φ s => n)
+    (hH : ∀ a, H.coeff a ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 c ∧ ((k : ℤ) * (p : ℤ) ^ (n - 1) < weight_of_element p a → H.coeff a = 0)) :
+    ∃ R' : computable_with_exp_bound K (fun _ : dynamical_system_data Φ s => n), R' ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 (k + n * c : ℕ) ∧
+      ∀ (S : Type) [CommRing S] [Algebra K S] (v : tree_truncation_data p Φ S) (u : Bool → (WittVector p S)ˣ),
+        ev K _ (κ.sub_fin_succ 𝓜 v u) R' = ((v (𝓜.inv κ.top)).coeff 0 ^ p ^ (n - 1)) ^ (n * c) *
+          aevalTower (ev K _ v) (fun x => (κ.sub_fin_succ 𝓜 v u x.1.1).coeff x.1.2) H := by
+  classical
+  have hc := fun (h : computable_with_exp_bound K fun _ : Φ => n) (hh : h ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 c) => clear p K Φ n c h hn hh
+  choose sign_order_encard_bounds h_sign_order_bounds h_sign_order_bound using hc
+  refine ⟨∑ a ∈ H.support, monomial a 1 * option_to_sum_algebra_map p n (sign_order_encard_bounds (H.coeff a) (hH a).1), sum_mem fun a ha => ?_, ?_⟩
+  · have hk : degree_2 p 1 a ≤ k := by
+      rw [le_iff_bound p hn]
+      by_contra h'
+      exact mem_support_iff.1 ha ((hH a).2 (by exact_mod_cast not_le.1 h'))
+    have h1 : (monomial a 1 : computable_with_exp_bound K fun _ : dynamical_system_data Φ s => n) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 k := by
+      rw [mem_closed_sublevel_iff]
+      intro b hb
+      rw [support_monomial, if_neg one_ne_zero, Finset.mem_singleton] at hb
+      rw [hb]
+      exact hk
+    have h2 := map_preserves_filtration (s := s) hn (c := ((n * c : ℕ) : ℝ))
+      (mem_closed_sublevel_iff.2 fun b hb => le_of_eq (mem_valuation_set_iff_val_eq.1 (h_sign_order_bounds (H.coeff a) (hH a).1) b hb))
+    simpa using mul_mem_valuation_set_graded_ideal_witt_constructions_2 h1 h2
+  · intro S _ _ v u
+    have hm : ∀ (a : grid_index_type fun _ : dynamical_system_data Φ s => n) (r : computable_with_exp_bound K fun _ : Φ => n),
+        aevalTower (ev K _ v) (fun x => (κ.sub_fin_succ 𝓜 v u x.1.1).coeff x.1.2) (monomial a r) =
+          ev K _ v r * ev K _ (κ.sub_fin_succ 𝓜 v u) (monomial a 1) := fun a r => by
+      change eval₂ (ev K (fun _ : Φ => n) v).toRingHom (fun x : tree_node_tree_pullback_submodule (fun _ : dynamical_system_data Φ s => n) =>
+        (κ.sub_fin_succ 𝓜 v u x.1.1).coeff x.1.2) (monomial a r) = _
+      simp only [eval₂_monomial, ev, aeval_monomial, map_one, one_mul]
+      rfl
+    rw [map_sum]
+    conv_rhs => rw [H.as_sum, map_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    have e : (fun o : Option Φ => κ.sub_fin_succ 𝓜 v u (Sum.inl o)) = fun o => o.elim 1 v * v (𝓜.inv κ.top) := rfl
+    rw [map_mul, eval_sum_inl_map, e, h_sign_order_bound _ _ S (v (𝓜.inv κ.top)) v, hm]
+    ring
+end Clear
+
+end weight_filtration
+end bounded_height_framework.V.graded_valuation_witt_vectors

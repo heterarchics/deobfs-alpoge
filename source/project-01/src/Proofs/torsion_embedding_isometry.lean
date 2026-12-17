@@ -1,0 +1,164 @@
+import Proofs.lattice_approximation_bounds
+import Proofs.scaled_projection_norm
+
+namespace lattice_embedding_norm_bounds
+
+open RealInnerProductSpace Module Matrix
+
+def factorial_t_times_t2_pow_t (t : ℕ) : ℕ := (t.factorial * (t * t + 1) ^ t).factorial
+
+def two_t_t2_pow_t (t : ℕ) : ℕ := (2 * t * (t + 2) ^ t + 1) ^ t
+
+def two_m_times_m_factorial (t : ℕ) : ℕ := 2 * two_t_t2_pow_t t * (two_t_t2_pow_t t).factorial
+
+def composite_auxiliary_function (t : ℕ) : ℕ :=
+  t.factorial * (two_m_times_m_factorial t * (t * (factorial_t_times_t2_pow_t t * (two_m_times_m_factorial t * (t + 2) ^ t) * (t + 2) ^ t)) + 1) ^ t
+
+private theorem sq_le_mul_imp_le_lattice_embedding_norm_bounds {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b * a) : a ≤ b := by
+  by_contra! c
+  nlinarith
+
+namespace ring_module_structure
+
+variable {R V : Type} [Ring R] [NormedAddCommGroup V] [InnerProductSpace ℝ V] {F : ring_module_structure R V} {t : ℕ}
+
+variable (F) in
+def existence_property_with_lattice_matrix (t : ℕ) : Prop := ∀ a, ∃ n : ℕ, n ≠ 0 ∧ n • a ∈ AddSubgroup.closure {b | ‖F.embed b‖ ≤ t}
+
+theorem integral_embedding_implies_isometry : norm_bounded_below_lattice_embedding_norm_bounds_2 F.embed := fun a ha => by
+  obtain ⟨z, hz⟩ := F.integral a a
+  have h0 : 0 < ‖F.embed a‖ := norm_pos_iff.2 ((map_ne_zero_iff _ F.injective).2 ha)
+  rw [real_inner_self_eq_norm_sq] at hz
+  have h1 : 0 < z := Int.cast_pos.1 (hz ▸ pow_pos h0 2)
+  rw [← one_le_sq_iff₀ h0.le, hz]
+  exact_mod_cast h1
+
+theorem existence_property_with_lattice_matrix.mem_2 (h : F.existence_property_with_lattice_matrix t) (f : R →+ V) {W : Submodule ℝ V} (hf : ∀ b, ‖F.embed b‖ ≤ t → f b ∈ W) (a : R) :
+    f a ∈ W := by
+  obtain ⟨n, n₀, hn⟩ := h a
+  have e : f (n • a) ∈ W := (AddSubgroup.closure_le (W.toAddSubgroup.comap f)).2 hf hn
+  rwa [map_nsmul, ← Nat.cast_smul_eq_nsmul ℝ, W.smul_mem_iff (Nat.cast_ne_zero.2 n₀)] at e
+
+variable [FiniteDimensional ℝ V]
+
+theorem existence_property_with_lattice_matrix.exists_map_global (h : F.existence_property_with_lattice_matrix t) (ht : finrank ℝ V ≤ t) (φ : R →+ ℤ) :
+    ∃ χ, ∀ a, ⟪F.embed a, F.embed χ⟫ = factorial_t_times_t2_pow_t t * φ a := by
+  classical
+  obtain ⟨κ, b, -, hs, hi⟩ := exists_linearIndependent' ℝ fun b : {b // ‖F.embed b‖ ≤ t} => F.embed b
+  have := hi.finite
+  have := Fintype.ofFinite κ
+  have basis : bounded_independent_span_condition F.embed (fun k => (b k).1) t :=
+    ⟨hi, h.mem_2 _ fun c hc => hs.ge (Submodule.subset_span ⟨⟨c, hc⟩, rfl⟩), fun k => (b k).2⟩
+  obtain ⟨c, hc, -⟩ := basis.projective_module_dual_section integral_embedding_implies_isometry le_rfl
+  choose g hg using F.integral
+  obtain ⟨G, hG⟩ := integer_matrix_scalar_inverse (G := of fun i j => g (b i) (b j)) (X := t * t)
+    (fun e => det_gram_ne_zero_iff_linearIndependent.2 hi <| by
+      rw [← Int.cast_eq_zero (α := ℝ), Int.cast_det] at e
+      exact (congrArg det (Matrix.ext fun i j => hg _ _)).trans e)
+    (fun i j => by
+      rw [← Int.cast_le (R := ℝ), Int.cast_abs, of_apply, ← hg]
+      push_cast
+      exact (abs_real_inner_le_norm _ _).trans (mul_le_mul (b i).2 (b j).2 (norm_nonneg _) t.cast_nonneg))
+    (hi.fintype_card_le_finrank.trans ht)
+  refine ⟨∑ j, ((fun i => φ (b i)) ᵥ* G) j • (b j).1, fun a => ?_⟩
+  generalize hχ : F.embed (∑ j, ((fun i => φ (b i)) ᵥ* G) j • (b j).1) = χ
+  have on : ∀ m, ⟪F.embed (b m), χ⟫ = factorial_t_times_t2_pow_t t * φ (b m) := fun m => by
+    have e := congrFun (vecMul_vecMul (fun i => φ (b i)) G (of fun i j => g (b i) (b j))) m
+    rw [hG, vecMul_smul, vecMul_one, Pi.smul_apply, nsmul_eq_mul] at e
+    rw [← Int.cast_natCast (factorial_t_times_t2_pow_t t), ← Int.cast_mul, factorial_t_times_t2_pow_t, ← e, ← hχ, real_inner_comm, map_sum,
+      sum_inner, vecMul, dotProduct, Int.cast_sum]
+    exact Finset.sum_congr rfl fun j _ => by
+      rw [map_zsmul, ← Int.cast_smul_eq_zsmul ℝ, real_inner_smul_left, hg, Int.cast_mul, of_apply]
+  generalize (2 * Fintype.card κ * t + 1) ^ Fintype.card κ = n at hc
+  refine mul_left_cancel₀ (Nat.cast_ne_zero.2 n.factorial_ne_zero) ?_
+  rw [← real_inner_smul_left, Nat.cast_smul_eq_nsmul, ← map_nsmul, mul_left_comm, ← Int.cast_natCast n.factorial,
+    ← Int.cast_mul, ← nsmul_eq_mul n.factorial, ← map_nsmul, hc, map_sum, map_sum, sum_inner, Int.cast_sum,
+    Finset.mul_sum]
+  exact Finset.sum_congr rfl fun j _ => by
+    rw [map_zsmul, map_zsmul, ← Int.cast_smul_eq_zsmul ℝ, real_inner_smul_left, on, smul_eq_mul, Int.cast_mul,
+      mul_left_comm]
+
+theorem existence_property_with_lattice_matrix.alg_indep_extend_to_maximal (h : F.existence_property_with_lattice_matrix t) (ht : finrank ℝ V ≤ t) (M : Submodule R R) :
+    ∃ (r n : ℕ) (x : Fin r → M) (c : M →+ Fin r → ℤ), r ≤ t ∧ n ≠ 0 ∧ Function.Injective c ∧
+      (∀ k, c (x k) = Pi.single k (n : ℤ)) ∧
+        ∀ (a : R) k l, |(c (a • x k) l : ℝ)| ≤ two_m_times_m_factorial t * (t + 2) ^ t * ‖F.embed a‖ := by
+  obtain ⟨ι, r, x, hr, hA, hι, basis⟩ := bounded_embedding_existence (A := fun (a : R) (m : M) => a • m) (B := F.action)
+    (fun a => ⟨_, F.adjoint_inner a⟩) ht
+    (fun W hW a v ratio_le_sum_cross => h.mem_2 ((LinearMap.applyₗ v).toAddMonoidHom.comp F.action) (fun b hb => hW b
+      (fun u => (F.norm_bound_2 b u).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg _))) v ratio_le_sum_cross) a)
+    (ι := F.embed.comp M.subtype.toAddMonoidHom) (fun a m => F.map_mul_2 a m)
+    fun m hm => integral_embedding_implies_isometry _ (mt Submodule.coe_eq_zero.1 hm)
+  obtain ⟨c, c1, c2, matrix_divisibility_implies_subspace_preservation⟩ := basis.projective_module_dual_section hι (K := two_t_t2_pow_t t) <| by
+    rw [Fintype.card_fin, two_t_t2_pow_t]
+    gcongr
+    omega
+  refine ⟨r, _, x, c, hr, Nat.factorial_ne_zero _, (injective_iff_map_eq_zero c).2 fun m hm => ?_, c2, fun a k l => ?_⟩
+  · by_contra m₀
+    have e := congrArg ι (c1 m)
+    simp only [hm, Pi.zero_apply, zero_smul, Finset.sum_const_zero, map_zero, map_nsmul] at e
+    rw [← Nat.cast_smul_eq_nsmul ℝ, smul_eq_zero_iff_right (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))] at e
+    have := hι m m₀
+    rw [e, norm_zero] at this
+    linarith
+  · refine (matrix_divisibility_implies_subspace_preservation _ l).trans ?_
+    rw [hA, mul_assoc (two_m_times_m_factorial t : ℝ), mul_comm _ ‖F.embed a‖]
+    refine mul_le_mul_of_nonneg_left ((F.norm_bound_2 _ _).trans ?_) (Nat.cast_nonneg _)
+    exact mul_le_mul_of_nonneg_left (by exact_mod_cast basis.short k) (norm_nonneg _)
+
+theorem existence_property_with_lattice_matrix.idempotent_factorization_with_adjoint (h : F.existence_property_with_lattice_matrix t) (ht : finrank ℝ V ≤ t) {e : R} (he : e * e = e) :
+    ∃ (r : ℕ) (x : Fin r → R) (w : R), (∀ k, x k * e = x k) ∧
+      w * ∑ k, F.adjoint (x k) * x k = (composite_auxiliary_function t).factorial • e := by
+  let M : Submodule R R := LinearMap.eqLocus (LinearMap.toSpanSingleton R R e) LinearMap.id
+  let u : M := ⟨e, he⟩
+  have hu : ∀ m : M, (m : R) • u = m := fun m => Subtype.ext m.2
+  obtain ⟨r, n, x, c, hr, n₀, hc, c1, c2⟩ := h.alg_indep_extend_to_maximal ht M
+  choose χ hχ using fun l => h.exists_map_global ht
+    (((Pi.evalAddMonoidHom _ l).comp c).comp (LinearMap.toSpanSingleton R M u).toAddMonoidHom)
+  replace hχ : ∀ l (m : M), ⟪F.embed m, F.embed (χ l)⟫ = factorial_t_times_t2_pow_t t * c m l := fun l m =>
+    (hχ l m).trans (congrArg (fun y => (factorial_t_times_t2_pow_t t : ℝ) * c y l) (hu m))
+  set s : M := ∑ k, F.adjoint (x k) • x k with hs
+  have expand : ∀ a : R, a • s = ∑ k, (a * F.adjoint (x k)) • x k := fun a => by
+    simp only [hs, Finset.smul_sum, mul_smul]
+  have linear : ∀ z : Fin r → ℤ, c ((∑ l, z l • χ l) • s) = z ᵥ* of fun l => c (χ l • s) := fun z => by
+    simp only [Finset.sum_smul, smul_assoc, map_sum, map_zsmul, vecMul_eq_sum]
+    rfl
+  have short : ∀ l k, ‖F.embed (χ l * F.adjoint (x k))‖ ≤ factorial_t_times_t2_pow_t t * (two_m_times_m_factorial t * (t + 2) ^ t) :=
+    fun l k => by
+      refine sq_le_mul_imp_le_lattice_embedding_norm_bounds (by positivity) ?_
+      rw [← real_inner_self_eq_norm_sq, ← F.adjoint_property, mul_assoc (factorial_t_times_t2_pow_t t : ℝ)]
+      exact (hχ l (_ • x k)).trans_le (mul_le_mul_of_nonneg_left ((le_abs_self _).trans (c2 _ k l)) (Nat.cast_nonneg _))
+  obtain ⟨G, hG⟩ := integer_matrix_scalar_inverse (G := of fun l => c (χ l • s))
+    (X := two_m_times_m_factorial t * (t * (factorial_t_times_t2_pow_t t * (two_m_times_m_factorial t * (t + 2) ^ t) * (t + 2) ^ t))) (t := t)
+    (fun e => by
+      obtain ⟨z, z₀, hz⟩ := exists_vecMul_eq_zero_iff.2 e
+      have pair : ∀ m : M, ⟪F.embed m, F.embed (∑ l, z l • χ l)⟫ = factorial_t_times_t2_pow_t t * (z ⬝ᵥ c m : ℤ) := fun m => by
+        rw [map_sum, inner_sum, dotProduct, Int.cast_sum, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun l _ => by
+          rw [map_zsmul, ← Int.cast_smul_eq_zsmul ℝ, real_inner_smul_right, hχ, Int.cast_mul, mul_left_comm]
+      have p := pair ((∑ l, z l • χ l) • s)
+      rw [linear, hz, dotProduct_zero, Int.cast_zero, mul_zero, expand, Submodule.coe_sum, map_sum, sum_inner] at p
+      simp only [Submodule.coe_smul, smul_eq_mul, F.adjoint_property (_ * _)] at p
+      refine z₀ (funext fun k => ?_)
+      have q := pair (x k)
+      rw [Finset.sum_eq_zero_iff_of_nonneg fun _ _ => real_inner_self_nonneg] at p
+      rw [← one_mul (x k : R), F.adjoint_property, inner_self_eq_zero.1 (p k (Finset.mem_univ k)), inner_zero_right, c1,
+        dotProduct_single] at q
+      simpa [factorial_t_times_t2_pow_t, Nat.factorial_ne_zero, n₀] using q)
+    (fun l k => by
+      rw [← Int.cast_le (R := ℝ), of_apply, expand, map_sum, Finset.sum_apply]
+      push_cast
+      refine ((Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_card_nsmul _ _ _ fun i _ =>
+        (c2 _ i k).trans (mul_le_mul_of_nonneg_left (short l i) (by positivity)))).trans ?_
+      rw [Finset.card_fin, nsmul_eq_mul]
+      refine (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hr) (by positivity)).trans_eq ?_
+      ring)
+    ((Fintype.card_fin r).trans_le hr)
+  refine ⟨r, fun k => x k, ∑ l, (c u ᵥ* G) l • χ l, fun k => (x k).2, ?_⟩
+  have key : (∑ l, (c u ᵥ* G) l • χ l) • s = (composite_auxiliary_function t).factorial • u := hc <| by
+    rw [linear, vecMul_vecMul, hG, vecMul_smul, vecMul_one, map_nsmul, composite_auxiliary_function]
+  simpa only [hs, Submodule.coe_smul, Submodule.coe_sum, smul_eq_mul, AddSubmonoidClass.coe_nsmul]
+    using congrArg Subtype.val key
+
+end ring_module_structure
+
+end lattice_embedding_norm_bounds

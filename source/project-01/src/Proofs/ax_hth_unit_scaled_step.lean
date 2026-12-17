@@ -1,0 +1,16 @@
+import Proofs.valuation_ball_submultiplicative
+import Proofs.witt_vector_coefficient_bound
+import Proofs.witt_vector_filtration_12
+import Proofs.ring_predicate_closure
+import Proofs.witt_vector_filtration_21
+import Proofs.witt_vector_filtration_9
+import Proofs.witt_vector_coefficient_2
+
+namespace bounded_height_framework_2.witt_vector_valuation_filtration
+
+theorem unit_scaled_ax_hth_step : main_theorem_chain_five := fun span sub lin =>
+  main_implication_chain_witt_vector_valuation_filtration_3_2 span
+    (monomial_bound_implies_final_division span lin (filtration_multiplicativity_implies_witt_expansion_witt_vector_valuation_filtration_3_2 sub) (coefficient_to_monomial_bound_result span sub (base_to_coefficient_bound_implication span sub)))
+    (submodule_theorem_conditional_witt_vector_valuation_filtration_3_3 span sub) (main_result_30 span sub)
+
+end bounded_height_framework_2.witt_vector_valuation_filtration

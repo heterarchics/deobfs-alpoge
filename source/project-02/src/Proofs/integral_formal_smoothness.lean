@@ -1,0 +1,8 @@
+import Proofs.hermite_norm_curve_props
+import Proofs.formally_smooth_stalk_map
+namespace bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties
+
+theorem kaehler_smoothness_stalks : implication_integral_to_extended_scheme_height_properties_2 := fun extended_scheme_structure_instance hint =>
+  kaehler_smoothness_stalks.reduce extended_scheme_structure_instance hint (kaehler_smoothness_stalks.lifted_polynomial hint)
+
+end bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties

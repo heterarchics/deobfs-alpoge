@@ -1,0 +1,13 @@
+module
+public import Proofs.bounded_coeff_subring
+public import Proofs.valuation_subring_residue_2
+public import Proofs.hensel_lemma_lift
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations.Dual
+
+public theorem dual_is_reflexive : dual_prop_o_dual_space_heights_2 :=
+  dual_approximation.opaque_main_result_3 dual_approximation.existence_of_frame_main dual_approximation.dual_hensel_lemma_root_existence
+
+end bounded_height_framework.gaussian_theta_transformations.Dual

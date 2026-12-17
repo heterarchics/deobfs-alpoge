@@ -1,0 +1,33 @@
+import Proofs.growth_structure_lift
+import Proofs.derivation_valuation_jacobian
+import Proofs.valuation_derivation_poly
+import Proofs.valuation_aeval_independence
+import Proofs.valuation_polynomial_transfer
+import Proofs.valuation_subalgebra_integral
+import Proofs.intermediate_field_adjoin_2
+import Proofs.polynomial_height_approximation
+import Proofs.valuation_degree_bounds
+import Proofs.valuation_growth_lift_bounds
+import Proofs.integral_valuation_transfer
+import Proofs.rational_integer_relation_lift
+import Proofs.discriminant_independence
+import Proofs.genericity_wronskian_valuation
+import Proofs.integral_basis_height
+import Proofs.monotonicity_span_properties
+import Proofs.recursive_step_monotonicity
+import Proofs.field_extension_basis
+import Proofs.vandermonde_poly_valuation
+import Proofs.partial_derivative_degree_bounds
+import Proofs.pairwise_height_bounds
+import Proofs.genus_sieve_height_bound
+import Proofs.growth_function_iteration
+
+namespace bounded_height_framework.height_bound_conjectures_2.reduction_axioms
+
+theorem seq_elem : conjunction_bundle_main_implication_framework :=
+  ⟨derivation_valuation_subring, secondary_implication_holds_lift_preservation_main_theorems, main_theorem_26, downstream_implication_main, main_result_91, integral_power_final_consequence,
+    approximation_height_integral, degree_bound_valuation_aeval, lift_preserves_good_growth_lift_preservation_main_theorems_3, integral_valuation_transfer, smooth_cutoff_inverse, discriminant_independence, main_genericity_theorem,
+    integral_basis_height_monotone, main_theorem_2, order_prop_nine, basis_data_field_extension, lift_preserves_good_growth_bound, opaque_prop_chain_3_instance,
+    pairwise_diff_height_bounds, monotone_exponent_sieve, growth_function_iteration_bounds⟩
+
+end bounded_height_framework.height_bound_conjectures_2.reduction_axioms

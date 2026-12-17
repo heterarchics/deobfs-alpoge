@@ -1,0 +1,71 @@
+module
+
+public import Proofs.mass_approximation_construction
+
+@[expose] public section
+
+open Filter Topology Asymptotics MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+
+namespace entropy_decomposition_determinant.measure_minkowski_constructions
+open normed_smul_metric_space
+
+variable {A : adelic_structure} {q l₁ l₂ ρ : ℕ} {l : ℝ≥0}
+variable (A) in
+abbrev amf_construction (l : ℝ≥0) (q l₁ l₂ ρ : ℕ) (v : Fin 3) : A.M.F := frobenius_power_apply ρ (shifted_value A.toadmissible_structure_entropy_decomposition_determinant l q l₁ l₂ v)
+
+theorem dist_bound_two_plus_log (hq : 2 ≤ q) (h : l₁ ≠ l₂) (hρ : 0 < ρ) (v : Fin 3) :
+    dist (amf_construction A l q l₁ l₂ ρ v) (shifted_value A.toadmissible_structure_entropy_decomposition_determinant l q l₁ l₂ v) ≤ 2 + 2 * (l ^ 2 * Real.log q) / ρ :=
+  approximation_distance_bound_measure_minkowski_constructions _ hq h hρ v
+
+theorem squared_dist_bound {d : entropy_structure A} {C : ℝ} (hA : d.good_curve_structure C) (hq : 3 ≤ q) (ho : Odd q) (h : l₁ ≠ l₂)
+    (hρ : 0 < ρ) {δ : ℝ} (hδ : 2 + 2 * (l ^ 2 * Real.log q) / ρ ≤ δ) :
+    dist (mass_construction A (amf_construction A l q l₁ l₂ ρ)) (combined_index_element A.toadmissible_structure_entropy_decomposition_determinant l q l₁ l₂) ^ 2 ≤
+      12 * δ * √(9 / 2 * (l ^ 2 * Real.log q)) + 9 * δ ^ 2 := by
+  obtain ⟨hs, ratio_le_sum_cross⟩ := norm_and_inner_product_identities A.toadmissible_structure_entropy_decomposition_determinant l (by omega : 2 ≤ q) h
+  set u := combined_index_element A.toadmissible_structure_entropy_decomposition_determinant l q l₁ l₂
+  have up : normed_smul_metric_space.hermitian_norm (mass_construction A (amf_construction A l q l₁ l₂ ρ)) ≤ normed_smul_metric_space.hermitian_norm u + 3 * δ := by
+    have := mass_norm_upper_bound_measure_minkowski_constructions_2 hA l hq ho h hρ
+    rw [← hs, Real.sqrt_sq (sup_det_nonneg u)] at this
+    exact this.trans (by linarith)
+  have one : ∀ v, 3 / 2 * (l ^ 2 * Real.log q) - normed_smul_metric_space.hermitian_norm u * δ ≤ normed_smul_metric_space.inner_product_def (amf_construction A l q l₁ l₂ ρ v) u := fun v => by
+    have h₁ := bregman_one_sided_lipschitz u (shifted_value A.toadmissible_structure_entropy_decomposition_determinant l q l₁ l₂ v) (amf_construction A l q l₁ l₂ ρ v)
+    have h₂ := mul_le_mul_of_nonneg_left ((dist_bound_two_plus_log (A := A) (l := l) (by omega : 2 ≤ q) h hρ v).trans hδ) (sup_det_nonneg u)
+    rw [normed_smul_metric_space.dist_symm_normed_cone_structure u, normed_smul_metric_space.dist_symm_normed_cone_structure u, (ratio_le_sum_cross v).2, dist_comm] at h₁
+    linarith
+  have low := sum_le_measure_minkowski_constructions (f := amf_construction A l q l₁ l₂ ρ) (fun v => exists_rho_for_element ρ _) u
+  rw [Fin.sum_univ_three] at low
+  rw [← hs, Real.sqrt_sq (sup_det_nonneg u), dist_sq_formula_geodesic_square_embedding]
+  have := pow_le_pow_left₀ (sup_det_nonneg _) up 2
+  nlinarith [one 0, one 1, one 2]
+
+theorem dist_sum_approximation_bound (P : Nat.Primes) {y f f' : Fin 3 → A.M.F} {u : A.M.F} {w : Fin 3 → (A.res P).M.F} {δ : ℝ}
+    (add : mass_construction A (fun v => y v ⊞₂ f v) = mass_construction A y ⊞₂ mass_construction A f) (hδ : ∀ v, dist (f v) (f' v) ≤ δ)
+    (h₁ : ∀ v, dist (A.fiber_map_x P (y v ⊞₂ f v)) (A.fiber_map_x P (y v) ⊞₂ A.fiber_map_x P (f v)) ≤ 1)
+    (h₂ : dist (A.fiber_map_x P (mass_construction A fun v => y v ⊞₂ f v)) (reduction_mod_p_construction A P fun v => A.fiber_map_x P (y v ⊞₂ f v)) ≤ 1)
+    (h₃ : dist (A.fiber_map_x P (mass_construction A y ⊞₂ mass_construction A f)) (A.fiber_map_x P (mass_construction A y) ⊞₂ A.fiber_map_x P (mass_construction A f)) ≤ 1)
+    (h₄ : dist (A.fiber_map_x P (mass_construction A y)) (reduction_mod_p_construction A P fun v => A.fiber_map_x P (y v)) ≤ 1) :
+    dist (reduction_mod_p_construction A P fun v => w v ⊞₂ A.fiber_map_x P (f' v)) (reduction_mod_p_construction A P w ⊞₂ A.fiber_map_x P u) ≤
+      2 * ∑ v, dist (A.fiber_map_x P (y v)) (w v) + (6 + 3 * δ + dist (mass_construction A f) u) := by
+  have red : ∀ x x', dist (A.fiber_map_x P x) (A.fiber_map_x P x') ≤ dist x x' := fun x x' => by
+    simpa using (adelic_structure.map_is_lipschitz_one_lattice_configuration_box_element P).dist_le_mul x x'
+  have realized_L_lipschitz : ∀ z z', dist (reduction_mod_p_construction A P z) (reduction_mod_p_construction A P z') ≤ ∑ v, dist (z v) (z' v) := fun z z' =>
+    (dist_and_weight_bound (A.res P).mass P injective_of_embedding z z' _).1
+  have approximation_step_frobenius_approximation_convergence : ∀ v, dist (A.fiber_map_x P (y v ⊞₂ f v)) (w v ⊞₂ A.fiber_map_x P (f' v)) ≤
+      dist (A.fiber_map_x P (y v)) (w v) + (1 + δ) := fun v => by
+    have := dist_triangle (A.fiber_map_x P (y v ⊞₂ f v)) (A.fiber_map_x P (y v) ⊞₂ A.fiber_map_x P (f v)) (w v ⊞₂ A.fiber_map_x P (f' v))
+    linarith [shift_isometry (A.fiber_map_x P (y v)) (A.fiber_map_x P (f v)) (w v) (A.fiber_map_x P (f' v)), red (f v) (f' v), hδ v, h₁ v]
+  have s₁ := realized_L_lipschitz (fun v => A.fiber_map_x P (y v ⊞₂ f v)) fun v => w v ⊞₂ A.fiber_map_x P (f' v)
+  have s₂ := realized_L_lipschitz (fun v => A.fiber_map_x P (y v)) w
+  have s₃ := shift_isometry (A.fiber_map_x P (mass_construction A y)) (A.fiber_map_x P (mass_construction A f)) (reduction_mod_p_construction A P w) (A.fiber_map_x P u)
+  have s₄ := dist_triangle (A.fiber_map_x P (mass_construction A y)) (reduction_mod_p_construction A P fun v => A.fiber_map_x P (y v)) (reduction_mod_p_construction A P w)
+  have s₅ := dist_triangle4 (reduction_mod_p_construction A P fun v => w v ⊞₂ A.fiber_map_x P (f' v)) (A.fiber_map_x P (mass_construction A y ⊞₂ mass_construction A f))
+    (A.fiber_map_x P (mass_construction A y) ⊞₂ A.fiber_map_x P (mass_construction A f)) (reduction_mod_p_construction A P w ⊞₂ A.fiber_map_x P u)
+  have s₆ := dist_triangle_left (reduction_mod_p_construction A P fun v => w v ⊞₂ A.fiber_map_x P (f' v)) (A.fiber_map_x P (mass_construction A y ⊞₂ mass_construction A f))
+    (reduction_mod_p_construction A P fun v => A.fiber_map_x P (y v ⊞₂ f v))
+  rw [add, dist_comm] at h₂
+  rw [Fin.sum_univ_three] at s₁ s₂ ⊢
+  linarith [approximation_step_frobenius_approximation_convergence 0, approximation_step_frobenius_approximation_convergence 1, approximation_step_frobenius_approximation_convergence 2, red (mass_construction A f) u]
+
+end entropy_decomposition_determinant.measure_minkowski_constructions

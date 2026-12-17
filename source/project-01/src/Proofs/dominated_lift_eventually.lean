@@ -1,0 +1,27 @@
+import Proofs.iterated_map_growth
+import Proofs.witt_vector_approximation_10
+import Proofs.witt_vector_frobenius_8
+import Proofs.witt_vector_adjoin_root
+import Proofs.weight_filtration_witt_vectors
+import Proofs.growth_function_bounds_5
+import Proofs.witt_vector_monomial_evaluation
+import Proofs.weight_set_properties
+import Proofs.poly_coeff_sum_bounds_3
+import Proofs.growth_height_jacobian
+
+namespace bounded_height_framework_2.V.four_distinct_indices
+open bounded_height_framework_2.V.primcodable_structure bounded_height_framework_2.V.primcodable_structure.matrix_word_data
+
+theorem eventually_dominated_under_hypotheses (f_is_additive : growth_hierarchy_axioms_number_field_approximation_and_witt_vectors) (function_growth_bounds : iterate_bound_on_shifted_value) (recursive_finset : hypothesis_bundle_number_field_approximation_and_witt_vectors)
+    (h_main_implication_10 : main_conjecture_implication) (wide : step_base_to_main) (seq_elem : step_algebra_to_rational) (polynomial_bound_implies_main : step_rational_variant)
+    (bounded_degree_polynomial_representation_height_integrality_etal : step_input_to_final) (root : step_teichmuller_lift) (trace : graph_property_transfer_first_to_second_number_field_approximation_and_witt_vectors_3)
+    (bounded_coefficient_condition : graph_property_transfer_second_to_third_number_field_approximation_and_witt_vectors_3) (cover : graph_property_chain_with_triviality) (lift_implies_growth_bound : hypotheses_bundle_implies_property)
+    (bound_with_fin_indices : adelic_transcendence_setup.multi_type_ramsey_bound extended_hypotheses_spectral_sl2_analytic_3 (power_of_two_bounds_2.base_5ary_function power_of_two_bounds_2.exponential_growth_bound_power_of_two_bounds)) (pass : oracle_property combined_degree_bound_bounded_height_framework)
+    (clear : graded_valuation_witt_vectors.evaluation_extension_property_graded_valuation_witt_vectors) (elim : weighted_degree_support.NullstellensatzCertificate) (lifts : transfer_of_height_bound)
+    (sizes : height_bound_assembly.height_bound_by_places_height_bound_assembly_2) (a : ℕ) : lift_chain_structure (step_three a 7) (prop_height_bound_statement a) :=
+  main_covering_result ⟨f_is_additive, function_growth_bounds, recursive_finset, h_main_implication_10, wide, seq_elem, polynomial_bound_implies_main, bounded_degree_polynomial_representation_height_integrality_etal, root, trace, bounded_coefficient_condition,
+    cover, lift_implies_growth_bound, main_result_witt_vector_decomposition_implication, witt_vector_vanishing_transfer_number_field_approximation_and_witt_vectors_3, witt_vector_field_separation_implication, witt_vector_bounded_degree_from_separation_and_transfer,
+    main_result_125, main_result_number_field_approximation_and_witt_vectors_3, main_result_from_witt_vector_properties, witt_vector_rational_construction_vanishing, height_bound_implication_public⟩
+    bound_with_fin_indices pass clear elim lifts sizes a
+
+end bounded_height_framework_2.V.four_distinct_indices

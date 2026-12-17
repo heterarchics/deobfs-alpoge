@@ -1,0 +1,110 @@
+import Proofs.cocycle_weight_instances
+import Proofs.covering_lift_braid
+import Proofs.permutation_automorphism
+import Proofs.poly_roots_factorization
+import Proofs.polynomial_root_factorization_2
+import Proofs.monodromy_real_axis
+import Proofs.monodromy_root_factorization
+import Proofs.root_magnitude_bound
+import Proofs.periodic_function_factorization
+import Proofs.root_continuation_monodromy_3
+import Proofs.root_covering_map
+import Proofs.root_continuity_separability
+import Proofs.root_continuation_monodromy_2
+import Proofs.frame_winding_number
+import Proofs.implicit_root_continuation
+import Proofs.interp_poly_scale_roots_2
+import Proofs.monodromy_covering_lift
+import Proofs.pullback_covering_space
+import Proofs.perm_finset_prod_lemma
+import Proofs.interval_root_continuation
+import Proofs.vandermonde_moment_bounds
+import Proofs.separated_prop_chain
+import Proofs.edge_cover_monotonicity
+import Proofs.punctured_disk_covering_lift
+import Proofs.monodromy_covering_lifts
+import Proofs.homotopy_endpoint_continuity
+import Proofs.root_continuation_topology
+import Proofs.analytic_polynomial_family
+import Proofs.interp_poly_scale_roots
+import Proofs.continuous_root_selection
+import Proofs.separable_root_partition
+import Proofs.order_hom_continuity
+import Proofs.local_constancy_gen_action
+import Proofs.adjacency_cocycle_clopen
+import Proofs.exponential_approximation
+import Proofs.pairwise_filter_split_2
+import Proofs.interval_column_assign
+import Proofs.root_proximity_gap
+import Proofs.root_continuity_factorization
+import Proofs.cocycle_column_fiber
+import Proofs.edge_coloring_compatibility
+import Proofs.composite_properties_imply_q
+import Proofs.poly_factorization_open
+import Proofs.circle_map_periodicity
+import Proofs.circle_map_continuity
+import Proofs.monodromy_chain_implications
+import Proofs.covering_space_section
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.valid_partition_main_estimates_and_descent
+
+theorem seq_elem : valuation_subring_axioms where
+  implies_analytic_separable := main_module_cond_a_implies_b
+  composite_implies_scalar := cond_a_implies_c
+  unique_limit_constancy := cond_a_implies_d_result
+  composite_frame_existence := cond_a_b_d_implies_e
+  continuity_partition := composite_conditions_imply_continuity
+  cond_implies_h := cond_a_f_d_g_implies_h_result
+  h_cond_a_f_g_h_implies_i := composite_algebraic_properties_implies_local_trivialization
+  cond_a_implies_j_2 := cond_a_implies_exponential_approximation
+  cond_a_implies_root_cont := cond_a_implies_k_root_continuity_and_factorization_3
+  cond_a_implies_l_2 := main_theorem_cond_a_implies_l
+  cond_implies_m := main_result_153
+  cond_a_d_implies := main_theorem_root_continuity_and_factorization
+  cond_a_f_implies_o := composite_algebraic_column_fiber_equality
+  cond_a_implies_p := composite_properties_implies_column_compatibility
+  cond_implies_q := composite_properties_imply_q
+  cond_a_implies_r := main_result_cond_a_q_implies_r
+  root_continuity_prop_2 := prop_a_holds_root_continuity_and_factorization
+  quotient_cross_derivative := nine_step_implication_chain_b
+  root_continuity_prop := chain_of_seven_implications_main
+  instance_root_continuity_and_factorization_4 := opaque_prop_chain_d
+
+theorem forall_transfer : composite_algebraic_properties_structure := by
+  have valuation_subring_conditions_hold := cocycle_weight_difference.valuation_subring_conditions_hold
+  have covering_map_from_cocycle_2 := Order.seq_elem.covering_map_from_cocycle_2
+  have transvection_ext := Order.seq_elem.transvection_ext
+  have induction_on_perms := Order.seq_elem.induction_on_perms
+  have monodromy_axiom := root_continuation_monodromy.main_conclusion_braid_group_monodromy covering_map_from_cocycle_2
+  have namespace_composition_height_approximation_main := root_continuation_monodromy.permutation_main_implication transvection_ext induction_on_perms
+  have root_continuity_axiom_2 := root_continuation_monodromy.root_continuity_axiom_result
+  have braid_data_exists_2 := root_continuation_monodromy.main_result_prop_3 namespace_composition_height_approximation_main root_continuity_axiom_2
+  have std_index_map := root_continuation_monodromy.opaque_monodromy_result
+  have monodromy_factorization := root_continuation_monodromy.main_result_monodromy_column_factorization
+  have puiseux_root_resolution_theorem := root_continuation_monodromy.main_result_169 root_continuity_axiom_2
+  have nested := root_continuation_monodromy.implication_prop_5_holds monodromy_axiom root_continuity_axiom_2 std_index_map monodromy_factorization
+  have infinity := root_continuation_monodromy.root_continuity_implies_root_bijection root_continuity_axiom_2
+  have gram_fibre_conditions := root_continuation_monodromy.root_continuity_bijection_implies_covering_analyticity root_continuity_axiom_2 infinity
+  have exists_derivation_unit := root_continuation_monodromy.main_result_root_continuation_monodromy_3 infinity gram_fibre_conditions
+  have mobius_height := root_continuation_monodromy.main_result_33 gram_fibre_conditions
+  have implies_winding_connectivity := root_continuation_monodromy.frame_winding_number_implication gram_fibre_conditions mobius_height
+  have h_covering_implies_periodic := root_continuation_monodromy.main_result_249 gram_fibre_conditions mobius_height
+  have scale_power_two := root_continuation_monodromy.main_result_34 root_continuity_axiom_2
+  have monodromy_axioms_2 := root_continuation_monodromy.monodromy_lift_axioms
+  have induced_covering := root_continuation_monodromy.induced_covering_space_exists
+  have ramification_existence_2 := root_continuation_monodromy.main_result_root_continuation_monodromy_2 valuation_subring_conditions_hold gram_fibre_conditions mobius_height implies_winding_connectivity
+  have h_prop_e := root_continuation_monodromy.main_result_via_prop_e valuation_subring_conditions_hold root_continuity_axiom_2 gram_fibre_conditions mobius_height implies_winding_connectivity
+  have trivial_index_instantiation := root_continuation_monodromy.vandermonde_section_prop_g_alias gram_fibre_conditions
+  have separated := root_continuation_monodromy.separated_prop_chain_holds valuation_subring_conditions_hold root_continuity_axiom_2 gram_fibre_conditions mobius_height implies_winding_connectivity h_covering_implies_periodic trivial_index_instantiation
+  have h_filtration_member := root_continuation_monodromy.prop_h_implication_chain_root_continuation_monodromy_2 valuation_subring_conditions_hold h_prop_e separated
+  have local_lift_punctured_disk_2 := step_finite_decomposition.punctured_disk_lifts_to_covering_space
+  have continuous_lift_convex := step_finite_decomposition.main_result_79 covering_map_from_cocycle_2 local_lift_punctured_disk_2
+  have homotopy_endpoint_cont := step_finite_decomposition.homotopy_endpoint_continuity_main
+  exact ⟨valuation_subring_conditions_hold, covering_map_from_cocycle_2, monodromy_axiom, root_continuity_axiom_2, braid_data_exists_2, std_index_map, monodromy_factorization, puiseux_root_resolution_theorem, nested, gram_fibre_conditions,
+    exists_derivation_unit, mobius_height, scale_power_two, monodromy_axioms_2, induced_covering, ramification_existence_2, h_prop_e, h_filtration_member, continuous_lift_convex, homotopy_endpoint_cont⟩
+
+theorem box_twist_len_implies_fiber_count_bound (f_is_additive : entropy_admissibility) : fiber_count_bound_height_bound_conjectures_3 := root_continuation_monodromy.main_result_219 f_is_additive forall_transfer.gram_fibre_conditions
+
+theorem instance_root_continuity_and_factorization_4 : main_resolution_theorem_statement := seq_elem.top forall_transfer cocycle_weight_difference.type_instance_cocycle_weight_difference_3
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.valid_partition_main_estimates_and_descent

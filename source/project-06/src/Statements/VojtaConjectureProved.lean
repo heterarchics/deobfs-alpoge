@@ -1,0 +1,5 @@
+import Statements.VojtaConjectureDefinitions
+import Proofs.transcendence_height_bounds_2
+
+theorem main_gen_properties_2.main_gen_properties : VojtaConjecture.Statement :=
+  variety_bridge_conversions.iff.mpr ⟨bounded_height_framework.transcendence_height_bound_framework.specific_growth_condition_holds, bounded_height_framework.transcendence_height_bound_framework.uniform_bounded_height_approximation_transcendence_height_bound_framework_2⟩

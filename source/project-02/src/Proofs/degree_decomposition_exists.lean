@@ -1,0 +1,9 @@
+import Proofs.log_factorial_degree_bound
+
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski
+
+theorem degree_decomposition_exists_as_main_result : degree_decomposition_exists_algebraic_number_theory_minkowski_2 := fun _A d _F _ _ _ω e _B he power_2 =>
+  ⟨number_field_moment_matrix.admissible_family_scaled power_2.tocompatible_basis_structure e d he, number_field_moment_matrix.degree_bound_preservation_under_admissible_scaling d power_2 he⟩
+
+end bounded_height_framework.algebraic_number_theory_minkowski

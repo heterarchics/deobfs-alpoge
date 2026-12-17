@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.deg_lex_monomial_order
+import Proofs.derivation_polynomial_eval
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.M
+
+theorem matrix_prop_instance : elliptic_torsion_conjecture.M.valuation_integral_closure_convergence := elliptic_torsion_conjecture.M.main_result_matrix_derivation_solution elliptic_torsion_conjecture.E.rational_linear_dependence_instance
+
+end elliptic_torsion_conjecture.M

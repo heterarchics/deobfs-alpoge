@@ -1,0 +1,263 @@
+import Mathlib
+import Proofs.sl3_derivation_taylor_series
+import Proofs.valuation_residue_map
+import Proofs.derivation_extension_norms
+import Proofs.valuation_integral_closure_4
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.M.valuation_subring_residue
+
+open Polynomial IntermediateField
+
+theorem transcendental_via_nonzero_derivation {sum_lo_sq_times K : Type*} [Field sum_lo_sq_times] [CharZero sum_lo_sq_times] [Field K] [Algebra sum_lo_sq_times K]
+    (exponent_phase : Derivation sum_lo_sq_times K K) {x : K} (hx : exponent_phase x ≠ 0) : Transcendental sum_lo_sq_times x := by
+  intro halg
+  have hint : IsIntegral sum_lo_sq_times x := halg.isIntegral
+  have hsep : (minpoly sum_lo_sq_times x).Separable := (minpoly.irreducible hint).separable
+  have h := exponent_phase.map_aeval (minpoly sum_lo_sq_times x) x
+  rw [minpoly.aeval, map_zero] at h
+  exact hx ((smul_eq_zero.1 h.symm).resolve_left
+    (hsep.aeval_derivative_ne_zero (minpoly.aeval sum_lo_sq_times x)))
+
+theorem transcendental_finite_dim_transfer {sum_lo_sq_times K : Type} [Field sum_lo_sq_times] [Field K] [Algebra sum_lo_sq_times K] {s x : K}
+    (hs : Transcendental sum_lo_sq_times s) (hK : FiniteDimensional sum_lo_sq_times⟮s⟯ K) (hx : Transcendental sum_lo_sq_times x) :
+    FiniteDimensional sum_lo_sq_times⟮x⟯ K := by
+  have hbs : IsTranscendenceBasis sum_lo_sq_times (fun _ : Unit => s) := by
+    rw [(algebraicIndependent_unique_type_iff.2 hs).isTranscendenceBasis_iff_isAlgebraic,
+      Set.range_const]
+    open IntermediateField.algebraAdjoinAdjoin in
+    exact Algebra.IsAlgebraic.trans (R := Algebra.adjoin sum_lo_sq_times {s}) (S := sum_lo_sq_times⟮s⟯) (A := K)
+  have hbx : IsTranscendenceBasis sum_lo_sq_times (fun _ : Unit => x) :=
+    (algebraicIndependent_unique_type_iff.2 hx).isTranscendenceBasis_of_trdeg_le_of_finite
+      (by rw [← hbs.cardinalMk_eq_trdeg])
+  have halg := hbx.isAlgebraic_field
+  rw [Set.range_const] at halg
+  have h_sym_in_implies : IsIntegral sum_lo_sq_times⟮x⟯ s := (halg.isAlgebraic s).isIntegral
+  set E := IntermediateField.adjoin sum_lo_sq_times⟮x⟯ {s}
+  have h1 : FiniteDimensional sum_lo_sq_times⟮x⟯ E := IntermediateField.adjoin.finiteDimensional h_sym_in_implies
+  have hle : sum_lo_sq_times⟮s⟯ ≤ E.restrictScalars sum_lo_sq_times :=
+    IntermediateField.adjoin_simple_le_iff.2 (IntermediateField.mem_adjoin_simple_self _ s)
+  let _ := (IntermediateField.inclusion hle).toAlgebra
+  have : IsScalarTower sum_lo_sq_times⟮s⟯ (E.restrictScalars sum_lo_sq_times) K := .of_algebraMap_eq' rfl
+  have h2 : FiniteDimensional (E.restrictScalars sum_lo_sq_times) K :=
+    Module.Finite.of_restrictScalars_finite sum_lo_sq_times⟮s⟯ _ K
+  have h3 : FiniteDimensional E K := h2
+  exact Module.Finite.trans E K
+
+theorem transcendental_power_inverse_poly_vanishing {sum_lo_sq_times K : Type*} [Field sum_lo_sq_times] [Field K] [Algebra sum_lo_sq_times K] {l : K}
+    (hl : Transcendental sum_lo_sq_times l) (h_last_bound_2 : l ≠ 0) {n : ℕ} (hn : 0 < n) (p q : sum_lo_sq_times[X])
+    (h : l ^ n * aeval l p = aeval l⁻¹ q) : p = 0 := by
+  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero h_last_bound_2)
+  set d := q.natDegree
+  have hr := eval₂_reflect_mul_pow (algebraMap sum_lo_sq_times K) l⁻¹ d q le_rfl
+  rw [invOf_eq_inv, inv_inv] at hr
+  have key : aeval l (X ^ (n + d) * p) = aeval l (q.reflect d) := by
+    have hr' : eval₂ (algebraMap sum_lo_sq_times K) l (q.reflect d) = l ^ d * aeval l⁻¹ q := by
+      rw [aeval_def, ← hr, inv_pow]; field_simp
+    rw [map_mul, map_pow, aeval_X, aeval_def (R := sum_lo_sq_times) l (q.reflect d), hr', ← h]
+    ring
+  have hinj := (transcendental_iff_injective.1 hl) key
+  by_contra hp
+  have h1 := congrArg natDegree hinj
+  rw [natDegree_X_pow_mul (n + d) hp] at h1
+  have h2 : (q.reflect d).natDegree ≤ d := by
+    have := natDegree_reflect_le (N := d) (p := q); simpa [d] using this
+  omega
+
+end elliptic_torsion_conjecture.M.valuation_subring_residue
+
+namespace elliptic_torsion_conjecture.M.valuation_subring_residue
+
+open Polynomial IntermediateField
+
+section Conv
+
+variable {K : Type*} [Field K]
+
+noncomputable def valuation_to_add_valuation (w : Valuation K (WithZero (Multiplicative ℤ))) (z : K) : WithTop ℤ :=
+  if w z = 0 then ⊤ else ((-(WithZero.log (w z)) : ℤ) : WithTop ℤ)
+
+theorem add_valuation_anti_monotone (w : Valuation K (WithZero (Multiplicative ℤ))) {a b : K} (h : w a ≤ w b) : valuation_to_add_valuation w b ≤ valuation_to_add_valuation w a := by
+  unfold valuation_to_add_valuation
+  by_cases ha : w a = 0
+  · simp [ha]
+  · have hb : w b ≠ 0 := fun hb => ha (le_antisymm (hb ▸ h) zero_le)
+    simp only [ha, hb, if_false, WithTop.coe_le_coe, neg_le_neg_iff]
+    exact (WithZero.log_le_log ha hb).2 h
+
+noncomputable def of_multiplicative_to_add_valuation (w : Valuation K (WithZero (Multiplicative ℤ))) : AddValuation K (WithTop ℤ) :=
+  AddValuation.of (valuation_to_add_valuation w) (by simp [valuation_to_add_valuation]) (by simp [valuation_to_add_valuation])
+    (fun x y => by
+      rcases le_total (w x) (w y) with h | h
+      · exact le_trans (min_le_right _ _)
+          (add_valuation_anti_monotone w (le_trans (w.map_add x y) (max_le h le_rfl)))
+      · exact le_trans (min_le_left _ _)
+          (add_valuation_anti_monotone w (le_trans (w.map_add x y) (max_le le_rfl h))))
+    (fun x y => by
+      unfold valuation_to_add_valuation
+      by_cases hx : w x = 0
+      · simp [hx]
+      by_cases hy : w y = 0
+      · simp [hy]
+      simp only [map_mul, mul_eq_zero, hx, hy, or_self, if_false]
+      rw [WithZero.log_mul hx hy, neg_add, WithTop.coe_add])
+
+theorem add_valuation_coercion_eq (w : Valuation K (WithZero (Multiplicative ℤ))) (z : K) : of_multiplicative_to_add_valuation w z = valuation_to_add_valuation w z := rfl
+
+theorem add_valuation_nonneg_iff_le_one (w : Valuation K (WithZero (Multiplicative ℤ))) (z : K) : 0 ≤ of_multiplicative_to_add_valuation w z ↔ w z ≤ 1 := by
+  rw [add_valuation_coercion_eq]; unfold valuation_to_add_valuation
+  by_cases hz : w z = 0
+  · simp [hz]
+  · rw [if_neg hz, WithTop.coe_nonneg, ← WithZero.exp_zero, ← WithZero.log_le_iff_le_exp hz]
+    omega
+
+end Conv
+
+open scoped IntermediateField.algebraAdjoinAdjoin in
+open IsDedekindDomain in
+theorem norm_is_polynomial_in_transcendental {sum_lo_sq_times K : Type} [Field sum_lo_sq_times] [CharZero sum_lo_sq_times] [Field K] [Algebra sum_lo_sq_times K] {s : K}
+    (hK : FiniteDimensional sum_lo_sq_times⟮s⟯ K) {y : K}
+    (hy : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), elliptic_torsion_conjecture.G.valuation_admissibility_height_bounds_and_derivations (κ := sum_lo_sq_times) s v π →
+      0 ≤ v y) :
+    ∃ p : sum_lo_sq_times[X], ((Algebra.norm sum_lo_sq_times⟮s⟯ y : sum_lo_sq_times⟮s⟯) : K) = aeval s p := by
+  classical
+  let A := Algebra.adjoin sum_lo_sq_times {s}
+  have hsurj : Function.Surjective
+      (aeval (⟨s, Algebra.self_mem_adjoin_singleton sum_lo_sq_times s⟩ : A) : sum_lo_sq_times[X] →ₐ[sum_lo_sq_times] A) := by
+    rintro ⟨a, ha⟩
+    have ha' : a ∈ Algebra.adjoin sum_lo_sq_times {s} := ha
+    rw [Algebra.adjoin_singleton_eq_range_aeval] at ha'
+    obtain ⟨p, rfl⟩ := ha'
+    exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩
+  have h_trivial : True := by
+    trivial
+  haveI : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
+  haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap sum_lo_sq_times K).injective
+  haveI : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A sum_lo_sq_times⟮s⟯ K
+  haveI : IsFractionRing (integralClosure A K) K :=
+    integralClosure.isFractionRing_of_finite_extension sum_lo_sq_times⟮s⟯ K
+  have h_single_le_sum : ∀ (P : HeightOneSpectrum (integralClosure A K)) (a : A),
+      P.valuation K (a : K) ≤ 1 := fun P a =>
+    P.valuation_le_one (K := K) (⟨(a : K), isIntegral_algebraMap (R := A) (x := a)⟩ :
+      integralClosure A K)
+  have hmem : y ∈ (algebraMap (integralClosure A K) K).range := by
+    refine HeightOneSpectrum.mem_integers_of_valuation_le_one (R := integralClosure A K) K y fun P => ?_
+    obtain ⟨π, hπ⟩ := P.valuation_exists_uniformizer K
+    rw [← add_valuation_nonneg_iff_le_one]
+    refine hy (of_multiplicative_to_add_valuation (P.valuation K)) π ⟨fun c hc => ?_, ?_, ?_⟩
+    · have h1 := h_single_le_sum P (algebraMap sum_lo_sq_times A c)
+      have h2 := h_single_le_sum P (algebraMap sum_lo_sq_times A c⁻¹)
+      simp only [Subalgebra.coe_algebraMap] at h1 h2
+      have hm : P.valuation K (algebraMap sum_lo_sq_times K c) * P.valuation K (algebraMap sum_lo_sq_times K c⁻¹) = 1 := by
+        rw [← map_mul, ← map_mul, mul_inv_cancel₀ hc, map_one, map_one]
+      have : P.valuation K (algebraMap sum_lo_sq_times K c) = 1 :=
+        le_antisymm h1 (hm ▸ mul_le_of_le_one_right' h2)
+      rw [add_valuation_coercion_eq, valuation_to_add_valuation, this]; simp
+    · rw [add_valuation_nonneg_iff_le_one]
+      exact h_single_le_sum P ⟨s, Algebra.self_mem_adjoin_singleton sum_lo_sq_times s⟩
+    · rw [add_valuation_coercion_eq, valuation_to_add_valuation, hπ]; simp
+  obtain ⟨r, hr⟩ := hmem
+  have hint : IsIntegral A y := hr ▸ r.2
+  have hn := Algebra.isIntegral_norm sum_lo_sq_times⟮s⟯ hint
+  obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.1 hn
+  have h_adjoin_mem : (a : K) ∈ Algebra.adjoin sum_lo_sq_times {s} := a.2
+  rw [Algebra.adjoin_singleton_eq_range_aeval] at h_adjoin_mem
+  obtain ⟨p, hp⟩ := h_adjoin_mem
+  exact ⟨p, by rw [← ha]; exact hp.symm⟩
+
+end elliptic_torsion_conjecture.M.valuation_subring_residue
+
+namespace elliptic_torsion_conjecture.M.valuation_subring_residue
+
+open Polynomial IntermediateField
+
+theorem add_valuation_div_nonneg {K : Type*} [Field K] {v : AddValuation K (WithTop ℤ)} {a b : K}
+    (ha : v a ≤ 0) (h : 0 ≤ v (a * b)) : 0 ≤ v b :=
+  le_trans h (by rw [AddValuation.map_mul]; exact add_le_of_nonpos_left ha)
+
+theorem round_function_valuation_nonpos {K : Type*} [Field K] (v : AddValuation K (WithTop ℤ)) (x : K) :
+    v (norm_tuple v x 0) ≤ 0 := by
+  unfold norm_tuple; split_ifs with h
+  · exact h.le
+  · simp
+
+theorem conditional_main_result_2x2_matrix (hG : elliptic_torsion_conjecture.G.derivation_valuation_ratio_property) : elliptic_torsion_conjecture.M.int_2x2_matrix := by
+  intro sum_lo_sq_times K _ _ _ _ s exponent_phase l l' h_set_eq_singleton generator_difference h_entropy_bound_9 Ψ hΨ
+  obtain ⟨hs, hfin, hdl, h_last_bound_2, l_ne_one⟩ := h_set_eq_singleton
+  have h_frobenius_2 : FiniteDimensional sum_lo_sq_times⟮s⟯ K := hfin
+  have main_result_with_hypotheses_padic_matrix_lie_algebra : Transcendental sum_lo_sq_times l := transcendental_via_nonzero_derivation exponent_phase hdl
+  have h_gen_diff_nonzero : exponent_phase l⁻¹ ≠ 0 := by
+    rw [Derivation.leibniz_inv, smul_eq_mul]
+    exact mul_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero h_last_bound_2))) hdl
+  have transcendental_derivation := transcendental_via_nonzero_derivation exponent_phase h_gen_diff_nonzero
+  have h_eval_factor : FiniteDimensional sum_lo_sq_times⟮l⟯ K := transcendental_finite_dim_transfer hs h_frobenius_2 main_result_with_hypotheses_padic_matrix_lie_algebra
+  have h_finite_dim_3 : FiniteDimensional sum_lo_sq_times⟮l⁻¹⟯ K := transcendental_finite_dim_transfer hs h_frobenius_2 transcendental_derivation
+  have loc : ∀ t : K, Transcendental sum_lo_sq_times t → FiniteDimensional sum_lo_sq_times⟮t⟯ K →
+      ∀ (v : AddValuation K (WithTop ℤ)) (π : K), elliptic_torsion_conjecture.G.valuation_admissibility_height_bounds_and_derivations (κ := sum_lo_sq_times) t v π →
+        0 ≤ v (norm_tuple v l' 0 * Ψ 0 2 * (norm_tuple v l 2)⁻¹) := by
+    intro t ht weighted_sum_bound_sieve_approximation_implications v π ratio_le_sum_cross
+    obtain ⟨h1, h2⟩ := hG sum_lo_sq_times K t ht weighted_sum_bound_sieve_approximation_implications v π ratio_le_sum_cross (exponent_phase.restrictScalars ℤ)
+      (fun c => by simp [Derivation.coe_restrictScalars])
+      (fun h => hdl (by simpa [Derivation.coe_restrictScalars] using DFunLike.congr_fun h l))
+    simp only [Derivation.coe_restrictScalars] at h1 h2
+    refine valuation_nonneg_of_sylvester_entry ((π / exponent_phase π) • exponent_phase) (v := v) (π := π) ?_ ratio_le_sum_cross.2.2 ?_ ?_ h_last_bound_2 l_ne_one generator_difference h_entropy_bound_9
+      Ψ ?_
+    · simpa using h1
+    · intro g hg; simpa using h2 g hg
+    · intro n hn
+      have := ratio_le_sum_cross.1 (n : sum_lo_sq_times) (Nat.cast_ne_zero.2 hn)
+      simpa using this
+    · ext i j
+      have := congrFun (congrFun hΨ i) j
+      simp only [Matrix.map_apply, Derivation.smul_apply, smul_eq_mul, Matrix.sub_apply,
+        Matrix.smul_apply] at this ⊢
+      rw [this]; ring
+  have hA : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), elliptic_torsion_conjecture.G.valuation_admissibility_height_bounds_and_derivations (κ := sum_lo_sq_times) l v π →
+      0 ≤ v (Ψ 0 2) := by
+    intro v π ratio_le_sum_cross
+    have h := loc l main_result_with_hypotheses_padic_matrix_lie_algebra h_eval_factor v π ratio_le_sum_cross
+    have hl : ¬ v l < 0 := not_lt.2 ratio_le_sum_cross.2.1
+    have e : norm_tuple v l 2 = 1 := by simp [norm_tuple, hl]
+    rw [e, inv_one, mul_one] at h
+    exact add_valuation_div_nonneg (round_function_valuation_nonpos v l') h
+  have hB : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), elliptic_torsion_conjecture.G.valuation_admissibility_height_bounds_and_derivations (κ := sum_lo_sq_times) l⁻¹ v π →
+      0 ≤ v (l * Ψ 0 2) := by
+    intro v π ratio_le_sum_cross
+    have h := loc l⁻¹ transcendental_derivation h_finite_dim_3 v π ratio_le_sum_cross
+    by_cases hl : v l < 0
+    · have e : norm_tuple v l 2 = l⁻¹ := by simp [norm_tuple, hl]
+      rw [e, inv_inv, show norm_tuple v l' 0 * Ψ 0 2 * l = norm_tuple v l' 0 * (l * Ψ 0 2) by ring] at h
+      exact add_valuation_div_nonneg (round_function_valuation_nonpos              v l') h
+    · have e : norm_tuple v l 2 = 1 := by simp [norm_tuple, hl]
+      rw [e, inv_one, mul_one] at h
+      rw [AddValuation.map_mul]
+      exact add_nonneg (not_lt.1 hl)    (add_valuation_div_nonneg (round_function_valuation_nonpos v l') h)
+  obtain ⟨p, hp⟩ := norm_is_polynomial_in_transcendental h_eval_factor hA
+  obtain ⟨q, hq⟩ := norm_is_polynomial_in_transcendental h_finite_dim_3 hB
+  have entropy_inv_eq : sum_lo_sq_times⟮l⁻¹⟯ = sum_lo_sq_times⟮l⟯ := le_antisymm
+    (adjoin_simple_le_iff.2 (inv_mem (mem_adjoin_simple_self sum_lo_sq_times l)))
+    (adjoin_simple_le_iff.2 (by simpa using inv_mem (mem_adjoin_simple_self sum_lo_sq_times l⁻¹)))
+  have h_weighted_summable_3 : ∀ (weighted_summable_submodule zmod_two : IntermediateField sum_lo_sq_times K), weighted_summable_submodule = zmod_two → ∀ z : K,
+      ((Algebra.norm weighted_summable_submodule z : weighted_summable_submodule) : K) = ((Algebra.norm zmod_two z : zmod_two) : K) := by
+    rintro weighted_summable_submodule zmod_two rfl z; rfl
+  rw [h_weighted_summable_3 _ _ entropy_inv_eq] at hq
+  have hmul : ((Algebra.norm sum_lo_sq_times⟮l⟯ (l * Ψ 0 2) : sum_lo_sq_times⟮l⟯) : K) =
+      l ^ Module.finrank sum_lo_sq_times⟮l⟯ K * aeval l p := by
+    rw [show l * Ψ 0 2 = algebraMap sum_lo_sq_times⟮l⟯ K (AdjoinSimple.gen sum_lo_sq_times l) * Ψ 0 2 from rfl, map_mul,
+      Algebra.norm_algebraMap, IntermediateField.coe_mul, IntermediateField.coe_pow,
+      AdjoinSimple.coe_gen, hp]
+  rw [hmul] at hq
+  have hp0 := transcendental_power_inverse_poly_vanishing main_result_with_hypotheses_padic_matrix_lie_algebra h_last_bound_2 Module.finrank_pos p q hq
+  rw [hp0, map_zero] at hp
+  have quadratic_form_real_part_nonnegativity : Algebra.norm sum_lo_sq_times⟮l⟯ (Ψ 0 2) = 0 := by exact_mod_cast hp
+  exact Algebra.norm_eq_zero_iff.1 quadratic_form_real_part_nonnegativity
+
+end elliptic_torsion_conjecture.M.valuation_subring_residue
+
+namespace elliptic_torsion_conjecture.M
+
+theorem main_result_unconditional_matrix_derivation_solution : elliptic_torsion_conjecture.M.int_2x2_matrix := valuation_subring_residue.conditional_main_result_2x2_matrix elliptic_torsion_conjecture.G.derivation_valuation_ratio_property_instance
+
+end elliptic_torsion_conjecture.M

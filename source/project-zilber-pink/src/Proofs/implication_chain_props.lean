@@ -1,0 +1,11 @@
+import Proofs.implication_chain_framework
+import Proofs.weighted_sum_invariant
+
+namespace bounded_height_framework.E.implication_chain_framework.polynomial_function_family.implication_chains_a_b
+open bounded_height_framework.E.implication_chain_framework bounded_height_framework.E.implication_chain_framework.polynomial_function_family.weighted_sum_invariant_bounds
+
+theorem implication_chain_result_implication_chains_a_b_2 : prop_implication_chain_a_implication_chain_framework := fun _ _ _ => difference_bound_for_m_invariant
+
+theorem implication_chain_result_implication_chains_a_b_3 : prop_implication_chain_b_implication_chain_framework := fun _ _ _ hoff => solution_element_property_implies_height_degree_control hoff
+
+end bounded_height_framework.E.implication_chain_framework.polynomial_function_family.implication_chains_a_b

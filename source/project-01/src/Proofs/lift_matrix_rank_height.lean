@@ -1,0 +1,13 @@
+import Proofs.genus_degree_growth_bound
+import Proofs.dual_basis_monomials
+import Proofs.determinant_cramer_identity
+import Proofs.theta_shifted_eval
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data
+
+theorem lift_preserves_matrix_rank_height : tensor_evaluation_height_bounds :=
+  tensor_evaluation_height_bounds.main_theorem_combination_tensor_evaluation_height_bounds (fun g M τ c hτ => (module_assembly_admissible_structure_main_existence g M τ c hτ).1)
+    tensor_evaluation_height_bounds.tensor_nonvanishing_property_result tensor_evaluation_height_bounds.main_result_instance_tensor_evaluation_height_bounds tensor_evaluation_height_bounds.determinant_substitution_identity_tensor_evaluation_height_bounds_2
+
+
+end bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data

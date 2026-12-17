@@ -1,0 +1,195 @@
+import Proofs.tower_exponent_bound_2
+
+namespace bounded_height_framework.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms.main_estimates_and_descent
+
+def implication_chain_to_sieve_bilinear_intersection_axioms_5 : Prop := is_sieve → quadratic_form_bound_sieve_bilinear_intersection_axioms → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → auxiliary_bounds_derived_inequalities
+def implication_chain_to_sieve_bilinear_intersection_axioms_6 : Prop := is_sieve → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → auxiliary_bounds_derived_inequalities → lift_axioms
+def implication_chain_to_sieve_bilinear_intersection_axioms_7 : Prop := is_sieve → transcendence_height_bounds → carry_property → sum_stability_property → auxiliary_bounds_derived_inequalities → growth_sequence_moments
+def hypothesis_chain_main : Prop := is_sieve → height_log_max_one_inequalities → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → injective_reduction_existence → midpoint_distance_bound_sieve_bilinear_intersection_axioms → auxiliary_bounds_derived_inequalities →
+  lattice_weighted_bounds
+def implication_chain_to_sieve_bilinear_intersection_axioms_10 : Prop := is_sieve → quadratic_form_bound_sieve_bilinear_intersection_axioms → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → base_case_nonnegativity → auxiliary_bounds_derived_inequalities → lift_elimination_step
+def implication_chain_to_sieve_bilinear_intersection_axioms_11 : Prop := is_sieve → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → doubling_property → auxiliary_bounds_derived_inequalities → lift_log_shift_step
+def hypothesis_pair_simple : Prop := good_basis_exists → all_fields_have_bounded_basis
+def hypothesis_single : Prop := monomial_ordering_and_counting
+def hypothesis_pair_conditional : Prop := monomial_ordering_and_counting → matrix_transform_preserves_sieve_sum
+def hypothesis_triple_1 : Prop := embedding_exists → monomial_ordering_and_counting → unit_scaling_and_swap_invariance
+def hypothesis_triple_2 : Prop := embedding_exists → monomial_ordering_and_counting → sieve_condition_holds
+def hypothesis_pair_conditional_2_main_estimates_and_descent_3 : Prop := carry_property → sum_type_lift_extension
+def hypothesis_triple_3 : Prop := is_sieve → amalgamation_step → monomial_ordering_and_counting → existence_of_covering_element_main_estimates_and_descent
+def hypothesis_chain_long : Prop := is_sieve → height_log_max_one_inequalities → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → density_prime_property_implications → quadratic_form_bound_sieve_bilinear_intersection_axioms → unit_scaling_and_swap_invariance →
+  existence_of_covering_element_main_estimates_and_descent →
+  prime_selection_with_approximation
+def hypothesis_single_2 : Prop := distance_bound_via_decomposition_main_estimates_and_descent_2
+def hypothesis_chain_very_long : Prop := is_sieve → height_log_max_one_inequalities → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → density_prime_property_implications → quadratic_form_bound_sieve_bilinear_intersection_axioms →
+  midpoint_distance_bound_sieve_bilinear_intersection_axioms → auxiliary_bounds_derived_inequalities → monomial_ordering_and_counting → sieve_condition_holds → existence_of_covering_element_main_estimates_and_descent → prime_selection_with_approximation → distance_bound_via_decomposition_main_estimates_and_descent_2 →
+  shift_by_integer_preserves_lift
+def condition_a : Prop := is_sieve → height_log_max_one_inequalities → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → density_prime_property_implications → quadratic_form_bound_sieve_bilinear_intersection_axioms → auxiliary_bounds_derived_inequalities →
+  monomial_ordering_and_counting → unit_scaling_and_swap_invariance → existence_of_covering_element_main_estimates_and_descent → prime_selection_with_approximation → distance_bound_via_decomposition_main_estimates_and_descent_2 →
+  swap_order_preserves_lift
+def condition_b_main_estimates_and_descent : Prop := is_sieve → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → carry_property → auxiliary_bounds_derived_inequalities → lift_axioms → growth_sequence_moments → monomial_ordering_and_counting → matrix_transform_preserves_sieve_sum →
+  lift_closure_properties
+def condition_c_main_estimates_and_descent : Prop := height_log_max_one_inequalities → lift_axioms → lift_elimination_step → monomial_ordering_and_counting → sum_type_lift_extension → swap_order_preserves_lift → lift_closure_properties → decrease_order_preserves_lift
+def condition_d_main_estimates_and_descent_2 : Prop := lift_axioms → growth_sequence_moments → lattice_weighted_bounds → lift_elimination_step → lift_log_shift_step → single_index_lift_combination
+def condition_e_main_estimates_and_descent : Prop := lift_axioms → single_index_lift_combination → base_case_from_iterated_lift
+def condition_f : Prop := lift_axioms → monomial_ordering_and_counting → sum_type_lift_extension → shift_by_integer_preserves_lift → lift_closure_properties → subset_lift_on_grid
+def condition_g : Prop := subset_lift_on_grid → decrease_order_preserves_lift → lift_closure_properties → full_grid_lift
+def condition_h : Prop := height_log_max_one_inequalities → monomial_ordering_and_counting → sum_type_lift_extension → swap_order_preserves_lift → decrease_order_preserves_lift → full_grid_lift → lift_closure_properties →
+  main_inductive_bound_property_main_estimates_and_descent
+def transcendence_to_key_structure_implication : Prop := transcendence_height_bounds → all_kernels_are_good
+def prop_d_sieve_bilinear_intersection_axioms : Prop := is_sieve → transcendence_height_bounds → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → representability_holds → all_kernels_are_good → all_carry_structures_hold
+def prop_e_sieve_bilinear_intersection_axioms : Prop := all_frame_structures_hold
+def prop_f_sieve_bilinear_intersection_axioms : Prop := is_sieve → embedding_exists → all_carry_structures_hold → all_frame_structures_hold → injective_reindexing_preserves_approximation
+def prop_g_sieve_bilinear_intersection_axioms : Prop := all_carry_structures_hold → all_frame_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms
+def prop_h_sieve_bilinear_intersection_axioms : Prop := carry_property → main_approximation_existence_statement
+def prop_i_sieve_bilinear_intersection_axioms : Prop := is_sieve → quadratic_form_bound_sieve_bilinear_intersection_axioms → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → density_prime_property_implications → all_kernels_are_good → approximation_distance_and_norm_bounds
+def prop_j_sieve_bilinear_intersection_axioms : Prop := approximation_relation_basic_properties
+def prop_k_sieve_bilinear_intersection_axioms : Prop := is_sieve → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → base_case_nonnegativity → all_frame_structures_hold → approximation_with_degree_bound
+def prop_l_group_action_extension : Prop := is_sieve → height_log_max_one_inequalities → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → amalgamation_step → group_action_extension_of_approximation_sieve_bilinear_intersection_axioms
+def prop_m_standard_approximation_step_bound_sieve_bilinear_intersection_axioms : Prop := is_sieve → height_log_max_one_inequalities → all_carry_structures_hold → all_frame_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → group_action_extension_of_approximation_sieve_bilinear_intersection_axioms → separation_implies_approximation_existence
+def prop_n_doubling_approximation_via_group_element : Prop := is_sieve → transcendence_height_bounds → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → sum_stability_property → all_kernels_are_good → doubling_approximation_via_group_element
+def disjoint_partition_structure : Prop := all_kernels_are_good → all_carry_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → doubling_approximation_via_group_element → decomposition_data_entropy_decomposition_determinant
+def prop_p_height_pair_bound : Prop := height_bound_with_logarithmic_terms
+def prop_alias_subvariety_intersection_bound : Prop := bilinear_form_bound_with_group_action
+def prop_alias_filtration_step_properties : Prop := implies_filtration_step_properties
+def implication_a_weight_compatibility : Prop := implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms
+def implication_b : Prop := quadratic_form_bound_sieve_bilinear_intersection_axioms → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms
+def implication_c : Prop := quadratic_form_bound_sieve_bilinear_intersection_axioms → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → main_existence_of_approximation_sieve_bilinear_intersection_axioms
+def implication_d : Prop := implies_filtration_step_properties → approximation_with_degree_bound → injective_reindexing_preserves_approximation → decomposition_data_entropy_decomposition_determinant → implies_nonempty_filtration_data_sieve_bilinear_intersection_axioms
+def implication_e : Prop := is_sieve → transcendence_height_bounds → implies_filtration_step_properties → all_kernels_are_good → separation_implies_approximation_existence → existence_of_good_prime
+def implication_f : Prop := implies_filtration_step_properties → approximation_relation_basic_properties → local_bound_propagation
+def implication_g : Prop := implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_carry_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → approximation_relation_basic_properties → local_bound_propagation → group_action_distance_bound_sieve_bilinear_intersection_axioms_2
+def implication_h_sieve_bilinear_intersection_axioms : Prop := is_sieve → implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms → main_approximation_existence_statement → near_identity_condition_sieve_bilinear_intersection_axioms
+def implication_i : Prop := distance_squared_lower_bounds → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → logarithmic_height_inequality_sieve_bilinear_intersection_axioms
+def implication_j : Prop := group_action_distance_bound_sieve_bilinear_intersection_axioms_2 → logarithmic_height_inequality_sieve_bilinear_intersection_axioms → main_filtration_bound_sieve_bilinear_intersection_axioms
+def implication_k_sieve_bilinear_intersection_axioms : Prop := representability_holds → iterative_bound → all_kernels_are_good → group_action_distance_bound_sieve_bilinear_intersection_axioms_2 → near_identity_condition_sieve_bilinear_intersection_axioms → main_filtration_bound_sieve_bilinear_intersection_axioms → filtration_bound_F
+def implication_l_sieve_bilinear_intersection_axioms : Prop := implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → main_existence_of_approximation_sieve_bilinear_intersection_axioms → injective_reindexing_preserves_approximation → main_approximation_existence_statement → approximation_distance_and_norm_bounds → filtration_bound_composed
+def implication_m_sieve_bilinear_intersection_axioms : Prop := implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms → main_approximation_existence_statement → group_action_distance_bound_sieve_bilinear_intersection_axioms_2 → filtration_scaled_bound
+def implication_n : Prop := implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_carry_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → filtration_weighted_bound_sieve_bilinear_intersection_axioms
+def prop_implication_chain_a_sieve_bilinear_intersection_axioms : Prop := implies_filtration_step_properties → all_carry_structures_hold → all_frame_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → filtration_distance_bound_sieve_bilinear_intersection_axioms
+def prop_implication_chain_b_sieve_bilinear_intersection_axioms : Prop := implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms → main_approximation_existence_statement → filtration_multiplicative_existence_sieve_bilinear_intersection_axioms
+def prop_implication_chain_c_sieve_bilinear_intersection_axioms : Prop := embedding_exists → all_frame_structures_hold → basic_evaluation_property
+def implication_chain_a_sieve_bilinear_intersection_axioms : Prop := representability_holds → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_kernels_are_good → all_carry_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → main_inequality_bound_sieve_bilinear_intersection_axioms
+def implication_chain_b_sieve_bilinear_intersection_axioms : Prop := representability_holds → all_kernels_are_good → all_carry_structures_hold → integer_step_existence_sieve_bilinear_intersection_axioms
+def implication_chain_c_sieve_bilinear_intersection_axioms : Prop := implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → approximation_with_degree_bound → all_carry_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → all_kernels_are_good → integer_step_existence_sieve_bilinear_intersection_axioms → nonempty_solution_set_sieve_bilinear_intersection_axioms
+def implication_chain_d_sieve_bilinear_intersection_axioms : Prop := is_sieve → embedding_exists → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → all_kernels_are_good → approximation_step_property_sieve_bilinear_intersection_axioms
+def implication_chain_e_sieve_bilinear_intersection_axioms : Prop := is_sieve → lattice_operations_closure
+def implication_chain_f_sieve_bilinear_intersection_axioms : Prop := is_sieve → implies_filtration_step_properties → main_approximation_existence_statement → lattice_operations_closure → finite_evaluation_and_pair_bound
+def implication_chain_g_sieve_bilinear_intersection_axioms : Prop := all_carry_structures_hold → all_frame_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms → approximation_step_property_sieve_bilinear_intersection_axioms → lattice_operations_closure → witness_construction_property_sieve_bilinear_intersection_axioms
+def implication_chain_h_sieve_bilinear_intersection_axioms : Prop := is_sieve → basic_evaluation_property → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → evaluated_witness_bound
+def implication_chain_l_sieve_bilinear_intersection_axioms : Prop := representability_holds → all_kernels_are_good → all_carry_structures_hold → evaluated_witness_bound → height_bound_with_logarithmic_terms → vanishing_coefficient_bound
+def implication_chain_m_sieve_bilinear_intersection_axioms : Prop := quadratic_form_bound_sieve_bilinear_intersection_axioms → implies_filtration_step_properties → all_carry_structures_hold → all_frame_structures_hold → main_approximation_existence_statement → approximation_distance_and_norm_bounds → step_approximation_property_sieve_bilinear_intersection_axioms
+def implication_chain_n_sieve_bilinear_intersection_axioms : Prop := representability_holds → all_kernels_are_good → all_frame_structures_hold → evaluated_witness_bound → evaluation_bound_holds
+def implication_chain_o_sieve_bilinear_intersection_axioms : Prop := all_frame_structures_hold → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → evaluation_lower_bound_holds
+def implication_chain_p_main_implication_chain_2 : Prop := height_log_max_one_inequalities → all_kernels_are_good → all_carry_structures_hold → all_frame_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms → group_action_extension_of_approximation_sieve_bilinear_intersection_axioms → main_inequality_bound_sieve_bilinear_intersection_axioms →
+  approximation_step_property_sieve_bilinear_intersection_axioms → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms →
+  bilinear_bound_holds
+def liouville_implication_chain : Prop := implies_filtration_step_properties → all_carry_structures_hold → all_frame_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms → main_approximation_existence_statement → approximation_distance_and_norm_bounds → bilinear_form_bound_with_group_action → evaluated_witness_bound →
+  vanishing_coefficient_bound → step_approximation_property_sieve_bilinear_intersection_axioms →
+  Liouville
+def main_implication_chain_three_sieve_bilinear_intersection_axioms : Prop := is_sieve → height_log_max_one_inequalities → implies_filtration_step_properties → main_approximation_existence_statement → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → reduction_map_structure
+def condition_c_sieve_bilinear_intersection_axioms : Prop := bounded_coefficient_list_exists
+def condition_d_as_auxiliary_vanishing : Prop := factorization_exists
+def condition_e_heights_to_interpolation : Prop := height_log_max_one_inequalities → bounded_coefficient_list_exists → evaluation_preservation
+def condition_f_frame_to_modular_transform : Prop := all_frame_structures_hold → matrix_unit_factorization
+def long_implication_condition : Prop := bounded_coefficient_list_exists → factorization_exists → matrix_unit_factorization → filtration_lattice_element_existence_sieve_bilinear_intersection_axioms → nonempty_solution_set_sieve_bilinear_intersection_axioms → evaluation_bound_holds →
+  evaluation_lower_bound_holds → bilinear_bound_holds → Liouville → reduction_map_structure → evaluation_preservation →
+  cubic_bound_implication
+def trivial_condition : Prop := main_existence_statement_main_estimates_and_descent
+def condition_h_dyadic_partition_to_configuration_bound : Prop := dyadic_partition_bound → grid_bound_statement
+def condition_j_as_parameter_bounds : Prop := parameter_bounds_statement
+def condition_i : Prop := parameter_bounds_statement → base_construction_statement
+def condition_l_proposition : Prop := prime_splitting_finiteness → grid_bound_statement → parameter_bounds_statement → grid_base_property
+def five_hypothesis_chain_prop : Prop := parameter_bounds_statement → base_construction_statement → grid_base_property → base_case_from_iterated_lift → property_statement_main_estimates_and_descent_2
+def condition_m_proposition : Prop := height_log_max_one_inequalities → parameter_bounds_statement → extended_object_property
+def condition_n_proposition : Prop := is_sieve → height_log_max_one_inequalities → approximation_data_implies_structure_sieve_bilinear_intersection_axioms_3 → lift_axioms → main_inductive_bound_property_main_estimates_and_descent → parameter_bounds_statement → base_construction_statement →
+  grid_base_property → property_statement_main_estimates_and_descent_2 →
+  properties_statement
+
+structure birational_geometry_bundle_main_implication_chain_2 : Prop where
+  finish : implication_chain_to_sieve_bilinear_intersection_axioms_5
+  implication_chain_6 : implication_chain_to_sieve_bilinear_intersection_axioms_6
+  sieve_axioms_step7 : implication_chain_to_sieve_bilinear_intersection_axioms_7
+  hypothesis_chain_7 : hypothesis_chain_main
+  sieve_axiom_implication : implication_chain_to_sieve_bilinear_intersection_axioms_10
+  h_implication : implication_chain_to_sieve_bilinear_intersection_axioms_11
+  hyp_pair_simple : hypothesis_pair_simple
+  monomial_ordering_and_counting_main_result : hypothesis_single
+  hyp_pair_cond : hypothesis_pair_conditional
+  swapAt : hypothesis_triple_1
+  hypothesis_triple : hypothesis_triple_2
+  lattice_reduction_to_quasi_translation : hypothesis_pair_conditional_2_main_estimates_and_descent_3
+  hypothesis_triple_3_2 : hypothesis_triple_3
+  h_chain_2 : hypothesis_chain_long
+  hypothesis_single_2_2 : hypothesis_single_2
+  dioph_approx_params : hypothesis_chain_very_long
+  condition_a_2 : condition_a
+  h_condition_b : condition_b_main_estimates_and_descent
+  condition_c_estimates : condition_c_main_estimates_and_descent
+  main_estimates_descent : condition_d_main_estimates_and_descent_2
+  condition_e_descent : condition_e_main_estimates_and_descent
+  condition_f_2 : condition_f
+  condition_g_2 : condition_g
+  h_condition : condition_h
+  key_implies_structure_holds : transcendence_to_key_structure_implication
+  prop_d_main_chain : prop_d_sieve_bilinear_intersection_axioms
+  prop_e_bilinear : prop_e_sieve_bilinear_intersection_axioms
+  prop_f_sieve_bilinear : prop_f_sieve_bilinear_intersection_axioms
+  implies_approximation : prop_g_sieve_bilinear_intersection_axioms
+  h_sieve_axioms : prop_h_sieve_bilinear_intersection_axioms
+  prop_i_approx_dist : prop_i_sieve_bilinear_intersection_axioms
+  prop_j_implies_local_approx : prop_j_sieve_bilinear_intersection_axioms
+  prop_k_axiom : prop_k_sieve_bilinear_intersection_axioms
+  group_action_extension : prop_l_group_action_extension
+  prop_implies_approx_bound : prop_m_standard_approximation_step_bound_sieve_bilinear_intersection_axioms
+  prop_n_doubling_approx : prop_n_doubling_approximation_via_group_element
+  nsmul_2 : disjoint_partition_structure
+  upperBound : prop_p_height_pair_bound
+  two_t_t2_pow_t : prop_alias_subvariety_intersection_bound
+  filtration_from_base : prop_alias_filtration_step_properties
+  weight_compat_step : implication_a_weight_compatibility
+  weight_bound_from_filtration : implication_b
+  existence_from_bounds : implication_c
+  nonempty_filtration : implication_d
+  opaque_main_result_5 : implication_e
+  local_bound_propagation_2 : implication_f
+  implication_g_prop : implication_g
+  implication_h : implication_h_sieve_bilinear_intersection_axioms
+  logarithmic_height_inequality_diophantine_approximation_main_5 : implication_i
+  j_prop : implication_j
+  implication_k_prop : implication_k_sieve_bilinear_intersection_axioms
+  implication_l : implication_l_sieve_bilinear_intersection_axioms
+  h_implication_m : implication_m_sieve_bilinear_intersection_axioms
+  implication_n_prop : implication_n
+  chain_a_prop : prop_implication_chain_a_sieve_bilinear_intersection_axioms
+  chain_two_2 : prop_implication_chain_b_sieve_bilinear_intersection_axioms
+  abc_implies_d : prop_implication_chain_c_sieve_bilinear_intersection_axioms
+  implication_chain_d : implication_chain_a_sieve_bilinear_intersection_axioms
+  chain_2_field : implication_chain_b_sieve_bilinear_intersection_axioms
+  implication_chain_f_main_implication_chain_2 : implication_chain_c_sieve_bilinear_intersection_axioms
+  implication_chain_g_main_implication_chain_2 : implication_chain_d_sieve_bilinear_intersection_axioms
+  hypothesis_c : implication_chain_e_sieve_bilinear_intersection_axioms
+  chain_2 : implication_chain_f_sieve_bilinear_intersection_axioms
+  implication_chain_j : implication_chain_g_sieve_bilinear_intersection_axioms
+  chain_k : implication_chain_h_sieve_bilinear_intersection_axioms
+  chain_two : implication_chain_l_sieve_bilinear_intersection_axioms
+  corner : implication_chain_m_sieve_bilinear_intersection_axioms
+  implication_chain_n : implication_chain_n_sieve_bilinear_intersection_axioms
+  chain_implication_2 : implication_chain_o_sieve_bilinear_intersection_axioms
+  congruence : implication_chain_p_main_implication_chain_2
+  liouville : liouville_implication_chain
+  reduction : main_implication_chain_three_sieve_bilinear_intersection_axioms
+  simple_implication : condition_c_sieve_bilinear_intersection_axioms
+  simple_implication_b : condition_d_as_auxiliary_vanishing
+  triple_impl_cond : condition_e_heights_to_interpolation
+  implication_hyp_b : condition_f_frame_to_modular_transform
+  long_implication : long_implication_condition
+  trivial_condition_2 : trivial_condition
+  simple_imp_c : condition_h_dyadic_partition_to_configuration_bound
+  prop_a_implies_b_chain : condition_j_as_parameter_bounds
+  condition_i_2 : condition_i
+  cond_l_prop : condition_l_proposition
+  h_chain_prop : five_hypothesis_chain_prop
+  condition_m_prop : condition_m_proposition
+  cond_n_prop : condition_n_proposition
+
+end bounded_height_framework.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms.main_estimates_and_descent

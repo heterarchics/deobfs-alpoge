@@ -1,0 +1,12 @@
+import Proofs.integral_closure_valuation_3
+import Proofs.character_approximation_invariance
+import Proofs.discriminant_bound_number_field_2
+
+set_option autoImplicit false
+
+namespace matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence
+open matrix_quadratic_form_bounds.number_theoretic_transfer
+theorem all : (transcendence_basis_derivation_transfer → odd_prime_quadratic_form_condition) ∧ (F.structural_axioms → existence_of_theta_decomposition) ∧ (F.structural_axioms → ramified_prime_nontrivial_automorphism) ∧ omitted_set_continuity ∧ (F.structural_axioms → height_inequality_with_valuation_constraints) ∧ (linear_recurrence_and_polynomial_bounds.ideal_generation_bounds → linear_recurrence_and_polynomial_bounds.poly_q → reduction_valuation_descent) ∧
+    (linear_recurrence_and_polynomial_bounds.prime_ideal_avoidance_with_integral_multiple → valuation_bound_under_galois) ∧ (intermediate_field_generation → cocycle_vanishing → linear_recurrence_and_polynomial_bounds.prime_ideal_avoidance_with_integral_multiple → transcendence_basis_derivation_transfer → valuation_transfer_algebraically_closed) ∧ height_property_from_product_bound :=
+  ⟨fderiv_re_eq_mul_re, mul_cancel_right_of_inv, abs_val, sigma_tendsto_at_top, eventual_algebraicity_implies_height_inequality, val_apply_coe, main_result_integral_closure, secondary_main_result_valuation_gauss_sum_transcendence, field_extension_height_bound_main⟩
+end matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence

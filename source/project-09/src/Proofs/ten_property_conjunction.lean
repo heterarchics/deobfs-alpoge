@@ -1,0 +1,22 @@
+module
+public import Proofs.valuation_field_extension
+public import Proofs.partial_derivative_substitution
+public import Proofs.lift_preserves_height_bound
+public import Proofs.divisibility_lift_descent
+public import Proofs.determinant_cofactor_lift
+public import Proofs.polynomial_split_coefficients
+public import Proofs.derivation_valuation_fundamentals
+public import Proofs.degree_monotone_height_bounds
+public import Proofs.height_bound_monotonicity
+public import Proofs.trivial_field_base_case
+
+@[expose] public section
+
+namespace bounded_height_framework.V.height_bound_framework_2.recursive_height_bound_chain
+
+theorem ten_property_conjunction : extension_field_existence ∧ partial_derivative_substitution ∧ lift_preserves_height_bound_height_bound_descent_and_lift ∧ derivative_implies_descent_height_bound_descent_and_lift_2 ∧ single_point_extension ∧ polynomial_coefficient_bounds_2 ∧
+    lift_preserves_triple_property ∧ combined_height_bound_property ∧ iteration_implies_main_result ∧ exists_good_structure :=
+  ⟨extension_field_existence_2, main_result_module_height_bound_descent_and_lift, lift_preserves_height_bound_instance_height_bound_descent_and_lift, derivative_implies_descent_height_bound_descent_and_lift_3, lift_preserves_property_a_height_bound_descent_and_lift_2, height_module_instance_height_bound_descent_and_lift, instance_height_bound_descent_and_lift,
+    combined_height_bound_iteration, main_result_41, exists_good_structure_at_base_point⟩
+
+end bounded_height_framework.V.height_bound_framework_2.recursive_height_bound_chain

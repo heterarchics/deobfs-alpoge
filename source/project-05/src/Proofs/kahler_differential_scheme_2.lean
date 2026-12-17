@@ -1,0 +1,16 @@
+module
+public import Proofs.integral_covering_existence
+
+@[expose] public section
+
+namespace bounded_height_framework.V.extended_scheme_height_properties
+open bounded_height_framework.V.algebraic_independence_bounding
+
+def conjecture_hypotheses_conjunction_kahler_differential_scheme_theory_2 : Prop :=
+  eval_ring_homomorphism_properties → search_is_primitive_recursive_kahler_differential_scheme_theory_2 → bounded_sum_computable_kahler_differential_scheme_theory_2 → implication_to_covering → implication_to_kahler_differential_scheme_theory → lift_implies_list_covering_kahler_differential_scheme_theory_2 →
+    lift_implies_encoding_bound → main_convergence_statement_kahler_differential_scheme_theory → kaehler_differential_generation_kahler_differential_scheme_theory_2 → height_bound_from_all_hypotheses → property_v_finite_subalgebra_cover →
+    V.dual_exists → property_v_rational_descent → property_v_derivations_basis_kahler_differential_scheme_theory_2 → property_v_evaluation_determinant → differential_form_valuation_to_prime_transfer →
+    differential_form_spanning_localization_kahler_differential_scheme_theory_2 → growth_hierarchy_axioms_algebraic_independence_bounding → computability_preservation_algebraic_independence_bounding → height_bound_framework_2.def_convergent_sequence_a → Field.polynomial_ball_containment →
+    height_bound_counting_lift.height_upper_bound_property_with_derivation_valuation → total_search_exists ∧ ∀ h, computability_and_bounds_package h
+
+end bounded_height_framework.V.extended_scheme_height_properties

@@ -1,0 +1,6 @@
+import Proofs.irreducibility_framework
+import Proofs.integral_closure_derivations
+
+set_option autoImplicit false
+
+theorem ideal_saturation_main_theorems.irreducibility_noetherian_implies_auxiliary_data : ideal_saturation_main_theorems.auxiliary_data_spectral_sl2_analytic → ideal_saturation_main_theorems.irreducibility_data → ideal_saturation_main_theorems.noetherian_property_ideal_saturation_main_theorems := fun _ _ _ _ _ _ _ _ B _ fg => ideal_saturation_main_theorems.integral_closure_and_derivations.fin B fg

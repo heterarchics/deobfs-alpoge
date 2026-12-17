@@ -1,0 +1,116 @@
+module
+public import Proofs.poly_eval_degree_bounds
+public import Proofs.nonvanishing_linear_factors
+public import Proofs.binary_log_complexity_bound
+public import Proofs.derivative_few_values
+public import Proofs.weighted_poly_approximation
+public import Proofs.weight_grading_derivative
+public import Proofs.discriminant_approximation_bound
+public import Proofs.bounded_function_decomposition
+public import Proofs.lattice_point_power_bounds
+public import Proofs.bivariate_degree_expansion
+public import Proofs.odd_multiplicity_sign_change
+public import Proofs.irrational_diophantine_lattice
+public import Proofs.bivariate_poly_slice_derivatives
+public import Proofs.root_multiplicity_divisibility
+public import Proofs.weight_exponent_classify
+public import Proofs.integer_quadratic_separation
+public import Proofs.lambda_two_thirds_bound
+public import Proofs.diophantine_counting_bound
+public import Proofs.quadratic_irrational_factorization
+public import Proofs.iterative_derivative_bound
+public import Proofs.polynomial_coefficient_inequality
+public import Proofs.lattice_approximation_chain
+public import Proofs.shear_algebra_homomorphism
+public import Proofs.vanishing_power_sums
+public import Proofs.inverse_power_approximation
+public import Proofs.algebra_equiv_point_transform
+public import Proofs.diophantine_swap_symmetry
+public import Proofs.weighted_homogeneous_change
+public import Proofs.root_multiplicity_bounds
+public import Proofs.sigma_cone_preimage
+public import Proofs.variable_swap_dichotomy
+public import Proofs.power_region_monotonicity
+public import Proofs.variable_swap_automorphism
+public import Proofs.polynomial_nonvanishing
+public import Proofs.hilbert_irreducibility_2
+public import Proofs.bivariate_poly_fundamentals
+public import Proofs.polynomial_value_counting
+public import Proofs.rational_integer_solutions
+public import Proofs.jacobi_symbol_pell
+public import Proofs.dirichlet_character_sums
+public import Proofs.prime_power_log_sum
+public import Proofs.aeval_density_bounds
+public import Proofs.growth_density_bound
+public import Proofs.polynomial_integer_parametrization
+public import Proofs.hilbert_irreducibility_3
+public import Proofs.rational_counting_bound
+public import Proofs.conjecture_hypothesis_proof
+public import Proofs.valuation_negation_bijection
+public import Proofs.rational_nat_pair_bijection
+public import Proofs.quadratic_form_valuation
+public import Proofs.pairing_function_uniqueness
+public import Proofs.proj_dual_map_evaluation
+
+@[expose] public section
+
+namespace bounded_height_framework.valid_construction.hilbert_irreducibility_main
+
+theorem seq_elem : lift_structure_monic_lift_counting_bound where
+  sequential_box_construction := sequential_box_construction
+  bounded_value_set_cardinality_main := bounded_value_set_cardinality_main
+  counting_implies_filter_holds := counting_implies_filter_holds
+  integer_root_counting_main := integer_root_counting_main
+  main_approximation_result_hilbert_irreducibility_main := main_approximation_result_hilbert_irreducibility_main
+  approximation_implies_derivative_lower_bound := approximation_implies_derivative_lower_bound
+  approximation_implies_bounded_below_main := approximation_implies_bounded_below_main
+  bounded_algebra_decomposition_instance := bounded_algebra_decomposition_instance
+  degree_bound_positive_set_holds := degree_bound_positive_set_holds
+  main_classification_theorem_hilbert_irreducibility_main := main_classification_theorem_hilbert_irreducibility_main
+  approximation_implies_even_exponent_hilbert_irreducibility_main_2 := approximation_implies_even_exponent_hilbert_irreducibility_main_2
+  irrational_theta_lattice_point_cardinality_bound := irrational_theta_lattice_point_cardinality_bound
+  main_result_46 := main_result_46
+  main_theorem_instance_from_exceptional_cases := main_theorem_instance_from_exceptional_cases
+  partial_derivative_factorization_holds := partial_derivative_factorization_holds
+  nonvanishing_on_lattice_proof := nonvanishing_on_lattice_proof
+  chain_to_lambda_two_thirds_holds := chain_to_lambda_two_thirds_holds
+  main_theorem_implication_holds_hilbert_irreducibility_main := main_theorem_implication_holds_hilbert_irreducibility_main
+  quadratic_irrational_factorization_case_holds := quadratic_irrational_factorization_case_holds
+  approximation_from_hypotheses_instance := approximation_from_hypotheses_instance
+  polynomial_coefficient_inequality_holds := polynomial_coefficient_inequality_holds
+  final_implication_chain_instance := final_implication_chain_instance
+  trailing_degree_zero_case_result := trailing_degree_zero_case_result
+  variable_swap_valuation_identity_main := variable_swap_valuation_identity_main
+  parameter_inversion_subset_holds := parameter_inversion_subset_holds
+  transport := algebraic_equivariance_properties_hold
+  master_implication_holds := master_implication_holds
+  automorphism_normalization_holds := automorphism_normalization_holds
+  degree_bound_for_rational_exponent_instance := degree_bound_for_rational_exponent_instance
+  integer_degree_step_implication_holds := integer_degree_step_implication_holds
+  main_result := main_result
+  base_case_from_rational_step_holds := base_case_from_rational_step_holds
+  total_degree_ge3_implication_holds := total_degree_ge3_implication_holds
+  univ_set_implication_main := univ_set_implication_main
+  parameter := hilbert_irreducible_parametrization_main
+  height_bound_main_result_hilbert_irreducibility_main := height_bound_main_result_hilbert_irreducibility_main
+  geometry_implication_main := geometry_implication_main
+  conjunction_of_three_valuation_properties := conjunction_of_three_valuation_properties
+  valuation_approximately_fixed_main := valuation_approximately_fixed_main
+  sum_of_reciprocals_bounded_by_sqrt_log_instance := sum_of_reciprocals_bounded_by_sqrt_log_instance
+  reciprocal_bound_implies_count_bound_proof := reciprocal_bound_implies_count_bound_proof
+  number_theory_implies_density_instance := number_theory_implies_density_instance
+  density_implies_missing_natural_holds := density_implies_missing_natural_holds
+  valuation_main_result_instance := valuation_main_result_instance
+  holds_hilbert_irreducibility_main := holds_hilbert_irreducibility_main
+  rational_counting_implies_polynomial_interpolation_main := rational_counting_implies_polynomial_interpolation_main
+  conjecture_hypothesis_proved := conjecture_hypothesis_proved
+  no_bijection_to_rationals_main := no_bijection_to_rationals_main
+  main_implication_chain_b_holds := main_implication_chain_b_holds
+  trivial_modular_form_implication_chain := trivial_modular_form_implication_chain
+  decomposition_coefficients_determined_hilbert_irreducibility_main_2 := decomposition_coefficients_determined_hilbert_irreducibility_main_2
+  main_implication_chain_d_conclusion := main_implication_chain_d_conclusion
+
+theorem extend_nnreal_function (J : wronskian_subgrowth_bound) (K : subvariety_point_count_bound) : range_not_natural_numbers ∧ bounded_below_implies_density_bound_hilbert_irreducibility_main_3 ∧ mv_poly_pairing_uniqueness_hilbert_irreducibility_main_3 ∧ no_bivariate_polynomial_bijects_to_rationals :=
+  seq_elem.extend_nnreal_function J K
+
+end bounded_height_framework.valid_construction.hilbert_irreducibility_main

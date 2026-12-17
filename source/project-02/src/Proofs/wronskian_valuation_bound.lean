@@ -1,0 +1,8 @@
+import Proofs.height_bound_conjectures
+import Proofs.wronskian_valuation_bound_2
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+theorem main_valuation_wronskian_bound : gluing_data_structure_derivation_height_main := adelic_structure.main_valuation_wronskian_bound f_is_additive bump_function_estimate_result positivity
+
+end bounded_height_framework.height_bound_conjectures_2

@@ -1,0 +1,57 @@
+import Proofs.iterated_computability
+import Proofs.iterated_exp_growth
+import Proofs.lift_induction_assembly
+import Proofs.polynomial_coefficient_weight
+import Proofs.mv_poly_coefficient_norm
+import Proofs.linear_independence_rank
+import Proofs.degree_bound_complexity
+import Proofs.poly_derivative_height
+import Proofs.poly_coefficient_norm
+import Proofs.degree_lift_complexity
+import Proofs.degree_approximation_monotonicity
+import Proofs.derivation_ideal_bounds
+import Proofs.eval2_compat_monic_poly
+import Proofs.algebraic_independence_bounding_4
+import Proofs.lift_degree_bound_preservation
+import Proofs.poly_coeff_sum_bounds
+import Proofs.root_norm_coefficient_bounds
+import Proofs.growth_function_iteration
+import Proofs.polynomial_coefficient_norm
+import Proofs.poly_coeff_weight_bounds
+import Proofs.approximation_iteration_bounds
+import Proofs.univariate_poly_conversion
+import Proofs.algebraic_dependence_growth
+import Proofs.lift_preserves_prop
+import Proofs.diophantine_approx_transfer
+import Proofs.ball_containment_property
+import Proofs.poly_height_monotone
+import Proofs.matrix_det_coeff_bound
+import Proofs.lift_ball_containment_property
+import Proofs.coeff_vector_pi_bound
+import Proofs.ball_containment_poly
+import Proofs.option_rename_degree_bound
+
+namespace bounded_height_framework.recursive_bound_theorems.growth_bound_transfer
+
+open bounded_height_framework.V.algebraic_independence_bounding
+
+theorem growth_implies_bound (G G' : ℕ → ℕ) (h : level_relation 3 G G') : size_bound_class.entropy_admissibility G' :=
+  main_implication_with_many_hypotheses_holds size_bound_class.main_result_bounded_complexity_framework_2 size_bound_class.base_case_preserves_bounded_determinant_bounded_complexity_framework size_bound_class.exponential_bound_expression size_bound_class.main_theorem_height_bound_roth_theorem_3 size_bound_class.lift_preserves_prop_c_proved size_bound_class.lift_preserves_prop_d_instance
+    size_bound_class.lift_preserves_bounded_in_adjoin size_bound_class.lift_preserves_prop_f_bounded_complexity_framework_3 size_bound_class.lift_preserves_prop_g_statement size_bound_class.lift_preserves_prop_h_bounded_complexity_framework_2 size_bound_class.opaque_proposition_instance size_bound_class.lift_preserves_prop_j_bounded_complexity_framework_2 size_bound_class.lift_preserves_prop_k_holds
+    size_bound_class.main_result_48 size_bound_class.main_result_bounded_complexity_framework_3 size_bound_class.convert_to_univariate size_bound_class.lift_preserves_coordinate_complexity_bound size_bound_class.main_result_instance_algebraic_independence_bounding size_bound_class.monic_polynomial_exists_from_mvp
+    size_bound_class.lift_preserves_integral_consequence size_bound_class.lift_preserves_property_main_bounded_complexity_framework G G' h
+
+open bounded_height_framework.bounded_integral_presentation in
+theorem iterated_exp_properties_hold : combined_conclusion_height_bound_roth_theorem := bounded_integral_presentation.iterated_exp_properties_hold growth_implies_bound size_bound_class.main_result_instance_algebraic_independence_bounding ring_localization_derivation.computability_preservation_under_iteration_ring_localization_derivation
+
+open bounded_height_framework.linear_recurrence_and_polynomial_bounds.algebraic_independence_bounding in
+theorem dual_prop_1 {G : ℕ → ℕ} (h : good_function_structure_probabilistic_independence_bounds G) : lift_chain_structure (iterated_99_composition (iterated_99_composition G)) dual_differential_bound := by
+  have de := h.lift_induction_step 0 fun _ k => main_result_ball_containment_transcendence_2 division_with_coefficient_bound_conclusion _ _ k
+  have no := h.lift_induction_step 0 fun _ k => main_result_68 _ _ k
+  have algebraic_extension_formally_etale := h.lift_induction_step 0 fun _ k => lift_preserves_property_e_ball_containment_transcendence_2 _ _ k
+  have tr := h.lift_induction_step 1 fun _ k => lift_preserves_transcendence _ _ k (de.at h 1) (no.at h 1)
+  have st := h.lift_induction_step 1 fun _ k => main_result_ball_containment_transcendence_4 _ _ k (de.at h 1) (no.at h 1) (algebraic_extension_formally_etale.at h 1)
+  exact h.iterated_99_composition.lift_base_case fun _ k =>
+    lift_preserves_base_transfer_ball_containment_transcendence_3 main_result_ball_containment_transcendence_3 _ _ k ((tr.next h).at h.iterated_99_composition 0) ((st.next h).at h.iterated_99_composition 0)
+
+end bounded_height_framework.recursive_bound_theorems.growth_bound_transfer

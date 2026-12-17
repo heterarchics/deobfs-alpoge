@@ -1,0 +1,140 @@
+import Proofs.local_height_descent_bounds
+
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms.bounded_height_number_field_conditions
+open entropy_decomposition_determinant NumberField
+
+variable {A : masking_structure} {ℓ : Nat.Primes}
+
+private def unit_matrix_submodule (A : masking_structure) (ℓ : Nat.Primes) (a : A.computable_with_exp_bound) (i : ℕ) : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub Unit :=
+  A.B.op ℓ (Matrix.of fun _ _ : Unit => a ^ i) (A.prime_subgroup ℓ).T.o
+
+private theorem op_monotone_x {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι A.computable_with_exp_bound) {S S' : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub ι}
+    (h : S ≤ S') : A.B.op ℓ t S ≤ A.B.op ℓ t S' := by
+  have e := A.B.op_sup ℓ t S S'
+  rw [sup_eq_right.2 h] at e
+  rw [e]
+  exact le_sup_left
+
+private theorem indicator_le_top (S : A.M.Sub Unit) : A.B.d_minus ℓ S ≤ (A.prime_subgroup ℓ).T.o := by
+  rw [A.B.uniform_avg_eq_2, ← (A.prime_subgroup ℓ).colon_top_eq_top]
+  exact (A.prime_subgroup ℓ).d_minus.mono le_top
+
+private theorem const_matrix_mul (b c : A.computable_with_exp_bound) :
+    (Matrix.of fun _ _ : Unit => b) * (Matrix.of fun _ _ : Unit => c) = Matrix.of fun _ _ : Unit => b * c := by
+  ext
+  simp [Matrix.mul_apply]
+
+private theorem map_unit_matrix (c : A.computable_with_exp_bound) :
+    quotient_alg_hom_cyclotomic_quotient_ring_construction (Matrix.of fun _ _ : Unit => c) = (c : A.F) • (1 : Matrix Unit Unit A.F) := by
+  ext
+  simp [quotient_alg_hom_cyclotomic_quotient_ring_construction]
+
+private theorem op_le_identity (c : A.computable_with_exp_bound) (S : A.M.Sub Unit) :
+    A.B.op ℓ (Matrix.of fun _ _ : Unit => c) (A.B.d_minus ℓ S) ≤ A.B.d_minus ℓ S := by
+  refine (A.B.tate_data ℓ _ S).trans ((A.B.d_minus ℓ).mono ?_)
+  rw [map_unit_matrix]
+  exact (matroid_structure_entropy_decomposition_determinant_2.Sub.integral_smul_weight_bound _ _ S).trans_eq (matroid_structure_entropy_decomposition_determinant_2.Sub.sub_map_one S)
+
+private theorem op_const_le_top (c : A.computable_with_exp_bound) : A.B.op ℓ (Matrix.of fun _ _ : Unit => c) (A.prime_subgroup ℓ).T.o ≤ (A.prime_subgroup ℓ).T.o := by
+  have h := op_le_identity (ℓ := ℓ) c ⊤
+  rwa [A.B.uniform_avg_eq_2, (A.prime_subgroup ℓ).colon_top_eq_top] at h
+
+private theorem unit_matrix_submodule_antitone (a : A.computable_with_exp_bound) {i j : ℕ} (h : i ≤ j) : unit_matrix_submodule A ℓ a j ≤ unit_matrix_submodule A ℓ a i := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
+  rw [unit_matrix_submodule, unit_matrix_submodule, pow_add, ← const_matrix_mul, A.B.op_mul]
+  exact op_monotone_x _ (op_const_le_top _)
+
+private theorem bound_monotone_sequence (a : A.computable_with_exp_bound) {Z : ℕ → A.M.Sub Unit} (morphism_evaluation_at_points : Monotone Z) {i r : ℕ} (hi : i < r) :
+    lattice_sup_construction_main_estimates_and_descent_2 A ℓ a Z r ≤ A.B.d_minus ℓ (Z i) ⊔ unit_matrix_submodule A ℓ a (i + 1) := by
+  refine sup_le (Finset.sup_le fun j _ => ?_) (le_sup_of_le_right (unit_matrix_submodule_antitone a hi))
+  rcases le_or_gt j i with hj | hj
+  · exact le_sup_of_le_left ((op_le_identity _ _).trans ((A.B.d_minus ℓ).mono (morphism_evaluation_at_points hj)))
+  · exact le_sup_of_le_right ((op_monotone_x _ (indicator_le_top _)).trans (unit_matrix_submodule_antitone a hj))
+
+private theorem padic_val_norm_pow (a : A.computable_with_exp_bound) (n : ℕ) :
+    (padicValInt ℓ (Algebra.norm ℤ (a ^ n)) : ℝ) = n * padicValInt ℓ (Algebra.norm ℤ a) := by
+  have : Fact (ℓ : ℕ).Prime := ⟨ℓ.2⟩
+  rw [map_pow, padicValInt, padicValInt, Int.natAbs_pow, padicValNat.pow, Nat.cast_mul]
+
+private theorem rel_intersection_consecutive (a : A.computable_with_exp_bound) (ha : a ≠ 0) (S : A.M.Sub Unit) (i : ℕ) :
+    (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ S ⊓ unit_matrix_submodule A ℓ a i) (unit_matrix_submodule A ℓ a (i + 1)) =
+      ENNReal.ofReal (padicValInt ℓ (Algebra.norm ℤ a) / A.dim * finite_strict_complete_distance.r_log_bound S) := by
+  set c : ℝ := padicValInt ℓ (Algebra.norm ℤ a) / A.dim * finite_strict_complete_distance.r_log_bound S
+  have hc : 0 ≤ c := mul_nonneg (div_nonneg (Nat.cast_nonneg _) (zero_le_one.trans A.dim_ge_one)) (finite_strict_complete_distance.rank_nonneg_matrix_rank_submodule S)
+  have scalar : ∀ n : ℕ, (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ S) (unit_matrix_submodule A ℓ a n) = ENNReal.ofReal (n * c) := by
+    intro n
+    rw [unit_matrix_submodule, A.B.tate_bound ℓ (a ^ n) S (pow_ne_zero n ha), padic_val_norm_pow a n]
+    simp only [c, masking_structure.dim]
+    ring_nf
+  have hle : unit_matrix_submodule A ℓ a (i + 1) ≤ unit_matrix_submodule A ℓ a i := unit_matrix_submodule_antitone a (Nat.le_succ i)
+  have key := (A.prime_subgroup ℓ).T.rel_add (A := A.B.d_minus ℓ S) (inf_le_inf_left _ hle) inf_le_left
+  have e : A.B.d_minus ℓ S ⊓ unit_matrix_submodule A ℓ a i ⊓ unit_matrix_submodule A ℓ a (i + 1) =
+      A.B.d_minus ℓ S ⊓ unit_matrix_submodule A ℓ a (i + 1) := by
+    rw [inf_assoc, inf_eq_right.2 hle]
+  rw [(A.prime_subgroup ℓ).T.rel_inf_eq_rel, (A.prime_subgroup ℓ).T.rel_inf_eq_rel, ← e, (A.prime_subgroup ℓ).T.rel_inf_eq_rel, scalar, scalar, Nat.cast_succ, add_one_mul,
+    ENNReal.ofReal_add (mul_nonneg (Nat.cast_nonneg _) hc) hc] at key
+  exact ((ENNReal.add_right_inj ENNReal.ofReal_ne_top).1 key).symm
+
+private theorem rel_bound_with_gap (a : A.computable_with_exp_bound) (ha : a ≠ 0) (Z : ℕ → A.M.Sub Unit) (i : ℕ) (U : A.M.Sub Unit) :
+    ENNReal.ofReal (padicValInt ℓ (Algebra.norm ℤ a) / A.dim * max (finite_strict_complete_distance.r_log_bound U - finite_strict_complete_distance.r_log_bound (Z i)) 0) ≤
+      (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ U ⊓ unit_matrix_submodule A ℓ a i)
+        (A.B.d_minus ℓ (Z i) ⊔ unit_matrix_submodule A ℓ a (i + 1)) := by
+  set P := A.B.d_minus ℓ U ⊓ unit_matrix_submodule A ℓ a i
+  set Y := A.B.d_minus ℓ (Z i)
+  set C := unit_matrix_submodule A ℓ a (i + 1)
+  have ratio_le_sum_cross : 0 ≤ (padicValInt ℓ (Algebra.norm ℤ a) : ℝ) / A.dim := div_nonneg (Nat.cast_nonneg _) (zero_le_one.trans A.dim_ge_one)
+  have hC : C ≤ unit_matrix_submodule A ℓ a i := unit_matrix_submodule_antitone a (Nat.le_succ i)
+  have triangular_map := (A.prime_subgroup ℓ).T.rel_triangle_inequality_modular_lattice_metric_3 P (Y ⊓ unit_matrix_submodule A ℓ a i ⊔ C) C
+  rw [(A.prime_subgroup ℓ).T.rel_sup_right, rel_intersection_consecutive a ha U i, rel_intersection_consecutive a ha (Z i) i] at triangular_map
+  have infimum_related_value : Y ⊓ unit_matrix_submodule A ℓ a i ⊔ C = (Y ⊔ C) ⊓ unit_matrix_submodule A ℓ a i := by
+    rw [sup_comm, ← sup_inf_assoc_of_le _ hC, sup_comm C]
+  have hP : (A.prime_subgroup ℓ).T.rel P (Y ⊓ unit_matrix_submodule A ℓ a i ⊔ C) = (A.prime_subgroup ℓ).T.rel P (Y ⊔ C) := by
+    refine (A.prime_subgroup ℓ).T.rel_eq_of_inf_eq ?_
+    rw [infimum_related_value, inf_comm (Y ⊔ C), ← inf_assoc, inf_eq_left.2 (inf_le_right : P ≤ unit_matrix_submodule A ℓ a i)]
+  rw [hP] at triangular_map
+  refine le_trans ?_ (tsub_le_iff_right.2 triangular_map)
+  rw [← ENNReal.ofReal_sub _ (mul_nonneg ratio_le_sum_cross (finite_strict_complete_distance.rank_nonneg_matrix_rank_submodule _))]
+  rcases le_total (finite_strict_complete_distance.r_log_bound U - finite_strict_complete_distance.r_log_bound (Z i)) 0 with h | h
+  · simp [max_eq_right h]
+  · rw [max_eq_left h, mul_sub]
+
+theorem padic_val_relation_bound_main_estimates_and_descent_3 : padic_val_relation_bound_main_estimates_and_descent_2 := by
+  intro A ℓ a Z r U ha morphism_evaluation_at_points
+  set X := lattice_sup_construction_main_estimates_and_descent_2 A ℓ a Z r
+  set V := A.B.d_minus ℓ U
+  set W : ℕ → (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub Unit := fun i => V ⊓ (X ⊔ unit_matrix_submodule A ℓ a i)
+  have anti : ∀ {i j}, i ≤ j → W j ≤ W i := fun h => inf_le_inf_left _ (sup_le_sup_left (unit_matrix_submodule_antitone a h) _)
+  have chain : ∀ n, (A.prime_subgroup ℓ).T.rel (W 0) (W n) = ∑ i ∈ Finset.range n, (A.prime_subgroup ℓ).T.rel (W i) (W (i + 1)) := by
+    intro n
+    induction n with
+    | zero => simp [(A.prime_subgroup ℓ).T.rel_eq_zero_of_le_modular_lattice_metric le_rfl]
+    | succ n ih => rw [Finset.sum_range_succ, ← ih, (A.prime_subgroup ℓ).T.rel_add (anti (Nat.le_succ n)) (anti (Nat.zero_le n))]
+  have step : ∀ i < r, ENNReal.ofReal (padicValInt ℓ (Algebra.norm ℤ a) / A.dim * max (finite_strict_complete_distance.r_log_bound U - finite_strict_complete_distance.r_log_bound (Z i)) 0) ≤
+      (A.prime_subgroup ℓ).T.rel (W i) (W (i + 1)) := by
+    intro i hi
+    have hle : X ⊔ unit_matrix_submodule A ℓ a (i + 1) ≤ X ⊔ unit_matrix_submodule A ℓ a i :=
+      sup_le_sup_left (unit_matrix_submodule_antitone a (Nat.le_succ i)) _
+    have e : W (i + 1) = W i ⊓ (X ⊔ unit_matrix_submodule A ℓ a (i + 1)) := by
+      simp only [W]
+      rw [inf_assoc, inf_eq_right.2 hle]
+    rw [e, (A.prime_subgroup ℓ).T.rel_inf_eq_rel]
+    refine (rel_bound_with_gap a ha Z i U).trans ((A.prime_subgroup ℓ).T.height_equality_via_matrix_invertibility (inf_le_inf_left _ le_sup_right) ?_)
+    exact sup_le (bound_monotone_sequence a morphism_evaluation_at_points hi) le_sup_right
+  have last : W r = V ⊓ X := by
+    simp only [W]
+    have h : unit_matrix_submodule A ℓ a r ≤ X := le_sup_right
+    rw [sup_eq_left.2 h]
+  have top : (A.prime_subgroup ℓ).T.rel (W 0) (W r) = (A.prime_subgroup ℓ).T.rel (W 0) X := by
+    refine (A.prime_subgroup ℓ).T.rel_eq_of_inf_eq ?_
+    rw [last, ← inf_assoc, inf_eq_left.2 (inf_le_left : W 0 ≤ V)]
+  have ratio_le_sum_cross : 0 ≤ (padicValInt ℓ (Algebra.norm ℤ a) : ℝ) / A.dim :=
+    div_nonneg (Nat.cast_nonneg _) (zero_le_one.trans A.dim_ge_one)
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg fun i _ => mul_nonneg ratio_le_sum_cross (le_max_right _ _)]
+  calc _ ≤ ∑ i ∈ Finset.range r, (A.prime_subgroup ℓ).T.rel (W i) (W (i + 1)) :=
+        Finset.sum_le_sum fun i hi => step i (Finset.mem_range.1 hi)
+    _ = (A.prime_subgroup ℓ).T.rel (W 0) X := (chain r).symm.trans top
+    _ ≤ _ := (A.prime_subgroup ℓ).T.rel_mono_left_modular_lattice_metric_2 inf_le_left X
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms.bounded_height_number_field_conditions

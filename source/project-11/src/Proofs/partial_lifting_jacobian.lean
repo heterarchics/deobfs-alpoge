@@ -1,0 +1,12 @@
+import Proofs.witt_verschiebung_derivative
+import Proofs.ideal_membership_descent
+import Proofs.witt_vector_jacobian
+
+section
+
+namespace multivariate_polynomial_homogeneous.witt_vector_height_assembly.step_finite_decomposition
+
+theorem wit_partial_lifting_implies_jacobian_solvability : implication_to_number_field_approximation_and_witt_vectors_3 :=
+  main_result_18 derivative_power_identity_main_result ideal_membership_transfer_instance
+
+end multivariate_polynomial_homogeneous.witt_vector_height_assembly.step_finite_decomposition

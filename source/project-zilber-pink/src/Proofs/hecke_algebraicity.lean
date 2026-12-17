@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.hecke_finiteness_tangent
+import Proofs.elliptic_curve_j_invariant
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.C
+
+theorem solutions_are_algebraic_abc_hecke_algebraicity_2 : abc_analytic_foundation.C.solutions_are_algebraic_abc_hecke_algebraicity_3 :=
+  abc_analytic_foundation.C.bounded_separating_polynomial_implies_tangent_line_identity abc_analytic_foundation.G.bounded_separating_polynomial_bound
+
+end abc_analytic_foundation.C

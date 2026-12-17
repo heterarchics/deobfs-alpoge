@@ -1,0 +1,164 @@
+import Proofs.property_transference_main
+
+open Filter Topology
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.G
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions
+open entropy_decomposition_determinant.module_map_teichmuller (boolean_formula search_witness scale_params)
+
+namespace lattice_element_properties
+variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
+
+theorem indep_exists_block {l : ι} (hl : 0 < dep l) : ∃ β : partition_block dep, partition_block.fst_2 β = l := ⟨⟨(l, 0), hl⟩, rfl⟩
+
+theorem pi_single_ne_zero_lattice_element_properties (β : partition_block dep) : (Pi.single β 1 : partition_block dep → ℝ≥0) ≠ 0 := by
+  intro h
+  have := congrFun h β
+  simp at this
+
+theorem reindex_nonzero_function (hd : ∀ l, 0 < dep l) {ω : ι → ℝ≥0} {l : ι} (hl : ω l ≠ 0) :
+    (fun β : partition_block dep => ω (partition_block.fst_2 β)) ≠ 0 := by
+  obtain ⟨β, hβ⟩ := indep_exists_block (dep := dep) (hd l)
+  intro h
+  have := congrFun h β
+  simp only [Pi.zero_apply] at this
+  rw [hβ] at this
+  exact hl this
+
+theorem finset_univ_toList_nonempty [Nonempty ι] (hd : ∀ l, 0 < dep l) : (Finset.univ : Finset (partition_block dep)).toList ≠ [] := by
+  obtain ⟨l⟩ := ‹Nonempty ι›
+  obtain ⟨β, -⟩ := indep_exists_block (dep := dep) (hd l)
+  intro h
+  have : β ∈ (Finset.univ : Finset (partition_block dep)).toList := Finset.mem_toList.2 (Finset.mem_univ β)
+  rw [h] at this
+  simp at this
+
+theorem at_zero_holds {R : ultrafilter_growth_data} {τ : ι → ℝ≥0} (hτ : ∀ l, 0 < τ l) : valid_params_structure R τ 0 := by
+  intro l
+  refine ⟨⟨0, Filter.Eventually.of_forall fun i => by simp⟩, ?_⟩
+  have e : (fun i => Real.log (max 1 |(((0 : ι → integer_sequences) l i : ℤ) : ℝ)|)) = fun _ => 0 := by
+    funext i
+    simp
+  rw [e]
+  have e' : R.S_bound (fun _ => (0 : ℝ)) = 0 := by
+    simp only [ultrafilter_growth_data.S_bound, ultrafilter_growth_data.limit_of_bounded_antitone, zero_div]
+    exact tendsto_const_nhds.limUnder_eq
+  rw [e']
+  exact_mod_cast hτ l
+
+section All
+variable (s : scale_params) {R : ultrafilter_growth_data} {τ : ι → ℝ≥0}
+
+theorem M_property [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : valid_params_structure R τ 0) :
+    (scale_params.M dep s (V := ι → integer_sequences)).holds_free_lattice_evaluation fun a => valid_params_structure R τ a.y ∧ a.nonneg_pairing_def_lipschitz_homomorphism_fiber_function_2 := by
+  have kernel_nonzero := finset_univ_toList_nonempty (dep := dep) hd
+  unfold scale_params.M
+  split
+  · rename_i h
+    exact absurd h kernel_nonzero
+  · rename_i β l h
+    refine (boolean_formula.holds_for_append_iff _ _ _).2 ⟨⟨⟨h0, Or.inl (pi_single_ne_zero_lattice_element_properties _)⟩, h0, Or.inr (pi_single_ne_zero_lattice_element_properties _)⟩, ?_⟩
+    refine List.forall_mem_map.2 fun β' _ => ?_
+    exact ⟨⟨h0, Or.inl (pi_single_ne_zero_lattice_element_properties β')⟩, h0, Or.inr (pi_single_ne_zero_lattice_element_properties β')⟩
+
+theorem property_lattice_element_properties [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : valid_params_structure R τ 0) :
+    (scale_params.computable_with_exp_bound dep s (V := ι → integer_sequences)).holds_free_lattice_evaluation fun a => valid_params_structure R τ a.y ∧ a.nonneg_pairing_def_lipschitz_homomorphism_fiber_function_2 := by
+  obtain ⟨l⟩ := ‹Nonempty ι›
+  refine ⟨M_property s hd h0, (boolean_formula.list_operation_preserves_predicate _ _ _).2 ⟨⟨h0, Or.inr ?_⟩, ?_⟩⟩
+  · exact reindex_nonzero_function (ω := 1) (l := l) hd one_ne_zero
+  · exact List.forall_mem_map.2 fun β _ => ⟨h0, Or.inl (pi_single_ne_zero_lattice_element_properties β)⟩
+
+theorem S_property [Nonempty ι] (hd : ∀ l, 0 < dep l) (h0 : valid_params_structure R τ 0) {V : Type} {Y : V → ι → integer_sequences}
+    (hY : ∀ v, valid_params_structure R τ (Y v)) {k : ℕ} {a : move_type ι V} (ha : a.valid_encoding_structure_conditional_midpoint_protocol k) :
+    (scale_params.S dep s (map_3 Y a)).holds_free_lattice_evaluation fun a => valid_params_structure R τ a.y ∧ a.nonneg_pairing_def_lipschitz_homomorphism_fiber_function_2 := by
+  cases a with
+  | t z T θ =>
+    obtain ⟨⟨l, hl⟩, -⟩ := ha
+    refine ⟨⟨M_property s hd h0, hY z, Or.inl ?_⟩, property_lattice_element_properties s hd h0⟩
+    exact reindex_nonzero_function (ω := fun l => if l ∈ T then 1 else 0) (l := l) hd (by simp [hl])
+  | c ω γ =>
+    obtain ⟨-, ⟨l, hl⟩, -⟩ := ha
+    refine ⟨⟨M_property s hd h0, h0, Or.inr ?_⟩, property_lattice_element_properties s hd h0⟩
+    exact reindex_nonzero_function (l := l) hd (lt_of_lt_of_le one_half_pos hl).ne'
+
+end All
+
+section Map
+variable (s : scale_params) {V V' : Type} [Zero V] [Zero V'] (f : V → V') (hf : f 0 = 0)
+include hf
+
+theorem matrix_map_identity : (scale_params.M dep s (V := V)).map (step_data_transference_main.map f) = scale_params.M dep s := by
+  unfold scale_params.M
+  generalize (Finset.univ : Finset (partition_block dep)).toList = L
+  cases L with
+  | nil => simp only [boolean_formula.map, boolean_formula.bind_atom, step_data_transference_main.map, hf]
+  | cons β l =>
+    simp only [boolean_formula.map, boolean_formula.append_map, List.map_map, Function.comp_def, boolean_formula.bind_inf, boolean_formula.bind_atom, step_data_transference_main.map,
+      scale_params.atom_beta_pair, scale_params.atom_2, hf]
+    rfl
+
+theorem vector_map_identity : (scale_params.computable_with_exp_bound dep s (V := V)).map (step_data_transference_main.map f) = scale_params.computable_with_exp_bound dep s := by
+  have hM := matrix_map_identity (dep := dep) s f hf
+  simp only [boolean_formula.map] at hM
+  simp only [scale_params.computable_with_exp_bound, boolean_formula.map, boolean_formula.bind_inf, hM]
+  simp only [boolean_formula.cons_map_x, List.map_map, Function.comp_def, boolean_formula.bind_atom, step_data_transference_main.map, scale_params.atom_2, scale_params.step_indicator_diff_orthogonal_pair_lattice_steps, hf]
+
+theorem scalar_map_commutes_with_f (b : move_type ι V) : (scale_params.S dep s b).map (step_data_transference_main.map f) = scale_params.S dep s (map_3 f b) := by
+  have hM := matrix_map_identity (dep := dep) s f hf
+  have hO := vector_map_identity (dep := dep) s f hf
+  simp only [boolean_formula.map] at hM hO
+  cases b with
+  | t z T θ =>
+    simp only [scale_params.S, map_3, boolean_formula.map, boolean_formula.bind_sup, boolean_formula.bind_inf, hM, hO]
+    rfl
+  | c ω γ =>
+    simp only [scale_params.S, map_3, boolean_formula.map, boolean_formula.bind_sup, boolean_formula.bind_inf, hM, hO]
+    simp only [boolean_formula.bind_atom, step_data_transference_main.map, scale_params.step_indicator_diff_orthogonal_pair_lattice_steps, hf]
+
+end Map
+
+theorem finset_sum_map_scalar_commutes (s : scale_params) {U V V' : Type} [Zero V] [Zero V'] (f : V → V') (hf : f 0 = 0) (Y : U → V)
+    (x : boolean_formula (move_type ι U)) :
+    (x.bind_2 fun a => scale_params.S dep s (map_3 Y a)).map (step_data_transference_main.map f) =
+      x.bind_2 fun a => scale_params.S dep s (map_3 (fun v => f (Y v)) a) := by
+  rw [boolean_formula.map, boolean_formula.bind_bind_x]
+  refine congrArg (boolean_formula.bind_2 · x) (funext fun a => ?_)
+  have e : map_3 (fun v => f (Y v)) a = map_3 f (map_3 Y a) := by cases a <;> rfl
+  rw [e, ← scalar_map_commutes_with_f s f hf]
+  rfl
+
+theorem coeff_vanishes_at_zero (i m : ℕ) : residue_tuple i m (0 : ι → integer_sequences) = 0 := by
+  funext l
+  simp [residue_tuple]
+
+theorem eval_approximation_eventual_bound {X : search_witness} {R : ultrafilter_growth_data} {τ : ι → ℝ≥0} (W : main_structure_transference_main dep X R τ) (s : scale_params) [Nonempty ι]
+    (hd : ∀ l, 0 < dep l) (h0 : valid_params_structure R τ 0) {V : Type} {Y : V → ι → integer_sequences} (hY : ∀ v, valid_params_structure R τ (Y v)) {k : ℕ}
+    {q : boolean_formula (move_type ι V) × boolean_formula (move_type ι V)} (hq : q.1.holds_free_lattice_evaluation (move_type.valid_encoding_structure_conditional_midpoint_protocol k) ∧ q.2.holds_free_lattice_evaluation (move_type.valid_encoding_structure_conditional_midpoint_protocol k)) {δ : ℝ}
+    (hδ : 0 < δ) :
+    ∀ᶠ p in R.density_zero_filter_primes, |valued_lattice.rel (W.eval s Y q.1) (W.eval s Y q.2) -
+      valued_lattice.rel (eval_mod_p s (W.ζ p) (W.E p) (W.σ p) (fun v l => Y v l p.1) q.1)
+        (eval_mod_p s (W.ζ p) (W.E p) (W.σ p) (fun v l => Y v l p.1) q.2)| ≤ δ := by
+  have h_main_bound_3 := W.red (q.1.bind_2 fun a => scale_params.S dep s (map_3 Y a)) (q.2.bind_2 fun a => scale_params.S dep s (map_3 Y a))
+    (hq.1.bind_2 fun _ ha => S_property s hd h0 hY ha) (hq.2.bind_2 fun _ ha => S_property s hd h0 hY ha)
+  filter_upwards [Metric.tendsto_nhds.1 h_main_bound_3 δ hδ] with p hp
+  rw [finset_sum_map_scalar_commutes s _ (coeff_vanishes_at_zero _ _), finset_sum_map_scalar_commutes s _ (coeff_vanishes_at_zero _ _), Real.dist_eq, abs_sub_comm] at hp
+  exact hp.le
+
+end lattice_element_properties
+
+open lattice_element_properties in
+theorem property_holds_transference_main (X : search_witness) : G_property_transference_main_6 X := by
+  intro hD R ι _ _ dep τ W k V Y 𝒲 η kernel_nonzero not_indep_x hτ hY h_7 hη
+  have hd : ∀ l, 0 < dep l := fun l => (not_indep_x l).1
+  have h0 : valid_params_structure R τ 0 := at_zero_holds hτ
+  obtain ⟨s, v₀, σ₀, hv₀, h_hs_result⟩ := hD dep R.n k 𝒲 (η / 2) kernel_nonzero not_indep_x h_7 (half_pos hη)
+  refine ⟨s, ?_⟩
+  have h_main_bound_3 := (eventually_all_finite 𝒲.finite_toSet).2 fun q hq =>
+    eval_approximation_eventual_bound W s hd h0 hY (h_7 q hq) (mul_pos (half_pos hη) hv₀)
+  filter_upwards [h_main_bound_3, W.ex, W.sigma_tendsto_at_top.eventually_ge_atTop σ₀, W.small 1] with p hp hex h_det_norm_lower_bound h_j_bound_2
+  obtain ⟨hℓ, h_approx_bound_6⟩ := h_hs_result p.2 (W.W p.2) (W.ζ p) (W.σ p) (W.E p) (fun v l => Y v l p.1) hex.1 hex.2 h_det_norm_lower_bound
+    (by simpa using h_j_bound_2)
+  refine ⟨_, hv₀.trans_le hℓ, fun q hq => ?_⟩
+  refine (abs_sub_le _ _ _).trans ((add_le_add (hp q hq) (h_approx_bound_6 q hq)).trans ?_)
+  nlinarith [mul_le_mul_of_nonneg_left hℓ (half_pos hη).le]

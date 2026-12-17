@@ -1,0 +1,71 @@
+import Proofs.valuation_wronskian_implications
+import Mathlib.RingTheory.Smooth.Field
+import Mathlib.RingTheory.Kaehler.JacobiZariski
+import Mathlib.RingTheory.Kaehler.Polynomial
+import Mathlib.Algebra.MvPolynomial.PDeriv
+
+open scoped IntermediateField.algebraAdjoinAdjoin
+
+namespace bounded_height_framework.schneider_transcendence_height.formal_smoothness_dual_derivations
+
+theorem charZero_algebra_formallySmooth (K L : Type) [Field K] [Field L] [CharZero K] [Algebra K L] :
+    Algebra.FormallySmooth K L := by
+  have : CharZero L := charZero_of_injective_algebraMap (algebraMap K L).injective
+  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis K L
+  have : Algebra.IsAlgebraic (IntermediateField.adjoin K (Set.range ((↑) : s → L))) L :=
+    hs.isAlgebraic_field
+  exact .of_algebraicIndependent_of_isSeparable hs.1
+
+theorem adjoin_formallySmooth_charZero {k L : Type} [Field k] [CharZero k] [Field L] [Algebra k L]
+    (S : Set L) :
+    Algebra.FormallySmooth (Algebra.adjoin k S) L := by
+  have : CharZero (IntermediateField.adjoin k S) :=
+    charZero_of_injective_algebraMap (algebraMap k _).injective
+  have := charZero_algebra_formallySmooth (IntermediateField.adjoin k S) L
+  have : Algebra.FormallySmooth (Algebra.adjoin k S) (IntermediateField.adjoin k S) :=
+    .of_isLocalization (nonZeroDivisors _)
+  exact .comp _ (IntermediateField.adjoin k S) _
+
+noncomputable def independent_derivation {k L : Type} [Field k] [Field L] [Algebra k L] {p : ℕ}
+    (τ : Fin p → L) (hτ : AlgebraicIndependent k τ) (a : Fin p) :
+    Derivation k (Algebra.adjoin k (Set.range τ)) L :=
+  Derivation.mk' ((MvPolynomial.aeval τ).toLinearMap ∘ₗ (MvPolynomial.pderiv a).toLinearMap ∘ₗ
+      hτ.aevalEquiv.symm.toLinearEquiv.toLinearMap) (by
+    intro x y
+    obtain ⟨P, rfl⟩ := hτ.aevalEquiv.surjective x
+    obtain ⟨Q, rfl⟩ := hτ.aevalEquiv.surjective y
+    simp [Algebra.smul_def, hτ.algebraMap_aevalEquiv])
+
+theorem independent_derivation_kronecker_delta {k L : Type} [Field k] [Field L] [Algebra k L] {p : ℕ}
+    (τ : Fin p → L) (hτ : AlgebraicIndependent k τ) (a b : Fin p) :
+    independent_derivation τ hτ a ⟨τ b, Algebra.subset_adjoin (Set.mem_range_self b)⟩ =
+      if a = b then 1 else 0 := by
+  have : (⟨τ b, Algebra.subset_adjoin (Set.mem_range_self b)⟩ : Algebra.adjoin k (Set.range τ)) =
+      hτ.aevalEquiv (MvPolynomial.X b) := by
+    ext; simp
+  rw [this]
+  simp [independent_derivation, MvPolynomial.pderiv_X, Pi.single_apply, eq_comm]
+
+theorem derivation_basis_with_identity_matrix {k L : Type} [Field k] [CharZero k] [Field L] [Algebra k L] {p : ℕ}
+    (τ : Fin p → L) (hτ : AlgebraicIndependent k τ) :
+    ∃ D : Fin p → Derivation k L L, ∀ a b, D a (τ b) = if a = b then 1 else 0 := by
+  set A := Algebra.adjoin k (Set.range τ)
+  have := adjoin_formallySmooth_charZero (k := k) (Set.range τ)
+  have hinj : Function.Injective (KaehlerDifferential.mapBaseChange k A L) := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨y, rfl⟩ := (Algebra.H1Cotangent.exact_δ_mapBaseChange k A L x).mp hx
+    rw [Subsingleton.elim y 0, map_zero]
+  obtain ⟨r, hr⟩ := (KaehlerDifferential.mapBaseChange k A L).exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.mpr hinj)
+  refine ⟨fun a => (((independent_derivation τ hτ a).liftKaehlerDifferential.liftBaseChange L) ∘ₗ r).compDer
+    (KaehlerDifferential.D k L), fun a b => ?_⟩
+  have hD : KaehlerDifferential.D k L (τ b) = KaehlerDifferential.mapBaseChange k A L
+      (1 ⊗ₜ KaehlerDifferential.D k A ⟨τ b, Algebra.subset_adjoin (Set.mem_range_self b)⟩) := by
+    simp [KaehlerDifferential.mapBaseChange_tmul]
+  change (independent_derivation τ hτ a).liftKaehlerDifferential.liftBaseChange L
+    (r (KaehlerDifferential.D k L (τ b))) = _
+  rw [hD, ← LinearMap.comp_apply r, hr, LinearMap.id_apply, LinearMap.liftBaseChange_one_tmul,
+    Derivation.liftKaehlerDifferential_comp_D, independent_derivation_kronecker_delta]
+
+end bounded_height_framework.schneider_transcendence_height.formal_smoothness_dual_derivations

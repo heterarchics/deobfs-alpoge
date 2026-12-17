@@ -1,0 +1,13 @@
+import Proofs.computable_function_closure
+import Proofs.tangent_space_surjectivity
+import Proofs.fg_subalgebra_separation
+
+namespace vanishing_ideal_cone_geometry
+
+open NumberField galois_stabilizer_arithmetic kz_exponential_property
+variable {K : intermediate_field_Q_galois_stabilizer_arithmetic} [NumberField K]
+
+theorem summand_weight : nsmul_surjective_kernel_card := by
+  exact main_hypotheses_imp_conclusion kz_exponential_property_holds tangent_space_surjectivity_main_result
+
+end vanishing_ideal_cone_geometry

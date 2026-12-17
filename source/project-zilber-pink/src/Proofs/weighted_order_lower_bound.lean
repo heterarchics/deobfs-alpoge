@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.lambda_action_derivations
+import Proofs.weierstrass_p_lattice
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.weierstrass_period_bounds
+
+theorem weighted_order_lower_bound_conclusion : Z.weighted_order_lower_bound := weighted_order_lower_bound_from_stability main_result_part_two_weierstrass_period_bounds
+
+end elliptic_torsion_conjecture.weierstrass_period_bounds

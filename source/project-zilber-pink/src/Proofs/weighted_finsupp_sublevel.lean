@@ -1,0 +1,261 @@
+import Proofs.multivar_poly_endomorphism
+
+noncomputable section
+namespace bounded_height_framework.A
+open entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial bounded_height_framework.height_bound_monomial_system
+open entropy_decomposition_determinant.module_map_teichmuller.prime_factorization_radical_bounds (ex)
+
+namespace weighted_finsupp_index_management
+
+section deg
+variable {p : ℕ} [Fact p.Prime] {ι : Type} {dep : ι → ℕ}
+
+omit [Fact p.Prime] in
+theorem evaluation_agrees_on_set {ω ω' : ι → ℝ} {a : spanning_communicator_condition dep} (h : ∀ v ∈ a.support, ω v.1.1 = ω' v.1.1) :
+    degree_2 p ω a = degree_2 p ω' a := by
+  simp only [degree_2, Finsupp.weight_apply]
+  exact Finsupp.sum_congr fun v boolean_component_weight => by rw [h v boolean_component_weight]
+
+omit [Fact p.Prime] in
+theorem weight_function_zero_is_zero (a : spanning_communicator_condition dep) : degree_2 p (0 : ι → ℝ) a = 0 := by
+  simp [degree_2, Finsupp.weight_apply, Finsupp.sum]
+
+theorem monomial_in_weighted_sublevel_set {K : Type} [Field K] (ω : ι → ℝ) (a : spanning_communicator_condition dep) {γ : ℝ} (h : degree_2 p ω a ≤ γ) :
+    (monomial a (1 : K) : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω γ :=
+  mem_closed_sublevel_iff.2 fun b hb => by rw [Finset.mem_singleton.1 (support_monomial_subset hb)]; exact h
+
+theorem weighted_sublevel_set_monotone {K : Type} [Field K] {ω : ι → ℝ} {γ γ' : ℝ} (h : γ ≤ γ') {Q : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep}
+    (hQ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω γ) : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω γ' :=
+  mem_closed_sublevel_iff.2 fun a ha => (mem_closed_sublevel_iff.1 hQ a ha).trans h
+end deg
+
+def extend_index_to_fin7 {r m : ℕ} (w : tree_node_tree_pullback_submodule (ring_dim r m)) : tree_node_tree_pullback_submodule (fun _ : Fin 7 => m + 1) :=
+  ⟨(if w.1.1 = lie_algebra_basis_structure.index_three then 1 else 0, w.1.2), w.2⟩
+
+theorem weight_preserved_under_index_extension (p : ℕ) {r m : ℕ} (A : spanning_communicator_condition (ring_dim r m)) :
+    degree_2 p (1 : Fin 7 → ℝ) (Finsupp.mapDomain extend_index_to_fin7 A) = degree_2 p (1 : lie_algebra_basis_structure r → ℝ) A := by
+  simp only [degree_2, Finsupp.weight_apply]
+  rw [Finsupp.sum_mapDomain_index]
+  · rfl
+  · intro b; simp
+  · intro b m1 double_poly_map; exact add_smul _ _ _
+
+def A_succ2_E1 (p r m : ℕ) : spanning_communicator_condition (ring_dim r m) :=
+  ∑ v : Fin 3, ∑ j : Fin (r ^ 2 + 1), Finsupp.single (variable_embedding_weight_bound_inductive_estimates (lie_algebra_basis_structure.u v j)) ((ex r j - 1) * p ^ m)
+
+theorem index_injection_injective {r m : ℕ} {v v' : Fin 3} {j j' : Fin (r ^ 2 + 1)} :
+    (variable_embedding_weight_bound_inductive_estimates (m := m) (lie_algebra_basis_structure.u v' j') : tree_node_tree_pullback_submodule (ring_dim r m)) = variable_embedding_weight_bound_inductive_estimates (lie_algebra_basis_structure.u v j) ↔ v' = v ∧ j' = j := by
+  constructor
+  · intro h
+    have := congrArg (fun w : tree_node_tree_pullback_submodule (ring_dim r m) => w.1.1) h
+    simpa [variable_embedding_weight_bound_inductive_estimates] using this
+  · rintro ⟨rfl, rfl⟩; rfl
+
+theorem weighted_finsupp_coefficient_at_index (p : ℕ) {r m : ℕ} (v : Fin 3) (j : Fin (r ^ 2 + 1)) :
+    A_succ2_E1 p r m (variable_embedding_weight_bound_inductive_estimates (lie_algebra_basis_structure.u v j)) = (ex r j - 1) * p ^ m := by
+  simp [A_succ2_E1, Finsupp.finsetSum_apply, Finsupp.single_apply, index_injection_injective, ite_and]
+
+theorem weighted_finsupp_zero_off_support (p : ℕ) {r m : ℕ} (w : tree_node_tree_pullback_submodule (ring_dim r m)) (hw : ∀ v j, variable_embedding_weight_bound_inductive_estimates (lie_algebra_basis_structure.u v j) ≠ w) :
+    A_succ2_E1 p r m w = 0 := by
+  simp [A_succ2_E1, Finsupp.finsetSum_apply, Finsupp.single_apply, hw]
+
+theorem polynomial_maps_to_monomial_of_weighted_finsupp (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (r m : ℕ) :
+    conjugate_tau p (ring_dim r m) K (map (Int.castRingHom K) (power_param r)) = monomial (A_succ2_E1 p r m) 1 := by
+  simp only [A_succ2_E1, monomial_sum_one, ← X_pow_eq_monomial, power_param, map_prod, map_pow, map_X]
+  refine Finset.prod_congr rfl fun v _ => Finset.prod_congr rfl fun j _ => ?_
+  simp only [conjugate_tau, aeval_X, teichm_ller_lift, WittVector.coeff_mk, ring_dim, Nat.add_sub_cancel, dif_pos (Nat.succ_pos m)]
+  rw [← pow_mul, mul_comm]
+  rfl
+
+end weighted_finsupp_index_management
+
+open weighted_finsupp_index_management in
+theorem span_membership_base_case : span_membership_prop := by
+  intro hR h_intro_126 p _ r s l m k Q hr hl hk h_q_plus_one_bound h_morphism_eval_5 one_point_weighted_sum_probabilistic_independence_bounds
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h_intro_126 p r m hr
+  set D1 : ℝ := ((2 * spectral_decomposition_core m * (l + s) : ℕ) : ℝ) with hD1
+  set germ_at_zero : ℕ := spectral_decomposition_core m * (l - (2 * s + 1)) with h_complex_linear_matrix
+  have norm_inv_two_real_le_one : (2 : ℝ) ≤ r := by exact_mod_cast hr
+  have he0 : (r : ℝ) + 2 ≤ 6 * (r : ℝ) ^ 4 := by
+    have h_g3_fixed : (1 : ℝ) ≤ (r : ℝ) ^ 3 := one_le_pow₀ (by linarith)
+    have h_a4_ne_zero : (r : ℝ) ^ 4 = r * r ^ 3 := by ring
+    nlinarith
+  have hD0 : (0 : ℝ) ≤ D1 := Nat.cast_nonneg _
+  have h_min_spec : (germ_at_zero : ℝ) ≤ D1 := by
+    rw [hD1]
+    exact_mod_cast (show germ_at_zero ≤ 2 * spectral_decomposition_core m * (l + s) by
+      calc germ_at_zero ≤ spectral_decomposition_core m * (2 * (l + s)) := Nat.mul_le_mul_left _ (by omega)
+        _ = 2 * spectral_decomposition_core m * (l + s) := by ring)
+  have h_log_le_sub_one_2 : ((helper_expr_b r s l m : ℕ) : ℝ) = 3 * (6 * (r : ℝ) ^ 4) * D1 := by
+    rw [hD1]; simp only [helper_expr_b]; push_cast; ring
+  have degree_le_x : ((helper_expr_b r s l m : ℕ) : ℝ) ≤ k := by exact_mod_cast hk
+  have hx : ((((r + 1) * (2 * spectral_decomposition_core m * (l + s)) : ℕ) : ℝ)) = ((r : ℝ) + 1) * D1 := by
+    rw [hD1]; push_cast; ring
+  have from_membership : 1 ≤ k := by
+    refine le_trans ?_ hk
+    unfold helper_expr_b
+    exact Nat.mul_pos (Nat.mul_pos (by norm_num) (Nat.mul_pos (by norm_num) (pow_pos (by omega) 4)))
+      (Nat.mul_pos (Nat.mul_pos (by norm_num) (by unfold spectral_decomposition_core; positivity)) (by omega))
+  have poly_q : ((r : ℝ) + 2) * D1 ≤ 6 * (r : ℝ) ^ 4 * D1 := mul_le_mul_of_nonneg_right he0 hD0
+  have ball_in_set : 0 ≤ (r : ℝ) * D1 := mul_nonneg (Nat.cast_nonneg _) hD0
+  have house_one_le_one_house_function_and_theta_polynomials : ∀ l' : lie_algebra_basis_structure r, (0 : ℝ) ≤ (1 : lie_algebra_basis_structure r → ℝ) l' := fun _ => by simp
+  have hfix : ∀ b : spanning_communicator_condition (ring_dim r m), (∀ w ∈ b.support, w.1.1 ∉ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three} : Finset (lie_algebra_basis_structure r))) →
+      minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial b 1) = monomial b 1 := by
+    intro b hb
+    rw [aeval_unique (minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m), aeval_monomial, monomial_eq, map_one, C_1, one_mul,
+      one_mul]
+    refine Finsupp.prod_congr fun w hw => ?_
+    have hy := hb _ hw
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hy
+    exact congrArg (· ^ b w) (h3 w.1.1 w.1.2 w.2 hy.1 hy.2)
+  have hab : (lie_algebra_basis_structure.coefficient_zero_on_inr : lie_algebra_basis_structure r) ≠ lie_algebra_basis_structure.index_three := by simp [lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three]
+  have key : ∀ a ∈ (plus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m Q).support,
+      minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial a 1) ∈
+        (Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) {variable_to_witt p _ r m lie_algebra_basis_structure.min_gap_nnreal ^ germ_at_zero} ⊔
+          submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k) * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (helper_expr_b r s l m) := by
+    intro a ha
+    obtain ⟨hs1, pfaffian_as_determinant_of_submatrix⟩ := h5 _ _ Q hD0 h_q_plus_one_bound h_morphism_eval_5
+    have h_mem_sublevel_2 := mem_closed_sublevel_iff.1 hs1 a ha
+    have h_mem_sublevel := mem_closed_sublevel_iff.1 pfaffian_as_determinant_of_submatrix a ha
+    rw [hx] at h_mem_sublevel_2
+    obtain ⟨A, hA⟩ : ∃ A, A = a.filter (fun w => w.1.1 ∈ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three} : Finset (lie_algebra_basis_structure r))) := ⟨_, rfl⟩
+    obtain ⟨R, r_def⟩ : ∃ R, R = a.filter (fun w => ¬ w.1.1 ∈ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three} : Finset (lie_algebra_basis_structure r))) := ⟨_, rfl⟩
+    have filter_pos_neg_decomp : A + R = a := by rw [hA, r_def]; exact Finsupp.filter_pos_add_filter_neg a _
+    have h_support_basis : ∀ w ∈ A.support, w.1.1 ∈ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three} : Finset (lie_algebra_basis_structure r)) := by
+      intro w hw; rw [hA, Finsupp.support_filter, Finset.mem_filter] at hw; exact hw.2
+    have support_subset_x : ∀ w ∈ R.support, w.1.1 ∉ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three} : Finset (lie_algebra_basis_structure r)) := by
+      intro w hw; rw [r_def, Finsupp.support_filter, Finset.mem_filter] at hw; exact hw.2
+    have h_pairing_eq_indicator : degree_2 p 1 A = degree_2 p (coefficients_small_mod_p {lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three}) a := by
+      rw [← filter_pos_neg_decomp, total_degree_add, evaluation_agrees_on_set (ω' := 0) (a := R) (fun w hw => by simp [coefficients_small_mod_p, support_subset_x w hw]),
+        weight_function_zero_is_zero, add_zero]
+      exact evaluation_agrees_on_set fun w hw => by simp [coefficients_small_mod_p, h_support_basis w hw]
+    have singletons_iInf : degree_2 p 1 a = degree_2 p 1 A + degree_2 p 1 R := by rw [← filter_pos_neg_decomp, total_degree_add]
+    have h_fixed_in_group : 0 ≤ degree_2 p 1 A := weighted_sum_nonneg_graded_ideal_witt_constructions house_one_le_one_house_function_and_theta_polynomials A
+    have pairing_nonneg_2 : 0 ≤ degree_2 p 1 R := weighted_sum_nonneg_graded_ideal_witt_constructions house_one_le_one_house_function_and_theta_polynomials R
+    have h_val_nonneg : degree_2 p 1 A ≤ D1 := h_pairing_eq_indicator ▸ h_mem_sublevel
+    have hsplit : minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial a 1) =
+        minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) * monomial R 1 := by
+      have : (monomial a (1 : entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)) =
+          monomial A 1 * monomial R 1 := by rw [monomial_mul, one_mul, filter_pos_neg_decomp]
+      rw [this, map_mul, hfix R support_subset_x]
+    have h_minus_endo_mem : minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) ∈
+        weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 (6 * r ^ 4 * degree_2 p 1 A) :=
+      h4 _ _ h_fixed_in_group (monomial_in_weighted_sublevel_set _ _ le_rfl)
+    have eval_valuation_bound : ev (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (fun _ : Fin 7 => m + 1) (evaluate_polynomials p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m)
+        (monomial (Finsupp.mapDomain extend_index_to_fin7 A) 1) = minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) := by
+      rw [ev, aeval_monomial, map_one, one_mul, Finsupp.prod_mapDomain_index,
+        aeval_unique (minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m), aeval_monomial, map_one, one_mul]
+      · refine Finsupp.prod_congr fun w hw => ?_
+        have hy := h_support_basis _ hw
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+        show ((evaluate_polynomials p _ r m (extend_index_to_fin7 w).1.1).coeff w.1.2) ^ A w = minus_endomorphism p _ r m (X w) ^ A w
+        rcases hy with hy | hy
+        · have exists_lift_with_decomposition : w = (⟨(lie_algebra_basis_structure.coefficient_zero_on_inr, w.1.2), w.2⟩ : tree_node_tree_pullback_submodule (ring_dim r m)) := Subtype.ext (Prod.ext hy rfl)
+          have e := (h2 w.1.2 w.2).1
+          rw [← exists_lift_with_decomposition] at e
+          rw [e]
+          simp only [extend_index_to_fin7, hy, if_neg hab]
+        · have exists_lift_with_decomposition : w = (⟨(lie_algebra_basis_structure.index_three, w.1.2), w.2⟩ : tree_node_tree_pullback_submodule (ring_dim r m)) := Subtype.ext (Prod.ext hy rfl)
+          have e := (h2 w.1.2 w.2).2
+          rw [← exists_lift_with_decomposition] at e
+          rw [e]
+          simp only [extend_index_to_fin7, hy, if_true]
+      · intro b; simp
+      · intro b m1 double_poly_map; exact pow_add _ _ _
+
+    rcases one_point_weighted_sum_probabilistic_independence_bounds a ha with hz | hz
+    ·
+      have hmem : minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) ∈ submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k := by
+        rw [← eval_valuation_bound]
+        unfold submodule_from_polys evaluation_submodule_bounded_height_framework
+        refine Submodule.mem_map.2 ⟨monomial (Finsupp.mapDomain extend_index_to_fin7 A) 1, Submodule.mem_inf.2 ⟨?_, ?_⟩, rfl⟩
+        · exact mem_closed_superlevel_iff.2 fun b hb => by
+            rw [Finset.mem_singleton.1 (support_monomial_subset hb), weight_preserved_under_index_extension, h_pairing_eq_indicator]; exact hz
+        · refine monomial_in_weighted_sublevel_set _ _ ?_
+          rw [weight_preserved_under_index_extension]
+          linarith
+      rw [hsplit]
+      refine Submodule.mul_mem_mul (Submodule.mem_sup_right hmem) (monomial_in_weighted_sublevel_set _ _ ?_)
+      linarith
+    ·
+      obtain ⟨g, g_def⟩ : ∃ g, g = conjugate_tau p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (map (Int.castRingHom _) (power_param r)) :=
+        ⟨_, rfl⟩
+      have hle : germ_at_zero • A_succ2_E1 p r m ≤ R := by
+        refine Finsupp.le_def.2 fun w => ?_
+        rw [Finsupp.smul_apply, smul_eq_mul]
+        by_cases hw : ∃ v j, variable_embedding_weight_bound_inductive_estimates (lie_algebra_basis_structure.u v j) = w
+        · obtain ⟨v, j, rfl⟩ := hw
+          rw [weighted_finsupp_coefficient_at_index, r_def, Finsupp.filter_apply, if_pos (by simp [variable_embedding_weight_bound_inductive_estimates])]
+          by_cases he : 2 ≤ ex r j
+          · calc germ_at_zero * ((ex r j - 1) * p ^ m) = (ex r j - 1) * germ_at_zero * p ^ m := by ring
+              _ ≤ _ := hz v j he
+          · have : ex r j - 1 = 0 := by omega
+            simp [this]
+        · push_neg at hw
+          rw [weighted_finsupp_zero_off_support p w hw, mul_zero]
+          exact Nat.zero_le _
+      obtain ⟨R', hR'⟩ : ∃ R', R' = R - germ_at_zero • A_succ2_E1 p r m := ⟨_, rfl⟩
+      have h_parity_sum : germ_at_zero • A_succ2_E1 p r m + R' = R := by rw [hR']; exact add_tsub_cancel_of_le hle
+      have h_monomial_eq : (monomial R (1 : entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)) =
+          g ^ germ_at_zero * monomial R' 1 := by
+        rw [g_def, polynomial_maps_to_monomial_of_weighted_finsupp, monomial_pow, one_pow, monomial_mul, one_mul, h_parity_sum]
+      have lifted_derivation_apply : degree_2 p 1 R = germ_at_zero * degree_2 p 1 (A_succ2_E1 p r m) + degree_2 p 1 R' := by
+        rw [← h_parity_sum, total_degree_add]
+        simp only [degree_2, map_nsmul, nsmul_eq_mul]
+      have pairing_nonneg : 0 ≤ degree_2 p 1 (A_succ2_E1 p r m) := weighted_sum_nonneg_graded_ideal_witt_constructions house_one_le_one_house_function_and_theta_polynomials _
+      have h_pairing_nonneg : 0 ≤ degree_2 p 1 R' := weighted_sum_nonneg_graded_ideal_witt_constructions house_one_le_one_house_function_and_theta_polynomials _
+      have energy_approx_eq : variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 1 := by
+        have := frobenius_preserves_homogeneity (p := p) (dep := ring_dim r m) (K := entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (fun _ => Nat.le_add_left 1 m)
+          (isHomogeneous_X (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (lie_algebra_basis_structure.min_gap_nnreal : lie_algebra_basis_structure r))
+        exact mem_closed_sublevel_iff.2 fun b hb => by rw [mem_gr_bner_basis_criterion.1 this b hb]; simp
+      have hg : g ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 (degree_2 p 1 (A_succ2_E1 p r m)) := by
+        rw [g_def, polynomial_maps_to_monomial_of_weighted_finsupp]; exact monomial_in_weighted_sublevel_set _ _ le_rfl
+      obtain ⟨S, hS⟩ : ∃ S, S = ∑ i ∈ Finset.range germ_at_zero, variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal ^ i * g ^ (germ_at_zero - 1 - i) :=
+        ⟨_, rfl⟩
+      have h_geom_sum : S * (variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal - g) = variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal ^ germ_at_zero - g ^ germ_at_zero := by
+        rw [hS]; exact geom_sum₂_mul _ _ _
+      have h_remainder_21 : S ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 (germ_at_zero + germ_at_zero * degree_2 p 1 (A_succ2_E1 p r m)) := by
+        rw [hS]
+        refine Submodule.sum_mem _ fun i evaluate_two_var_poly => ?_
+        have hi' : i < germ_at_zero := Finset.mem_range.1 evaluate_two_var_poly
+        refine weighted_sublevel_set_monotone ?_ (mem_set_mul_add_grade (mem_set_mul_pow_grade energy_approx_eq i) (mem_set_mul_pow_grade hg (germ_at_zero - 1 - i)))
+        have e1 : (i : ℝ) ≤ germ_at_zero := by exact_mod_cast hi'.le
+        have e2 : ((germ_at_zero - 1 - i : ℕ) : ℝ) ≤ germ_at_zero := by exact_mod_cast (Nat.sub_le _ _).trans (Nat.sub_le _ _)
+        have g_inverse_lipschitz := mul_le_mul_of_nonneg_right e2 pairing_nonneg
+        linarith
+      have hrel : variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal - g ∈ submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k := by
+        have := hR p r m k 6 from_membership
+        have nonzero_weight_existence_main_implication_chains_2 : rel r 6 = X lie_algebra_basis_structure.min_gap_nnreal - power_param r := rfl
+        rw [nonzero_weight_existence_main_implication_chains_2] at this
+        simp only [map_sub, map_X] at this
+        rw [g_def]
+        exact this
+      have hc : minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) * monomial R' 1 ∈
+          weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 (6 * r ^ 4 * degree_2 p 1 A + degree_2 p 1 R') :=
+        mem_set_mul_add_grade h_minus_endo_mem (monomial_in_weighted_sublevel_set _ _ le_rfl)
+      have heq : minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial a 1) =
+          variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal ^ germ_at_zero * (minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) * monomial R' 1) -
+          (variable_to_witt p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m lie_algebra_basis_structure.min_gap_nnreal - g) *
+            (S * (minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) * monomial R' 1)) := by
+        rw [hsplit, h_monomial_eq]
+        linear_combination (minus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m (monomial A 1) * monomial R' 1) * h_geom_sum
+      have bad_prime_condition : 6 * (r : ℝ) ^ 4 * degree_2 p 1 A ≤ 6 * (r : ℝ) ^ 4 * D1 :=
+        mul_le_mul_of_nonneg_left h_val_nonneg (by positivity)
+      have matrix_auxiliary_linear_relation_existence : (6 * (r : ℝ) ^ 4 - 1) * degree_2 p 1 A ≤ (6 * (r : ℝ) ^ 4 - 1) * D1 :=
+        mul_le_mul_of_nonneg_left h_val_nonneg (by linarith)
+      have bounded_rational_combination : 0 ≤ (germ_at_zero : ℝ) * degree_2 p 1 (A_succ2_E1 p r m) := mul_nonneg (Nat.cast_nonneg _) pairing_nonneg
+      rw [heq]
+      refine Submodule.sub_mem _
+        (Submodule.mul_mem_mul (Submodule.mem_sup_left (Submodule.mem_span_singleton_self _)) (weighted_sublevel_set_monotone ?_ hc))
+        (Submodule.mul_mem_mul (Submodule.mem_sup_right hrel) (weighted_sublevel_set_monotone ?_ (mem_set_mul_add_grade h_remainder_21 hc)))
+      · rw [h_log_le_sub_one_2]; nlinarith
+      · rw [h_log_le_sub_one_2]; nlinarith
+  rw [← h1 Q, (plus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m Q).as_sum, map_sum]
+  refine Submodule.sum_mem _ fun a ha => ?_
+  have h_nat_degree_bound_3 : (monomial a ((plus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m Q).coeff a) : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)) =
+      (plus_endomorphism p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m Q).coeff a • monomial a 1 := by
+    rw [smul_monomial, smul_eq_mul, mul_one]
+  rw [h_nat_degree_bound_3, map_smul]
+  exact Submodule.smul_mem _ _ (key a ha)
+
+end bounded_height_framework.A

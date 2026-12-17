@@ -1,0 +1,77 @@
+import Proofs.hahn_series_algebra
+import Proofs.scaled_root_fiber_preservation
+
+noncomputable section
+
+open Set Filter Topology Metric Polynomial
+open scoped LaurentSeries
+
+namespace bounded_height_framework.height_bound_conjectures_2.discriminant_fiber_algebra
+open integral_covering_and_lifting
+
+section
+variable {k d : ℕ} {κ t : ℂ} {A A' : Subalgebra ℂ ℂ⸨X⸩} (Φ : A ≃ₐ[ℂ] A') {φ f : A} {φ' f' : A'}
+
+private theorem phi_transform_scalar_power (u : integral_data k d) (hφ : Φ φ = κ ^ k • φ') (hf : Φ f = κ ^ (k + 1) • f') :
+    Φ (denominator_2 (u.loc_scale κ).1 φ f) = κ ^ (k * (k + 1)) • denominator_2 u.1 φ' f' := by
+  simp only [denominator_2, map_add, map_sub, map_sum, map_smul, map_mul, map_pow, hφ, hf, _root_.smul_pow, smul_mul_smul_comm,
+    smul_smul, smul_add, smul_sub, Finset.smul_sum, ← pow_mul, mul_comm (k + 1) k, integral_data.loc_scale]
+  refine congrArg (_ + ·) (Finset.sum_congr rfl fun p _ => congrArg (· • _) ?_)
+  have h : k * (k + 1) = (k * (k + 1) - (p.1.1 * k + p.1.2 * (k + 1))) + (k * p.1.1 + (k + 1) * p.1.2) := by
+    have := p.2.le
+    rw [mul_comm k p.1.1, mul_comm (k + 1) p.1.2]
+    omega
+  conv_rhs => rw [h, pow_add, pow_add]
+  ring
+
+private theorem phi_aeval_comp (hφ : Φ φ = t • φ') (q : ℂ[X]) : Φ (aeval φ q) = aeval φ' (q.comp (C t * X)) := by
+  rw [aeval_comp, map_mul, aeval_C, aeval_X, ← Algebra.smul_def, ← hφ]
+  exact (aeval_algHom_apply Φ φ q).symm
+
+private theorem basis_transfer_under_scaling (ht : t ≠ 0) (hφ : Φ φ = t • φ') {b : Fin k → A'} (hb : dual_tangent_basis_schmidt_evertse_ferretti_toolkit_3 φ' b) :
+    dual_tangent_basis_schmidt_evertse_ferretti_toolkit_3 φ fun a => Φ.symm (b a) := fun y => by
+  have hc : ∀ {s s' : ℂ}, s * s' = 1 → ∀ q : ℂ[X], (q.comp (C s * X)).comp (C s' * X) = q := fun h q => by
+    rw [comp_assoc, mul_comp, C_comp, X_comp, ← mul_assoc, ← C_mul, h, C_1, one_mul, comp_X]
+  have key : ∀ q : Fin k → ℂ[X], y = ∑ a, aeval φ (q a) * Φ.symm (b a) ↔
+      Φ y = ∑ a, aeval φ' ((q a).comp (C t * X)) * b a := fun q => by
+    rw [← Φ.injective.eq_iff, map_sum]
+    simp only [map_mul, phi_aeval_comp Φ hφ, AlgEquiv.apply_symm_apply]
+  obtain ⟨q, hq, hu⟩ := hb (Φ y)
+  refine ⟨fun a => (q a).comp (C t⁻¹ * X), (key _).2 ?_, fun q' hq' => funext fun a => ?_⟩
+  · simpa only [hc (inv_mul_cancel₀ ht)] using hq
+  · rw [← hu _ ((key q').1 hq'), hc (mul_inv_cancel₀ ht)]
+
+private theorem kernel_symmetry (ht : t ≠ 0) (hφ : Φ φ = t • φ') (b : Fin k → A') (T : ℂ) :
+    vandermonde_moment_matrix φ (fun a => Φ.symm (b a)) (t * T) = vandermonde_moment_matrix φ' b T := by
+  have hbij : BijOn (fun x : A' →ₐ[ℂ] ℂ => x.comp Φ.toAlgHom) (adjoin_element_of_sequence φ' T) (adjoin_element_of_sequence φ (t * T)) := by
+    refine ⟨fun x hx => ?_, fun x _ x' _ h => AlgHom.ext fun y => ?_, fun x hx => ⟨x.comp Φ.symm.toAlgHom, ?_,
+      AlgHom.ext fun y => by simp⟩⟩
+    · change x (Φ φ) = t * T
+      rw [hφ, map_smul, show x φ' = T from hx, smul_eq_mul]
+    · simpa using DFunLike.congr_fun h (Φ.symm y)
+    · change x (Φ.symm φ') = T
+      refine mul_left_cancel₀ ht ?_
+      rw [← smul_eq_mul, ← map_smul, ← map_smul, ← hφ, Φ.symm_apply_apply]
+      exact hx
+  unfold vandermonde_moment_matrix
+  congr 2
+  ext a a'
+  exact (finsum_mem_eq_of_bijOn _ hbij fun x _ => by simp).symm
+
+end
+
+theorem scaling_invariance_main_result : laurent_series_twist := by
+  intro k d κ u hκ hk
+  have ht : κ ^ k ≠ 0 := pow_ne_zero k hκ
+  refine ⟨by rw [scale_roots_transform, scale_roots_separable_iff_root_continuity_and_factorization ht], iff_preserved_discriminant_fiber_algebra_3 hκ hk u,
+    fun A A' Φ φ f φ' f' h1 h2 hφ hf ⟨_, _, he, b, c, hb, hc, hg⟩ => ⟨h1, h2, Φ.injective ?_,
+      fun a => Φ.symm (b a), c * (((κ ^ k) ^ d)⁻¹), basis_transfer_under_scaling Φ ht hφ hb,
+      mul_ne_zero hc (inv_ne_zero (pow_ne_zero d ht)), ?_⟩⟩
+  · rw [phi_transform_scalar_power Φ u hφ hf, he, smul_zero, map_zero]
+  · filter_upwards [(mul_right_injective₀ (inv_ne_zero ht)).tendsto_cofinite.eventually hg] with T hT
+    obtain ⟨T, rfl⟩ : ∃ T', T = κ ^ k * T' := ⟨(κ ^ k)⁻¹ * T, (mul_inv_cancel_left₀ ht T).symm⟩
+    rw [inv_mul_cancel_left₀ ht] at hT
+    rw [kernel_symmetry Φ ht hφ, hT, scale_roots_transform, scaleRoots_eval_mul, interp_poly_degree, mul_assoc,
+      inv_mul_cancel_left₀ (pow_ne_zero d ht)]
+
+end bounded_height_framework.height_bound_conjectures_2.discriminant_fiber_algebra

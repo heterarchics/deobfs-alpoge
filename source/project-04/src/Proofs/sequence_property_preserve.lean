@@ -1,0 +1,21 @@
+import Proofs.effective_torsion_bounds_2
+import Proofs.torsion_hypothesis_bundle
+import Proofs.height_inequality_implication
+import Proofs.discriminant_log_bound
+import Proofs.anti_commuting_matrix_cover
+import Proofs.frame_existence_torsion
+import Proofs.ramified_prime_splitting
+import Proofs.galois_frame_torsion_bound
+import Proofs.j_invariant_torsion
+import Proofs.intermediate_torsion_bound
+
+namespace bounded_height_framework.prime_sum_bounded_measurable.effective_torsion_bounds
+
+open valuation_height_bounds_4.entropy_structure
+
+theorem sequence_property_preservation_effective_torsion_bounds (B : ℕ → ℕ) (hB : add_order_bound_j_invariant_torsion B) : torsion_bound_from_degree (degree_bound_recursion B) :=
+  composite_bound_property_under_hypotheses main_hypothesis_bundle_j_invariant_torsion_2 discriminant_log_bound_alias intermediate_torsion_bound_result
+    main_statement_implication_proof anti_commuting_matrix_cover_holds frame_existence_j_invariant_torsion_2 galois_descent_bound_j_invariant_torsion_3 ramified_prime_galois_splitting
+    main_theorem_conditional_result_j_invariant_torsion B hB
+
+end bounded_height_framework.prime_sum_bounded_measurable.effective_torsion_bounds

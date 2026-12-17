@@ -1,0 +1,19 @@
+import Proofs.kronecker_derivative_transform
+import Proofs.padic_matrix_reduction
+import Proofs.lie_adjoint_existence
+import Proofs.padic_lie_algebra_separating
+import Proofs.padic_matrix_kernel_span
+import Proofs.valuation_power_transfer
+import Proofs.matrix_algebra_realization
+
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.lie_algebra_padic_definitions.K
+
+theorem main_result_with_hypotheses_padic_matrix_lie_algebra (hc : Lie.main_structural_properties) (linear_form_in_ideal : Lie.coefficient_valuation_transfer) (ext : almost_complex_lattice_automorphic.Top.lifting_property_def_spectral_diophantine_framework) (tower_one_lower_bound : Top.prime_field_extension) (up : Top.ultrafilter_limit_structure_probabilistic_independence_bounds_3) (ideal_map_preservation : algebraic_group_decomposition.is_bounded_matrix) (galois_image_membership : lie_adjoint_and_bilinear_forms.rational_point_approximation_bound)
+    (block_embed : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.algebra_extension_step) (sp : transfer_structure_congruence.step_2_commutator_property) (opaque_implication_3 : transfer_structure_congruence.diophantine_approximation_and_covering) (to_function : ring_homomorphism_properties) (f_preserves_bound : uniform_diophantine_structural_data.prime_existence_in_cover) (char_p_of : expressible_by_small_shifted_circuit.existence_of_coprime_valuation) (fin : expressible_by_small_shifted_circuit.exists_torsion_bound) (h_mu_property : expressible_by_small_shifted_circuit.base_data_existence_prop)
+    (property_N : expressible_by_small_shifted_circuit.unit_eigenvalue_condition) (ty : expressible_by_small_shifted_circuit.finite_torsion_subsets_from_roots) (nat_literal_bound : subdomain_correspondence_axiom) (S : zeta_measure_structure) (span_of_algebra_map_image : diophantine_valuation_approximation.existence_with_prime_r0 S) (h : p_adic_galois_framework.specialization_condition_p_adic_galois_framework S) : uniform_diophantine_structural_data.unipotent_approximation_property S :=
+  integral_dependence_via_adjoin S (main_theorem_conjugation_vanishing sp opaque_implication_3 to_function f_preserves_bound (lie_algebra_consequence hc) nat_literal_bound (matrix_eval_at_one char_p_of fin opaque_implication_3) (extension_and_simplicial_property ext sp hc linear_form_in_ideal Lie.abelian_property_unconditional tower_one_lower_bound up (lie_algebra_consequence hc) adjoint_existence_result
+    (teichm_ller_lift galois_image_membership (lie_algebra_consequence hc) zmod_multiplication_identity) LT.M.ad_invariant_top) S (main_hypothesis_bundle_instance fin ty valuation_pullback_unit tangent_space_def (finite_decomposition_existence block_embed) (lie_algebra_consequence hc) rep (exists_g_scalar_multiple ideal_map_preservation) zmod_char_group_homomorphism (matrix_eval_at_one char_p_of fin opaque_implication_3) S
+      (frobenius_ring_hom opaque_implication_3 property_N fin h_mu_property valuation_pullback_unit (exists_g_scalar_multiple ideal_map_preservation) S span_of_algebra_map_image) h))
+
+end almost_complex_lattice_automorphic.lie_algebra_padic_definitions.K

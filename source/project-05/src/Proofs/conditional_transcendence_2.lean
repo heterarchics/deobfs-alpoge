@@ -1,0 +1,20 @@
+module
+public import Proofs.bivariate_poly_bijection
+public import Proofs.integral_covering_existence
+public import Proofs.witt_kahler_derivation
+public import Proofs.uniform_height_bound_lattice
+
+@[expose] public section
+
+namespace bounded_height_framework.valid_construction.bivariate_transcendence_valuation
+
+def universal_function_implies_main_transcendence : Prop := ∀ G : ℕ → ℕ, bounded_height_framework.V.extended_scheme_height_properties.counting_bound_zero_growth G → main_transcendence_statement_bivariate_transcendence_valuation_2
+
+def conditional_implication_for_derivation_valuation : Prop := bounded_height_framework.V.main_implication_framework.algebraic_element_valuation_transfer → derivation_valuation_preservation_bivariate_transcendence_valuation_2
+
+def multi_hypothesis_implies_transcendental_integral_basis : Prop := derivation_valuation_preservation_bivariate_transcendence_valuation_2 → valuation_height_bounds_4.heights_valuations_kahler.basis_with_valuation_existence → valuation_height_bounds_4.heights_valuations_kahler.trace_pairing_injectivity →
+  valuation_height_bounds_4.heights_valuations_kahler.basis_properties_conjecture → transcendental_integral_basis_or_valuation_bivariate_transcendence_valuation_2
+
+def triple_function_sum_bound : Prop := ∀ A : ℕ → ℕ → ℕ → ℕ, bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.computable_bound_family A → sum_zero_integer_bound (A 2 1 0 + A 3 1 0)
+
+end bounded_height_framework.valid_construction.bivariate_transcendence_valuation

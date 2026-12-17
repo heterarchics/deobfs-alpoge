@@ -1,0 +1,13 @@
+import Proofs.approximation_parameter_chain
+import Proofs.hypothesis_bundle_consequences
+import Proofs.lipschitz_invariant_properties
+
+namespace multivariate_polynomial_homogeneous.group_action_approximation
+
+theorem auxiliary_result_from_hypothesis_bundle (hV : main_hypothesis_conjunction_multivariate_polynomial_homogeneous) (hW : hypotheses_bundle) (hR :
+    lattice_approximation.main_conjunction_of_thirty_three_properties) : all_axioms_conjunction_group_action_approximation :=
+  ⟨independence_preserved_under_twisting, distance_invariance_under_stabilizer_twists, displacement_existence_prop_main, main_result_from_hypothesis_instance hR, parameter_inequality_chain_main hR, approximation_monotonicity_in_parameters,
+    extend_independence_from_main_hypothesis hV, twist_to_approx_from_hypotheses_bundle hW, surjective_lift_from_main_hypothesis hV, additivity_from_main_conjunction hR, scaling_property_proof, perturbation_property_proof,
+    monotone_in_e_antitone_p_m_from_bundle hW, proves_invariant_under_lipschitz_composition⟩
+
+end multivariate_polynomial_homogeneous.group_action_approximation

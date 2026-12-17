@@ -1,0 +1,70 @@
+module
+public import Proofs.interval_partition_sieve
+
+@[expose] public section
+
+open scoped BigOperators
+namespace additive_combinatorics_sieve
+open entropy_decomposition_determinant MeasureTheory
+
+theorem main_inequality_with_primes {σ : Type} [Fintype σ] {g : Parameters} {L : ℕ} (amf_construction : σ → flat_sequence g L) (iA exponential_map_definition : σ → ℕ)
+    (hK : g.K ≤ 2 * L) (hL : ∀ α, L ≤ iA α ∧ iA α ≤ exponential_map_definition α ∧ exponential_map_definition α ≤ g.K)
+    (h1 : ∀ α i, iA α ≤ i → i < exponential_map_definition α → (amf_construction α).amf_construction i = 1) (h0 : ∀ α i, exponential_map_definition α ≤ i → (amf_construction α).amf_construction i = 0)
+    {r : σ → ℝ} {F : σ → ℝ → ℝ} {m c M j₀ vr w a infinite_place_coefficient_data B top ϑ : ℝ}
+    (hD : ∀ α, depth_hypotheses_structure (r α) (amf_construction α).n (F α) (amf_construction α).flat_sequence_weight m c M j₀ vr a top)
+    (coord_i_le_k_sq : vr = Real.exp (L * g.η)) (sieve_bound : j₀ = g.β * vr) (hH : ∀ α, r α * a = g.β * Real.exp (exponential_map_definition α * g.η))
+    (hw : 0 < w) (hm : 0 < m) (ha : a = m ^ 2 * w) (h_second_component_14 : 0 ≤ infinite_place_coefficient_data) (ratio_le_one : infinite_place_coefficient_data * j₀ / w ≤ 1) (hB : 0 ≤ B)
+    (hF : ∀ μ, 2 * j₀ ≤ μ → (∑ α, r α) * infinite_place_coefficient_data * smooth_cutoff_kernel (μ / w) - Fintype.card σ * B ≤
+      ∑ α, r α * F α (r α * μ))
+    (ht : ∀ μ, 2 * j₀ ≤ μ → ∑ α, r α * (amf_construction α).flat_sequence_weight (r α * μ) ≤
+      (∑ α, r α) * infinite_place_coefficient_data * smooth_cutoff_kernel (μ / w) + Fintype.card σ * B)
+    (hn : ∑ α, r α * ((amf_construction α).n : ℝ) ≤ 4 * (∑ α, r α) * infinite_place_coefficient_data + Fintype.card σ * B)
+    (Ps : Finset Nat.Primes) (hP : ∀ P ∈ Ps, ∀ α, 4 * (r α * a) / (P : ℕ) ≤ g.β * Real.exp (iA α * g.η))
+    (h_threshold_pos : 0 ≤ ϑ) (s : σ → Nat.Primes → ℝ)
+    (hs : ∀ α, ∀ P ∈ Ps, s α P = depth (F α) (amf_construction α).flat_sequence_weight j₀ vr (r α * a / (P : ℕ)) ∨
+      (s α P = 0 ∧ depth (F α) (amf_construction α).flat_sequence_weight j₀ vr (r α * a / (P : ℕ)) ≤ ϑ)) :
+    (∑ α, r α) * infinite_place_coefficient_data * a * ∑ P ∈ Ps, Real.log (P : ℕ) *
+        (integrated_cutoff_function (m ^ 2 / (P : ℕ)) / m ^ 2 -
+          integrated_cutoff_function (vr * m ^ 2 / (P : ℕ)) / (vr * m ^ 2)) -
+      ∑ P ∈ Ps, Real.log (P : ℕ) * (∑ α, (4 * (amf_construction α).n * (g.β * Real.exp (iA α * g.η)) / (P : ℕ) +
+          ϑ * Real.log (r α * a / g.β) + 4 * g.η * s α P * (g.K * g.η)) +
+        Fintype.card σ * (2 * B + 100) * a / (P : ℕ)) ≤
+    ∑ P ∈ Ps, Real.log (P : ℕ) * ∑ α, ((g.interval_indicator_function (iA α) (exponential_map_definition α)).defect_term (r α * a) (s α P) (P : ℕ) +
+      ((amf_construction α).truncated_function_extension (iA α)).defect_term (g.β * Real.exp (iA α * g.η)) (s α P) (P : ℕ) -
+      s α P * Real.log (P : ℕ)) := by
+  have hper : ∀ P ∈ Ps, (∑ α, r α) * infinite_place_coefficient_data * a *
+        (integrated_cutoff_function (m ^ 2 / (P : ℕ)) / m ^ 2 -
+          integrated_cutoff_function (vr * m ^ 2 / (P : ℕ)) / (vr * m ^ 2)) -
+      ((∑ α, (4 * (amf_construction α).n * (g.β * Real.exp (iA α * g.η)) / (P : ℕ) +
+          ϑ * Real.log (r α * a / g.β) + 4 * g.η * s α P * (g.K * g.η))) +
+        Fintype.card σ * (2 * B + 100) * a / (P : ℕ)) ≤
+      ∑ α, ((g.interval_indicator_function (iA α) (exponential_map_definition α)).defect_term (r α * a) (s α P) (P : ℕ) +
+        ((amf_construction α).truncated_function_extension (iA α)).defect_term (g.β * Real.exp (iA α * g.η)) (s α P) (P : ℕ) -
+        s α P * Real.log (P : ℕ)) := by
+    intro P hPs
+    have hP2 : 2 ≤ (P : ℕ) := P.2.two_le
+    have hq_inv : (0 : ℝ) < ((P : ℕ) : ℝ) := by exact_mod_cast (show 0 < (P : ℕ) by omega)
+    have hI := depth_integral_lower_bound (n := fun α => ((amf_construction α).n : ℝ)) (t := fun α => (amf_construction α).flat_sequence_weight)
+      hD hw hm ha h_second_component_14 ratio_le_one hB hF ht hn hq_inv
+    have hsum := Finset.sum_le_sum (s := Finset.univ) (fun α _ => depth_integral_upper_bound (amf_construction α) hK (hL α).1 (hL α).2.1
+      (hL α).2.2 (h1 α) (h0 α) (hD α) coord_i_le_k_sq sieve_bound (hH α) hP2 (hP P hPs α) h_threshold_pos (hs α P hPs))
+    have hsplit : ∀ (f x : σ → ℝ), ∑ α, (f α - x α) = ∑ α, f α - ∑ α, x α :=
+      fun f x => Finset.sum_sub_distrib _ _
+    have key : ∑ α, ((∫ μ in Set.Ioc 0 (r α * a / (P : ℕ)), depth (F α) (amf_construction α).flat_sequence_weight j₀ vr μ / μ) -
+          4 * (amf_construction α).n * (g.β * Real.exp (iA α * g.η)) / (P : ℕ) - ϑ * Real.log (r α * a / g.β) -
+          4 * g.η * s α P * (g.K * g.η)) =
+        ∑ α, (∫ μ in Set.Ioc 0 (r α * a / (P : ℕ)), depth (F α) (amf_construction α).flat_sequence_weight j₀ vr μ / μ) -
+          ∑ α, (4 * (amf_construction α).n * (g.β * Real.exp (iA α * g.η)) / (P : ℕ) +
+          ϑ * Real.log (r α * a / g.β) + 4 * g.η * s α P * (g.K * g.η)) := by
+      rw [← hsplit]
+      refine Finset.sum_congr rfl fun α _ => ?_
+      ring
+    linarith
+  have log_bound_8 := Finset.sum_le_sum (fun P hPs => mul_le_mul_of_nonneg_left (hper P hPs)
+    (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le : (1 : ℝ) ≤ ((P : ℕ) : ℝ))))
+  refine le_trans (le_of_eq ?_) log_bound_8
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun P _ => ?_
+  ring
+
+end additive_combinatorics_sieve

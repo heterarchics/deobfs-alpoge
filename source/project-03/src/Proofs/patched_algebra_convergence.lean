@@ -1,0 +1,98 @@
+module
+public import Proofs.patched_algebra_existence
+public import Proofs.diaphragm_frobenius_lift
+public import Proofs.flat_base_change_vanishing
+public import Proofs.integral_closure_ratfunc
+public import Proofs.quotient_tensor_poly_equiv
+public import Proofs.flat_base_change_property
+public import Proofs.ratio_submonoid_denominator
+public import Proofs.ring_hom_localization_transfer
+public import Proofs.aeval_shift_kernel
+public import Proofs.homogeneous_component_transfer
+public import Proofs.homogeneous_ideal_components
+public import Proofs.tensor_unit_ideal_containment
+public import Proofs.homogeneous_eval_base_change
+public import Proofs.aeval_range_characterization
+public import Proofs.fractional_ideal_division
+public import Proofs.valuation_ring_localization
+public import Proofs.tensor_smooth_lifting
+public import Proofs.derivation_restriction_transfer
+public import Proofs.localization_transfer_2
+public import Proofs.localized_module_inclusion
+public import Proofs.localization_rank_bound
+public import Proofs.valuation_ring_transfer
+public import Proofs.cofactor_adjugate_identities
+public import Proofs.unit_valuation_smooth_transfer
+public import Proofs.special_element_derivations
+public import Proofs.kaehler_differential_lift
+public import Proofs.eigenspace_graded_submodule
+public import Proofs.graded_unit_scaling_automorphism
+public import Proofs.localization_lifting
+public import Proofs.localization_coordinate_ring
+public import Proofs.denominator_ideal_transfer
+public import Proofs.denominator_integral_descent
+public import Proofs.unit_ratio_discriminant
+public import Proofs.pole_power_submodule_equiv
+public import Proofs.tensor_measure_transfer
+public import Proofs.form_formula_implication
+public import Proofs.coord_bundle_determinant
+public import Proofs.tensor_basis_independence
+public import Proofs.adjoin_ring_hom_compat
+public import Proofs.tensor_monomial_compatibility
+public import Proofs.frobenius_twist_identities
+public import Proofs.algebra_map_minor_volume
+public import Proofs.twoadic_eigenspace_covering
+public import Proofs.scaling_twist_existence
+public import Proofs.derivation_scaling_divisor
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations.valuation_ring_division_transfer
+
+open descent_data_frobenius_lifting
+
+theorem manifold_chart_compatibility_holds : smooth_and_lifting_property := tensor_equiv_implies_smooth_lifting_valuation_ring_division_transfer_3 tensor_product_algebra_equiv_instance
+
+theorem minor_divisibility_lifting_holds : minor_divisibility_lifting :=
+  conjunction_implies_divisibility_lifting away_localization_property_holds manifold_chart_compatibility_holds derivative_and_volume_preservation_holds
+    localization_preserves_span_and_independence_valuation_ring_division_transfer_3 localization_preserves_module_decomposition_valuation_ring_division_transfer_3 localization_module_rank_bound_valuation_ring_division_transfer_3 main_result_placeholder_valuation_ring_division_transfer
+    ideal_map_coefficient_transfer_valuation_ring_division_transfer_2
+
+theorem main_convergence_or_approximation_property_holds : main_convergence_or_approximation_property :=
+  main_theorem_derivation flat_base_change_preserves_property_holds main_result_99 ring_hom_extension_property_assembly
+    (implication_chain_to_containment_instance kernel_of_evaluation_characterization_holds system_height_transfer_theorem homogeneous_ideal_preserved_under_ring_hom)
+    injectivity_of_base_change_map_holds range_characterization_unit_scaling homogeneous_preimage_property_descent_data_frobenius_lifting_2 main_ideal_membership_result
+
+theorem form_evaluation_formula_holds : form_evaluation_formula :=
+  prior_hypotheses_imply_form_formula main_result_85
+
+theorem existence_of_patched_algebra_holds : existence_of_patched_algebra :=
+  existence_of_patched_algebra_proved away_localization_property_holds minor_divisibility_lifting_holds
+    (hypotheses_implies_coordinate_property_valuation_ring_division_transfer_3 away_localization_property_holds manifold_chart_compatibility_holds) main_convergence_or_approximation_property_holds
+    (existence_implies_main_discriminant adjoin_smooth_formally_smooth_transfer_valuation_ring_division_transfer_3 main_result_12 kahler_differentials_basis_conclusion
+      existence_of_diaphragm_structure_descent_data_frobenius_lifting_3)
+    existence_of_measure_on_discriminant (form_formula_implies_rank_property_valuation_ring_division_transfer_3 form_evaluation_formula_holds)
+
+theorem main_smoothness_result_valuation_ring_division_transfer : bounded_height_framework.gaussian_theta_transformations.main_smoothness_statement :=
+  main_result_valuation_ring_division_transfer_3 away_localization_property_holds existence_of_patched_algebra_holds
+    (conjunction_of_three_hypotheses_implies_main_result main_result_85 tensor_universal_property_holds adjoin_smooth_formally_smooth_transfer_valuation_ring_division_transfer_3)
+    (main_implication_with_base_change_holds main_result_85)
+    (minor_determinant_implies_determinant_one main_result_85) graded_scaling_automorphism_extension_holds
+    (scaling_implies_twist_existence_valuation_ring_division_transfer_3 trivial_consequence tensor_universal_property_holds)
+    (scaling_implies_measure_det_formula_valuation_ring_division_transfer_3 trivial_consequence) (main_result_valuation_ring_division_transfer_2 away_localization_property_holds)
+    (denominator_ideal_implies_integral_descent_valuation_ring_division_transfer_3 (main_result_valuation_ring_division_transfer_2 away_localization_property_holds))
+    (prior_hypotheses_implies_measure_transfer_valuation_ring_division_transfer_3 main_result_85)
+    (main_theorem_11 form_evaluation_formula_holds ring_hom_extension_property_assembly)
+    (lattice_existence_from_hypotheses opaque_2adic_surjectivity_result geometric_data_holds adjoin_smooth_formally_smooth_transfer_valuation_ring_division_transfer_3) trivial_consequence
+
+theorem trivial_geometry_instance : unit_denominator_minor_condition := main_result_valuation_ring_division_transfer_4 hahn_series_homogeneous.nakayama_uniform_bound_main
+
+theorem exists_rational_function_with_nonempty_fraction_ring (k : Type) [Field k] :
+    ∃ (F : geometric_data_bundle ℤ (RatFunc ℚ) 0) (ρ : F.extension_data_valuation_ring_integral_closure k),
+      Nonempty (patched_algebra_data ρ 1 (FractionRing ρ.Red)) := by
+  obtain ⟨F, i, E, h, hρ⟩ := trivial_geometry_instance
+  obtain ⟨ρ⟩ := hρ k
+  exact ⟨F, ρ, existence_of_patched_algebra_holds _ _ _ F k ρ i E 1 _ (AlgHom.id _ _) Function.injective_id
+    (h ▸ dvd_rfl) (by simp)⟩
+
+end bounded_height_framework.gaussian_theta_transformations.valuation_ring_division_transfer

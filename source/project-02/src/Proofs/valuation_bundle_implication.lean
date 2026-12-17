@@ -1,0 +1,171 @@
+import Proofs.frame_factorization_bundle
+import Proofs.sup_norm_polynomial_valuation
+import Proofs.transcendental_valuation_alt
+import Proofs.valuation_approximation_transfer_2
+import Proofs.gauss_valuation_polynomial
+import Proofs.valuation_extension_3
+import Proofs.valuation_composition
+import Proofs.valuation_transcendental_chain
+import Proofs.valuation_separation_approximation
+import Proofs.valuation_extension_bounds
+import Proofs.valuation_transcendence_4
+import Proofs.valuation_residue_field_2
+import Proofs.galois_valuation_separation_2
+import Proofs.galois_separation_unit
+import Proofs.valuation_extension_hypotheses
+import Proofs.valuation_transcendence_implication
+import Proofs.valuation_approximation_basis
+import Proofs.valuation_ring_implication_2
+import Proofs.valuation_hensel
+import Proofs.valuation_derivation_bound_3
+import Proofs.derivation_aeval_formula
+import Proofs.prop_implication_v99
+import Proofs.valuation_transcendental_implication
+import Proofs.valuation_residue_approximation_2
+import Proofs.bounded_module_hypotheses
+import Proofs.seminorm_valuation_module
+import Proofs.integral_element_adjoin_2
+import Proofs.valuation_polynomial_bound
+import Proofs.denominator_clearing_valuation
+import Proofs.block_diagonal_det_norm
+import Proofs.norm_transcendental_divisibility
+import Proofs.hypothesis_chain_b_2
+import Proofs.valuation_approximation_transfer
+import Proofs.valuation_root_multiplicity_3
+import Proofs.valuation_root_multiplicity_2
+import Proofs.finsupp_sum_decomposition
+import Proofs.valuation_sum_formula
+import Proofs.separating_element_differential
+import Proofs.ring_hom_extension_property
+import Proofs.approximation_classification
+import Proofs.partial_fraction_decomposition
+import Proofs.perturbation_main_implication
+import Proofs.valuation_sum_identity_2
+import Proofs.valuation_sum_identity
+import Proofs.submodule_rank_bound_2
+import Proofs.weighted_valuation_approximation
+import Proofs.height_weight_valuation_approximation
+import Proofs.special_pair_structure
+import Proofs.scaling_element_existence
+import Proofs.local_multiplication_closure
+import Proofs.germ_factorization
+import Proofs.derivative_monomial_dependence
+import Proofs.germ_decomposition
+import Proofs.valuation_bound_alias
+import Proofs.product_valuation_implication
+import Proofs.inverse_valuation_implication
+import Proofs.valuation_root_bound
+import Proofs.integral_opaque_property_2
+import Proofs.valuation_frame_solution
+import Proofs.valuation_residue_approximation_3
+import Proofs.valuation_residue_approximation_4
+import Proofs.off_diagonal_nonvanishing
+import Proofs.valuation_pole_additivity
+import Proofs.valuation_scaling_bounds
+import Proofs.frame_valuation_factorization
+import Proofs.lift_preserves_base
+import Proofs.co_shifted_valuation
+import Proofs.valuation_residue_approx
+import Proofs.valuation_filtration_hypotheses
+import Proofs.valuation_zero_properties
+import Proofs.valuation_approximation_7
+import Proofs.valuation_degree_inequality
+import Proofs.reverse_degree_cardinality
+import Proofs.valuation_residue_field
+import Proofs.valuation_residue_properties
+import Proofs.valuation_residue_approximation_5
+import Proofs.galois_stable_factorization
+import Proofs.separating_valuation_approximation
+import Proofs.valuation_residue_bounds
+import Proofs.separability_galois_fixed
+import Proofs.galois_valuation_contraction
+import Proofs.bounded_approximation_3
+
+namespace bounded_height_framework.reduced_basis_valuation.counting_bound_axioms
+
+theorem seq_elem : valuation_subring_axioms where
+  val_ext_alias := valuation_extension_property_alt
+  transcendental_valuation_characterization_alias_2 := transcendental_valuation_characterization_alt
+  ext_implies_approx := valuation_extension_implies_approximation
+  extension_implies_transc := extension_implies_transcendental_extension_holds
+  valuation_ext := algebraic_valuation_extension_alt_holds
+  valuation_comp_alias := valuation_composition_property_main
+  chain_implies_conclusion := main_hypothesis_chain_result
+  approx_from_main := basis_bound_implies_approximation_valuation_residue_field_approximation
+  extension_from_approximation_2 := valuation_extension_from_approximation
+  transcendental_from_extension_2 := transcendental_from_valuation_extension
+  lift_implies_base_prop_2 := main_result_lattice_approximation_implication
+  sep_approx_chain := approximation_implies_galois_valuation_separation
+  galois_extension := galois_extension_from_separation_result
+  field_main_implication := general_extension_from_hypotheses_valuation_residue_field_approximation_2
+  valuation_ring_implication_6 := opaque_valuation_ring_implication
+  valuation_residue_approx_5 := valuation_ring_implication_b_valuation_residue_field_approximation_3
+  valuation_ring_implication_2 := holds_valuation_residue_field_approximation
+  valuation_residue_approx_2 := valuation_ring_implication_d_valuation_residue_field_approximation_2
+  val_ring_imp_e := valuation_ring_derivation_submodule_bound
+  local_implication_double_c_2 := instance_valuation_residue_field_approximation
+  height_house_bound := main_3
+  valuation_ring_implication_5 := valuation_ring_transcendental_implication
+  norm_implies_integral := is_valuation_residue_field_approximation
+  bounded_module := bounded_module_from_hypotheses
+  finite_module_from_hypotheses_2 := opaque_finite_module_from_hypotheses
+  h_integral_element_2 := main_result_integral_element_from_hypotheses
+  val_ext_from_hyp := valuation_extension_from_hypotheses_main
+  tensor_smooth_lifting := valuation_boundedness_from_six_hypotheses_valuation_residue_field_approximation_2
+  norm_product_formula_alias_valuation_residue_field_approximation := norm_product_formula_alias_valuation_residue_field_approximation_2
+  norm_product_transcendental := norm_product_transcendental_divisibility
+  chain_four := hypothesis_chain_b_theorem
+  norm_factorization_implication := norm_factorization_implication_valuation_residue_field_approximation_2
+  root_mult_implies := root_multiplicity_formula_implication_result
+  valuation_root_impl := valuation_root_multiplicity_implication_valuation_residue_field_approximation_2
+  lattice_implies_separating := lattice_reduction_implies_pair_separating_functionals
+  degree_additivity_implication_2 := main_result_136
+  degree_bounds_partials := differential_operator_separation_chain
+  ring_hom_ext_prop := ring_homomorphism_extension_property_valuation_residue_field_approximation
+  approximation_classification := approximation_classification_implies_proof
+  partial_fraction_chain := partial_fraction_decomposition_main_valuation_residue_field_approximation
+  perturbation_chain := perturbation_implies_main
+  bounded_root_set := valuation_sum_identity_conditional_valuation_residue_field_approximation_3
+  valuation_sum_cond := valuation_sum_identity_nonzero_conditional
+  rank_bound_valuation_approx := submodule_rank_bound_conditional_valuation_residue_field_approximation_2
+  approx_cond := approximation_submodule_existence_conditional_valuation_residue_field_approximation_3
+  valuation_surj := valuation_bound_surjectivity_conditional_valuation_residue_field_approximation_3
+  special_pair_conditional := main_result_208
+  scaling_element_conditional := main_result_scaling_element_existence
+  height_implication_2 := local_multiplication_closure_conditional_valuation_residue_field_approximation_2
+  base_implies_germ_2 := germ_factorization_implication_holds
+  lin_dep_impl := active_vertex_implies_monomial_dependence_valuation_residue_field_approximation
+  germ_decomposition := germ_decomposition_main_result
+  valuation_residue_approx := valuation_bound_implication_alias
+  product_valuation_implication := product_valuation_implication_valuation_residue_field_approximation_3
+  h_inv_val_impl := inverse_valuation_implication_holds
+  valuation_root_bound := valuation_root_bound_implication_holds
+  trivial_pred_implication := integral_implies_opaque_property2_instance
+  val_frame_hyp := valuation_frame_solution_hypotheses_hold
+  finite_set_approx_alias := finite_set_approximation_property_valuation_residue_field_approximation_3
+  off_diagonal_valuation_hyp := off_diagonal_sum_valuation_bound_hypotheses_inhabited
+  off_diag_nonvanish := off_diagonal_nonvanishing_main
+  off_diag_valuation_hypotheses := off_diagonal_valuation_membership
+  off_diag_transfer_2 := main_result_117
+  h_approximation_6 := frame_valuation_factorization
+  lift_preservation_4 := lift_preserves_base_proposition
+  unique_root_conditional := unique_root_existence_from_main_hypotheses
+  kappa_conditional := hypotheses_for_kappa_formula_holds
+  formula_conditional := main_result_hypotheses_for_up_minus
+  term_kvdjrh := up_minus_bounds_hypotheses
+  finset_sum_bound_2 := main_result_finset_sum_bound_hypotheses
+  degree_cardinality_conditional := degree_cardinality_inequality_hypotheses
+  h_reverse_degree := hypotheses_imply_reverse_degree_cardinality_inequality
+  refined_existence_hypotheses := main_theorem_14
+  factorization_statement := factorization_implies_property_S
+  galois_finset_stmt := main_result_valuation_residue_field_approximation
+  extended_scheme_cofinal_bounds_2 := galois_stable_factorization_holds
+  offdiag_equivalence := valuation_offdiag_equivalence_valuation_residue_field_approximation_2
+  valuation_bound_9 := non_algebraic_valuation_bound_valuation_residue_field_approximation_3
+  galois_fixed_pt_approx := galois_fixed_point_statement_valuation_residue_field_approximation_3
+  galois_contraction := main_result_112
+  h_main_valuation_hypotheses := main_theorem_bounded_approximation_implication
+
+theorem done : conjecture_bundle_reduced_basis_valuation → combined_axioms_bundle → combined_coverage_property ∧ def_derivation_height_main_2 ∧ valuation_approximation_main_reduced_basis_valuation := core_conjunction seq_elem
+
+end bounded_height_framework.reduced_basis_valuation.counting_bound_axioms

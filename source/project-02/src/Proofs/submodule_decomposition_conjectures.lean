@@ -1,0 +1,37 @@
+import Proofs.reduced_arithmetic_data
+import Proofs.lattice_reduction_axioms_2
+import Proofs.lattice_reduction_bundle
+import Proofs.valuation_bundle_implication
+import Proofs.setup_implies_skeleton
+import Proofs.combined_coverage_conclusion
+import Proofs.valuation_chart_conclusion
+import Proofs.derivation_trace_conjunction
+import Proofs.height_bound_implication
+import Proofs.main_implication_chain_4
+import Proofs.opaque_conclusion_chain
+import Proofs.lattice_reduction_assembly
+import Proofs.lattice_reduction_axioms
+import Proofs.moduli_field_bounds
+import Proofs.permuted_submodule_goals
+
+namespace bounded_height_framework.reduced_basis_valuation
+
+theorem fin_curry_equiv : lattice_reduction_axioms_reduced_basis_valuation :=
+  ⟨lattice_reduction_axioms_holds, lattice_reduction_axioms_imply_combined_bundle, fun c a => (counting_bound_axioms.done c a).2.2, modular_action_structure.done, lattice_reduction_dimension_formula.done, valuation_chart_existence.done,
+    fun G _ _ _ => ⟨(counting_bound_axioms.done G.def_X G.combined_axioms).2.1, (counting_bound_axioms.done G.def_X G.combined_axioms).1⟩, lattice_reduction_core.done, Height.done,
+    integral_closure_condition_integral_closure_valuation_correspondence.done, lattice_reduction_main.done, Pair.done, derivation_extension_lattice_reduction.done⟩
+
+theorem full_implies_reduced : reduced_arithmetic_data := fin_curry_equiv.full_implies_reduced
+
+open derivation_extension_lattice_reduction in
+theorem extended_scheme_structure_instance : injective_nonzero_galois_stable.main_prop_structure :=
+  have c := lattice_reduction_axioms_holds
+  have p := full_implies_reduced.pairing
+  have a := lattice_reduction_implies_transfer_properties c
+  have e : combined_properties_conjunction_derivation_extension_lattice_reduction := ⟨a, double_implication_chain_result c a, triple_axioms_imply_flatness_rank_transfer c a (double_implication_chain_result c a), main_result_lattice_reduction_implies_derivation_vanishing c derivation_extension_algebraic_characterization_holds a⟩
+  ⟨c, p, derivation_extension_algebraic_characterization_holds, standard_extensions_exist_main_approximation_theorem c, e, lattice_reduction_main_derivation_extension_lattice_reduction c, main_result_91 e, lattice_reduction_to_quasi_translation c bounded_rank_factorization_opaque, lattice_reduction_to_flat_derivations c p, lattice_reduction_implies_trivial_automorphism c p,
+    implication_f_holds (main_result_66 c derivation_extension_algebraic_characterization_holds e) (lattice_reduction_main_derivation_extension_lattice_reduction c), intermediate_field_finite_generation_fixed_point⟩
+
+theorem good_reduction_height_bound : injective_nonzero_galois_stable.frame_degree_bound_conjecture ∧ injective_nonzero_galois_stable.transcendental_degree_lower_bound_conjecture ∧ injective_nonzero_galois_stable.intermediate_field_transcendental_conjecture ∧ moduli_field_extension_hypothesis := injective_nonzero_galois_stable.done extended_scheme_structure_instance full_implies_reduced.bound
+
+end bounded_height_framework.reduced_basis_valuation

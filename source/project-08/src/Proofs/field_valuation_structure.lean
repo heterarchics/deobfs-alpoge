@@ -1,0 +1,284 @@
+import Proofs.smooth_proper_valuation_cover
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+open height_bound_conjectures_2
+
+structure field_extension_properties_structure : Prop where
+  closure : Field.frame_element_transcendence
+  slope : Field.herbrand_dimension_formula_2.weighted_potential_structure
+  regular : Field.residue_finiteness_property
+  surjective_cover : Field.surjective_pair_condition
+
+def main_hypotheses_imply_separation_shift_injectivity : Prop := field_extension_properties_structure → conjecture_main_properties
+def integrability_implies_uniform_bounded_params_field_extension_valuation : Prop := dedekind_valuation_properties → cone_module_product_expansion
+def field_props_dedekind_valuation_implies_transcendental_valuation_structure : Prop := field_extension_properties_structure → conjecture_main_properties → dedekind_valuation_properties → transcendental_valuation_structure
+def transcendental_dedekind_implies_algebraic_valuation_structure : Prop := transcendental_valuation_structure → dedekind_valuation_properties → ramification_filtration
+def dedekind_bounded_algebraic_implies_modular : Prop := dedekind_valuation_properties → cone_module_product_expansion → ramification_filtration → herbrand_quotient_unique
+def full_chain_implies_construction : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → ramification_filtration → herbrand_dimension_formula
+def lift_approximation_implies_base_field_property : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → short_element_data
+def intermediate_field_evaluation : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → dedekind_valuation_properties → cone_module_product_expansion → ramification_filtration → growth_function_lower_bounds
+def conjecture_algebraic_implies_derivative_criterion : Prop := conjecture_main_properties → ramification_filtration → derivative_valuation_criterion
+def full_valuation_hypotheses_implies_trace_derivation_equivalence : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → dedekind_valuation_properties → growth_function_lower_bounds → derivative_valuation_criterion → kaehler_trace_equivalence_heights_valuations_kahler
+def valuation_lift_trace_implies_herbrand_rank_characterization : Prop := conjecture_main_properties → transcendental_valuation_structure → herbrand_quotient_unique → herbrand_dimension_formula → short_element_data → kaehler_trace_equivalence_heights_valuations_kahler → herbrand_rank_characterization_field_extension_valuation_2
+def conjecture_dedekind_algebraic_implies_smooth_algebras : Prop := conjecture_main_properties → dedekind_valuation_properties → ramification_filtration → smooth_algebras_and_standard_smooth_map
+def prop_f_tensor_product_domain_implication : Prop := conjecture_main_properties → perfect_field_integrally_closed_property
+def prop_g_pushout_preservation_implication : Prop := conjecture_main_properties → perfect_field_integrally_closed_property → pushout_preserves_transcendence_and_degree
+def prop_h_transfer_property_implication : Prop := field_extension_properties_structure → transcendental_valuation_structure → herbrand_rank_characterization_field_extension_valuation_2 → smooth_algebras_and_standard_smooth_map → pushout_preserves_transcendence_and_degree → transfer_of_property_field_extension_valuation
+def prop_i_valuation_subring_separation_implication : Prop := transcendental_valuation_structure → dedekind_valuation_properties → cone_module_product_expansion → ramification_filtration → herbrand_dimension_formula → valuation_subring_separation_field_extension_valuation
+def final_conclusion_valuation_norm_equivalence_implication : Prop := ramification_filtration → hydra_step_closure_properties
+def prop_k_transcendental_degree_bound_implication : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → ramification_filtration → valuation_subring_separation_field_extension_valuation → hydra_step_closure_properties → transcendental_element_degree_bound_field_extension_valuation
+def prop_l_power_degree_formula_implication : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → power_degree_formula
+def prop_m_number_field_specialization_implication : Prop := field_extension_properties_structure → herbrand_rank_characterization_field_extension_valuation_2 → pushout_preserves_transcendence_and_degree → transfer_of_property_field_extension_valuation → bounded_bivariate_polynomial → valuation_ring_homomorphism_property →
+  valuation_subring_units_and_extensions
+def prop_implies_field_extension_valuation : Prop := adic_completion_exists → main_estimates_and_descent → l_function_analytic
+def prop_o_field_extension_valuation_2 : Prop := noetherian_integrally_closed_transcendental → etal_specialization_property → adjoin_torsion_free_property
+def prop_p_field_extension_valuation_2 : Prop := noetherian_integrally_closed_transcendental → etal_specialization_property → valuation_ring_homomorphism_property → structure_nonempty_property
+def prop_order_nonvanishing : Prop := noetherian_integrally_closed_transcendental → etal_specialization_property → valuation_ring_homomorphism_property → good_hypothesis
+def prop_subalgebra_image : Prop := good_hypothesis → etal_specialization_property → valuation_ring_homomorphism_property → subalgebra_image_property
+def prop_germ_structure_exists : Prop := dedekind_valuation_properties → noetherian_integrally_closed_transcendental → valuation_ring_homomorphism_property → adjoin_torsion_free_property → good_hypothesis → subalgebra_image_property → over_valuation_subring_property
+def prop_separation : Prop := good_hypothesis → structure_uniqueness_property
+def prop_e_field_extension_valuation : Prop := transcendental_valuation_structure → ramification_filtration → valuation_ring_homomorphism_property → good_hypothesis → homogeneous_vanishing_height
+def prop_f_field_extension_valuation : Prop := transcendental_valuation_structure → ramification_filtration → dedekind_valuation_properties → cone_module_product_expansion → adjoin_torsion_free_property → inverse_approximation_property
+def prop_g_field_extension_valuation : Prop := transcendental_valuation_structure → dedekind_valuation_properties → valuation_ring_homomorphism_property → structure_uniqueness_property → homogeneous_vanishing_height → inverse_approximation_property → cone_truncation_and_extension
+def prop_h_field_extension_valuation : Prop := conjecture_main_properties → transcendental_valuation_structure → l_function_analytic → subalgebra_integrality_propagation → inverse_approximation_property → cone_truncation_and_extension → simultaneous_approximation_property_field_extension_valuation
+def prop_i_field_extension_valuation : Prop := conjecture_main_properties → transcendental_valuation_structure → ramification_filtration → good_hypothesis → valuation_ring_homomorphism_property → simultaneous_approximation_property_field_extension_valuation → entropy_structure
+def prop_j_field_extension_valuation : Prop := perfect_field_integrally_closed_property → noetherian_integrally_closed_transcendental → adic_completion_exists → main_estimates_and_descent → good_hypothesis → padic_integrality
+def prop_k_field_extension_valuation : Prop := good_hypothesis → valuation_ring_homomorphism_property → padic_integrality → quotient_trdeg_lemmas
+def prop_l_field_extension_valuation : Prop := ramification_filtration → good_hypothesis → valuation_ring_homomorphism_property → over_valuation_subring_property → homogeneous_vanishing_height → entropy_structure → transcendental_element_has_nonempty_witness
+def prop_m_field_extension_valuation : Prop := field_extension_properties_structure → conjecture_main_properties → hydra_step_closure_properties → power_degree_formula → good_hypothesis → homogeneous_vanishing_height → entropy_structure → quotient_trdeg_lemmas →
+  transcendental_sum_equals_finrank_and_derivation_lift
+def prop_n_field_extension_valuation : Prop := conjecture_main_properties → structure_uniqueness_property → entropy_structure → transcendental_element_has_nonempty_witness → transcendental_sum_equals_finrank_and_derivation_lift → configuration_valuation_subring_determined
+def prop_o_field_extension_valuation_3 : Prop := perfect_field_integrally_closed_property → pushout_preserves_transcendence_and_degree → discriminant_real_arithmetic → adjoin_root_family_preservation → adjoin_root_injectivity_and_irreducibility
+def prop_p_field_extension_valuation_3 : Prop := valuation_ring_homomorphism_property → discriminant_real_arithmetic → adjoin_root_injectivity_and_irreducibility → configuration_valuation_subring_determined → valuation_subring_uniqueness_from_adjoin_root
+def prop_configuration_lattice_well_founded : Prop := valuation_ring_homomorphism_property → good_hypothesis → valuation_subring_uniqueness_from_adjoin_root → configuration_lattice_is_well_founded
+def main_conjecture_implication_chain_a : Prop := dedekind_valuation_properties → graded_lifts_homogeneous → valuation_ring_homomorphism_property → adjoin_torsion_free_property → good_hypothesis → derivation_existence_with_valuation_control_field_extension_valuation
+def germ_to_derivation_implication : Prop := over_valuation_subring_property → derivation_existence_with_valuation_control_field_extension_valuation → derivation_image_preserves_opaque_ideal
+def valuation_bound_surjectivity_implication : Prop := conjecture_main_properties → herbrand_rank_characterization_field_extension_valuation_2 → adjoin_torsion_free_property → quotient_trdeg_lemmas → derivation_existence_with_valuation_control_field_extension_valuation → derivation_image_preserves_opaque_ideal → base_degree_dominates_configuration_degree
+def long_implication_chain_e : Prop := conjecture_main_properties → herbrand_rank_characterization_field_extension_valuation_2 → transcendental_element_degree_bound_field_extension_valuation → power_degree_formula → bounded_bivariate_polynomial → quotient_trdeg_lemmas → transcendental_element_has_nonempty_witness →
+  transcendental_sum_equals_finrank_and_derivation_lift → configuration_lattice_is_well_founded → base_degree_dominates_configuration_degree → is_orthogonal_all_levels
+def number_field_genus_place_bound_implication : Prop := herbrand_rank_characterization_field_extension_valuation_2 → structure_nonempty_property → good_hypothesis → is_orthogonal_all_levels → valuation_subring_membership_iff_finite_place_le_one_field_extension_valuation_2 → approximable_by
+def smooth_integral_closure_implication : Prop := field_extension_properties_structure → transcendental_valuation_structure → herbrand_rank_characterization_field_extension_valuation_2 → smooth_algebras_and_standard_smooth_map → formal_smoothness_dvr_valuation
+def algebraic_independence_and_divisors : Prop := special_inverse_set → generic_point_open_characterization → derivation_jacobian_etale → smooth_proper_covering_family
+def open_immersion_smooth_dim1_implication : Prop := existence_of_special_pair → smooth_rel_dim1_property
+def valuation_chain_six_hypotheses : Prop := dedekind_valuation_properties → etal_specialization_property → noetherian_integrally_closed_transcendental → special_inverse_set → generic_point_open_characterization → derivation_jacobian_etale → curve_valuation_bijection
+def curve_bijection_implies_bounded_determinant : Prop := curve_valuation_bijection → number_field_p_adic_transfer
+def dedekind_valuation_chain_to_subalgebra_decomposition : Prop := dedekind_valuation_properties → ramification_filtration → generic_point_open_characterization → curve_valuation_bijection → intersection_subalgebra_decomposition
+def curve_bijection_implies_derivation_existence : Prop := curve_valuation_bijection → main_implication_framework
+def derivation_control_implies_transition_matrix : Prop := main_implication_framework → isomorphism_iff_field_equiv
+def integral_closure_implies_uniform_domain : Prop := integral_closure_sup_open_immersion → field_structure_main_convergence
+def integral_closure_implies_cover_separated : Prop := integral_closure_sup_open_immersion → cover_base_separated_field_extension_valuation_3 → proper_smooth_transfer
+def integral_closure_implies_valuation_pullback : Prop := integral_closure_sup_open_immersion → valuation_pullback_existence
+def tensor_domain_implies_geometric_integrality : Prop := perfect_field_integrally_closed_property → integrality_and_tensor_domain_lemmas
+def main_bundle_implies_canonical_model : Prop := field_extension_properties_structure → conjecture_main_properties → transcendental_valuation_structure → smooth_algebras_and_standard_smooth_map → proper_smooth_transfer → integrality_and_tensor_domain_lemmas → transcendental_canonical_model
+def transition_matrix_implies_finite_classification : Prop := isomorphism_iff_field_equiv → finite_family_classification
+def herbrand_valuation_lifts_implies_curve_axiom : Prop := herbrand_rank_characterization_field_extension_valuation_2 → curve_valuation_bijection → algebraic_element_lifts → number_field_p_adic_transfer → evaluation_continuity_factorization
+def valuation_dvr_generic_implies_rational_parametrization : Prop := ramification_filtration → discrete_valuation_rings_and_embeddings → generic_point_open_characterization → curve_valuation_bijection → number_field_p_adic_transfer → valuation_subring_coatom
+def uniform_domain_and_canonical_model_implies_curve_existence : Prop := field_structure_main_convergence → transcendental_canonical_model → curve_existence
+def herbrand_decomposition_complexity_implies_bounded_complexity : Prop := herbrand_rank_characterization_field_extension_valuation_2 → intersection_subalgebra_decomposition → isomorphism_iff_field_equiv → field_structure_main_convergence → transcendental_canonical_model → evaluation_continuity_factorization → bounded_complexity_property_field_extension_valuation_3
+def number_field_smooth_covering_implies_finite_place_correspondence : Prop := approximable_by → formal_smoothness_dvr_valuation → smooth_proper_covering_family → existence_of_special_pair → smooth_rel_dim1_property → isomorphism_iff_field_equiv → field_structure_main_convergence →
+  proper_smooth_transfer → valuation_pullback_existence → transcendental_canonical_model → evaluation_continuity_factorization → finite_place_correspondence
+def eight_prop_implication_chain_field_extension_valuation : Prop := herbrand_rank_characterization_field_extension_valuation_2 → isomorphism_invariance_of_properties → evaluation_continuity_factorization → valuation_subring_coatom → curve_existence → finite_place_correspondence → valuation_subring_membership_iff_finite_place_le_one_field_extension_valuation_2 →
+  counting_function_height_spectrum
+
+structure field_structure_bundle : Prop where
+  main_hypotheses_imply_separation_shift_injectivity_2 : main_hypotheses_imply_separation_shift_injectivity
+  dedekind_val_props : dedekind_valuation_properties
+  integrability_implies_uniform_bounded_params_field_extension_val : integrability_implies_uniform_bounded_params_field_extension_valuation
+  valuation_implies : field_props_dedekind_valuation_implies_transcendental_valuation_structure
+  dedekind_valuation_impl : transcendental_dedekind_implies_algebraic_valuation_structure
+  dedekind_implies_modular : dedekind_bounded_algebraic_implies_modular
+  full_chain_implies_construction_2 : full_chain_implies_construction
+  lift_implies_base_prop : lift_approximation_implies_base_field_property
+  intermediate_eval : intermediate_field_evaluation
+  derivative_criterion : conjecture_algebraic_implies_derivative_criterion
+  valuation_trace_equiv : full_valuation_hypotheses_implies_trace_derivation_equivalence
+  valuation_lift_trace_implies_herbrand_rank_characterization_2 : valuation_lift_trace_implies_herbrand_rank_characterization
+  dedekind_implies_smooth : conjecture_dedekind_algebraic_implies_smooth_algebras
+  f_tensor_domain_implies : prop_f_tensor_product_domain_implication
+  h_pushout_implication : prop_g_pushout_preservation_implication
+  prop_h_transfer : prop_h_transfer_property_implication
+  number_field_compositum_2 : number_field_compositum
+  valuation_subring_separation : prop_i_valuation_subring_separation_implication
+  valuation_norm_equiv : final_conclusion_valuation_norm_equivalence_implication
+  trans_degree_bound_impl : prop_k_transcendental_degree_bound_implication
+  prop_l_power_degree_formula_implication_2 : prop_l_power_degree_formula_implication
+  dvr_embeddings : discrete_valuation_rings_and_embeddings
+  bounded_bivariate_poly : bounded_bivariate_polynomial
+  matrix_power_relation : isomorphism_invariance_of_properties
+  valuation_ring_hom_prop : valuation_ring_homomorphism_property
+  specialization_implication : prop_m_number_field_specialization_implication
+  noetherian_integrally_closed_transcendental_2 : noetherian_integrally_closed_transcendental
+  etal_specialization_property_2 : etal_specialization_property
+  covering_height_main : graded_lifts_homogeneous
+  adic_completion_exists_3 : adic_completion_exists
+  bounded_height_struct : main_estimates_and_descent
+  prop_field_ext_val : prop_implies_field_extension_valuation
+  subalg_integrality : subalgebra_integrality_propagation
+  prop_field_ext_val_2 : prop_o_field_extension_valuation_2
+  field_ext_valuation_5 : prop_p_field_extension_valuation_2
+  order_nonvanishing : prop_order_nonvanishing
+  subalg_image : prop_subalgebra_image
+  prop_germ_exists : prop_germ_structure_exists
+  degree_bounds_derivs : prop_separation
+  field_extension_valuation_3 : prop_e_field_extension_valuation
+  prop_f_field_ext_val : prop_f_field_extension_valuation
+  field_extension_valuation : prop_g_field_extension_valuation
+  field_ext_valuation_4 : prop_h_field_extension_valuation
+  field_ext_valuation_7 : prop_i_field_extension_valuation
+  field_extension_val : prop_j_field_extension_valuation
+  prop_k_valuation : prop_k_field_extension_valuation
+  field_ext_valuation_6 : prop_l_field_extension_valuation
+  field_extension_valuation_2 : prop_m_field_extension_valuation
+  field_ext_valuation_3 : prop_n_field_extension_valuation
+  discriminant_arithmetic : discriminant_real_arithmetic
+  adjoin_root_family_preservation_2 : adjoin_root_family_preservation
+  field_ext_valuation_2 : prop_o_field_extension_valuation_3
+  field_ext_valuation : prop_p_field_extension_valuation_3
+  config_lattice_well_founded : prop_configuration_lattice_well_founded
+  main_conjecture_implication : main_conjecture_implication_chain_a
+  germ_derivation_impl : germ_to_derivation_implication
+  valuation_bound_surj_impl : valuation_bound_surjectivity_implication
+  long_implication_chain_e_2 : long_implication_chain_e
+  valuation_subring_iff : valuation_subring_membership_iff_finite_place_le_one_field_extension_valuation_2
+  genus_place_bound_impl : number_field_genus_place_bound_implication
+  smooth_integral_closure_implication_2 : smooth_integral_closure_implication
+  special_inverse : special_inverse_set
+  cone_existence_at_bound : generic_point_open_characterization
+  chart_data : derivation_jacobian_etale
+  h_alg_indep_8 : algebraic_independence_and_divisors
+  dvr_uniformizer : existence_of_special_pair
+  open_immersion_dim1 : open_immersion_smooth_dim1_implication
+  valuation_chain_six_hypotheses_2 : valuation_chain_six_hypotheses
+  algebraic_lift : algebraic_element_lifts
+  base_case_preserves_complexity : curve_bijection_implies_bounded_determinant
+  dedekind_chain_decomposition : dedekind_valuation_chain_to_subalgebra_decomposition
+  curve_bijection_implies_deriv : curve_bijection_implies_derivation_existence
+  deriv_implies_transition : derivation_control_implies_transition_matrix
+  localization_away_x : integral_closure_sup_open_immersion
+  chain_step_4 : integral_closure_implies_uniform_domain
+  valuation_condition : cover_base_separated_field_extension_valuation_3
+  h_integral_closure_implies_cover : integral_closure_implies_cover_separated
+  h_integral_closure : integral_closure_implies_valuation_pullback
+  tensor_implies_integrality : tensor_domain_implies_geometric_integrality
+  implies_canonical_model : main_bundle_implies_canonical_model
+  transition_implies_classification : transition_matrix_implies_finite_classification
+  valuation_lifts_curve : herbrand_valuation_lifts_implies_curve_axiom
+  dvr_implies_rational : valuation_dvr_generic_implies_rational_parametrization
+  uniform_domain_implies_curve : uniform_domain_and_canonical_model_implies_curve_existence
+  herbrand_decomp_complexity : herbrand_decomposition_complexity_implies_bounded_complexity
+  finite_place_corr : number_field_smooth_covering_implies_finite_place_correspondence
+  field_ext_valuation_9 : eight_prop_implication_chain_field_extension_valuation
+
+structure constructible_set_conclusion_bundle : Prop where
+  feasible_set_def : evaluation_continuity_factorization
+  rational_map_parametrization_property : valuation_subring_coatom
+  finite_place_correspondence_property : finite_place_correspondence
+  curve_existence_property : curve_existence
+  bounded_complexity_property_field_extension_valuation_2 : bounded_complexity_property_field_extension_valuation_3
+  birational : isomorphism_iff_field_equiv
+  counting_spec : counting_function_height_spectrum
+  classes : finite_family_classification
+  herbrand_rank_characterization_field_extension_valuation_3 : herbrand_rank_characterization_field_extension_valuation_2
+  pushout_preserves : pushout_preserves_transcendence_and_degree
+  field_ext_valuation_transfer : transfer_of_property_field_extension_valuation
+  join_field_ranges : number_field_compositum
+  valuation_subring_extensions : valuation_subring_units_and_extensions
+  transport : isomorphism_invariance_of_properties
+  standard : transcendental_valuation_structure
+  pullback_valuation_subring : valuation_ring_homomorphism_property
+  valuation_subring_of_field_extension : valuation_subring_membership_iff_finite_place_le_one_field_extension_valuation_2
+
+theorem field_structure_bundle.top (s : field_structure_bundle) (e : field_extension_properties_structure) : constructible_set_conclusion_bundle :=
+  have conjecture_main_props := s.main_hypotheses_imply_separation_shift_injectivity_2 e
+  have valuation_props := s.dedekind_val_props
+  have eval_homogeneous_component_vanishes := s.integrability_implies_uniform_bounded_params_field_extension_val valuation_props
+  have transcendental_valuation := s.valuation_implies e conjecture_main_props valuation_props
+  have ramification_filtration_2 := s.dedekind_valuation_impl transcendental_valuation valuation_props
+  have independent' := s.dedekind_implies_modular valuation_props eval_homogeneous_component_vanishes ramification_filtration_2
+  have herbrand_dim := s.full_chain_implies_construction_2 e conjecture_main_props transcendental_valuation ramification_filtration_2
+  have lift_convexity_shift := s.lift_implies_base_prop e conjecture_main_props transcendental_valuation
+  have generator' := s.intermediate_eval e conjecture_main_props transcendental_valuation valuation_props eval_homogeneous_component_vanishes ramification_filtration_2
+  have deriv_val_crit := s.derivative_criterion conjecture_main_props ramification_filtration_2
+  have trace_pairing_inj := s.valuation_trace_equiv e conjecture_main_props transcendental_valuation valuation_props generator' deriv_val_crit
+  have field_valuation_2 := s.valuation_lift_trace_implies_herbrand_rank_characterization_2 conjecture_main_props transcendental_valuation independent' herbrand_dim lift_convexity_shift trace_pairing_inj
+  have smooth_algebras_map := s.dedekind_implies_smooth conjecture_main_props valuation_props ramification_filtration_2
+  have geometric_structure_bundle := s.f_tensor_domain_implies conjecture_main_props
+  have preserves_trans_degree := s.h_pushout_implication conjecture_main_props geometric_structure_bundle
+  have field_ext_valuation_8 := s.prop_h_transfer e transcendental_valuation field_valuation_2 smooth_algebras_map preserves_trans_degree
+  have number_field_compositum_3 := s.number_field_compositum_2
+  have place_bounds := s.valuation_subring_separation transcendental_valuation valuation_props eval_homogeneous_component_vanishes ramification_filtration_2 herbrand_dim
+  have closure_properties := s.valuation_norm_equiv ramification_filtration_2
+  have trans_degree_bound := s.trans_degree_bound_impl e conjecture_main_props transcendental_valuation ramification_filtration_2 place_bounds closure_properties
+  have power_degree_formula_2 := s.prop_l_power_degree_formula_implication_2 e conjecture_main_props transcendental_valuation
+  have valuation_embeddings := s.dvr_embeddings
+  have bivariate_poly := s.bounded_bivariate_poly
+  have matrix_power_relation_2 := s.matrix_power_relation
+  have valuation_hom_prop := s.valuation_ring_hom_prop
+  have valuation_extension := s.specialization_implication e field_valuation_2 preserves_trans_degree field_ext_valuation_8 bivariate_poly valuation_hom_prop
+  have noetherian_integrally_closed := s.noetherian_integrally_closed_transcendental_2
+  have etal_specialization := s.etal_specialization_property_2
+  have covering_height_data := s.covering_height_main
+  have adic_completion_exists_2 := s.adic_completion_exists_3
+  have bounded' := s.bounded_height_struct
+  have l_analytic := s.prop_field_ext_val adic_completion_exists_2 bounded'
+  have subalgebra_integrality_propagation_2 := s.subalg_integrality
+  have adjoin_torsion_free := s.prop_field_ext_val_2 noetherian_integrally_closed etal_specialization
+  have fiber_extension_valuation := s.field_ext_valuation_5 noetherian_integrally_closed etal_specialization valuation_hom_prop
+  have h_good_hypothesis := s.order_nonvanishing noetherian_integrally_closed etal_specialization valuation_hom_prop
+  have subalg_image_prop := s.subalg_image h_good_hypothesis etal_specialization valuation_hom_prop
+  have over_valuation_subring := s.prop_germ_exists valuation_props noetherian_integrally_closed valuation_hom_prop adjoin_torsion_free h_good_hypothesis subalg_image_prop
+  have structure_uniqueness_property_2 := s.degree_bounds_derivs h_good_hypothesis
+  have vanishing_height := s.field_extension_valuation_3 transcendental_valuation ramification_filtration_2 valuation_hom_prop h_good_hypothesis
+  have match' := s.prop_f_field_ext_val transcendental_valuation ramification_filtration_2 valuation_props eval_homogeneous_component_vanishes adjoin_torsion_free
+  have cone_trunc_ext := s.field_extension_valuation transcendental_valuation valuation_props valuation_hom_prop structure_uniqueness_property_2 vanishing_height match'
+  have simul_approx_prop := s.field_ext_valuation_4 conjecture_main_props transcendental_valuation l_analytic subalgebra_integrality_propagation_2 match' cone_trunc_ext
+  have entropy_structure_2 := s.field_ext_valuation_7 conjecture_main_props transcendental_valuation ramification_filtration_2 h_good_hypothesis valuation_hom_prop simul_approx_prop
+  have padic_integrality_2 := s.field_extension_val geometric_structure_bundle noetherian_integrally_closed adic_completion_exists_2 bounded' h_good_hypothesis
+  have dimension' := s.prop_k_valuation h_good_hypothesis valuation_hom_prop padic_integrality_2
+  have h_witness_exists := s.field_ext_valuation_6 ramification_filtration_2 h_good_hypothesis valuation_hom_prop over_valuation_subring vanishing_height entropy_structure_2
+  have transcendental_sum_eq := s.field_extension_valuation_2 e conjecture_main_props closure_properties power_degree_formula_2 h_good_hypothesis vanishing_height entropy_structure_2 dimension'
+  have valuation_subring_determined := s.field_ext_valuation_3 conjecture_main_props structure_uniqueness_property_2 entropy_structure_2 h_witness_exists transcendental_sum_eq
+  have discriminant_arithmetic_2 := s.discriminant_arithmetic
+  have adjoin_root_preservation := s.adjoin_root_family_preservation_2
+  have adjoin_root_inj_irred := s.field_ext_valuation_2 geometric_structure_bundle preserves_trans_degree discriminant_arithmetic_2 adjoin_root_preservation
+  have subring_uniqueness := s.field_ext_valuation valuation_hom_prop discriminant_arithmetic_2 adjoin_root_inj_irred valuation_subring_determined
+  have config_lattice_well_founded_2 := s.config_lattice_well_founded valuation_hom_prop h_good_hypothesis subring_uniqueness
+  have derive' := s.main_conjecture_implication valuation_props covering_height_data valuation_hom_prop adjoin_torsion_free h_good_hypothesis
+  have derivation_image_preserves_ideal := s.germ_derivation_impl over_valuation_subring derive'
+  have base_degree_dominates := s.valuation_bound_surj_impl conjecture_main_props field_valuation_2 adjoin_torsion_free dimension' derive' derivation_image_preserves_ideal
+  have is_orthogonal := s.long_implication_chain_e_2 conjecture_main_props field_valuation_2 trans_degree_bound power_degree_formula_2 bivariate_poly dimension' h_witness_exists
+    transcendental_sum_eq config_lattice_well_founded_2 base_degree_dominates
+  have subring_membership_iff := s.valuation_subring_iff
+  have reduction_bounds := s.genus_place_bound_impl field_valuation_2 fiber_extension_valuation h_good_hypothesis is_orthogonal subring_membership_iff
+  have formal_smoothness := s.smooth_integral_closure_implication_2 e transcendental_valuation field_valuation_2 smooth_algebras_map
+  have valuation_subring_separation_zariski_covering_transcendence := s.special_inverse
+  have sections' := s.cone_existence_at_bound
+  have tale_chart_data := s.chart_data
+  have variety_covering := s.h_alg_indep_8 valuation_subring_separation_zariski_covering_transcendence sections' tale_chart_data
+  have dvr_faltings := s.dvr_uniformizer
+  have smooth_rel_dim1_property_2 := s.open_immersion_dim1 dvr_faltings
+  have valuation_local_props := s.valuation_chain_six_hypotheses_2 valuation_props etal_specialization noetherian_integrally_closed valuation_subring_separation_zariski_covering_transcendence sections' tale_chart_data
+  have alg_lift := s.algebraic_lift
+  have opaque_main_result_conclusion := s.base_case_preserves_complexity valuation_local_props
+  have intersection_decomp := s.dedekind_chain_decomposition valuation_props ramification_filtration_2 sections' valuation_local_props
+  have extends_embedding_to_complex := s.curve_bijection_implies_deriv valuation_local_props
+  have hahn_series_valuation := s.deriv_implies_transition extends_embedding_to_complex
+  have localization_away_2 := s.localization_away_x
+  have dual_basis_matrix_2 := s.chain_step_4 localization_away_2
+  have cover_base_sep_val := s.valuation_condition
+  have valuative_lift := s.h_integral_closure_implies_cover localization_away_2 cover_base_sep_val
+  have localization_integral_closure := s.h_integral_closure localization_away_2
+  have integrality_and_tensor_domain_lemmas_2 := s.tensor_implies_integrality geometric_structure_bundle
+  have opens_range_smoothness := s.implies_canonical_model e conjecture_main_props transcendental_valuation smooth_algebras_map valuative_lift integrality_and_tensor_domain_lemmas_2
+  have computation_structure := s.transition_implies_classification hahn_series_valuation
+  have words' := s.valuation_lifts_curve field_valuation_2 valuation_local_props alg_lift opaque_main_result_conclusion
+  have valuation_subring_coatom_2 := s.dvr_implies_rational ramification_filtration_2 valuation_embeddings sections' valuation_local_props opaque_main_result_conclusion
+  have shear_det := s.uniform_domain_implies_curve dual_basis_matrix_2 opens_range_smoothness
+  have complexity_field_ext_val := s.herbrand_decomp_complexity field_valuation_2 intersection_decomp hahn_series_valuation dual_basis_matrix_2 opens_range_smoothness words'
+  have valuation_framework := s.finite_place_corr reduction_bounds formal_smoothness variety_covering dvr_faltings smooth_rel_dim1_property_2 hahn_series_valuation dual_basis_matrix_2
+    valuative_lift localization_integral_closure opens_range_smoothness words'
+  have counting_height_spectrum := s.field_ext_valuation_9 field_valuation_2 matrix_power_relation_2 words' valuation_subring_coatom_2 shear_det valuation_framework subring_membership_iff
+  ⟨words', valuation_subring_coatom_2, valuation_framework, shear_det, complexity_field_ext_val, hahn_series_valuation, counting_height_spectrum, computation_structure, field_valuation_2,
+    preserves_trans_degree, field_ext_valuation_8, number_field_compositum_3, valuation_extension, matrix_power_relation_2, transcendental_valuation, valuation_hom_prop, subring_membership_iff⟩
+
+end bounded_height_framework.smooth_proper_integral_curve

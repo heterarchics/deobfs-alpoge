@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.dedekind_zeta_rh_implications
+import Proofs.dedekind_zeta_rh
+import Proofs.generalized_rh_nonvanishing
+
+namespace invariant_function_structure
+
+theorem implies_langlands_hecke_rh_2 (h : additive_combinatorics_sieve.generalized_rh_at_half) : dedekind_zeta_rh :=
+  extended_scheme_height_properties.implies_langlands_hecke_rh_2 dedekind_functional_equation_from_hecke h
+
+theorem implies_langlands_hecke_rh_3 (h : additive_combinatorics_sieve.generalized_rh_at_half) : lie_submodule_congruence_data :=
+  dedekind_zeta_rh_implies_langlands_bundle (implies_langlands_hecke_rh_2 h)
+
+end invariant_function_structure

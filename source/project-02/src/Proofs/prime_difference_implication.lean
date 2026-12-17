@@ -1,0 +1,22 @@
+import Proofs.coset_decomposition_torsion
+import Proofs.valuation_ring_specialization
+import Proofs.diophantine_parametrization
+
+namespace abelian_variety_computability
+
+open valuation_height_bounds_3.derivation_height_main
+
+def torsion_and_empty_locus : Prop :=
+  finite_level_property → power_annihilation → homogeneous_eval_and_closed_set_polynomials → property_jacobian_ideal → valuation_height_bounds_3.derivation_height_main.finitely_generated_coset_decomposition_for_torque →
+    abelian_variety_computability.finitely_generated_coset_decomposition_for_torque
+
+namespace torque_structure
+
+def torsion_and_empty_locus : Prop :=
+  existence_of_polynomial_parametrization → reduction_existence_claim → main_existence_claim_derivation_height_main → scheme_lifts_and_open_cover → valuation_localization_tower →
+    valuation_height_bounds_3.derivation_height_main.finitely_generated_coset_decomposition_for_torque → torque_structure.finitely_generated_coset_decomposition_for_torque
+
+def single_implication_to_special_subvariety : Prop := torque_structure.finitely_generated_coset_decomposition_for_torque → unconditional_special_subvariety_conjecture_diophantine_geometry_main
+
+end torque_structure
+end abelian_variety_computability

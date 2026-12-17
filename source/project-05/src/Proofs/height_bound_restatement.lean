@@ -1,0 +1,18 @@
+import Proofs.homogeneous_poly_support_bound
+import Proofs.lifted_poly_eval_identity
+import Proofs.sum_subtype_equiv
+import Proofs.height_sum_bound_2
+import Proofs.iterated_growth_bounds
+import Proofs.empty_config_maximal_set
+import Proofs.dual_partial_derivative
+import Proofs.iterate_monotone_bounds_2
+import Proofs.number_field_height_bounds_2
+
+namespace bounded_height_framework.derivation_interpolation_data
+open dual_extension_main_theorem
+
+theorem main_theorem_restatement : main_result_from_premises := fun dual vertical relation simple iterated_derivation_evaluation fibre poly_sub_lift_rel =>
+  main_theorem_hypotheses_bundle_proved dual vertical iterated_derivation_evaluation fibre poly_sub_lift_rel support_card_bound_and_degree_instance aeval_eval_derivative_identity_main sum_subtype_equiv_pair (opaque_theorem_11 sum_subtype_equiv_pair)
+    parameter_size_constraints_hold main_result_65 (no_nonvanishing_implies_dual_extension_instance relation (dual_extension_property_holds relation simple))
+
+end bounded_height_framework.derivation_interpolation_data

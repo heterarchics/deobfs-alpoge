@@ -1,0 +1,5 @@
+import Proofs.proposition_transfer
+import Proofs.opaque_number_theory
+
+theorem combined_hypotheses_consequences_2.prop_corollary : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.prop_fast_growing_bounds_algebraic := fun h =>
+  combined_hypotheses_implications.proposition_transfer_via_combined_hypotheses h fun F ok al => fast_growing_bounds_algebraic.transcendence_axioms_and_spanning_families.holds_free_lattice_evaluation.prop_corollary (fast_growing_bounds_algebraic.J.exists_witness_bounded_search_witness h) F ok al (combined_hypotheses_implications.inductive_step_iterated h)

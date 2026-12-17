@@ -1,0 +1,46 @@
+module
+public import Proofs.symplectic_transitivity_result
+public import Proofs.symplectic_matrix_gaussian_theta
+public import Proofs.weighted_homogeneous_poly
+public import Proofs.theta_transformations
+public import Proofs.theta_function_quasi_periodic
+public import Proofs.galois_theta_threshold
+public import Proofs.theta_series_transforms
+public import Proofs.gaussian_theta_symplectic
+public import Proofs.symplectic_theta_inhabited
+public import Proofs.weighted_homogeneous_rank
+public import Proofs.symplectic_matrix_cast
+public import Proofs.theta_lattice_transformation
+public import Proofs.fourier_series_theta_character
+public import Proofs.gaussian_theta_transitivity_2
+public import Proofs.theta_transformation_lattice
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem main_theorem_variant_bd (h_zero_locus_line : matrix_eigenvalue_homogeneous_prop)
+    (hBD : weighted_homogeneous_linear_independence_bound) (h_two_congruence_lattice : two_congruence_implies_lattice_membership) (h_theta_affine : theta_equiv_is_affine)
+    (h_theta_transformations_2 : theta_nonvanishing_gaussian_theta_transformations_5) (h_theta_deriv_indep : theta_derivative_linear_independence_gaussian_theta_transformations)
+    (h_vanishing_theta : homogeneous_vanishing_on_special_points_gaussian_theta_transformations) (h_ideal_containment : ideal_containment_for_large_multiples_gaussian_theta_transformations_3)
+    (h_divisibility_threshold : eventually_divisible_by_threshold_gaussian_theta_transformations_3) : reduced_existence_statement :=
+  main_result_under_21_hypotheses main_theorem_four_consequence main_theorem_31
+    theta_equivalence_implies_symplectic main_theorem_1_holds
+    main_theorem_five_gaussian_theta_transformations implies_gaussian_theta_transformations_5 main_theorem_7_holds
+    main_theorem_8_proof main_theorem_nine_result
+    main_result_89 weighted_homogeneous_bound_implies_ideal_generation hBD homogeneous_poly_span_dim_bound_gaussian_theta_transformations_2 h_zero_locus_line
+    h_two_congruence_lattice h_theta_affine h_theta_transformations_2 h_theta_deriv_indep h_vanishing_theta h_ideal_containment h_divisibility_threshold
+
+theorem main_theorem_variant_cd (h_zero_locus_line : matrix_eigenvalue_homogeneous_prop)
+    (h_weighted_bound_5 : weighted_homogeneous_independence_bound_gaussian_theta_transformations_3) (hCD : linear_independence_bound_prop)
+    (h_two_congruence_lattice : two_congruence_implies_lattice_membership) (h_theta_affine : theta_equiv_is_affine)
+    (h_theta_transformations_2 : theta_nonvanishing_gaussian_theta_transformations_5) (h_theta_deriv_indep : theta_derivative_linear_independence_gaussian_theta_transformations)
+    (h_vanishing_theta : homogeneous_vanishing_on_special_points_gaussian_theta_transformations) (h_ideal_containment : ideal_containment_for_large_multiples_gaussian_theta_transformations_3)
+    (h_divisibility_threshold : eventually_divisible_by_threshold_gaussian_theta_transformations_3) : reduced_existence_statement :=
+  main_theorem_variant_bd h_zero_locus_line
+    (main_degree_bound_result_gaussian_theta_transformations h_weighted_bound_5 weighted_homogeneous_vanishing_gaussian_theta_transformations hCD) h_two_congruence_lattice h_theta_affine h_theta_transformations_2 h_theta_deriv_indep
+    h_vanishing_theta h_ideal_containment h_divisibility_threshold
+
+end bounded_height_framework.gaussian_theta_transformations

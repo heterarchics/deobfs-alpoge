@@ -1,0 +1,60 @@
+module
+public import Proofs.zmod_approximation_equidistribution
+
+@[expose] public section
+
+open scoped BigOperators
+noncomputable section
+namespace additive_combinatorics_sieve
+open entropy_decomposition_determinant entropy_decomposition_determinant.probabilistic_independence_bounds
+
+structure modular_data_structure where
+  q₀ : Nat.Primes
+  b : ℕ
+  b₀ : ℕ
+  b₁ : ℕ
+  n : ℕ
+  N : ℕ
+  b_at_least_one : 1 ≤ b
+  b_bound : 2 * b * n ≤ b₁
+  sieve_width_bound : b₁ + 2 * b * n + b ≤ b₀
+  h_size_bound_3 : 2 * b * n + n + 4 * b ≤ b₀
+  X : (k : ℕ) → saturation_set → ZMod ((q₀ : ℕ) ^ (b + 2 * b * (n - k - 1) + b₀))
+  Z : saturation_set → ZMod ((q₀ : ℕ) ^ b₀)
+  R : saturation_set → ZMod ((q₀ : ℕ) ^ b₁)
+  right_divisibility : ℕ → saturation_set → ZMod ((q₀ : ℕ) ^ b₁)
+  polynomial_closure : ℕ → saturation_set → ZMod ((q₀ : ℕ) ^ b₀)
+  equiv_extension_preserves_injectivity : proper_analytic_action_data fun ω => ((fun k : Fin n => X k ω), Z ω, R ω, fun j : Fin N => (right_divisibility j ω, polynomial_closure j ω))
+
+namespace modular_data_structure
+variable (L : modular_data_structure)
+
+abbrev u : ℕ := (L.q₀ : ℕ) ^ L.b
+abbrev s : ℕ := (L.q₀ : ℕ) ^ (2 * L.b)
+abbrev B₀ : ℕ := (L.q₀ : ℕ) ^ L.b₀
+abbrev M (k : ℕ) : ℕ := (L.q₀ : ℕ) ^ (2 * L.b * (L.n - k) + L.b₀)
+abbrev modulus_exponent_shifted (k : ℕ) : ℕ := (L.q₀ : ℕ) ^ (L.b + 2 * L.b * (L.n - k - 1) + L.b₀)
+
+def recursive_lift_sequence : ℕ → saturation_set → ℤ
+  | 0 => inv_apply_2 L.Z
+  | j + 1 => fun ω => (((inv_apply_2 (L.X (L.n - (j + 1))) ω + (L.s : ℤ) * recursive_lift_sequence j ω : ℤ) :
+      ZMod (L.M (L.n - (j + 1)))).val : ℤ)
+
+def tower_one_lower_bound (k : ℕ) : saturation_set → ℤ := L.recursive_lift_sequence (L.n - k)
+
+def generic_lift_sequence (top : saturation_set → ℤ) : ℕ → saturation_set → ℤ
+  | 0 => top
+  | j + 1 => fun ω => (((inv_apply_2 (L.X (L.n - (j + 1))) ω + (L.q₀ : ℤ) * generic_lift_sequence top j ω : ℤ) :
+      ZMod (L.modulus_exponent_shifted (L.n - (j + 1)))).val : ℤ)
+
+def small (top : saturation_set → ℤ) (k : ℕ) : saturation_set → ℤ := L.generic_lift_sequence top (L.n - k)
+
+def conditional_generator (k j : ℕ) : saturation_set → ℤ := if j < k then inv_apply_2 (L.X j) else L.tower_one_lower_bound j
+
+def scaled_R_element (c : ℤ) : saturation_set → ℤ := fun ω => c * inv_apply_2 L.R ω
+
+def piecewise_lift_or_scaled (c : ℤ) (k j : ℕ) : saturation_set → ℤ :=
+  if j < k then inv_apply_2 (L.X j) else if j = L.n then inv_apply_2 L.R else L.small (L.scaled_R_element c) j
+
+end modular_data_structure
+end additive_combinatorics_sieve

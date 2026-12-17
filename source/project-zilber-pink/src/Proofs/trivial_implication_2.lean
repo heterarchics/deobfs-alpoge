@@ -1,0 +1,4 @@
+import Proofs.matrix_spectrum_degree_bound
+import Proofs.existential_witness_extraction
+
+theorem fast_growing_bounds_algebraic.equivariant_pair_congruence.trivial_implication : fast_growing_bounds_algebraic.gl_scaling_invariance.bounded_B_for_all_eps := fun _ => fast_growing_bounds_algebraic.equivariant_pair_congruence.maximization_exists

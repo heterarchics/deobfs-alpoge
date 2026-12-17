@@ -1,0 +1,28 @@
+import Proofs.structural_bundle_lift
+import Proofs.poly_l1_norm_height
+import Proofs.log_height_bounds
+import Proofs.growth_tower_dominance
+import Proofs.resultant_height_bounds
+import Proofs.height_base_expansion
+import Proofs.jacobian_determinant_bounds
+import Proofs.linear_independence_substitution
+import Proofs.mv_poly_sum_elim_deriv
+import Proofs.irreducible_root_degree
+import Proofs.growth_function_lower_bounds
+import Proofs.algebraic_independence_implication
+
+namespace multivariate_polynomial_homogeneous.witt_vector_height_assembly.auxiliary_vanishing_and_main_results
+open witt_vector_height_assembly.step_finite_decomposition
+
+theorem instance_construction_algebraic_independence_height_bounds_2 (f_is_additive : fast_growing_hierarchy_witness) : full_structural_bundle_witt_vector_approximation_2 where
+  f_is_additive := f_is_additive
+  height := main_result
+  root := root_height_bound_holds
+  kernel := auxiliary_polynomial_vanishing_hilbert_nullstellensatz
+  inverse := auxiliary_polynomial_vanishing_from_nonvanishing_denominator
+  parameters := base_case_implication_holds_witt_vector_approximation_2
+  factor := divisor_height_bound_from_growth
+  generator := relation_derivative_factor_implies_conclusion inductive_step_property_instance main_theorem_12 alias_irreducible_root_degree_bound
+  model := witt_vector_height_assembly.auxiliary_vanishing_and_main_results.lift_free_covers_implies_property_witt_vector_approximation_2
+
+end multivariate_polynomial_homogeneous.witt_vector_height_assembly.auxiliary_vanishing_and_main_results

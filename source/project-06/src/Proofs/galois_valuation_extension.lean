@@ -1,0 +1,29 @@
+module
+
+public import Proofs.torsion_descent_height
+
+@[expose] public section
+
+namespace valuation_height_bounds_3
+
+open IsDedekindDomain NumberField Module
+
+theorem valuation_extension_galois_ramification_result : valuation_extension_galois_ramification := by
+  intro F L _ _ _ _ _ v
+  obtain ⟨P, hP, h_matrix_identity⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 L) v.asIdeal
+  have hP0 : P ≠ ⊥ := Ideal.ne_bot_of_liesOver_of_ne_bot v.ne_bot P
+  let w : HeightOneSpectrum (𝓞 L) := ⟨P, hP.isPrime, hP0⟩
+  have he := Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal P v.ne_bot
+  have hpos := Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver P v.ne_bot
+  refine ⟨w, v.asIdeal.ramificationIdx' P, Nat.pos_of_ne_zero hpos, fun x => ?_, fun _ => ?_⟩
+  · have : w.asIdeal.LiesOver v.asIdeal := h_matrix_identity
+    simp only [valuation_log_at, ← HeightOneSpectrum.valuation_liesOver L v w x, WithZero.log_pow,
+      nsmul_eq_mul, mul_neg]
+    rfl
+  · rw [he, ← Ideal.ramificationIdxIn_eq_ramificationIdx v.asIdeal P Gal(L/F),
+      ← IsGalois.card_aut_eq_finrank,
+      ← Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn v.asIdeal (𝓞 L) Gal(L/F)]
+    exact dvd_mul_of_dvd_right (dvd_mul_right _ _) _
+
+end valuation_height_bounds_3
+

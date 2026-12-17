@@ -1,0 +1,48 @@
+import Proofs.opaque_order_implication
+import Proofs.bump_function_weight_bound
+import Proofs.quotient_covering_tower
+import Proofs.bounded_order_zero
+import Proofs.periodic_lift_cocycle
+import Proofs.circle_map_smoothness_2
+import Proofs.fiber_sum_continuity_2
+import Proofs.meromorphic_covering_lift
+import Proofs.pullback_existence_bounds
+import Proofs.monodromy_chart_transition_2
+import Proofs.chart_continuity_covering
+import Proofs.punctured_disk_covering_lift
+import Proofs.monodromy_covering_lifts
+import Proofs.homotopy_endpoint_continuity
+import Proofs.continuous_line_lift
+import Proofs.analytic_order_log_bound
+import Proofs.bounded_meromorphic_analytic
+import Proofs.covering_lift_analyticity
+import Proofs.meromorphic_pole_monodromy
+import Proofs.open_box_monomial_norm
+
+namespace bounded_height_framework.height_bound_conjectures_2.step_finite_decomposition
+
+theorem seq_elem : conjunction_bundle_main_implication_framework where
+  error_term_basic_properties := covering_tower_axioms_hold
+  admissible_axioms_2 := box_twist_implies_admissible_axioms
+  implication_box_twist := implication_prop_2_instance
+  box_twist_asymptotic := implication_prop_three
+  h_sum_magnitude_bound := main_result_sum_magnitude_bound
+  monodromy_covering_lifts_2 := box_twist_and_covering_conditions_imply_sum_magnitude_bound
+  h_implication_prop_6 := opaque_typeclass_implication_prop_6
+  implication_prop_7_2 := main_result_42
+  monodromy_lifts_2 := prop_implication_a_main
+  local_lift_punctured_disk_2 := punctured_disk_lifts_to_covering_space
+  continuous_lift_convex := main_result_27
+  homotopy_endpoint_cont := homotopy_endpoint_continuity_main
+  monodromy_covering_lifts := continuous_lift_multidisk_convexity
+  h_monodromy_lift := main_theorem_18
+  monodromy_lifts := opaque_prop_implication_e
+  multidisk_to_conjugacy := main_result_prop_implication_f
+  tower_to_divisor := five_hypothesis_implication_g
+  implication_box_twist_kappa_lambda := main_result_8
+
+theorem reduced_arithmetic_data_implies_reduced_bundle (f_is_additive : entropy_admissibility) : reduced_conjunction_bundle :=
+  bundle_to_reduced f_is_additive Order.seq_elem (adelic_structure.common_zeros_implies_opaque_conclusion f_is_additive) (adelic_structure.bound_implies_opaque_discriminant_height_main_3 f_is_additive
+    (adelic_structure.mean_value_theorem_bundle_holds f_is_additive.pole_instance.complex_analytic_subalgebra_discriminant_fiber_algebra f_is_additive.covering_analytic_ext adelic_structure.nonvanishing_polynomial_locus_dense)) seq_elem
+
+end bounded_height_framework.height_bound_conjectures_2.step_finite_decomposition

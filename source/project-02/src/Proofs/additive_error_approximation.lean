@@ -1,0 +1,38 @@
+import Proofs.height_transcendence_reduction
+import Proofs.hahn_series_chain_rule
+import Proofs.hahn_series_evaluation_2
+import Proofs.hahn_series_weight_bound
+import Proofs.kaehler_differential_valuation_bound
+import Proofs.hahn_diophantine_approx
+import Proofs.power_series_weight_bounds
+import Proofs.genus_zero_curve_iso
+import Proofs.valuation_ring_map
+import Proofs.laurent_valuation_order
+import Proofs.hahn_laurent_series_map
+import Proofs.single_point_integrability
+import Proofs.place_height_laurent_approx
+import Proofs.borel_springer_bound
+import Proofs.transcendental_field_chain
+import Proofs.valuation_submodule_rank
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+open height_bound_conjectures_2 admissible_growth
+
+theorem additive_error_bound_main : additive_error_bound :=
+  have b := extended_curve_data.pole_instance derivation_interpolation_data.seq_elem main_construction
+  have height_with_iff := adjoin_countability_preservation b (valuation_constrained_submodule b) laurent_pole_valuation_dependence valuation_preservation_under_ring_map_hahn_series_laurent_diophantine_approximation_2 derivation_chain_rule_hahn_series_laurent_diophantine_approximation
+    (main_implication_result (multivariate_weight_bound_implies_derivative_nonvanishing_hahn_series_laurent_diophantine_approximation_3 main_result_133))
+  have f_is_additive := extended_curve_data.seq_elem.function_range_axioms b
+  main_theorem_hahn_series_laurent_diophantine_approximation
+    (implies_hahn_series_laurent_diophantine_approximation b (hahn_series_order_and_maps opaque_instance_construction (pushout_adjoin_membership_2 opaque_instance_construction))
+      (instance_field_extension_valuation_5.prop_a_f_g_i_2 opaque_instance_construction b.powers b.chain)
+      (instance_field_extension_valuation_5.prop_bundle opaque_instance_construction b.powers b.chain b.subring_membership_2
+        (instance_field_extension_valuation_5.prop_a_f_g_j_k_2 opaque_instance_construction b.powers b.chain b.subring_membership_2))
+      (main_theorem_long_implication_chain b (differential_operator_structure.theorem_chain_1_holds integral_covering_and_lifting.coefficient_bundle.canonical_chain) differential_operator_structure.complex_analytic_subalgebra_exists resolution_approximation_system.divisor_chart_data.seq_elem.clear height_with_iff))
+    (opaque_implication_chain_hahn_series_laurent_diophantine_approximation b (main_result_via_short_chain b differential_operator_structure.complex_analytic_subalgebra_exists height_with_iff)) (modular_form_axioms_imply_valuation_condition b)
+    (main_implication_hahn_series_laurent_diophantine_approximation b f_is_additive (extended_curve_data.seq_elem.modular_axioms_implications b f_is_additive
+      (extended_curve_data.seq_elem.axiom_implication b (extended_curve_data.seq_elem.axioms_imply_unramified b) f_is_additive)) (extended_curve_data.seq_elem.axioms_imply_local_section_height_bound_2 b))
+
+theorem base_case_approximation_main : base_case_approximation_field_extension_valuation := base_case_approximation_via_split_property main_construction derivation_interpolation_data.seq_elem pair_swap_equiv
+
+end bounded_height_framework.smooth_proper_integral_curve

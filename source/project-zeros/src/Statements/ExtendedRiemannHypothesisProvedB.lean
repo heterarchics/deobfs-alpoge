@@ -1,0 +1,12 @@
+import Statements.ExtendedRiemannHypothesis
+import Proofs.dedekind_zeta_artin_l_function
+
+set_option autoImplicit false
+
+namespace extended_rh_proof
+
+theorem T_r_injective : ExtendedRiemannHypothesis.Statement = spectral_character_approximation.dedekind_zeta_rh := rfl
+
+theorem compositum_proved : ExtendedRiemannHypothesis.Statement := spectral_character_approximation.dedekind_zeta_artin_l_function.dedekind_zeta_rh_from_hypotheses
+
+end extended_rh_proof

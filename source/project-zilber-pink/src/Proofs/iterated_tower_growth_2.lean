@@ -1,0 +1,13 @@
+import Proofs.idempotent_continuation
+import Proofs.weighted_det_variety_param
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem height_one_spectrum_of_maximal : existence_of_polynomial_representation :=
+  ideal_saturation_main_theorems.height_one_spectrum_of_maximal approximation_growth_bounds.of_lb_and approximation_growth_bounds.J.frame_structure_instance (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) approximation_growth_bounds.C.analytic_curve_existence_claim lie_algebra_integral_approximation_main G_property_6.alg good_triples_structure_bound finsupp_of_tuple
+    (implies_group_representation_bounds_2 finsupp_of_tuple)
+
+end good_triples_height.J

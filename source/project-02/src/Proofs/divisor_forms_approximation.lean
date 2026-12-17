@@ -1,0 +1,9 @@
+import Proofs.height_filtration_shift_estimates
+import Proofs.diophantine_approximation_holds
+import Proofs.genus_bound_extension
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+
+theorem divisor_forms_iff : diophantine_approximation_property_field_extension_valuation := diophantine_approximation_holds genus_g_bound_extension_theorem genus_two_equivalence_theorem filtration_shift_parameters
+
+end bounded_height_framework.smooth_proper_integral_curve

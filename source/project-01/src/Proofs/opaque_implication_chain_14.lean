@@ -1,0 +1,10 @@
+import Proofs.commutator_norm_bound
+import Proofs.fock_space_operator_norm
+
+open derivation_frame_existence derivation_frame_existence.spectral_sl2_analytic
+
+namespace ideal_saturation_main_theorems.spectral_sl2_analytic
+
+theorem transcendence_transfer_holds : matrix_embedding_properties_fock_space_operator_algebra_3 → gramian_properties → determinant_exp_inequality → analytic_log_concavity → matrix_orthogonal_commutator_bound → gramian_log_derivative_bound_analytic := fun family_restrict_to_inl => ring_hom_commutes.from_avg (teichmuller_lifting_and_ramification.double_commutator_map family_restrict_to_inl) family_restrict_to_inl
+
+end ideal_saturation_main_theorems.spectral_sl2_analytic

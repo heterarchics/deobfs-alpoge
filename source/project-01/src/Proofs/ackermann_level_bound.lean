@@ -1,0 +1,8 @@
+import Proofs.coprime_decomposition_soundness
+import Proofs.ackermann_bound_prop
+
+namespace abelian_variety_computability
+
+theorem ackermann_level_nine_bound : ackermann9_bound_prop := ackermann9_bound_holds matrix_quadratic_forms_2.height_approximation_main.formal_system_implies
+
+end abelian_variety_computability

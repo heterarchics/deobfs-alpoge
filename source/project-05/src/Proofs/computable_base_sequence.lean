@@ -1,0 +1,10 @@
+import Proofs.diophantine_complexity_bounds_4
+import Proofs.computability_abc_alias
+import Proofs.bound_expression_positivity
+
+namespace bounded_height_framework.diophantine_approximation_bounds_2
+
+theorem computable_instance_for_E : Computable E.e_base_sequence :=
+  E.weak_weight_structure.alias_computability_combined_function.2 E.pair_correlation_complexity.diagonal_complexity E.auxiliary_constant_equals_reference E.pair_correlation_complexity.computability_diagonal_complexity E.weak_weight_structure.alias_computability_combined_function.1
+
+end bounded_height_framework.diophantine_approximation_bounds_2

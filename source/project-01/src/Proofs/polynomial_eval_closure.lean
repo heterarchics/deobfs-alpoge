@@ -1,0 +1,8 @@
+import Proofs.definable_vanishing_property
+set_option autoImplicit false
+namespace derivation_frame_existence.primcodable_structure
+open arithmetical_definability.construction_data_bounded_families_cusp_forms
+
+theorem theorem_spectral_sl2_analytic : full_closure_structure → uniform_bound_properties → polynomial_evaluation_closure := fun k _ => parametric_vanishing_property.existence_of_t_and_pi k
+
+end derivation_frame_existence.primcodable_structure

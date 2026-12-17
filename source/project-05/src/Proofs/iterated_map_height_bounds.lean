@@ -1,0 +1,43 @@
+import Proofs.height_bound_off_cosets
+import Proofs.conditional_derivative
+import Proofs.galois_descent_height_2
+import Proofs.integral_extension
+import Proofs.aeval_derivation_transfer
+import Proofs.ramification_base_change
+import Proofs.valuation_ideal_generators
+import Proofs.derivation_scaling_property
+import Proofs.valuation_proportionality_tools
+import Proofs.finite_dim_subfield
+import Proofs.poly_house_tower_bound
+import Proofs.height_bound_nonvanishing
+import Proofs.homogeneous_valuation_bounds
+import Proofs.dual_basis_valuation
+import Proofs.ideal_vanishing_reduction
+
+namespace bounded_height_framework.recursive_bound_theorems.derivation_height_main
+
+open bounded_height_framework bounded_height_framework.V bounded_height_framework.V.algebraic_independence_bounding bounded_height_framework.sharp_mordell_instances valuation_height_bounds_4.derivation_height_main
+
+def triple_iterate_times_three (g : ℕ) : ℕ := 3 * bounded_height_framework.V.algebraic_independence_bounding.iterated_99_composition^[4] defined_nat_function_instance (explicit_height_bound_coeff g)
+
+def iterate_plus_product_def (g d : ℕ) : ℕ :=
+  shifted_bound_function_algebraic_independence_bounding (bounded_height_framework.V.algebraic_independence_bounding.iterated_99_composition^[4] defined_nat_function_instance) (explicit_height_bound_coeff g) d +
+    bounded_height_framework.V.algebraic_independence_bounding.iterated_99_composition^[4] defined_nat_function_instance (explicit_height_bound_coeff g) * explicit_height_bound_coeff g * d
+
+theorem pair_satisfies_height_bound : height_bound_single_point triple_iterate_times_three iterate_plus_product_def :=
+  conditional_derivative_property_holds derivation_triple_closure_property_derivation_height_main_2 _ _ associated_function_property
+
+theorem scaled_pair_satisfies_height_bound_difference : height_bound_difference_derivation_height_main (fun g => triple_iterate_times_three (explicit_height_bound_coeff g) * explicit_height_bound_coeff g ^ 4)
+    fun g d => iterate_plus_product_def (explicit_height_bound_coeff g) d + triple_iterate_times_three (explicit_height_bound_coeff g) * explicit_height_bound_coeff g ^ 5 * d :=
+  main_theorem_13 _ _ pair_satisfies_height_bound
+
+theorem opaque_property_iterated_map_height_bounds : def_main_prop_5 :=
+  derivation_scaling_main_property trace_product_def valuation_dominance_finite_sets_existence (main_result_94 base_change_add_monoid_hom) main_result_12
+
+theorem schwarz_lemma_type_statement_iterated_map_height_bounds : schwarz_lemma_type_statement_derivation_height_main := main_result_124 (module_main_result height_upper_bound_holds)
+
+theorem finite_generation_of_points_statement_iterated_map_height_bounds : trivially_true_predicate :=
+  main_namespace_theorem_derivation_height_main _ (chain_of_hypotheses_prop_derivation_height_main_2 (main_theorem_assembly_derivation_height_main derivation_vanishing_from_frame_span) opaque_property_iterated_map_height_bounds main_theorem_23 valuation_dominance_finite_sets_existence
+    opaque_finite_dim_subfield_existence schwarz_lemma_type_statement_iterated_map_height_bounds) derivation_triple_closure_property_derivation_height_main_2
+
+end bounded_height_framework.recursive_bound_theorems.derivation_height_main

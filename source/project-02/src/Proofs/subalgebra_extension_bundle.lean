@@ -1,0 +1,28 @@
+import Proofs.hahn_series_order_bounds
+import Proofs.hahn_series_analytic
+import Proofs.main_extension_witt_filtration
+import Proofs.subalgebra_height_bound_2
+import Proofs.log_bound_main_result
+import Proofs.hahn_series_unit_ball
+import Proofs.laurent_series_transfer
+import Proofs.mean_value_inequality_2
+import Proofs.place_restriction_degree
+import Proofs.hahn_series_extension
+import Proofs.power_series_continuity
+
+namespace bounded_height_framework.height_bound_conjectures_2.differential_operator_structure
+
+theorem seq_elem : valuation_subring_axioms where
+  val_coefficients := number_field_subalgebra_existence_subalgebra_extension_existence_3
+  convergent := complex_analytic_subalgebra_exists
+  evaluation_uniqueness := evaluation_uniqueness_in_small_ball
+  local_existence_main := log_valuation_sum_property_holds
+  nonempty_extension_existence_valuation_ideal_multiplicative_properties := valuation_ideal_quotient_finite
+  pull := theorem_chain_1_holds
+  theorem_chain := main_result_67
+  subalg_ext_exists := main_result_chain
+  baseChange := base_change_implies_convergence_result
+  genus_g_bound_extension_theorem := main_theorem_20
+  base_change_genus_bound := main_theorem_55
+
+end bounded_height_framework.height_bound_conjectures_2.differential_operator_structure

@@ -1,0 +1,146 @@
+import Proofs.auxiliary_six_properties
+import Proofs.smooth_integrally_closed
+import Proofs.ideal_saturation_implication_4
+import Proofs.ratio_subalgebra_smooth
+import Proofs.opaque_implication_chain_9
+import Proofs.coeff_support_from_auxiliary
+import Proofs.spectral_duality_implication
+import Proofs.local_ring_unit_auxiliary
+import Proofs.ideal_saturation_implication
+import Proofs.weighted_formal_derivative
+import Proofs.derivation_determinant_transfer
+import Proofs.bounded_determinant_transfer
+import Proofs.primcodable_embedding_aux
+import Proofs.spectral_to_jacobian_bound
+import Proofs.zero_set_measure_2
+import Proofs.transcendence_determinant_id
+import Proofs.chained_ideal_implication
+import Proofs.opaque_proposition_chain
+import Proofs.degree_component_prime
+import Proofs.frame_existence_from_aux
+import Proofs.spectral_irreducibility_chain_2
+import Proofs.homogeneous_vanishing_ideal_2
+import Proofs.irreducibility_noetherian
+import Proofs.spectral_irreducibility_chain
+import Proofs.subalgebra_implication_chain
+import Proofs.wronskian_integrality
+import Proofs.divisibility_composition
+import Proofs.homogeneous_polynomial_vanishing
+import Proofs.spectral_specialization
+import Proofs.spectral_diophantine_implication
+import Proofs.typeclass_chain_implication
+import Proofs.opaque_implication
+import Proofs.ideal_saturation_chain
+import Proofs.derivation_root_ideal_extension
+import Proofs.finite_gen_valuation
+import Proofs.field_generation_aux
+import Proofs.derivation_localization
+import Proofs.ideal_saturation_implication_9
+import Proofs.ring_hom_gen_compat
+import Proofs.derivation_norm_scaling
+import Proofs.derivation_coefficient_norm_bounds
+import Proofs.image_prime_criterion
+import Proofs.ball_containment_chain
+import Proofs.chained_hypothesis_implication
+import Proofs.algebraically_closed_convergence
+import Proofs.auxiliary_weight_bound
+import Proofs.matrix_derivative_bound
+import Proofs.transcendence_bound_chain
+import Proofs.polynomial_reindex_commutes
+import Proofs.mv_poly_subalgebra_lift
+import Proofs.schmidt_valuation_transfer
+import Proofs.alg_closed_field_extension
+import Proofs.chained_field_extension_implication
+import Proofs.derivations_coeff_bound
+import Proofs.valuation_witness_existence
+import Proofs.ideal_saturation_implication_6
+import Proofs.diophantine_valuation_transfer
+import Proofs.ideal_valuation_transfer
+import Proofs.valuation_bounds_evaluation
+import Proofs.specialization_height_bound_3
+import Proofs.height_reduction_transfer_2
+import Proofs.valuation_ring_hom_extension
+import Proofs.valuation_subring_stabilizer
+import Proofs.integral_dependence_bound
+import Proofs.ideal_saturation_chain_3
+import Proofs.spectral_ideal_implication
+import Proofs.matrix_reduction_auxiliary
+import Proofs.auxiliary_height_bound_2
+import Proofs.opaque_hypothesis_chain
+import Proofs.valuation_existence
+
+namespace ideal_saturation_main_theorems
+
+theorem closure_axioms_instance_with_rings : closure_axioms_structure where
+  rings := auxiliary_data_implies_six_properties
+  valuation_transfer_6 := smooth_implies_integrally_closed_ideal_saturation_main_theorems_2
+  dvr_characterization_of_range := main_implication_ideal_saturation_main_theorems_2
+  h_subalgebra_smooth := valuation_ring_local_properties
+  fraction_ring_smooth := implies_main_result_2
+  cone_finite_set_vanishing := stalk_valuation_subring_correspondence
+  witt_vector_polynomial_construction := implies_ideal_saturation_main_theorems_3
+  local_ring_unit_property_2 := auxiliary_data_implies_local_ring_unit
+  patches := chain_of_implications_ideal_saturation_main_theorems_2
+  descent_field := main_implication_ideal_saturation_main_theorems_5
+  descent_nonvanishing := hypothesis_chain_implication_ideal_saturation_main_theorems
+  descent_growth_bound := main_theorem_entry_point
+  option_eval_helper := valuation_ideal_quotient_finite
+  change_of_variables_partition := implies_to_3
+  null := ring_data_implies_zero_set_measure_zero
+  derivation_identity := auxiliary_data_implies_transcendence_basis_identity
+  root_sep_bounds := chained_implication_ideal_saturation_main_theorems_2
+  descent_bound := opaque_composition_four_propositions
+  irred := main_result_with_ordering_and_auxiliary
+  existence_of_frame_main := implication_chain_aux_to_frame_existence
+  derivation_implies_property := implication_chain_8
+  bounded_degree_growth := main_implication_ideal_saturation_main_theorems_4
+  noetherian_prop := irreducibility_noetherian_implies_auxiliary_data
+  derivation_preserves_integral_2 := main_implication_chain_3
+  c_prime_is_valid := chain_of_six_implications
+  integral := integrality_from_wronskian_condition
+  eventual_homogeneous_representation_2 := main_implication_chain_5
+  nsmul_kernel_card_eq := transcendental_fiber_finiteness
+  specialization_extension_property_valuation_independence_properties := theorem_composition_2
+  saturation_transfer := opaque_implication_3
+  algebra_mv_polynomial_integral_closure_level_n := typeclass_chain_implication
+  auxiliary_bound_g_squared := two_hypotheses_imply_opaque_conclusion_ideal_saturation_main_theorems
+  product := scheme_morphism_section_maps
+  root := tensor_decomposition_valuation_bound
+  modified_energy_functional := diophantine_to_algebraicity_composite
+  field_gen_discriminant := auxiliary_data_implies_field_generation
+  covering_basic_props := auxiliary_data_implies_derivation_extension
+  nonvanishing_density := implies_to_ideal_saturation_main_theorems_4
+  choose_subfamily := auxiliary_data_implies_triviality_propagation
+  closure_chain := opaque_five_prop_implication_chain
+  finite_witness := implies_main
+  connected := auxiliary_data_implies_image_prime
+  bounded := pi_adic_spanning_module
+  locally_constant_from_closed_fibers := chained_four_hypothesis_implication
+  line := algebraically_closed_convergence_chain
+  proliferation_weight_bound := auxiliary_data_implies_weight_bound
+  scaling_pres_cond := multi_hypothesis_matrix_bound_from_derivative
+  prop_f_hypothesis := implication_chain_4_2
+  proliferation_functoriality_2 := auxiliary_data_implies_order_iso_to_witt
+  finite_subalgebra := opaque_implication_chain_conclusion_ideal_saturation_main_theorems
+  valuation_membership := main_theorem_assembly_ideal_saturation_main_theorems_3
+  map_polynomial_to_complex := transcendence_basis_fraction_ring
+  valuation_mem_alg_closed := chained_implication
+  opaque_structural_tower_condition := main_implication_chain_ideal_saturation_main_theorems_3
+  val_to_prop_map := main_theorem_implication_ideal_saturation_main_theorems_3
+  valuation_descent := implication_to_ideal_saturation_main_theorems
+  valuation_transfer_3 := diophantine_valuation_transfer_main
+  ideal_valuation_transfer_condition_holds := implication_chain_13
+  opaque_implication_from_hypothesis := main_implication_auxiliary_to_derivation_height
+  present := cone_point_representability
+  height_reduction_2 := main_composition_height_reduction
+  valuation_implies_eval := auxiliary_data_implies_valuation_evaluation
+  trivial_proposition_holds_integral_section_main := auxiliary_data_implies_unit_scaling_integrality
+  val_frame_to_bounded_denom := auxiliary_data_implies_bounded_denominator
+  codimension_irreducible_component_dimension_3 := main_implication_chain_ideal_saturation_main_theorems_2
+  val_to_ideal := implies_to_ideal_saturation_main_theorems_3
+  valuation_to_reduction := auxiliary_data_implies_matrix_reduction
+  height_bound_field := auxiliary_data_implies_height_bound
+  reduce := opaque_four_hypothesis_chain_to_conclusion
+  full_chain_implication_height_bound_implications := integer_height_bound_from_three_hypotheses
+
+end ideal_saturation_main_theorems

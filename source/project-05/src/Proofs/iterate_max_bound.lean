@@ -1,0 +1,11 @@
+import Proofs.diophantine_approximation_bounds
+
+namespace bounded_height_framework.recursive_bound_theorems.main_recursive_bound
+
+open valuation_height_bounds_4 valuation_height_bounds_4.residue_field_derivations
+
+theorem main_theorem_37 :
+    squarefree_counting_bound_local_density_root_counting_2 (recursive_bound_expression (compose_DC_with_Cprime def_a_iterate_max_bound def_b_iterate_max_with_increment_bound solution_encoding_type.helper_fn_d_n_alt)) :=
+  uniform_squarefree_bound_holds _ diophantine_approximation_bounds_3.approximation_property_alt
+
+end bounded_height_framework.recursive_bound_theorems.main_recursive_bound

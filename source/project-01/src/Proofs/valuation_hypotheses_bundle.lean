@@ -1,0 +1,13 @@
+import Proofs.good_valuation_transfer
+import Proofs.weighted_approximation_bounds_3
+
+open bounded_height_framework_2 bounded_height_framework_2.main_multivariable_approximation
+
+namespace ideal_saturation_main_theorems.B
+
+structure bounded_height_framework : Prop where
+  finite_adjoin_covering : cone_bound_implication_chain.existence_smooth_transcendence_witness → derivation_frame_existence.derivation_axioms → finite_adjoin_valuation_covering
+  deriv_log_divisor : schneider_transcendence_height.alg_closed_projection_existence → derivation_frame_existence.derivation_axioms → derivation_log_divisor_existence
+  bounded_height_estimate_2 : schneider_transcendence_height.ax_finite_valuation_cover → derivation_frame_existence.finite_cover_valuation_subring → valuation_transfer_main → derivation_decomposition_with_jacobian_ambient_hypotheses_valuation_transfer → bounded_height_estimate_nonarchimedean
+
+end ideal_saturation_main_theorems.B

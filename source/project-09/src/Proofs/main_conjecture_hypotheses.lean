@@ -1,0 +1,11 @@
+import Proofs.schanuel_height_framework
+import Proofs.common_zero_height_bound
+
+namespace bounded_height_framework.computable_polynomial_axioms_and_schanuel
+
+open V.extended_scheme_height_properties
+
+def main_conjecture_hypotheses_conjunction : Prop := eval_ring_homomorphism_properties → computable_relation_axioms → arithmetically_definable_relation_axioms → recursion_scheme_axioms → computable_fin_encoding → number_field_and_isomorphism_invariance →
+  homogeneous_polynomial_adjoin_condition → height_bound_conjecture_statement
+
+end bounded_height_framework.computable_polynomial_axioms_and_schanuel

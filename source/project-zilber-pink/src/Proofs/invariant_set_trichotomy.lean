@@ -1,0 +1,7 @@
+import Proofs.matrix_coefficient_flatness
+import Proofs.complex_ball_norm_bounds
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.K.holds_free_lattice_evaluation
+theorem witt_ideal : lie_ideal_nerette_bound := is_ad_invariant.witt_ideal is_K pair_action_identity bounded_field_operations_property_holds K_satisfies_bounded_equivalence_instance main_K_tensor_ranking_instance
+end fast_growing_bounds_algebraic.K.holds_free_lattice_evaluation

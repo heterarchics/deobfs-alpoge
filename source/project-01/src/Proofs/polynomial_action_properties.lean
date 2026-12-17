@@ -1,0 +1,7 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.multidegree_substitution_properties
+
+set_option autoImplicit false
+namespace ideal_saturation_main_theorems
+theorem polynomial_action_properties_theorem : polynomial_action_properties := etale_lifting.all
+end ideal_saturation_main_theorems

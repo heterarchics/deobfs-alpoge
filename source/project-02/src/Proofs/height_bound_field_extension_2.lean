@@ -1,0 +1,11 @@
+import Proofs.divisor_forms_approximation
+import Proofs.ackermann_finite_classification_bounds
+import Proofs.height_transcendence_reduction
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+
+theorem height_bound_under_condition_field_extension_valuation (g n : ℕ) (derive_from_bundle_fock_space_operator_algebra_3 : 2 < 2 * g + n) : height_bound_conjecture_field_extension_valuation g n :=
+  diophantine_approximation_main_field_extension_valuation main_reduction_theorem genus_g_bound_extension_theorem genus_two_equivalence_theorem genus_one_boundedness_implies_property_theorem genus_ge_two_main_implication filtration_shift_parameters ackermann_growth_property bound_on_zero_set_cardinality_result g n
+    derive_from_bundle_fock_space_operator_algebra_3
+
+end bounded_height_framework.smooth_proper_integral_curve

@@ -1,0 +1,23 @@
+import Proofs.vanishing_trace_result
+import Proofs.symplectic_tau_action
+import Proofs.symplectic_trace_positivity
+import Proofs.lie_algebra_zilber_pink
+import Proofs.homogeneous_scaling_vanishing
+import Proofs.group_action_bounds
+import Proofs.matrix_trace_growth_bounds
+import Proofs.modular_form_growth_2
+import Proofs.matrix_coercion_multiplicative
+
+set_option autoImplicit false
+namespace automorphic_forms.transcendental_integrability
+open axiom_bundle_derivations
+
+theorem multiplicative_action_instance : galois_height_theory := group_action_on_matroid.rational_conjugation_uniqueness (axiom_bundle_derives_period_domain_axiom ⟨⟩)
+theorem construct_lattice_data : automorphic_form_factorization := automorphic_form_factorization.hypothesis_bundle_instantiation ⟨axiom_bundle_derives_period_domain_axiom ⟨⟩, derive_symplectic_action_axiom ⟨⟩, prop_13_axiom_bundle_derivations ⟨⟩, root_counting_bound_from_axiom_bundle ⟨⟩, prop_holds_axiom_bundle_derivations_3 ⟨⟩, analytic_closure_implies_arithmetic_group_properties ⟨⟩, prop_holds_axiom_bundle_derivations_5 ⟨⟩,
+  matrix_quadratic_form_bounds.main_result_finite_level_set, multiplicative_action_instance⟩
+theorem symplectic_period_domain_finite_index_correspondence : matrix_trace_polynomial_growth := matrix_trace_polynomial_growth.symplectic_period_domain_finite_index_correspondence multiplicative_action_instance (axiom_bundle_derives_period_domain_axiom ⟨⟩) (analytic_closure_implies_arithmetic_group_properties ⟨⟩) (prop_holds_axiom_bundle_derivations_5 ⟨⟩) (derive_sym_action_and_group_cocycle ⟨⟩) (rational_point_modular_growth_from_axioms ⟨⟩)
+theorem subpolynomial_counting_bound : field_galois_approximation := main_hypothesis_bundle_derivation_property_equivalence.derived_instance_from_transcendence_and_automorphic_hypotheses (is_regular_zero.matrix_int_to_zmod (analytic_zariski_dense_extension_from_axioms ⟨⟩)) construct_lattice_data symplectic_period_domain_finite_index_correspondence m_def_14.p_adic_norm_formula
+theorem exp_action_on_X : main_hypothesis_part_two := unitary_finite_order_is_real.zilber_pink_proved (axiom_bundle_derives_period_domain_axiom ⟨⟩) multiplicative_action_instance (matrix_ring_hom_injectivity.zilber_pink_proved (axiom_bundle_derives_period_domain_axiom ⟨⟩) (involution_fixed_point_from_axioms ⟨⟩))
+theorem main_theorem_statement_alias : main_subgroup_property := ⟨subpolynomial_counting_bound, exp_action_on_X⟩
+
+end automorphic_forms.transcendental_integrability

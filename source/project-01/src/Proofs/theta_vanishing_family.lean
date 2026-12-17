@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.upper_half_plane_covering
+import Proofs.periodic_extension_half_plane
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.I
+
+theorem theta_vanishing_on_family_theta_vanishing_modular_invariance_2 : abc_analytic_foundation.I.theta_vanishing_on_family_theta_vanishing_modular_invariance_3 := trilinear_bound_growth_estimates.main_theorem_wrapper_trilinear_bound_growth_estimates trivial_composition_identity
+
+end abc_analytic_foundation.I

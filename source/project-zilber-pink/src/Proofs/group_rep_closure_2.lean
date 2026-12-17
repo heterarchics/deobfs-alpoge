@@ -1,0 +1,13 @@
+import Proofs.diophantine_approximation_bound
+import Proofs.group_rep_closure
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem group_representation_closure_property_holds : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.group_representation_closure_property :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.group_representation_closure_property_under_hypotheses (nonzero_common_vanishing_from_structure ⟨⟩) (prop_7_2 ⟨⟩) (prop_12_axiom_bundle_derivations ⟨⟩) (theta_series_lie_algebra.derivation_eval_structure.rational_approximation_bound_bounded_integer_lifts_and_rational_submodules) (lie_algebra_dual_basis_bound_main) (gaussian_sum_period_domain.lie_algebra_growth_bound_from_invariant_and_analytic
+    (prop_7_2 ⟨⟩) base_case_analytic_bound) (conjunction_of_all_analytic_properties.2.2.2.2.2.1) (base_case_analytic_bound) (linear_diophantine_approximation_bound_holds)
+
+end good_triples_height.J

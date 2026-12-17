@@ -1,0 +1,8 @@
+import Proofs.valuation_covering_conditions
+import Proofs.effective_complexity_bounds
+import Proofs.ackermann_growth_bounds
+
+set_option autoImplicit false
+namespace transcendence_main_conjectures.W
+def W_prop_definition : Prop := effective_complexity_bounds.effective_vanishing_ideal → property_closed_under_supremum
+end transcendence_main_conjectures.W

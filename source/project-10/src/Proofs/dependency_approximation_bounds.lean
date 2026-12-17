@@ -1,0 +1,99 @@
+import Proofs.sieve_weight_coefficient_indexing
+import Proofs.key_structure_implication
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.E.scale_params
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space bounded_height_framework.E.homogeneous_eval_membership_relation bounded_height_framework.E.global_zeta_properties
+open bounded_height_framework.G (partition_block is_norm_on_R2)
+
+section
+variable {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0)
+structure dependency_structure : Prop where
+  ideal_span_implies_ker_membership : ∀ l, 1 ≤ threshold_count K τ l ∧ threshold_count K τ l ≤ K.Q ^ 13 + 1 ∧ τ l * (K.Q : ℝ) ^ 13 + 1 ≤ threshold_count K τ l ∧ threshold_count K τ l ≤ τ l * (K.Q : ℝ) ^ 13 + 2
+  successor_map_injective : ∀ β β' i i', i ≤ K.Q ^ 13 + 1 → i' ≤ K.Q ^ 13 + 1 → index_split_def K dep β i = index_split_def K dep β' i' → β = β' ∧ i = i'
+  h_no_split_inr : ∀ β β' i, index_split_def K dep β i ≠ .inr (β', true)
+  h_index_split_inl : ∀ x : index_pair_type_sieve_bilinear_intersection_axioms K dep, index_split_def K dep x.1 ((x.2 : ℕ) + 1) = .inl x
+  weight_formula : ∀ β i, i ≤ K.Q ^ 13 + 1 → S_bound K dep (index_split_def K dep β i) = K.bound_value + i * K.L
+  coeff_weight_eq : ∀ β i j, i ≤ threshold_count K τ (G.partition_block.fst_2 β) → coefficient_with_base K dep τ (index_split_def K dep β i, j) = indicator_nonneg_real (G.partition_block.snd_2 β) i j
+  opaque_zero_le : ∀ β j, opaque_zero_le_t_minus_invR_times_J K dep τ (pair_def K dep τ (β, false), j) = indicator_nonneg_real (G.partition_block.snd_2 β) (threshold_count K τ (G.partition_block.fst_2 β)) j
+  false_true_indicator_interleave : ∀ (β : partition_block dep) i, interleave_condition (indicator_nonneg_real (n := n) (G.partition_block.snd_2 β) (i + 1)) (indicator_nonneg_real (G.partition_block.snd_2 β) i)
+  fin3_embedding_injective : Function.Injective (pair_def K dep τ)
+  coeff_extended_eq_true : ∀ ω, (∀ α j, coefficient_extended_true K dep τ ω (pair_def K dep τ α, j) = sc_nnreal K dep τ ω (α, j)) ∧
+    ∀ x, x.1 ∉ Set.range (pair_def K dep τ) → coefficient_extended_true K dep τ ω x = 0
+  card : Fintype.card (connected_decomposition_group_action K dep) ≤ K.Q ^ 15 ∧ Fintype.card (index_pair_type_sieve_bilinear_intersection_axioms K dep) ≤ K.Q ^ 15 ∧ Fintype.card (is_norm_on_R2 dep) ≤ K.Q ^ 15
+  size : ∀ x, S_bound K dep x ∈ K.S.sizes ∧ K.growth_rate_param ≤ S_bound K dep x
+  sum : ∑ x, (coefficient_inl K dep τ x : ℝ) ≤ (K.Q : ℝ) ^ 28 ∧ ∑ x, (coefficient_with_base K dep τ x : ℝ) ≤ (K.Q : ℝ) ^ 28 ∧
+    ∀ ω, ∑ x, (sc_nnreal K dep τ ω x : ℝ) ≤ (K.Q : ℝ) ^ 28
+structure dependency_compatibility : Prop where
+  embed_compat : ∀ z v, weighted_sum_operator_z K dep τ z v ∘ pair_def K dep τ = G.step_update dep z (v ∘ pair_def K dep τ)
+  dep_compat_3 : ∀ y v x, weighted_sum_operator_y K dep y v (.inl x) = v (.inl x)
+  dep_compat_2 : ∀ u y v, recursive_polynomial_evaluation_main_implication_chain_2 K dep τ u (weighted_sum_operator_y K dep y v) ∘ pair_def K dep τ =
+    G.step_update dep (fun l => y l * u ^ threshold_count K τ l) (recursive_polynomial_evaluation_main_implication_chain_2 K dep τ u v ∘ pair_def K dep τ)
+  dep_compat : ∀ u β, ∃ f : (index_pair_type_sieve_bilinear_intersection_axioms K dep → ℤ) → ℤ, ∀ v, recursive_polynomial_evaluation_main_implication_chain_2 K dep τ u v (pair_def K dep τ (β, false)) =
+    f (v ∘ Sum.inl) + u ^ threshold_count K τ (G.partition_block.fst_2 β) * v (.inr (β, false))
+structure weight_bound_properties : Prop where
+  two_element_finset : kernel_induced_distance K.S (opaque_zero_le_t_minus_invR_times_J K dep τ) (coefficient_with_base K dep τ) ≤ 7 / 10 * (K.Q : ℝ) ^ 2 * K.lam
+  all : K.L * kernel_induced_distance K.S (opaque_zero_le_t_minus_invR_times_J K dep τ) 0 ≤ (K.Q : ℝ) ^ 8 * K.lam * K.J / 2
+  kernel_distance_bound : ∀ ω, kernel_induced_distance K.S (sc_nnreal K dep τ ω) 0 ≤ 7 / 10 * (K.Q : ℝ) ^ 14 * K.lam
+  weight_bound_condition : ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) →
+    kernel_induced_distance K.S (sc_nnreal K dep τ ω) (((K.Q ^ 13 : ℕ) : ℝ≥0) • G.wt dep 0 fun β => ω (G.partition_block.fst_2 β)) ≤ 7 / 10 * (K.Q : ℝ) ^ 2 * K.lam
+  weight_bound_2 : ∀ (N : ℕ) (s t : partition_block dep → ℝ≥0), (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
+    kernel_induced_distance K.S ((N : ℝ≥0) • G.wt dep s t) 0 ≤ N * (9 / 10 * K.Q * K.lam) ∧ ∑ x, (G.wt (n := n) dep s t x : ℝ) ≤ 2 * K.Q
+end
+
+def dependency_implies_structure : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → dependency_structure K dep τ
+def log_polynomial_estimate : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → dependency_compatibility K dep τ
+def implies_weight_bound_properties_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → weight_bound_properties K dep τ
+def main_existence_of_approximation_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (N : ℕ) (s t : partition_block dep → ℝ≥0) (ℓ : ℝ), (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
+  K.L - K.J / (K.Q : ℝ) ^ 60 ≤ ℓ → ∃ a : connected_decomposition_group_action K dep × Fin n → ℝ≥0,
+    (∀ α j, a (pair_def K dep τ α, j) = ((N : ℝ≥0) • G.wt dep s t) (α, j)) ∧ (∀ x, x.1 ∉ Set.range (pair_def K dep τ) → a x = 0) ∧
+    kernel_induced_distance K.S a 0 ≤ N * (K.Q * K.lam) ∧ N * (K.degree_weight_finsupp (S_bound K dep ∘ pair_def K dep τ) (G.wt dep s t) - 2 * K.scaled_lambda 10 * K.lam * K.J) ≤
+      ℓ * atom_collection K.S (fun x => (a x : ℝ)) fun x => (opaque_zero_le_t_minus_invR_times_J K dep τ x : ℝ)
+def implies_nonempty_filtration_data_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.Std → tree_structure_parametric_polynomial_construction_2 K dep τ → Nonempty (main_data_structure_main_implication_chain_2 K dep τ)
+def degree_approximation_bounds : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.Std → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (triangle_inequality_preserved_by_linear_functional : List (ι → ℝ≥0)) (M : ℤ), triangle_inequality_preserved_by_linear_functional.length ≤ K.Q → M ≠ 0 →
+  |(M : ℝ)| ≤ Real.exp (K.Q * K.J) → ∃ (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m ∧ ¬ ((q : ℕ) : ℤ) ∣ M ∧ ∀ ω ∈ triangle_inequality_preserved_by_linear_functional, R.sieve_construction_estimates q ω
+def iterated_update_truncated_sums : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (q : Nat.Primes) (Z : connected_decomposition_group_action K dep → integer_valued_function) (pt : A.X q) (u : ℤ) (p δ : ℝ),
+  (∀ α, Loc (Z α)) → 0 ≤ p → 0 ≤ δ → (∀ (β : partition_block dep) (i : ℕ), i + 1 ≤ threshold_count K τ (G.partition_block.fst_2 β) → inductive_step_bounded_approximation_arrays Z pt
+    (fun v => Function.update v (index_split_def K dep β (i + 1)) (v (index_split_def K dep β (i + 1)) + u * v (index_split_def K dep β i))) p δ) →
+  inductive_step_bounded_approximation_arrays Z pt (recursive_polynomial_evaluation_main_implication_chain_2 K dep τ u) ((K.Q : ℝ) ^ 15 * p) ((K.Q : ℝ) ^ 15 * δ)
+def lipschitz_group_action_bound : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → R.step_approximation_condition q m ∧
+  (∀ g : exists_renaming_subgroup, twisted_all_steps_in_complement (transformed_process g (R.Z ∘ Sum.inl)) (R.Z ∘ Sum.inl) K.π → dist (g • R.scaled_base_point q m) (R.scaled_base_point q m) ≤ m * (3 * K.scaled_lambda 60)) ∧
+  log_distance_bound K q (R.scaled_base_point q m)
+def prime_unit_zmod_and_sigma_equiv : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ) (g : exists_renaming_subgroup),
+  twisted_all_steps_in_complement (transformed_process g R.Z) (comp_id_closure (recursive_polynomial_evaluation_main_implication_chain_2 K dep τ (((q : ℕ) : ℤ) ^ m)) R.Z) (K.π / 4) → ultraproduct_transfer_framework.independent_pair_structure K.S R.I R.F g⁻¹ (10 * K.π) 1
+def log_linear_quadratic_bound : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m →
+  ultraproduct_transfer_framework.weighted_potential_structure K.S R.I (fun y => -dual_weighted_def d q (R.scaled_base_point q m) y) ((K.Q : ℝ) ^ 8 * K.lam * K.J) (K.scaled_lambda 60 * K.J) (K.J / (K.Q : ℝ) ^ 60)
+def sqrt_two_power_inequality : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → main_inequality_hypothesis_main_implication_chain_2 K q (R.scaled_base_point q m) R.F
+def filtration_composed_map_bound : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → log_bound_hypothesis K q (R.scaled_base_point q m) R.F (S_bound K dep ∘ pair_def K dep τ)
+def filtration_scaled_parameter_bound : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → distance_approximation_hypothesis K q (fun l => m * threshold_count K τ l) (R.scaled_base_point q m) R.F
+def filtration_weighted_bound_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) → R.sieve_construction_estimates q ω →
+  optimality_condition K q (R.scaled_base_point q m) R.F ω (R.step_matrix_sub q m ω)
+def filtration_distance_bound_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → ∀ (ω : ι → ℝ≥0) (z : ι → ℤ) (g : exists_renaming_subgroup), (∀ l, ω l ≠ τ l → z l = 0) →
+  twisted_all_steps_in_complement (transformed_process g R.Z) (comp_id_closure (weighted_sum_operator_z K dep τ z) R.Z) K.π → Real.log (q : ℕ) * dist (g • R.step_matrix_sub q m ω) (R.step_matrix_sub q m ω) ≤ K.scaled_lambda 10 * K.J
+def filtration_multiplicative_existence_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.parameter_constraints_scaled_element_existence → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (R : main_data_structure_main_implication_chain_2 K dep τ) (q : Nat.Primes) (m : ℕ), good_function_structure_probabilistic_independence_bounds R q m → (∀ l, τ l * K.J ≤ (m * threshold_count K τ l : ℕ) * Real.log (q : ℕ) ∧
+    (m * threshold_count K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧ ∃ mv : (ι → ℤ) → exists_renaming_subgroup, mv 0 = 1 ∧
+  ∀ z, coefficient_growth_bound_main_implication_chain_2 K q (fun l => m * threshold_count K τ l) z →
+    twisted_all_steps_in_complement (transformed_process (mv z) R.Z) (comp_id_closure (weighted_sum_operator_z K dep τ z) R.Z) K.π ∧ twisted_all_steps_in_complement (transformed_process (mv z) R.F) (G.step_update dep z R.F) K.π
+def filtration_lattice_element_existence_main_implication_chain_2 : Prop := ∀ {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : growth_data_sorting_network_permutation_bounds d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
+  K.Std → tree_structure_parametric_polynomial_construction_2 K dep τ → ∀ (triangle_inequality_preserved_by_linear_functional : List (ι → ℝ≥0)) (M : ℤ), triangle_inequality_preserved_by_linear_functional.length ≤ K.Q → M ≠ 0 →
+  |(M : ℝ)| ≤ Real.exp (K.Q * K.J) →
+  ∃ a : main_data_bundle K dep τ, ¬ ((a.q : ℕ) : ℤ) ∣ M ∧ ∀ ω ∈ triangle_inequality_preserved_by_linear_functional, (∀ l, ω l = τ l ∨ ω l = 0) → a.good_weight_condition ω
+
+end bounded_height_framework.E.scale_params

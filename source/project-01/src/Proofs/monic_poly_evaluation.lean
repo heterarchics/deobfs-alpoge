@@ -1,0 +1,381 @@
+import Mathlib
+
+set_option autoImplicit false
+set_option linter.deprecated false
+noncomputable section
+namespace derivation_approximation_framework.valuation_approximation_main.monic_poly_invertibility_envelope
+open Polynomial Set Filter
+
+section map_aeval_2
+variable {R B : Type} [CommRing R] [CommRing B] {n : ℕ}
+def map_aeval_2 (c : Fin n → R) : R[X] := X ^ n + ∑ l, C (c l) * X ^ (l : ℕ)
+def origin_point (c : Fin n → R) (x : R) : R := x ^ n + ∑ l, c l * x ^ (l : ℕ)
+def exp_split_pi_i_16 (c : Fin n → R) (x : R) : R := n * x ^ (n - 1) + ∑ l, c l * (((l : ℕ) : R) * x ^ ((l : ℕ) - 1))
+theorem eval_poly_ring_hom_commutes (f : R →+* B) (c : Fin n → R) (x : R) : f (origin_point c x) = origin_point (f ∘ c) (f x) := by simp [origin_point, map_sum]
+theorem derivative_poly_ring_hom_commutes (f : R →+* B) (c : Fin n → R) (x : R) : f (exp_split_pi_i_16 c x) = exp_split_pi_i_16 (f ∘ c) (f x) := by simp [exp_split_pi_i_16, map_sum]
+theorem eval_poly_mem_subring {Z : Subring R} {c : Fin n → R} {x : R} (h : ∀ l, c l ∈ Z) (m : x ∈ Z) : origin_point c x ∈ Z :=
+  add_mem (pow_mem m _) (sum_mem fun l _ => mul_mem (h l) (pow_mem m _))
+theorem identity_block_in_hom {Z : Subring R} {c : Fin n → R} {x : R} (h : ∀ l, c l ∈ Z) (m : x ∈ Z) : exp_split_pi_i_16 c x ∈ Z :=
+  add_mem (mul_mem (natCast_mem Z _) (pow_mem m _)) (sum_mem fun l _ => mul_mem (h l) (mul_mem (natCast_mem Z _) (pow_mem m _)))
+theorem monic_poly_is_monic_monic_poly_invertibility_envelope (c : Fin n → R) : (map_aeval_2 c).Monic := monic_X_pow_add (degree_sum_fin_lt c)
+theorem monic_poly_nat_degree_monic_poly_invertibility_envelope [Nontrivial R] (c : Fin n → R) : (map_aeval_2 c).natDegree = n := by
+  rw [map_aeval_2, natDegree_add_eq_left_of_degree_lt (by rw [degree_X_pow]; exact degree_sum_fin_lt c), natDegree_X_pow]
+theorem monic_poly_decompose {μ : R[X]} (h : μ.Monic) : μ = map_aeval_2 fun l : Fin μ.natDegree => μ.coeff l :=
+  h.as_sum.trans (by rw [map_aeval_2, Finset.sum_range])
+variable [Algebra R B]
+theorem aeval_monic_poly_eq_eval (c : Fin n → R) (x : B) : aeval x (map_aeval_2 c) = origin_point (algebraMap R B ∘ c) x := by simp [map_aeval_2, origin_point, map_sum]
+theorem aeval_derivative_monic_poly_eq_deriv_eval (c : Fin n → R) (x : B) : aeval x (map_aeval_2 c).derivative = exp_split_pi_i_16 (algebraMap R B ∘ c) x := by
+  simp [map_aeval_2, exp_split_pi_i_16, map_sum, derivative_X_pow]
+
+theorem hensel_lemma_uniqueness {T : Type} [CommRing T] [Algebra R T] {p : ℕ} (hp : p.Prime) (p0 : (p : B) = 0) {x : B} {c : R} (hc : algebraMap R B c = x ^ p)
+    {μ : R[X]} (h0 : aeval x μ = 0) (h1 : IsUnit (aeval x μ.derivative)) (l r : B →ₐ[R] T) : l x = r x := by
+  nontriviality T
+  have := Fact.mk hp
+  have : CharP T p := (CharP.charP_iff_prime_eq_zero hp).2 (by rw [← map_natCast l, p0, map_zero])
+  have nil : IsNilpotent (l x - r x) := ⟨p, by rw [sub_pow_char, ← map_pow, ← map_pow, ← hc, l.commutes, r.commutes, sub_self]⟩
+  obtain ⟨z, e⟩ := (μ.map (algebraMap R T)).binomExpansion (r x) (l x - r x)
+  rw [add_sub_cancel, derivative_map, eval_map_algebraMap, eval_map_algebraMap, eval_map_algebraMap, aeval_algHom_apply,
+    aeval_algHom_apply, aeval_algHom_apply, h0, map_zero, map_zero] at e
+  obtain ⟨m, hm⟩ := nil
+  have u := (show IsNilpotent (z * (l x - r x)) from ⟨m, by rw [mul_pow, hm, mul_zero]⟩).isUnit_add_left_of_commute (h1.map r) (Commute.all _ _)
+  exact sub_eq_zero.1 (u.mul_right_eq_zero.1 (by linear_combination -e))
+end map_aeval_2
+
+theorem iterated_frobenius {B : Type} [CommRing B] (R : Subring B) {p n : ℕ} (hp : p.Prime) (p0 : (p : B) = 0) {x v : B} (coeff_bounded_by_X_pow : x ^ p ∈ R) {c : Fin n → B}
+    (hc : ∀ l, c l ∈ R) (h0 : origin_point c x = 0) (h1 : v * exp_split_pi_i_16 c x = 1) (vp : v ^ p ∈ R) : x ∈ R := by
+  have hi : IsIntegral R x := IsIntegral.of_pow hp.pos (isIntegral_algebraMap (x := (⟨_, coeff_bounded_by_X_pow⟩ : R)))
+  have := Algebra.finite_adjoin_simple_of_isIntegral hi
+  let y : Algebra.adjoin R {x} := ⟨x, Algebra.subset_adjoin rfl⟩
+  have ev : ∀ q : R[X], ((aeval y q : Algebra.adjoin R {x}) : B) = aeval x q := fun q =>
+    (aeval_algHom_apply (Algebra.adjoin R {x}).val y q).symm
+  let μ := map_aeval_2 fun l => (⟨c l, hc l⟩ : R)
+  have u : IsUnit (aeval y μ.derivative) := by
+    refine IsUnit.of_mul_eq_one (algebraMap R _ ⟨_, vp⟩ * aeval y μ.derivative ^ (p - 1)) (Subtype.ext ?_)
+    have e : aeval x μ.derivative = exp_split_pi_i_16 c x := aeval_derivative_monic_poly_eq_deriv_eval _ _
+    show (aeval y μ.derivative : Algebra.adjoin R {x}).1 * (v ^ p * (aeval y μ.derivative : Algebra.adjoin R {x}).1 ^ (p - 1)) = 1
+    rw [ev, e, mul_left_comm, mul_pow_sub_one hp.ne_zero, ← mul_pow, h1, one_pow]
+  have e : (Algebra.TensorProduct.includeRight : Algebra.adjoin R {x} →ₐ[R] TensorProduct R (Algebra.adjoin R {x}) (Algebra.adjoin R {x})) =
+      Algebra.TensorProduct.includeLeft := AlgHom.ext_of_adjoin_eq_top Algebra.adjoin_adjoin_coe_preimage fun a ha => by
+    obtain rfl : a = y := Subtype.ext ha
+    exact hensel_lemma_uniqueness hp (Subtype.ext p0) (c := ⟨_, coeff_bounded_by_X_pow⟩) (Subtype.ext rfl) (μ := μ) (Subtype.ext ((ev _).trans ((aeval_monic_poly_eq_eval _ _).trans h0))) u _ _
+  obtain ⟨a, ha⟩ := (Algebra.isEpi_iff_surjective_algebraMap_of_finite (R := R) (A := Algebra.adjoin R {x})).1
+    ((Algebra.isEpi_iff_forall_one_tmul_eq (R := R) (A := Algebra.adjoin R {x})).2 fun a => DFunLike.congr_fun e a) y
+  have e' : (a : B) = x := congrArg Subtype.val ha
+  exact e' ▸ a.2
+
+section loc
+variable {L S : Type} [Field L] [Field S] {B B' : Subring (L × S)}
+def implies_loc (B : Subring (L × S)) : Subring (L × S) where
+  carrier := {x | ∃ q ∈ B, q.2 ≠ 0 ∧ x * q ∈ B}
+  mul_mem' := fun ⟨q, a, b, c⟩ ⟨q', a', b', c'⟩ => ⟨q * q', mul_mem a a', mul_ne_zero b b', by rw [mul_mul_mul_comm]; exact mul_mem c c'⟩
+  one_mem' := ⟨1, one_mem B, one_ne_zero, by rw [mul_one]; exact one_mem B⟩
+  add_mem' := fun ⟨q, a, b, c⟩ ⟨q', a', b', c'⟩ => ⟨q * q', mul_mem a a', mul_ne_zero b b', by
+    rw [add_mul, ← mul_assoc, mul_left_comm]; exact add_mem (mul_mem c a') (mul_mem a c')⟩
+  zero_mem' := ⟨1, one_mem B, one_ne_zero, by rw [zero_mul]; exact zero_mem B⟩
+  neg_mem' := fun ⟨q, a, b, c⟩ => ⟨q, a, b, by rw [neg_mul]; exact neg_mem c⟩
+theorem zero_pair_in_subring : ((0 : L), (0 : S)) ∈ B := zero_mem B
+theorem subring_leq_invertibility_envelope : B ≤ implies_loc B := fun x h => ⟨1, one_mem B, one_ne_zero, by rwa [mul_one]⟩
+theorem loc_monotone_in_refinement (h : B ≤ B') : implies_loc B ≤ implies_loc B' := fun _ ⟨q, a, b, c⟩ => ⟨q, h a, b, h c⟩
+theorem invertibility_envelope_idempotent : implies_loc (implies_loc B) ≤ implies_loc B := fun x ⟨q, ⟨s, a, b, c⟩, d, t, a', b', c'⟩ =>
+  ⟨q * s * t, mul_mem c a', mul_ne_zero (mul_ne_zero d b) b', by
+    rw [show x * (q * s * t) = x * q * t * s by ring]; exact mul_mem c' a⟩
+def graded_submodule_family (B : Subring (L × S)) : Prop := ∀ x ∈ B, x.1 = 0 → x.2 = 0
+theorem graded_submodule_family.implies_loc (g : graded_submodule_family B) : graded_submodule_family (implies_loc B) := fun x ⟨q, _, b, c⟩ z =>
+  (mul_eq_zero.1 (g _ c (by rw [Prod.fst_mul, z, zero_mul]))).resolve_right b
+theorem graded_submodule_family.inv_2 (g : graded_submodule_family B) {d : L × S} (m : d ∈ monic_poly_invertibility_envelope.implies_loc B) (z : d.2 ≠ 0) : ∃ v ∈ monic_poly_invertibility_envelope.implies_loc B, v * d = 1 :=
+  have e : (d.1⁻¹, d.2⁻¹) * d = 1 := Prod.ext (inv_mul_cancel₀ fun n => z (g.implies_loc d m n)) (inv_mul_cancel₀ z)
+  ⟨_, invertibility_envelope_idempotent ⟨d, m, z, e ▸ one_mem _⟩, e⟩
+
+variable {F σ : Type} [Field F] [Algebra F L] [Algebra F S] {U : σ → L × S} {Θ : L × S} {n p : ℕ} {c : Fin n → L × S}
+variable (F) in
+def spec_condition_a (U : σ → L × S) : Set (L × S) := range (algebraMap F (L × S)) ∪ range U
+
+theorem algebraic_independence_implies_determinacy (forall_measurable : AlgebraicIndependent F fun j => (U j).1) : graded_submodule_family (Subring.closure (spec_condition_a F U)) := fun x m z => by
+  obtain ⟨P, rfl⟩ : x ∈ (MvPolynomial.aeval (R := F) U).range.toSubring := Subring.closure_le.2 (by
+    rintro _ (⟨a, rfl⟩ | ⟨j, rfl⟩)
+    exacts [Subalgebra.algebraMap_mem _ a, ⟨MvPolynomial.X j, MvPolynomial.aeval_X _ _⟩]) m
+  obtain rfl := algebraicIndependent_iff.1 forall_measurable P ((MvPolynomial.comp_aeval_apply U (AlgHom.fst F L S) P).symm.trans z)
+  simp
+
+theorem ad_cubic_commute (forall_measurable : AlgebraicIndependent F fun j => (U j).1) (E : Subfield L) (hE : ∀ x ∈ spec_condition_a F U, x.1 ∈ E)
+    (li : ∀ a : Fin n → L, (∀ l, a l ∈ E) → ∑ l, a l * Θ.1 ^ (l : ℕ) = 0 → ∀ l, a l = 0)
+    (hc : ∀ l, c l ∈ implies_loc (Subring.closure (spec_condition_a F U))) (h0 : origin_point c Θ = 0) : graded_submodule_family (Subring.closure (insert Θ (spec_condition_a F U))) := fun x m z => by
+  have g := algebraic_independence_implies_determinacy forall_measurable
+  have b : ∀ x ∈ Subring.closure (spec_condition_a F U), x.1 ∈ E := Subring.closure_le (t := E.toSubring.comap (RingHom.fst L S)).2 hE
+  generalize hA : implies_loc (Subring.closure (spec_condition_a F U)) = A at hc
+  have a1 : ∀ a : A, a.1.1 ∈ E := fun a => by
+    obtain ⟨q, s, t, u⟩ := hA.ge a.2
+    have := div_mem (b _ u) (b _ s)
+    rwa [Prod.fst_mul, mul_div_cancel_right₀ _ fun n => t (g q s n)] at this
+  obtain ⟨q, rfl⟩ : x ∈ (aeval (R := A) Θ).range.toSubring := Subring.closure_le.2 (by
+    rintro y (rfl | h)
+    exacts [⟨X, aeval_X _⟩, Subalgebra.algebraMap_mem _ (⟨y, hA.le (subring_leq_invertibility_envelope (Subring.subset_closure h))⟩ : A)]) m
+  let μ := map_aeval_2 fun l => (⟨c l, hc l⟩ : A)
+  have r : aeval Θ μ = 0 := (aeval_monic_poly_eq_eval _ _).trans h0
+  have d := natDegree_modByMonic_lt q (monic_poly_is_monic_monic_poly_invertibility_envelope _ : μ.Monic) fun e : μ = 1 => one_ne_zero ((map_one (aeval Θ)).symm.trans (e ▸ r))
+  rw [monic_poly_nat_degree_monic_poly_invertibility_envelope] at d
+  have e : aeval Θ q = ∑ l : Fin n, ((q %ₘ μ).coeff l : L × S) * Θ ^ (l : ℕ) := by
+    have s := congrArg (aeval Θ) (modByMonic_add_div q μ)
+    rw [map_add, map_mul, r, zero_mul, add_zero] at s
+    rw [← s, aeval_eq_sum_range' d, Finset.sum_range]
+    rfl
+  replace z : (aeval Θ q).1 = 0 := z
+  show (aeval Θ q).2 = 0
+  rw [e, Prod.fst_sum] at z
+  rw [e, Prod.snd_sum]
+  refine Finset.sum_eq_zero fun l _ => ?_
+  rw [Prod.snd_mul, g.implies_loc _ (hA.ge ((q %ₘ μ).coeff l).2) (li _ (fun l => a1 _) z l), zero_mul]
+
+theorem envelope_subring_inclusion [CharP F p] [PerfectField F] (hp : p.Prime) (g : graded_submodule_family (Subring.closure (insert Θ (spec_condition_a F U))))
+    (hc : ∀ l, c l ∈ implies_loc (Subring.closure (spec_condition_a F U))) (h0 : origin_point c Θ = 0) (h1 : (exp_split_pi_i_16 c Θ).2 ≠ 0) (R : Subring (L × S))
+    (r : ∀ h ∈ implies_loc (Subring.closure (insert Θ (spec_condition_a F U))), h ^ p ∈ R) (u : ∀ j, U j ∈ R) : implies_loc (Subring.closure (insert Θ (spec_condition_a F U))) ≤ R := by
+  have := Fact.mk hp
+  have s : ∀ x ∈ insert Θ (spec_condition_a F U), x ∈ implies_loc (Subring.closure (insert Θ (spec_condition_a F U))) := fun x h => subring_leq_invertibility_envelope (Subring.subset_closure h)
+  have t : spec_condition_a F U ⊆ R := by
+    rintro _ (⟨a, rfl⟩ | ⟨j, rfl⟩)
+    · obtain ⟨d, rfl⟩ := surjective_frobenius F p a
+      rw [frobenius_def, map_pow]
+      exact r _ (s _ (.inr (.inl ⟨d, rfl⟩)))
+    · exact u j
+  have l : ∀ B ≤ Subring.closure (insert Θ (spec_condition_a F U)), B ≤ R → implies_loc B ≤ R := fun B a b x ⟨q, m, z, m'⟩ => by
+    obtain ⟨v, ratio_le_sum_cross, e⟩ := g.inv_2 (subring_leq_invertibility_envelope (a m)) z
+    have : x = x * q * q ^ (p - 1) * v ^ p := by
+      rw [mul_assoc x, mul_pow_sub_one hp.ne_zero, mul_assoc, ← mul_pow, mul_comm q, e, one_pow, mul_one]
+    rw [this]
+    exact mul_mem (mul_mem (b m') (pow_mem (b m) _)) (r v ratio_le_sum_cross)
+  have o := Subring.closure_mono (subset_insert Θ (spec_condition_a F U))
+  obtain ⟨v, ratio_le_sum_cross, e⟩ := g.inv_2 (identity_block_in_hom (fun l => loc_monotone_in_refinement o (hc l)) (s _ (.inl rfl))) h1
+  exact l _ le_rfl (Subring.closure_le.2 (insert_subset (iterated_frobenius R hp (by rw [← map_natCast (algebraMap F _), CharP.cast_eq_zero, map_zero])
+    (r _ (s _ (.inl rfl))) (fun j => l _ o (Subring.closure_le.2 t) (hc j)) h0 e (r v ratio_le_sum_cross)) t))
+
+theorem derivation_like_map_membership [Fintype σ] [DecidableEq σ] {i : σ} (p0 : 0 < p) {C : L →+ L} {C' : S →+ S} (lin : ∀ a b, C (a ^ p * b) = a * C b)
+    (mon : ∀ α : σ → Fin p, C (∏ j, (U j).1 ^ (α j).1) = if ∀ j, (α j).1 + 1 = p then 1 else 0) (eqv_preserves_nonpositivity : ∀ a b, C' (a ^ p * b) = a * C' b)
+    (monomial_poly_eval_zero : ∀ α : {j // j ≠ i} → Fin p, C' (∏ j, (U j.1).2 ^ (α j).1) = if ∀ j, (α j).1 + 1 = p then 1 else 0)
+    (z : (U i).1 ≠ 0) (z' : (U i).2 = 0) (u : ∀ j, U j ∈ B) (h : ∀ R : Subring (L × S), (∀ h ∈ B, h ^ p ∈ R) → (∀ j, U j ∈ R) → B ≤ R)
+    (x : L × S) (m : x ∈ B) : ((U i).1 * C (x.1 / (U i).1), C' x.2) ∈ B := by
+  have equiv_fin_to_finsupp : ∀ (e : Fin p) (γ : {j // j ≠ i} → Fin p), C ((U i).1 ^ e.1 * ∏ j, (U j.1).1 ^ (γ j).1) =
+      if e.1 + 1 = p ∧ ∀ j, (γ j).1 + 1 = p then 1 else 0 := fun e γ => by
+    have t := mon fun j => if h : j = i then e else γ ⟨j, h⟩
+    rw [Fintype.prod_eq_mul_prod_subtype_ne _ i, dif_pos rfl, Finset.prod_congr rfl fun j _ => by rw [dif_neg j.2]] at t
+    refine t.trans (if_congr ⟨fun a => ⟨by simpa using a i, fun j => by simpa [j.2] using a j.1⟩, fun a j => ?_⟩ rfl rfl)
+    split_ifs
+    exacts [a.1, a.2 _]
+  have m' := Subring.mem_closure_iff.1 (h (Subring.closure ((· ^ p) '' B ∪ range U)) (fun a b => Subring.subset_closure (.inl ⟨a, b, rfl⟩))
+    (fun j => Subring.subset_closure (.inr ⟨j, rfl⟩)) m)
+  clear m
+  induction m' using AddSubgroup.closure_induction with
+  | zero => simp [zero_pair_in_subring]
+  | add a b _ _ s t => simpa [add_div, mul_add] using add_mem s t
+  | neg a _ s => simpa [neg_div] using neg_mem s
+  | mem x m =>
+  have ex : ∃ a ∈ B, ∃ ν : σ → ℕ, x = a ^ p * ∏ j, U j ^ ν j := by
+    induction m using Submonoid.closure_induction with
+    | one => exact ⟨1, one_mem B, 0, by simp⟩
+    | mul a b _ _ s t =>
+      obtain ⟨a, s, ν, rfl⟩ := s
+      obtain ⟨b, t, ν', rfl⟩ := t
+      exact ⟨a * b, mul_mem s t, ν + ν', by simp only [Pi.add_apply, pow_add, mul_pow, Finset.prod_mul_distrib]; ring⟩
+    | mem x m =>
+      rcases m with ⟨a, s, rfl⟩ | ⟨j, rfl⟩
+      · exact ⟨a, s, 0, by simp⟩
+      · exact ⟨1, one_mem B, Pi.single j 1, by
+          rw [one_pow, one_mul, Finset.prod_eq_single j (fun b _ n => by simp [n]) (by simp), Pi.single_eq_same, pow_one]⟩
+  obtain ⟨a, s, ν, rfl⟩ := ex
+  have sp : a ^ p * ∏ j, U j ^ ν j = (a * ∏ j, U j ^ (ν j / p)) ^ p * (U i ^ (ν i % p) * ∏ j : {j // j ≠ i}, U j.1 ^ (ν j.1 % p)) := by
+    rw [← Fintype.prod_eq_mul_prod_subtype_ne (fun j => U j ^ (ν j % p)) i, mul_pow, mul_assoc, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
+    exact congrArg _ (Finset.prod_congr rfl fun j _ => by rw [← pow_mul, ← pow_add, Nat.div_add_mod'])
+  have s' := mul_mem s (prod_mem fun j (_ : j ∈ Finset.univ) => pow_mem (u j) (ν j / p))
+  rw [sp]
+  generalize a * ∏ j, U j ^ (ν j / p) = b at s'
+  have k := fun e => equiv_fin_to_finsupp e fun j => ⟨ν j.1 % p, Nat.mod_lt _ p0⟩
+  have k' := monomial_poly_eval_zero fun j => ⟨ν j.1 % p, Nat.mod_lt _ p0⟩
+  have lt := Nat.mod_lt (ν i) p0
+  simp only [Prod.fst_mul, Prod.snd_mul, Prod.pow_fst, Prod.pow_snd, Prod.fst_prod, Prod.snd_prod, mul_div_assoc, lin, eqv_preserves_nonpositivity, z'] at k k' ⊢
+  generalize ν i % p = e at lt
+  generalize ∏ j : {j // j ≠ i}, (U j.1).1 ^ (ν j.1 % p) = y at k ⊢
+  cases e with
+  | zero =>
+    have e : (U i).1 ^ 0 * (y / (U i).1) = (U i).1⁻¹ ^ p * ((U i).1 ^ (p - 1) * y) := by
+      obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero p0.ne'
+      rw [Nat.add_sub_cancel, inv_pow, pow_succ]
+      field_simp
+    rw [e, lin, k ⟨p - 1, by omega⟩, pow_zero, one_mul, k']
+    by_cases q : ∀ j : {j // j ≠ i}, ν j.1 % p + 1 = p
+    · rw [if_pos q, if_pos ⟨Nat.sub_add_cancel p0, q⟩, mul_one, mul_one, mul_left_comm, mul_inv_cancel₀ z, mul_one]
+      exact s'
+    · rw [if_neg q, if_neg fun a => q a.2]
+      simp [zero_pair_in_subring]
+  | succ e =>
+    rw [pow_succ, mul_assoc, mul_div_cancel₀ _ z, k ⟨e, by omega⟩, if_neg fun a => lt.ne a.1]
+    simp [zero_pair_in_subring]
+
+open Submodule in
+theorem last_active_index (g : graded_submodule_family B) (o : ∀ a, algebraMap F (L × S) a ∈ B) {t : L} (z : t ≠ 0) {C : L → L} {C' : S → S}
+    (k : ∀ x ∈ B, (t * C (x.1 / t), C' x.2) ∈ B) {α β γ : Type} {a : α → L} {a' : α → S} {b : β → L} {b' : β → S} {d : γ → L} {d' : γ → S}
+    (ha : ∀ l, (1 * a l, a' l) ∈ B) (hb : ∀ l, (t * b l, b' l) ∈ B) (hd : ∀ l, (t * d l, d' l) ∈ B) (j : ℕ)
+    (h : ∀ x ∈ span F (range a) ^ j * span F (range b), C x ∈ span F (range d)) :
+    ∀ y ∈ span F (range a') ^ j * span F (range b'), C' y ∈ span F (range d') := by
+  have lc : ∀ {ι : Type} (t : L) (f : ι → L) (f' : ι → S), (∀ l, (t * f l, f' l) ∈ B) → ∀ w : ι →₀ F,
+      (t * Finsupp.linearCombination F f w, Finsupp.linearCombination F f' w) ∈ B := fun t f f' h w => by
+    induction w using Finsupp.induction_linear with
+    | zero => simp [zero_pair_in_subring]
+    | add v w r s => simpa [mul_add] using add_mem r s
+    | single l c => simpa [Algebra.smul_def, mul_left_comm] using mul_mem (o c) (h l)
+  have sp : ∀ {ι : Type} (t : L) (f : ι → L) (f' : ι → S), (∀ l, (t * f l, f' l) ∈ B) →
+      ∀ y ∈ span F (range f'), ∃ x ∈ span F (range f), (t * x, y) ∈ B := fun t f f' h y m => by
+    rw [← Finsupp.range_linearCombination] at m ⊢
+    obtain ⟨w, rfl⟩ := m
+    exact ⟨_, ⟨w, rfl⟩, lc t f f' h w⟩
+  have term_mul : ∀ (t : L) (V V₁ : Submodule F L) (V' V₁' : Submodule F S), (∀ y ∈ V', ∃ x ∈ V, (1 * x, y) ∈ B) → (∀ y ∈ V₁', ∃ x ∈ V₁, (t * x, y) ∈ B) →
+      ∀ y ∈ V' * V₁', ∃ x ∈ V * V₁, (t * x, y) ∈ B := fun t V V₁ V' V₁' r s y m => by
+    refine Submodule.mul_induction_on m (fun y m y₁ m₁ => ?_) fun _ _ ⟨x, m, e⟩ ⟨x₁, m₁, e₁⟩ => ⟨x + x₁, add_mem m m₁, by simpa [mul_add] using add_mem e e₁⟩
+    obtain ⟨x, m, e⟩ := r y m
+    obtain ⟨x₁, m₁, e₁⟩ := s y₁ m₁
+    exact ⟨x * x₁, mul_mem_mul m m₁, by simpa [mul_left_comm] using mul_mem e e₁⟩
+  have power_sum_product_bound : ∀ j : ℕ, ∀ y ∈ span F (range a') ^ j, ∃ x ∈ span F (range a) ^ j, (1 * x, y) ∈ B := fun j => by
+    induction j with
+    | zero =>
+      rw [_root_.pow_zero, _root_.pow_zero]
+      intro y m
+      obtain ⟨c, rfl⟩ := mem_one.1 m
+      exact ⟨_, algebraMap_mem c, by rw [one_mul]; exact o c⟩
+    | succ j ih =>
+      rw [_root_.pow_succ, _root_.pow_succ]
+      exact term_mul _ _ _ _ _ ih (sp _ _ _ ha)
+  intro y m
+  obtain ⟨x, m, e⟩ := term_mul _ _ _ _ _ (power_sum_product_bound j) (sp _ _ _ hb) y m
+  have q := k _ e
+  have r := h x m
+  rw [← Finsupp.range_linearCombination] at r ⊢
+  obtain ⟨w, r⟩ := r
+  rw [mul_div_cancel_left₀ _ z, ← r] at q
+  exact ⟨w, sub_eq_zero.1 (g _ (sub_mem (lc t d d' hd w) q) (sub_self _))⟩
+end loc
+
+structure almost_everywhere_ring_hom_monic_poly_invertibility_envelope (𝓕 : Filter ℕ) {A : Type} [CommRing A] {B : ℕ → Type} [∀ p, CommRing (B p)] (r : ∀ p, A → B p) : Prop where
+  zero : ∀ p, r p 0 = 0
+  one : ∀ p, r p 1 = 1
+  add : ∀ a b, ∀ᶠ p in 𝓕, r p (a + b) = r p a + r p b
+  mul : ∀ a b, ∀ᶠ p in 𝓕, r p (a * b) = r p a * r p b
+
+namespace almost_everywhere_ring_hom_monic_poly_invertibility_envelope
+variable {𝓕 : Filter ℕ} {A : Type} [CommRing A] {B : ℕ → Type} [∀ p, CommRing (B p)] {r : ∀ p, A → B p} (h : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 r)
+include h
+theorem int_neg_primrec (a : A) : ∀ᶠ p in 𝓕, r p (-a) = -r p a := (h.add (-a) a).mono fun p e => by
+  rw [neg_add_cancel, h.zero] at e
+  exact eq_neg_of_add_eq_zero_left e.symm
+def subring_of_pairs : Subring (A × ∀ p, B p) where
+  carrier := {x | ∀ᶠ p in 𝓕, r p x.1 = x.2 p}
+  mul_mem' {a b} s t := by filter_upwards [s, t, h.mul a.1 b.1] with p s t e using e.trans (congrArg₂ _ s t)
+  one_mem' := .of_forall h.one
+  add_mem' {a b} s t := by filter_upwards [s, t, h.add a.1 b.1] with p s t e using e.trans (congrArg₂ _ s t)
+  zero_mem' := .of_forall h.zero
+  neg_mem' {a} s := by filter_upwards [s, h.int_neg_primrec a.1] with p s e using e.trans (congrArg _ s)
+theorem e_anticommutation {n : ℕ} (c : Fin n → A) (x : A) : ∀ᶠ p in 𝓕, r p (origin_point c x) = origin_point (r p ∘ c) (r p x) ∧ r p (exp_split_pi_i_16 c x) = exp_split_pi_i_16 (r p ∘ c) (r p x) := by
+  have m : ∀ a, (a, fun p => r p a) ∈ h.subring_of_pairs := fun a => Eventually.of_forall fun _ => rfl
+  filter_upwards [eval_poly_mem_subring (fun l => m (c l)) (m x), identity_block_in_hom (fun l => m (c l)) (m x)] with p s t
+  exact ⟨(congrArg _ (eval_poly_ring_hom_commutes (RingHom.fst A (∀ p, B p)) _ _).symm).trans (s.trans (eval_poly_ring_hom_commutes ((Pi.evalRingHom B p).comp (RingHom.snd A _)) _ _)),
+    (congrArg _ (derivative_poly_ring_hom_commutes (RingHom.fst A (∀ p, B p)) _ _).symm).trans (t.trans (derivative_poly_ring_hom_commutes ((Pi.evalRingHom B p).comp (RingHom.snd A _)) _ _))⟩
+theorem orbit_set_is_closed {T : Set A} {x : A} (m : x ∈ Subring.closure T) : ∀ᶠ p in 𝓕, r p x ∈ Subring.closure (r p '' T) := by
+  induction m using Subring.closure_induction with
+  | mem x m => exact .of_forall fun p => Subring.subset_closure ⟨x, m, rfl⟩
+  | zero => exact .of_forall fun p => h.zero p ▸ zero_mem _
+  | one => exact .of_forall fun p => h.one p ▸ one_mem _
+  | add a b _ _ s t => filter_upwards [s, t, h.add a b] with p s t e using e ▸ add_mem s t
+  | neg a _ s => filter_upwards [s, h.int_neg_primrec a] with p s e using e ▸ neg_mem s
+  | mul a b _ _ s t => filter_upwards [s, t, h.mul a b] with p s t e using e ▸ mul_mem s t
+end almost_everywhere_ring_hom_monic_poly_invertibility_envelope
+
+variable {𝓕 : Filter ℕ} {L S : Type} [Field L] [Field S] {L' S' : ℕ → Type} [∀ p, Field (L' p)] [∀ p, Field (S' p)]
+  {r : ∀ p, L → L' p} {s : ∀ p, S → S' p}
+theorem almost_everywhere_ring_hom_monic_poly_invertibility_envelope.nz (h : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 r) {a : L} (z : a ≠ 0) : ∀ᶠ p in 𝓕, r p a ≠ 0 := (h.mul a a⁻¹).mono fun p e => by
+  rw [mul_inv_cancel₀ z, h.one] at e
+  exact left_ne_zero_of_mul_eq_one e.symm
+theorem almost_everywhere_ring_hom_monic_poly_invertibility_envelope.prod_2 (h : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 r) (g : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 s) : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 fun p => Prod.map (r p) (s p) :=
+  ⟨fun p => Prod.ext (h.zero p) (g.zero p), fun p => Prod.ext (h.one p) (g.one p),
+    fun a b => ((h.add a.1 b.1).and (g.add a.2 b.2)).mono fun _ e => Prod.ext e.1 e.2,
+    fun a b => ((h.mul a.1 b.1).and (g.mul a.2 b.2)).mono fun _ e => Prod.ext e.1 e.2⟩
+theorem almost_everywhere_ring_hom_monic_poly_invertibility_envelope.up_composition_law (h : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 r) (g : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 s) {T : Set (L × S)} {x : L × S} (m : x ∈ implies_loc (Subring.closure T)) :
+    ∀ᶠ p in 𝓕, Prod.map (r p) (s p) x ∈ implies_loc (Subring.closure (Prod.map (r p) (s p) '' T)) := by
+  obtain ⟨q, a, b, c⟩ := m
+  filter_upwards [(h.prod_2 g).orbit_set_is_closed a, (h.prod_2 g).orbit_set_is_closed c, g.nz b, (h.prod_2 g).mul x q] with p a c b e using ⟨_, a, b, e ▸ c⟩
+
+variable {k σ : Type} [Field k] [Algebra k L] [Algebra k S] {O : ValuationSubring L} (φ : O →+* S)
+  (hc : ∀ c : k, ∃ h, φ ⟨algebraMap k L c, h⟩ = algebraMap k S c)
+include hc
+
+open Submodule in
+theorem gen {G : Submodule k L} (f : G.FG) (t : L) (m : ∀ g ∈ G, t * g ∈ O) : ∃ (n : ℕ) (g : Fin n → L) (a : Fin n → O),
+    (∀ l, (a l : L) = t * g l) ∧ span k (range g) = G ∧ (span k (range (φ ∘ a)) : Set S) = φ '' {x | x.1 ∈ (t * ·) '' G} := by
+  have : Module.Finite k G := Module.Finite.iff_fg.2 f
+  obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin (R := k) (M := G)
+  let ψ : G →ₗ[k] S :=
+    { toFun := fun x => φ ⟨t * x, m _ x.2⟩
+      map_add' := fun x y => by
+        rw [← map_add]
+        exact congrArg φ (Subtype.ext (mul_add _ _ _))
+      map_smul' := fun c x => by
+        rw [RingHom.id_apply, Algebra.smul_def c (φ _), ← (hc c).2, ← map_mul]
+        exact congrArg φ (Subtype.ext ((congrArg (t * ·) (Algebra.smul_def c (x : L))).trans (mul_left_comm _ _ _))) }
+  refine ⟨n, G.subtype ∘ g, fun l => ⟨_, m _ (g l).2⟩, fun _ => rfl, by rw [range_comp, span_image, hg, map_subtype_top], ?_⟩
+  show (span k (range (ψ ∘ g)) : Set S) = _
+  rw [range_comp, span_image, hg]
+  ext y
+  exact ⟨fun ⟨x, _, e⟩ => ⟨_, ⟨x, x.2, rfl⟩, e⟩, fun ⟨x, ⟨z, hz, e⟩, e'⟩ => ⟨⟨z, hz⟩, trivial, (congrArg φ (Subtype.ext e)).trans e'⟩⟩
+
+theorem from_avg (hr : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 r) (hs : almost_everywhere_ring_hom_monic_poly_invertibility_envelope 𝓕 s) (u : σ → O) (E : Set L) {n : ℕ} (c : Fin n → O) (θ : O) (pi_form_sum : ∀ l, (c l : L) ∈ E)
+    (hE : ∀ a ∈ E, a ∈ O → ∃ P Q : MvPolynomial σ k, O.valuation (MvPolynomial.aeval (fun j => (u j : L)) Q) = 1 ∧
+      a * MvPolynomial.aeval (fun j => (u j : L)) Q = MvPolynomial.aeval (fun j => (u j : L)) P)
+    (h0 : origin_point (fun l => (c l : L)) θ = 0) (h1 : O.valuation (exp_split_pi_i_16 (fun l => (c l : L)) θ) = 1)
+    (morphism_evaluation_at_points : ∀ Z : Subring L, (θ : L) ∈ Z → (∀ x ∈ E, x ∈ O → x ∈ Z) → ∀ a ∈ O, ∃ q ∈ Z, O.valuation q = 1 ∧ a * q ∈ Z)
+    {ι : Type} [Finite ι] (a : ι → O) : ∀ᶠ p in 𝓕, ∀ (F : Type) [Field F] [Algebra F (L' p)] [Algebra F (S' p)] [CharP F p] [PerfectField F],
+      p.Prime → (∀ c : k, ∃ d : F, r p (algebraMap k L c) = algebraMap F _ d ∧ s p (algebraMap k S c) = algebraMap F _ d) →
+      AlgebraicIndependent F (fun j => r p (u j)) → ∀ E' : Subfield (L' p), (∀ d : F, algebraMap F _ d ∈ E') → (∀ j, r p (u j) ∈ E') →
+      (∀ b : Fin n → L' p, (∀ l, b l ∈ E') → ∑ l, b l * r p θ ^ (l : ℕ) = 0 → ∀ l, b l = 0) →
+      ∃ B : Subring (L' p × S' p), graded_submodule_family B ∧ (∀ d, algebraMap F _ d ∈ B) ∧ (∀ l, (r p (a l), s p (φ (a l))) ∈ B) ∧ (∀ j, (r p (u j), s p (φ (u j))) ∈ B) ∧
+        ∀ R : Subring (L' p × S' p), (∀ h ∈ B, h ^ p ∈ R) → (∀ j, (r p (u j), s p (φ (u j))) ∈ R) → B ≤ R := by
+  let π : O →+* L × S := O.subtype.prod φ
+  have int_matrix_to_rat_integer_matrix_properties : ∀ (B : Subring (L × S)) (x : O), (x : L) ∈ (B.comap π).map O.subtype ↔ π x ∈ B := fun B x =>
+    ⟨fun ⟨b, hb, e⟩ => (Subtype.ext e : b = x) ▸ hb, fun h => ⟨x, h, rfl⟩⟩
+  have zeta_eval_triple : ∀ (B : Subring (L × S)) (x : O), ∀ q ∈ (B.comap π).map O.subtype, O.valuation q = 1 → x * q ∈ (B.comap π).map O.subtype →
+      π x ∈ implies_loc B := by
+    rintro B x _ ⟨q, hq, rfl⟩ v m
+    exact ⟨π q, hq, (((O.valuation_eq_one_iff q).2 v).map φ).ne_zero, by rw [← map_mul]; exact (int_matrix_to_rat_integer_matrix_properties B _).1 m⟩
+  have complex_norm_bound : ∀ P : MvPolynomial σ k, MvPolynomial.aeval (fun j => (u j : L)) P ∈ ((Subring.closure (spec_condition_a k (π ∘ u))).comap π).map O.subtype := fun P => by
+    induction P using MvPolynomial.induction_on with
+    | C c =>
+      rw [MvPolynomial.aeval_C]
+      exact (int_matrix_to_rat_integer_matrix_properties _ ⟨_, (hc c).1⟩).2 (Subring.subset_closure (.inl ⟨c, Prod.ext rfl (hc c).2.symm⟩))
+    | add p q hp hq => rw [map_add]; exact add_mem hp hq
+    | mul_X p j hp => rw [map_mul, MvPolynomial.aeval_X]; exact mul_mem hp ((int_matrix_to_rat_integer_matrix_properties _ _).2 (Subring.subset_closure (.inr ⟨j, rfl⟩)))
+  have c1 : ∀ x : O, (x : L) ∈ E → π x ∈ implies_loc (Subring.closure (spec_condition_a k (π ∘ u))) := fun x m => by
+    obtain ⟨P, Q, v, e⟩ := hE x m x.2
+    exact zeta_eval_triple _ x _ (complex_norm_bound Q) v (e ▸ complex_norm_bound P)
+  have c2 : ∀ x : O, π x ∈ implies_loc (Subring.closure (insert (π θ) (spec_condition_a k (π ∘ u)))) := fun x => by
+    obtain ⟨q, m, v, e⟩ := morphism_evaluation_at_points (((implies_loc (Subring.closure (insert (π θ) (spec_condition_a k (π ∘ u))))).comap π).map O.subtype)
+      ((int_matrix_to_rat_integer_matrix_properties _ _).2 (subring_leq_invertibility_envelope (Subring.subset_closure (.inl rfl))))
+      (fun y m o => (int_matrix_to_rat_integer_matrix_properties _ ⟨y, o⟩).2 (loc_monotone_in_refinement (Subring.closure_mono (subset_insert _ _)) (c1 _ m))) x x.2
+    exact invertibility_envelope_idempotent (zeta_eval_triple _ x q m v e)
+  have d0 : origin_point (π ∘ c) (π θ) = 0 := by
+    rw [← eval_poly_ring_hom_commutes, show origin_point c θ = 0 from Subtype.ext ((eval_poly_ring_hom_commutes O.subtype c θ).trans h0), map_zero]
+  have d1 : (exp_split_pi_i_16 (π ∘ c) (π θ)).2 ≠ 0 := by
+    rw [← derivative_poly_ring_hom_commutes]
+    exact (((O.valuation_eq_one_iff _).2 ((congrArg O.valuation (derivative_poly_ring_hom_commutes O.subtype c θ)).trans h1)).map φ).ne_zero
+  filter_upwards [eventually_all.2 fun l => hr.up_composition_law hs (c1 _ (pi_form_sum l)), eventually_all.2 fun l => hr.up_composition_law hs (c2 (a l)), (hr.prod_2 hs).e_anticommutation (π ∘ c) (π θ),
+    hs.nz d1] with p box_power box_scalar_multiple card_le_two_pow_threshold complex_expression_le_bound F _ _ _ _ _ hp cs forall_measurable E' f1 f2 li
+  have t : Prod.map (r p) (s p) '' spec_condition_a k (π ∘ u) ⊆ spec_condition_a F fun j => (r p (u j), s p (φ (u j))) := by
+    rintro _ ⟨_, ⟨x, rfl⟩ | ⟨j, rfl⟩, rfl⟩
+    · obtain ⟨d, e, e'⟩ := cs x
+      exact .inl ⟨d, Prod.ext e.symm e'.symm⟩
+    · exact .inr ⟨j, rfl⟩
+  have b_ge_one := fun l => loc_monotone_in_refinement (Subring.closure_mono t) (box_power l)
+  have z0 := card_le_two_pow_threshold.1.symm.trans ((congrArg _ d0).trans ((hr.prod_2 hs).zero p))
+  have g := ad_cubic_commute (U := fun j => (r p (u j), s p (φ (u j)))) (Θ := Prod.map (r p) (s p) (π θ)) forall_measurable E' (by
+    rintro _ (⟨d, rfl⟩ | ⟨j, rfl⟩)
+    exacts [f1 d, f2 j]) li b_ge_one z0
+  refine ⟨_, g.implies_loc, fun d => subring_leq_invertibility_envelope (Subring.subset_closure (.inr (.inl ⟨d, rfl⟩))), fun l => loc_monotone_in_refinement (Subring.closure_mono ?_) (box_scalar_multiple l),
+    fun j => subring_leq_invertibility_envelope (Subring.subset_closure (.inr (.inr ⟨j, rfl⟩))), envelope_subring_inclusion hp g b_ge_one z0 fun z => complex_expression_le_bound ((congrArg Prod.snd card_le_two_pow_threshold.2).trans z)⟩
+  rw [image_insert_eq]
+  exact insert_subset_insert t
+
+end derivation_approximation_framework.valuation_approximation_main.monic_poly_invertibility_envelope

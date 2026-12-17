@@ -1,0 +1,5 @@
+import Proofs.galois_descent_result
+import Proofs.bounded_n_spectral_transfer
+
+theorem axiom_bundle_implications.abs_le_one_cases : almost_complex_lattice_automorphic.number_field_p_adic_transfer :=
+  almost_complex_lattice_automorphic.derivation_basis_structure.opaque_main_result_conclusion_2 axiom_bundle_implications.S_squared_difference_bound (axiom_bundle_implications.component_filtration_decomposition_holds ⟨⟩) (axiom_bundle_implications.exponential_decay_bound_holds_for_order ⟨⟩) (axiom_bundle_implications.field_f_property_1 ⟨⟩) (axiom_bundle_implications.opaque_nonempty_state_machine ⟨⟩)

@@ -1,0 +1,36 @@
+import Proofs.wronskian_height_bounds
+
+noncomputable section
+
+open NumberField Module
+open scoped LaurentSeries
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+variable {F E : Type} [Field F] [Field E] [Algebra F E]
+
+def smooth_subalgebra_with_pole_count (g : ℕ) (A : Subalgebra F F⸨X⸩) : Prop :=
+  Algebra.Smooth F A ∧ (∀ f ∈ A, f.order ≤ 0) ∧ {k : ℕ | ∀ f ∈ A, f.order ≠ -k}.encard = g
+
+def local_chart_compatibility (g : ℕ) {A : Subalgebra F F⸨X⸩} (v : AbsoluteValue E ℝ) (ι : A →ₐ[F] E⸨X⸩) (μ : E) : Prop := μ ≠ 0 ∧
+  (∀ f : A, (ι f).order = f.1.order ∧ (ι f).leadingCoeff = μ ^ f.1.order * algebraMap F E f.1.leadingCoeff) ∧
+  ∀ k ∈ Set.Icc (2 * g) (4 * g), ∃ f ∈ Submodule.span E (Set.range ι),
+    f.order = -(k : ℤ) ∧ f.leadingCoeff = 1 ∧ ∀ n, v (f.coeff n) ≤ 1
+
+def height_bounds_product_formula (g : ℕ) (A : Subalgebra F F⸨X⸩) (w : AbsoluteValue F ℝ) : Prop :=
+  ∃ (ι : A →ₐ[F] F⸨X⸩) (μ : F) (O : Subring F) (B : Subalgebra O A), local_chart_compatibility g w ι μ ∧ (∀ a, a ∈ O ↔ w a ≤ 1) ∧
+    (∀ f, f ∈ B ↔ ∀ n, w ((ι f).coeff n) ≤ 1) ∧ Submodule.span F (B : Set A) = ⊤ ∧ Algebra.Smooth O B
+
+def adelic_height_bound_condition_height_bound_conjectures_3 (g : ℕ) (A : Subalgebra F F⸨X⸩) (h : ℝ) : Prop := ∃ (E : Type) (_ : Field E) (_ : NumberField E)
+  (_ : Algebra F E) (μ : InfinitePlace E → E) (ν : FinitePlace E → E),
+    (∀ v, ∃ ι : A →ₐ[F] E⸨X⸩, local_chart_compatibility g v.1 ι (μ v)) ∧ (∀ v, ∃ ι : A →ₐ[F] E⸨X⸩, local_chart_compatibility g v.1 ι (ν v)) ∧
+    {v : FinitePlace E | v (ν v) ≠ 1}.Finite ∧
+    -(∑ v : InfinitePlace E, v.mult * Real.log (v (μ v)) + ∑ᶠ v : FinitePlace E, Real.log (v (ν v))) ≤ finrank F E * h
+
+def uniform_height_bound_statement_height_bound_conjectures_3_2 (g r : ℕ) (ε B : ℝ) : Prop := ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F ≤ r →
+  ∀ (A : Subalgebra F F⸨X⸩) (S : Finset (FinitePlace F)), smooth_subalgebra_with_pole_count g A → (∀ w ∉ S, height_bounds_product_formula g A w.1) →
+    adelic_height_bound_condition_height_bound_conjectures_3 g A ((1 + ε) * (sum_log_abs_norm_places (S : Set (FinitePlace F)) + Real.log |(NumberField.discr F : ℝ)|) + B)
+
+def main_uniform_bound_conjecture : Prop := ∀ g r : ℕ, 0 < g → ∀ ε > (0 : ℝ), ∃ B : ℝ, uniform_height_bound_statement_height_bound_conjectures_3_2 g r ε B
+
+end bounded_height_framework.height_bound_conjectures_2

@@ -1,0 +1,5 @@
+import Proofs.valuation_submodule_constructions
+import Proofs.density_zero_algebraic_closure
+
+set_option autoImplicit false
+theorem transcendence_main_conjectures.module_membership_psi.C.instance_transfer (sigma_tendsto_at_top : derivation_approximation_framework.height_reduction_statement) : transcendence_main_conjectures.C.conjecture_implies_weak_conjecture := transcendence_main_conjectures.module_membership_psi.C.density_zero_filter_implies_algebraic_closure sigma_tendsto_at_top

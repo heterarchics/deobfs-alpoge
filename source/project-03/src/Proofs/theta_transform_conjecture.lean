@@ -1,0 +1,16 @@
+module
+public import Proofs.theta_transform_gaussian
+public import Proofs.symplectic_block_relations
+public import Proofs.theta_summand_quadratic_form
+public import Proofs.torus_projection_lift
+public import Proofs.gaussian_theta_summability_4
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem theta_transform_conjecture_holds : theta_transform_conjecture :=
+  theta_transform_main_implication_gaussian_theta_transformations_2 symplectic_action_well_definedness_instance theta_spanning_property_conclusion
+    theta_span_submodule_main nonvanishing_of_period_matrix_gaussian_theta_transformations_3
+
+end bounded_height_framework.gaussian_theta_transformations

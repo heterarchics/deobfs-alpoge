@@ -1,0 +1,229 @@
+module
+public import Proofs.auxiliary_vanishing_height
+public import Proofs.mv_polynomial_l1_norm
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results
+open Polynomial bounded_height_framework_2.V bounded_height_framework_2.V.primcodable_structure bounded_height_framework_2.V.four_distinct_indices bounded_height_framework_2.V.integral_over_ideal bounded_height_framework_2.V.primcodable_structure.polynomial_l1_norm_height
+
+namespace resultant_height_bounds_3
+
+variable {σ : Type}
+
+theorem one_has_property (g : ℕ) : bounded_height_number_field_conditions g (1 : MvPolynomial σ ℤ) := by
+  simpa using height_C_polynomial_l1_norm_height (σ := σ) (g := g) (m := 1) (by simpa using Nat.one_le_two_pow)
+
+theorem divisibility_mul_trivial {g : ℕ} {P z : MvPolynomial σ ℤ} (hP : bounded_height_number_field_conditions g P) (hz : z = 0 ∨ z = 1) :
+    bounded_height_number_field_conditions g (P * z) := by
+  rcases hz with rfl | rfl
+  · simpa using coeff_bound_zero_coefficient_bound_shift (σ := σ) g
+  · simpa using hP
+
+theorem divisibility_sylvester_entry {g m n : ℕ} {f h : Polynomial (MvPolynomial σ ℤ)} (hf : ∀ k, bounded_height_number_field_conditions g (f.coeff k))
+    (hh : ∀ k, bounded_height_number_field_conditions g (h.coeff k)) (i j : Fin (m + n)) : bounded_height_number_field_conditions g (sylvester f h m n i j) := by
+  unfold sylvester
+  rw [Matrix.of_apply]
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) j
+  · rw [Fin.addCases_left]
+    split_ifs
+    · exact hh _
+    · exact coeff_bound_zero_coefficient_bound_shift g
+  · rw [Fin.addCases_right]
+    split_ifs
+    · exact hf _
+    · exact coeff_bound_zero_coefficient_bound_shift g
+
+theorem height_adjugate_matrix {g : ℕ} {τ : Type} [Fintype τ] [DecidableEq τ] (M : Matrix τ τ (MvPolynomial σ ℤ))
+    (hM : ∀ i j, bounded_height_number_field_conditions g (M i j)) (i j : τ) :
+    bounded_height_number_field_conditions (Fintype.card τ * (g + Fintype.card τ)) (M.adjugate i j) := by
+  rw [Matrix.adjugate_apply]
+  refine height_matrix_det_bound _ fun k l => ?_
+  rw [Matrix.updateRow_apply]
+  split_ifs
+  · rw [Pi.single_apply]
+    split_ifs
+    · exact one_has_property g
+    · exact coeff_bound_zero_coefficient_bound_shift g
+  · exact hM k l
+
+
+variable {γ ι K : Type} [Field K]
+
+theorem monic_root_nonzero_degree_resultant_divisibility_and_bezout {c : γ → K} {t : ι → K} {ϑ : K} {W : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)}
+    (hW : W.Monic) (eval_nonzero_3 : poly_eval_via_split_hom c t ϑ W = 0) : W.natDegree ≠ 0 := by
+  intro h
+  rw [eq_one_of_monic_natDegree_zero hW h] at eval_nonzero_3
+  simp [poly_eval_via_split_hom] at eval_nonzero_3
+
+theorem cone_resultant_nonzero {c : γ → K} {t : ι → K} {ϑ : K} {W b : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)}
+    (hW : W.Monic) (eval_nonzero_3 : poly_eval_via_split_hom c t ϑ W = 0) (exists_orthogonal_nilpotent_element : separable_polynomial_condition c t ϑ W) (hb : poly_eval_via_split_hom c t ϑ b ≠ 0) :
+    ring_hom_from_pq c t (resultant W b W.natDegree b.natDegree) ≠ 0 := by
+  set N := W.natDegree
+  set n := b.natDegree
+  set φ := ring_hom_from_pq c t
+  set φ' := φ.rangeRestrict
+  set s := φ.range.subtype
+  have hs_mem : s.comp φ' = φ := RingHom.ext fun _ => rfl
+  intro h0
+  have hres : resultant (W.map φ') (b.map φ') N n = 0 := by
+    rw [resultant_map_map]
+    exact Subtype.ext h0
+  obtain ⟨v, cons_le_sum_pairs, ratio_le_sum_cross⟩ := Matrix.exists_mulVec_eq_zero_iff.2 hres
+  have hf : (W.map φ').natDegree ≤ N := natDegree_map_le
+  have hg : (b.map φ').natDegree ≤ n := natDegree_map_le
+  set B₁ := ((degreeLT.basis φ.range N).prod (degreeLT.basis φ.range n)).reindex finSumFinEquiv
+  set B₂ := degreeLT.basis φ.range (N + n)
+  set L := sylvesterMap (W.map φ') (b.map φ') hf hg
+  set Y := B₁.equivFun.symm v
+  have hY : L Y = 0 := by
+    apply B₂.repr.injective
+    rw [map_zero]
+    ext i
+    have := congrFun (LinearMap.toMatrix_mulVec_repr B₁ B₂ L Y) i
+    rw [toMatrix_sylvesterMap'] at this
+    rw [← this]
+    have hv' : (B₁.repr Y : Fin (N + n) → φ.range) = v := by
+      rw [← Module.Basis.equivFun_apply]
+      exact B₁.equivFun.apply_symm_apply v
+    rw [hv', ratio_le_sum_cross]
+    rfl
+  have coefficients_realizable_as_mvpolynomials : W.map φ' * (Y.2 : Polynomial φ.range) + b.map φ' * (Y.1 : Polynomial φ.range) = 0 := by
+    simpa [L] using congrArg Subtype.val hY
+  have aeval_homogeneous_scaling_independence_valuation := congrArg (fun p => (p.map s).eval ϑ) coefficients_realizable_as_mvpolynomials
+  simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_map, hs_mem, eval_add, eval_mul, eval_map,
+    Polynomial.map_zero, eval_zero] at aeval_homogeneous_scaling_independence_valuation
+  have h_eval_zero_19 : W.eval₂ φ ϑ = 0 := eval_nonzero_3
+  have hb' : b.eval₂ φ ϑ ≠ 0 := hb
+  rw [h_eval_zero_19, zero_mul, zero_add] at aeval_homogeneous_scaling_independence_valuation
+  have hr : ((Y.1 : Polynomial φ.range).map s).eval ϑ = 0 := by
+    rw [eval_map]
+    exact (mul_eq_zero.1 aeval_homogeneous_scaling_independence_valuation).resolve_left hb'
+  obtain ⟨a, ha, map_4⟩ := exists_support_eq_of_mem_lifts
+    (lifts_iff_coeff_lifts _ |>.2 fun k => φ.rangeRestrict_surjective _ : (Y.1 : Polynomial φ.range) ∈ lifts φ')
+  have total_coeff_degree : a.degree < W.degree := by
+    have h1 : (Y.1 : Polynomial φ.range).degree < N := mem_degreeLT.1 Y.1.2
+    rw [degree_eq_natDegree hW.ne_zero]
+    unfold degree
+    rw [map_4]
+    exact h1
+  have h_remainder_11 : poly_eval_via_split_hom c t ϑ a = 0 := by
+    change a.eval₂ φ ϑ = 0
+    rw [← eval_map, ← hs_mem, ← Polynomial.map_map, ha]
+    exact hr
+  have h_r_bound_le_qy : (Y.1 : Polynomial φ.range) = 0 := by
+    ext k
+    rw [← ha, coeff_map, coeff_zero]
+    exact (exists_orthogonal_nilpotent_element a total_coeff_degree h_remainder_11 k).trans (ZeroMemClass.coe_zero _).symm
+  have h_bound_plus_kappa : (Y.2 : Polynomial φ.range) = 0 := by
+    rw [h_r_bound_le_qy, mul_zero, add_zero] at coefficients_realizable_as_mvpolynomials
+    exact ((hW.map φ').mul_right_eq_zero_iff).1 coefficients_realizable_as_mvpolynomials
+  apply cons_le_sum_pairs
+  have log_height_nonneg_5 : Y = 0 := Prod.ext (Subtype.ext h_r_bound_le_qy) (Subtype.ext h_bound_plus_kappa)
+  have : B₁.equivFun Y = v := B₁.equivFun.apply_symm_apply v
+  rw [← this, log_height_nonneg_5, map_zero]
+
+theorem polynomial_resultant_bezout_coefficients {g : ℕ} {W b : Polynomial (MvPolynomial σ ℤ)} (hN : W.natDegree ≠ 0)
+    (hW : ∀ k, bounded_height_number_field_conditions g (W.coeff k)) (hb : ∀ k, bounded_height_number_field_conditions g (b.coeff k)) :
+    ∃ p r : Polynomial (MvPolynomial σ ℤ), r.natDegree ≤ W.natDegree ∧
+      (∀ k, bounded_height_number_field_conditions ((W.natDegree + b.natDegree) * (g + (W.natDegree + b.natDegree)) +
+        (W.natDegree + b.natDegree) + (W.natDegree + b.natDegree)) (r.coeff k)) ∧
+      W * p + b * r = C (resultant W b W.natDegree b.natDegree) := by
+  set N := W.natDegree
+  set n := b.natDegree
+  have H : N ≠ 0 ∨ n ≠ 0 := Or.inl hN
+  set v : (MvPolynomial σ ℤ)[X]_(N + n) := ⟨1, by simpa [Polynomial.mem_degreeLT,
+    ← Nat.cast_add, Nat.pos_iff_ne_zero, not_and_or, -not_and] using H⟩
+  set Y := adjSylvester (m := N) (n := n) W b v
+  have key : (sylvesterMap W b le_rfl le_rfl Y).1 = _ :=
+    congr(($(sylveserMap_comp_adjSylvester W b (m := N) (n := n) le_rfl le_rfl) v).1)
+  refine ⟨Y.2, Y.1, natDegree_le_of_degree_le (mem_degreeLT.1 Y.1.2).le, fun k => ?_,
+    by simpa [Algebra.smul_def, v] using key⟩
+  set A := (sylvester W b N n).adjugate
+  set B₁ := ((degreeLT.basis (MvPolynomial σ ℤ) N).prod (degreeLT.basis (MvPolynomial σ ℤ) n)).reindex
+    finSumFinEquiv
+  set B₂ := degreeLT.basis (MvPolynomial σ ℤ) (N + n)
+  have hA : ∀ i j, bounded_height_number_field_conditions ((N + n) * (g + (N + n))) (A i j) := fun i j => by
+    simpa using height_adjugate_matrix _ (divisibility_sylvester_entry (m := N) (n := n) hW hb) i j
+  have height_zero_one_bound : ∀ i, B₂.repr v i = 0 ∨ B₂.repr v i = 1 := fun i => by
+    rw [degreeLT.basis_repr, coeff_one]
+    split_ifs
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+  have hx : ∀ j, bounded_height_number_field_conditions ((N + n) * (g + (N + n)) + (N + n)) (Matrix.mulVec A (B₂.repr v) j) := fun j => by
+    simpa [Matrix.mulVec, dotProduct] using
+      order_bound_sum Finset.univ _ fun i _ => divisibility_mul_trivial (hA j i) (height_zero_one_bound i)
+  have hz : ∀ j, ((B₁ j).1 : Polynomial (MvPolynomial σ ℤ)).coeff k = 0 ∨
+      ((B₁ j).1 : Polynomial (MvPolynomial σ ℤ)).coeff k = 1 := fun j => by
+    refine Fin.addCases (fun i => ?_) (fun i => ?_) j
+    · rw [show B₁ (Fin.castAdd n i) = _ from degreeLT.basisProd_castAdd (R := MvPolynomial σ ℤ) N n i,
+        degreeLT.basis_val, coeff_X_pow]
+      split_ifs
+      · exact Or.inr rfl
+      · exact Or.inl rfl
+    · rw [show B₁ (Fin.natAdd N i) = _ from degreeLT.basisProd_natAdd (R := MvPolynomial σ ℤ) N n i]
+      exact Or.inl (by simp)
+  have hY : (Y.1 : Polynomial (MvPolynomial σ ℤ)).coeff k =
+      ∑ j, Matrix.mulVec A (B₂.repr v) j * ((B₁ j).1 : Polynomial (MvPolynomial σ ℤ)).coeff k := by
+    simp only [Y, adjSylvester, Matrix.toLin_apply, Prod.fst_sum, Prod.smul_fst, Submodule.coe_sum,
+      Submodule.coe_smul, finsetSum_coeff, coeff_smul, smul_eq_mul]
+    rfl
+  rw [hY]
+  simpa using order_bound_sum Finset.univ _ fun j _ => divisibility_mul_trivial (hx j) (hz j)
+
+theorem g_lower_bound_cubic {a : ℕ} {G G' : ℕ → ℕ} (h : matrix_reduction_relation a G G') (g : ℕ) : (g + 2) ^ 3 ≤ G' g := by
+  have h_growth_axioms : (g + 2) ^ 3 ≤ tower_growth_function_number_field_approximation_and_witt_vectors a g := by
+    unfold tower_growth_function_number_field_approximation_and_witt_vectors
+    calc (g + 2) ^ 3 ≤ (a + g + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
+      _ ≤ (a + g + 2) ^ (a + 10) ^ 2 :=
+        Nat.pow_le_pow_right (by omega) (le_trans (by norm_num) (Nat.pow_le_pow_left (Nat.le_add_left 10 a) 2))
+  have hG : ∀ x, x ≤ G x := fun x => by
+    refine le_trans ?_ (h.1.2 x)
+    unfold tower_growth_function_number_field_approximation_and_witt_vectors
+    calc x ≤ a + x + 2 := by omega
+      _ ≤ (a + x + 2) ^ (a + 10) ^ 2 := Nat.le_self_pow (by positivity) _
+  have is_match_at : ∀ k, g ≤ G^[k] g := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih => rw [Function.iterate_succ_apply']; exact ih.trans (hG _)
+  have h_sub_ne_zero : G g ≤ G^[9] g := by
+    rw [show 9 = 8 + 1 from rfl, Function.iterate_succ_apply']
+    exact h.1.1 (is_match_at 8)
+  exact h_growth_axioms.trans ((h.1.2 g).trans (h_sub_ne_zero.trans (h.2 g)))
+
+end resultant_height_bounds_3
+
+open resultant_height_bounds_3 in
+theorem prop_def_4_holds : auxiliary_vanishing_via_nonvanishing_denominator := by
+  intro a G G' reduce_polynomial_identity_to_S g K γ ι _ c t ϑ W b hW h_first_3 hbg eval_nonzero_3 exists_orthogonal_nilpotent_element hb
+  have hN := monic_root_nonzero_degree_resultant_divisibility_and_bezout hW eval_nonzero_3
+  obtain ⟨p, r, hr, hrc, fiber_product_construction⟩ := polynomial_resultant_bezout_coefficients hN h_first_3.2 hbg.2
+  have hs : W.natDegree + b.natDegree ≤ 2 * g := by
+    have := h_first_3.1
+    have := hbg.1
+    omega
+  have h_poly_ineq_2 := g_lower_bound_cubic reduce_polynomial_identity_to_S g
+  set s := W.natDegree + b.natDegree
+  have hsize : s * (g + s) + s + s ≤ G' g := by
+    refine le_trans ?_ h_poly_ineq_2
+    have h1 := Nat.mul_le_mul hs (Nat.add_le_add_left hs g)
+    have h2 : 2 * g * (g + 2 * g) + 2 * g + 2 * g ≤ (g + 2) ^ 3 := by ring_nf; nlinarith
+    omega
+  refine ⟨resultant W b W.natDegree b.natDegree, r, ?_, ⟨?_, fun k => poly_degree_monotone_algebraic_independence_bounding hsize (hrc k)⟩,
+    cone_resultant_nonzero hW eval_nonzero_3 exists_orthogonal_nilpotent_element hb, ?_⟩
+  · refine poly_degree_monotone_algebraic_independence_bounding (le_trans (by omega : s * (g + s) ≤ s * (g + s) + s + s) hsize) ?_
+    unfold resultant
+    simpa [s] using height_matrix_det_bound _ (divisibility_sylvester_entry (m := W.natDegree) (n := b.natDegree) h_first_3.2 hbg.2)
+  · have := h_first_3.1
+    have : g ≤ (g + 2) ^ 3 := le_trans (by omega) (Nat.le_self_pow (by norm_num) _)
+    omega
+  · have h := congrArg (eval₂ (ring_hom_from_pq c t) ϑ) fiber_product_construction
+    simp only [eval₂_add, eval₂_mul, eval₂_C] at h
+    unfold poly_eval_via_split_hom at eval_nonzero_3 ⊢
+    rw [eval_nonzero_3, zero_mul, zero_add] at h
+    rw [← h, mul_comm]
+
+end bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results

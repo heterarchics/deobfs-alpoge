@@ -1,0 +1,19 @@
+import Proofs.divisibility_finiteness
+import Proofs.irreducibility_framework
+
+namespace ideal_saturation_main_theorems
+
+theorem conjunction_x : derivation_frame_existence.auxiliary_prop_structure ∧ valuation_bound_with_derivations_derivation_frame_existence :=
+  have z := derivation_frame_existence.main_assumptions_bundle_conclusion
+  have y := derivation_frame_existence.main_hypotheses_bundle_holds
+  have f := derivation_frame_existence.instance_of_structure
+  have ev := y.wedge_well_defined z.analytic_solution_set z.cauchy_integral_torus_2 z.analytic_solution_data z.deriv_compat_2 f.derivation_axioms_2
+  have be := y.below z.lin_indep_weighted_bound z.bounded_lin_indep (y.bounded_degree_polynomial_representation_height_integrality_etal z.lin_indep_from_norm)
+  ⟨⟨y.finite_cover_val_subring z.compactness, y.log_deriv_decomp z.h_aeval_inj_height,
+    y.h_height_specialization z.main_height_inequality_schneider_transcendence_height_2 (y.reg z.evaluation f.derivation_axioms_2) y.aux_height_bound, y.derivation_stabilizing_submodule z.subalg_deriv_stability f.derivation_axioms_2,
+    y.valuation_bound_derivation z.span_to_transcendence_basis_existence_main z.bounded_ratio_impl ev (y.deriv_to_log_convex z.second_derivative_axioms_2) be y.candidate_solution_finset_solution_search_encoding_3⟩,
+    main_hypotheses_bundle_holds.valuation_bound_derivation z.span_to_transcendence_basis_existence_main z.bounded_ratio_impl ev (main_hypotheses_bundle_holds.deriv_to_log_convex z.second_derivative_axioms_2) be y.candidate_solution_finset_solution_search_encoding_3⟩
+
+theorem sum_map_inl_x : auxiliary_data_spectral_sl2_analytic := construct_ring_data derivation_frame_existence.instance_of_structure conjunction_x.1 (derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_imply_global_bound derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_hold) conjunction_x.2 diophantine_framework_witness instance_of_structure stability_axiom_structure_witness
+
+end ideal_saturation_main_theorems

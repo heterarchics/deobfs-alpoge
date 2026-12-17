@@ -1,0 +1,14 @@
+import Proofs.primitive_recursive
+import Proofs.computable_height_ops
+
+namespace bounded_height_framework.E.weak_weight_structure
+open bounded_height_framework bounded_height_framework.height_bound_monomial_system
+
+theorem computability_of_combined_degree_bound : computability_of_primitive_recursive_computability_2 := fun _ _ =>
+  computable_mul_bounded_height_framework (computable_mul_bounded_height_framework (computable_const_bound_expression_positivity 32) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_bound_expression_positivity 1)) (computable_const_bound_expression_positivity 2)))
+    (computable_add_bounded_height_framework (computable_add_bounded_height_framework (computable_mul_bounded_height_framework (computable_mul_bounded_height_framework (computable_const_bound_expression_positivity 128) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_bound_expression_positivity 2)) (computable_const_bound_expression_positivity 2)))
+      (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_bound_expression_positivity 2)) (computable_const_bound_expression_positivity 5)))
+          (computable_mul_bounded_height_framework (computable_const_bound_expression_positivity 16) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_bound_expression_positivity 2)) (computable_const_bound_expression_positivity 5))))
+      (computable_mul_bounded_height_framework (computable_const_bound_expression_positivity 16) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_bound_expression_positivity 1)) (computable_const_bound_expression_positivity 3))))
+
+end bounded_height_framework.E.weak_weight_structure

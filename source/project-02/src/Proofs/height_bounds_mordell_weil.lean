@@ -1,0 +1,56 @@
+import Proofs.dual_construction
+import Proofs.valuation_module_main
+import Proofs.master_hypothesis_validity
+import Proofs.valuation_approximation_5
+import Proofs.scheme_valuation_conclusion
+import Proofs.main_approximation_theorem_2
+import Proofs.addition_laws_existence
+import Proofs.diophantine_approx_main
+import Proofs.valuation_extension_axioms
+import Proofs.bilinear_form_existence
+import Proofs.hyperelliptic_main_result
+import Proofs.compatible_derivations_counterexample
+import Proofs.opaque_implication_2
+import Proofs.core_instance_hypotheses
+import Proofs.height_inequality_three_ch
+import Proofs.main_hypotheses_bundle
+import Proofs.scheme_height_bound
+import Proofs.extended_scheme_cofinal_bounds
+import Proofs.valuation_implication_chain_3
+import Proofs.dual_height_valuation_bound
+import Proofs.height_machine_structure
+
+namespace bounded_height_framework.scheme_height_bounds
+
+open main_approximation_theorem boundary_divisor_structure
+
+theorem tensor_product_is_integral_domain_scheme_height_bounds : geometric_structure_bundle :=
+  ⟨solution_data_main_conjecture_and_valuation_frame.height_inequality_three_ch_top_times_B, main_theorems_and_valuation_conditions.done, Inter.done, integral_element_structure.done, extended_scheme_cofinal_bounds.done, Val.f_is_additive, Loc.done⟩
+
+theorem height_machine_structure_scheme_height_bounds_2 : height_machine_structure_scheme_height_bounds_3 :=
+  ⟨main_hypotheses_bundle, opaque_hypothesis_implies_conclusion, fun c p v m => valuation_implication_chain_main_approximation_theorem c p v v.power_sum_newton_identity m.pole, index_type_constructor, binary_tree.f_is_additive, ultraproduct_transfer_framework.f_is_additive, matrix_step_function_data_structure.done, relation_subgroup⟩
+
+theorem main_result_conjunction : existence_of_bilinear_form_scheme_height_bounds ∧ existence_of_module_approximation ∧ main_inequality_scheme_height_bounds :=
+  ⟨Inter.done extended_scheme_structure_instance (main_theorems_and_valuation_conditions.done extended_scheme_structure_instance), integral_element_structure.done extended_scheme_structure_instance solution_data_main_conjecture_and_valuation_frame.height_inequality_three_ch_top_times_B⟩
+
+theorem valuation_data_from_algebraic_dependence (s : valuation_algebraic_dependence_2.algebraic_dependence_criterion_valuation_algebraic_dependence_2) : valuation_data_structure_transcendence_setup := tensor_product_is_integral_domain_scheme_height_bounds.instance_schanuel_main_4 extended_scheme_structure_instance s
+
+theorem height_bounds_from_dependence_and_derivation (s : valuation_algebraic_dependence_2.algebraic_dependence_criterion_valuation_algebraic_dependence_2) (d : derivation_nondegeneracy) : main_height_bound_scheme_height_bounds ∧ uniform_height_bound_statement_scheme_height_bounds :=
+  chain_property tensor_product_is_integral_domain_scheme_height_bounds height_machine_structure_scheme_height_bounds_2 extended_scheme_structure_instance (reduced_basis_valuation.diophantine_approximation_bounds.done reduced_basis_valuation.fin_curry_equiv).2.2.1
+    (definable_field_height_frame.valuation_implication_chain.done extended_scheme_structure_instance.combined_axioms extended_scheme_structure_instance.def_X extended_scheme_structure_instance.alg_val_extension) s d
+
+theorem opaque_instance_construction (k : Scheme.scheme_data_bundle) (w : smooth_proper_integral_curve.base_change_compatibility_condition) : diophantine_approximation_main_3.cone_hypotheses :=
+  have v := tensor_product_is_integral_domain_scheme_height_bounds.f_is_additive extended_scheme_structure_instance
+  have c := height_machine_structure_scheme_height_bounds_2.frame_extension extended_scheme_structure_instance.def_X main_hypotheses_bundle v (opaque_hypothesis_implies_conclusion main_hypotheses_bundle)
+  have p := Scheme.closure_and_parts k extended_scheme_structure_instance.def_X
+  ⟨extended_scheme_structure_instance.def_X, v, Val.module_val_prop_13 Val.main_result_197, main_hypotheses_bundle, c, valuation_module_level extended_scheme_structure_instance.def_X c.eq, galois_fixed_rationality extended_scheme_structure_instance.def_X main_hypotheses_bundle, k, w,
+    p.trans_derivation, p.frame_integral_criterion_2, p.is_galois_extension_galois_ring_of_integers, p.frame_membership, p.frame_span_basis, p.lie_algebra_derivation, p.transcendental_derivative_prop, p.frame_height_bound_3, p.sub_fin_succ, p.torsor_construction,
+    p.frame_transfer_3, p.zero_length_chain_from_property_result⟩
+
+theorem implies_valuation_ring_axioms_2 (k : Scheme.scheme_data_bundle) (w : smooth_proper_integral_curve.base_change_compatibility_condition) : height_set_well_defined := (diophantine_approximation_main_3.done (opaque_instance_construction k w)).1
+
+theorem implies_height_bound_framework_3_3 (k : Scheme.scheme_data_bundle) (w : smooth_proper_integral_curve.base_change_compatibility_condition) (p : ∀ g, 2 ≤ g → smooth_proper_integral_curve.uniform_height_bound_conjecture_field_extension_valuation g)
+    (s : valuation_algebraic_dependence_2.algebraic_dependence_criterion_valuation_algebraic_dependence_2) (d : derivation_nondegeneracy) : mordell_weil_main_estimate_scheme_height_bounds_3 ∧ height_difference_bound_scheme_height_bounds_2 :=
+  ⟨Scheme.done k extended_scheme_structure_instance.def_X p (height_bounds_from_dependence_and_derivation s d).1, (diophantine_approximation_main_3.done (opaque_instance_construction k w)).2 p (height_bounds_from_dependence_and_derivation s d).2⟩
+
+end bounded_height_framework.scheme_height_bounds

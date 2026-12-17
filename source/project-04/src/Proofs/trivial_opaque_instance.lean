@@ -1,0 +1,27 @@
+import Proofs.bounded_set_implication_chain
+import Proofs.axiom_conjunction_holds
+import Proofs.smoothness_witness_construction
+import Proofs.master_conjunction_placeholder
+import Proofs.reduced_hypothesis_main
+import Proofs.conjunction_fourteen_props
+import Proofs.approximation_conjunction
+import Proofs.additive_functional_conclusion
+import Proofs.equidistribution_prime_bound
+
+namespace bounded_height_framework.E.ultrafilter_limit_structure_reduction_valuation_roth
+
+theorem trivial_opaque_structure_instance : bundled_ten_property_structure where
+  var := all_axioms_conjunction_holds
+  construct_triple_from_structure := all_hypotheses_conjunction_holds
+  rep := homogeneous_eval_membership_relation.master_conjunction_placeholder
+  combined_approximation_property_holds := homogeneous_eval_membership_relation.combined_approximation_property_holds
+  fib := implication_chain_framework.reduced_hypothesis_set_holds
+  main_result_e := implication_chain_framework.main_result_e
+  steps :=
+    let ⟨e1, e2, choice_I2_lower_bound, period_matrix_col0, mk, monomial_sum_is_homogeneous, double_poly_map, r1, r2, _, lower_step_map⟩ := polynomial_conditions_structure.conjunction_of_fourteen_props_holds
+    ⟨e1, e2, choice_I2_lower_bound, period_matrix_col0, mk, monomial_sum_is_homogeneous, double_poly_map, r1, r2, lower_step_map⟩
+  lift_to_QD := ultraproduct_transfer_framework.all_approximation_properties_conjunction_from_hypotheses all_axioms_conjunction_holds all_hypotheses_conjunction_holds homogeneous_eval_membership_relation.master_conjunction_placeholder
+  exact := compatible_shift_sequences.f_is_additive
+  feasible_set_def := local_field_graph_evaluation.approximation_transfer_3.elementary_result_placeholder local_field_graph_evaluation.weight_growth_bound_instance local_field_graph_evaluation.up_preserves_bound_result local_field_graph_evaluation.up_atom_preserves_bound_result local_field_graph_evaluation.rule_rank_bound_instance local_field_graph_evaluation.approximation_transfer_3.rule_evaluation_bound_graph_evaluation_list_bounds
+
+end bounded_height_framework.E.ultrafilter_limit_structure_reduction_valuation_roth

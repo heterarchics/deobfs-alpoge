@@ -1,0 +1,7 @@
+import Proofs.bounded_degree_implications
+import Proofs.height_bound_dichotomy
+
+set_option autoImplicit false
+namespace transcendence_main_conjectures.Y
+def opaque_prop_definition_instance : Prop := valuation_axioms_and_properties.algebraic_closure_property_valuation_divisibility_property_scheme → bounded_height_framework.algebraic_independence_derivations.orbit_quotient_type → automorphic_forms
+end transcendence_main_conjectures.Y

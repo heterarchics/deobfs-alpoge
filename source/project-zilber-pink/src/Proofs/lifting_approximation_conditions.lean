@@ -1,0 +1,84 @@
+import Proofs.equidistribution_diagonal_bound
+import Proofs.minkowski_approximation
+
+open Filter
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions entropy_decomposition_determinant.module_map_teichmuller entropy_decomposition_determinant.module_map_teichmuller.unitary_approximation_setup entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions bounded_height_framework.E.pair_correlation_complexity
+open entropy_decomposition_determinant.probabilistic_independence_bounds (positive_valuation_set alg_closure_zmod_p_probabilistic_independence_bounds)
+
+section Algebra
+variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
+
+def place_compatibility (D : ℕ) (x : tree_node_tree_pullback_submodule dep → witt_vector_over_Zp p) (y : ι → witt_vector_over_Zp p) : Prop :=
+  ∀ β : tree_node_tree_pullback_submodule dep, (WittVector.frobenius)^[D + β.1.2] (x β) = (WittVector.frobenius)^[dep β.1.1 - 1] (y β.1.1)
+
+def lifting_coefficient_condition (π : ∀ N : ℝ, main_hypotheses_bundle_automorphic_transfer_framework_2 (positive_valuation_set p) dep →ₗ[positive_valuation_set p] filtration_dual p dep (positive_valuation_set p) N) (e : main_hypotheses_bundle_automorphic_transfer_framework_2 (positive_valuation_set p) dep) (y : ι → witt_vector_over_Zp p) : Prop :=
+  MvPolynomial.constantCoeff e = 1 ∧ ∀ N : ℝ, N ≤ p → ∀ (T : Finset ι) (θ : ℝ),
+    ((weight_le_submodule_graded_ideal_witt_constructions_3 p dep (positive_valuation_set p) (coefficients_small_mod_p T) θ).map (LinearMap.mulLeft (positive_valuation_set p) e)).map (π N) =
+      dual_annihilator_of_submodule p dep (positive_valuation_set p) N (comap_submodule_graded_ideal_witt_constructions dep (positive_valuation_set p) y (coefficients_small_mod_p T) θ)
+
+def valuation_approximation_property_algebraic_number_theory_minkowski {A : Type} [Ring A] [Algebra (positive_valuation_set p) A] (D : ℕ) (t : spanning_communicator_condition (graded_ideal_witt_constructions.shifted_j dep) →₀ A)
+    (ϱ : main_hypotheses_bundle_automorphic_transfer_framework_2 (positive_valuation_set p) dep →ₐ[positive_valuation_set p] A) (e : main_hypotheses_bundle_automorphic_transfer_framework_2 (positive_valuation_set p) dep) (x : tree_node_tree_pullback_submodule dep → witt_vector_over_Zp p) : Prop :=
+  ∃ J ∈ span_power p (positive_valuation_set p) t fun w => ∀ β, w β ≤ 2 * p ^ (D + β.1.2),
+    ϱ e - val t x * J ∈ span_power p (positive_valuation_set p) t fun w => (p : ℝ) ≤ ∑ β, (w β : ℝ) / (p : ℝ) ^ (D + β.1.2)
+end Algebra
+
+def main_lifting_existence_algebraic_number_theory_minkowski : Prop := ∀ (p : ℕ) [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ),
+  ∃ π e, ∃ χ : (ι → witt_vector_over_Zp p) → main_hypotheses_bundle_automorphic_transfer_framework_2 (positive_valuation_set p) dep, lifting_structure_graded_ideal_witt_constructions p dep (positive_valuation_set p) π e ∧ (∀ y, lifting_coefficient_condition π (χ y) y) ∧
+    ∀ (A : Type) [Ring A] [Algebra (positive_valuation_set p) A] (D : ℕ) (t : spanning_communicator_condition (graded_ideal_witt_constructions.shifted_j dep) →₀ A), multiplicative_homomorphism_structure p (positive_valuation_set p) t →
+      (∀ I (β : tree_node_tree_pullback_submodule dep), p ^ (D + β.1.2 + 1) ≤ iterated_power_tower_bounded_height_finiteness p I β → t I = 0) →
+      ∃ ϱ ν, Lift p (positive_valuation_set p) D t e ϱ ν ∧ ∀ x y, place_compatibility D x y → valuation_approximation_property_algebraic_number_theory_minkowski D t ϱ (χ y) x
+
+def bounded_lift_existence : Prop := ∀ (p : ℕ) [Fact p.Prime] (B : Type) [Fintype B] [DecidableEq B] (j : B → ℕ)
+  (Ω : finite_strict_complete_distance.{0} (positive_valuation_set p)) (κ : ℝ) (X : main_structure_unitary_approximation_setup p Ω j κ) (P : valid_params_probabilistic_independence_bounds), P.base_change_data j κ → ∀ c : ℕ, ∀ᶠ D in atTop, ∀ u : transfer_cocycle_data X D c,
+    ∃ m : cell_lifting_data X P D, ∀ (x : B → witt_vector_over_Zp p) (T : Finset B) (Y : ℝ → Ω.Sub Unit), T.Nonempty →
+      (∀ a, (X.Y 0 (Z_F_family T) 0 a).sub_map_by_endomorphism (u.U x).1 ≤ Y (a - c / (p : ℝ) ^ D)) →
+      ∀ d (a : ℝ), a ≤ ∑ β ∈ T, (P.A + P.Δ - 3 - unitary_approximation_setup.height_data_distance p j D d β) → (m.a.G.sub_2 {d}).sub_map_by_endomorphism (predicate_from_base_condition m.a.T x) ≤ m.lift (Y a)
+
+section full_setup_data
+variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} (S : full_setup_structure dep)
+structure lift_data_structure (y : ι → witt_vector_over_Zp S.p) (T : Finset ι) (Y : ℝ → S.Ω.Sub Unit) : Prop where
+  len : ∀ a, finite_strict_complete_distance.theta_log_map (S.X.M S.P ⊓ Y a ⊔ S.X.main_hypotheses_bundle_automorphic_transfer_framework_2 S.P) = finite_strict_complete_distance.theta_log_map (S.X.M S.P ⊓ S.X.Y 0 (Z_F_family (gen_set_at_j dep T)) 0 a ⊔ S.X.main_hypotheses_bundle_automorphic_transfer_framework_2 S.P)
+  move : ∃ (x : tree_node_tree_pullback_submodule dep → witt_vector_over_Zp S.p) (e : main_hypotheses_bundle_automorphic_transfer_framework_2 (positive_valuation_set S.p) dep), lifting_coefficient_condition S.h.π e y ∧ valuation_approximation_property_algebraic_number_theory_minkowski S.indicator_vec S.m.a.T S.h.ϱ e x ∧
+    ∀ d (a : ℝ), a ≤ ∑ β ∈ gen_set_at_j dep T, (S.P.A + S.P.Δ - 3 - unitary_approximation_setup.height_data_distance S.p (alg_hom_rename dep) S.indicator_vec d β) →
+      (S.m.a.G.sub_2 {d}).sub_map_by_endomorphism (predicate_from_base_condition S.m.a.T x) ≤ S.m.lift (Y a)
+def good_pair_condition_simultaneous_vanishing_lift (Z : S.Ω.Sub Unit) (b : Submodule (positive_valuation_set S.p) (filtration_dual S.p dep (positive_valuation_set S.p) S.P.N)) : Prop :=
+  (∃ y T Y θ, (gen_set_at_j dep T).Nonempty ∧ lift_data_structure S y T Y ∧
+    Z = S.X.M S.P ⊓ Y ((gen_set_at_j dep T).card * S.P.A - θ) ⊔ S.X.main_hypotheses_bundle_automorphic_transfer_framework_2 S.P ∧
+    b = dual_annihilator_of_submodule S.p dep (positive_valuation_set S.p) S.P.N (comap_submodule_graded_ideal_witt_constructions dep (positive_valuation_set S.p) y (coefficients_small_mod_p T) θ)) ∨ S.Pair Z b
+end full_setup_data
+
+def approximation_bound_statement_algebraic_number_theory_minkowski : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (C₀ : ℝ),
+  uniform_property_below_epsilon dep (total_bound (count_in_set dep) C₀) 1 fun S C => ∀ t, S.field_data t C₀ → ∀ y T Y θ, (gen_set_at_j dep T).Nonempty → lift_data_structure S y T Y →
+    valued_lattice.D1_lt_d (S.sub_with_lift t (S.X.M S.P ⊓ Y ((gen_set_at_j dep T).card * S.P.A - θ) ⊔ S.X.main_hypotheses_bundle_automorphic_transfer_framework_2 S.P))
+      (S.minimal_sub_object t (dual_annihilator_of_submodule S.p dep (positive_valuation_set S.p) S.P.N (comap_submodule_graded_ideal_witt_constructions dep (positive_valuation_set S.p) y (coefficients_small_mod_p T) θ))) ≤ C * S.P.ε * S.X.p_adic_prime_nonzero S.P
+
+def submodule_epsilon_bound : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ),
+  uniform_property_below_epsilon dep (max_bound_times_six (count_in_set dep)) 1 fun S C => ∀ (α : Type) (Z : α → S.Ω.Sub Unit) b (x y : boolean_formula α),
+    (x.holds_free_lattice_evaluation fun a => good_pair_condition_simultaneous_vanishing_lift S (Z a) (b a)) → (y.holds_free_lattice_evaluation fun a => good_pair_condition_simultaneous_vanishing_lift S (Z a) (b a)) →
+    |valued_lattice.rel (x.eval Z) (y.eval Z) - S.X.p_adic_prime_nonzero S.P * (relative_rank_complement (x.eval b) (y.eval b) /
+      Module.finrank (positive_valuation_set S.p) (filtration_dual S.p dep (positive_valuation_set S.p) S.P.N))| ≤ C * (expression_node_count x + expression_node_count y) * S.P.ε * S.X.p_adic_prime_nonzero S.P
+
+def evaluation_well_definedness_algebraic_number_theory_minkowski : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : alg_closure_zmod_p_probabilistic_independence_bounds p) (n : ℕ) (ζ : greedy_basis_inductive W n) (ξ : encoding_function_type W n)
+  (κ σ : ℝ) (l : ℝ≥0) {ι A A' : Type} [Fintype ι] [DecidableEq ι] [Fintype A] [DecidableEq A] [Fintype A'] [DecidableEq A']
+  (dep : ι → ℕ) (Z : A → saturation_set → ZMod (p ^ n)) (w : G.seminorm_structure dep → A → witt_vector_over_Zp p) (Z' : A' → saturation_set → ZMod (p ^ n))
+  (w' : G.seminorm_structure dep → A' → witt_vector_over_Zp p) (x : boolean_formula (G.step_data_transference_main dep (ι → witt_vector_over_Zp p))), full_conditions_bundle ζ ξ κ l → proper_analytic_action_data (fun ω α => Z α ω) →
+    matrix_factorization_of_submodule (Matrix.of w) → proper_analytic_action_data (fun ω α => Z' α ω) → matrix_factorization_of_submodule (Matrix.of w') →
+    valued_lattice.val (x.eval (step_map_x ξ Z w σ)) = valued_lattice.val (x.eval (step_map_x ξ Z' w' σ))
+
+def asymptotic_existence_statement : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : alg_closure_zmod_p_probabilistic_independence_bounds p) (n : ℕ) (ζ : greedy_basis_inductive W n) (ξ : encoding_function_type W n)
+  (κ : ℝ) (l : ℝ≥0) {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (E : G.seminorm_structure dep → saturation_set → ZMod (p ^ n))
+  (s : Finset (ι → witt_vector_over_Zp p)), p ≠ 2 → (∀ i, dep i ≤ n) → full_conditions_bundle ζ ξ κ l → proper_analytic_action_data (fun ω α => E α ω) →
+    ∃ (d : quaternion_structure ζ κ (alg_hom_rename dep) E) (c : ℕ), ∀ᶠ D in atTop, ∃ u : transfer_cocycle_data d.to_transfer_data D c, ∀ y ∈ s, ∀ x, place_compatibility D x y →
+      ∀ (T : Finset (tree_node_tree_pullback_submodule dep)) (a : ℝ), (d.to_transfer_data.Y 0 (Z_F_family T) 0 a).sub_map_by_endomorphism (u.U x).1 ≤
+        step_map_x ξ E (fun α => Pi.single α 1) 1
+          ⟨fun i => (WittVector.frobenius)^[dep i - 1] (y i), Z_F_family T, 0, a - c / (p : ℝ) ^ D⟩
+
+def main_theorem_hypotheses_algebraic_number_theory_minkowski_3 : Prop := main_density_estimate_pair_correlation_complexity → shifted_volume_bound → solution_count_bound → approximation_bound_statement_algebraic_number_theory_minkowski
+def equidistribution_hypotheses : Prop := existence_of_solution_pair_correlation_complexity → approximation_bound_statement_algebraic_number_theory_minkowski → main_bound_with_z_theta → main_bound_with_weights → main_density_estimate_pair_correlation_complexity → uniform_counting_error → submodule_epsilon_bound
+def final_conclusion_algebraic_number_theory_minkowski : Prop := main_lifting_existence_algebraic_number_theory_minkowski → bounded_lift_existence → evaluation_well_definedness_algebraic_number_theory_minkowski → asymptotic_existence_statement → submodule_epsilon_bound →
+  approximation_bound_property_algebraic_number_theory_minkowski diagonal_complexity
+
+end bounded_height_framework.algebraic_number_theory_minkowski

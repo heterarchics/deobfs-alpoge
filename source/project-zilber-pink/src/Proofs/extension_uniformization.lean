@@ -1,0 +1,100 @@
+import Mathlib
+import Proofs.branch_cover_hypotheses
+import Proofs.core_hypotheses_rank_bound
+import Proofs.axiom_bundle_chains
+set_option autoImplicit false
+set_option linter.deprecated false
+noncomputable section
+namespace theta_series_lie_algebra.good_uniformization_hypotheses
+open Matrix Complex Filter Topology Metric matrix_quadratic_form_bounds matrix_quadratic_form_bounds.good_uniformization_hypotheses
+attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
+theorem automorphism_property_from_embedding_extension (c : matrix_quadratic_form_bounds.good_uniformization_hypotheses.Core) (m : matrix_quadratic_form_bounds.good_uniformization_hypotheses.presentation_data_descent_data_frobenius_lifting) (G : composite_prop_bundle) (fl : symplectic_orbit_axioms_bundle) (derive_transcendence_axioms_from_chain : transcendence_rank_axioms_bundle) (fb : frobenius_lift_theta_axioms_bundle) : Ext :=
+  have defect_element : matrix_quadratic_form_bounds.good_uniformization_hypotheses.beta_representation_prop := c.u1 
+  have cocycle_analytic : matrix_quadratic_form_bounds.good_uniformization_hypotheses.group_action_analytic_cocycle := c.prove_group_action_analyticity defect_element
+  have h_covering_map : matrix_quadratic_form_bounds.good_uniformization_hypotheses.projection_is_covering_map := c.covering_map_on_nonzero_locus_lemma cocycle_analytic
+  have h_analytic_lift : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_lift_along_path := c.analytic_section_extension_lemma cocycle_analytic h_covering_map
+  have nonvanishing_connected : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonvanishing_set_connected_symmetric_matrix_foundation := c.nonvanishing_foundation 
+  have h_growth_cond : matrix_quadratic_form_bounds.good_uniformization_hypotheses.galois_module_decomposition := c.fiber_nonempty_under_nonvanishing nonvanishing_connected
+  have lattice_fundamental_domain_bound_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lattice_fundamental_domain_bound := c.main_implies_analytic cocycle_analytic
+  have zero_bound_transfer_3 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.zero_bound_transfer := c.zero_bound_transfer_2 
+  have h_clifford_id : matrix_quadratic_form_bounds.good_uniformization_hypotheses.subharmonic_constancy := c.matrix_left_inverse zero_bound_transfer_3
+  have analytic_image_bound_4 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_image_bound := c.analytic_image_bound_3 
+  have h_analytic_props : matrix_quadratic_form_bounds.good_uniformization_hypotheses.galois_sum_bound := c.delta_x_expansion_sum 
+  have h_majorant_smoothness : matrix_quadratic_form_bounds.good_uniformization_hypotheses.s_unit_equation_bound := c.delta_eq_difference 
+  have modular_estimates : matrix_quadratic_form_bounds.good_uniformization_hypotheses.strip_domain_existence := c.h_main_implication defect_element h_analytic_props h_majorant_smoothness
+  have conjecture_main_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.conjecture_main := c.commutator_prop_imp defect_element h_analytic_props modular_estimates
+  have h_derivation_integrality : matrix_quadratic_form_bounds.good_uniformization_hypotheses.derivation_integrality := c.double_submodule_via_product defect_element
+  have h_local_diffeo : matrix_quadratic_form_bounds.good_uniformization_hypotheses.local_diffeomorphism_consequences := c.local_diffeo_consequences 
+  have h_trace_nonneg_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.trace_nonneg_with_commutator_condition_symmetric_matrix_foundation_3 := c.main_norm_inequality_via_transport 
+  have smoothness_lifted : matrix_quadratic_form_bounds.good_uniformization_hypotheses.adjoin_range_T := c.matrix_right_inverse defect_element h_derivation_integrality h_trace_nonneg_2
+  have h_lift_extension : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lift_extension_with_barrier := c.lift_implies_lift defect_element modular_estimates smoothness_lifted
+  have h_valuation_bounds_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.base_case_prop := c.unit_shift_lemma analytic_image_bound_4
+  have h_log_bound_58 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.logarithmic_bound_property := c.analytic_section_implies_log_bound_2 cocycle_analytic h_analytic_lift h_valuation_bounds_2
+  have h_constant_inv : matrix_quadratic_form_bounds.good_uniformization_hypotheses.constant_function_on_invariant_set := c.symmetric_matrix h_growth_cond h_clifford_id h_log_bound_58
+  have h_analytic_ext : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_extension_of_constant := c.analytic_extension_2 
+  have submodule_containment_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.submodule_containment_on_connected_set := c.main_implication_5 modular_estimates lattice_fundamental_domain_bound_2
+  have h_residue_ring_hom : matrix_quadratic_form_bounds.good_uniformization_hypotheses.residue_ring_homomorphism := opaque_main_theorem_instance_symmetric_matrix_foundation modular_estimates h_local_diffeo h_lift_extension h_constant_inv h_analytic_ext submodule_containment_2
+  have exists_representations : matrix_quadratic_form_bounds.good_uniformization_hypotheses.exists_representations_on_product := c.block_sign_matrix defect_element h_analytic_props h_majorant_smoothness modular_estimates conjecture_main_2
+  have h_approx_bounds : matrix_quadratic_form_bounds.good_uniformization_hypotheses.uniform_nonvanishing_bound_abc_approximation_bounds_2 := c.nonvanishing_bound_abc 
+  have h_lie_subalgebra_transfer : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_closure_and_nilpotency_transfer_symmetric_matrix_foundation_2 := c.nilpotency_transfer_2 
+  have coeff_map_ideal_image_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.coeff_map_ideal_image := c.a3 
+  have constant_prime_factor_dim : matrix_quadratic_form_bounds.good_uniformization_hypotheses.constant_prime_factor_dim_on_preconnected_set := c.h_const_prime_dim 
+  have etale_subring_val_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.etale_subring_valuation := c.ackermann_bound_by_A 
+  have h_lie_subalgebra_chain : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_prime_chain := lie_subalgebra_prime_chain_result h_analytic_props modular_estimates conjecture_main_2 submodule_containment_2 h_lie_subalgebra_transfer constant_prime_factor_dim etale_subring_val_2
+  have h_block_diag_ext : matrix_quadratic_form_bounds.good_uniformization_hypotheses.block_diagonal_representation_extension := c.hsum 
+  have h_analytic_bundle : matrix_quadratic_form_bounds.good_uniformization_hypotheses.finite_cover_by_lifts := lift_main_composition_instance exists_representations h_block_diag_ext h_residue_ring_hom
+  have h_linear_map_preserves : matrix_quadratic_form_bounds.good_uniformization_hypotheses.linear_map_preserves_structures := c.preserves_structure_2 
+  have lie_subalgebra_foundation : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_existence_and_scalar_extension_symmetric_matrix_foundation_3 := c.lie_subalg_existence 
+  have h_main_existence : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_selection_on_convex_set := analytic_continuation_implies_property_trivial h_analytic_props modular_estimates h_analytic_bundle h_approx_bounds h_linear_map_preserves lie_subalgebra_foundation
+  have valuation_bound_submodule : matrix_quadratic_form_bounds.good_uniformization_hypotheses.triangular_action_conditions := c.n0 
+  have alg_indep_matrix : matrix_quadratic_form_bounds.good_uniformization_hypotheses.finite_algebraic_independence_extraction_symmetric_matrix_foundation_2 := c.finite_algebraic_independence_extraction_symmetric_matrix_founda 
+  have w_common_multiple : matrix_quadratic_form_bounds.good_uniformization_hypotheses.common_multiple_existence_symmetric_matrix_foundation_3 := c.common_multiple_exists 
+  have h_analytic_inv : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_inverse_function_theorem_symmetric_matrix_foundation_3 := c.symmetric_matrix_foundation_3 
+  have valuation_etale_compat_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.eigenvalue_bound_set := c.c0 
+  have h_ring_hom_injective : matrix_quadratic_form_bounds.good_uniformization_hypotheses.field_ring_hom_injective_nonsingular_lift := c.local_solution valuation_etale_compat_2 h_analytic_inv
+  have compact_covering : matrix_quadratic_form_bounds.good_uniformization_hypotheses.compact_solution_covering := c.compact_solution_covering_2 
+  have finite_covering_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.finite_analytic_covering := c.branch_covering h_ring_hom_injective compact_covering
+  have h_spectrum_comp : matrix_quadratic_form_bounds.good_uniformization_hypotheses.zero_sum_existence := c.c1 cocycle_analytic h_ring_hom_injective finite_covering_2
+  have weighted_summable_submodule : matrix_quadratic_form_bounds.good_uniformization_hypotheses.solve_linear_system := m.f1 
+  have h_zmod_two : matrix_quadratic_form_bounds.good_uniformization_hypotheses.zmod_two := m.f2 
+  have param_bundle_secs : matrix_quadratic_form_bounds.good_uniformization_hypotheses.uniform_scaling_bound := m.l_fixes_vector_c nonvanishing_connected finite_covering_2
+  have h_analytic_sum_exp : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_sum_exp_series := m.analytic_exp_series 
+  have theta_analyticity_deriv : matrix_quadratic_form_bounds.good_uniformization_hypotheses.theta_analyticity_and_derivative := m.implies_theta_analyticity_2 h_analytic_sum_exp
+  have commutator_rel : matrix_quadratic_form_bounds.good_uniformization_hypotheses.commutator_relation_e_d := m.commutator_e_d 
+  have h_analytic_vanishing : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_rational_vanishing := m.analytic_rat_vanishing 
+  have commutator_relation_h : matrix_quadratic_form_bounds.good_uniformization_hypotheses.commutator_relation_h_d := m.proportional_forms G.automorphism_transitivity_and_group_action_torus_fourier_theta_series h_majorant_smoothness cocycle_analytic theta_analyticity_deriv h_analytic_vanishing
+  have fderiv_denom_id : matrix_quadratic_form_bounds.good_uniformization_hypotheses.fderiv_denominator_identity := hypotheses_e_instance defect_element cocycle_analytic
+  have h_rat_mod_growth : matrix_quadratic_form_bounds.good_uniformization_hypotheses.rational_point_modular_growth := m.rational_modular_growth theta_analyticity_deriv
+  have h_connected_subgroup : matrix_quadratic_form_bounds.good_uniformization_hypotheses.connected_component_subgroup := c.connected_component cocycle_analytic
+  have h_maximal_ideal_adjoin : matrix_quadratic_form_bounds.good_uniformization_hypotheses.e_base_sequence := c.index_three 
+  have norm_is_seminorm_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.norm_is_seminorm := c.symmetric_matrix_foundation defect_element h_derivation_integrality
+  have h_etale_lifting : matrix_quadratic_form_bounds.good_uniformization_hypotheses.etale_lifting := c.k_leq_R_bound defect_element h_derivation_integrality h_maximal_ideal_adjoin norm_is_seminorm_2
+  have h_approximation : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_diophantine_approximation := c.t1 defect_element lattice_fundamental_domain_bound_2
+  have h_height_bound_impl : matrix_quadratic_form_bounds.good_uniformization_hypotheses.height_bound_implications := c.n1 
+  have poincare_statement : matrix_quadratic_form_bounds.good_uniformization_hypotheses.poincare_function_statement := c.h_poincare h_analytic_inv
+  have h_symmetric_matrix : matrix_quadratic_form_bounds.good_uniformization_hypotheses.algebraic_dependence_criterion_symmetric_matrix_foundation := c.symmetric_matrix_found valuation_bound_submodule
+  have h_prime_div_tools : matrix_quadratic_form_bounds.good_uniformization_hypotheses.prime_ideal_divisibility_tools := c.triple_product_cubic_bound h_height_bound_impl poincare_statement h_symmetric_matrix alg_indep_matrix
+  have h_extension_exists : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonempty_extension_existence_symmetric_matrix_foundation := c.blowup_nonempty valuation_etale_compat_2 h_height_bound_impl w_common_multiple
+  have second_ext_exists : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonempty_second_extension_existence := c.base_hypotheses_2 defect_element h_analytic_inv
+  have h_ideal_power_membership : matrix_quadratic_form_bounds.good_uniformization_hypotheses.bilinear_trace_bound := c.square_cubic_bound valuation_bound_submodule w_common_multiple
+  have h_solution_props : matrix_quadratic_form_bounds.good_uniformization_hypotheses.solution_properties := c.main_hypotheses_a_2 valuation_bound_submodule h_height_bound_impl poincare_statement h_symmetric_matrix h_ideal_power_membership
+  have h_field_extension_transfer : matrix_quadratic_form_bounds.good_uniformization_hypotheses.field_extension_ideal_transfer := c.main_hypotheses_chain_one_2 defect_element h_derivation_integrality valuation_bound_submodule poincare_statement h_symmetric_matrix h_ideal_power_membership
+  have h_submultiplicative : matrix_quadratic_form_bounds.good_uniformization_hypotheses.norm_is_submultiplicative := c.h_symmetric_matrix_2 defect_element valuation_bound_submodule h_height_bound_impl
+  have h_span_membership_5 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.span_membership_from_ode := c.main_theorem_hypotheses h_maximal_ideal_adjoin
+  have sl2_triple_module_conversion : matrix_quadratic_form_bounds.good_uniformization_hypotheses.germ_valuation_axioms := c.bound_iterated valuation_bound_submodule h_height_bound_impl norm_is_seminorm_2 h_submultiplicative h_span_membership_5
+  have h_deriv_vanishing : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_derivative_vanishing := c.hypothesis_for_derivative_vanishing_2 defect_element
+  have norm_slice_decomposition_2 : matrix_quadratic_form_bounds.good_uniformization_hypotheses.norm_slice_decomposition := c.norm_slice_decomp_2 
+  have h_coord_convergence : matrix_quadratic_form_bounds.good_uniformization_hypotheses.surjectivity_from_section := combined_geometric_implication_symmetric_matrix_foundation_2 G.f.analytic_dense h_zmod_two
+  ⟨cocycle_analytic, h_analytic_lift, h_growth_cond, lattice_fundamental_domain_bound_2, h_clifford_id, nonvanishing_connected, analytic_image_bound_4, h_analytic_props, h_majorant_smoothness, modular_estimates, defect_element, conjecture_main_2, h_derivation_integrality, h_local_diffeo, h_residue_ring_hom, exists_representations, h_approx_bounds, h_lie_subalgebra_transfer, coeff_map_ideal_image_2, 
+    h_lie_subalgebra_chain, fl.seminorm_axioms_2, fl.symplectic_embedding_axioms_2, G.f.gram_det_bounds, fl.orbit_decomposition_axioms_2, G.f.equivariance_axiom, fl.complex_conjugation_axioms_2, fl.h_symplectic_axioms, fl.stabilizer_axioms_2, h_main_existence, G.f.pade_approx_main_2, G.f.galois_gl_finite_fiber_2, 
+    G.f.ring_of_integers, valuation_bound_submodule, G.f.gram_matrix_det, G.f.complexification_tensor_lift, fb.hB1, fl.orbit_stabilizer_axioms_2, fb.ps_val_galois, fb.orbit_separation, G.f.diff_order_2, alg_indep_matrix, w_common_multiple, h_analytic_inv, h_spectrum_comp, weighted_summable_submodule, h_zmod_two, 
+    param_bundle_secs, fb.relation_degree_field, theta_analyticity_deriv, commutator_rel, commutator_relation_h, fderiv_denom_id, G.f.analytic_dense, fb.base_data_prop, h_rat_mod_growth, h_connected_subgroup, h_etale_lifting, h_approximation, h_height_bound_impl, h_prime_div_tools, h_extension_exists, second_ext_exists, 
+    h_solution_props, h_field_extension_transfer, sl2_triple_module_conversion, h_deriv_vanishing, norm_slice_decomposition_2, fl.orbit_topology, h_coord_convergence, norm_is_seminorm_2, valuation_etale_compat_2, h_ideal_power_membership, fl.analytic_range_containment_2, derive_transcendence_axioms_from_chain.theta_log_deriv_alg⟩
+
+theorem ext_properties (r : branch_cover_hypotheses_bundle) (c : matrix_quadratic_form_bounds.good_uniformization_hypotheses.Core) (m : matrix_quadratic_form_bounds.good_uniformization_hypotheses.presentation_data_descent_data_frobenius_lifting) (G : composite_prop_bundle) (fl : symplectic_orbit_axioms_bundle) (derive_transcendence_axioms_from_chain : transcendence_rank_axioms_bundle) (fb : frobenius_lift_theta_axioms_bundle) :
+    lie_ideal_chart_cover_axioms_bundle ∧ existence_of_good_structure ∧ minimality_of_lie_algebra ∧ cocycle_vanishing :=
+  have h := ext_implies_conjunction r (automorphism_property_from_embedding_extension c m G fl derive_transcendence_axioms_from_chain fb)
+  ⟨⟨h.1.1, h.1.2.1, h.1.2.2.1, h.1.2.2.2⟩, h.2⟩
+
+end theta_series_lie_algebra.good_uniformization_hypotheses

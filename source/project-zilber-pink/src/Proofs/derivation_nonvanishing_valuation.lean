@@ -1,0 +1,19 @@
+import Mathlib
+import Proofs.derivation_chain_rule_2
+import Proofs.multivariate_degree_bounds
+import Proofs.derivation_nonvanishing
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.M
+
+theorem derivative_solution_membership : elliptic_torsion_conjecture.M.derivative_solution_membership_in_set := elliptic_torsion_conjecture.M.derivation_represented_by_polynomial_implies_derivative_solution_membership elliptic_torsion_conjecture.E.derivation_represented_by_polynomial_field_extension_existence_3_3
+
+end elliptic_torsion_conjecture.M
+
+namespace elliptic_torsion_conjecture.X
+
+theorem derivation_nonvanishing_valuation_height_main_3 : elliptic_torsion_conjecture.X.derivation_nonvanishing_valuation_height_main_2 := elliptic_torsion_conjecture.X.theorem_X elliptic_torsion_conjecture.E.unique_derivation_existence_field_extension_existence_3_3
+
+end elliptic_torsion_conjecture.X

@@ -1,0 +1,14 @@
+module
+public import Proofs.dual_valuation_derivations
+public import Proofs.kaehler_differential_derivations
+public import Proofs.frobenius_dual_polynomial
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.gaussian_theta_transformations.Dual
+
+public theorem dual_main_theorem_public : dual_prop_k_dual_space_heights_2 :=
+  dual_derivations_frobenius.main_result_dual_derivations_frobenius dual_derivations_frobenius.dual_derivations_exist_instance dual_derivations_frobenius.dual_polynomial_reduction_claim
+
+end bounded_height_framework.gaussian_theta_transformations.Dual

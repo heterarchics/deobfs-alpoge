@@ -1,0 +1,15 @@
+import Mathlib
+import Proofs.poly_struct_extraction
+import Proofs.mvpoly_degree_bounds
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace transcendence_approximation_main.transcendental_integrability
+
+theorem recursive_finset : proof_dependency_graph := type_chain_implies_poly_struct_existence C.c_implication_chain
+theorem sparse_generator_bounded_degree : main_statement_univ := (extract_triple_properties_from_poly_struct recursive_finset).1
+theorem small_circuit_expressibility_multivariate : bidegree_submodule := (extract_triple_properties_from_poly_struct recursive_finset).2.1
+theorem minimal_prime_field_bound : main_statement_field := (extract_triple_properties_from_poly_struct recursive_finset).2.2
+
+end transcendence_approximation_main.transcendental_integrability

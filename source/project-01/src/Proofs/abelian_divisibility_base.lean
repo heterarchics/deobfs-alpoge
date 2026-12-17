@@ -1,0 +1,197 @@
+import Proofs.abelian_surface_height
+import Proofs.height_bound_lifting
+import Proofs.cone_property_theta_transforms
+import Proofs.smul_coeff_scaling
+import Proofs.gaussian_theta_result
+import Proofs.nullstellensatz_theta_variety
+import Proofs.analytic_fraction_height
+import Proofs.gaussian_theta_conclusions
+import Proofs.length_bound_composition
+import Proofs.theta_ideal_divisibility
+import Proofs.gaussian_theta_height_bound_2
+import Proofs.analytic_zero_set_measure
+import Proofs.nonvanishing_bounded_ratios
+import Proofs.quotient_polynomial_evaluation
+import Proofs.gaussian_theta_analytic_chain
+import Proofs.partition_unity_expansion
+import Proofs.kahler_differential_derivations
+import Proofs.gaussian_summability_theta_3
+import Proofs.twisted_evaluation_map
+import Proofs.arithmetic_nonvanishing
+import Proofs.analytic_poly_eval
+import Proofs.gaussian_theta_summability_4
+import Proofs.kahler_exterior_map
+import Proofs.denominator_clearing_kahler
+import Proofs.valuation_height_bound_3
+import Proofs.height_embedding_weight
+import Proofs.eval_continuity_kernel
+import Proofs.integral_closure_analytic_2
+import Proofs.valuation_finiteness_2
+import Proofs.fourier_series_theta_character
+import Proofs.theta_evaluation_bounds
+import Proofs.homogeneous_vanishing_scalar
+import Proofs.tower_degree_vanishing
+
+namespace bounded_height_framework_2.gaussian_theta_transformations
+
+open matrix_quadratic_forms_2
+
+theorem periodic_divisibility_existence : uniform_bound_for_main_property ∧
+    ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → twisted_period_function_convergence g M hM :=
+  main_result_reduced_hypotheses_gaussian_theta_transformations matrix_quadratic_forms_2.conjunction_of_eight_properties.1 trivial_proposition_holds_gaussian_theta_transformations
+    matrix_quadratic_forms_2.conjunction_of_eight_properties.2.1 theta_function_gaussian_sum_identities.two_congruence_implies_lattice_membership_holds_matrix_quadratic_forms theta_function_gaussian_sum_identities.theta_equivalence_is_affine
+    theta_function_gaussian_sum_identities.theta_nonvanishing_theta_function_gaussian_sum_identities theta_function_gaussian_sum_identities.theta_derivative_linear_independence_theta_function_gaussian_sum_identities
+    theta_function_gaussian_sum_identities.homogeneous_vanishing_on_special_points_theta_function_gaussian_sum_identities ideal_containment_for_large_multiples_gaussian_theta_transformations_2
+    eventually_divisible_by_threshold_gaussian_theta_transformations_2
+
+theorem main_existence_of_divisibility_threshold : main_existence_statement_gaussian_theta_transformations_4 :=
+  reduced_implies_main_existence main_result_reduced_existence
+
+theorem nullstellensatz_degree_bound_for_parametrized_variety : nullstellensatz_degree_bound_gaussian_theta_transformations_2 := fun g N hN h2 =>
+  ⟨matrix_quadratic_forms_2.tower_exponent_bound_matrix_quadratic_forms g N, by unfold matrix_quadratic_forms_2.tower_exponent_bound_matrix_quadratic_forms; positivity,
+    fun _ h _ _ => matrix_quadratic_forms_2.homogeneous_poly_vanishing_implies_scalar h hN.ne' (even_iff_two_dvd.mpr h2)⟩
+
+theorem polynomial_span_from_ideal_vanishing : polynomial_span_of_ideal_vanishing :=
+  degree_bound_implies_main nullstellensatz_degree_bound_for_parametrized_variety
+
+theorem global_analytic_independence_base_case : global_analytic_independence_property_gaussian_theta_transformations_2 :=
+  global_analytic_independence_property_gaussian_theta_transformations_3 matrix_quadratic_forms_2.trivial_theorem_matrix_quadratic_forms
+    density_implies_approximation_gaussian_theta_transformations_3
+    (density_implies_uniqueness_instance matrix_quadratic_forms_2.trivial_theorem_matrix_quadratic_forms)
+    (function_independence_implies_coefficient_independence_gaussian_theta_transformations_3 (linear_independence_implies_function_independence
+      (degree_trivialization_implies_linear_independence tensor_product_is_domain_alias
+        (domain_degree_implies_base_changed_transcendence_bound tensor_product_is_domain_alias
+          main_krull_dim_trdeg_theorem)
+        (main_implication_chain_holds_gaussian_theta_transformations differentiable_implies_strict_fderiv_gaussian_theta_transformations_2
+          nonvanishing_fderiv_on_affine_open_gaussian_theta_transformations_3))))
+
+theorem compatible_field_morphism_base_case : main_conclusion_statement_gaussian_theta_transformations :=
+  main_result_114 differentiability_of_periodic_function_holds evaluation_ideal_is_prime_gaussian_theta_transformations_4
+    zero_monomial_not_in_ideal_gaussian_theta_transformations_3 global_analytic_independence_base_case matrix_quadratic_forms_2.theta_ratio_linear_combination_property_proof
+    homogeneous_rational_function_property_gaussian_theta_transformations_3 integrality_range_property_theorem
+
+theorem algebraic_independence_transfer_base_case : algebraic_independence_transfer_gaussian_theta_transformations_2 :=
+  main_implication_chain_two_gaussian_theta_transformations_2 differentiability_of_periodic_function_holds homogeneous_components_belong_to_ideal
+    global_analytic_independence_base_case matrix_quadratic_forms_2.theta_ratio_linear_combination_property_proof integrality_range_property_theorem
+
+theorem base_case_main_existence_gaussian_theta_transformations : main_existence_statement_gaussian_theta_transformations_2 := matrix_quadratic_forms_2.galois_extension_existence_for_abelian_variety
+
+theorem base_case_main_height_bound : main_height_bound_theorem_gaussian_theta_transformations_2 :=
+  derives_gaussian_theta_transformations_3 main_existence_of_divisibility_threshold nonvanishing_of_period_matrix_gaussian_theta_transformations_3 multiplicativity_of_twisted_jacobian_determinant
+    holomorphic_division_lemma_result_gaussian_theta_transformations meromorphic_representation_with_periodicity_gaussian_theta_transformations_3
+    analytic_chain_implies_constant main_result_transcendence_omega
+    valuation_subring_extension_property_holds transcendence_basis_extension_main_gaussian_theta_transformations
+    (derives_gaussian_theta_transformations_2 main_derivation_extension_result strong_derivation_ext_implies_weak_gaussian_theta_transformations_3
+      derivation_extension_implies_main valuation_contradiction_for_unit_root_gaussian_theta_transformations_2
+      contradiction_implies_uniqueness_instance discrete_valuation_preserved_by_intermediate_extension_gaussian_theta_transformations_3
+      valuation_uniqueness_instance tower_from_dvr_propagation_result
+      valuation_uniqueness_implies_norm_membership main_result_gaussian_theta_transformations_13 valuation_separation_property_theorem
+      derivation_bound_implies_kahler_bound_gaussian_theta_transformations_3)
+    height_compatibility_under_extension_gaussian_theta_transformations_3 scalar_proportionality_preserved_under_base_change base_change_chain_to_finite_place_holds
+    base_result constant_twisted_jacobian_determinant_bound main_result_33
+    log_inequality_from_height_bound_proof
+
+theorem lemma_two_hypotheses_uniform_bound (h_local_analytic_frac : local_analytic_function_is_fraction_in_adjoin_gaussian_theta_transformations_2) (h_last_component_16 : eventually_nonneg_height_with_primitive_root) :
+    uniform_bound_and_finite_support := by
+  have h_aeval_nonzero := lindemann_weierstrass_zero_set_and_aeval theta_function_analytic_on_univ zero_set_of_analytic_function_is_null
+  have h_intro_var_44 := main_result_20 theta_function_analytic_on_univ h_aeval_nonzero
+  have theta_deriv_indep : jacobian_nonvanishing := theta_derivative_independence_implies_jacobian_nonvanishing_gaussian_theta_transformations_2 theta_function_gaussian_sum_identities.theta_derivative_linear_independence_theta_function_gaussian_sum_identities
+  have h_ae_linear : algebraic_dependence_from_ae_linear_relation_gaussian_theta_transformations_2 := algebraic_dependence_from_ae_linear_relation_gaussian_theta_transformations_3 theta_function_gaussian_sum_identities.theta_derivative_linear_independence_theta_function_gaussian_sum_identities
+    homogeneous_poly_span_dim_bound_gaussian_theta_transformations_2 ideal_containment_for_large_multiples_gaussian_theta_transformations_2
+  have h_last_5 : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
+      injectivity_property_holds g M hM := fun g =>
+    ⟨2, two_pos, fun M hM hd => matrix_quadratic_forms_2.property_for_even_M hM (even_iff_two_dvd.mpr hd)⟩
+  have h_density_property := conditional_main_implication nondegenerate_implies_constant_property h_last_5
+    theta_function_analytic_on_univ h_aeval_nonzero theta_deriv_indep h_intro_var_44
+  exact secondary_existence_under_hypotheses
+    (main_existence_under_hypotheses_gaussian_theta_transformations nonvanishing_of_period_matrix_gaussian_theta_transformations_3 lattice_implies_arithmetic_nonvanishing_gaussian_theta_transformations_2
+      nonvanishing_implies_bounded_ratios_assertion
+      (main_ax_lindemann_weierstrass_theorem nonvanishing_of_period_matrix_gaussian_theta_transformations_3 theta_function_analytic_on_univ
+        zero_set_of_analytic_function_is_null theta_deriv_indep polynomial_span_from_ideal_vanishing h_ae_linear h_local_analytic_frac h_density_property
+        lindemann_weierstrass_zero_set_and_aeval main_result_20 main_result_gaussian_theta_transformations_20
+        main_theorem_chain_to_local_and_global_adjoin main_theorem_public_alias
+        main_result_gaussian_theta_transformations_14 partition_of_unity_implies_differential_form_expansion_gaussian_theta_transformations_3)
+      nonvanishing_expansion_imply_representability_instance uniform_height_bound_from_implication_chain
+      (fun g => main_theorem_gaussian_theta_transformations_12 (g := g))
+      (fun g => transcendence_basis_data_gaussian_theta_transformations.holds_height_embedding_weight (g := g)))
+    h_last_component_16 (fun g => main_theorem_statement_gaussian_theta_transformations_3 (g := g))
+
+theorem lemma_three_hypotheses_real_valued_element (h_local_analytic_frac : local_analytic_function_is_fraction_in_adjoin_gaussian_theta_transformations_2) (h_last_component_16 : eventually_nonneg_height_with_primitive_root)
+    (real_valued_module : nonvanishing_gradient_proposition_gaussian_theta_transformations_2) : existence_module_element_real_valued :=
+  conclusion_gaussian_theta_transformations_3 periodic_divisibility_existence.2 periodic_divisibility_existence.1 main_existence_of_divisibility_threshold
+    polynomial_span_from_ideal_vanishing (lemma_two_hypotheses_uniform_bound h_local_analytic_frac h_last_component_16) real_valued_module
+
+theorem lemma_four_hypotheses_bounded_height_element (h_local_analytic_frac : local_analytic_function_is_fraction_in_adjoin_gaussian_theta_transformations_2) (h_last_component_16 : eventually_nonneg_height_with_primitive_root)
+    (real_valued_module : nonvanishing_gradient_proposition_gaussian_theta_transformations_2) (formally_smooth_6 : smul_finite_val_shift) : existence_of_bounded_height_element :=
+  conclusion_gaussian_theta_transformations_7 periodic_divisibility_existence.2 periodic_divisibility_existence.1 main_existence_of_divisibility_threshold
+    polynomial_span_from_ideal_vanishing (lemma_two_hypotheses_uniform_bound h_local_analytic_frac h_last_component_16) real_valued_module formally_smooth_6 base_case_main_existence_gaussian_theta_transformations
+    compatible_field_morphism_base_case algebraic_independence_transfer_base_case
+
+theorem lemma_four_hypotheses_uniqueness (h_local_analytic_frac : local_analytic_function_is_fraction_in_adjoin_gaussian_theta_transformations_2) (h_last_component_16 : eventually_nonneg_height_with_primitive_root)
+    (real_valued_module : nonvanishing_gradient_proposition_gaussian_theta_transformations_2) (formally_smooth_6 : smul_finite_val_shift) : uniqueness_of_height_for_abelian_variety :=
+  conclusion_gaussian_theta_transformations_8 periodic_divisibility_existence.2 periodic_divisibility_existence.1 main_existence_of_divisibility_threshold
+    polynomial_span_from_ideal_vanishing (lemma_two_hypotheses_uniform_bound h_local_analytic_frac h_last_component_16) real_valued_module formally_smooth_6 base_case_main_existence_gaussian_theta_transformations
+    compatible_field_morphism_base_case algebraic_independence_transfer_base_case
+
+theorem base_case_height_bound_conjecture : height_bound_conjecture_gaussian_theta_transformations_4 := by
+  intro g
+  obtain ⟨M₀, h_continuous_bound, h⟩ := height_bound_with_primitive_root_gaussian_theta_transformations_2 main_existence_of_divisibility_threshold nonvanishing_of_period_matrix_gaussian_theta_transformations_3
+    multiplicativity_of_twisted_jacobian_determinant
+    (analytic_chain_implies_constant holomorphic_division_lemma_result_gaussian_theta_transformations
+      meromorphic_representation_with_periodicity_gaussian_theta_transformations_3)
+    main_result_transcendence_omega valuation_subring_extension_property_holds transcendence_basis_extension_main_gaussian_theta_transformations
+    (derives_gaussian_theta_transformations_2 main_derivation_extension_result strong_derivation_ext_implies_weak_gaussian_theta_transformations_3
+      derivation_extension_implies_main valuation_contradiction_for_unit_root_gaussian_theta_transformations_2
+      contradiction_implies_uniqueness_instance discrete_valuation_preserved_by_intermediate_extension_gaussian_theta_transformations_3
+      valuation_uniqueness_instance tower_from_dvr_propagation_result
+      valuation_uniqueness_implies_norm_membership main_result_gaussian_theta_transformations_13 valuation_separation_property_theorem
+      derivation_bound_implies_kahler_bound_gaussian_theta_transformations_3)
+    height_compatibility_under_extension_gaussian_theta_transformations_3 scalar_proportionality_preserved_under_base_change base_change_chain_to_finite_place_holds
+    base_result constant_twisted_jacobian_determinant_bound main_result_33
+    log_inequality_from_height_bound_proof g
+  refine ⟨M₀, h_continuous_bound, fun M hM hd => ?_⟩
+  obtain ⟨N, b, N₁, hN, -, h_remainder_31, hloc⟩ := h M hM hd
+  refine ⟨N, N₁, hN, h_remainder_31, fun τ hτ L _ _ i y hy hζ h_ih_result_6 F _ _ ρ hρ hnorm m hm => ?_⟩
+  obtain ⟨-, a, ha, hfin, -⟩ := hloc τ hτ L i y hy hζ h_ih_result_6 F ρ hρ hnorm m hm
+  exact ⟨a, ha, hfin⟩
+
+theorem existence_divisor_threshold_algebraic_in_base_field : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
+    algebraic_element_in_base_field_gaussian_theta_transformations_2 g M hM := fun g =>
+  ⟨conductivity_threshold g, genus_is_positive g, fun M hM hd =>
+    modular_inverse_implies_coprime_gaussian_theta_transformations_3 g M hM (auxiliary_growth_implies_range_membership hM hd)⟩
+
+theorem local_analytic_function_is_fraction_in_adjoin_from_six_hypotheses (hD : derivative_ratios_are_polynomial_gaussian_theta_transformations_3) (hT : transcendence_degree_bound_gaussian_theta_transformations_2)
+    (hG : nonvanishing_jacobian_implies_ideal_generation) (left_kernel_of_one_minus_eps : ideal_generation_implies_analytic_structure) (hK : analytic_structure_implies_division_gaussian_theta_transformations_2)
+    (hO : division_property_implies_main_result_gaussian_theta_transformations_3) : local_analytic_function_is_fraction_in_adjoin_gaussian_theta_transformations_2 :=
+  local_analytic_function_is_fraction_in_adjoin_gaussian_theta_transformations_4 hD hT hG left_kernel_of_one_minus_eps hK hO theta_function_analytic_on_univ
+    (algebraic_dependence_from_ae_linear_relation_gaussian_theta_transformations_3 theta_function_gaussian_sum_identities.theta_derivative_linear_independence_theta_function_gaussian_sum_identities homogeneous_poly_span_dim_bound_gaussian_theta_transformations_2
+      ideal_containment_for_large_multiples_gaussian_theta_transformations_2)
+    (theta_derivative_independence_implies_jacobian_nonvanishing_gaussian_theta_transformations_2 theta_function_gaussian_sum_identities.theta_derivative_linear_independence_theta_function_gaussian_sum_identities)
+
+theorem existence_module_element_real_valued_from_eight_hypotheses (hD : derivative_ratios_are_polynomial_gaussian_theta_transformations_3) (hT : transcendence_degree_bound_gaussian_theta_transformations_2)
+    (hG : nonvanishing_jacobian_implies_ideal_generation) (left_kernel_of_one_minus_eps : ideal_generation_implies_analytic_structure) (hK : analytic_structure_implies_division_gaussian_theta_transformations_2)
+    (hO : division_property_implies_main_result_gaussian_theta_transformations_3) (real_valued_module : conditional_result_a)
+    (h_conditional_b : conditional_result_b) : existence_module_element_real_valued :=
+  lemma_three_hypotheses_real_valued_element (local_analytic_function_is_fraction_in_adjoin_from_six_hypotheses hD hT hG left_kernel_of_one_minus_eps hK hO)
+    (nonvanishing_gradient_and_nonneg_height real_valued_module h_conditional_b base_case_height_bound_conjecture existence_divisor_threshold_algebraic_in_base_field).2
+    (nonvanishing_gradient_and_nonneg_height real_valued_module h_conditional_b base_case_height_bound_conjecture existence_divisor_threshold_algebraic_in_base_field).1
+
+theorem existence_of_bounded_height_element_from_nine_hypotheses (hD : derivative_ratios_are_polynomial_gaussian_theta_transformations_3) (hT : transcendence_degree_bound_gaussian_theta_transformations_2)
+    (hG : nonvanishing_jacobian_implies_ideal_generation) (left_kernel_of_one_minus_eps : ideal_generation_implies_analytic_structure) (hK : analytic_structure_implies_division_gaussian_theta_transformations_2)
+    (hO : division_property_implies_main_result_gaussian_theta_transformations_3) (real_valued_module : conditional_result_a)
+    (h_conditional_b : conditional_result_b) (hS : prop_imp_smul_scaling_to_shift) : existence_of_bounded_height_element :=
+  lemma_four_hypotheses_bounded_height_element (local_analytic_function_is_fraction_in_adjoin_from_six_hypotheses hD hT hG left_kernel_of_one_minus_eps hK hO)
+    (nonvanishing_gradient_and_nonneg_height real_valued_module h_conditional_b base_case_height_bound_conjecture existence_divisor_threshold_algebraic_in_base_field).2
+    (nonvanishing_gradient_and_nonneg_height real_valued_module h_conditional_b base_case_height_bound_conjecture existence_divisor_threshold_algebraic_in_base_field).1
+    (hS instance_gaussian_theta_transformations_5)
+
+theorem uniqueness_of_height_for_abelian_variety_from_nine_hypotheses (hD : derivative_ratios_are_polynomial_gaussian_theta_transformations_3) (hT : transcendence_degree_bound_gaussian_theta_transformations_2)
+    (hG : nonvanishing_jacobian_implies_ideal_generation) (left_kernel_of_one_minus_eps : ideal_generation_implies_analytic_structure) (hK : analytic_structure_implies_division_gaussian_theta_transformations_2)
+    (hO : division_property_implies_main_result_gaussian_theta_transformations_3) (real_valued_module : conditional_result_a)
+    (h_conditional_b : conditional_result_b) (hS : prop_imp_smul_scaling_to_shift) : uniqueness_of_height_for_abelian_variety :=
+  lemma_four_hypotheses_uniqueness (local_analytic_function_is_fraction_in_adjoin_from_six_hypotheses hD hT hG left_kernel_of_one_minus_eps hK hO)
+    (nonvanishing_gradient_and_nonneg_height real_valued_module h_conditional_b base_case_height_bound_conjecture existence_divisor_threshold_algebraic_in_base_field).2
+    (nonvanishing_gradient_and_nonneg_height real_valued_module h_conditional_b base_case_height_bound_conjecture existence_divisor_threshold_algebraic_in_base_field).1
+    (hS instance_gaussian_theta_transformations_5)
+
+end bounded_height_framework_2.gaussian_theta_transformations

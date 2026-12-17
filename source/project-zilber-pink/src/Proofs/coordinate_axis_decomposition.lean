@@ -1,0 +1,16 @@
+import Mathlib
+import Proofs.mobius_upper_half_plane
+import Proofs.discriminant_cusp_form
+import Proofs.place_weight_vanishing
+import Proofs.sl2_mobius_differentiability
+import Proofs.ideal_property_transfer
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.I
+
+theorem coordinate_axis_decomposition_instance : abc_analytic_foundation.I.coordinate_axis_decomposition :=
+  abc_analytic_foundation.I.derives_coordinate_axis_decomposition abc_analytic_foundation.J.bad_event_condition_holds abc_analytic_foundation.P.place_cokernel_vanishes_analytic_germ_lattice_correspondence abc_analytic_foundation.I.countable_exception_set_theta_vanishing_modular_invariance_3 abc_analytic_foundation.I.ideal_property_transfer
+
+end abc_analytic_foundation.I

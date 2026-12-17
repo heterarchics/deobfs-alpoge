@@ -1,0 +1,46 @@
+import Proofs.fraction_ring_invariant_map
+import Proofs.iterated_exponential_bounds
+import Proofs.matrix_poly_extensionality
+import Proofs.hahn_series_coefficients_4
+import Proofs.hahn_series_equivalence
+import Proofs.embedding_complex_restrict
+import Proofs.valuation_specialization_dichotomy
+import Proofs.neg_eval_linear_map
+import Proofs.growing_function_iterates_3
+import Proofs.hahn_series_coefficients_2
+import Proofs.hahn_series_evaluation
+import Proofs.hahn_series_matrix_equivalence
+import Proofs.main_height_bound
+import Proofs.hahn_series_linear_map_2
+import Proofs.tower_exponent_bound
+import Proofs.hahn_series_coeff_map
+import Proofs.transcendence_transfer_lift
+import Proofs.iterated_exponentiation
+import Proofs.uniform_height_bound_shift
+import Proofs.hahn_series_coefficients
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.zeta_function_structure
+
+theorem seq_elem : valuation_subring_axioms where
+  embedding_structure_valuation_independence_properties := implication_a_to_b_holds_hahn_series_coefficients_and_embeddings
+  himplies_nf_data := main_theorem_hahn_series_coefficients_and_embeddings_3
+  linear := main_result_hahn_series_coefficients_and_embeddings
+  implication_a_b_to_e_2 := main_theorem_hahn_series_coefficients_and_embeddings_4
+  birational_main_implication := implication_a_b_e_to_f_hahn_series_coefficients_and_embeddings_2
+  implication_chain_3 := main_result_215
+  implication_a_d_to_h_2 := implication_a_d_to_h_holds
+  transfer := transcendence_transfer_theorem
+  implication_h_to_j := main_result_101
+  implication_a_b_k := implication_a_b_to_k_main
+  main_implication_transcendence := inter_section_result_holds
+  galois_invariant_subfield := main_hypothesis_bundle_implies_integral_defining_polynomials
+  table := implication_a_b_e_to_n
+  main_implication_14 := main_implication_a_e_n_to_o
+  h_main_implication_9 := main_theorem_hahn_series_coefficients_and_embeddings_2
+  height_bound_implication := main_theorem
+  epsilon_bound_propagation_2 := prop_chain_to_holds_adic_valuation_main_theorems
+  pairwise_sieve_transfer := main_pairwise_implication_result
+  hahn_series_condition := condition_e_holds
+  zero_shift_bound_2 := zero_shift_uniform_height_bound
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.zeta_function_structure

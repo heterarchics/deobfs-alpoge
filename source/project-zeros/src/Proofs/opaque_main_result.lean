@@ -1,0 +1,9 @@
+import Proofs.dedekind_zeta_artin_l_function
+import Proofs.dedekind_zeta_rh
+
+namespace spectral_character_approximation.main_result_3
+
+theorem main_result_5 : universal_rh_like_property :=
+  invariant_function_structure.weighted_family.dedekind_zeta_rh_implies_universal_rh_like_property dedekind_zeta_artin_l_function.dedekind_zeta_rh_from_hypotheses
+
+end spectral_character_approximation.main_result_3

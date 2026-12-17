@@ -1,0 +1,41 @@
+import Proofs.jacobian_chart_bundle
+import Proofs.seminorm_coefficient_bound
+import Proofs.subalgebra_eval_valuation
+import Proofs.hahn_series_coefficient_bounds_3
+import Proofs.hahn_series_map_commute
+import Proofs.representable_exponents
+import Proofs.laurent_series_vanishing
+import Proofs.hahn_series_coefficient_bounds_2
+import Proofs.power_series_shift_decomposition
+import Proofs.hahn_series_coefficient_bounds
+import Proofs.cover_series_seminorm
+import Proofs.iterate_hahn_series
+import Proofs.hahn_series_neg_degree
+import Proofs.hahn_series_coefficient_bounds_4
+import Proofs.exponentiation_monotone_iteration
+import Proofs.hahn_series_map
+import Proofs.laurent_coeff_support
+
+namespace bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting.hahn_series_coefficient_bounds
+
+theorem seq_elem : valuation_subring_axioms where
+  main_representation := main_representation_property_implies_main_theorem
+  computable_height_bound_3 := seminorm_closure_properties_result
+  h_qexp_compat := main_result_196
+  seminorm_inv := seminorm_closure_implies_inverse_element_property
+  compound_imp_one := compound_implication_1_holds
+  zero := order_bound_from_weighted_matrix_hahn_series_coefficient_bounds
+  iterated_bound_property_holds_growth_bounds_diophantine := size_bound_implies_iterated_bound_hahn_series_coefficient_bounds_2
+  trunc := identity_matrix_coefficients_imply_good_hypothesis
+  compound_implication := main_implication_chain_2
+  compound_implication_three_2 := module_main_result
+  compound_four := main_theorem_hahn_series_coefficient_bounds
+  compound_implication_five_2 := compound_implication_five_holds
+  compound_implication_6 := compound_implication_6_hahn_series_coefficient_bounds_2
+  compound_implication_7_2 := compound_implication_7_unconditionally_holds
+  compound_implication_2 := compound_implication_8_hahn_series_coefficient_bounds_3
+  galois_invariant_subfield := main_hypothesis_bundle_implies_integral_defining_polynomials
+
+theorem galois_invariant_subfield : existence_of_encoding_system := seq_elem.top coefficient_bundle.canonical_chain.height_with_iff coefficient_bundle.canonical_chain
+
+end bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting.hahn_series_coefficient_bounds

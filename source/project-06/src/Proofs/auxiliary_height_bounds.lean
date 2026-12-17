@@ -1,0 +1,20 @@
+import Proofs.error_bound_degree_height
+import Proofs.manin_height_bound
+import Proofs.power_tower_bounds
+
+namespace bounded_height_framework.diophantine_height_bounds_3
+open bounded_height_framework.V bounded_height_framework.transcendence_degree_height_bounds
+
+theorem auxiliary_height_bound_main_result : diophantine_approximation_height_bound_expression := by
+  have h := error_bound_compatibility_diophantine_height_bounds_5_3 seq_elem _ _ witness_construction
+  beta_reduce at h
+  have closed := (module_main_result_diophantine_height_bounds_5 (main_result_42 construct_algebraic_independence_data.tower_growth_function_number_field_approximation_and_witt_vectors)).2
+  unfold auxiliary_bound_function at closed
+  exact closed h
+
+theorem main_inequality_statement_theorem : main_inequality_statement_diophantine_height_bounds_5 := (prime_triple_property_with_implication seq_elem).2.2 auxiliary_height_bound_main_result
+
+theorem le_diophantine_height_bounds_5 (g j : ℕ) : height_bound_roth_theorem.final_bound_with_factorial g j ≤ height_bound_roth_theorem.tower_degree_parameter g j :=
+  main_result_32 construct_algebraic_independence_data.tower_growth_function_number_field_approximation_and_witt_vectors g j
+
+end bounded_height_framework.diophantine_height_bounds_3

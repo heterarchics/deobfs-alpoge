@@ -1,0 +1,43 @@
+import Proofs.sieve_evaluation_bounds
+import Proofs.approximation_property_lattice
+import Proofs.perturbation_isometry_bounds
+import Proofs.distance_approximation_monotone
+import Proofs.distance_approx_bound_transfer
+import Proofs.lattice_approximation_closure
+import Proofs.lattice_approximation_existence
+import Proofs.diophantine_lattice_bounds
+
+open scoped NNReal BigOperators
+
+noncomputable section
+
+namespace multivariate_polynomial_homogeneous.lattice_approximation
+
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space
+
+def main_conjunction_of_thirty_three_properties : Prop :=
+  shifted_evaluation_property ∧ swap_update_property ∧ sieve_summation_additivity ∧ approximation_property_lattice_approximation ∧ perturbation_stability_prop ∧
+      isometry_property_prop ∧ bilinear_cauchy_schwarz_prop ∧ approximation_existence_lattice_approximation ∧ main_existence_statement_lattice_approximation ∧
+      pairwise_weighted_sum_property ∧
+  monotone_in_error_params ∧ projection_preserves_predicate ∧ group_action_preserves_approximation ∧ group_action_transforms_system ∧ parameter_shift_decreases_p ∧ perturbation_point_error_additivity ∧
+      perturbation_weight_error_additivity ∧ surjective_map_pullback_approximation ∧ sum_of_approximations_lattice_approximation ∧ distance_lower_bound_via_prime ∧
+  bound_preserved_under_map ∧ bound_restriction_to_embedding ∧ bound_swap_property ∧ bound_product_scaling_property ∧
+      lattice_sum_closure_prop ∧ bound_scaling_property ∧ lattice_distance_approximation_prop ∧ lattice_single_point_bound_prop ∧
+      bound_additive_error_property ∧ lipschitz_map_preserves_approximation ∧ lattice_bilinear_form_approximation_prop ∧ scalar_mul_preserves_properties ∧ real_scalar_mul_properties
+
+theorem main_conjunction_holds_lattice_approximation : main_conjunction_of_thirty_three_properties :=
+  ⟨shifted_evaluation_property_holds, base_case_swap_update, sieve_summation_additivity_holds, approximation_property_proof, perturbation_stability_proof,
+    isometry_property_proved, bilinear_cauchy_schwarz_proved, approximation_existence_main_theorem, main_existence_proof_lattice_approximation,
+    pairwise_weighted_sum_property_proof, monotone_in_error_params_proof, projection_preserves_predicate_proof, group_action_preserves_approximation_proof, group_action_transforms_system_proof, parameter_shift_decreases_p_proof,
+    perturbation_point_error_additivity_proof, perturbation_weight_error_additivity_proof, surjective_map_pullback_approximation_proof, sum_of_approximations_proof, distance_lower_bound_via_prime_proof,
+    bound_preserved_under_shift_by_neg_mean, bound_restriction_to_embedding_proof, bound_swap_property_proof, bound_product_scaling_property_proof,
+    lattice_sum_closure_proof, bound_scaling_property_proof, lattice_distance_approximation_proof, lattice_single_point_bound_proof,
+    bound_additive_error_property_proof, lipschitz_map_preserves_approximation_proof, lattice_bilinear_form_approximation_prop_proved, scalar_mul_preserves_properties_proof, real_scalar_mul_properties_proof⟩
+
+def secondary_conjunction : Prop :=
+  sieve_error_bound_lattice_approximation ∧ diophantine_approximation_main_lattice_approximation
+
+theorem secondary_conjunction_holds : secondary_conjunction :=
+  ⟨sieve_error_bound_holds_lattice_approximation, diophantine_approximation_main_instance⟩
+
+end multivariate_polynomial_homogeneous.lattice_approximation

@@ -1,0 +1,9 @@
+import Proofs.number_field_height_descent
+import Proofs.number_field_height_descent_3
+import Proofs.irreducibility_height_instance
+
+namespace bounded_height_framework.irreducibility_height_bounds.number_field_height_descent
+
+theorem slash_weight_k : galois_prime_series_summability := from_hypotheses_number_field_height_descent mass_distribution_structure_instance instance_irreducibility_height_bounds_3
+
+end bounded_height_framework.irreducibility_height_bounds.number_field_height_descent

@@ -1,0 +1,18 @@
+import Proofs.axiom_structure_witnesses
+import Proofs.bounded_height_framework_2
+import Proofs.log_weight_lipschitz_2
+import Proofs.ideal_saturation_chain_2
+import Proofs.ideal_saturation_2
+import Proofs.prime_ideal_analytic_division
+import Proofs.explicit_height_bound
+
+namespace ideal_saturation_main_theorems
+
+theorem main_hypotheses_bundle_holds : bounded_height_framework := ⟨log_weight_lipschitz_from_second_derivative, chain_of_implications_derivation_frame_existence, prime_ideal_division_from_analytic_data, implication_chain_derivation_frame_existence_2⟩
+
+theorem property_inductive_step {a b : ℕ} (ha : 0 < a) (hm : height_bounds_and_homogenization a b) : (computable_enumeration_number_fields a b ∧ height_bound_theorem a b) ∧ homogeneous_valuation_dichotomy a b :=
+  bounded_height_main ha hm derivation_frame_existence.instance_of_structure derivation_frame_existence.main_hypotheses_bundle_holds derivation_frame_existence.main_assumptions_bundle_conclusion
+    (bounded_height_framework_2.main_multivariable_approximation.seq_elem.liouville_growth derivation_frame_existence.main_assumptions_bundle_conclusion.cauchy_integral_torus_2 derivation_frame_existence.main_assumptions_bundle_conclusion.analytic_solution_set)
+    (derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_imply_global_bound derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_hold) diophantine_framework_witness instance_of_structure stability_axiom_structure_witness main_hypotheses_bundle_holds
+
+end ideal_saturation_main_theorems

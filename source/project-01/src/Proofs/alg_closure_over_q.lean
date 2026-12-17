@@ -1,0 +1,20 @@
+import Proofs.empty_module_29
+import Proofs.primitive_root_unity
+import Proofs.quadratic_fourier_lattice
+import Proofs.twisted_pair_action
+import Proofs.padic_unit_norm
+import Proofs.padic_norm_integral_element
+import Proofs.finite_aut_orbit_range
+import Proofs.valuation_subring_surjective
+import Proofs.hilbert_degree_inequality
+import Proofs.lift_exponential_property
+import Proofs.galois_stabilizer_p_adic
+
+namespace alg_closure_over_Q
+
+open galois_stabilizer_arithmetic (algebraic_closure_Q_galois_stabilizer_arithmetic)
+open scoped BigOperators
+
+instance : Algebra.IsAlgebraic ℚ algebraic_closure_Q_galois_stabilizer_arithmetic := AlgebraicClosure.isAlgebraic ℚ
+
+end alg_closure_over_Q

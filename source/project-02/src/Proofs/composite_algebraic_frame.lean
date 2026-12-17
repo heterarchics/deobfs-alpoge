@@ -1,0 +1,121 @@
+import Proofs.polynomial_frame_structure
+import Proofs.cocycle_weight_differences
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.valid_partition_main_estimates_and_descent
+open Order group_cocycle_and_valuation_axioms step_finite_decomposition root_continuation_monodromy
+open cocycle_weight_difference (reduced_hypotheses_structure)
+
+structure composite_algebraic_properties_structure : Prop where
+  valuation_subring_conditions_hold : valuation_subring_conditions
+  covering_map_from_cocycle_2 : covering_map_from_cocycle
+  monodromy_axiom : braid_group_monodromy_axiom
+  root_continuity_axiom_2 : root_continuity_axiom
+  braid_data_exists_2 : braid_data_exists
+  std_index_map : matrix_data_bundle
+  monodromy_factorization : monodromy_column_factorization
+  puiseux_root_resolution_theorem : puiseux_root_resolution
+  nested : circular_monodromy_decomposition
+  gram_fibre_conditions : gram_and_fibre_conditions
+  exists_derivation_unit : exists_derivation_unit_value
+  mobius_height : frame_multiplicativity_continuity
+  scale_power_two : coherent_pair_property
+  monodromy_axioms_2 : monodromy_axioms
+  induced_covering : induced_covering_space
+  ramification_existence_2 : ramification_existence
+  h_prop_e : local_deformation_and_multiplicity
+  h_filtration_member : eventual_filtration_membership
+  continuous_lift_convex : continuous_lift_convex_open
+  homotopy_endpoint_cont : homotopy_endpoint_continuity
+
+def composite_algebraic_properties_imply_polynomial_analytic_separable : Prop := composite_algebraic_properties_structure → polynomial_analytic_separable_property
+
+def composite_algebraic_properties_imply_scalar_action_property : Prop := composite_algebraic_properties_structure → scalar_action_property
+
+def composite_algebraic_properties_imply_unique_limit_local_constancy : Prop := composite_algebraic_properties_structure → unique_limit_local_constancy
+
+def composite_algebraic_and_analytic_and_limit_imply_extended_frame_existence : Prop := composite_algebraic_properties_structure → polynomial_analytic_separable_property → unique_limit_local_constancy → extended_frame_existence
+
+def composite_algebraic_reduced_and_analytic_imply_continuity_partition : Prop := composite_algebraic_properties_structure → reduced_hypotheses_structure → polynomial_analytic_separable_property → continuity_and_partition_conditions
+
+def cond_a_f_d_g_implies_h : Prop := composite_algebraic_properties_structure → reduced_hypotheses_structure → unique_limit_local_constancy → continuity_and_partition_conditions → local_trivialization_and_periodic_lift
+
+def cond_a_f_g_h_implies_i : Prop := composite_algebraic_properties_structure → reduced_hypotheses_structure → continuity_and_partition_conditions → local_trivialization_and_periodic_lift → every_point_has_clopen_cover
+
+def cond_a_implies_j : Prop := composite_algebraic_properties_structure → exponential_approximation_exists
+
+def cond_a_implies_k_root_continuity_and_factorization_2 : Prop := composite_algebraic_properties_structure → path_column_invariance
+
+def cond_a_implies_l : Prop := composite_algebraic_properties_structure → column_compatibility_property
+
+def cond_a_d_g_l_implies_m : Prop := composite_algebraic_properties_structure → unique_limit_local_constancy → continuity_and_partition_conditions → column_compatibility_property → column_fiber_equality_property
+
+def cond_a_d_implies_n : Prop := composite_algebraic_properties_structure → unique_limit_local_constancy → separable_fiber_equality_property
+
+def cond_a_f_l_m_n_implies_o : Prop := composite_algebraic_properties_structure → reduced_hypotheses_structure → column_compatibility_property → column_fiber_equality_property → separable_fiber_equality_property → column_membership_equivalence_property
+
+def cond_a_f_g_l_implies_p : Prop := composite_algebraic_properties_structure → reduced_hypotheses_structure → continuity_and_partition_conditions → column_compatibility_property → asymptotic_column_power_property
+
+def cond_a_c_g_h_j_k_l_o_implies_q : Prop := composite_algebraic_properties_structure → scalar_action_property → continuity_and_partition_conditions → local_trivialization_and_periodic_lift → exponential_approximation_exists → path_column_invariance → column_compatibility_property
+    → column_membership_equivalence_property → trivial_monodromy_property
+
+def cond_a_q_implies_r : Prop := composite_algebraic_properties_structure → trivial_monodromy_property → periodic_path_invariance
+
+def prop_a_root_continuity_and_factorization : Prop := composite_algebraic_properties_structure → polynomial_analytic_separable_property → scalar_action_property → continuity_and_partition_conditions → exponential_approximation_exists → path_column_invariance → column_compatibility_property →
+    asymptotic_column_power_property → analytic_loop_winding_shift
+
+def prop_b_root_continuity_and_factorization : Prop := composite_algebraic_properties_structure → reduced_hypotheses_structure → polynomial_analytic_separable_property → scalar_action_property → continuity_and_partition_conditions → exponential_approximation_exists → column_compatibility_property →
+    column_membership_equivalence_property → nontrivial_monodromy_forces_nonunit
+
+def prop_c_root_continuity_and_factorization : Prop := composite_algebraic_properties_structure → scalar_action_property → trivial_monodromy_property → periodic_path_invariance → analytic_loop_winding_shift → nontrivial_monodromy_forces_nonunit → valuation_of_meromorphic_section
+
+def prop_d_root_continuity_and_factorization : Prop := composite_algebraic_properties_structure → extended_frame_existence → every_point_has_clopen_cover → valuation_of_meromorphic_section → main_resolution_theorem_statement
+
+structure valuation_subring_axioms : Prop where
+  implies_analytic_separable : composite_algebraic_properties_imply_polynomial_analytic_separable
+  composite_implies_scalar : composite_algebraic_properties_imply_scalar_action_property
+  unique_limit_constancy : composite_algebraic_properties_imply_unique_limit_local_constancy
+  composite_frame_existence : composite_algebraic_and_analytic_and_limit_imply_extended_frame_existence
+  continuity_partition : composite_algebraic_reduced_and_analytic_imply_continuity_partition
+  cond_implies_h : cond_a_f_d_g_implies_h
+  h_cond_a_f_g_h_implies_i : cond_a_f_g_h_implies_i
+  cond_a_implies_j_2 : cond_a_implies_j
+  cond_a_implies_root_cont : cond_a_implies_k_root_continuity_and_factorization_2
+  cond_a_implies_l_2 : cond_a_implies_l
+  cond_implies_m : cond_a_d_g_l_implies_m
+  cond_a_d_implies : cond_a_d_implies_n
+  cond_a_f_implies_o : cond_a_f_l_m_n_implies_o
+  cond_a_implies_p : cond_a_f_g_l_implies_p
+  cond_implies_q : cond_a_c_g_h_j_k_l_o_implies_q
+  cond_a_implies_r : cond_a_q_implies_r
+  root_continuity_prop_2 : prop_a_root_continuity_and_factorization
+  quotient_cross_derivative : prop_b_root_continuity_and_factorization
+  root_continuity_prop : prop_c_root_continuity_and_factorization
+  instance_root_continuity_and_factorization_4 : prop_d_root_continuity_and_factorization
+
+theorem valuation_subring_axioms.top (h : valuation_subring_axioms) (forall_transfer : composite_algebraic_properties_structure) (type_instance_cocycle_weight_difference_3 : reduced_hypotheses_structure) : main_resolution_theorem_statement := by
+  have implies_analytic_separable : polynomial_analytic_separable_property := h.implies_analytic_separable forall_transfer
+  have composite_implies_scalar : scalar_action_property := h.composite_implies_scalar forall_transfer
+  have unique_limit_constancy : unique_limit_local_constancy := h.unique_limit_constancy forall_transfer
+  have composite_frame_existence : extended_frame_existence := h.composite_frame_existence forall_transfer implies_analytic_separable unique_limit_constancy
+  have continuity_partition : continuity_and_partition_conditions := h.continuity_partition forall_transfer type_instance_cocycle_weight_difference_3 implies_analytic_separable
+  have cond_implies_h : local_trivialization_and_periodic_lift := h.cond_implies_h forall_transfer type_instance_cocycle_weight_difference_3 unique_limit_constancy continuity_partition
+  have h_cond_a_f_g_h_implies_i : every_point_has_clopen_cover := h.h_cond_a_f_g_h_implies_i forall_transfer type_instance_cocycle_weight_difference_3 continuity_partition cond_implies_h
+  have cond_a_implies_j_2 : exponential_approximation_exists := h.cond_a_implies_j_2 forall_transfer
+  have cond_a_implies_root_cont : path_column_invariance := h.cond_a_implies_root_cont forall_transfer
+  have cond_a_implies_l_2 : column_compatibility_property := h.cond_a_implies_l_2 forall_transfer
+  have cond_implies_m : column_fiber_equality_property := h.cond_implies_m forall_transfer unique_limit_constancy continuity_partition cond_a_implies_l_2
+  have cond_a_d_implies : separable_fiber_equality_property := h.cond_a_d_implies forall_transfer unique_limit_constancy
+  have cond_a_f_implies_o : column_membership_equivalence_property := h.cond_a_f_implies_o forall_transfer type_instance_cocycle_weight_difference_3 cond_a_implies_l_2 cond_implies_m cond_a_d_implies
+  have cond_a_implies_p : asymptotic_column_power_property := h.cond_a_implies_p forall_transfer type_instance_cocycle_weight_difference_3 continuity_partition cond_a_implies_l_2
+  have cond_implies_q : trivial_monodromy_property := h.cond_implies_q forall_transfer composite_implies_scalar continuity_partition cond_implies_h cond_a_implies_j_2
+    cond_a_implies_root_cont cond_a_implies_l_2 cond_a_f_implies_o
+  have cond_a_implies_r : periodic_path_invariance := h.cond_a_implies_r forall_transfer cond_implies_q
+  have root_continuity_prop_2 : analytic_loop_winding_shift := h.root_continuity_prop_2 forall_transfer implies_analytic_separable composite_implies_scalar continuity_partition cond_a_implies_j_2 cond_a_implies_root_cont
+    cond_a_implies_l_2 cond_a_implies_p
+  have quotient_cross_derivative : nontrivial_monodromy_forces_nonunit := h.quotient_cross_derivative forall_transfer type_instance_cocycle_weight_difference_3 implies_analytic_separable composite_implies_scalar continuity_partition cond_a_implies_j_2 cond_a_implies_l_2
+    cond_a_f_implies_o
+  have root_continuity_prop : valuation_of_meromorphic_section := h.root_continuity_prop forall_transfer composite_implies_scalar cond_implies_q cond_a_implies_r root_continuity_prop_2 quotient_cross_derivative
+  have instance_root_continuity_and_factorization_4 : main_resolution_theorem_statement := h.instance_root_continuity_and_factorization_4 forall_transfer composite_frame_existence h_cond_a_f_g_h_implies_i root_continuity_prop
+  exact instance_root_continuity_and_factorization_4
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.valid_partition_main_estimates_and_descent

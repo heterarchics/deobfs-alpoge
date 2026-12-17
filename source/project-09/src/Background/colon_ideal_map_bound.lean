@@ -1,0 +1,218 @@
+import Mathlib
+import Background.kahler_differential_basis
+import Background.derivation_coefficient_split
+import Background.differential_ideal_closure
+import Background.derivation_ideal_closure
+
+namespace ideal_sheaf_smooth_resolution
+namespace integral_closure_kahler_differential
+
+private theorem derivation_sum_evaluation {R : Type*} [CommRing R] {A : Type*} [CommRing A]
+    [Algebra R A] {μ : Type*} (u : Finset μ) (D : μ → Derivation R A A) (x : A) :
+    (∑ j ∈ u, D j) x = ∑ j ∈ u, (D j) x := by
+  classical
+  refine Finset.induction_on u ?_ ?_
+  · simp
+  · intro b t hb ih
+    rw [Finset.sum_insert hb, Finset.sum_insert hb, ← ih]
+    simp
+
+private theorem smul_derivations_apply {R : Type*} [CommRing R] {A : Type*} [CommRing A]
+    [Algebra R A] (a : A) (D : Derivation R A A) (x : A) : (a • D) x = a * D x := by
+  simp
+
+variable (k : Type*) [CommRing k] (ι : Type*) [DecidableEq ι]
+  (S : Type*) [CommRing S] [Algebra k S] [Algebra (MvPolynomial ι k) S]
+  [IsScalarTower k (MvPolynomial ι k) S] [Algebra.FormallyEtale (MvPolynomial ι k) S]
+  (S₁ : Type*) [CommRing S₁] [Algebra k S₁] [Algebra (MvPolynomial ι k) S₁]
+  [IsScalarTower k (MvPolynomial ι k) S₁] [Algebra.FormallyEtale (MvPolynomial ι k) S₁]
+  (φ : S →ₐ[k] S₁) (T : Finset ι) (s : ι)
+
+theorem mem_join_of_colon_membership
+    (opaque_X_property_from_group_data : ∀ i ∈ T, i ≠ s → φ (mv_polynomial_var_image k ι S i) = mv_polynomial_var_image k ι S₁ i * mv_polynomial_var_image k ι S₁ s)
+    (hs : φ (mv_polynomial_var_image k ι S s) = mv_polynomial_var_image k ι S₁ s)
+    (hout : ∀ i ∉ T, φ (mv_polynomial_var_image k ι S i) = mv_polynomial_var_image k ι S₁ i)
+    (hnzd : mv_polynomial_var_image k ι S₁ s ∈ nonZeroDivisors S₁)
+    (i : ι) (h_mem_subring : i ∈ T) (his : i ≠ s)
+    (J : Ideal S) (L L' : Ideal S₁) (c : ℕ)
+    (left_kernel_of_one_minus_eps : Ideal.span {mv_polynomial_var_image k ι S₁ s ^ (c + 1)} * L = Ideal.map φ J)
+    (hD : Ideal.map φ (derivation_closure_ideal k J) ≤ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ c} * L')
+    (g : S₁) (hg : g ∈ L) :
+    kaehler_differential_derivation k ι S₁ i g ∈ L ⊔ L' := by
+  have h_ideal_map_6 : Ideal.span (⇑φ '' (J : Set S)) = Ideal.map φ J := by
+    rw [← Ideal.map_span, Ideal.span_eq]
+  have hgen : ∀ x ∈ (⇑φ '' (J : Set S)),
+      kaehler_differential_derivation k ι S₁ i x ∈ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ (c + 1)} * (L ⊔ L') := by
+    rintro _ ⟨f, hf, rfl⟩
+    have h1 : kaehler_differential_derivation k ι S₁ i (φ f)
+        = mv_polynomial_var_image k ι S₁ s * φ (kaehler_differential_derivation k ι S i f) :=
+      derivation_coefficient_in_T k ι S S₁ φ T s opaque_X_property_from_group_data hs hout i h_mem_subring his f
+    have h2 : φ (kaehler_differential_derivation k ι S i f) ∈ Ideal.map φ (derivation_closure_ideal k J) :=
+      Ideal.mem_map_of_mem φ
+        (derivation_maps_into_differential_ideal k J (kaehler_differential_derivation k ι S i) (SetLike.mem_coe.mp hf))
+    obtain ⟨z, hz, hzeq⟩ := Ideal.mem_span_singleton_mul.mp (hD h2)
+    rw [h1, ← hzeq]
+    exact Ideal.mem_span_singleton_mul.mpr ⟨z, Submodule.mem_sup_right hz, by ring⟩
+  have subordinate_pair_2 : Ideal.span (⇑φ '' (J : Set S))
+      ≤ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ (c + 1)} * (L ⊔ L') := by
+    rw [h_ideal_map_6, ← left_kernel_of_one_minus_eps]
+    exact Ideal.mul_mono_right le_sup_left
+  have hmem : mv_polynomial_var_image k ι S₁ s ^ (c + 1) * g ∈ Ideal.span (⇑φ '' (J : Set S)) := by
+    rw [h_ideal_map_6, ← left_kernel_of_one_minus_eps]
+    exact Ideal.mem_span_singleton_mul.mpr ⟨g, hg, rfl⟩
+  have key := derivation_span_membership_ideal_sheaf_smooth_resolution (kaehler_differential_derivation k ι S₁ i) subordinate_pair_2 hgen hmem
+  have h_d_eq_eval : kaehler_differential_derivation k ι S₁ i (mv_polynomial_var_image k ι S₁ s) = 0 :=
+    kaehler_differential_derivation_off_diagonal k ι S₁ i s his
+  have h_derivation_vanishes : kaehler_differential_derivation k ι S₁ i (mv_polynomial_var_image k ι S₁ s ^ (c + 1)) = 0 := by
+    rw [Derivation.leibniz_pow, h_d_eq_eval, smul_zero, smul_zero]
+  have exp_nilpotent_intertiner : kaehler_differential_derivation k ι S₁ i (mv_polynomial_var_image k ι S₁ s ^ (c + 1) * g)
+      = mv_polynomial_var_image k ι S₁ s ^ (c + 1) * kaehler_differential_derivation k ι S₁ i g := by
+    rw [Derivation.leibniz, h_derivation_vanishes, smul_zero, add_zero, smul_eq_mul]
+  rw [exp_nilpotent_intertiner] at key
+  obtain ⟨w, hw, h_eval_eq_3⟩ := Ideal.mem_span_singleton_mul.mp key
+  have hnz : mv_polynomial_var_image k ι S₁ s ^ (c + 1) ∈ nonZeroDivisors S₁ := pow_mem hnzd (c + 1)
+  have h0 : (kaehler_differential_derivation k ι S₁ i g - w) * mv_polynomial_var_image k ι S₁ s ^ (c + 1) = 0 := by
+    linear_combination -h_eval_eq_3
+  have h1 : kaehler_differential_derivation k ι S₁ i g - w = 0 :=
+    (mem_nonZeroDivisors_iff.mp hnz).2 _ h0
+  have h2 : kaehler_differential_derivation k ι S₁ i g = w := by
+    have h3 := congrArg (fun t => t + w) h1
+    simpa using h3
+  rw [h2]
+  exact hw
+
+theorem colon_ideal_map_bound_one_step [Fintype ι]
+    (opaque_X_property_from_group_data : ∀ i ∈ T, i ≠ s → φ (mv_polynomial_var_image k ι S i) = mv_polynomial_var_image k ι S₁ i * mv_polynomial_var_image k ι S₁ s)
+    (hs : φ (mv_polynomial_var_image k ι S s) = mv_polynomial_var_image k ι S₁ s)
+    (hout : ∀ i ∉ T, φ (mv_polynomial_var_image k ι S i) = mv_polynomial_var_image k ι S₁ i)
+    (h_mul_le_10 : s ∈ T) (hnzd : mv_polynomial_var_image k ι S₁ s ∈ nonZeroDivisors S₁)
+    (i : ι) (h_mem_subring : i ∈ T) (his : i ≠ s)
+    (J : Ideal S) (J₁ : Ideal S₁) (m : ℕ) (hm : 1 ≤ m)
+    (left_kernel_of_one_minus_eps : Ideal.map φ J ≤ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ m} * J₁) :
+    Ideal.map φ (deriv_closure_of_ideal k (Ideal.span {mv_polynomial_var_image k ι S i}) J)
+      ≤ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ (m - 1)}
+          * deriv_closure_of_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ := by
+  obtain ⟨e, rfl⟩ : ∃ e, m = e + 1 := ⟨m - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  have h_mem_iff_alg : ∀ f ∈ J, ∃ f₁ ∈ J₁, φ f = mv_polynomial_var_image k ι S₁ s ^ (e + 1) * f₁ := by
+    intro f hf
+    obtain ⟨f₁, hf₁, hfe⟩ := Ideal.mem_span_singleton_mul.mp (left_kernel_of_one_minus_eps (Ideal.mem_map_of_mem φ hf))
+    exact ⟨f₁, hf₁, hfe.symm⟩
+  have htan : ∀ j : ι, j ≠ i →
+      kaehler_differential_derivation k ι S₁ j ∈ derivations_stabilizing_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) := by
+    intro j hj
+    rw [deriv_stabilizes_principal_iff]
+    rw [kaehler_differential_derivation_off_diagonal k ι S₁ j i hj]
+    exact Submodule.zero_mem _
+  have kaehler_diff_derivation : (mv_polynomial_var_image k ι S₁ i) • kaehler_differential_derivation k ι S₁ i
+      ∈ derivations_stabilizing_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) :=
+    smul_deriv_stabilizes_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i})
+      (Ideal.subset_span (Set.mem_singleton _)) (kaehler_differential_derivation k ι S₁ i)
+  rw [Ideal.map_le_iff_le_comap, colon_mem_iff]
+  refine ⟨?_, ?_⟩
+  · intro f hf
+    rw [Ideal.mem_comap]
+    obtain ⟨f₁, hf₁, hfe⟩ := h_mem_iff_alg f hf
+    refine Ideal.mem_span_singleton_mul.mpr ⟨mv_polynomial_var_image k ι S₁ s * f₁, ?_, ?_⟩
+    · exact deriv_closure_contains_J k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ (J₁.mul_mem_left _ hf₁)
+    · rw [hfe]; ring
+  · intro D hD f hf
+    rw [Ideal.mem_comap]
+    obtain ⟨f₁, hf₁, hfe⟩ := h_mem_iff_alg f hf
+    have hpd : ∀ j : ι, j ≠ i →
+        kaehler_differential_derivation k ι S₁ j f₁ ∈ deriv_closure_of_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ := by
+      intro j hj
+      exact deriv_image_in_closure k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁
+        (kaehler_differential_derivation k ι S₁ j) (htan j hj) hf₁
+    have tensor_lsmul_kahler : mv_polynomial_var_image k ι S₁ i * kaehler_differential_derivation k ι S₁ i f₁
+        ∈ deriv_closure_of_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ := by
+      have h := deriv_image_in_closure k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁
+        ((mv_polynomial_var_image k ι S₁ i) • kaehler_differential_derivation k ι S₁ i) kaehler_diff_derivation hf₁
+      rwa [smul_derivations_apply] at h
+    have d_is_integral : D (mv_polynomial_var_image k ι S i) ∈ Ideal.span {mv_polynomial_var_image k ι S i} :=
+      (deriv_stabilizes_principal_iff k (mv_polynomial_var_image k ι S i) D).mp hD
+    obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp d_is_integral
+    have hDf : φ (D f) = ∑ j : ι, φ (D (mv_polynomial_var_image k ι S j)) * φ (kaehler_differential_derivation k ι S j f) := by
+      have h0 : D f = ∑ j : ι, D (mv_polynomial_var_image k ι S j) * kaehler_differential_derivation k ι S j f := by
+        conv_lhs => rw [derivation_basis_expansion_integral_closure_kahler_differential k ι S D]
+        rw [derivation_sum_evaluation]
+        exact Finset.sum_congr rfl (fun j _ => smul_derivations_apply _ _ _)
+      rw [h0, map_sum]
+      exact Finset.sum_congr rfl (fun j _ => map_mul φ _ _)
+    rw [hDf]
+    refine Ideal.sum_mem _ ?_
+    intro j _
+    by_cases hji : j = i
+    · rw [hji]
+      have h1 : φ (kaehler_differential_derivation k ι S i f)
+          = mv_polynomial_var_image k ι S₁ s ^ e * kaehler_differential_derivation k ι S₁ i f₁ :=
+        derivation_power_factor_in_T k ι S S₁ φ T s opaque_X_property_from_group_data hs hout hnzd i h_mem_subring his f f₁ e hfe
+      have h2 : φ (D (mv_polynomial_var_image k ι S i)) = φ a * (mv_polynomial_var_image k ι S₁ i * mv_polynomial_var_image k ι S₁ s) := by
+        rw [← ha, map_mul, opaque_X_property_from_group_data i h_mem_subring his]
+      rw [h1, h2]
+      exact Ideal.mem_span_singleton_mul.mpr
+        ⟨φ a * mv_polynomial_var_image k ι S₁ s * (mv_polynomial_var_image k ι S₁ i * kaehler_differential_derivation k ι S₁ i f₁),
+          Ideal.mul_mem_left _ _ tensor_lsmul_kahler, by ring⟩
+    · have v_le_bound_expr : φ (kaehler_differential_derivation k ι S j f)
+          ∈ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ e}
+              * deriv_closure_of_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ := by
+        by_cases h_j_not_mem_t : j ∈ T
+        · by_cases hjs : j = s
+          · rw [hjs]
+            have h1 := derivation_power_factor_at_s k ι S S₁ φ T s opaque_X_property_from_group_data hs hout h_mul_le_10 hnzd f f₁ e hfe
+            have commutator_in_r : mv_polynomial_var_image k ι S₁ s * kaehler_differential_derivation k ι S₁ s f₁ + ((e + 1 : ℕ) : S₁) * f₁
+                - ∑ l ∈ T.erase s, mv_polynomial_var_image k ι S₁ l * kaehler_differential_derivation k ι S₁ l f₁
+                ∈ deriv_closure_of_ideal k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ := by
+              refine Ideal.sub_mem _ (Ideal.add_mem _ ?_ ?_) ?_
+              · exact Ideal.mul_mem_left _ _ (hpd s his.symm)
+              · exact Ideal.mul_mem_left _ _
+                  (deriv_closure_contains_J k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) J₁ hf₁)
+              · refine Ideal.sum_mem _ ?_
+                intro l _
+                by_cases hli : l = i
+                · rw [hli]; exact tensor_lsmul_kahler
+                · exact Ideal.mul_mem_left _ _ (hpd l hli)
+            rw [h1]
+            exact Ideal.mem_span_singleton_mul.mpr ⟨_, commutator_in_r, rfl⟩
+          · have h1 :=
+              derivation_power_factor_in_T k ι S S₁ φ T s opaque_X_property_from_group_data hs hout hnzd j h_j_not_mem_t hjs f f₁ e hfe
+            rw [h1]
+            exact Ideal.mem_span_singleton_mul.mpr ⟨_, hpd j hji, rfl⟩
+        · have h1 :=
+            derivation_power_factor_outside_T k ι S S₁ φ T s opaque_X_property_from_group_data hs hout h_mul_le_10 j h_j_not_mem_t f f₁ e hfe
+          rw [h1]
+          exact Ideal.mem_span_singleton_mul.mpr
+            ⟨mv_polynomial_var_image k ι S₁ s * kaehler_differential_derivation k ι S₁ j f₁,
+              Ideal.mul_mem_left _ _ (hpd j hji), by ring⟩
+      exact Ideal.mul_mem_left _ _ v_le_bound_expr
+
+theorem colon_ideal_map_bound_iterated [Fintype ι]
+    (opaque_X_property_from_group_data : ∀ i ∈ T, i ≠ s → φ (mv_polynomial_var_image k ι S i) = mv_polynomial_var_image k ι S₁ i * mv_polynomial_var_image k ι S₁ s)
+    (hs : φ (mv_polynomial_var_image k ι S s) = mv_polynomial_var_image k ι S₁ s)
+    (hout : ∀ i ∉ T, φ (mv_polynomial_var_image k ι S i) = mv_polynomial_var_image k ι S₁ i)
+    (h_mul_le_10 : s ∈ T) (hnzd : mv_polynomial_var_image k ι S₁ s ∈ nonZeroDivisors S₁)
+    (i : ι) (h_mem_subring : i ∈ T) (his : i ≠ s)
+    (J : Ideal S) (J₁ : Ideal S₁) (m : ℕ)
+    (left_kernel_of_one_minus_eps : Ideal.map φ J ≤ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ m} * J₁)
+    (j : ℕ) (hj : j ≤ m) :
+    Ideal.map φ (colon_iterate k (Ideal.span {mv_polynomial_var_image k ι S i}) j J)
+      ≤ Ideal.span {mv_polynomial_var_image k ι S₁ s ^ (m - j)}
+          * colon_iterate k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) j J₁ := by
+  revert hj
+  induction j with
+  | zero =>
+      intro _
+      rw [colon_iterate_zero, colon_iterate_zero, Nat.sub_zero]
+      exact left_kernel_of_one_minus_eps
+  | succ j ih =>
+      intro hj
+      have h1 := ih (Nat.le_of_succ_le hj)
+      have h2 := colon_ideal_map_bound_one_step k ι S S₁ φ T s opaque_X_property_from_group_data hs hout h_mul_le_10 hnzd i h_mem_subring his
+        (colon_iterate k (Ideal.span {mv_polynomial_var_image k ι S i}) j J)
+        (colon_iterate k (Ideal.span {mv_polynomial_var_image k ι S₁ i}) j J₁) (m - j) (by omega) h1
+      rw [colon_iterate_succ, colon_iterate_succ]
+      have hsub : m - j - 1 = m - (j + 1) := by omega
+      rwa [hsub] at h2
+
+end integral_closure_kahler_differential
+end ideal_sheaf_smooth_resolution

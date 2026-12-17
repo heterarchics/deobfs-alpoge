@@ -1,0 +1,5 @@
+import Proofs.theta_abelian_heights_2
+import Proofs.rational_matrix_involution
+set_option autoImplicit false
+
+theorem theta_abelian_variety_heights.P.inv_2 : theta_abelian_variety_heights.main_invariance_theorem := theta_abelian_variety_heights.P.weighted_homogeneous_det_transform_bounded.index_type_constructor

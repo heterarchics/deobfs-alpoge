@@ -1,0 +1,69 @@
+module
+public import Proofs.complex_automorphism_extension_2
+public import Proofs.valuation_data_lift
+public import Proofs.valuation_witnessed_independence
+public import Proofs.derivation_extension_kernel
+public import Proofs.matroid_independence_transfer
+public import Proofs.valuation_approximation_galois
+public import Proofs.valuation_poly_derivative
+public import Proofs.bounded_automorphism_galois
+public import Proofs.valuation_polynomial_descent
+public import Proofs.valuation_algebraic_independence_2
+public import Proofs.valuation_extension_implication
+public import Proofs.valuation_chain_implication
+public import Proofs.determinant_valuation_bounds_2
+public import Proofs.tensor_lift_injective
+public import Proofs.composition_valuation_main
+public import Proofs.algebraic_adjoin_transfer_2
+public import Proofs.trace_dual_basis_discriminant
+public import Proofs.integral_coefficients
+public import Proofs.hermitian_ring_endomorphism
+public import Proofs.polynomial_root_bounds_2
+public import Proofs.alg_closure_countability
+public import Proofs.homogeneous_poly_evaluation
+public import Proofs.algebraic_independence_extension
+public import Proofs.weight_derivative_bounds
+public import Proofs.schmidt_subspace_valuation
+public import Proofs.valuation_derivation_conjecture
+public import Proofs.exterior_power_valuation
+public import Proofs.exterior_integral_closure
+public import Proofs.kahler_finite_rank
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.field_jacobian_criterion_main
+
+theorem seq_elem : birational_geometry_bundle_valuation_extension_main_theorems where
+  automorphism_count_bound_property_instance := subfield_is_closed_under_automorphisms_valuation_extension_main_theorems_3
+  valuation_extends_to_complex_2 := valuation_existence_implies_main
+  birational_implies_valuation := main_implication_valuation_extension_main_theorems
+  aux_monotonicity := derivation_extension_property_holds
+  exchange := algebraic_independence_transfer_main_valuation_extension_main_theorems
+  decomposition := galois_invariant_approximation_main
+  inertia := valuation_implies_opaque_property
+  galois_stabilizer_subgroup := galois_valuation_subfield_implication
+  birational_implication := valuation_implication_chain_valuation_extension_main_theorems
+  implies_comap_generator := main_implication_chain_valuation_extension_main_theorems_3
+  birational_implication_2 := main_implication_chain_valuation_extension_main_theorems_2
+  h_jacobian_criterion := valuation_chain_implication_valuation_extension_main_theorems
+  dual_uniqueness_and_galois_instance := dual_dual_space_heights
+  option_elim_rational := combined_properties_imply_algebra_homomorphism_extension
+  invariant := main_theorem_composition_valuation_extension_main_theorems
+  derivation_sign_prop := public_main_theorem_implication_chain
+  disc_factor_exists := discriminant_factorization_proved
+  disc_factorization_impl := conjecture_a_implies_conjecture_b
+  hermitian_form_matrix := hermitian_form_structure_as_theorem
+  galois_fixed_point := valuation_independence_implies_galois_fixed_point
+  main_implication_27 := subfield_automorphism_closure_implication
+  ratio_field_dependence_2 := ratio_field_dependence_assertion
+  numerator_witt_in_away := implication_chain_valuation_extension_main_theorems
+  derivation_bound_2 := derivation_bound_on_ratios_holds
+  tangent := main_theorem_implication_valuation_extension_main_theorems
+  reduce_to_single_pivot := main_conjecture_tower_height_bound
+  auxiliary_nat_function_t_def := three_hypotheses_imply_opaque_conclusion
+  constant_log_degree_bound := combined_properties_imply_height_bound
+  birational_chain := main_implication_chain_result_valuation_extension_main_theorems
+
+theorem polynomial_growth_condition_for_all_k (k : verification_structure_A) : polynomial_growth_condition_valuation_extension_main_theorems := seq_elem.of_target k
+
+end bounded_height_framework_2.gaussian_theta_transformations.field_jacobian_criterion_main

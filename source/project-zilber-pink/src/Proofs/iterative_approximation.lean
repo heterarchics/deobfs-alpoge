@@ -1,0 +1,63 @@
+import Proofs.lattice_frame_cone
+import Proofs.bounded_field_degree_2
+import Proofs.frobenius_lift_compatibility
+import Proofs.galois_module_integrality
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option linter.all false
+variable [fast_growing_bounds_algebraic.bounded_field_degree_framework.sc_extended_class]
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.transfer_data_structure_lie_adjugation_intertwining
+open Matrix almost_complex_lattice_automorphic.filtration_structure_module_map_teichmuller_2 Filter Topology
+open frobenius_lift_framework (rule_entry OpSubgroupStructure Eqv map_int_to_rat complex_structure_matrix integrated trace_JAJA)
+section
+variable {D : data_bundle_almost_complex_lattice_automorphic} (s : approx_condition_A)
+end
+variable {D : data_bundle_almost_complex_lattice_automorphic} {C : D.galois_descent_data_approximation_admissibility} {p : ℕ}
+def main_theorem_statement_field_extension_approximation_3 : Prop := function_space_approximation_property → finite_basis_and_unique_decomposition → surjectivity_property
+def base_case_power_series_existence : Prop := local_condition_lift (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 2)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {p} e _ => ∀ (R : Type) [CommRing R] (a : matrix_inverse_data e.s.N e.s.m R) (x : R →+* e.w.V) (Z : vec_2 e.s.N e.w.V),
+  a.base_change_data p e.H e.μ ⊤ → ad e.H.L _ Z ^ 3 = 0 → ∃ ψ : R →+* PowerSeries e.w.V, PowerSeries.constantCoeff.comp ψ = x ∧
+    (∀ c, (∀ i, a.d i c = 0) → ψ c = .C (x c)) ∧ sub_equiv_inductive e.toapprox_condition_A a.t a.A ψ ((p : e.w.V) • Z) ∧
+    ∀ ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V, ∃ Y, weight_decomposition_data e.H a (Ideal.span {(p : e.w.V)}) x (ev.toRingHom.comp ψ) Y ∧
+      strict_weight_vanishing e.H e.μ (Y * ex e.H ((ev .X * p) • Z))
+variable [Fact p.Prime] {e : p_adic_data_structure D C p}
+def solution_uniqueness_and_transfer : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 15)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {D _ p _} e _ => (∀ P : triplet_structure e, P.base_change_data → ∃ k y E, ∀ M, lie_algebra_data M k P y E) ∧
+  (∀ M k (P : triplet_structure e) y E, OpSubgroupStructure p M → lie_algebra_data M k P y E →
+    (∀ y' E', lie_algebra_data M k P y' E' ↔ ∃ γ ∈ D.tag_of M, y' = multiplicative_action_instance γ y ∧ E' * matrix_degree_bounded.le_pow_base_bound (int_vec_to_rat γ) = E) ∧
+    (∀ Q, approximable_by_witness P Q → Q.base_change_data → ∃ y' E', lie_algebra_data M k Q y' E') ∧ ∀ j Q k' y' E', projector_pair_structure (p ^ j) P Q → lie_algebra_data M k' Q y' E' →
+      ∃ α ∈ lattice_reindexing_linear_maps D j M (k' * k⁻¹), y' = matrix_degree_bounded.transpose_2 α y ∧ E' * matrix_degree_bounded.le_pow_base_bound α = E) ∧
+  ∀ (P : triplet_structure e) h, morphism_data_spectral_diophantine_framework P h → (∀ M k y E, lie_algebra_data M k P y E → analytic_path_structure e.toapprox_condition_A (h⁻¹ * E) 0 y) ∧ ∀ Z, theta_function_properties_trace_identities_and_valuation_bounds e 1 Z →
+    (∃ Q, transcendence_setup_transcendence_approximation_main P h Z Q) ∧ ∀ Q, transcendence_setup_transcendence_approximation_main P h Z Q → morphism_data_spectral_diophantine_framework Q (h * ex e.H Z) ∧ ∀ Q', transcendence_setup_transcendence_approximation_main P h Z Q' → filtration_structure_module_map_teichmuller_2.Eq Q Q'
+def multivariate_power_series_bound : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 15)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {_ C p _} e _ => ∀ M k (P : triplet_structure e) c h (σ : Type) [Finite σ] (F : c.R →+* MvPowerSeries σ e.w.V), OpSubgroupStructure p M →
+  shift_le_x P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrix_degree_bounded.total_variable_type c i f₀ → ∀ κ f, complex_structure_matrix C e.v M κ f →
+    ∃ G : MvPowerSeries σ e.w.V, ∀ (ev : MvPowerSeries σ e.w.V →ₐ[e.w.V] e.w.V) Q h' y E, approximable_by_witness P Q →
+      shift_le_x Q c (ev.toRingHom.comp F) h' → lie_algebra_data M k Q y E → matrix_degree_bounded.matrix_inverse_data e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
+def univariate_power_series_bound : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 16)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {_ C p _} e _ => ∀ M k (P : triplet_structure e) h y E Z w, OpSubgroupStructure p M → morphism_data_spectral_diophantine_framework P h → lie_algebra_data M k P y E → theta_function_properties_trace_identities_and_valuation_bounds e 1 Z →
+  structure_factorization_bound e.toapprox_condition_A (h⁻¹ * E) Z w → ∃ i, matrix_degree_bounded.matrix_inverse_data e.w C i y ∧ ∀ κ f, complex_structure_matrix C e.v M κ f → ∃ S : PowerSeries e.w.V,
+    power_series_expansion_field_extension_approximation (fun z => f (w z) / C.θ 3 (w z) i ^ κ) (S.map e.w.V.subtype) ∧ ∀ (ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V) Q y' E',
+      transcendence_setup_transcendence_approximation_main P h ((ev .X).1 • Z) Q → lie_algebra_data M k Q y' E' → matrix_degree_bounded.matrix_inverse_data e.w C i y' ∧ f y' / C.θ 3 y' i ^ κ = (ev S).1
+def main_theorem_level_2 : Prop := filtration_structure_module_map_teichmuller_2.equivalence_relation_and_approximation → strong_equivalence_and_integral_property → lift_consistency_property → exponential_map_uniqueness_condition → function_space_approximation_property → function_splitting_with_polynomial_annihilator → power_series_uniqueness_field_extension_approximation → power_series_existence_with_meromorphic_condition → base_case_power_series_existence → multivariate_evaluation_existence_and_valuation_bound → solution_uniqueness_and_transfer → multivariate_power_series_bound → univariate_power_series_bound
+def iterative_approximation_property : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 15)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {_ _ p _} e _ => ∀ Λ (P : triplet_structure e) (Δ : uniformizer_structure Λ P), (morphism_data_spectral_diophantine_framework P (e.C Δ.h) → ∃ ev, Δ.is_pull_family 0 P ev (e.C Δ.h)) ∧
+  ∀ ρ U ev g, Δ.is_pull_family ρ U ev g → morphism_data_spectral_diophantine_framework U g ∧ ((p : ℝ)⁻¹ ≤ ρ → (∀ Z Q, theta_function_properties_trace_identities_and_valuation_bounds e 1 Z → transcendence_setup_transcendence_approximation_main U g Z Q → Z ∈ weight_support_set e.toapprox_condition_A Λ →
+    ∃ eval2_vanishing_specialized g', Δ.is_pull_family ρ Q eval2_vanishing_specialized g') ∧ ∀ (B : ℕ) (eval2_vanishing_specialized : _ →+* e.w.V), 0 < B → (∀ x, eval2_vanishing_specialized (.C x) = e.ι x) →
+      (∀ i, e.v.ν (eval2_vanishing_specialized (.X i) - ev (.X i)).1 ≤ (p : ℝ)⁻¹ ^ B) → ∃ Z Q g', main_arithmetic_geometry_results e.H e.μ Λ Z ∧ theta_function_properties_trace_identities_and_valuation_bounds e B Z ∧ transcendence_setup_transcendence_approximation_main U g Z Q ∧ Δ.is_pull_family ρ Q eval2_vanishing_specialized g')
+def approximation_error_bound_field_extension_approximation : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 17)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {D C p _} e _ => ∀ M k Λ (P : triplet_structure e) (Δ : uniformizer_structure Λ P) ρ U ev g y E U' eval2_vanishing_specialized g' y' E', OpSubgroupStructure p M → (p : ℝ)⁻¹ ≤ ρ →
+  Δ.is_pull_family ρ U ev g → lie_algebra_data M k U y E → Δ.is_pull_family ρ U' eval2_vanishing_specialized g' → lie_algebra_data M k U' y' E' →
+  (∀ S, transfer_structure_congruence.compatible_subring_structure D M S → isomorphism_data_affine_map_intertwining e.toapprox_condition_A Λ (g⁻¹ * E) S → isomorphism_data_affine_map_intertwining e.toapprox_condition_A Λ (g'⁻¹ * E') S) ∧ ∀ κ f, complex_structure_matrix C e.v M κ f →
+    (∀ m, integrated D f y m → weight_function_sieve_bilinear_intersection_axioms C e.v κ f y' ≤ ρ ^ m) ∧ ∀ (A : ℝ) (B : ℕ), 0 < B → (∀ Z Q x F, main_arithmetic_geometry_results e.H e.μ Λ Z → theta_function_properties_trace_identities_and_valuation_bounds e B Z →
+      transcendence_setup_transcendence_approximation_main U g Z Q → lie_algebra_data M k Q x F → weight_function_sieve_bilinear_intersection_axioms C e.v κ f x ≤ p ^ (-A)) → weight_function_sieve_bilinear_intersection_axioms C e.v κ f y' ≤ ρ ^ (A / B)
+def main_theorem_level_3 : Prop := filtration_structure_module_map_teichmuller_2.equivalence_relation_and_approximation → exponential_map_uniqueness_condition → function_space_approximation_property → multivariate_evaluation_existence_and_valuation_bound → solution_uniqueness_and_transfer → multivariate_power_series_bound → univariate_power_series_bound → iterative_approximation_property → approximation_error_bound_field_extension_approximation
+def galois_compatibility_of_solutions : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 17)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {D _ p _} e _ => ∀ M k k' (U U' Q Q' : triplet_structure e) h h' y E y' E' d α Z x F x' F', OpSubgroupStructure p M → morphism_data_spectral_diophantine_framework U h → morphism_data_spectral_diophantine_framework U' h' →
+  lie_algebra_data M k U y E → lie_algebra_data M k' U' y' E' → matrix_degree_bounded.multiplier_structure D D d α → y' = matrix_degree_bounded.transpose_2 α y → E' * matrix_degree_bounded.le_pow_base_bound α = E → theta_function_properties_trace_identities_and_valuation_bounds e 2 Z → theta_function_properties_trace_identities_and_valuation_bounds e 2 ((h'⁻¹ * h) *ᵥ Z) →
+  transcendence_setup_transcendence_approximation_main U h Z Q → transcendence_setup_transcendence_approximation_main U' h' ((h'⁻¹ * h) *ᵥ Z) Q' → lie_algebra_data M k Q x F → lie_algebra_data M k' Q' x' F' →
+    ∃ γ ∈ D.tag_of M, ∃ γ' ∈ D.tag_of M, x' = multiplicative_action_instance γ' (matrix_degree_bounded.transpose_2 α (multiplicative_action_instance γ x))
+def main_theorem_level_4 : Prop := exponential_map_uniqueness_condition → function_space_approximation_property → multivariate_evaluation_existence_and_valuation_bound → solution_uniqueness_and_transfer → univariate_power_series_bound → galois_compatibility_of_solutions
+def higher_order_error_estimate : Prop := tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 18)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun {D C p _} e c => ∀ M k k' Λ (P P' : triplet_structure e) (Δ : uniformizer_structure Λ P) (Δ' : uniformizer_structure Λ P') (r j a : ℕ) A U U' A' h_dense hv_snd dioph_approx_bound
+  h_pull_family_cond g₁ g₂ g₃ g₄ y E y' E', OpSubgroupStructure p M → 0 < r → height_bound_condition_valuation_equivalence_asymptotics C e.v j a → Δ.is_pull_family (p ^ (-1 / r : ℝ)) A h_dense g₁ → Δ.is_pull_family (p ^ (-1 / r : ℝ)) U hv_snd g₂ →
+  Δ'.is_pull_family (p ^ (-1 / r : ℝ)) U' dioph_approx_bound g₃ → Δ'.is_pull_family (p ^ (-1 / r : ℝ)) A' h_pull_family_cond g₄ → projector_pair_structure (p ^ j) U' U →
+  (∀ i i', e.v.ν ((g₂⁻¹ * g₃) i i') ≤ p ^ j) → lie_algebra_data M k A y E → lie_algebra_data M k' A' y' E' → ∀ κ f m, complex_structure_matrix C e.v M κ f → integrated D f y m →
+    ∃ β ∈ lattice_reindexing_linear_maps D j M (k * k'⁻¹), weight_function_sieve_bilinear_intersection_axioms C e.v κ f (matrix_degree_bounded.transpose_2 β y') ≤ p ^ (((a + 1) * κ : ℝ) - m / (r ^ 2 * p ^ (c * (j + 1))))
+def main_theorem_level_5 : Prop := filtration_structure_module_map_teichmuller_2.equivalence_relation_and_approximation → exponential_map_uniqueness_condition → direct_sum_construction → solution_uniqueness_and_transfer → iterative_approximation_property → approximation_error_bound_field_extension_approximation → galois_compatibility_of_solutions → higher_order_error_estimate
+def main_theorem_level_6 : Prop := filtration_structure_module_map_teichmuller_2.equivalence_relation_and_approximation → delta_existence_property_p_adic_valuation_galois_2 → strong_equivalence_and_integral_property → exponential_map_uniqueness_condition → orbit_covered_by_translates → orbit_stability_under_group_elements → orbit_local_density_condition → direct_sum_construction → solution_uniqueness_and_transfer → iterative_approximation_property → approximation_error_bound_field_extension_approximation → higher_order_error_estimate → lifting_property_main_field_extension_approximation → deep_approximation_existence
+end almost_complex_lattice_automorphic.transfer_data_structure_lie_adjugation_intertwining

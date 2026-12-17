@@ -1,0 +1,11 @@
+import Proofs.iterate_height_bound_convergence
+import Proofs.triple_lift_iterated_bound
+
+namespace bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds
+open bounded_height_framework.V.algebraic_independence_bounding
+
+theorem module_main : iterate3_reaches_main_bounding_property := by
+  intro G hG hc G' h
+  exact bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.valuation_algebraic_properties_and_monotonicity.triple_lift_gate_property_proof G G' ⟨hG, h⟩ hc
+
+end bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds

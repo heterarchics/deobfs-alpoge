@@ -1,0 +1,44 @@
+module
+
+public import Proofs.lift_measure_construction
+import Proofs.modular_pair_filter_lift
+
+@[expose] public section
+
+open Filter Topology MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+open normed_smul_metric_space katet_metric_space
+variable {p : ℕ} [Fact p.Prime] {W : alg_closure_zmod_p_probabilistic_independence_bounds p} {j : ℕ} {D : dense_data_structure W} {η l : ℝ} {G : reduction_structure_residue_map_module_structure W j} [W.IsDense]
+
+theorem valuation_lift_structure.lift_factorization_property (O : valuation_lift_structure D η l G) (h : sieve_parameter_conditions p η l) (hG : good_basis_data D η l j G) {S : Set ℝ} (hS : MeasurableSet S)
+    (hA : shift_join η l ⊆ S) {x : reduction_structure_residue_map_module_structure W (j + 1)} (hx : O.Lift l.toNNReal (S.indicator fun _ => l.toNNReal) x) :
+    ∃ q, O.Lift (lattice_structure η l) (teichmuller_product η l) q ∧ ∀ E₁ E₂, proper_analytic_action_data (computable_pair_computable_function_closure_5_2 E₁ E₂) →
+      step_indicator_diff_orthogonal_pair_lattice_steps W (root_element η l) (map_fiber_function p (small_primes_finset p) (approximation_step_frobenius_approximation_convergence x (fun E => l.toNNReal • G.up (j + 1) E) E₁ E₂) (6 : ZMod p)) =
+        approximation_step_frobenius_approximation_convergence q (fun E => lattice_structure η l • G.up (j + 1) E) E₁ E₂ (6 : ZMod p) := by
+  obtain ⟨modular_pair_construction, h_pair_function, hb⟩ := modular_pair_constructions.pair_function_existence h
+  obtain ⟨g, hg⟩ := modular_pair_constructions.exists_intermediate_log_bound (j := j) h
+  have hu := modular_pair_constructions.def_X h hG hb hS hx hg
+  obtain ⟨Φ, hΦ⟩ := modular_pair_constructions.bounded_seq_has_limit h hG hb hS hA hu
+  have hq := hΦ.lift h hG hu
+  refine ⟨_, hq, fun E₁ E₂ hE => ?_⟩
+  have h_disjoint_surj_2 := modular_pair_constructions.lattice_condition_holds g zero_ne_one
+  have base := hq.lift_mobius_action h hG h_disjoint_surj_2 _ (modular_pair_constructions.transition_matrix_is_unit_modular_pair_constructions h) (6 : ZMod p)
+    ((modular_pair_constructions.cast_zmod_val_lift_eq 6).trans ((mul_one _).symm.trans (congrArg _ modular_pair_constructions.teichmuller_lift_one_modular_pair_constructions_2.symm)))
+  have fix : stabilizer_of_fixed_point (modular_pair_constructions.modular_function_lifted_from_index p j 0) (proj_onto_config_range (modular_pair_constructions.modular_function_lifted_from_index p j 0) Φ) := (projection_properties_probabilistic_independence_bounds_2 (config_range_nonempty_closed _).1 (config_range_nonempty_closed _).2 Φ).1
+  rw [hg.integral_step_zero_fn, hg.linear_form_single_is_X, (equiv_and_proj_fixed_point (modular_pair_constructions.singleton_relation 0).bool_generator fix).2, add2_comm, ← hΦ.split h hG] at base
+  obtain ⟨σ, hσ⟩ := modular_pair_constructions.exists_equiv_of_measurable h_disjoint_surj_2 hE
+  obtain rfl : loc_rename σ (lift_to_zmod_p_pow (adjugate_matrix_from_b g 0)) = E₁ := funext fun ω => congrArg Prod.fst (congrFun hσ ω)
+  obtain rfl : loc_rename σ (lift_to_zmod_p_pow (adjugate_matrix_from_b g 1)) = E₂ := funext fun ω => congrArg Prod.snd (congrFun hσ ω)
+  have move : ∀ {x : reduction_structure_residue_map_module_structure W (j + 1)} (c : ℝ≥0), Eqv x → ∀ s : OnePoint (ZMod p),
+      σ • approximation_step_frobenius_approximation_convergence x (fun E => c • G.up (j + 1) E) (lift_to_zmod_p_pow (adjugate_matrix_from_b g 0)) (lift_to_zmod_p_pow (adjugate_matrix_from_b g 1)) s =
+        approximation_step_frobenius_approximation_convergence x (fun E => c • G.up (j + 1) E) (loc_rename σ (lift_to_zmod_p_pow (adjugate_matrix_from_b g 0))) (loc_rename σ (lift_to_zmod_p_pow (adjugate_matrix_from_b g 1))) s := fun c hx s => by
+    obtain ⟨u, u', -⟩ := indep_pair_iff_probabilistic_independence_bounds_2.1 (single_row_update_preserves_independence h_disjoint_surj_2 s).1
+    rw [approximation_step_frobenius_approximation_convergence, smul_add_2, hx σ _ u, (modular_pair_constructions.equiv_smul_nonneg (modular_pair_constructions.G_up_j_plus_1_property h hG) c).eqv σ _ u']
+    cases s <;> rfl
+  rw [← move _ hq.Z_equiv.eqv, ← (hΦ.cut (hΦ.holds_operator_norm_indicator_properties h hG)).trans base,
+    flow_commutes_with_group_action_probabilistic_independence_bounds_2 σ (hu.fix.satisfies_loc_implies_periodic (modular_pair_constructions.pair_relation_modular_pair_constructions zero_ne_one).bool_generator.1), one_point_group_action_compat]
+  simp only [move _ hx.Z_equiv.eqv]
+
+end entropy_decomposition_determinant.probabilistic_independence_bounds

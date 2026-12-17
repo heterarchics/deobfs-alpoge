@@ -1,0 +1,176 @@
+module
+public import Proofs.field_sieve_approximation_5
+public import Proofs.reduction_map_monotonicity
+public import Proofs.reduction_map_commutes
+public import Proofs.reduction_map_congruence
+public import Proofs.weighted_prime_exception_bound
+public import Proofs.entropy_distance_bounds
+public import Proofs.renaming_group_projection
+import Proofs.lattice_step_functions
+import Proofs.step_function_lipschitz_2
+
+@[expose] public section
+
+noncomputable section
+open MeasureTheory
+open scoped BigOperators NumberField NNReal
+namespace additive_combinatorics_sieve.Field.field_galois_approximation
+open entropy_decomposition_determinant entropy_decomposition_determinant.probabilistic_independence_bounds normed_smul_metric_space additive_combinatorics_sieve.Field
+
+namespace main_construction_data_additive_combinatorics_sieve
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : main_construction_data_additive_combinatorics_sieve L)
+
+theorem prime_indexed_map_coincides {P : Nat.Primes} (hP : P ∈ w.multiplicative_submultiplicative) (y : w.W.M.F) : w.residual_map P y = w.field_map (w.prime_index_pair P hP) y := by
+  simp [residual_map, prime_index_pair, hP]
+
+theorem projection_is_contraction_field_sieve_construction_3 (P : Nat.Primes) (y z : w.W.M.F) : dist (w.residual_map P y) (w.residual_map P z) ≤ dist y z := by
+  by_cases hP : P ∈ w.multiplicative_submultiplicative
+  · simp only [residual_map, dif_pos hP]
+    exact masking_structure.restriction_is_contraction _ _ y z
+  · simp only [residual_map, dif_neg hP, dist_self]
+    exact dist_nonneg
+
+theorem operator_homogeneity (P : Nat.Primes) (t : ℝ≥0) (y : w.W.M.F) : w.residual_map P (t • y) = t • w.residual_map P y := by
+  by_cases hP : P ∈ w.multiplicative_submultiplicative
+  · simp only [residual_map, dif_pos hP, masking_structure.field_map]
+    exact reduction_data_field_valuation_galois.commutes_with_smul _ t y
+  · simp only [residual_map, dif_neg hP]
+    simp
+
+theorem norm_eq_on_zero_vector (P : Nat.Primes) (y : w.W.M.F) : w.residual_map P y.is_rat_of = (w.residual_map P y).is_rat_of := by
+  by_cases hP : P ∈ w.multiplicative_submultiplicative
+  · simp only [residual_map, dif_pos hP, masking_structure.field_map]
+    exact reduction_data_field_valuation_galois.lift_proj_commutes _ y
+  · simp only [residual_map, dif_neg hP]
+    exact step_function_structure_entropy_decomposition_determinant.norm_zero_orthogonal_pair_lattice_steps.symm
+
+theorem projection_preserves_zero (P : Nat.Primes) : w.residual_map P 0 = 0 := by
+  by_cases hP : P ∈ w.multiplicative_submultiplicative
+  · simp only [residual_map, dif_pos hP, masking_structure.field_map]
+    have h0 := reduction_data_field_valuation_galois.commutes_with_smul (w.res ⟨⟨P, w.ι P hP⟩, w.good_func_indep P hP⟩) 0 (0 : w.W.M.F)
+    simpa only [normed_smul_metric_space.zero_smul_eq_zero_normed_cone_structure_3] using h0
+  · simp only [residual_map, dif_neg hP]
+
+section h_section_8
+variable {P : Nat.Primes} (hP : P ∈ w.multiplicative_submultiplicative)
+include hP
+
+theorem projection_is_module_homogeneous (g : equiv_relabeling_as_monodromy_matrix) (y : w.W.M.F) : w.residual_map P (g • y) = g • w.residual_map P y := by
+  rw [admissible_structure_entropy_decomposition_determinant.smul_eq_smul_def, admissible_structure_entropy_decomposition_determinant.smul_eq_smul_def, w.prime_indexed_map_coincides hP, w.prime_indexed_map_coincides hP]
+  exact masking_structure.restriction_commutes_with_map _ _ g y
+
+theorem projection_commutes_with_group_action (g : exists_renaming_subgroup pair_index_type_entropy_decomposition_determinant) (y : w.W.M.F) : w.residual_map P (w.W.cyclic_permutation g y) = (w.A.res P).cyclic_permutation g (w.residual_map P y) := by
+  rw [w.prime_indexed_map_coincides hP, w.prime_indexed_map_coincides hP]
+  exact masking_structure.restriction_commutes_with_map _ _ g y
+
+theorem projection_preserves_norm_and_component (y : w.W.M.F) : (w.residual_map P y).step_mean = y.step_mean ∧ norm_from_origin (w.residual_map P y) = norm_from_origin y := by
+  rw [w.prime_indexed_map_coincides hP]
+  exact masking_structure.restriction_preserves_invariants _ _ y
+
+theorem projection_preserves_integrality {y : w.W.M.F} {R : ℕ} (h : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R) : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations (w.residual_map P y) R := by
+  rw [w.prime_indexed_map_coincides hP]
+  exact reduction_data_field_valuation_galois.preserves_congruence _ h
+
+theorem projection_commutes_with_F_embedding (x : path_x pair_index_type_entropy_decomposition_determinant) (hx : x.is_admissible_path_admissible_path_inner_product) : w.residual_map P (w.W.F x) = (w.A.res P).F x := by
+  rw [w.prime_indexed_map_coincides hP]
+  exact masking_structure.res_map_compatibility _ _ x hx
+
+theorem projection_commutes_with_limit {Γ : Type} {Z : product_finite_type → Γ} (h : Loc Z) : w.residual_map P (kernel_quotient_path_construction w.W Z) = kernel_quotient_path_construction (w.A.res P) Z := by
+  exact w.projection_commutes_with_F_embedding hP _ (probabilistic_independence_bounds.kernel_quotient_valid h)
+
+theorem eval_sum_eq_sum_res (I : Finset pair_index_type_entropy_decomposition_determinant) : w.residual_map P (indexed_module_construction w.W I) = indexed_module_construction (w.A.res P) I := by
+  exact w.projection_commutes_with_F_embedding hP _ (probabilistic_independence_bounds.top_level_finset_satisfies_property I)
+
+end h_section_8
+
+theorem IsRat.g {y : w.W.M.F} {R B : ℝ} (h : w.IsRat y R B) (g : equiv_relabeling_as_monodromy_matrix) : w.IsRat (g • y) R B := by
+  rw [admissible_structure_entropy_decomposition_determinant.smul_eq_smul_def]
+  exact h.cyclic_permutation g
+
+theorem card_D_pos : 0 < Fintype.card w.D := by
+  rw [← Module.finrank_eq_card_basis w.b]
+  exact Module.finrank_pos
+
+theorem card_D_le_bound : (Fintype.card w.D : ℝ) ≤ w.supported_by_K_only := by
+  exact w.entropy_admissible.norm_le_total_norm
+
+theorem card_D_eq_finrank : Fintype.card w.D = Module.finrank ℚ L := by
+  exact (Module.finrank_eq_card_basis w.b).symm
+
+theorem card_D_at_least_one : 1 ≤ Fintype.card w.D := w.card_D_pos
+
+section ultrafilter_growth_data
+variable {ω : prime_weight_structure} {S G : ℝ} (h : w.ultrafilter_growth_data ω S G)
+include h
+
+theorem ultrafilter_growth_data.omega_is_good : additive_combinatorics_sieve.ultrafilter_growth_data ω S G := h.1
+
+theorem ultrafilter_growth_data.omega_is_valid : w.tendsto_to_zero_transverse_tendsto ω := h.2.1
+
+theorem ultrafilter_growth_data.bound_le_S : w.supported_by_K_only ≤ S := by
+  have h1 : (1 : ℝ) ≤ w.supported_by_K_only := le_trans (by norm_num) w.entropy_admissible.hundred
+  exact le_trans (le_self_pow₀ h1 (by norm_num)) h.2.2
+
+theorem ultrafilter_growth_data.card_D_le_S : (Fintype.card w.D : ℝ) ≤ S := by
+  exact le_trans w.card_D_le_bound h.bound_le_S
+
+theorem ultrafilter_growth_data.card_D_sqrt_S_le_half_S : (Fintype.card w.D : ℝ) * Real.sqrt S ≤ S / 2 := by
+  have hc := w.entropy_admissible.hundred
+  have hS : w.supported_by_K_only ^ 10 ≤ S := h.2.2
+  have z_sub_x_ne_zero : (100 : ℝ) ^ 8 ≤ w.supported_by_K_only ^ 8 := pow_le_pow_left₀ (by norm_num) hc 8
+  have h4 : 4 * w.supported_by_K_only ^ 2 ≤ S := by
+    have : w.supported_by_K_only ^ 10 = w.supported_by_K_only ^ 8 * w.supported_by_K_only ^ 2 := by ring
+    nlinarith [sq_nonneg w.supported_by_K_only]
+  have hS0 : 0 ≤ S := le_trans (by positivity) h4
+  set s := Real.sqrt S with hs
+  have hs0 : 0 ≤ s := Real.sqrt_nonneg S
+  have hss : s ^ 2 = S := Real.sq_sqrt hS0
+  have h2 : 2 * w.supported_by_K_only ≤ s := by nlinarith
+  have hd : (Fintype.card w.D : ℝ) ≤ w.supported_by_K_only := w.card_D_le_bound
+  nlinarith
+
+end ultrafilter_growth_data
+
+section parameter_size_constraints_complexity_degree_bounds
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {ω : prime_weight_structure} {S : ℝ} {n : ℕ} {q : σ → ℕ}
+
+theorem parameter_size_constraints_complexity_degree_bounds.omega_is_good (h : w.parameter_size_constraints_complexity_degree_bounds ω S n q) : additive_combinatorics_sieve.parameter_size_constraints_complexity_degree_bounds ω S n q := by
+  intro α
+  refine ⟨?_, (h α).2⟩
+  have hd : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast w.card_D_at_least_one
+  exact le_trans (le_mul_of_one_le_left (Real.log_natCast_nonneg _) hd) (h α).1
+
+end parameter_size_constraints_complexity_degree_bounds
+
+theorem counting_bound_main {ω : prime_weight_structure} (hω : w.tendsto_to_zero_transverse_tendsto ω) (f : place_type_measure_minkowski_constructions L → ℝ) (hf : ∀ q, 0 ≤ f q) {B K : ℝ}
+    (hB : ∀ T : Finset (place_type_measure_minkowski_constructions L), ∑ q ∈ T, f q * w.normalized_log_norm_field_ext_galois_submodule q ≤ B) (hK : 0 < K) :
+    ω.weight_exception_sum_bound ((Fintype.card w.D : ℝ) * B / (K * ω.Λ)) fun P => ∀ hP : P ∈ w.multiplicative_submultiplicative, f (w.prime_index_pair P hP) < K := by
+  classical
+  have moller_character_formula : (0 : ℝ) < Fintype.card w.D := by exact_mod_cast w.card_D_pos
+  let g : Nat.Primes → ℝ := fun P => if hP : P ∈ w.multiplicative_submultiplicative then f (w.prime_index_pair P hP) else 0
+  have hg : ∀ P, 0 ≤ g P := fun P => by
+    simp only [g]
+    split_ifs
+    · exact hf _
+    · exact le_rfl
+  let φ : {P // P ∈ ω.S} → place_type_measure_minkowski_constructions L := fun P => w.prime_index_pair P.1 (hω P.2)
+  have hinj : Set.InjOn φ (ω.S.attach : Set {P // P ∈ ω.S}) := by
+    intro P _ Q _ hPQ
+    exact Subtype.ext (congrArg (fun p : place_type_measure_minkowski_constructions L => p.1.P) hPQ)
+  have hsum : ∑ P ∈ ω.S, g P * Real.log P ≤ (Fintype.card w.D : ℝ) * B := by
+    calc ∑ P ∈ ω.S, g P * Real.log P = ∑ P ∈ ω.S.attach, g P.1 * Real.log P.1 :=
+          (Finset.sum_attach ω.S (fun P => g P * Real.log P)).symm
+      _ = ∑ P ∈ ω.S.attach, (Fintype.card w.D : ℝ) * (f (φ P) * w.normalized_log_norm_field_ext_galois_submodule (φ P)) := by
+          refine Finset.sum_congr rfl fun P _ => ?_
+          simp only [g, φ, dif_pos (hω P.2), Ext.normalized_log_norm_field_ext_galois_submodule, prime_index_pair]
+          field_simp
+      _ = (Fintype.card w.D : ℝ) * ∑ q ∈ ω.S.attach.image φ, f q * w.normalized_log_norm_field_ext_galois_submodule q := by
+          rw [Finset.mul_sum, Finset.sum_image hinj]
+      _ ≤ (Fintype.card w.D : ℝ) * B := mul_le_mul_of_nonneg_left (hB _) moller_character_formula.le
+  have hm := ω.from_weighted_log_bound g hg hK hsum
+  refine prime_weight_structure.weight_exception_sum_bound.mono (ω := ω) (h := hm) (hε := le_rfl) (hQ := fun P _ hlt hP => ?_)
+  simpa only [g, dif_pos hP] using hlt
+
+end main_construction_data_additive_combinatorics_sieve
+
+end additive_combinatorics_sieve.Field.field_galois_approximation

@@ -1,0 +1,70 @@
+module
+public import Proofs.bounded_solution_recurrence_bounds
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions
+open NumberField Polynomial
+
+private theorem integral_element_finite_place_bound_height_and_lattice_definitions {K : Type} [Field K] [NumberField K]
+    (v : FinitePlace K) {x : K} (hx : IsIntegral ℤ x) : v x ≤ 1 := by
+  obtain ⟨y, rfl⟩ : ∃ y : 𝓞 K, (y : K) = x := ⟨⟨x, hx⟩, rfl⟩
+  rw [← FinitePlace.mk_maximalIdeal v, FinitePlace.mk_apply]
+  exact FinitePlace.norm_le_one K _ y
+
+private theorem vector_height_bound {K : Type} [Field K] [NumberField K] {n : ℕ} (x : Fin n → K)
+    (hfin : ∀ (v : FinitePlace K) i, v (x i) ≤ 1) {B : ℝ} (hB : 1 ≤ B)
+    (hinf : ∀ (w : InfinitePlace K) i, w (x i) ≤ B) : height_with_unity_prepended x ≤ Real.log B := by
+  classical
+  unfold height_with_unity_prepended degree_weight_finsupp
+  set y : Fin (n + 1) → K := Fin.cons 1 x with hy
+  have nonlattice_tuple_shift : ∀ v : FinitePlace K, finite_place_sup_norm v y = 1 := by
+    intro v
+    unfold finite_place_sup_norm
+    apply le_antisymm
+    · apply ciSup_le
+      intro i
+      refine Fin.cases ?_ (fun i => ?_) i
+      · simp [y]
+      · simpa [y] using hfin v i
+    · have hb : BddAbove (Set.range fun i => v (y i)) := (Set.finite_range _).bddAbove
+      exact le_ciSup_of_le hb 0 (by simp [y])
+  have place_norm_bound : ∀ w : InfinitePlace K, 1 ≤ infinite_place_sup_norm_height_and_lattice_definitions w y ∧ infinite_place_sup_norm_height_and_lattice_definitions w y ≤ B := by
+    intro w
+    unfold infinite_place_sup_norm_height_and_lattice_definitions
+    constructor
+    · have hb : BddAbove (Set.range fun i => w (y i)) := (Set.finite_range _).bddAbove
+      exact le_ciSup_of_le hb 0 (by simp [y])
+    · apply ciSup_le
+      intro i
+      refine Fin.cases ?_ (fun i => ?_) i
+      · simpa [y] using hB
+      · simpa [y] using hinf w i
+  have hfp : (∏ᶠ v : FinitePlace K, finite_place_sup_norm v y) = 1 := by
+    simp only [nonlattice_tuple_shift, finprod_one]
+  have hrel : height_product_height_and_lattice_definitions y ≤ B ^ Module.finrank ℚ K := by
+    unfold height_product_height_and_lattice_definitions
+    rw [hfp, mul_one, ← InfinitePlace.sum_mult_eq, ← Finset.prod_pow_eq_pow_sum]
+    have hnn : ∀ w : InfinitePlace K, 0 ≤ infinite_place_sup_norm_height_and_lattice_definitions w y := fun w => by linarith [(place_norm_bound w).1]
+    gcongr with w hw <;>
+      first | exact (place_norm_bound w).2 | exact hnn w | (intro i _; exact pow_nonneg (hnn i) _)
+  have h_height_pos : 0 < height_product_height_and_lattice_definitions y := by
+    unfold height_product_height_and_lattice_definitions
+    rw [hfp, mul_one]
+    exact Finset.prod_pos (fun w _ => pow_pos (by linarith [(place_norm_bound w).1]) _)
+  have hd : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
+  rw [div_le_iff₀ hd]
+  calc Real.log (height_product_height_and_lattice_definitions y) ≤ Real.log (B ^ Module.finrank ℚ K) := Real.log_le_log h_height_pos hrel
+    _ = Module.finrank ℚ K * Real.log B := Real.log_pow _ _
+    _ = Real.log B * Module.finrank ℚ K := mul_comm _ _
+
+
+theorem log_bound_on_algebraic_elements_main : log_bound_on_algebraic_elements := by
+  intro K _ _ n R x hR hx
+  refine vector_height_bound x (fun v i => integral_element_finite_place_bound_height_and_lattice_definitions v (hx i).1) hR
+    (fun w i => ?_)
+  rw [← w.norm_embedding_eq]
+  exact (hx i).2 w.embedding
+
+end bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions

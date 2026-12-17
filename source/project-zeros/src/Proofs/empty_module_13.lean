@@ -1,0 +1,11 @@
+module
+
+public import Proofs.admissible_group_action
+public import Proofs.continuous_lub_selection
+public import Proofs.empty_module_16
+public import Proofs.matroid_entropy_localization
+public import Proofs.entropy_decomposition
+public import Proofs.matrix_prime_defect
+public import Proofs.entropy_nonempty
+public import Proofs.entropy_step_convolution
+public import Proofs.dense_condition_existence

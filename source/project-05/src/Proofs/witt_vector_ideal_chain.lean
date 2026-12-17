@@ -1,0 +1,16 @@
+module
+public import Proofs.witt_vector_height_bound
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.height_bound_framework.polynomial_data_structure
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial bounded_height_framework.height_bound_monomial_system bounded_height_framework.height_bound_framework
+
+def valuation_set_submodule_bounds : Prop := graded_subgroup_construction → witt_vector_coefficient_valuation_bounds → puiseux_root_approximation → teichmuller_divisibility_implication → weighted_homogeneous_ideal_bound → variable_lift_power_monomial →
+  frobenius_power_monomial_lift → homogeneous_decomposition_height_bound_framework_4 → valuation_ball_decomposition
+
+def valuation_set_filtration_properties : Prop := graded_subgroup_construction → witt_vector_coefficient_valuation_bounds → puiseux_root_approximation → teichmuller_divisibility_implication → weighted_homogeneous_ideal_bound → variable_lift_power_monomial →
+  frobenius_power_monomial_lift → homogeneous_decomposition_height_bound_framework_4 → main_submodule_inclusion
+
+end bounded_height_framework.height_bound_framework.polynomial_data_structure

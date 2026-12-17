@@ -1,0 +1,11 @@
+import Proofs.pade_approximation_prop
+import Proofs.bounded_field_degree_2
+import Proofs.tower_positive_condition_2
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option linter.all false
+variable [fast_growing_bounds_algebraic.bounded_field_degree_framework.sc_extended_class]
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.pade_approximation_main
+def topological_ring_prop : Prop := filtration_structure_module_map_teichmuller_2.tower_positive_condition (term_lkhxgh := (fast_growing_bounds_algebraic.Y.tower_10_pow_100 1)) (Sₜ := fast_growing_bounds_algebraic.Y.bound_predicate.top) fun e _ => matrix_degree_bounded.ultrafilter_limit_structure_probabilistic_independence_bounds_3 e.𝒜
+end almost_complex_lattice_automorphic.pade_approximation_main

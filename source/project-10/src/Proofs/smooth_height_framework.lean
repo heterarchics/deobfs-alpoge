@@ -1,0 +1,15 @@
+import Proofs.bounded_presentation_base
+import Proofs.measurable_cell_operations
+import Proofs.transference_equidistribution
+import Proofs.sieve_tower_weighted_sums
+import Proofs.lattice_element_properties
+import Proofs.good_element_properties
+import Proofs.sum_approximation_bounds
+
+namespace bounded_height_framework
+
+theorem existence_of_smoothness_bounded_height_framework_2 : existence_of_smoothness_bounded_height_framework_3 :=
+  G.main_result_18 (G.transference_result_equidistribution_lower_bound G.transference_principle_main) (G.unconditional_x _)
+    (G.property_holds_transference_main _) (G.holds_transference_main_3 _) (B.holds_sum_approximation_bounds _)
+
+end bounded_height_framework

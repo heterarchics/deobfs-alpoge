@@ -1,0 +1,68 @@
+import Proofs.diophantine_approximation_estimates
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.E.main_result_estimates
+open entropy_decomposition_determinant entropy_decomposition_determinant.probabilistic_independence_bounds normed_smul_metric_space
+open entropy_decomposition_determinant.probabilistic_independence_bounds.symmetry_extension (pair_index_to_nat)
+
+namespace linear_map_distance_bound
+
+section Field
+variable {K : Type} [Field K] [Infinite K] {M : finite_strict_complete_distance.{0} K} (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
+
+theorem eq_z0_plus_z1 {k : ℕ} {c : Fin (k + 2) → ℤ} (hc : Function.Injective fun i => (c i : K))
+    (z : Fin (k + 2) → M.F) (hz : ∀ v : Fin (k + 2), 2 ≤ (v : ℕ) → z v = 0) (s : ℤ) :
+    morphism_evaluation_at_points p c z s = z 0 ⊞₂ z 1 := by
+  classical
+  have approximation_step_frobenius_approximation_convergence : ∀ i, (if h : ∃ j, ((c j : K) : OnePoint K) = ((c i : K) : OnePoint K) then z h.choose else 0) =
+      z i := fun i => by
+    have h : ∃ j, ((c j : K) : OnePoint K) = ((c i : K) : OnePoint K) := ⟨i, rfl⟩
+    simp only [dite_eq_left h]
+    rw [hc (OnePoint.coe_injective h.choose_spec)]
+  have ne : ((c 0 : K) : OnePoint K) ≠ ((c 1 : K) : OnePoint K) := fun e => by
+    have := hc (OnePoint.coe_injective e)
+    simp at this
+  unfold morphism_evaluation_at_points
+  rw [extend_finset_zero (N := {((c 0 : K) : OnePoint K), ((c 1 : K) : OnePoint K)}) p]
+  · refine Eq.trans ?_ (congrArg₂ (· ⊞₂ ·) (approximation_step_frobenius_approximation_convergence 0) (approximation_step_frobenius_approximation_convergence 1))
+    convert agg_pair_eq_binary_op p _ _ ne
+  · intro v fatou_component
+    rcases Finset.mem_insert.1 fatou_component with rfl | fatou_component
+    · exact Finset.mem_image.2 ⟨0, Finset.mem_univ _, rfl⟩
+    · rw [Finset.mem_singleton.1 fatou_component]
+      exact Finset.mem_image.2 ⟨1, Finset.mem_univ _, rfl⟩
+  · intro v fatou_component hn
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 fatou_component
+    rw [approximation_step_frobenius_approximation_convergence]
+    refine hz i ?_
+    by_contra hi
+    have : i = 0 ∨ i = 1 := by
+      simp only [Fin.ext_iff, Fin.val_zero, Fin.val_one]
+      omega
+    rcases this with rfl | rfl <;> simp at hn
+end Field
+
+end linear_map_distance_bound
+
+open linear_map_distance_bound in
+theorem linear_map_distance_bound_holds : linear_map_distance_bound := by
+  intro p _ _ V k z r σ hk hz
+  have hc := symmetry_extension.pair_index_injective (AlgebraicClosure (ZMod p)) p hk
+  let z' : Fin (k + 2) → V.M.F := fun v => if 2 ≤ (v : ℕ) then 0 else z v
+  have two : morphism_evaluation_at_points p (pair_index_to_nat _) z' σ = z 0 ⊞₂ z 1 := by
+    rw [eq_z0_plus_z1 p hc z' (fun v fatou_component => ite_eq_left_iff.2 fun h => absurd fatou_component h) σ]
+    simp [z']
+  rw [← two]
+  refine (eval_lipschitz_in_z_probabilistic_independence_bounds p hc z z' σ).trans ?_
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
+  have tail_span : ∀ i : Fin k, dist (z i.succ.succ) (z' i.succ.succ) ≤ r := fun i => by
+    simp only [z', Fin.val_succ, le_add_iff_nonneg_left, zero_le, ite_true]
+    exact hz _ (by simp)
+  have sum := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => tail_span i
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at sum
+  simp only [z', Fin.val_zero, Fin.val_succ]
+  simp only [show ¬ 2 ≤ 0 from by omega, show ¬ 2 ≤ 0 + 1 from by omega, ite_false, dist_self, zero_add]
+  exact sum
+
+end bounded_height_framework.E.main_result_estimates

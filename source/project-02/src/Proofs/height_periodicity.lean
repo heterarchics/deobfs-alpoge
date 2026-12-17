@@ -1,0 +1,55 @@
+import Proofs.bivariate_transcendental_eval
+import Proofs.height_bound_subalgebra
+import Proofs.hahn_series_derivative_3
+import Proofs.flat_morphism_generic_point
+import Proofs.admissible_curve_pullback
+import Proofs.pushout_adjoin_preservation
+import Proofs.hahn_series_order
+import Proofs.transcendental_integral_cover
+import Proofs.derivation_valuation
+import Proofs.valuation_subring_comap
+import Proofs.tsum_change_of_vars
+import Proofs.stalk_generic_point
+import Proofs.lindelof_counting_function
+import Proofs.laurent_order_valuation
+import Proofs.valuation_derivative_span
+import Proofs.basis_derivation_biject
+import Proofs.spec_residue_degree
+import Proofs.laurent_series_order_deriv
+import Proofs.power_series_order
+import Proofs.transcendental_locus
+import Proofs.valuation_pair_specialization
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+
+theorem instance_field_extension_valuation_5 : large_prop_bundle where
+  order_weight_prop_2 := order_main_result
+  alg_indep_implies_param := main_result_107
+  h_indep_implies_scaling := change_of_variables_measurable
+  alg_ind_implies_lindel := prop_a_implies_e_unconditional
+  graded_module_exists := algebraic_independence_implies_derivation_module_bijectivity
+  prop_chain_to_m_2 := main_theorem_9
+  prop_a_implies_c_g_h_2 := prop_a_implies_c_g_h_result
+  prop_a_f_g_i_2 := valuation_subring_comap_surjective
+  prop_a_f_j_2 := derivation_extension_valuation_subring
+  prop_a_f_g_j_k_2 := opaque_prop_chain_step
+  prop_bundle := valuation_subring_derivative_span
+  field_prop_a_implies := opaque_placeholder_theorem
+  h_adjoin_valuation := pushout_adjoin_membership_2
+  alg_indep_valuation_order := hahn_series_order_and_maps
+  alg_indep_lift := flat_morphism_generic_point_stalk
+  pair_cardinality_inj := main_zariski_theorem
+  alg_indep_to_periodicity := top_level_main_implication
+  base_change_compat_3 := admissible_curve_pullback_valuation
+  alg_indep_order_char := prop_chain_b_final_result
+  alg_indep_chain := instance_field_extension_valuation_6
+
+theorem small_prop_bundle_holds : small_prop_bundle := instance_field_extension_valuation_5.top (conjunction_of_all_conditions_bundle.opaque_instance_construction (seq_elem.before basic_structure_holds))
+
+theorem transcendental_periodicity_condition_holds : transcendental_periodicity_condition := small_prop_bundle_holds.transcendental_periodicity_condition_holds
+
+theorem base_change_compatibility_condition_holds : base_change_compatibility_condition := small_prop_bundle_holds.base_change_compatibility_condition_holds
+
+theorem height_equality_condition_holds : height_equality_condition := small_prop_bundle_holds.height_equality_condition_holds
+
+end bounded_height_framework.smooth_proper_integral_curve

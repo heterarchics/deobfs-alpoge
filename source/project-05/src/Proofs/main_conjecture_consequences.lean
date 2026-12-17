@@ -1,0 +1,214 @@
+module
+public import Proofs.radical_unique_factorization
+public import Proofs.radical_submultiplicative
+public import Proofs.perfect_power_bound
+public import Proofs.radical_prime_bound
+public import Proofs.abc_inequality_monotone
+public import Proofs.egyptian_fraction_bounds_2
+public import Proofs.polynomial_degree_reduction
+public import Proofs.factorial_power_bound
+public import Proofs.fibonacci_cassini_identity
+public import Proofs.wireless_conjecture_holds
+public import Proofs.bernoulli_divisor_bound
+public import Proofs.radical_bound_coprime_triple
+public import Proofs.gcd_power_bounds
+public import Proofs.gcd_divisibility_root_bound
+public import Proofs.consecutive_value_bound
+public import Proofs.factorial_plus_one_square
+public import Proofs.abc_epsilon_conclusion
+public import Proofs.squarefree_radical_bounds
+public import Proofs.radical_triple_inequality
+public import Proofs.padic_valuation_bounds
+public import Proofs.factorial_valuation_bound
+public import Proofs.fibonacci_square_bound
+public import Proofs.geometric_series_inequalities
+public import Proofs.abc_unit_bound_conclusion
+public import Proofs.radical_prime_factors
+public import Proofs.smooth_sum_abc_bound
+public import Proofs.radical_prime_power_bound
+public import Proofs.radical_eq_main_result
+public import Proofs.baker_type_inequality
+public import Proofs.abc_reciprocal_bound
+public import Proofs.valuation_height_bounds_8
+public import Proofs.abc_exponent_bound
+public import Proofs.unit_fraction_inequality
+public import Proofs.power_gcd_lower_bound
+public import Proofs.periodic_agreement_bound
+public import Proofs.factorial_square_bound
+public import Proofs.factorial_approx_bound
+public import Proofs.primitive_divisor_bounds
+public import Proofs.zsyndrome_prime_bound
+public import Proofs.opaque_existence
+public import Proofs.epsilon_limit_lemma
+public import Proofs.diophantine_power_bound
+public import Proofs.factorial_height_bound
+public import Proofs.epsilon_limit_transcendence
+public import Proofs.bound_f_by_c_inverse
+public import Proofs.congruent_number_totient
+public import Proofs.geometric_series_power_bound
+public import Proofs.diophantine_approx_bound_3
+public import Proofs.diophantine_approximation_transfer
+public import Proofs.epsilon_implies_main_property
+public import Proofs.smooth_sum_exponential_bound
+public import Proofs.prime_power_divisor_bounds
+public import Proofs.abc_valuation_height_bounds
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem main_conjecture_implies_baker_type_inequality : abc_implies_baker_type_inequality :=
+  implies_valuation_height_bounds_5_5 radical_submultiplicative_properties_bundle alias_main_radical_bound main_result_25 uniform_existence_implies_conclusion_instance
+
+theorem main_conjecture_implies_finite_solutions_generalized_ramanujan_nagell : abc_implies_finite_generalized_ramanujan_nagell :=
+  implies_valuation_height_bounds_5_6 radical_submultiplicative_properties_bundle alias_main_radical_bound main_result_25 abc_eleventh_implies_finite_solutions
+
+theorem main_conjecture_implies_lower_bound_gaps_special_values : abc_implies_lower_bound_gaps_special_values :=
+  implies_valuation_height_bounds_5_7 radical_submultiplicative_properties_bundle alias_main_radical_bound main_result_25
+    epsilon_limit_implies_main_bound_instance
+
+theorem main_conjecture_implies_finite_solutions_generalized_fermat_cubic : abc_implies_finite_generalized_fermat_cubic :=
+  implies_valuation_height_bounds_5_8 radical_submultiplicative_properties_bundle alias_of_main_theorem_4 egyptian_fraction_bound_main alias_main_radical_bound
+    abc_conjecture_implies_generalized_linear hypothesis_bound_implies_conclusion
+
+theorem main_conjecture_implies_finite_coprime_fermat_triples : abc_implies_finite_coprime_fermat_triples_exponent_ge_3 :=
+  abc_seven_hypothesis_conclusion radical_submultiplicative_properties_bundle alias_of_main_theorem_4 egyptian_fraction_bound_main alias_main_radical_bound
+    abc_conjecture_implies_generalized_linear hypothesis_bound_implies_conclusion main_result_3
+
+theorem main_conjecture_implies_eventually_unit_product_fermat_solutions : abc_implies_eventually_unit_product_fermat_solutions :=
+  abc_five_hypothesis_conclusion radical_submultiplicative_properties_bundle alias_of_main_theorem_4 alias_main_radical_bound
+    abc_conjecture_implies_generalized_linear main_result_46
+
+theorem main_conjecture_implies_eventually_distinguishing_power : abc_implies_eventually_distinguishing_power :=
+  abc_three_hypothesis_conclusion radical_submultiplicative_properties_bundle main_result_16 existence_implies_conclusion_main
+
+theorem main_conjecture_implies_finite_polynomial_factorial_solutions : abc_implies_finite_polynomial_factorial_solutions :=
+  abc_seven_hypothesis_extended_conclusion radical_submultiplicative_properties_bundle radical_bound_by_prime_power_valuation_height_bounds_5_3 polynomial_shift_decomposition_instance factorial_perfect_power_bound_result
+    alias_main_radical_bound positive_epsilon_implies_abc_conclusion triple_hypothesis_implies_conclusion_as_main
+
+theorem abc_implies_finite_brook_mairville_solutions_valuation_height_bounds_5_3 : abc_implies_finite_brook_mairville_solutions_valuation_height_bounds_5_2 :=
+  abc_conjecture_implies_brook_mairville_finite_solutions radical_submultiplicative_properties_bundle radical_bound_by_prime_power_valuation_height_bounds_5_3 main_result_120
+    epsilon_K_existence_result
+
+theorem abc_implies_infinitely_many_non_wieferowitz_primes_valuation_height_bounds_5_3 : abc_implies_infinitely_many_non_wieferowitz_primes_valuation_height_bounds_5_2 :=
+  abc_conjecture_implies_digit_sum_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 abc_inequality_monotone_in_K wireless_conjecture_like_holds
+    unit_bound_epsilon_implies_digit_sum_bound primitive_divisor_wrapper hypothesis_and_integer_bound_implies_result
+
+theorem abc_implies_finite_consecutive_triple_special_property : abc_implies_finite_consecutive_triple_squarefree :=
+  abc_conjecture_implies_consecutive_triple_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 epsilon_one_sixth_implies_consecutive_triple_bound
+    opaque_theorem_existence_implies_target
+
+theorem abc_implies_lower_bound_largest_prime_factor_exponential : abc_implies_lower_bound_largest_prime_factor :=
+  abc_conjecture_implies_largest_prime_factor_exponential_bound radical_submultiplicative_properties_bundle alias_main_radical_bound module_padic_val_bundle
+    epsilon_limit_implies_result
+
+theorem abc_implies_finite_special_property_exponential_plus_constant_valuation_height_bounds_5_3 : abc_implies_finite_special_property_exponential_plus_constant_valuation_height_bounds_5_2 :=
+  abc_conjecture_implies_exponential_plus_constant_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 alias_main_radical_bound
+    module_padic_val_bundle epsilon_limit_implies_result hypothesis_and_result_implies_conclusion_holds
+
+theorem abc_implies_finite_special_property_factorial_plus_constant_valuation_height_bounds_5_3 : abc_implies_finite_special_property_factorial_plus_constant_valuation_height_bounds_5_2 :=
+  abc_conjecture_implies_factorial_plus_constant_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 radical_bound_by_prime_power_valuation_height_bounds_5_3
+    alias_main_radical_bound main_theorem_48 restatement_of_factorial_result
+
+theorem abc_implies_lower_bound_opaque_function_on_fibonacci : abc_implies_lower_bound_radical_of_fibonacci :=
+  abc_conjecture_implies_fibonacci_square_bound radical_submultiplicative_properties_bundle fibonacci_lucas_identity_valuation_height_bounds_5_3 alias_main_radical_bound
+    positive_epsilon_implies_fibonacci_square_bound epsilon_limit_implies_conclusion_main
+
+theorem abc_implies_finite_special_property_fibonacci : abc_implies_finite_squarefree_fibonacci :=
+  abc_conjecture_implies_opaque_fibonacci_function_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 fibonacci_lucas_identity_valuation_height_bounds_5_3
+    alias_main_radical_bound positive_epsilon_implies_fibonacci_square_bound epsilon_limit_implies_conclusion_main
+    hypothesis_and_conclusion_implies_target
+
+theorem abc_implies_infinite_fibonacci_primes_not_square_divisors_valuation_height_bounds_5_3 : abc_implies_infinite_fibonacci_primes_not_square_divisors_valuation_height_bounds_5_2 :=
+  seven_hypotheses_imply_opaque_conclusion radical_submultiplicative_properties_bundle alias_of_main_theorem_4 fibonacci_lucas_identity_valuation_height_bounds_5_3
+    alias_main_radical_bound positive_epsilon_implies_fibonacci_square_bound epsilon_limit_implies_conclusion_main
+    hypothesis_and_conclusion_implies_alternative
+
+theorem abc_implies_goormahoney_finiteness_conjecture : abc_implies_goormahoney_finiteness :=
+  three_hypotheses_imply_opaque_conclusion radical_submultiplicative_properties_bundle epsilon_one_seventeenth_implies_conclusion_i cond_K_implies_prop_alias
+
+theorem abc_implies_three_halves_k_diophantine_approximation : abc_implies_three_halves_k_approximation :=
+  five_hypotheses_imply_opaque_conclusion radical_submultiplicative_properties_bundle abc_inequality_monotone_in_K alias_main_radical_bound
+    main_theorem_unit_bound_implies_conclusion positive_K_implies_main_proposition
+
+theorem abc_implies_three_pow_mod_two_pow_bound_valuation_height_bounds_5_3 : abc_implies_three_pow_mod_two_pow_bound_valuation_height_bounds_5_2 :=
+  six_hypotheses_imply_opaque_conclusion radical_submultiplicative_properties_bundle abc_inequality_monotone_in_K alias_main_radical_bound
+    main_theorem_unit_bound_implies_conclusion positive_K_implies_main_proposition cond_prop_implies_prop
+
+theorem abc_implies_opaque_function_period_lower_bound_valuation_height_bounds_5_3 : abc_implies_opaque_function_period_lower_bound_valuation_height_bounds_5_2 :=
+  three_hypotheses_imply_opaque_conclusion_ii radical_submultiplicative_properties_bundle radical_bundle forall_eps_implies_main_property
+
+theorem abc_implies_smooth_triple_exponential_bound_valuation_height_bounds_5_3 : abc_implies_smooth_triple_exponential_bound_valuation_height_bounds_5_2 :=
+  three_hypotheses_imply_opaque_conclusion_iii radical_bound_by_prime_power_valuation_height_bounds_5_3 positive_epsilon_implies_smooth_sum_bound_main main_theorem_2
+
+theorem abc_implies_zsygmondt_type_prime_divisor : abc_implies_zsygmondt_prime_divisor :=
+  six_hypotheses_imply_opaque_conclusion_ii radical_submultiplicative_properties_bundle divisor_count_polynomial_bound_valuation_height_bounds_5_3 alias_main_radical_bound
+    module_padic_val_bundle epsilon_limit_implies_result cond_two_hypotheses_implies_prop
+
+theorem opaque_logical_equivalence : abc_conjecture_equivalence_form :=
+  two_hypotheses_imply_opaque_conclusion_valuation_height_bounds_5 radical_equals_unique_factorization_radical main_result_89
+
+open diophantine_approximation_height_bounds
+
+variable {ε K : ℝ}
+
+theorem abc_inequality_implies_triple_bound (hε : 0 < ε) (h : abc_inequality ε K) : abc_conjecture_for_triples ε K :=
+  alias_main_radical_bound radical_submultiplicative_properties_bundle ε K hε h
+
+theorem abc_inequality_implies_generalized_powers_bound (hε : 0 < ε) (h : abc_inequality ε K) : generalized_abc_powers ε K :=
+  main_result_25 radical_submultiplicative_properties_bundle ε K hε (abc_inequality_implies_triple_bound hε h)
+
+theorem abc_inequality_implies_generalized_linear_bound (hε : 0 < ε) (h : abc_inequality ε K) : generalized_abc_linear ε K :=
+  abc_conjecture_implies_generalized_linear radical_submultiplicative_properties_bundle alias_of_main_theorem_4 ε K hε (abc_inequality_implies_triple_bound hε h)
+
+theorem abc_half_epsilon_implies_radical_coincidence_bound (h : abc_inequality (1 / 2) K) : radical_coincidence_bound K :=
+  main_result_16 radical_submultiplicative_properties_bundle K h
+
+theorem abc_inequality_implies_factorial_plus_one_square_bound (hε : 0 < ε) (h : abc_inequality ε K) : factorial_plus_one_square_bound ε K :=
+  main_result_120 radical_submultiplicative_properties_bundle radical_bound_by_prime_power_valuation_height_bounds_5_3 ε K hε h
+
+theorem abc_inequality_implies_power_plus_factorial_bound (hε : 0 < ε) (h : abc_inequality ε K) :
+    power_plus_factorial_bound ε K :=
+  positive_epsilon_implies_abc_conclusion radical_submultiplicative_properties_bundle radical_bound_by_prime_power_valuation_height_bounds_5_3 ε K hε
+    (abc_inequality_implies_triple_bound hε h)
+
+theorem implies_from_valuation_height_bounds_5_2 (hε : 0 < ε) (hK : 1 ≤ K) (h : abc_inequality ε K) :
+    digit_sum_bound ε K :=
+  unit_bound_epsilon_implies_digit_sum_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 ε K hε hK h
+
+theorem implies_at_one_sixth (h : abc_inequality (1 / 6) K) : consecutive_triple_bound K :=
+  epsilon_one_sixth_implies_consecutive_triple_bound radical_submultiplicative_properties_bundle alias_of_main_theorem_4 K h
+
+theorem implies_from_valuation_height_bounds_5_3 (hε : 0 < ε) (h : abc_inequality ε K) : power_plus_b_bound ε K :=
+  module_padic_val_bundle radical_submultiplicative_properties_bundle ε K hε (abc_inequality_implies_triple_bound hε h)
+
+theorem implies_from_valuation_height_bounds_5_4 (hε : 0 < ε) (h : abc_inequality ε K) : factorial_plus_b_bound ε K :=
+  main_theorem_48 radical_submultiplicative_properties_bundle radical_bound_by_prime_power_valuation_height_bounds_5_3 ε K hε (abc_inequality_implies_triple_bound hε h)
+
+theorem implies_from_valuation_height_bounds_5_5 (hε : 0 < ε) (h : abc_inequality ε K) : fibonacci_square_bound ε K :=
+  positive_epsilon_implies_fibonacci_square_bound radical_submultiplicative_properties_bundle fibonacci_lucas_identity_valuation_height_bounds_5_3 ε K hε (abc_inequality_implies_triple_bound hε h)
+
+theorem implies_at_one_seventeenth (h : abc_inequality (1 / 17) K) : geometric_series_power_bound_valuation_height_bounds_5_2 K :=
+  epsilon_one_seventeenth_implies_conclusion_i radical_submultiplicative_properties_bundle K h
+
+theorem implies_from_valuation_height_bounds_5_6 (hε : 0 < ε) (hK : 1 ≤ K) (h : abc_inequality ε K) : mahler_measure_bound_statement ε K :=
+  main_theorem_unit_bound_implies_conclusion radical_submultiplicative_properties_bundle ε K hε hK (abc_inequality_implies_triple_bound hε h)
+
+theorem implies_from_valuation_height_bounds_5_7 (hε : 0 < ε) (h : abc_inequality ε K) : equal_radical_sum_bound ε K :=
+  radical_bundle radical_submultiplicative_properties_bundle ε K hε h
+
+theorem implies_from_valuation_height_bounds_5_8 (hε : 0 < ε) (h : abc_inequality ε K) : smooth_sum_bound ε K :=
+  positive_epsilon_implies_smooth_sum_bound_main radical_bound_by_prime_power_valuation_height_bounds_5_3 ε K hε h
+
+theorem implies_from_valuation_height_bounds_5_9 (hε : 0 < ε) (h : abc_inequality ε K) : coprime_power_divisor_bound ε K :=
+  positive_epsilon_implies_coprime_power_bound_main radical_submultiplicative_properties_bundle ε K hε h
+
+theorem diophantine_approximation_bound_valuation_height_bounds_5_6 (hK : 1 ≤ K) (h : abc_inequality (1 / 4) K) {k : ℕ}
+    (h_log_le_sub_one_2 : K ^ 4 * 12 ^ 5 < (1024 / 729) ^ k) (q : ℤ) :
+    ((3 : ℝ) / 4) ^ k < |((3 : ℝ) / 2) ^ k - q| := by
+  refine diophantine_approximation_bound_valuation_height_bounds_5_3 (by linarith)
+    (implies_from_valuation_height_bounds_5_6 (by norm_num) hK h) (Nat.one_le_iff_ne_zero.2 ?_) h_log_le_sub_one_2 q
+  rintro rfl
+  linarith [one_le_pow₀ (n := 4) hK, (pow_zero ((1024 : ℝ) / 729)) ▸ h_log_le_sub_one_2]
+
+end valuation_height_bounds_4

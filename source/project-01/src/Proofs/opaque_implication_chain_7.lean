@@ -1,0 +1,8 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.stabilizer_lattice_factorization_2
+
+namespace ideal_saturation_main_theorems
+
+theorem opaque_implication_chain_step : diophantine_full_statement_extends_hypotheses → derivation_frame_existence.gram_determinant_properties → analytic_extension_property_ideal_saturation_main_theorems → analytic_family_derivative_compatibility → derivation_coefficient_bound_derivation_frame_existence := fun k => block_matrix_decomposition_2.from_avg k.matrix_substitution_polynomial k.logHeight_sum_bound
+
+end ideal_saturation_main_theorems

@@ -1,0 +1,52 @@
+import Proofs.valuation_extension_property
+import Proofs.valuation_galois_triviality
+import Proofs.valuation_discriminant_bounds
+import Proofs.property_transfer_extension
+import Proofs.complex_half_plane_polynomial
+import Proofs.local_embedding_existence
+import Proofs.continuous_character_family
+import Proofs.galois_interpolation_derivation
+import Proofs.galois_fixed_point_bound
+import Proofs.bounded_subgroup_order
+import Proofs.galois_fixed_point_bounds
+import Proofs.valuation_field_extension_2
+import Proofs.intermediate_field_decomposition
+import Proofs.final_implication
+import Proofs.nice_field_implication
+import Proofs.valuation_unbounded_gap
+import Proofs.stabilizer_implication
+import Proofs.finite_orbit_representatives
+import Proofs.ring_hom_finite_orbit
+import Proofs.valuation_subring_integral
+import Proofs.valuation_trace_span_decomposition
+
+namespace derivation_frame_existence
+
+theorem instance_derivation_frame_existence_5 : main_proof_bundle_derivation_frame_existence where
+  valuation_ext_prop := valuation_extension_property_holds_derivation_frame_existence
+  hull := valuation_extension_implies_galois_trivial_automorphism
+  bounded_finite_dim := minkowski_theorem_implication
+  prop_transfer := theorem_x
+  half_module := piecewise_polynomial_approximation_result
+  local_embedding_exists := local_embedding_existence_instance
+  h_convex_implies := main_implication_7
+  monodromy := uniform_bounded_galois_interpolation_derivation_frame_existence_2
+  generation := uniform_bounded_galois_implies_fixed_point_in_algebraic_part
+  finite_closure_bound := finite_group_closure_bound_holds
+  galois_group_fixing_set := implication_chain_12
+  constants := K_implies
+  irrational := intermediate_field_algebraic_decomposition_assertion
+  prop_preserved_under_rat_fn := final_implication_chain_derivation_frame_existence
+  prop_fg_over_q := main_implication_chain_derivation_frame_existence_3
+  invariant_2 := operational_identities_imply_unbounded_gap
+  h_subst_to_finite_stab := implication_chain_derivation_frame_existence_3
+  h_finite_orbit := finite_orbit_representatives_from_identities_and_gap
+  generated := finite_orbit_homogeneous_forms_implication
+
+theorem finitely_generated_over_q_implies_bounded_finite_dim : property_from_finitely_generated_over_q :=
+  have h := instance_derivation_frame_existence_5.hull instance_derivation_frame_existence_5.valuation_ext_prop
+  instance_derivation_frame_existence_5.prop_fg_over_q (instance_derivation_frame_existence_5.bounded_finite_dim (integral_closure_transcendental_adjoin valuation_theoretic_facts_alias) h) instance_derivation_frame_existence_5.prop_transfer (instance_derivation_frame_existence_5.prop_preserved_under_rat_fn h
+    (instance_derivation_frame_existence_5.galois_group_fixing_set h (instance_derivation_frame_existence_5.generation (instance_derivation_frame_existence_5.monodromy instance_derivation_frame_existence_5.half_module (instance_derivation_frame_existence_5.h_convex_implies instance_derivation_frame_existence_5.local_embedding_exists)))
+      instance_derivation_frame_existence_5.finite_closure_bound) (instance_derivation_frame_existence_5.constants instance_derivation_frame_existence_5.valuation_ext_prop) instance_derivation_frame_existence_5.irrational)
+
+end derivation_frame_existence

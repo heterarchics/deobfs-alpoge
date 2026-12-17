@@ -1,0 +1,93 @@
+module
+
+public import Proofs.surj_homomorphism_splitting
+
+@[expose] public section
+
+open Filter Topology MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds.lift_reduction_interpolation
+open normed_smul_metric_space katet_metric_space
+variable {p : ℕ} [Fact p.Prime] {W : alg_closure_zmod_p_probabilistic_independence_bounds p} {i j n : ℕ}
+
+def zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) : ZMod (p ^ n) →+ ZMod (p ^ j) := AddMonoidHom.mk' (submodule_transfer_map p j) (cast_zmod_add h)
+theorem zmod_reduction_surjective_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) : Function.Surjective (zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 (p := p) h) := fun y =>
+  (ZMod.castHom_surjective (pow_dvd_pow p h) y).imp fun x hx => (cast_zmod_eq_cast_hom h x).trans hx
+theorem zmod_reduction_kernel_characterization_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) (x : ZMod (p ^ n)) : zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 h x = 0 ↔ (p : ZMod (p ^ n)) ^ j ∣ x := by
+  rw [← map_zero (zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 h), ← sub_zero x, ← cast_zmod_eq_iff_dvd h, sub_zero]
+  rfl
+theorem zmod_lift_of_nat_is_identity (h : j ≤ n) (m : ℕ) : submodule_transfer_map p j (m : ZMod (p ^ n)) = m := by rw [cast_zmod_eq_cast_hom h, map_natCast]
+
+variable {E E' : product_finite_type → ZMod (p ^ n)}
+theorem exponential_sum_preserved_under_reduction (h : j ≤ n) (hE : uniform_random_variable E) : uniform_random_variable (submodule_transfer_map p j ∘ E) := hE.comp (lift_map_is_injective h)
+theorem pairwise_exponential_sum_preserved_under_reduction (h : i ≤ n) (h' : j ≤ n) (hE : uniform_random_variable (shifted_pair E E')) : uniform_random_variable (shifted_pair (submodule_transfer_map p i ∘ E) (submodule_transfer_map p j ∘ E')) :=
+  indep_pair_iff_probabilistic_independence_bounds_2.2 ⟨exponential_sum_preserved_under_reduction h hE.equivalence_pair_proj, exponential_sum_preserved_under_reduction h' hE.snd,
+    hE.indep_pair_indep.mono (fun _ _ => congrArg _) fun _ _ => congrArg _⟩
+theorem zmod_reduction_additive_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) (E E' : product_finite_type → ZMod (p ^ n)) :
+    (submodule_transfer_map p j ∘ fun ω => E ω + E' ω) = fun ω => (submodule_transfer_map p j ∘ E) ω + (submodule_transfer_map p j ∘ E') ω := funext fun _ => cast_zmod_add h _ _
+theorem reduction_mod_p_commutes_with_linear_combination (h : j ≤ n) (E E' : product_finite_type → ZMod (p ^ n)) :
+    (submodule_transfer_map p j ∘ fun ω => E ω + (p : ZMod (p ^ n)) * E' ω) =
+      fun ω => (submodule_transfer_map p j ∘ E) ω + (p : ZMod (p ^ j)) * (submodule_transfer_map p j ∘ E') ω :=
+  funext fun _ => by simp only [Function.comp_apply, cast_zmod_add h, cast_zmod_mul h, zmod_lift_of_nat_is_identity h]
+
+variable {x y : modular_function_space W j}
+theorem up_transitivity (h : i ≤ j) (h' : j ≤ n) (x : modular_function_space W i) : (x.up j).up n = x.up n :=
+  funext fun _ => congrArg x (funext fun _ => cast_zmod_transitive h h' _)
+theorem up_congruence_mod_p_pow (h : j ≤ n) (x : modular_function_space W j) (e : ∀ ω, (p : ZMod (p ^ n)) ^ j ∣ E ω - E' ω) : x.up n E = x.up n E' :=
+  congrArg x (funext fun ω => (cast_zmod_eq_iff_dvd h _ _).2 (e ω))
+theorem up_preserves_property_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) (hx : eqv_and_measurable_structure x) : eqv_and_measurable_structure (x.up n) :=
+  ⟨hx.eqv.comp (lift_map_is_injective h), fun _ hE => hx.top_and_satisfy _ (exponential_sum_preserved_under_reduction h hE)⟩
+theorem tower_G_monotone_up (h : j ≤ n) (le : Le x y) : Le (x.up n) (y.up n) := fun E E' hE => by
+  rw [modular_function_space.up, zmod_reduction_additive_lift_interpolation_and_zmod_reduction_2 h]
+  exact le _ _ (pairwise_exponential_sum_preserved_under_reduction h h hE)
+theorem up_preserves_unit_scaling_invariance_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) (hx : ∀ (β : (ZMod (p ^ j))ˣ) E, uniform_random_variable E → x (fun ω => β * E ω) = x E)
+    (β : (ZMod (p ^ n))ˣ) (hE : uniform_random_variable E) : x.up n (fun ω => β * E ω) = x.up n E := by
+  obtain ⟨β', hβ⟩ := unit_preserved_under_cast h β.isUnit
+  simpa only [modular_function_space.up, Function.comp_def, cast_zmod_mul h, hβ] using hx β' _ (exponential_sum_preserved_under_reduction h hE)
+theorem up_preserves_additive_shift_identity (h : j ≤ n)
+    (hx : ∀ L L', uniform_random_variable (shifted_pair L L') → x (fun ω => L ω + p * L' ω) ⊞₂ y L' = x L ⊞₂ y L') (hE : uniform_random_variable (shifted_pair E E')) :
+    x.up n (fun ω => E ω + p * E' ω) ⊞₂ y.up n E' = x.up n E ⊞₂ y.up n E' := by
+  rw [modular_function_space.up, reduction_mod_p_commutes_with_linear_combination h]
+  exact hx _ _ (pairwise_exponential_sum_preserved_under_reduction h h hE)
+theorem up_commutes_with_lift_interpolation_and_zmod_reduction_2 (h : j ≤ n) (x y : modular_function_space W j) (E₁ E₂ : product_finite_type → ZMod (p ^ n)) :
+    approximation_step_frobenius_approximation_convergence (x.up n) (y.up n) E₁ E₂ = approximation_step_frobenius_approximation_convergence x y (submodule_transfer_map p j ∘ E₁) (submodule_transfer_map p j ∘ E₂) := funext fun s => by
+  induction s using OnePoint.rec with
+  | infty => rfl
+  | coe s =>
+    refine congrArg (x · ⊞₂ _) (funext fun ω => ?_)
+    simp only [one_point_linear_combination, Function.comp_apply, cast_zmod_add h, cast_zmod_mul h, zmod_lift_of_nat_is_identity h]
+
+variable [W.IsDense]
+theorem up_preserves_le_scalar_bound (h : j ≤ n) (hx : Eqv x) {ϱ : ℝ≥0} (le : Le x fun E => ϱ • kernel_quotient_path_construction W E) :
+    Le (x.up n) fun E => ϱ • kernel_quotient_path_construction W E := fun E E' hE => by
+  rw [modular_function_space.up, zmod_reduction_additive_lift_interpolation_and_zmod_reduction_2 h]
+  exact equiv_independent_smoothing_identity hx le (exponential_sum_preserved_under_reduction h hE.equivalence_pair_proj) (hE.indep_pair_indep.mono (fun _ _ => congrArg _) fun _ _ e => e) (submodule_transfer_map p j)
+theorem up_preserves_le_lift_interpolation_and_zmod_reduction_3 (h : j ≤ n) (hx : Eqv x) (le : Le x (kernel_quotient_path_construction W)) : Le (x.up n) (kernel_quotient_path_construction W) := by
+  simpa only [one_smul] using up_preserves_le_scalar_bound h hx (ϱ := 1) (by simpa only [one_smul] using le)
+theorem up_commutes_with_lift_interpolation_and_zmod_reduction_3 (h : j ≤ n) (hy : Eqv y) (c : ℝ≥0) (hE : uniform_random_variable E) :
+    closed_under W c (y.up n) E = closed_under W c y (submodule_transfer_map p j ∘ E) :=
+  equivariant_function_composition_invariance (zmod_reduction_surjective_lift_interpolation_and_zmod_reduction_2 h) hy c hE
+theorem up_preserves_scaled_shift_bound {D : dense_data_structure W} {η l : ℝ} (h : sieve_parameter_conditions p η l) {G : modular_function_space W j} (hG : good_function_structure_probabilistic_independence_bounds D η l j G) (hn : j + 1 ≤ n)
+    {c ϱ : ℝ≥0} (h_kernel_cond : c ≤ ϱ) (hE : uniform_random_variable (shifted_pair E E')) :
+    proj_onto_config_range E (c • kernel_quotient_path_construction W (fun ω => E ω + p * E' ω) ⊞₂ ϱ • G.up n E') = c • (lift_one_plus G).up n E := by
+  have hj := j.le_succ.trans hn
+  have u := pairwise_exponential_sum_preserved_under_reduction hn hj hE
+  have maps : ∀ x, zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 hj x = 0 → zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 hn (AddMonoidHom.mulLeft (p : ZMod (p ^ n)) x) = 0 := fun x hx => by
+    rw [zmod_reduction_kernel_characterization_lift_interpolation_and_zmod_reduction_2] at hx ⊢
+    rw [pow_succ']
+    exact mul_dvd_mul_left _ hx
+  have surjective_cover : ∀ y, zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 hn y = 0 → ∃ x, zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 hj x = 0 ∧ AddMonoidHom.mulLeft (p : ZMod (p ^ n)) x = y :=
+    fun y hy => by
+      obtain ⟨t, rfl⟩ := (zmod_reduction_kernel_characterization_lift_interpolation_and_zmod_reduction_2 hn y).1 hy
+      exact ⟨p ^ j * t, (zmod_reduction_kernel_characterization_lift_interpolation_and_zmod_reduction_2 hj _).2 (dvd_mul_right _ _), by rw [pow_succ', mul_assoc]; rfl⟩
+  have fix : stabilizer_of_fixed_point (zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 hj ∘ E') (ϱ • G.up n E') := (config_range_nonempty_closed _).1.smul ϱ _ (hG.Z_equiv.eqv.path_independent_of_z u.snd)
+  have low : (fun ω => zmod_reduction_hom_lift_interpolation_and_zmod_reduction_2 hn (E ω + AddMonoidHom.mulLeft (p : ZMod (p ^ n)) (E' ω))) =
+      fun ω => (submodule_transfer_map p (j + 1) ∘ E) ω + up p j ((submodule_transfer_map p j ∘ E') ω) := funext fun ω => by
+    rw [Function.comp_apply, Function.comp_apply, ← cast_zmod_transitive j.le_succ hn, up_compose_carry_eq_mul_p]
+    exact congrFun (reduction_mod_p_commutes_with_linear_combination hn E E') ω
+  have drop := free_energy_invariance_under_surj_hom (zmod_reduction_surjective_lift_interpolation_and_zmod_reduction_2 hn) (zmod_reduction_surjective_lift_interpolation_and_zmod_reduction_2 hj) maps surjective_cover hE c fix
+  rw [low] at drop
+  exact drop.trans (hG.lifted_smoothing_identity h h_kernel_cond u)
+
+end entropy_decomposition_determinant.probabilistic_independence_bounds.lift_reduction_interpolation

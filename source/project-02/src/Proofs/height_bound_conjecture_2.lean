@@ -1,0 +1,11 @@
+import Proofs.flat_property_bounds
+import Proofs.flat_one_tower_bound
+
+namespace bounded_height_framework.Flat
+
+theorem flat_tower_bound_existence : flat_tower_bound :=
+  One.flat_one_derived_tower_bound flat_property_a_holds flat_ring_instance paired_orthogonality.seq_elem.theorem_b_approximate_element_in_ideal
+
+theorem height_bound_conjecture_for_field : algebraic_number_theory_minkowski.bounded_height_number_field_structure.height_bound_conjecture_height_bound_conjectures_4 := One.flat_one_height_bound_conclusion flat_tower_bound_existence
+
+end bounded_height_framework.Flat

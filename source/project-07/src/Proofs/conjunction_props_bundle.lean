@@ -1,0 +1,51 @@
+module
+public import Proofs.height_ring_hom_transfer
+public import Proofs.growth_function_integral
+public import Proofs.integral_dependence_transfer
+public import Proofs.valuation_ring_props
+public import Proofs.logarithmic_height_bound
+public import Proofs.ring_hom_height_transfer
+public import Proofs.valuation_conductor_jacobian
+public import Proofs.height_bounds_transfer
+public import Proofs.poly_coeff_height_bounds
+public import Proofs.poly_coeff_complexity_bound
+public import Proofs.lift_height_bound
+public import Proofs.height_growth_bounds_2
+public import Proofs.pair_height_transfer
+
+@[expose] public section
+
+namespace bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.main_conjunction_bundle
+open bounded_height_framework.V.height_bound_framework_2.weighted_family
+
+structure lift_structure_monic_lift_counting_bound : Prop where
+  minpoly : minpoly_coeff_height_bound_height_bounds_transfer
+  sub_fin_succ : lift_implies_transfer
+  valuation_tools : lift_implies_derivation_bound
+  pole : lift_implies_matrix_nonvanishing
+  sum : lift_implies_property_a_height_bounds_transfer
+  iterated_bound_property_holds_growth_bounds_diophantine : size_depth_complexity_upper_bounds
+  mono_degree_tower_prop : lift_quadruple_property_transfer
+  frames : lift_implies_binary_property
+  quot : lift_implies_property_b_height_bounds_transfer_3
+  pseudo_rank_sum : lift_implies_binary_property_b_height_bounds_transfer_2
+  field : lift_implies_property_c_height_bounds_transfer
+  lift_height_transfer : lift_implies_property_d_height_bounds_transfer
+  dominance_via_pointwise_bounds : property_implies_binary_relation_height_bounds_transfer_2
+
+theorem seq_elem : lift_structure_monic_lift_counting_bound where
+  minpoly := minpoly_coefficient_height_bound_height_bounds_transfer
+  sub_fin_succ := order_simple_implication_result
+  valuation_tools := integral_dep_namespace_instance
+  pole := padic_matrix_main_result
+  sum := lift_implies_property_a_main
+  iterated_bound_property_holds_growth_bounds_diophantine := size_bound_implies_iterated_bound_main
+  mono_degree_tower_prop := lift_quadruple_property_transfer_instance
+  frames := lift_implies_binary_property_instance
+  quot := lift_implies_property_b_height_bounds_transfer_2
+  pseudo_rank_sum := lift_implies_binary_property_b_height_bounds_transfer_3
+  field := lift_implies_height_bound_conclusion
+  lift_height_transfer := lift_implies_pair_log_height_bound_height_bounds_transfer_3
+  dominance_via_pointwise_bounds := property_implies_binary_relation_height_bounds_transfer_3
+
+end bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.main_conjunction_bundle

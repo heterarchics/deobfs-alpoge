@@ -1,0 +1,14 @@
+import Proofs.nullstellensatz_conjecture
+import Proofs.specialization_height_bounds
+
+noncomputable section
+namespace bounded_height_framework_2.diophantine_approximation_bounds.diophantine_approximation_main_4
+open bounded_height_framework_2.algebraic_number_theory_minkowski.approximation_teichmuller
+
+def lift_growth_bound : Prop := euclidean_embedding_lattice → uniform_filtration_lift_structure.euclidean_embedding_lattice
+
+def polynomial_growth_bounds : Prop := frobenius_witt_vector_properties → uniform_filtration_lift_structure.theorem_chain_two_diophantine_approximation_main_5
+
+def logarithmic_height_inequality_sieve_bilinear_intersection_axioms : Prop := height_place_bounds → uniform_filtration_lift_structure.height_place_bounds
+
+end bounded_height_framework_2.diophantine_approximation_bounds.diophantine_approximation_main_4

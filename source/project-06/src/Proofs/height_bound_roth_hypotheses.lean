@@ -1,0 +1,143 @@
+module
+public import Proofs.derivation_span_height
+public import Proofs.roth_height_derivations
+public import Proofs.resultant_separation_bounds
+
+@[expose] public section
+
+namespace bounded_height_framework.V.height_bound_roth_theorem
+open bounded_height_framework.V.adelic_transcendence_setup bounded_height_framework.V.height_bound_framework_2.recursive_height_bound_chain
+
+structure verification_structure_A : Prop where
+  option_eval_helper : modular_forms_eisenstein_galois.product_formula_axiom
+  short : simultaneous_approximation_property_adelic_transcendence_setup
+  bracket : commutator_log_deriv_identity
+  rho_def : lie_algebra_decomposition_property_adelic_transcendence_setup
+  pm_map_sigma_mul_G_identity : dual_exists
+  ext : derivation_logarithmic_matrix.derivation_uniqueness_from_basis_derivation_logarithmic_matrix_3
+  closure : main_implication_framework.derivation_extension_to_algebraic_closure_derivation_valuation_extension_2
+  lift : extension_field_existence
+  cut : partial_derivative_substitution
+  tower_growth_function_number_field_approximation_and_witt_vectors : four_distinct_indices.growth_hierarchy_axioms_number_field_approximation_and_witt_vectors
+  parameters : ∀ a, four_distinct_indices.jacobian_determinant_valuation_bounds a (four_distinct_indices.tower_growth_function_number_field_approximation_and_witt_vectors a)^[81]
+  factor : ∀ a, four_distinct_indices.coefficient_height_bound_number_field_approximation_and_witt_vectors a (four_distinct_indices.tower_growth_function_number_field_approximation_and_witt_vectors a)^[81]
+  normalized_weyl_element : One.main_statement_specialized
+
+structure intermediate_hypotheses_a : Prop where
+  rational_smallness_equivalence_holds : rational_smallness_equivalence
+  valuation_derivatives_existence_height_bound_roth_theorem : general_field_invertible_submatrix
+  abs_val_main_result : weighted_norm_abs_val_transfer
+  main_hypothesis_implies_stacked_bound_instance : minor_determinant_scaling
+  main_hypothesis_implies_bilinear_bound_trivial : p_adic_determinant_valuation_bounds
+  lift_preservation_f_holds_height_bound_roth_theorem : prop_lift_preservation_f
+  main_hypothesis_implies_solution_bound_height_bound_roth_theorem_2 : weighted_norm_and_determinant_bounds
+  bounded_denominators_finite_primes_height_bound_roth_theorem_2 : bounded_denominators_finite_primes_height_bound_roth_theorem_3
+
+structure intermediate_hypotheses_b : Prop where
+  iterates_imply_main_conclusion_height_bound_roth_theorem_2 : polynomial_height_and_tower_bounds
+  main_module_instance_height_bound_roth_theorem : height_transfer_and_size_bounds
+  germ_closure_properties_height_bound_roth_theorem_3 : chain_to_height_bound_roth_theorem_3
+  germ_closure_implies_matrix_rank_determinant : germ_closure_properties_imply_matrix_rank_determinant
+  germ_dual_derivations_chain : chain_to_height_bound_roth_theorem_4
+  main_theorem_height_bound_roth_theorem_3 : transcendence_basis_derivations_2
+  main_result_assembly_height_bound_roth_theorem_3 : iterates_imply
+  germ_integral_polynomial_bound_implies_absolute_value_bound : absolute_value_bounds_2
+  chain_to_germ_specialization_extension_instance : approximation_algebraic_properties
+  germ_extension_chain_to : iteration_implies_main_result
+  germ_base_case_and_morphism_compatibility_holds : germ_base_case_and_morphism_compatibility
+  combined_implication_four_instance : singleton_degree_approximation
+
+structure congruence_bundle : Prop where
+  derivation_closure_property_main_result : derivation_closure_property_height_bound_roth_theorem
+  hasse_derivative_valuation_bound_main : derivation_valuation_ideal_2
+  valuation_ratio_bound_instance : valuation_lt_one_polynomials
+  main_result_72 : implies_difference_pair_valuation
+  product_divisibility_assertion : product_divisibility_condition
+  hitting_set_bound_main : hitting_set_bound
+  main_implication_chain_result_height_bound_roth_theorem : first_implication_chain_height_bound_roth_theorem
+  bounded_exponent_cover_holds : bounded_exponent_cover
+  dual_number_polynomial_separation_holds : open_immersion_smooth_transfer
+  leadingTerm : leibniz_compatibility
+  main_witt_vector_theorem_height_bound_roth_theorem : resultant_properties
+  second_implication_chain_instance_height_bound_roth_theorem : second_implication_chain_height_bound_roth_theorem
+  third_implication_chain_conclusion : third_implication_chain
+  independent_derivations_injectivity_height_bound_roth_theorem_3 : independent_derivations_injectivity_height_bound_roth_theorem_2
+  root_separation_to_elimination : implies_root_separation_to_elimination
+  derivation_adjustment_main_result : implies_derivation_adjustment
+  valuation_subring_construction_main : valuation_subring_construction_height_bound_roth_theorem
+  red_lift_implication_height_bound_roth_theorem : implies_germ_main
+
+structure intermediate_hypotheses_d : Prop where
+  vandermonde_like_integer_matrix : vandermonde_nonsingular_exists_height_bound_roth_theorem_3
+  height_bound_implies_roth_covering_height_bound_specialization : height_bound_to_roth
+  germ_closure_span : germ_closure_implies_span_basis
+  germ_height_existence : germ_height_controlled_elements_existence
+  germ_approximation : implication_chain_germ_approximation
+  h_lin_indep_height : implication_chain_linear_independent_height
+  implication_chain_height : implication_chain_derivation_height
+  h_stable_submodule : implication_chain_stable_submodule
+  implication_chain_main_dichotomy_2 : implication_chain_main_dichotomy
+  wronskian_to_derivation_independence_instance : iterated_derivative_pairing
+
+structure intermediate_hypotheses_e : Prop where
+  main_result_height_bound_roth_theorem_7 : derivation_lie_algebra
+  implication_chain_two_instance : norm_boundedness_and_linear_algebra
+  namespace_assembly_height_bound_roth_theorem : padic_norm_comparison_lemmas
+  main_result_height_bound_roth_theorem_2 : weight_valuation_wronskian
+  main_result_implication_chain_5 : implication_chain_5_height_bound_roth_theorem_3
+  opaque_implication_chain_3 : valuation_derivation_germ_bounds
+  growth_function_monotonicity_and_bound_height_bound_roth_theorem_3 : growth_function_monotonicity_and_bound_height_bound_roth_theorem_2
+  main_result_lift_preserves_property_e : valuation_weight_and_derivation_bounds
+  main_implication_chain_two_assertion : germ_strip_height_bounds
+  main_implication_chain_three_conclusion : main_implication_chain_three_height_bound_roth_theorem
+
+structure combined_conclusion_height_bound_roth_theorem : Prop where
+  ball : rational_smallness_equivalence
+  etale : germ_height_propagation
+  sized : germ_transcendence_height
+  reg : germ_closure_properties_height_bound_roth_theorem_2
+  linear : wit_jacobian_composition
+  dependent : germ_implicit_function
+  eqn_poly : germ_integral_polynomial_bound
+  bound : germ_absolute_value_bound
+  above : germ_specialization_extension
+  adjoin : rational_point_bound_property
+  extension : germ_base_case_and_morphism_compatibility
+  lift : germ_linear_independent_polynomials
+  mult : growth_function_monotonicity_and_bound_height_bound_roth_theorem_2
+  basis : germ_linear_independence_bound
+
+theorem hypotheses_imply_conclusion (k : verification_structure_A) (l : intermediate_hypotheses_a) (g : intermediate_hypotheses_b) (s : congruence_bundle) (o : intermediate_hypotheses_d)
+    (c : intermediate_hypotheses_e) : combined_conclusion_height_bound_roth_theorem :=
+  have power_param := l.abs_val_main_result k.option_eval_helper
+  have add := l.main_hypothesis_implies_stacked_bound_instance k.option_eval_helper l.rational_smallness_equivalence_holds
+  have dichotomy := l.lift_preservation_f_holds_height_bound_roth_theorem k.option_eval_helper k.short l.rational_smallness_equivalence_holds l.valuation_derivatives_existence_height_bound_roth_theorem
+  have etale := g.iterates_imply_main_conclusion_height_bound_roth_theorem_2 k.tower_growth_function_number_field_approximation_and_witt_vectors k.parameters
+  have sized := g.main_module_instance_height_bound_roth_theorem k.pm_map_sigma_mul_G_identity k.ext etale
+  have reg := g.germ_closure_properties_height_bound_roth_theorem_3 k.ext sized
+  have linear := g.germ_closure_implies_matrix_rank_determinant reg
+  have dual := g.germ_dual_derivations_chain reg linear
+  have dependent := g.main_theorem_height_bound_roth_theorem_3 k.pm_map_sigma_mul_G_identity sized reg
+  have eqn_poly := g.main_result_assembly_height_bound_roth_theorem_3 k.tower_growth_function_number_field_approximation_and_witt_vectors k.factor sized
+  have above := g.chain_to_germ_specialization_extension_instance k.lift k.pm_map_sigma_mul_G_identity k.ext etale
+  have adjoin := g.germ_extension_chain_to k.cut reg above
+  have gate := g.combined_implication_four_instance k.normalized_weyl_element power_param reg linear dependent
+  have roots := s.third_implication_chain_conclusion s.derivation_closure_property_main_result s.hasse_derivative_valuation_bound_main s.main_witt_vector_theorem_height_bound_roth_theorem (s.second_implication_chain_instance_height_bound_roth_theorem s.derivation_closure_property_main_result
+    (s.valuation_ratio_bound_instance s.derivation_closure_property_main_result) (s.main_implication_chain_result_height_bound_roth_theorem s.product_divisibility_assertion s.hitting_set_bound_main) s.bounded_exponent_cover_holds s.dual_number_polynomial_separation_holds
+    s.leadingTerm) (s.main_result_72 s.derivation_closure_property_main_result s.hasse_derivative_valuation_bound_main)
+  have lift := s.red_lift_implication_height_bound_roth_theorem k.closure l.valuation_derivatives_existence_height_bound_roth_theorem reg linear dual (g.germ_integral_polynomial_bound_implies_absolute_value_bound eqn_poly) (s.derivation_adjustment_main_result
+    s.independent_derivations_injectivity_height_bound_roth_theorem_3 roots (s.root_separation_to_elimination s.derivation_closure_property_main_result roots)) s.valuation_subring_construction_main
+  have iterates := o.germ_closure_span reg linear
+  have h_wronskian_indep := o.wronskian_to_derivation_independence_instance l.valuation_derivatives_existence_height_bound_roth_theorem reg linear dual (o.implication_chain_main_dichotomy_2 dichotomy reg iterates
+    (o.germ_height_existence reg linear (o.height_bound_implies_roth_covering_height_bound_specialization k.option_eval_helper l.valuation_derivatives_existence_height_bound_roth_theorem o.vandermonde_like_integer_matrix) iterates)
+    (o.implication_chain_height (o.germ_approximation k.option_eval_helper l.rational_smallness_equivalence_holds) (o.h_lin_indep_height k.option_eval_helper))
+    (o.h_stable_submodule reg linear iterates))
+  have torus_is_cartan_subalgebra := c.opaque_implication_chain_3 k.option_eval_helper l.rational_smallness_equivalence_holds l.valuation_derivatives_existence_height_bound_roth_theorem power_param add (l.main_hypothesis_implies_solution_bound_height_bound_roth_theorem_2 k.option_eval_helper l.rational_smallness_equivalence_holds)
+    l.bounded_denominators_finite_primes_height_bound_roth_theorem_2 reg linear g.germ_base_case_and_morphism_compatibility_holds adjoin gate dual (c.main_result_height_bound_roth_theorem_7 reg g.germ_base_case_and_morphism_compatibility_holds)
+    (c.implication_chain_two_instance k.bracket k.rho_def reg linear) (c.main_result_height_bound_roth_theorem_2 k.bracket k.option_eval_helper add
+      (l.main_hypothesis_implies_bilinear_bound_trivial k.option_eval_helper) reg linear (c.namespace_assembly_height_bound_roth_theorem k.option_eval_helper l.rational_smallness_equivalence_holds)) (c.main_result_implication_chain_5 reg dual)
+  ⟨l.rational_smallness_equivalence_holds, etale, sized, reg, linear, dependent, eqn_poly, g.germ_integral_polynomial_bound_implies_absolute_value_bound eqn_poly, above, adjoin, g.germ_base_case_and_morphism_compatibility_holds,
+    lift, c.growth_function_monotonicity_and_bound_height_bound_roth_theorem_3, c.main_implication_chain_three_conclusion power_param dichotomy reg c.growth_function_monotonicity_and_bound_height_bound_roth_theorem_3 torus_is_cartan_subalgebra (c.main_implication_chain_two_assertion power_param reg c.growth_function_monotonicity_and_bound_height_bound_roth_theorem_3 h_wronskian_indep
+      (c.main_result_lift_preserves_property_e k.option_eval_helper l.rational_smallness_equivalence_holds reg linear dual s.independent_derivations_injectivity_height_bound_roth_theorem_3 c.growth_function_monotonicity_and_bound_height_bound_roth_theorem_3 lift gate) torus_is_cartan_subalgebra)⟩
+
+end bounded_height_framework.V.height_bound_roth_theorem

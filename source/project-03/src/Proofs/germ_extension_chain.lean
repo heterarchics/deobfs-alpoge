@@ -1,0 +1,21 @@
+module
+public import Proofs.height_bound_implication
+public import Proofs.restrict_mv_polynomial
+public import Proofs.subst_derivative_commute
+public import Proofs.support_coefficient_height
+public import Proofs.bounded_matrix_monotonicity
+public import Proofs.tower_cost_recursive_bound
+public import Proofs.recursive_sequence_bound
+public import Proofs.exponential_sequence_bounds
+public import Proofs.recursive_height_bound
+public import Proofs.height_rename_growth_bound
+
+@[expose] public section
+
+namespace bounded_height_framework.V.height_bound_roth_theorem
+open recursive_height_bound_chain
+
+theorem germ_extension_chain_to : iteration_implies_main_result :=
+  main_implication_chain_concludes_height_bound degree_preservation_property_holds derivative_nonvanishing_implies_elimination_step main_result_107 threshold_divisor sum_abs_finset recursive_sequence_bound_main main_result_proof main_result_recursive_height_bound_chain from_bounded_approximation_arrays
+
+end bounded_height_framework.V.height_bound_roth_theorem

@@ -1,0 +1,20 @@
+module
+public import Proofs.roth_covering_height
+public import Proofs.rational_function_pair_instance
+public import Proofs.height_bound_final_implication
+public import Proofs.homogenize_localization_subalg
+public import Proofs.truncation_prime_ideal
+public import Proofs.basis_enumeration_decomposition
+public import Proofs.derivation_det_expansion
+public import Proofs.derivation_independence
+
+@[expose] public section
+
+namespace bounded_height_framework.V.chart_data_matrix_quadratic_forms
+
+theorem lattice_reduction_axioms_imply_adjoin_top_point_exists : arith_definability_transfer := pair_glue_result opaque_height_lower_bound_existence height_bound_implies_final_implication
+
+theorem conjecture_C_holds : conjecture_C_diophantine_approximation_framework_2 :=
+  final_implication_height_bound_specialization_3 points_condition_holds prime_condition_holds model_condition_main instance_height_bound_specialization glue_condition_implies_conjecture_C
+
+end bounded_height_framework.V.chart_data_matrix_quadratic_forms

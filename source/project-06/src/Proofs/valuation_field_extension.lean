@@ -1,0 +1,17 @@
+module
+public import Proofs.height_bound_descent
+public import Proofs.nonvanishing_resultant
+public import Proofs.variable_split_polynomial
+public import Proofs.fraction_ring_quotient
+public import Proofs.aeval_eval_commute
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.height_bound_framework_2.recursive_height_bound_chain
+open bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.algebraic_independence_transfer_2
+
+theorem extension_field_existence_2 : extension_field_existence :=
+  main_implication_chain_algebraic_independence_transfer_2 nonvanishing_resultant_condition_proof main_smoothness_theorem algebraic_independence_extension_algebraic_independence_transfer_2_3
+
+end bounded_height_framework.V.height_bound_framework_2.recursive_height_bound_chain

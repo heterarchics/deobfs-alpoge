@@ -1,0 +1,13 @@
+import Proofs.strong_growth_ackermann_bound
+import Proofs.iterated_ackermann_bound
+
+namespace bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds
+open bounded_height_framework.E bounded_height_framework.V.algebraic_independence_bounding bounded_height_framework.V.height_bound_framework_2
+
+def derivation_bound_via_ackermann : Prop := good_function_structure_probabilistic_independence_bounds iterated_triple_composition_a
+
+def ackermann_bound_computability : Prop := Computable iterated_triple_composition_a
+
+def iterate_bound_prop_iterated_operator_height_bounds : Prop := ∀ b, iterated_99_composition^[8] (tower_bound_function_algebraic_independence_bounding e_base_sequence combined_degree_bound_bounded_height_framework) b ≤ iterated_triple_composition_a b
+
+end bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds

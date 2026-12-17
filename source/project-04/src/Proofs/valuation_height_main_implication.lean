@@ -1,0 +1,13 @@
+module
+public import Proofs.transcendence_height_bound
+public import Proofs.height_norm_convergence
+
+@[expose] public section
+
+namespace bounded_height_framework.distance_completeness
+
+theorem main_implication_a_holds_valuation_wronskian_derivation_main : height_norm_convergence_estimate := fun hL h_extra_29 h_growth_conditions h_dual_derivations kahler_diff_rank height_with_unity_prepended h_adjoin_norm_bound log_bounded h_intro_48 _ h_dichotomy _ ↦
+  ⟨height_norm_convergence_estimate.main_result_94 hL h_extra_29 h_growth_conditions h_dual_derivations kahler_diff_rank height_with_unity_prepended h_adjoin_norm_bound log_bounded h_intro_48 h_dichotomy,
+    height_norm_convergence_estimate.main_convergence_theorem_height_norm_convergence_estimate hL h_extra_29 h_growth_conditions h_dual_derivations kahler_diff_rank height_with_unity_prepended h_adjoin_norm_bound log_bounded h_intro_48 h_dichotomy⟩
+
+end bounded_height_framework.distance_completeness

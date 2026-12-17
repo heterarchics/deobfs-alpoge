@@ -1,0 +1,10 @@
+import Proofs.liouville_approximation
+import Proofs.main_hypothesis_established
+
+namespace bounded_height_framework
+
+theorem opaque_prop_3 : diophantine_approximation_height_bounds.forall_n_diophantine_condition_def := (eventually_rat_approximation_pow4.liouville_number_exists diophantine_approximation_bounds.schanuel_constants.main_hypothesis_established).1
+
+theorem forall_d_t_diophantine_condition_holds : diophantine_approximation_height_bounds.forall_d_t_diophantine_condition_def := (eventually_rat_approximation_pow4.liouville_number_exists diophantine_approximation_bounds.schanuel_constants.main_hypothesis_established).2
+
+end bounded_height_framework

@@ -1,0 +1,7 @@
+import Proofs.transcendence_witness
+import Proofs.computable_function_approx
+
+set_option autoImplicit false
+namespace transcendence_main_conjectures.computable_field_resolution
+theorem computable_field_resolution_restated : transcendence_main_conjectures.computable_field_has_resolution := computable_function_approximation
+end transcendence_main_conjectures.computable_field_resolution

@@ -1,0 +1,4 @@
+import Proofs.fixing_subgroup_conclusions
+import Proofs.frobenius_hypothesis_property
+
+theorem automorphic_transfer_framework.large_k_property_instances.opaque_implication_3 : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2 → automorphic_transfer_framework.main_subgroup_property := fun h => automorphic_transfer_framework.large_k_property_instances.main_conclusion_from_bundles (field_axiom_consequences.modular_form_norm_estimates h)

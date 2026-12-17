@@ -1,0 +1,7 @@
+import Proofs.galois_discriminant_divisibility
+
+namespace malle_conjecture_number_field_counting.dirichlet_l_function_rh
+
+export multivariate_polynomial_homogeneous.valuation_radical_condition.galois_discriminant_divisibility (is_l_th_power_locally)
+
+end malle_conjecture_number_field_counting.dirichlet_l_function_rh

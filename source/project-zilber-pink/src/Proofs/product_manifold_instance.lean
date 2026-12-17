@@ -1,0 +1,14 @@
+module
+public import Proofs.mv_poly_split_unit_eval
+public import Proofs.option_elimination_reduction
+public import Proofs.degree_shift_root_height
+public import Proofs.height_inequality_lemmas
+
+@[expose] public section
+
+namespace bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.sub_equiv_mapped_inductive.option_elimination_reduction
+
+theorem product_manifold_instance : bounded_height_framework.option_elimination_reduction.implication_transfer_to_number_field :=
+  fun hR => elimination_height_implies_main (option_elim_implies_plain_elimination_option_elimination_reduction_3 (option_elim_implies_elimination_option_elimination_reduction_3 hR)) opaque_height_bound_for_roots
+
+end bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.sub_equiv_mapped_inductive.option_elimination_reduction

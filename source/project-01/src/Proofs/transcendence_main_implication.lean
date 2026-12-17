@@ -1,0 +1,8 @@
+import Proofs.diophantine_implication_chains
+import Proofs.automorphism_identity_valuation
+
+namespace ideal_saturation_main_theorems.D
+
+theorem hypothesis_implies_conclusion_main_implication_chain_4 : extended_hypotheses_bundle → galois_aut_of_finite_order_trivial := fun _ _ _ _ _ _ => diophantine_approximation_and_covering.quotient_property
+
+end ideal_saturation_main_theorems.D

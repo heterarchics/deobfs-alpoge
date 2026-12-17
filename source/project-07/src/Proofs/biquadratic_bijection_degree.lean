@@ -1,0 +1,30 @@
+import Proofs.conditional_dichotomy
+import Proofs.arc_polar_sector_decomposition
+import Proofs.rational_poly_denominators_2
+import Proofs.affine_transform_polynomials
+
+namespace bounded_height_framework.valid_construction.sector_bijection_conjectures
+open bounded_height_framework.valid_construction.hilbert_irreducibility_main
+
+theorem biquadratic_sector_bijection_degree_two : biquadratic_sector_bijection_property := by
+  have n := diophantine_approximation_and_lattice_counting.seq_elem
+  have h := hilbert_irreducibility_main.seq_elem
+  have c := h.sequential_box_construction wronskian_subgrowth_bound_proved
+  have d := h.approximation_implies_derivative_lower_bound h.main_approximation_result_hilbert_irreducibility_main
+  have a := h.approximation_implies_bounded_below_main h.main_approximation_result_hilbert_irreducibility_main
+  have g := h.main_result_46 c h.counting_implies_filter_holds h.integer_root_counting_main d
+  have group_span_via_action := h.main_theorem_implication_holds_hilbert_irreducibility_main c h.counting_implies_filter_holds d h.irrational_theta_lattice_point_cardinality_bound
+  have pointwise_eq_of_set_family := h.final_implication_chain_instance c h.counting_implies_filter_holds h.irrational_theta_lattice_point_cardinality_bound (h.approximation_from_hypotheses_instance c) h.polynomial_coefficient_inequality_holds
+  have t := h.master_implication_holds h.bounded_value_set_cardinality_main h.transport h.variable_swap_valuation_identity_main h.parameter_inversion_subset_holds h.main_theorem_instance_from_exceptional_cases g
+    (h.chain_to_lambda_two_thirds_holds c h.counting_implies_filter_holds h.integer_root_counting_main d h.partial_derivative_factorization_holds h.nonvanishing_on_lattice_proof) group_span_via_action h.quadratic_irrational_factorization_case_holds pointwise_eq_of_set_family h.trailing_degree_zero_case_result
+  have s := h.main_result h.bounded_value_set_cardinality_main h.transport (h.approximation_implies_even_exponent_hilbert_irreducibility_main_2 h.main_approximation_result_hilbert_irreducibility_main) t
+    (h.integer_degree_step_implication_holds h.bounded_value_set_cardinality_main h.transport h.automorphism_normalization_holds) h.variable_swap_valuation_identity_main h.parameter_inversion_subset_holds h.degree_bound_for_rational_exponent_instance
+  have m := h.total_degree_ge3_implication_holds h.bounded_value_set_cardinality_main a h.degree_bound_positive_set_holds h.transport s
+    (h.base_case_from_rational_step_holds h.bounded_value_set_cardinality_main (h.bounded_algebra_decomposition_instance a) h.degree_bound_positive_set_holds h.main_classification_theorem_hilbert_irreducibility_main s)
+  have o := (h.conjunction_of_three_valuation_properties h.transport).1
+  exact conjecture_degree_two_to_result_sector_bijection_conjectures_2 step_indicator_diff_orthogonal_pair_lattice_steps (conjecture_chain_to_degree_two_instance h.conjecture_hypothesis_proved (main_conjecture_chain_holds h.bounded_value_set_cardinality_main h.transport
+    (n.conditional_dichotomy_degree_at_least_three h.transport m) (n.irrational_disjunction_implication_instance (n.base_case_implication_instance h.main_approximation_result_hilbert_irreducibility_main) h.main_theorem_instance_from_exceptional_cases g group_span_via_action h.quadratic_irrational_factorization_case_holds pointwise_eq_of_set_family) o
+    (h.number_theory_implies_density_instance h.integer_root_counting_main h.valuation_approximately_fixed_main (h.reciprocal_bound_implies_count_bound_proof h.sum_of_reciprocals_bounded_by_sqrt_log_instance)) h.density_implies_missing_natural_holds)
+    (conjecture_a_implies_b_main (h.geometry_implication_main counting_bound_via_iterated_growth h.integer_root_counting_main h.parameter h.height_bound_main_result_hilbert_irreducibility_main)))
+
+end bounded_height_framework.valid_construction.sector_bijection_conjectures

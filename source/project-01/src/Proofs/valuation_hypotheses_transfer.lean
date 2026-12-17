@@ -1,0 +1,9 @@
+import Proofs.good_valuation_transfer
+import Proofs.cross_ratio_derivations
+set_option autoImplicit false
+
+namespace ideal_saturation_main_theorems.B
+
+theorem implies_ambient_hypotheses_valuation_transfer_2 : ambient_hypotheses_bundle_ambient_hypotheses_valuation_transfer → dual_valuation_transfer_consequence := fun o => monomial_decomposition.small o.derivation_axioms_2
+
+end ideal_saturation_main_theorems.B

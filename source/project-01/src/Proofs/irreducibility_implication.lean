@@ -1,0 +1,15 @@
+module
+public import Proofs.weighted_homogeneous_sub
+public import Proofs.degree_bound_algebra
+public import Proofs.witt_vector_discriminant
+public import Proofs.germ_transfer_instance
+public import Proofs.height_inequality
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data
+
+public theorem fourth_implication_in_irreducibility_chain : fourth_implication :=
+  fourth_implication.main_result_internal cone_bounded_size_condition auxiliary_cone_witt_vector_condition germ_transfer_statement_instance height_inequality_statement_holds
+
+end bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data

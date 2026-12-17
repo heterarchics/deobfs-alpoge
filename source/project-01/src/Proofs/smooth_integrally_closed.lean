@@ -1,0 +1,9 @@
+import Proofs.irreducibility_framework
+import Proofs.etale_integrally_closed
+
+set_option autoImplicit false
+namespace ideal_saturation_main_theorems
+
+theorem smooth_implies_integrally_closed_ideal_saturation_main_theorems_2 : auxiliary_data_spectral_sl2_analytic → smooth_implies_integrally_closed_ideal_saturation_main_theorems_3 := fun _ k B _ _ _ _ _ _ => etale_smooth_integrally_closed.normal_form k B
+
+end ideal_saturation_main_theorems

@@ -1,0 +1,18 @@
+module
+public import Proofs.hilbert_nullstellensatz_extension
+public import Proofs.rational_function_persistence
+
+@[expose] public section
+
+namespace bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results
+open bounded_height_framework_2.V.primcodable_structure bounded_height_framework_2.V.four_distinct_indices
+
+def auxiliary_vanishing_via_height_bound_witness : Prop := skew_product_data height_bound_from_witness
+
+def auxiliary_vanishing_via_height_bound_polynomial_root : Prop := skew_product_data orbit_height_bound.log_height_bounds_2
+
+def submatrix_determinant_properties : Prop := skew_product_data growth_function_dominance
+
+def auxiliary_vanishing_via_nonvanishing_denominator : Prop := skew_product_data resultant_height_bounds_3
+
+end bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results

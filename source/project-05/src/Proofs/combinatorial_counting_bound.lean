@@ -1,0 +1,141 @@
+import Proofs.sz_bound_cardinality
+import Proofs.exp_growth_bounds
+
+namespace bounded_height_framework.hilbert_nullstellensatz_core.transcendence_size_parameter
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions
+open field_extension_data (quartic_polynomial_bound power_bound_ideal_membership_bounds block_count_ceil_ratio_bound growth_factor_real_power_bound)
+
+theorem quartic_bound_inequality_one (a : ℕ) :
+    4 * (a + 1) + (4 * a + 11) + (4 * a + 11 + 1) * ((4 * a ^ 2 + 2 * a + 1) * a) < 20 * (a + 1) ^ 4 := by
+  have : 20 * (a + 1) ^ 4 = 4 * (a + 1) + (4 * a + 11) + (4 * a + 11 + 1) * ((4 * a ^ 2 + 2 * a + 1) * a) +
+    (4 * a ^ 4 + 24 * a ^ 3 + 92 * a ^ 2 + 60 * a + 5) := by ring
+  omega
+
+theorem quartic_bound_inequality_two (a : ℕ) :
+    a + ((a + (4 * a + 15) * a + 1) * a + 2) + (a * a + 10) + (4 * a + 8) ≤ 20 * (a + 1) ^ 4 := by
+  have : 20 * (a + 1) ^ 4 = a + ((a + (4 * a + 15) * a + 1) * a + 2) + (a * a + 10) + (4 * a + 8) +
+    (20 * a ^ 4 + 76 * a ^ 3 + 103 * a ^ 2 + 74 * a) := by ring
+  omega
+
+theorem combinatorial_bound_exponential {a k s d n : ℕ} (hk : 1 ≤ k) (hs : s ≤ a) (hd : d ≤ a) (hn : n ≤ a) (hak : a ≤ k) :
+    weighted_degree_support.bound_d_n_M d n (ceil_ratio_k k s) ≤ (2 * k + 2) ^ (a + (4 * a + 15) * a) := by
+  have h₁ : (n - 1).factorial ≤ (2 * k + 2) ^ a :=
+    (Nat.factorial_le_pow _).trans ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega)))
+  have h₂ : n * d * ceil_ratio_k k s ≤ (2 * k + 2) ^ (4 * a + 14) := by
+    rw [ceil_ratio_closed_form k s hk]
+    calc _ ≤ (2 * k + 2) * (2 * k + 2) * ((2 * k + 2) * (2 * k + 2) ^ (4 * a + 11)) :=
+          Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega)) (Nat.mul_le_mul (by omega) (power_bound_ideal_membership_bounds hk hs))
+      _ = _ := by rw [← pow_succ', mul_assoc, ← pow_succ', ← pow_succ']
+  have h₃ : 2 * n * d * ceil_ratio_k k s + 1 ≤ (2 * k + 2) ^ (4 * a + 15) := by
+    have h1 : 1 ≤ (2 * k + 2) ^ (4 * a + 14) := Nat.one_le_pow _ _ (by omega)
+    have h4 := Nat.mul_le_mul_right ((2 * k + 2) ^ (4 * a + 14)) (show 4 ≤ 2 * k + 2 by omega)
+    rw [mul_assoc 2 n, mul_assoc 2, show 4 * a + 15 = 4 * a + 14 + 1 from rfl, pow_succ']
+    omega
+  rw [pow_add, pow_mul]
+  exact Nat.mul_le_mul h₁ ((Nat.pow_le_pow_left h₃ _).trans (Nat.pow_le_pow_right (by positivity) hn))
+
+theorem log_bound_exponential {a k s d n : ℕ} (hk : 1 ≤ k) (hs : s ≤ a) (hd : d ≤ a) (hn : n ≤ a) (hak : a ≤ k) :
+    Real.log ((block_count_with_ceil d n k s + 2) * (k + 1)) ≤ (((2 * k + 2) ^ (a * a + 4) : ℕ) : ℝ) := by
+  have hg := block_count_ceil_ratio_bound hk hs hd hn
+  have hG : (4 * a + 14) * 3 ^ (a * a) + 2 ≤ (2 * k + 2) ^ (a * a + 3) := by
+    have h1 : 1 ≤ 3 ^ (a * a) := Nat.one_le_pow _ _ (by norm_num)
+    have h3 : 4 * a + 16 ≤ (2 * k + 2) ^ 3 := by
+      have : (2 * k + 2) ^ 3 = 24 * k + 8 + (8 * k ^ 3 + 24 * k ^ 2) := by ring
+      omega
+    calc _ ≤ 3 ^ (a * a) * (4 * a + 16) := by nlinarith
+      _ ≤ (2 * k + 2) ^ (a * a) * (2 * k + 2) ^ 3 := Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _) h3
+      _ = _ := (pow_add _ _ _).symm
+  generalize (4 * a + 14) * 3 ^ (a * a) = G at hg hG
+  have h₁ : (block_count_with_ceil d n k s + 2) * (k + 1) ≤ (2 * k + 2) ^ (G + 2) := by
+    have h1 : 1 ≤ (2 * k + 2) ^ G := Nat.one_le_pow _ _ (by omega)
+    have h4 := Nat.mul_le_mul_left ((2 * k + 2) ^ G) (show 4 ≤ 2 * k + 2 by omega)
+    rw [pow_succ, pow_succ]
+    exact Nat.mul_le_mul (by omega) (by omega)
+  have h₂ : ((block_count_with_ceil d n k s : ℝ) + 2) * (k + 1) ≤ ((2 * k + 2 : ℕ) : ℝ) ^ (G + 2) := by exact_mod_cast h₁
+  have h₃ : Real.log ((2 * k + 2 : ℕ) : ℝ) ≤ ((2 * k + 2 : ℕ) : ℝ) := Real.log_le_self (Nat.cast_nonneg _)
+  refine (Real.log_le_log (by positivity) h₂).trans ?_
+  rw [Real.log_pow, show a * a + 4 = a * a + 3 + 1 from rfl, pow_succ, Nat.cast_mul]
+  exact mul_le_mul (Nat.cast_le.2 hG) h₃ (Real.log_natCast_nonneg _) (Nat.cast_nonneg _)
+
+theorem main_counting_bound_transcendence_size_parameter [size_bound_class] {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s a k E : ℕ}
+    (hι : Fintype.card ι ≤ a) (hκ : Fintype.card κ ≤ a) (hφ : Fintype.card φ ≤ a) (quadratic_form_real_part_nonnegativity : 0 < n) (hn : n ≤ a) (hs : s ≤ a)
+    (hak : a ≤ k) (hR : size_bound_class.sz k = (2 * k + 2) ^ E) (hE : 20 * (a + 1) ^ 4 ≤ E)
+    (depth_bound_hypothesis : iterated_power ι n s k ≤ weighted_degree_support.bound_d_n_M (Fintype.card ι) n (ceil_ratio_k k s)) : good_state_structure ι κ φ n s k := by
+  have ha : 1 ≤ a := le_trans quadratic_form_real_part_nonnegativity hn
+  have hk : 1 ≤ k := ha.trans hak
+  have q := quartic_polynomial_bound k
+  have hX := power_bound_ideal_membership_bounds hk hs
+  have hg := depth_bound_hypothesis.trans (combinatorial_bound_exponential hk hs hι hn hak)
+  have hw := (quartic_bound_inequality_two a).trans hE
+  have he := (quartic_bound_inequality_one a).trans_le hE
+  clear hE depth_bound_hypothesis
+  generalize a + (4 * a + 15) * a = G at hg hw
+  have w_analytic_at : G + 1 ≤ (G + 1) * a := Nat.le_mul_of_pos_right _ ha
+  have up : ∀ {e : ℕ}, e ≤ E → (2 * k + 2) ^ e ≤ size_bound_class.sz k := fun h =>
+    hR ▸ Nat.pow_le_pow_right (by omega) h
+  have one : ∀ e : ℕ, 1 ≤ (2 * k + 2) ^ e := fun e => Nat.one_le_pow _ _ (by omega)
+  have four : ∀ e : ℕ, 4 * (2 * k + 2) ^ e ≤ (2 * k + 2) ^ (e + 1) := fun e => by
+    rw [pow_succ']
+    exact Nat.mul_le_mul_right _ (by omega)
+  have hg1 : iterated_power ι n s k + 1 ≤ (2 * k + 2) ^ (G + 1) := by
+    have := four G
+    have := one G
+    omega
+  have h_pos_x : (0 : ℝ) < ((960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ (s - 1) : ℕ) : ℝ) :=
+    Nat.cast_pos.2 (lt_of_lt_of_le two_pos (denominator_at_least_two k s hk))
+  have four_a_sq_bound := (Nat.mul_le_mul_left 4 hX).trans (four _)
+  refine ⟨hs.trans hak, positive_hilbert_nullstellensatz_core_3 k s hk, ?_, ?_, ?_, ?_, ?_⟩
+  · have hB : (1 : ℝ) < ((2 * k + 2 : ℕ) : ℝ) := by exact_mod_cast (show 1 < 2 * k + 2 by omega)
+    have hB0 : (0 : ℝ) < ((2 * k + 2 : ℕ) : ℝ) := one_pos.trans hB
+    have hθ : 1 / ((2 * k + 2 : ℕ) : ℝ) ^ (4 * a + 11 + 1) ≤ base_scale_factor k s / 2 := by
+      rw [formula_hilbert_nullstellensatz_core k s hk, div_div]
+      refine one_div_le_one_div_of_le (mul_pos h_pos_x two_pos) ?_
+      have h4 : (4 : ℝ) * ((960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ (s - 1) : ℕ) : ℝ) ≤
+          ((2 * k + 2 : ℕ) : ℝ) ^ (4 * a + 11 + 1) := by exact_mod_cast four_a_sq_bound
+      linarith
+    have hc := Nat.mul_le_mul_left (4 * a + 11 + 1) (hilbert_nullstellensatz_core.card_bound_of hι hκ hφ hn hs)
+    refine lt_of_lt_of_le ?_ (pow_le_pow_left₀ (by positivity) hθ _)
+    rw [hR, Nat.cast_pow, div_pow, one_pow, ← pow_mul, div_lt_div_iff₀ (pow_pos hB0 _) (pow_pos hB0 _), one_mul]
+    refine lt_of_le_of_lt (mul_le_mul_of_nonneg_right (growth_factor_real_power_bound hk hs) (pow_pos hB0 _).le) ?_
+    rw [← pow_add]
+    exact pow_lt_pow_right₀ hB (by omega)
+  · rw [formula_hilbert_nullstellensatz_core k s hk, div_mul_eq_mul_div, one_mul, le_div_iff₀ h_pos_x]
+    have h3 : 3 * (960 * k ^ 4 * (k ^ 2 + k) * (12 * k ^ 4) ^ (s - 1)) ≤ size_bound_class.sz k :=
+      (Nat.mul_le_mul_right _ (by norm_num)).trans (four_a_sq_bound.trans (up (by omega)))
+    exact_mod_cast h3
+  · exact lt_of_lt_of_le (by omega) (hg1.trans (up (by omega)))
+  · have h_k_le_d : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    have nonvanishing_log_representation := log_bound_exponential hk hs     hι hn hak
+    have heq : inverse_twelve_k_sq k / k * (size_bound_class.sz k : ℝ) = (size_bound_class.sz k : ℝ) / (12 * (k : ℝ) ^ 3) := by unfold inverse_twelve_k_sq; field_simp
+    have h₁ : (k + 1) * (2 * k + 2)   ^ (a * a + 4) ≤ (2 * k + 2) ^ (a * a + 4 + 1) := by
+      rw [pow_succ' _ (a * a + 4)]
+      exact Nat.mul_le_mul_right _    (by omega)
+    have h₂ : ((k + 1) * (2 * k +     2) ^ (a * a + 4) + 2) * (12 * k ^ 3) ≤ size_bound_class.sz k := by
+      have h4 := four (a * a + 4 +    1)
+      have h1 := one (a * a + 4 +     1)
+      refine le_trans ?_ (up (e :=    a * a + 4 + 1 + 1 + 4) (by omega))
+      rw [pow_add _ (a * a + 4 + 1    + 1)]
+      exact Nat.mul_le_mul (by omega) (by omega)
+    have h₃ : (((k : ℝ) + 1) * (((2   * k + 2) ^ (a * a + 4) : ℕ) : ℝ) + 2) * (12 * (k : ℝ) ^ 3) ≤ size_bound_class.sz k := by
+      exact_mod_cast h₂
+    rw [heq, le_div_iff₀ (by positivity)]
+    refine le_trans ?_ h₃
+    gcongr
+  · have h₁ : (k + 2) ^ s ≤ (2 * k + 2) ^ a :=
+      (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) hs)
+    have h₂ : (iterated_power ι n s k + 1) ^ Fintype.card ι ≤ (2 * k + 2) ^ ((G + 1) * a) := by
+      rw [pow_mul]
+      exact (Nat.pow_le_pow_left hg1 _).trans (Nat.pow_le_pow_right (one _) hι)
+    have h₃ := four ((G + 1) * a)
+    have h₄ := four ((G + 1) * a + 1)
+    have h₅ := one ((G + 1) * a)
+    refine le_trans ?_ (up (e := a + ((G + 1) * a + 2)) (by omega))
+    rw [pow_add _ a]
+    exact Nat.mul_le_mul h₁ (le_trans (by omega) h₄)
+
+theorem bounded_cardinality_statement_main : cardinality_bounded_property := fun ι _ _ _ _ _ n s a k hι hκ hφ quadratic_form_real_part_nonnegativity hn hs hak =>
+  letI := sz_bound_construct a
+  main_counting_bound_transcendence_size_parameter hι hκ hφ quadratic_form_real_part_nonnegativity hn hs hak (E := 20 * (a + 1) ^ 4) rfl le_rfl
+    (min_le_left (weighted_degree_support.bound_d_n_M (Fintype.card ι) n (ceil_ratio_k k s)) (scaled_recursive_bound (Fintype.card ι) n (ceil_ratio_k k s)))
+
+end bounded_height_framework.hilbert_nullstellensatz_core.transcendence_size_parameter

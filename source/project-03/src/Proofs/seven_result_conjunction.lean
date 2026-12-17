@@ -1,0 +1,33 @@
+import Proofs.conjunction_seven_props
+import Proofs.computability_closure
+import Proofs.exponential_sum_diophantine
+import Proofs.computable_diophantine_approx
+import Proofs.approximation_arithmetic_ops
+import Proofs.computable_nonnegativity_bound
+import Proofs.poly_recurrence_number_field
+
+namespace bounded_height_framework.diophantine_approximation_bounds_2.matrix_rank_height_property
+
+theorem conjunction_of_seven_results :
+    existence_of_binet_representation ∧ degree_sum_bound_exponential_and_computability_lemmas ∧ exists_computable_positive_bound ∧ computable_sign_or_combined ∧
+      computable_zero_rank_tests ∧ computable_property_tests ∧ computable_tests_bounded_length :=
+  have h_roth_theorem : complex_approximation_degree_and_conjugate_bound := main_implication_chain_instance_exponential_and_computability_lemmas nonvanishing_determinant_from_weighted_sum complex_approximation_conjugate_symmetry_main
+  have computable_bound_2 : exists_computable_positive_bound := main_theorem_9 h_roth_theorem exists_computable_height_bound_function_exponential_and_computability_lemmas_3
+  have neg_witness_pair : exists_computable_pair_bounded_negativity_witness := computable_pair_existence_from_conditions nonvanishing_determinant_from_weighted_sum h_roth_theorem exists_computable_height_bound_function_exponential_and_computability_lemmas_3 computable_bound_2
+  conjunction_of_seven_properties computable_bound_2 computable_bound_function_existence neg_witness_pair (opaque_implication_chain_three_hypotheses computable_bound_2 neg_witness_pair computable_diophantine_approximation_main)
+
+theorem result_one : existence_of_binet_representation := conjunction_of_seven_results.1
+
+theorem result_two : degree_sum_bound_exponential_and_computability_lemmas := conjunction_of_seven_results.2.1
+
+theorem result_three : exists_computable_positive_bound := conjunction_of_seven_results.2.2.1
+
+theorem result_four : computable_sign_or_combined := conjunction_of_seven_results.2.2.2.1
+
+theorem result_five : computable_zero_rank_tests := conjunction_of_seven_results.2.2.2.2.1
+
+theorem result_six : computable_property_tests := conjunction_of_seven_results.2.2.2.2.2.1
+
+theorem result_seven : computable_tests_bounded_length := conjunction_of_seven_results.2.2.2.2.2.2
+
+end bounded_height_framework.diophantine_approximation_bounds_2.matrix_rank_height_property

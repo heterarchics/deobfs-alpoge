@@ -1,0 +1,12 @@
+import Proofs.height_bound_roth_theorem
+import Proofs.poly_coefficient_norms
+import Proofs.brunn_minkowski_lattice
+import Proofs.valuation_sumset_bound_2
+
+namespace valuation_height_bounds_3.entropy_axioms_and_sumset_bounds.growth_bound_monotonicity
+open bounded_height_framework.V.algebraic_independence_bounding diophantine_approximation_height_bounds
+
+theorem weighted_valuation_sumset_bound_instance : weighted_valuation_sumset_bound fun g => sub_fin_succ 5 (10 ^ 8 * (g + 1) ^ 3) :=
+  core_implies_weighted_bound_entropy_axioms_and_sumset_bounds_2 bounded_poly_closure_properties_holds _ (valuation_height_bounds_3.brunn_minkowski_lattice.main_result_wrapper_brunn_minkowski_lattice bounded_poly_closure_properties_holds _ bounded_height_framework.V.height_bound_roth_theorem.height_bound_specific_growth_height_bound_roth_theorem.1)
+
+end valuation_height_bounds_3.entropy_axioms_and_sumset_bounds.growth_bound_monotonicity

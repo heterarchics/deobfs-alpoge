@@ -1,0 +1,38 @@
+import Proofs.successor_property_hypotheses
+import Proofs.integral_element_criterion_2
+import Proofs.bounded_degree_finsupp
+import Proofs.bounded_degree_representable
+import Proofs.matrix_rank_height_bound
+import Proofs.coeff_natabs_bounds
+import Proofs.product_manifold_instance
+import Proofs.restrict_degree_finite_dim
+import Proofs.integral_dependence_growth
+import Proofs.growth_transfer_definability
+import Proofs.ring_hom_poly_evaluation
+import Proofs.height_bound_conjecture_4
+import Proofs.iterate_growth_bounds_4
+
+noncomputable section
+namespace bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.sub_equiv_mapped_inductive
+open bounded_height_framework_2.V bounded_height_framework_2.V.primcodable_structure bounded_height_framework_2.V.four_distinct_indices
+
+theorem secondary_result_bundle_has_linear_instance : secondary_result_hypotheses_bundle where
+  linear := bounded_height_framework_2.option_elimination_reduction.noether_lemma_main_result
+  relation := bounded_height_framework_2.option_elimination_reduction.complexity_bound_B
+  zeros := bounded_height_framework_2.option_elimination_reduction.main_result_188
+  rank := bounded_height_framework_2.option_elimination_reduction.nullstellensatz_implies_uniform_fiber_transfer
+  small := option_elimination_reduction.product_manifold_instance
+  transfer := bounded_height_framework_2.option_elimination_reduction.lift_preserves_property_d_sieve_bilinear_intersection_axioms
+  degree := algebraic_independence_bound_holds_number_field_approximation_and_witt_vectors
+  witness := integral_dependence_from_growth
+  candidate_solution_finset_solution_search_encoding_3 := growth_conditions_yield_transfer_and_definability
+  traces := height_bound_integer_solutions_holds
+  analytic_derivative_identity := base_result_placeholder
+  fields := universal_conclusion_with_power_holds_number_field_approximation_and_witt_vectors
+
+theorem valuation_bound_at_nine (s : main_result_hypotheses_bundle) (a : ℕ) (lift : height_bound_framework_2.recursive_height_bound_chain.extension_field_existence)
+    (minpoly : size_bound_class.monic_polynomial_from_mvp) (place : derivation_logarithmic_matrix.valuation_subring_separation_derivation_logarithmic_matrix) (pm_map_sigma_mul_G_identity : derivation_logarithmic_matrix.existence_dual_derivations)
+    (ext : derivation_logarithmic_matrix.derivation_uniqueness_from_basis_derivation_logarithmic_matrix_3) : iterate_growth_bounds_3 a (step_three a 9) fun g => 2 ^ step_three a 9 g :=
+  normal_form_power_of_two s a secondary_result_bundle_has_linear_instance lift minpoly place pm_map_sigma_mul_G_identity ext
+
+end bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.sub_equiv_mapped_inductive

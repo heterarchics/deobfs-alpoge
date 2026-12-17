@@ -1,0 +1,13 @@
+module
+public import Proofs.witt_vector_derivative
+public import Proofs.ideal_membership_descent
+public import Proofs.witt_vector_polynomials_2
+
+@[expose] public section
+
+namespace bounded_height_framework.V.four_distinct_indices
+
+theorem wit_partial_lifting_implies_jacobian_solvability : implication_to_number_field_approximation_and_witt_vectors_3 :=
+  main_implication_chain_holds_number_field_approximation_and_witt_vectors derivative_power_identity_witt_vectors ideal_membership_transfer_instance
+
+end bounded_height_framework.V.four_distinct_indices

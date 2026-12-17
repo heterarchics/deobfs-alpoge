@@ -1,0 +1,108 @@
+import Proofs.structure_gauge_reduction
+import Proofs.nullstellensatz_implication
+import Proofs.effective_nullstellensatz_16
+import Proofs.effective_nullstellensatz_chain_2
+import Proofs.ideal_gen_vanishing
+import Proofs.galois_descent_opaque
+import Proofs.tower_bound_existence
+import Proofs.structure_taylor_transfer
+import Proofs.nullstellensatz_chain
+import Proofs.nullstellensatz_valuation_chain
+import Proofs.ring_hom_gauge_transfer
+import Proofs.nonarchimedean_sum_bound
+import Proofs.homogeneous_form_opaque
+import Proofs.gauge_height_bound
+import Proofs.weighted_sum_homogeneity
+import Proofs.field_extension_degree
+import Proofs.transcendence_basis_framework
+import Proofs.structure_gauge_bound
+import Proofs.nullstellensatz_ideal_bound
+import Proofs.bounded_annihilator_prime
+import Proofs.galois_weierstrass_generic
+import Proofs.nullstellensatz_implication_2
+import Proofs.intermediate_field_bound_2
+import Proofs.effective_nullstellensatz_10
+import Proofs.composition_implication
+import Proofs.finite_bertini_kolmogorov
+import Proofs.diophantine_inductive_bounds
+import Proofs.hilbert_irreducibility_valuation
+import Proofs.effective_nullstellensatz_15
+import Proofs.computable_height_bounds
+import Proofs.transcendence_valuation_exports
+import Proofs.smooth_transcendence_consequence
+
+open derivation_frame_existence.primcodable_structure
+
+namespace ideal_saturation_main_theorems.K
+
+theorem full_framework_gauge_exists : C.structure_full_framework where
+  gauge := C.structure_gauge_implies_reduction_data
+  galois_descent := C.theorem_implication_c_effective_nullstellensatz_framework
+  counting_function_def := C.implies_main_result_effective_nullstellensatz_framework
+  inductive_step_framework := C.implication_chain_effective_nullstellensatz_framework
+  prime_gen_criterion := C.main_result_185
+  galois_descent_prop := C.opaque_implication_galois_descent
+  h_frobenius_type := C.main_implication_effective_nullstellensatz_framework_3
+  prop_taylor_approximation_2 := C.structure_extended_implies_taylor_approximation
+  main_implication_25 := C.opaque_main_implication_chain_effective_nullstellensatz_framework
+  eventual_prop := C.main_implication_chain_effective_nullstellensatz_framework
+  transfer_property := C.gauge_data_implies_ring_homomorphism_transfer
+  bounded_abs_value := C.structure_gauge_data_implies_bounded_absolute_value
+  gauge_implies := C.eventual_homogeneous_form_implies_opaque
+  height_bound_9 := C.gauge_data_implies_height_bound
+  ideal_generation := C.structure_gauge_data_implies_ideal_generation_covering
+  effective_nullstellensatz_3 := C.field_extension_degree_chain
+  main_implication_chain_12 := C.nine_proposition_implication_chain
+  gauge_to_transformation_bound := C.structure_gauge_implies_ideal_transformation_bound
+  ideal_height_via_spectrum := C.implication_chain_5
+  gauge_data := C.ideal_height_bound_from_spectral_data
+  gauge_to_automorphism_count := C.galois_to_weierstrass
+  gauge_bound_field := C.implies_effective_nullstellensatz_framework
+  gauge_data_bound := C.structure_gauge_data_implies_intermediate_field_bound
+  effective := C.main_implication_chain_for_effective_nullstellensatz
+  inst := C.theorem_composition_implication
+
+theorem gauge_data_property_holds : C.structure_gauge_data :=
+  have o := sum_map_inl_x
+  have e := E.environment_data_instance
+  have l := E.instance_C0
+  have b := B.instance_of_structure
+  have open_ball := B.ambient_hypotheses_bundle_holds
+  have coordinate_cell := l.hilbert_nullstellensatz_2 o e
+  have gl_integral_lift := b.valuation_divisibility_axioms open_ball
+  have ib := b.valuation_bound_adjoin open_ball
+  have ge := transcendence_main_conjectures.Top.smooth_transcendence_implies_effective_bounds (transcendence_main_conjectures.derives_transcendence_main_conjectures derivation_frame_existence.main_assumptions_bundle_conclusion.subalg_deriv_stability)
+  ⟨open_ball, e, coordinate_cell, l.conductor o e coordinate_cell (l.integrality_indep o e), l.smooth_case_iff_characterization o e, l.bounded_degree_equiv o e, l.homogeneous_implication o e coordinate_cell,
+    l.matrix_inverse_bound_2 o e (l.ideal_divisor_exists o e), l.ideal_divisor_exists o e, l.monotone_majorization_2 o e, l.chain_step_5 o e, ib, gl_integral_lift, b.good_point_exists open_ball, b.exists_derivation_on_quotient_by_principal_ideal open_ball,
+    b.ring_hom_eq_ratios open_ball gl_integral_lift (b.good_point_exists open_ball) (b.dual_frame_valuation_extension_dual_height_bound_instances open_ball) (b.uniqueness_x open_ball (b.derivation_bound_3 open_ball ib)) (b.valuation_transfer_implies_triviality open_ball),
+    closure_axioms_instance_with_rings.existence_of_frame_main o irreducibility_data_holds open_ball.local_ring_unit_property_2, closure_axioms_instance_with_rings.bounded_degree_growth o irreducibility_data_holds (closure_axioms_instance_with_rings.witt_vector_polynomial_construction o) open_ball.local_ring_unit_property_2,
+    derivation_frame_existence.instance_of_structure.traceDual o.valuation_facts, derivation_frame_existence.instance_derivation_frame_existence_5.hull derivation_frame_existence.instance_derivation_frame_existence_5.valuation_ext_prop, ge.1, ge.2.2⟩
+
+theorem extended_data_property_holds : C.structure_extended_data :=
+  have f := E.analytic_data_instance
+  have l := E.instance_C0
+  ⟨f, l.equiv_main_axioms_2 f, l.h_equiv_ring_ops_closed f, l.equiv_resultant_prop f (l.equiv_main_axioms_2 f) (l.h_equiv_ring_ops_closed f)⟩
+
+theorem height_bound_adjoin_top_holds : height_bound_adjoin_top :=
+  decomposition_to_height_bound_implication E.environment_data_instance.sized E.environment_data_instance.height_bound_10 (opaque_conditional_main_statement bounded_height_framework_2.schneider_transcendence_height.valuation_wronskian_bound_main_schneider_transcendence_height derivation_frame_existence.main_assumptions_bundle_conclusion.compactness)
+
+theorem primitive_recursive_height_discriminant_bound : primitive_recursive_height_discriminant := hypothesis_chain_implies_primitive_recursive_height implies_spectral_sl2_analytic_3 base_case_finite_dimensional (bounded_coefficients_imply_log_height_bound base_case_finite_dimensional) (implies_prop_a_to_b E.environment_data_instance.abs_val_bound) bounded_height_framework_2.additive_point_functor.is_height_bound_conjectures_and_lattice_reduction_2
+
+end ideal_saturation_main_theorems.K
+
+namespace ideal_saturation_main_theorems.finite_bertini_kolmogorov
+
+theorem unit_vector_list : theta_algebraicity_bound_property :=
+  have z := derivation_frame_existence.main_assumptions_bundle_conclusion
+  K.linear_constraints.combined_height_bound_existence_computable_enumeration_number_fields sum_map_inl_x E.environment_data_instance E.analytic_data_instance E.instance_C0 (main_result_from_ordering_hypothesis sum_map_inl_x) (stability_axiom_structure_witness.multiplicative_jordan_chevalley sum_map_inl_x.matrix_substitution_polynomial)
+    (stability_axiom_structure_witness.span_ideal_saturation sum_map_inl_x.todiophantine_full_statement_extends_hypotheses sum_map_inl_x.nonvanishing_det) ⟨base_case_ideal_saturation_main_theorems_2, construct_tangent_result_from_axioms derivation_frame_existence.instance_of_structure (main_hypotheses_bundle_holds.prime_ideal_division z.analytic_solution_data
+      (bounded_height_framework_2.main_multivariable_approximation.seq_elem.liouville_growth z.cauchy_integral_torus_2 z.analytic_solution_set)) diophantine_framework_witness instance_of_structure,
+      main_result_derivation_frame_existence derivation_frame_existence.instance_of_structure ideal_saturation_main_theorems.conjunction_x.1 (derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_imply_global_bound derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_hold) ideal_saturation_main_theorems.conjunction_x.2 diophantine_framework_witness instance_of_structure, K.height_bound_adjoin_top_holds⟩
+    valuation_transfer_conditions_hold.1 K.K_prop K.primitive_recursive_height_discriminant_bound B.ambient_hypotheses_bundle_holds.inductive_step_prop B.ambient_hypotheses_bundle_holds.f_is_additive F.valuation_subring_transfer_property_effective_nullstellensatz_implication_chain
+
+theorem holds : effective_ideal_finiteness.effective_bounded_finiteness := (F.main_composite_bound B.ambient_hypotheses_bundle_holds.f_is_additive F.valuation_subring_transfer_property_effective_nullstellensatz_implication_chain).2.2
+  (K.field_data.property_from_good K.gauge_data_property_holds K.extended_data_property_holds K.full_framework_gauge_exists (E.instance_C0.search E.analytic_data_instance) B.transcendence_degree_valuation_existence_holds K.K_prop K.height_bound_adjoin_top_holds K.primitive_recursive_height_discriminant_bound)
+
+theorem fiber_card : valuation_ring_ideal_equivalence.noetherian_fiberwise_analysis := (G.main_composite_bound K.theorem_K_g K.instance_K_g).1 holds
+
+end ideal_saturation_main_theorems.finite_bertini_kolmogorov

@@ -1,0 +1,13 @@
+module
+public import Proofs.valuation_heights_kahler
+public import Proofs.number_field_height_bounds_2
+
+@[expose] public section
+
+noncomputable section
+namespace valuation_height_bounds_3.heights_valuations_kahler
+
+theorem number_field_height_lemmas_conjunction : number_field_height_lemmas_height_bound_conjecture_chain_3 :=
+  bounded_height_framework.valuation_transcendence_main.constructible_set_conclusion_bundle.number_field_height_lemmas_conjunction
+
+end valuation_height_bounds_3.heights_valuations_kahler

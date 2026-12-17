@@ -1,0 +1,16 @@
+import Proofs.witt_vector_valuation_2
+import Proofs.witt_vector_polynomials
+import Proofs.graded_polynomial_height
+import Proofs.witt_vector_valuation_rename
+import Proofs.height_log_norm_identity
+import Proofs.house_bound_embeddings
+import Proofs.polynomial_height_def
+import Proofs.primitive_recursive_arithmetic
+import Proofs.degree_bound_computability
+import Proofs.denominator_clearing_bound
+
+namespace bounded_height_framework.diophantine_approximation_bounds.hilbert_bound_definitions
+
+def condition_a_scaled_integral_point_implication : Prop := algebraic_number_theory_minkowski.scaled_integral_point_implication
+
+end bounded_height_framework.diophantine_approximation_bounds.hilbert_bound_definitions

@@ -1,0 +1,42 @@
+import Proofs.smooth_frame_composite_bound
+import Proofs.approximation_property
+import Proofs.proper_approximation_property
+import Proofs.smooth_frame_criterion
+import Proofs.smooth_frame_approximation
+import Proofs.integral_closure_forms
+import Proofs.smooth_approximation_stalk
+import Proofs.kahler_differential_covering
+import Proofs.tensor_transcendence_basis
+import Proofs.kaehler_differential_span_3
+import Proofs.height_asymptotic_main
+import Proofs.height_inequality_bounds
+import Proofs.height_bound_base_change
+import Proofs.valuation_ring_implication_chain
+import Proofs.smooth_frame_criterion_2
+import Proofs.eight_hypotheses_conjunction
+import Proofs.nonvanishing_implication_chain
+import Proofs.dual_derivations_valuation_3
+
+namespace bounded_height_framework_2.recursive_bound_theorems.ackermann_iterate_bounds
+open bounded_height_framework_2.gaussian_theta_transformations.smooth_frame_approximation_height_bounds
+
+theorem birational_geometry_bundle_instance_ackermann_iterate_bounds_3 : birational_geometry_bundle_valuation_extension_main_theorems where
+  formal_smoothness_pullback_lifting := approximation_property_public
+  proper := proper_approximation_property_smooth_frame_approximation_height_bounds_2
+  germ_image_set := main_theorem_public
+  option_eval_helper := kaehler_differential_closing_unconditional
+  polarization_data_result := nonvanishing_implication_chain
+  up := main_result_instance_smooth_frame_approximation_height_bounds
+  exists_prime_set_bounding_discriminant := valuation_ring_smooth_frame_criterion_smooth_frame_approximation_height_bounds_3
+  quotient_property := theorem_chain_two_unconditional
+  taylor := valuation_ring_smooth_frame_criterion_implies_derivation_smooth_frame
+  commutator_is_torsion := theorem_chain_four_smooth_frame_approximation_height_bounds_3
+  eight_hyp_imply_extension := conjunction_of_eight_hypotheses_placeholder
+  degree := integral_closure_namespace
+  down := height_bound_base_change_result
+  auxiliary_polynomial_pair := kaehler_differential_module_main_holds
+  theta := main_theorem_smooth_frame_approximation_height_bounds
+  smooth := counting_function_comparison_main_result
+  top := property_transfer_with_height_bound
+
+end bounded_height_framework_2.recursive_bound_theorems.ackermann_iterate_bounds

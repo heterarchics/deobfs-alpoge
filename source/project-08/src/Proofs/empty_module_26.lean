@@ -1,0 +1,2 @@
+module
+public import Proofs.lift_preserves_closure

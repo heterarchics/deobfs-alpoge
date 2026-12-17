@@ -1,0 +1,374 @@
+module
+public import Proofs.fast_growing_dependence_bounds
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.heights_valuations_kahler
+
+open MvPolynomial bounded_height_framework.V.algebraic_independence_bounding
+
+variable {σ τ : Type}
+
+private def sum_natAbs_coeffs (P : MvPolynomial σ ℤ) : ℕ := ∑ a ∈ P.support, (P.coeff a).natAbs
+
+private theorem bounded_degree_iff {g : ℕ} {P : MvPolynomial σ ℤ} :
+    main_estimates_and_descent g P ↔ P.totalDegree ≤ g ∧ sum_natAbs_coeffs P ≤ 2 ^ g := Iff.rfl
+
+private theorem sum_le_map_of_inj_on {α β : Type*} {s : Finset β} {t : Finset α} (φ : β → α)
+    (hφ : Set.InjOn φ s) (hst : ∀ b ∈ s, φ b ∈ t) (h : α → ℕ) :
+    ∑ b ∈ s, h (φ b) ≤ ∑ a ∈ t, h a := by
+  classical
+  rw [← Finset.sum_image hφ]
+  exact Finset.sum_le_sum_of_subset fun a ha => by
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.1 ha
+    exact hst b hb
+
+private theorem coeff_sum_eq_on_support_subset (P : MvPolynomial σ ℤ) {S : Finset (σ →₀ ℕ)}
+    (h : P.support ⊆ S) : sum_natAbs_coeffs P = ∑ a ∈ S, (P.coeff a).natAbs := by
+  refine Finset.sum_subset h fun a _ ha => ?_
+  have : P.coeff a = 0 := by simpa using ha
+  simp [this]
+
+private theorem sum_nat_abs_coeffs_neg (P : MvPolynomial σ ℤ) : sum_natAbs_coeffs (-P) = sum_natAbs_coeffs P := by
+  simp [sum_natAbs_coeffs, support_neg]
+
+private theorem mvpoly_coeff_sum_triangle (P Q : MvPolynomial σ ℤ) :
+    sum_natAbs_coeffs (P + Q) ≤ sum_natAbs_coeffs P + sum_natAbs_coeffs Q := by
+  classical
+  rw [coeff_sum_eq_on_support_subset (P + Q) support_add,
+    coeff_sum_eq_on_support_subset P Finset.subset_union_left,
+    coeff_sum_eq_on_support_subset Q Finset.subset_union_right, ← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun a _ => by simpa using Int.natAbs_add_le (P.coeff a) (Q.coeff a)
+
+private theorem height_finset_sum_le_iterated_pderiv_height {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ ℤ) :
+    sum_natAbs_coeffs (∑ i ∈ s, f i) ≤ ∑ i ∈ s, sum_natAbs_coeffs (f i) := by
+  classical
+  refine Finset.induction_on s (by simp [sum_natAbs_coeffs]) ?_
+  intro j s hj ih
+  rw [Finset.sum_insert hj, Finset.sum_insert hj]
+  exact (mvpoly_coeff_sum_triangle _ _).trans (Nat.add_le_add_left ih _)
+
+private theorem nat_abs_of_monomial (s : σ →₀ ℕ) (c : ℤ) : sum_natAbs_coeffs (monomial s c) ≤ c.natAbs := by
+  classical
+  rw [coeff_sum_eq_on_support_subset _ support_monomial_subset]
+  simp
+
+private theorem coeff_sum_C_le (m : ℤ) : sum_natAbs_coeffs (C m : MvPolynomial σ ℤ) ≤ m.natAbs := by
+  rw [C_apply]; exact nat_abs_of_monomial _ _
+
+private theorem coeff_sum_one_le : sum_natAbs_coeffs (1 : MvPolynomial σ ℤ) ≤ 1 := by
+  rw [← C_1]; exact coeff_sum_C_le 1
+
+private theorem coeff_sum_mul_le_heights_valuations_kahler (P Q : MvPolynomial σ ℤ) :
+    sum_natAbs_coeffs (P * Q) ≤ sum_natAbs_coeffs P * sum_natAbs_coeffs Q := by
+  have h : P * Q = ∑ a ∈ P.support, ∑ b ∈ Q.support,
+      monomial (a + b) (P.coeff a * Q.coeff b) := by
+    conv_lhs => rw [P.as_sum, Q.as_sum]
+    rw [Finset.sum_mul_sum]
+    simp only [monomial_mul_monomial]
+  rw [h]
+  calc _ ≤ ∑ a ∈ P.support, ∑ b ∈ Q.support, (P.coeff a).natAbs * (Q.coeff b).natAbs := by
+        refine (height_finset_sum_le_iterated_pderiv_height _ _).trans (Finset.sum_le_sum fun a _ => ?_)
+        refine (height_finset_sum_le_iterated_pderiv_height _ _).trans (Finset.sum_le_sum fun b _ => ?_)
+        exact (nat_abs_of_monomial _ _).trans (Int.natAbs_mul _ _).le
+    _ = sum_natAbs_coeffs P * sum_natAbs_coeffs Q := by rw [sum_natAbs_coeffs, sum_natAbs_coeffs, Finset.sum_mul_sum]
+
+private theorem coeff_sum_finprod_le {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ ℤ) :
+    sum_natAbs_coeffs (∏ i ∈ s, f i) ≤ ∏ i ∈ s, sum_natAbs_coeffs (f i) := by
+  classical
+  refine Finset.induction_on s (by simpa using coeff_sum_one_le) ?_
+  intro j s hj ih
+  rw [Finset.prod_insert hj, Finset.prod_insert hj]
+  exact (coeff_sum_mul_le_heights_valuations_kahler _ _).trans (Nat.mul_le_mul_left _ ih)
+
+private theorem coeff_sum_pow_le (P : MvPolynomial σ ℤ) (k : ℕ) :
+    sum_natAbs_coeffs (P ^ k) ≤ sum_natAbs_coeffs P ^ k := by
+  induction k with
+  | zero => simpa using coeff_sum_one_le
+  | succ k ih =>
+    rw [pow_succ, pow_succ]
+    exact (coeff_sum_mul_le_heights_valuations_kahler _ _).trans (Nat.mul_le_mul_right _ ih)
+
+private theorem finsupp_single_le_total_heights_valuations_kahler (a : σ →₀ ℕ) (i : σ) : a i ≤ a.sum fun _ e => e := by
+  have hle : Finsupp.single i (a i) ≤ a := Finsupp.single_le_iff.2 le_rfl
+  conv_rhs => rw [← tsub_add_cancel_of_le hle]
+  rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), Finsupp.sum_single_index rfl]
+  exact Nat.le_add_left _ _
+
+private theorem integrality_degree_monotone_polynomial_homogenization_lift {g g' : ℕ} {P : MvPolynomial σ ℤ} (h : g ≤ g') (hP : main_estimates_and_descent g P) :
+    main_estimates_and_descent g' P :=
+  ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right two_pos h)⟩
+
+private theorem X_var (i : σ) : main_estimates_and_descent 1 (X i : MvPolynomial σ ℤ) :=
+  bounded_degree_iff.2 ⟨(totalDegree_X i).le,
+    (nat_abs_of_monomial (Finsupp.single i 1) 1).trans (by norm_num)⟩
+
+private theorem int_coeff_bounded {g : ℕ} (m : ℤ) (hm : m.natAbs ≤ 2 ^ g) :
+    main_estimates_and_descent g (C m : MvPolynomial σ ℤ) :=
+  bounded_degree_iff.2 ⟨by rw [totalDegree_C]; exact Nat.zero_le g, (coeff_sum_C_le m).trans hm⟩
+
+private theorem neg_height {g : ℕ} {P : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P) : main_estimates_and_descent g (-P) :=
+  bounded_degree_iff.2 ⟨by rw [totalDegree_neg]; exact hP.1, by rw [sum_nat_abs_coeffs_neg]; exact hP.2⟩
+
+private theorem add_height_succ {g : ℕ} {P Q : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P) (hQ : main_estimates_and_descent g Q) :
+    main_estimates_and_descent (g + 1) (P + Q) := by
+  refine bounded_degree_iff.2 ⟨(totalDegree_add P Q).trans (max_le (hP.1.trans (Nat.le_succ g))
+    (hQ.1.trans (Nat.le_succ g))), (mvpoly_coeff_sum_triangle P Q).trans ?_⟩
+  have h1 := hP.2
+  have h2 := hQ.2
+  rw [pow_succ]
+  change sum_natAbs_coeffs P ≤ 2 ^ g at h1
+  change sum_natAbs_coeffs Q ≤ 2 ^ g at h2
+  omega
+
+private theorem product_degree_bound_homogenization_degree_bounds_2 {g g' : ℕ} {P Q : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P)
+    (hQ : main_estimates_and_descent g' Q) :
+    main_estimates_and_descent (g + g') (P * Q) :=
+  bounded_degree_iff.2 ⟨(totalDegree_mul P Q).trans (Nat.add_le_add hP.1 hQ.1),
+    (coeff_sum_mul_le_heights_valuations_kahler P Q).trans (by rw [pow_add]; exact Nat.mul_le_mul hP.2 hQ.2)⟩
+
+private theorem pow_height_mul {g : ℕ} {P : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P) (k : ℕ) :
+    main_estimates_and_descent (k * g) (P ^ k) :=
+  bounded_degree_iff.2 ⟨(totalDegree_pow P k).trans (Nat.mul_le_mul_left k hP.1),
+    (coeff_sum_pow_le P k).trans
+      ((Nat.pow_le_pow_left hP.2 k).trans (by rw [mul_comm k g, pow_mul]))⟩
+
+private theorem pderiv_support_formula (P : MvPolynomial σ ℤ) (i : σ) : pderiv i P =
+    ∑ a ∈ P.support, monomial (a - Finsupp.single i 1) (P.coeff a * (a i : ℤ)) := by
+  conv_lhs => rw [P.as_sum]
+  rw [map_sum]
+  simp only [pderiv_monomial]
+
+private theorem pderiv_term_totalDegree_le (P : MvPolynomial σ ℤ) (i : σ) (a : σ →₀ ℕ)
+    (ha : a ∈ P.support) :
+    (monomial (a - Finsupp.single i 1) (P.coeff a * (a i : ℤ))).totalDegree ≤ P.totalDegree := by
+  by_cases hi : a i = 0
+  · simp [hi]
+  · refine (totalDegree_monomial_le _ _).trans (le_trans ?_ (le_totalDegree ha))
+    have hle : Finsupp.single i 1 ≤ a := Finsupp.single_le_iff.2 (by omega)
+    conv_rhs => rw [← tsub_add_cancel_of_le hle]
+    rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl)]
+    exact Nat.le_add_right _ _
+
+private theorem pderiv_height {g : ℕ} {P : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P) (i : σ) :
+    main_estimates_and_descent (2 * g) (pderiv i P) := by
+  rw [pderiv_support_formula]
+  refine bounded_degree_iff.2 ⟨totalDegree_finsetSum_le fun a ha =>
+    (pderiv_term_totalDegree_le P i a ha).trans (hP.1.trans (by omega)), ?_⟩
+  calc _ ≤ ∑ a ∈ P.support, (P.coeff a).natAbs * g := by
+        refine (height_finset_sum_le_iterated_pderiv_height _ _).trans (Finset.sum_le_sum fun a ha =>
+          (nat_abs_of_monomial _ _).trans ?_)
+        rw [Int.natAbs_mul, Int.natAbs_natCast]
+        exact Nat.mul_le_mul_left _ ((finsupp_single_le_total_heights_valuations_kahler a i).trans ((le_totalDegree ha).trans hP.1))
+    _ = sum_natAbs_coeffs P * g := by rw [sum_natAbs_coeffs, Finset.sum_mul]
+    _ ≤ 2 ^ g * 2 ^ g := Nat.mul_le_mul hP.2 Nat.lt_two_pow_self.le
+    _ = 2 ^ (2 * g) := by rw [two_mul, pow_add]
+
+private theorem rename_height {g : ℕ} {P : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P) (f : σ → τ) :
+    main_estimates_and_descent g (rename f P) := by
+  refine bounded_degree_iff.2 ⟨(totalDegree_rename_le f P).trans hP.1, ?_⟩
+  have h : rename f P = ∑ a ∈ P.support, monomial (Finsupp.mapDomain f a) (P.coeff a) := by
+    conv_lhs => rw [P.as_sum]
+    rw [map_sum]
+    simp only [rename_monomial]
+  rw [h]
+  exact ((height_finset_sum_le_iterated_pderiv_height _ _).trans
+    (Finset.sum_le_sum fun a _ => nat_abs_of_monomial _ _)).trans hP.2
+
+private theorem gheight_support_bound {g : ℕ} {P : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P) :
+    P.support.card ≤ 2 ^ g := by
+  refine le_trans ?_ hP.2
+  rw [Finset.card_eq_sum_ones]
+  exact Finset.sum_le_sum fun a ha => Int.natAbs_pos.2 (mem_support_iff.1 ha)
+private theorem monomial_prod_height {g g' : ℕ} (f : σ → MvPolynomial τ ℤ) (hf : ∀ i, main_estimates_and_descent g' (f i))
+    (a : σ →₀ ℕ) (ha : (∑ i ∈ a.support, a i) ≤ g) :
+    main_estimates_and_descent (g * g') (∏ i ∈ a.support, f i ^ a i) := by
+  refine bounded_degree_iff.2 ⟨(totalDegree_finsetProd _ _).trans ?_, (coeff_sum_finprod_le _ _).trans ?_⟩
+  · calc ∑ i ∈ a.support, (f i ^ a i).totalDegree ≤ ∑ i ∈ a.support, a i * g' :=
+          Finset.sum_le_sum fun i _ => (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ (hf i).1)
+      _ = (∑ i ∈ a.support, a i) * g' := (Finset.sum_mul _ _ _).symm
+      _ ≤ g * g' := Nat.mul_le_mul_right _ ha
+  · calc ∏ i ∈ a.support, sum_natAbs_coeffs (f i ^ a i) ≤ ∏ i ∈ a.support, 2 ^ (g' * a i) :=
+          Finset.prod_le_prod fun i _ => (coeff_sum_pow_le _ _).trans
+            ((Nat.pow_le_pow_left (hf i).2 _).trans (by rw [pow_mul]))
+      _ = 2 ^ (g' * ∑ i ∈ a.support, a i) := by rw [Finset.prod_pow_eq_pow_sum, Finset.mul_sum]
+      _ ≤ 2 ^ (g * g') := Nat.pow_le_pow_right two_pos
+          ((Nat.mul_comm _ _).trans_le (Nat.mul_le_mul_right _ ha))
+
+private theorem aeval_height {g g' : ℕ} {P : MvPolynomial σ ℤ} (hP : main_estimates_and_descent g P)
+    (f : σ → MvPolynomial τ ℤ) (hf : ∀ i, main_estimates_and_descent g' (f i)) : main_estimates_and_descent (g + g * g') (aeval f P) := by
+  have h : aeval f P = ∑ a ∈ P.support, C (P.coeff a) * ∏ i ∈ a.support, f i ^ a i := by
+    conv_lhs => rw [P.as_sum]
+    rw [map_sum]
+    simp only [aeval_monomial, Finsupp.prod, algebraMap_eq]
+  have log_height_bound : ∀ a ∈ P.support, main_estimates_and_descent (g * g') (∏ i ∈ a.support, f i ^ a i) := fun a ha =>
+    monomial_prod_height f hf a ((le_totalDegree ha).trans hP.1)
+  rw [h]
+  refine bounded_degree_iff.2 ⟨totalDegree_finsetSum_le fun a ha => ?_, ?_⟩
+  · refine (totalDegree_mul _ _).trans ?_
+    rw [totalDegree_C, zero_add]
+    exact (log_height_bound a ha).1.trans (Nat.le_add_left _ _)
+  · calc _ ≤ ∑ a ∈ P.support, (P.coeff a).natAbs * 2 ^ (g * g') :=
+          (height_finset_sum_le_iterated_pderiv_height _ _).trans (Finset.sum_le_sum fun a ha =>
+            (coeff_sum_mul_le_heights_valuations_kahler _ _).trans (Nat.mul_le_mul (coeff_sum_C_le _) (log_height_bound a ha).2))
+      _ = sum_natAbs_coeffs P * 2 ^ (g * g') := by rw [sum_natAbs_coeffs, Finset.sum_mul]
+      _ ≤ 2 ^ g * 2 ^ (g * g') := Nat.mul_le_mul_right _ hP.2
+      _ = 2 ^ (g + g * g') := (pow_add _ _ _).symm
+
+private theorem finset_sum_prod_height {ι : Type*} {g : ℕ} (s : Finset ι) (f : ι → MvPolynomial σ ℤ)
+    (hf : ∀ i ∈ s, main_estimates_and_descent g (f i)) :
+    main_estimates_and_descent (g + s.card) (∑ i ∈ s, f i) ∧ main_estimates_and_descent (s.card * g) (∏ i ∈ s, f i) := by
+  refine ⟨bounded_degree_iff.2 ⟨totalDegree_finsetSum_le fun i hi =>
+    (hf i hi).1.trans (Nat.le_add_right _ _), ?_⟩, bounded_degree_iff.2 ⟨?_, ?_⟩⟩
+  · calc sum_natAbs_coeffs (∑ i ∈ s, f i) ≤ ∑ i ∈ s, sum_natAbs_coeffs (f i) := height_finset_sum_le_iterated_pderiv_height _ _
+      _ ≤ s.card • 2 ^ g := Finset.sum_le_card_nsmul _ _ _ fun i hi => (hf i hi).2
+      _ ≤ 2 ^ s.card * 2 ^ g := by
+          rw [smul_eq_mul]; exact Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le
+      _ = 2 ^ (g + s.card) := by rw [← pow_add, Nat.add_comm]
+  · calc (∏ i ∈ s, f i).totalDegree ≤ ∑ i ∈ s, (f i).totalDegree := totalDegree_finsetProd _ _
+      _ ≤ s.card • g := Finset.sum_le_card_nsmul _ _ _ fun i hi => (hf i hi).1
+      _ = s.card * g := smul_eq_mul _ _
+  · calc sum_natAbs_coeffs (∏ i ∈ s, f i) ≤ ∏ i ∈ s, sum_natAbs_coeffs (f i) := coeff_sum_finprod_le _ _
+      _ ≤ (2 ^ g) ^ s.card := Finset.prod_le_pow_card _ _ _ fun i hi => (hf i hi).2
+      _ = 2 ^ (s.card * g) := by rw [← pow_mul, Nat.mul_comm]
+
+private theorem matrix_det_height {ι : Type} [Fintype ι] [DecidableEq ι] {g : ℕ}
+    (M : Matrix ι ι (MvPolynomial σ ℤ)) (hM : ∀ i j, main_estimates_and_descent g (M i j)) :
+    main_estimates_and_descent (Fintype.card ι * (g + Fintype.card ι)) M.det := by
+  have bounded_dep_constant : ∀ e : Equiv.Perm ι,
+      ((Equiv.Perm.sign e : ℤ) : MvPolynomial σ ℤ) = C (Equiv.Perm.sign e : ℤ) := fun e => by
+    rw [← map_intCast (C : ℤ →+* MvPolynomial σ ℤ), Int.cast_id]
+  have H_product_rule : ∀ e : Equiv.Perm ι, main_estimates_and_descent (Fintype.card ι * g) (∏ i, M (e i) i) := fun e => by
+    have := (finset_sum_prod_height Finset.univ (fun i => M (e i) i) (fun i _ => hM _ _)).2
+    rwa [Finset.card_univ] at this
+  rw [Matrix.det_apply']
+  refine bounded_degree_iff.2 ⟨totalDegree_finsetSum_le fun e _ => ?_, ?_⟩
+  · rw [bounded_dep_constant]
+    refine (totalDegree_mul _ _).trans ?_
+    rw [totalDegree_C, zero_add]
+    exact (H_product_rule e).1.trans (Nat.mul_le_mul_left _ (Nat.le_add_right _ _))
+  · calc _ ≤ ∑ _e : Equiv.Perm ι, 2 ^ (Fintype.card ι * g) :=
+          (height_finset_sum_le_iterated_pderiv_height _ _).trans (Finset.sum_le_sum fun e _ => by
+            rw [bounded_dep_constant]
+            refine (coeff_sum_mul_le_heights_valuations_kahler _ _).trans ?_
+            have h1 := coeff_sum_C_le (σ := σ) (Equiv.Perm.sign e : ℤ)
+            rw [Int.units_natAbs] at h1
+            calc _ ≤ 1 * 2 ^ (Fintype.card ι * g) := Nat.mul_le_mul h1 (H_product_rule e).2
+              _ = _ := Nat.one_mul _)
+      _ = (Fintype.card ι).factorial * 2 ^ (Fintype.card ι * g) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, smul_eq_mul]
+      _ ≤ 2 ^ (Fintype.card ι * Fintype.card ι) * 2 ^ (Fintype.card ι * g) :=
+          Nat.mul_le_mul_right _ ((Nat.factorial_le_pow _).trans (by
+            rw [pow_mul]; exact Nat.pow_le_pow_left Nat.lt_two_pow_self.le _))
+      _ = 2 ^ (Fintype.card ι * (g + Fintype.card ι)) := by rw [← pow_add]; congr 1; ring
+private theorem coeff_sum_alg_equiv_decompose (R : MvPolynomial (σ ⊕ τ) ℤ) (a : σ →₀ ℕ) (b : τ →₀ ℕ) :
+    ((sumAlgEquiv ℤ σ τ R).coeff a).coeff b = R.coeff (a.sumElim b) := by
+  have h : ((sumAlgEquiv ℤ σ τ R).coeff a).coeff b =
+      R.coeff (Finsupp.sumFinsuppAddEquivProdFinsupp.symm (a, b)) := by
+    simp [sumAlgEquiv, AddMonoidAlgebra.curryAlgEquiv, AddMonoidAlgebra.curryRingEquiv,
+      AddMonoidAlgebra.curryAddEquiv]
+  rw [h, Finsupp.sumFinsuppAddEquivProdFinsupp_symm_apply]
+
+private theorem sumAlgEquiv_coeff_height {g : ℕ} {R : MvPolynomial (σ ⊕ τ) ℤ} (hR : main_estimates_and_descent g R)
+    (a : σ →₀ ℕ) : main_estimates_and_descent g ((sumAlgEquiv ℤ σ τ R).coeff a) := by
+  have hmem : ∀ b ∈ ((sumAlgEquiv ℤ σ τ R).coeff a).support, a.sumElim b ∈ R.support := fun b hb =>
+    mem_support_iff.2 (by rw [← coeff_sum_alg_equiv_decompose]; exact mem_support_iff.1 hb)
+  refine bounded_degree_iff.2 ⟨?_, ?_⟩
+  · unfold totalDegree
+    refine Finset.sup_le fun b hb => ?_
+    have h1 : (a.sumElim b).sum (fun _ e => e) = (a.sum fun _ e => e) + b.sum fun _ e => e :=
+      Finsupp.sum_sumElim _ _ _
+    have h2 := le_totalDegree (hmem b hb)
+    have h3 := hR.1
+    omega
+  · calc sum_natAbs_coeffs ((sumAlgEquiv ℤ σ τ R).coeff a)
+        = ∑ b ∈ ((sumAlgEquiv ℤ σ τ R).coeff a).support, (R.coeff (a.sumElim b)).natAbs := by
+          simp only [sum_natAbs_coeffs, coeff_sum_alg_equiv_decompose]
+      _ ≤ sum_natAbs_coeffs R := sum_le_map_of_inj_on (fun b => a.sumElim b)
+          (fun b _ b' _ h => Finsupp.ext fun x => by
+            simpa using DFunLike.congr_fun h (Sum.inr x)) hmem fun m => (R.coeff m).natAbs
+      _ ≤ 2 ^ g := hR.2
+
+private theorem gheight_optionEquivLeft {g : ℕ} {R : MvPolynomial (Option σ) ℤ}
+    (hR : main_estimates_and_descent g R) : bounded_univariate_poly_of_mv g (optionEquivLeft ℤ σ R) := by
+  refine ⟨?_, fun k => bounded_degree_iff.2
+    ⟨(totalDegree_coeff_optionEquivLeft_le ℤ σ R k).trans hR.1, ?_⟩⟩
+  · rw [natDegree_optionEquivLeft]; exact (degreeOf_le_totalDegree R none).trans hR.1
+  · calc sum_natAbs_coeffs ((optionEquivLeft ℤ σ R).coeff k)
+        = ∑ d ∈ ((optionEquivLeft ℤ σ R).coeff k).support, (R.coeff (d.optionElim k)).natAbs := by
+          simp only [sum_natAbs_coeffs, optionEquivLeft_coeff_coeff]
+      _ ≤ sum_natAbs_coeffs R := sum_le_map_of_inj_on (fun d : σ →₀ ℕ => d.optionElim k)
+          (fun d _ d' _ h => by simpa [Finsupp.some_optionElim] using congrArg Finsupp.some h)
+          (fun d hd => mem_support_iff.2 (by
+            rw [← optionEquivLeft_coeff_coeff]; exact mem_support_iff.1 hd))
+          fun m => (R.coeff m).natAbs
+      _ ≤ 2 ^ g := hR.2
+
+private theorem gheight_option_bound {g : ℕ} {R : MvPolynomial (Option σ) ℤ}
+    (hR : bounded_univariate_poly_of_mv g (optionEquivLeft ℤ σ R)) : main_estimates_and_descent (2 * g + 1) R := by
+  have hcoeff : ∀ m, R.coeff m = ((optionEquivLeft ℤ σ R).coeff (m none)).coeff m.some :=
+      fun m => by
+    rw [optionEquivLeft_coeff_coeff, Finsupp.optionElim_some]
+  have hmem : ∀ m ∈ R.support,
+      m none ≤ g ∧ m.some ∈ ((optionEquivLeft ℤ σ R).coeff (m none)).support := by
+    intro m hm
+    have h := mem_support_iff.1 hm
+    rw [hcoeff] at h
+    exact ⟨(Polynomial.le_natDegree_of_ne_zero fun h0 => h (by simp [h0])).trans hR.1,
+      mem_support_iff.2 h⟩
+  refine bounded_degree_iff.2 ⟨?_, ?_⟩
+  · unfold totalDegree
+    refine Finset.sup_le fun m hm => ?_
+    obtain ⟨h1, h2⟩ := hmem m hm
+    have h3 := le_totalDegree h2
+    have h4 := (hR.2 (m none)).1
+    have h5 : m.sum (fun _ e => e) = m none + m.some.sum fun _ e => e :=
+      Finsupp.sum_option_index _ _ (fun _ => rfl) (fun _ _ _ => rfl)
+    omega
+  · have last_component : ∀ k, ∑ m ∈ R.support with m none = k, (R.coeff m).natAbs ≤
+        sum_natAbs_coeffs ((optionEquivLeft ℤ σ R).coeff k) := by
+      intro k
+      have hc : ∑ m ∈ R.support with m none = k, (R.coeff m).natAbs =
+          ∑ m ∈ R.support with m none = k,
+            (((optionEquivLeft ℤ σ R).coeff k).coeff m.some).natAbs :=
+        Finset.sum_congr rfl fun m hm => by rw [hcoeff, (Finset.mem_filter.1 hm).2]
+      rw [hc]
+      refine sum_le_map_of_inj_on (fun m : Option σ →₀ ℕ => m.some) ?_ ?_
+        (fun d : σ →₀ ℕ => (((optionEquivLeft ℤ σ R).coeff k).coeff d).natAbs)
+      · intro m hm m' hm' h
+        have hk := (Finset.mem_filter.1 hm).2
+        have hk' := (Finset.mem_filter.1 hm').2
+        have h' : m.some = m'.some := h
+        calc m = m.some.optionElim (m none) := (Finsupp.optionElim_some m).symm
+          _ = m'.some.optionElim (m' none) := by rw [h', hk, hk']
+          _ = m' := Finsupp.optionElim_some m'
+      · intro m hm
+        obtain ⟨hm1, hk⟩ := Finset.mem_filter.1 hm
+        rw [← hk]
+        exact (hmem m hm1).2
+    have hsplit : sum_natAbs_coeffs R =
+        ∑ k ∈ Finset.range (g + 1), ∑ m ∈ R.support with m none = k, (R.coeff m).natAbs :=
+      (Finset.sum_fiberwise_of_maps_to (s := R.support) (t := Finset.range (g + 1))
+        (g := fun m : Option σ →₀ ℕ => m none) (f := fun m => (R.coeff m).natAbs)
+        (fun m hm => Finset.mem_range.2 (by have := (hmem m hm).1; omega))).symm
+    calc sum_natAbs_coeffs R
+        = ∑ k ∈ Finset.range (g + 1), ∑ m ∈ R.support with m none = k, (R.coeff m).natAbs := hsplit
+      _ ≤ ∑ _k ∈ Finset.range (g + 1), 2 ^ g :=
+          Finset.sum_le_sum fun k _ => (last_component k).trans (hR.2 k).2
+      _ = (g + 1) * 2 ^ g := by rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
+      _ ≤ 2 ^ (g + 1) * 2 ^ g := Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le
+      _ = 2 ^ (2 * g + 1) := by rw [← pow_add]; congr 1; omega
+
+theorem main_result_instance : polynomial_l1_norm_height := by
+  intro σ τ g g' P Q
+  refine ⟨fun h hP => integrality_degree_monotone_polynomial_homogenization_lift h hP, bounded_degree_iff.2 ⟨by simp, by simp [sum_natAbs_coeffs]⟩,
+    fun i => X_var i, fun m hm => int_coeff_bounded m hm, fun hP => neg_height hP,
+    fun hP hQ => add_height_succ hP hQ, fun hP hQ => product_degree_bound_homogenization_degree_bounds_2 hP hQ, fun hP k => pow_height_mul hP k,
+    fun hP i => pderiv_height hP i, fun hP f => rename_height hP f, fun hP => gheight_support_bound hP,
+    fun hP f hf => aeval_height hP f hf, fun s f hf => finset_sum_prod_height s f hf, ?_,
+    fun R hR a => sumAlgEquiv_coeff_height hR a, fun R hR => gheight_optionEquivLeft hR,
+    fun R hR => gheight_option_bound hR⟩
+  intro _ _ M hM
+  exact matrix_det_height M hM
+
+end valuation_height_bounds_4.heights_valuations_kahler

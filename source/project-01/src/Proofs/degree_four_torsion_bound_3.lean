@@ -1,0 +1,9 @@
+import Proofs.base_case_nonzero_exponent
+import Proofs.torsion_point_degree_bound
+
+namespace computable_ideal_bound_torsion
+theorem main_result_degree_four : ideal_saturation_main_theorems.computable_ideal_bound_exists_computable_ideal_enumeration := ideal_saturation_main_theorems.main_result_degree_four
+theorem finiteness_and_bounded_coefficients_a1_b0 : ideal_saturation_main_theorems.main_result_a1_b0 := ideal_saturation_main_theorems.finiteness_and_bounded_coefficients_a1_b0
+theorem hilbert_irreducibility_criterion_applied : ∀ a : ℕ, 0 < a → ideal_saturation_main_theorems.homogeneous_valuation_dichotomy a 0 := ideal_saturation_main_theorems.base_case_ideal_saturation_main_theorems_4
+theorem property_inductive_step : ∀ a b : ℕ, 0 < a → ideal_saturation_main_theorems.height_bounds_and_homogenization a b → (ideal_saturation_main_theorems.computable_enumeration_number_fields a b ∧ ideal_saturation_main_theorems.height_bound_theorem a b) ∧ ideal_saturation_main_theorems.homogeneous_valuation_dichotomy a b := fun _ _ => ideal_saturation_main_theorems.property_inductive_step
+end computable_ideal_bound_torsion

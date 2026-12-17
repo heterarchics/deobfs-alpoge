@@ -1,0 +1,177 @@
+module
+public import Proofs.descent_composite_theorem
+public import Proofs.gaussian_theta_transform_3
+public import Proofs.theta_quasi_periodicity_3
+public import Proofs.symplectic_theta_determinant
+public import Proofs.theta_transform_main
+public import Proofs.gaussian_theta_vanishing
+public import Proofs.gaussian_theta_finite
+public import Proofs.monic_locus_injectivity
+public import Proofs.prime_ideal_nullstellensatz
+public import Proofs.hilbert_irred_homogenization
+public import Proofs.subfield_coefficient_poly
+public import Proofs.gaussian_theta_twist
+public import Proofs.gaussian_theta_transformations_5
+public import Proofs.galois_conjugacy_implication
+public import Proofs.gaussian_theta_roots
+public import Proofs.equivariant_permutation_injectivity
+public import Proofs.gaussian_theta_transformations_2
+public import Proofs.period_matrix_simplification
+public import Proofs.eval_kernel_period_property
+public import Proofs.field_embedding_extension
+public import Proofs.cyclotomic_root_transformations
+public import Proofs.coprime_mod_parity
+public import Proofs.gaussian_theta_scaling
+public import Proofs.ring_equiv_complex_iso
+public import Proofs.base_case_period_equivalence
+public import Proofs.theta_transformation_law
+public import Proofs.mv_polynomial_coeff_construction
+public import Proofs.matrix_eval_vanishing
+public import Proofs.monomial_series_convergence
+public import Proofs.gaussian_sum_hermitian_construction
+public import Proofs.galois_monomial_coefficients
+public import Proofs.gaussian_theta_transformations_12
+public import Proofs.rational_vector_bounds
+public import Proofs.gaussian_theta_summability_8
+public import Proofs.fourier_uniqueness
+public import Proofs.gaussian_theta_denominator
+public import Proofs.basis_complex_span
+public import Proofs.gaussian_theta_invariance
+public import Proofs.bidegree_component_galois
+public import Proofs.poly_eval_homogeneity
+public import Proofs.bounded_degree_reduction
+public import Proofs.gaussian_theta_scaling_2
+public import Proofs.adjoin_fraction_ring
+public import Proofs.matrix_determinant_reduction
+public import Proofs.specialized_eval_analytic
+public import Proofs.jacobian_det_identity
+public import Proofs.theta_series_nonvanishing_2
+public import Proofs.root_unity_embedding
+public import Proofs.theta_determinant_formula
+public import Proofs.theta_series_expansion
+public import Proofs.matrix_integrality_symmetry
+public import Proofs.twisted_polynomial_map
+public import Proofs.basis_coefficient_reconstruction
+public import Proofs.weighted_poly_components
+public import Proofs.symplectic_int_matrix_cast
+public import Proofs.symplectic_theta_multiplier
+public import Proofs.theta_symplectic_transformation
+public import Proofs.theta_multiplier_det
+public import Proofs.matrix_deformation_theta
+public import Proofs.condition_a_implies_b
+public import Proofs.matrix_eval_continuity
+public import Proofs.symplectic_theta_compactness
+public import Proofs.theta_transformation_laws
+public import Proofs.theta_transformation_law_2
+public import Proofs.homogeneous_theta_chain
+public import Proofs.gaussian_theta_deformation
+public import Proofs.symmetric_matrix_deformation
+public import Proofs.bezout_quotient_evaluation
+public import Proofs.root_norm_fiber_continuity
+public import Proofs.mv_poly_smoothness
+public import Proofs.generic_prime_evaluation
+public import Proofs.polynomial_measure_zero
+public import Proofs.ideal_localization_eval
+public import Proofs.smooth_parametrization_local
+public import Proofs.matrix_generic_membership
+public import Proofs.fiber_roots_approximation
+public import Proofs.poly_eval_continuity
+public import Proofs.companion_matrix_resultant
+public import Proofs.gaussian_theta_bounds_4
+public import Proofs.generator_scaling_nullstellensatz
+public import Proofs.integrality_period_property
+public import Proofs.alternating_map_kahler_diff
+public import Proofs.kahler_wedge_multilinear
+public import Proofs.kahler_differential_basis
+public import Proofs.kahler_exterior_power
+public import Proofs.period_nonvanishing_eval
+public import Proofs.specialization_cone_ratio
+public import Proofs.jacobian_determinant_theta
+public import Proofs.weighted_homogeneous_lift
+public import Proofs.gaussian_summability_theta_3
+public import Proofs.analytic_zero_set_measure
+public import Proofs.prime_ideal_independence
+public import Proofs.primitive_element_separability
+public import Proofs.quadratic_form_bounds_2
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem main_conclusion_from_hypotheses_gaussian_theta_transformations
+    (h_zero_locus_2 : zero_locus_membership_prop) (hχ : nonvanishing_on_divisible_level)
+    (divisibility_prop : divisibility_nonvanishing_prop) (h_frame_nonvanishing_2 : frame_nonvanishing_property_gaussian_theta_transformations_2)
+    (hprime : prime_ideal_condition) (trans_degree_exact : transcendence_degree_exact)
+    (boolean_component_weight : theta_nonvanishing_gaussian_theta_transformations_4) (h_theta_transformations_2 : theta_nonvanishing_gaussian_theta_transformations_5) (hInj : theta_proportional_implies_lattice_shift)
+    (h_theta_transformations : theta_modular_transformation_gaussian_theta_transformations_3) (h_theta_periodic : theta_equivalence_periodic) (h_inj_result : existence_differentiable_theta_correspondence)
+    (h_applied_result : continuous_theta_map_quasi_periodicity) (h_periodic_affine : periodic_differentiable_is_affine) (left_kernel_of_one_minus_eps : affine_theta_implies_symplectic)
+    (theta_nonvanish : theta_constant_nonvanishing_reduction) (h_ideal_containment : ideal_containment_for_large_multiples_gaussian_theta_transformations_3)
+    (h_divisibility_threshold : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → monic_polynomial_annihilation_property_gaussian_theta_transformations g M) :
+    reduced_existence_statement := by
+  have hU : ∀ g : ℕ, rational_matrix_uniqueness g := main_result_17 fourier_uniqueness_theorem
+  obtain ⟨hdesc, gaussian_transformations⟩ := main_composite_theorem_gaussian_theta_transformations alternative_main_conclusion
+    main_structural_result_proved main_convergence_prop_gaussian_theta_transformations_2 main_result_17
+    galois_equivariance_implies_polynomial_action_gaussian_theta_transformations_3 main_result_gaussian_theta_transformations_24
+    (fun g M => main_result_gaussian_theta_transformations_17 (g := g) (M := M)) main_result_gaussian_theta_transformations_18
+    fourier_uniqueness_theorem (fun g M => main_result_gaussian_theta_transformations_2 (g := g) (M := M))
+    subfield_span_property_holds main_theorem_gaussian_theta_transformations_3 main_result_54
+  have h_c_prime_2 : existence_of_zprime_for_related_matrices := main_conclusion_gaussian_theta_transformations_2 h_theta_transformations h_theta_periodic h_inj_result h_applied_result h_periodic_affine
+    hInj left_kernel_of_one_minus_eps theta_transformation_property_placeholder theta_nonvanish
+  have hconj : uniform_bound_for_main_property := conjugacy_main_result closure_under_ring_maps_and_twists_gaussian_theta_transformations_2 hdesc
+    gaussian_transformations main_implication_vanishing_gaussian_theta_transformations_2 main_implication_proportional_twist_gaussian_theta_transformations_3 h_zero_locus_2 hχ finset_preservation_under_sigma_permutation
+    boolean_component_weight h_c_prime_2 instance_gaussian_theta_transformations_6 main_implication_g_positive_gaussian_theta_transformations_3 scaling_invariance_of_vanishing_gaussian_theta_transformations_3
+    hprime trans_degree_exact prime_ideal_equality_from_independence_gaussian_theta_transformations_3 algebraic_independence_preserved_under_ring_iso_gaussian_theta_transformations_3 base_case_twisted_period_equivalence_at_zero
+  have h_theta_unique : theta_transformation_uniqueness := main_result_placeholder_gaussian_theta_transformations_5 hInj boolean_component_weight
+  have h_theta_det : theta_transformation_determinant := main_result_under_hypotheses_gaussian_theta_transformations_2 h_theta_unique
+    (uniform_bounded_theta_multiplier_implication
+      (implication_chain_theta_main level_two_theta_multiplier_holds existence_theta_multiplier_determinant_gaussian_theta_transformations_2))
+  have invariant_eq_proof : invariant_equality_conjecture := main_modular_form_result h_theta_transformations h_theta_periodic h_inj_result h_applied_result
+    h_periodic_affine hInj left_kernel_of_one_minus_eps theta_transformation_property_placeholder theta_nonvanish boolean_component_weight
+    (symplectic_theta_determinant_condition_gaussian_theta_transformations_2 h_theta_unique h_theta_det)
+  have h_period_matrix_cont : period_matrix_continuity := condition_a_implies_b_main
+    continuous_on_nonvanishing_set_holds
+    (theta_nonvanishing_implies_compact_witness continuous_on_nonvanishing_set_holds
+      theta_transformation_property_placeholder h_theta_transformations_2)
+    (main_implication_chain_placeholder h_theta_transformations h_theta_periodic h_inj_result h_applied_result h_periodic_affine hInj left_kernel_of_one_minus_eps
+      automorphic_form_convergence_main theta_nonvanish)
+  have h_invariant_conjecture : invariant_continuity_conjecture :=
+    main_result_gaussian_theta_transformations_4 invariant_eq_proof main_theorem_gaussian_theta_transformations_7 h_zero_locus_2 h_period_matrix_cont
+  have h_construction_conjecture : geometric_construction_conjecture := main_chain_of_implications_gaussian_theta_transformations hχ
+    ideal_primality_conjecture_holds (main_theorem_instance_gaussian_theta_transformations_5 h_frame_nonvanishing_2 divisibility_prop main_theorem_gaussian_theta_transformations_7)
+    (period_continuity_implication_result h_zero_locus_2 hχ h_period_matrix_cont)
+    (main_result_73 main_theorem_gaussian_theta_transformations_13
+      generic_finiteness_main_result fiber_cardinality_upper_semi_continuity_instance dimension_bound_from_local_parametrization_gaussian_theta_transformations_2
+      generic_property_holds_almost_everywhere
+      (prime_to_monic_implication_gaussian_theta_transformations_2 prime_ideal_transfer_unconditional
+        (closed_to_monic_implication_gaussian_theta_transformations_2 closed_set_generic_injectivity_instance
+          monic_zero_locus_separation_gaussian_theta_transformations_2))
+      generic_separation_property_holds generic_membership_from_parametrization_gaussian_theta_transformations_2)
+  have h_existence_7 : existence_with_coefficient_restriction := main_result_with_descent_concludes_existence
+    main_reduction_step_holds main_result_conditional_gaussian_theta_transformations h_divisibility_threshold invariant_eq_proof h_invariant_conjecture h_construction_conjecture
+    (hilbert_irreducibility_bound_implies_prop
+      (polynomialization_implies_bound_gaussian_theta_transformations_3 main_continuous_root_polynomialization_holds))
+    main_result_holds ideal_primality_conjecture_holds nonvanishing_of_sigma_function_gaussian_theta_transformations_2
+    theta_function_analytic_on_univ main_theorem_gaussian_theta_transformations_9 hχ
+    (fun g M => main_result_from_hypotheses_gaussian_theta_transformations (theta_main_result (g := g) (M := M))
+      (main_result_gaussian_theta_transformations_16 g M) (hU g))
+  have h_eval_identity : ∀ (g M : ℕ) (hM : 0 < M), automorphism_evaluation_identity g M hM := fun g M hM =>
+    main_implication_vanishing_transfer g M hM
+      (main_result_implication g M hM (theta_main_result (g := g) (M := M))
+        (main_result_gaussian_theta_transformations_16 g M) (hU g) (galois_compatibility_property_unconditional g M hM))
+  have hN := opaque_main_result_statement h_existence_7 h_eval_identity (is_gaussian_theta_transformations transcendence_basis_coefficient_realization_gaussian_theta_transformations_3)
+    (final_reduction_chain_theorem (main_result_101 theta_function_analytic_on_univ zero_set_of_analytic_function_is_null)
+      jacobian_determinant_identity_gaussian_theta_transformations_2 theta_function_analytic_on_univ)
+    (transcendence_degree_implies_basis_existence trans_degree_exact) h_ideal_containment nonvanishing_of_sigma_function_gaussian_theta_transformations_2 root_of_unity_in_embedding_range_gaussian_theta_transformations_2
+    galois_embedding_factorization_gaussian_theta_transformations_2 embedding_extension_exists_gaussian_theta_transformations_2 divisibility_prop hχ instance_gaussian_theta_transformations_6
+  have hB := existence_of_divisor_with_property integrality_main_period_property kahler_wedge_scaling_identity_gaussian_theta_transformations_3
+    kahler_wedge_multilinearity_gaussian_theta_transformations_3 period_lattice_generation_instance period_base_change_compatibility_holds
+    period_nonvanishing_injection_instance main_result_47 main_result_82 hχ
+    (uniform_monic_annihilation_implies_result_gaussian_theta_transformations_2 h_divisibility_threshold)
+  exact conjugacy_from_periodicity conditional_main_implication_holds galois_embedding_factorization_gaussian_theta_transformations_2
+    equivariant_permutation_exists_gaussian_theta_transformations_3 instance_gaussian_theta_transformations_6 period_matrix_identity_simplification_gaussian_theta_transformations_3
+    conditional_period_property_implication_main embedding_extension_exists_gaussian_theta_transformations_2 hconj hN hB
+
+end bounded_height_framework.gaussian_theta_transformations
+

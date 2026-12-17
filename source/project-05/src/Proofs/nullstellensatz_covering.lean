@@ -1,0 +1,50 @@
+import Proofs.hilbert_nullstellensatz_core
+import Proofs.covering_system_tower_height
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.hilbert_nullstellensatz_core
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial
+
+theorem conditional_main_implication_hilbert_nullstellensatz_core (hf : assignment_existence) (boolean_component_weight : implication_to_val_property) (hs : polynomial_evaluation_bound_hilbert_nullstellensatz_core) (hd_one_one : parameter_growth_conditions) : existence_of_val_satisfying_assignment := by
+  intro ι κ φ _ _ _ n s k c1 c2 matrix_divisibility_implies_subspace_preservation four_element_fin_vector shifted_cl_index main_result_146 Q J z ρ u g τ γ left_kernel_of_one_minus_eps hH
+  have h_pos_2 : (0 : ℝ) < J := lt_of_lt_of_le (by exact_mod_cast Nat.mul_pos (Nat.succ_pos Q) (tower_height_at_least_one k)) left_kernel_of_one_minus_eps
+  obtain ⟨hz, hρ, hu⟩ := hH
+  have hτ : ∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4 := fun l => ⟨by
+    by_contra h
+    push_neg at h
+    have h0 : 0 ≤ negation_vector (z l) := Real.log_nonneg (le_max_left _ _)
+    have : τ l * J < 0 := mul_neg_of_neg_of_pos h h_pos_2
+    linarith [(hz l).1], (hz l).2⟩
+  obtain ⟨x, hA, hG, h_tau_eq⟩ := hf ι φ s k c1 matrix_divisibility_implies_subspace_preservation (by omega) main_result_146 g τ γ (fun j f => negation_vector (eval z (u j f)) / J) hτ
+    (fun j hj => ⟨fun f => ⟨((hu j hj).1 f).2.1, div_nonneg (Real.log_nonneg (le_max_left _ _)) h_pos_2.le, by
+      rw [div_le_iff₀ h_pos_2]; linarith [((hu j hj).1 f).2.2.2]⟩, (hu j hj).2.2.1, (hu j hj).2.2.2⟩)
+  exact ⟨x, boolean_component_weight hs hd_one_one ι κ φ n s k c1 c2 matrix_divisibility_implies_subspace_preservation four_element_fin_vector shifted_cl_index main_result_146 Q J z ρ u g τ γ x left_kernel_of_one_minus_eps ⟨hz, hρ, hu⟩ hA
+    (fun i f hi => ((h_tau_eq i f).1 hi).2), hA, hG⟩
+
+theorem general_finite_type_covering_system (h1 : spectrum_map_composition) (h_aeval_invariance : dimension_ratio_bound) (h1f : congruence_monotonicity_bound) (h2 : galois_ring_of_integers) (h_sz_bound : sz_bound_and_solution_property_ideal_membership_bounds) (h_assignment_existence : assignment_existence) (val_property_implication : implication_to_val_property) (h_27 : polynomial_evaluation_bound_hilbert_nullstellensatz_core) (h_sub_ne_zero : product_ideal_membership_ideal_membership_bounds) (eval_sum_result : weight_bound_via_dp) (combined_framework_bounds : combined_framework_conclusion_ideal_membership_bounds)
+    (hd_one_one : parameter_growth_conditions) : ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ), covering_system_property_hilbert_nullstellensatz_core ι κ φ n s k := by
+  intro ι κ φ _ _ _ n s k c1 c2 matrix_divisibility_implies_subspace_preservation four_element_fin_vector shifted_cl_index main_result_146
+  obtain ⟨hk, hwf⟩ := h_sz_bound ι κ φ n s k c1 c2 matrix_divisibility_implies_subspace_preservation four_element_fin_vector shifted_cl_index main_result_146
+  refine ⟨all_structs ι κ φ n s k, ?_, ?_⟩
+  · intro T hT
+    obtain ⟨x, -, rfl⟩ := List.mem_map.1 hT
+    exact ⟨hwf x, hk, le_rfl⟩
+  · intro Q J z ρ u g τ γ left_kernel_of_one_minus_eps hH
+    obtain ⟨x, hV, hF⟩ := conditional_main_implication_hilbert_nullstellensatz_core h_assignment_existence val_property_implication h_27 hd_one_one ι κ φ n s k c1 c2 matrix_divisibility_implies_subspace_preservation four_element_fin_vector shifted_cl_index main_result_146 Q J z ρ u g τ γ left_kernel_of_one_minus_eps hH
+    refine ⟨main_structure_instance_transcendence_size_parameter ι κ φ n s k x, List.mem_map.2 ⟨x, by simp, rfl⟩, evaluate_y_over_D (s := s) (k := k) n z ρ u, hV, ?_⟩
+    intro p _ N hp hN h_scaled_bound_6 hR
+    exact combined_framework_bounds h1 h_aeval_invariance h1f h2 h_sub_ne_zero eval_sum_result hd_one_one ι κ φ n s k c1 c2 matrix_divisibility_implies_subspace_preservation four_element_fin_vector shifted_cl_index main_result_146 z ρ u g τ γ x p N _ _
+      (fun i f => negation_vector (eval z (u i f)) / J) (fun c => ⟨(hH.2.1 c).1.1, by rw [(hH.2.1 c).2]; exact dvd_zero _⟩)
+      (fun j hj f => ((hH.2.2 j hj).1 f).1.1) hp hN h_scaled_bound_6 (fun _ _ => Int.ModEq.refl _) (fun _ _ => rfl) hF.2 hR hF.1
+
+theorem opaque_relation_under_11_hypotheses (h1 : spectrum_map_composition) (h_aeval_invariance : dimension_ratio_bound) (h1f : congruence_monotonicity_bound) (h2 : galois_ring_of_integers) (h_sz_bound : sz_bound_and_solution_property_ideal_membership_bounds) (h_assignment_existence : assignment_existence) (val_property_implication : implication_to_val_property) (h_27 : polynomial_evaluation_bound_hilbert_nullstellensatz_core) (h_sub_ne_zero : product_ideal_membership_ideal_membership_bounds) (eval_sum_result : weight_bound_via_dp) (combined_framework_bounds : combined_framework_conclusion_ideal_membership_bounds)
+    (hd_one_one : parameter_growth_conditions) : cover_property_bounded_height_framework tower_height :=
+  covering_system_implies_tower_height_bound (general_finite_type_covering_system h1 h_aeval_invariance h1f h2 h_sz_bound h_assignment_existence val_property_implication h_27 h_sub_ne_zero eval_sum_result combined_framework_bounds hd_one_one)
+
+theorem opaque_relation_under_17_hypotheses (h1 : spectrum_map_composition) (h_aeval_invariance : dimension_ratio_bound) (h1f : congruence_monotonicity_bound) (h2 : galois_ring_of_integers) (h_sz_bound : sz_bound_and_solution_property_ideal_membership_bounds) (h_assignment_existence : assignment_existence) (val_property_implication : implication_to_val_property) (h_27 : polynomial_evaluation_bound_hilbert_nullstellensatz_core)
+    (framework_chain : framework_implication_chain) (h_intro_var_11 : product_in_ideal_class_ideal_membership_bounds) (h_intro_var_7 : evaluation_membership_bounds_hilbert_nullstellensatz_core_3) (h_main_hypothesis : monomial_case_bound) (h_intro_var_29 : atom_power_case_bound) (h_main_hypothesis_5 : linear_combination_remainder_bound) (eval_sum_result : weight_bound_via_dp) (combined_framework_bounds : combined_framework_conclusion_ideal_membership_bounds) (hd_one_one : parameter_growth_conditions) :
+    cover_property_bounded_height_framework tower_height :=
+  opaque_relation_under_11_hypotheses h1 h_aeval_invariance h1f h2 h_sz_bound h_assignment_existence val_property_implication h_27 (framework_chain h1f hd_one_one h_intro_var_11 h_intro_var_7 h_main_hypothesis h_intro_var_29 h_main_hypothesis_5) eval_sum_result combined_framework_bounds hd_one_one
+
+end bounded_height_framework.hilbert_nullstellensatz_core

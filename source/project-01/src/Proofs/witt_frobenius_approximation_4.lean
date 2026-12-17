@@ -1,0 +1,9 @@
+import Proofs.witt_frobenius_approximation_2
+
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.evaluation_continuity_factorization.witt_frobenius_approximation_main
+
+theorem main_result_six_hypotheses_witt_frobenius_approximation_main (h : main_implication_chain_witt_frobenius_approximation_main) (h₁ : exists_approximation_after_map_witt_frobenius_approximation_main_3) (h₂ : product_approximation_exists) (h₃ : triangular_linear_map)
+    (h₄ : recursive_expansion_formula) (h₅ : height_bound_transfer) : bounded_height_framework_2.algebraic_number_theory_minkowski.asymptotic_existence_statement :=
+  h h₁ h₂ h₃ h₄ h₅
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.evaluation_continuity_factorization.witt_frobenius_approximation_main

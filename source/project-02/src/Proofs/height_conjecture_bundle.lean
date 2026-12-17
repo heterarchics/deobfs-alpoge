@@ -1,0 +1,33 @@
+import Proofs.height_conjecture_bundle_3
+import Proofs.finite_place_height_local_weights
+import Proofs.transcendence_basis_derivations
+import Proofs.rational_approx_bounds_2
+import Proofs.padic_approximation_height
+import Proofs.lift_property_d_height
+import Proofs.baker_method_estimate
+import Proofs.auxiliary_system_monotone
+import Proofs.padic_norm_finite_bounds
+import Proofs.lift_preserves_property
+import Proofs.rational_poly_height_bound
+import Proofs.block_determinant_formula
+import Proofs.derivation_monotonicity_valuations
+import Proofs.lift_height_equivalence
+import Proofs.padic_norm_height_conjecture
+import Proofs.finite_place_uniformizer
+
+namespace bounded_height_framework.height_conjecture_bundle
+
+open bounded_height_framework.V.algebraic_independence_bounding
+
+theorem seq_elem : valuation_subring_axioms :=
+  ⟨main_implication_chain_holds_height_conjecture_bundle, block_matrix_determinant_formula, height_bound_extension_lemma_height_conjecture_bundle_2, matrix_height_implication_height_conjecture_bundle_2, cone_valuation_power_pi, main_theorem_32,
+    lift_preserves_property_b_height_conjecture_bundle_2, lift_preserves_property_c_height_conjecture_bundle_2, lift_preserves_property_d_height_conjecture_bundle_2, lift_preserves_height_bound_property, opaque_result, lift_preserves_height_degree_equivalence,
+    main_theorem_53, product_fiber_local_sections⟩
+
+theorem combined_height_bound_conclusion_height_conjecture_bundle_2 : equal_sums_powers_main := structure_properties seq_elem
+
+theorem constant_sheaf_log_height_inequality : log_height_inequality_height_conjecture_bundle (iterated_99_composition const) :=
+  have lift : ∀ G, good_function_structure_probabilistic_independence_bounds G → Lift G (iterated_99_composition G) := fun _ h => ⟨h, h.pow_99_iterate_bounded_by_f_omega (i := 1) (by norm_num)⟩
+  lift_preserves_log_height_inequality _ _ (lift _ (diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds.def_convergent_sequence_b_holds.1.iterate_pair_distinct 4)) combined_height_bound_conclusion_height_conjecture_bundle_2.2.2.1
+
+end bounded_height_framework.height_conjecture_bundle

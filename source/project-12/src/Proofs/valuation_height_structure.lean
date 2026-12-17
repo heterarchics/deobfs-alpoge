@@ -1,0 +1,173 @@
+import Proofs.integral_over_adjoin_inverse
+import Proofs.transcendental_adjoin_integrality
+import Proofs.dual_basis_integrality
+import Proofs.adjoin_transcendental
+import Proofs.padic_alg_cl_frame
+import Proofs.padic_valuation_approx_2
+import Proofs.padic_cubic_element
+import Proofs.valuation_gamma_decomp
+import Proofs.approximate_derivation_valuation
+import Proofs.valuation_triviality_kernel
+import Proofs.ordered_group_valuation
+import Proofs.valuation_map_monotone
+import Proofs.valuation_ring_filtration
+import Proofs.weierstrass_curve_invariants
+import Proofs.padic_residue_construction
+import Proofs.padic_complex_graph
+import Proofs.padic_absolute_value
+import Proofs.valuation_derivation_bounds
+import Proofs.padic_valuation_approximation
+import Proofs.valuation_sum_squares
+import Proofs.derivation_valuation_bounds_3
+import Proofs.derivation_valuation_bounds_2
+import Proofs.wronskian_derivation_identity
+import Proofs.valuation_weight_monotone
+import Proofs.derivation_nonvanishing_determinant
+import Proofs.valuation_encoding_homomorphism
+import Proofs.valuation_permutation_bound
+import Proofs.valuation_lex_projection
+import Proofs.derivation_valuation_descent
+import Proofs.ordered_group_construction
+import Proofs.directional_valuation_bounds
+import Proofs.valuation_inequality_chain
+import Proofs.ordered_group_construction_2
+import Proofs.valuation_symmetric_fn
+import Proofs.valuation_lattice_laws
+import Proofs.valuation_core_laws
+import Proofs.valuation_component_power
+import Proofs.bounded_exponent_prod
+import Proofs.value_group_mk_construction
+import Proofs.abc_polynomial_degree
+import Proofs.gamma_order_valuation
+import Proofs.valuation_quadratic_bounds
+import Proofs.ordered_group_valuation_2
+import Proofs.derivation_valuation_perm
+import Proofs.pow_seven_order
+import Proofs.valuation_level_sets
+import Proofs.hypothesis_implies_conclusion
+import Proofs.full_conditions_implies_conclusion
+import Proofs.cyclic_perm_valuation
+import Proofs.valuation_dichotomy_main
+import Proofs.approximate_derivation_structure
+import Proofs.valuation_case_analysis
+import Proofs.lex_valuation_projection
+import Proofs.valuation_order_properties_2
+import Proofs.valuation_order_invariance
+import Proofs.valuation_int_part_laws
+import Proofs.gamma_order_cross_ratio_2
+import Proofs.integer_span_sublist
+import Proofs.gamma_valuation_decomp
+import Proofs.valuation_order_monotonicity
+import Proofs.valuation_gamma_decomposition
+import Proofs.gamma_order_construction
+import Proofs.valuation_group_lex_order
+import Proofs.gamma_order_cross_ratio
+import Proofs.valuation_pair_lex
+import Proofs.valuation_order_monotonicity_2
+import Proofs.valuation_complex_propagation
+import Proofs.complex_weight_valuation
+import Proofs.derivation_valuation_wronskian
+import Proofs.transcendental_rat_func_equiv
+import Proofs.valuation_integral_closure_2
+import Proofs.value_group_gamma
+import Proofs.transcendental_residues_elliptic
+import Proofs.main_conjecture_proof
+import Proofs.eighth_root_conjecture
+import Proofs.normed_base_field
+import Proofs.norm_bound_existence
+import Proofs.root_power_identity
+import Proofs.norm_approx_implication
+import Proofs.divided_power_valuation
+import Proofs.final_witness_eighth_power
+import Proofs.valuation_height_bounds_2
+import Proofs.valuation_eighth_power_sums
+import Proofs.valuation_transcendence_degree
+import Proofs.taylor_coefficient_lift_gamma
+import Proofs.derivation_witt_vector
+import Proofs.derivation_valuation_transfer
+import Proofs.valuation_approx_derivation
+import Proofs.valuation_order_weights
+import Proofs.valuation_order_properties
+import Proofs.valuation_gamma_hom
+import Proofs.valuation_residue_order
+import Proofs.valuation_fin_conversion
+import Proofs.valuation_dichotomy_bounds
+import Proofs.valuation_seventh_power
+import Proofs.valuation_approximation_transfer
+
+namespace bounded_height_framework.four_distinct_indices
+
+section heights_valuations_kahler
+open Polynomial valuation_height_bounds_4 bounded_height_framework.valuation_derivation_framework
+
+theorem kaehler_rank_formula_under_quadratic_extension (h : heights_valuations_kahler.quadratic_extension_genus_formula) : mordell_heights_and_laurent_derivatives := by
+  intro k K _ _ _ _ f t y hf hd ⟨h1, h2, h3, h4⟩
+  have hn : (X ^ 2 - C f : k[X][X]).natDegree = 2 := natDegree_X_pow_sub_C
+  exact (h k K f t y hf hd ⟨h1, h2, by simp [h3], by omega, by rw [hn, h4]⟩).2
+
+theorem bounded_valuations_implies_structure_result : bounded_valuations_implies_structure_valuation_derivation_framework :=
+  have h := heights_valuations_kahler.opaque_namespace_conjunction_result heights_valuations_kahler.integral_basis_existence_holds_heights_valuations_kahler heights_valuations_kahler.kaehler_trace_equivalence_holds (heights_valuations_kahler.main_result_heights_valuations_kahler_3 heights_valuations_kahler.kaehler_trace_equivalence_holds)
+  valuation_ring_filtration h.2 (kaehler_rank_formula_under_quadratic_extension h.1)
+
+theorem sigma_type_weight_level_sets : height_bound_specialization := valuation_derivation_bounds valuation_uniqueness_convergence derivation_element_implies_conclusion_instance approximate_derivation_valuation_extension
+
+theorem norm_le_one_case_result : norm_le_one_case := valuation_map_elliptic_points sigma_type_weight_level_sets ordered_group_valuation_lemmas continuous_derivation_valuation_bounds main_theorem_3
+
+theorem norm_gt_one_case_result : norm_gt_one_case := main_theorem_large_norm_valuation_derivation_framework_3 sigma_type_weight_level_sets ordered_group_valuation_lemmas continuous_derivation_valuation_bounds main_theorem_3
+end heights_valuations_kahler
+
+section valuation_dichotomy_main
+open bounded_height_framework.valuation_dichotomy_main
+
+theorem implies_loc : Loc :=
+  have a : polynomial_data_structure := ⟨derivation_valuation_error_bounds, all_key_properties_conjunction, main_theorem_holds all_key_properties_conjunction, quadratic_error_valuation_bounds⟩
+  have s := main_result_17 a
+  ⟨a, s, valuation_monotone_map_and_property_z a s, valuation_permutation_bound_derivation a s, main_result_instance_valuation_dichotomy_main a s (valuation_permutation_bound_derivation a s), implication_order_degree_valuation_bound a s⟩
+
+theorem advance_and_pair : bounded_by_power_set :=
+  ⟨implies_loc, loc_implies_nondegenerate_sub implies_loc, main_theorem implies_loc, valuation_inequality_chain_main implies_loc, loc_implies_order_degree_sub_flat implies_loc,
+    valuation_symmetry_and_equality implies_loc.2.1 (loc_implies_nondegenerate_sub implies_loc) (main_theorem implies_loc) (valuation_inequality_chain_main implies_loc) (loc_implies_order_degree_sub_flat implies_loc),
+    main_result_positivity, valuation_core_properties, valuation_component_power_bounds, main_theorem_12⟩
+
+theorem valuation_bound_property_result : valuation_bound_property_valuation_dichotomy_main :=
+  main_implication_chain_holds_valuation_dichotomy_main (valuation_edge_propagation advance_and_pair) (main_result_valuation_dichotomy_main_3 advance_and_pair (main_result_loc_implies_prop_a implies_loc)) (implies_hypothesis_c advance_and_pair)
+    (implies_hypothesis_d advance_and_pair) (hypotheses_imply_conclusion_e advance_and_pair ordered_group_valuation) (cyclic_permutation_valuation_order advance_and_pair ordered_group_valuation)
+
+theorem negative_inner_sum : polynomial_bound_char_zero :=
+  abc_conjecture_degree_bound (value_group_mk_and_polynomial_valuation (derivation_valuation_complex.main_p_prop_result derivation_valuation_complex.padic_alg_cl_norm) valuation_injectivity_and_sum_of_squares advance_and_pair)
+end valuation_dichotomy_main
+
+section valuation_family_main_theorem
+open bounded_height_framework.valuation_family_main_theorem
+
+theorem configuration_main_and_flat_lower_bound : bounded_index_compression ∧ decomposition_data_submodule_elimination_and_entropy_2 :=
+  have r := approximate_derivation_structure_2
+  have c := max_valuation_case_analysis r
+  have t := valuation_monotone_map_and_property_z r c
+  have e := valuation_order_monotonicity t (valuation_equivalence_properties r c t) (valuation_order_invariance_and_selection r c t) main_result_positivity valuation_core_properties main_theorem_12
+  ⟨valuation_edge_propagation c t main_result_positivity valuation_core_properties main_theorem_12 e (gamma_decomposition_valuation_comparison r c t) (valuation_order_monotonicity_2 r c t)
+      (value_group_decomposition_and_root_selection r c t) (main_theorem_2 r c t),
+    main_implication_result_valuation_family_main_theorem c main_result_positivity valuation_core_properties main_theorem_12 e (valuation_group_fundamental r c t) gamma_mk_representation (theorem_instance r c t)⟩
+end valuation_family_main_theorem
+
+open bounded_height_framework.valuation_derivation_framework bounded_height_framework.valuation_derivation_core in
+theorem eighth_power_sum_condition_result : eighth_power_sum_condition :=
+  have c := valuation_family_main_theorem.max_valuation_case_analysis valuation_family_main_theorem.approximate_derivation_structure_2
+  main_theorem_5 bounded_valuations_implies_structure_result
+    (main_theorem_7 derivation_valuation_complex.padic_alg_cl_norm (weierstrass_curve_valuations padic_norm_multiset_lemmas) main_theorem_3 norm_le_one_case_result norm_gt_one_case_result
+      (value_group_gamma_structure transcendental_implies_spec_property valuation_approximation_graph valuation_dichotomy_main.prime_two_valuation_decomposition_main))
+    valuation_family_main_theorem.derivation_wronskian_valuation_bounds valuation_family_main_theorem.transcendental_rational_function_valuation
+    (main_theorem_valuation_derivation_core valuation_family_main_theorem.approximate_derivation_structure_2 c (valuation_family_main_theorem.valuation_monotone_map_and_property_z valuation_family_main_theorem.approximate_derivation_structure_2 c) valuation_family_main_theorem.derivation_wronskian_valuation_bounds configuration_main_and_flat_lower_bound.1
+      configuration_main_and_flat_lower_bound.2 transcendental_implies_spec_property main_conjecture_variant_proof six_hypotheses_imply_eighth_root_conjecture one_instance_exists main_theorem_2 main_result_conjunction_implies_opaque lemma_b_implication_holds
+      divided_power_structure_established radius_propagation_to_seventyfour_valuation_derivation_core_2 final_witness_holds trivial_consequence_main_chain)
+
+open bounded_height_framework.valuation_derivation_framework bounded_height_framework.valuation_geometric_conditions in
+theorem transcendental_ratio_implies_algebraic_independence_valuation_height_main_results : transcendental_ratio_implies_algebraic_independence_valuation_geometric_conditions :=
+  main_theorem_instance_valuation_geometric_conditions bounded_valuations_implies_structure_result negative_inner_sum
+    (derivation_witt_vector_main derivation_valuation_complex.padic_alg_cl_norm (weierstrass_curve_valuations padic_norm_multiset_lemmas) main_theorem_3 norm_le_one_case_result norm_gt_one_case_result
+      (taylor_coefficient_lift valuation_approximation_graph valuation_dichotomy_main.prime_two_valuation_decomposition_main valuation_dichotomy_main.valuation_quadratic_form_bounds))
+    (implication_chain_4_from_conditions valuation_dichotomy_main.conjunction_of_opaque_props opaque_main_result advance_and_pair valuation_bound_property_result (main_implication_chain_holds_valuation_geometric_conditions advance_and_pair valuation_bound_property_result) lex_gamma_valuation_homomorphism
+      (main_implication_chain_four_valuation_geometric_conditions nondegenerate_case_main_result valuation_order_and_derivation_weights valuation_order_properties lex_gamma_valuation_homomorphism))
+    valuation_dichotomy_main.equal_sums_powers_main.quadratic_adjoin_root eighth_power_sum_condition_result
+
+end bounded_height_framework.four_distinct_indices

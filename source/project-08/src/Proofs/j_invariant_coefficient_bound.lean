@@ -1,0 +1,15 @@
+module
+public import Proofs.power_series_coeff_bounds_2
+public import Proofs.polynomial_height_bounds_2
+public import Proofs.piecewise_linear_coefficient_bounds
+public import Proofs.poly_expression_divisibility
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem j_invariant_integer_coefficient_bound_valuation_height_bounds_5_2 : j_invariant_integer_coefficient_bound_valuation_height_bounds_5_3 :=
+  monjoe_pipeline_holds monjoe_coefficient_recurrence_valuation_height_bounds_5_2 height_condition_closure_properties
+    (height_implies_monjoe_bound_instance height_condition_closure_properties)
+
+end valuation_height_bounds_4

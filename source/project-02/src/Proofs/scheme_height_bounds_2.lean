@@ -1,0 +1,58 @@
+import Proofs.height_bounds_mordell_weil
+import Proofs.local_to_global_implies
+import Proofs.odd_decomposition_height
+import Proofs.valuation_approximation_implication
+import Proofs.bounded_symbol_existence
+import Proofs.hyperelliptic_section_chain
+import Proofs.height_bound_mordell_weil
+import Proofs.formal_smoothness_height
+
+namespace bounded_height_framework.scheme_height_bounds
+
+open main_approximation_theorem boundary_divisor_structure
+
+theorem from_scheme_height_bounds_2 : binary_tree.entropy_admissibility :=
+  binary_tree.f_is_additive extended_scheme_structure_instance.combined_axioms extended_scheme_structure_instance.alg_val_extension (tensor_product_is_integral_domain_scheme_height_bounds.f_is_additive extended_scheme_structure_instance) main_hypotheses_bundle
+    (definable_field_height_frame.valuation_implication_chain.done extended_scheme_structure_instance.combined_axioms extended_scheme_structure_instance.def_X extended_scheme_structure_instance.alg_val_extension)
+
+theorem from_scheme_height_bounds_3 : ultraproduct_transfer_framework.entropy_admissibility := ultraproduct_transfer_framework.f_is_additive extended_scheme_structure_instance.def_X extended_scheme_structure_instance.kappa_formula (tensor_product_is_integral_domain_scheme_height_bounds.f_is_additive extended_scheme_structure_instance)
+
+theorem implies_scheme_height_bounds_5 (s : valuation_algebraic_dependence_2.algebraic_dependence_criterion_valuation_algebraic_dependence_2) : main_conjecture_statement_scheme_height_bounds_2 :=
+  extended_scheme_cofinal_bounds.field_setup.done extended_scheme_structure_instance (main_theorems_and_valuation_conditions.done extended_scheme_structure_instance) s main_result_conjunction.1 main_result_conjunction.2.1 main_result_conjunction.2.2
+
+theorem and_implies_scheme_height_bounds (f : main_conjecture_statement_scheme_height_bounds_2) (d : derivation_nondegeneracy) : main_theorem_statement_scheme_height_bounds :=
+  have v := tensor_product_is_integral_domain_scheme_height_bounds.f_is_additive extended_scheme_structure_instance
+  valuation_bound_implication_main_approximation_theorem extended_scheme_structure_instance.def_X v d (matrix_step_function_data_structure.field_setup.done extended_scheme_structure_instance (reduced_basis_valuation.diophantine_approximation_bounds.done reduced_basis_valuation.fin_curry_equiv).2.2.1 v main_hypotheses_bundle from_scheme_height_bounds_2
+    from_scheme_height_bounds_3 (Loc.local_implies_global (Loc.iterate_satisfies_property extended_scheme_structure_instance (main_theorems_and_valuation_conditions.done extended_scheme_structure_instance) v)) f)
+
+open matrix_step_function_data_structure in
+theorem holds_scheme_height_bounds : matrix_step_function_data_structure.uniform_height_bound_statement_main_conjecture_and_valuation_frame :=
+  have v := tensor_product_is_integral_domain_scheme_height_bounds.f_is_additive extended_scheme_structure_instance
+  have re := final_result_implies_prop_h extended_scheme_structure_instance.def_X v.index_indicator
+  have proj_omega_action := lattice_axioms_imply_valuation_lift extended_scheme_structure_instance.def_X v.entropy_admissibility_2 re (lattice_reduction_implies_frame_valuation_bound extended_scheme_structure_instance.def_X v re)
+    (implies_to_holds extended_scheme_structure_instance.def_X v v.poly_eval_formula (valuation_extension_implies_schmidt_subspace v.poly) re)
+  have en := main_result_93 extended_scheme_structure_instance.def_X v.index_indicator
+  have value_group_s := valuation_lift_implies_adelic_height v.entropy_admissibility_2 main_hypotheses_bundle
+  have scaled_lift_vector_extended_scheme_cofinal_bounds := prop_a11_holds extended_scheme_structure_instance.def_X v.index_indicator from_scheme_height_bounds_2.row_at_label
+  opaque_uniform_height_bound main_hypotheses_bundle from_scheme_height_bounds_2.row_at_label proj_omega_action en value_group_s (trivial_proposition_2 main_hypotheses_bundle value_group_s) scaled_lift_vector_extended_scheme_cofinal_bounds
+    (to_fin_n from_scheme_height_bounds_2 from_scheme_height_bounds_3 en (prop_a1_main_theorem from_scheme_height_bounds_2 (master_properties_imply_boundedness_under_galois from_scheme_height_bounds_2)) scaled_lift_vector_extended_scheme_cofinal_bounds)
+
+open diophantine_approximation_main_3 in
+theorem from_growth_and_bound (g : diophantine_approximation_main_3.cone_hypotheses) (p : ∀ g, 2 ≤ g → smooth_proper_integral_curve.uniform_height_bound_conjecture_field_extension_valuation g) (b : main_theorem_statement_scheme_height_bounds) : diophantine_approximation_main_3.bounded_family_of_sections :=
+  have tr := lattice_reduction_main_result g.def_X g.val g.frame_extension.eq bounded_eval_degree_bound_result
+  have lo := valuation_finite_place_aux g.place (nonarchimedean_valuation_bound_type_5 g.val g.valuation_main_theorems tr)
+    (character_bound_and_exponent_inequality g.val (opaque_theorem_type_8 g.val tr (valuation_reduction_properties g.def_X g.val) core_prop_six_hypotheses_implication) lintegral_min_ratio) lattice_reduction_implication_holds (height_poslog_inequalities g.place)
+    (argmin_valuation_identity g.def_X g.frame_extension.eq (reduction_valuation_ring_properties g.def_X g.val) main_result_valuation_matrix_supremum_identity)
+  have membership_predicate_from_set_family := scheme_height_iso g.scheme_data_property
+  have drop_prefix_x := transcendental_frame_coefficient g.def_X g.place g.scheme_data_property g.trans_derivation g.is_galois_extension_galois_ring_of_integers g.frame_membership g.frame_span_basis g.lie_algebra_derivation g.transcendental_derivative_prop membership_predicate_from_set_family
+  have ex := multi_implication_chain_to_slice_extension_bound g.scheme_data_property g.place
+  bounded_family_main g.place g.zero_length_chain_from_property_result (scheme_chain_to_evaluation_criterion g.def_X g.scheme_data_property g.trans_derivation g.frame_integral_criterion_2 membership_predicate_from_set_family) drop_prefix_x
+    (scalar_tower_finrank g.scheme_data_property g.trans_derivation g.is_galois_extension_galois_ring_of_integers g.frame_span_basis g.frame_height_bound_3 g.sub_fin_succ) (Scheme.bounded_symbol_existence_scheme g.scheme_data_property g.def_X) ex
+    (field_lift_compat g.change g.place lo drop_prefix_x ex) holds_scheme_height_bounds p b
+
+theorem conjunction_and_scheme_height_bounds (k : Scheme.scheme_data_bundle) (w : smooth_proper_integral_curve.base_change_compatibility_condition) (p : ∀ g, 2 ≤ g → smooth_proper_integral_curve.uniform_height_bound_conjecture_field_extension_valuation g)
+    (s : valuation_algebraic_dependence_2.algebraic_dependence_criterion_valuation_algebraic_dependence_2) (d : derivation_nondegeneracy) : prop_height_bound_main ∧ counting_bound_height_one_spectrum_scheme_height_bounds :=
+  have m := from_growth_and_bound (opaque_instance_construction k w) p (and_implies_scheme_height_bounds (implies_scheme_height_bounds_5 s) d)
+  ⟨diophantine_approximation_main_3.height_bound_main_holds m, diophantine_approximation_main_3.boundedness_application m (implies_valuation_ring_axioms_2 k w)⟩
+
+end bounded_height_framework.scheme_height_bounds

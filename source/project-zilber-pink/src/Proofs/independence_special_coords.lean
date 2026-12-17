@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.poly_eval_upper_half
+import Proofs.theta_vanishing_modular_invariance
+import Proofs.prime_ideal_transcendence
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.E
+
+theorem main_result_35 : abc_analytic_foundation.E.grid_pair :=
+  abc_analytic_foundation.E.holds_independence_and_growth_bounds abc_analytic_foundation.I.instance_theta_vanishing_modular_invariance abc_analytic_foundation.E.nonvanishing_linear_combination_public
+
+end abc_analytic_foundation.E

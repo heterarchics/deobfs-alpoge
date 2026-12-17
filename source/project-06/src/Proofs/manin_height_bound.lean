@@ -1,0 +1,23 @@
+import Proofs.transcendence_error_bounds
+import Proofs.diophantine_height_bounds
+import Proofs.monomial_degree_bound_2
+import Proofs.norm_ring_hom_bounds
+import Proofs.germ_weight_complexity_bounds
+import Proofs.tower_power_bounds
+import Proofs.complexity_bound_estimates_2
+import Proofs.number_theoretic_main_result
+
+namespace bounded_height_framework.diophantine_height_bounds_3
+open bounded_height_framework.distance_completeness.geometric_height_bound_statements
+
+theorem seq_elem : hypothesis_bundle :=
+  ⟨transcendence_degree_height_bounds.seq_elem, ideal_sheaf_main_implication_exists, germ_bound_implication_diophantine_height_bounds_5_3, error_bound_main_implication_result, main_result_42,
+    module_main_result_diophantine_height_bounds_5, main_result_implication_holds⟩
+
+theorem explicit_diophantine_bound_lemma : concrete_approximation_statement := (singleton_case_consequence seq_elem).1
+
+theorem height_inequality_with_error_bound_lemma : height_inequality_with_specific_error error_bound_g := (singleton_case_consequence seq_elem).2
+
+theorem manin_height_bound_conjunction_lemma : manin_height_bound_main_geometric_height_bound_statements_2 ∧ manin_mumford_condition_bounded_degree_geometric_height_bound_statements_2 := ⟨(prime_triple_property_with_implication seq_elem).1, (prime_triple_property_with_implication seq_elem).2.1⟩
+
+end bounded_height_framework.diophantine_height_bounds_3

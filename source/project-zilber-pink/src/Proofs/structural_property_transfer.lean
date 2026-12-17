@@ -1,0 +1,10 @@
+import Proofs.galois_filtration_lattice
+import Proofs.adic_embedding_rigidity
+
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.integer_matrix_properties
+open matrix_quadratic_form_bounds
+theorem matrix_image (l1 : inverse_sq_list) (choice_q_H_pi_bound : symplectic_action_axiom) (choice_cp_log_q_bound : analytic_coordinate_subalgebra) (le_H_plus_one_times_pi : gram_matrix_determinant) (galois_gl_finite_fiber_3 : galois_gl_finite_fiber) (field_descent_valuation_3 : field_descent_valuation) (lie_algebra_decomp : axiom_dimension_formula) (action_preserves_subspace_and_rank : axiom_equivariance) (witt_ideal : lie_ideal_nerette_bound)
+    (base : matrix_quadratic_form_bounds.divisibility_base_property) (a1 : self_referential_minimal_divisor) (matrix_product_linear_growth_bound : matrix_quadratic_form_bounds.trivial_spectrum) (fourier_transform_sum_b_identity : gaussian_sum_period_domain.standard_and_rational_evaluation) (c2 : bilinear_form_shift_operator.connected_component_subgroup) (f1 : bilinear_form_shift_operator.solve_linear_system) : lie_adjoint_and_bilinear_forms.hypothesis_pairwise :=
+  equals_gram_projection l1 choice_q_H_pi_bound choice_cp_log_q_bound le_H_plus_one_times_pi galois_gl_finite_fiber_3 field_descent_valuation_3 lie_algebra_decomp action_preserves_subspace_and_rank witt_ideal base a1 matrix_product_linear_growth_bound fourier_transform_sum_b_identity c2 f1
+end almost_complex_lattice_automorphic.integer_matrix_properties

@@ -1,0 +1,11 @@
+import Proofs.reduced_arithmetic_resolution
+import Proofs.ackermann_iterate_bound
+import Proofs.bounded_coeff_condition
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+theorem bounded_growth_with_ackermann_holds : bounded_growth_with_ackermann :=
+  resolution_approximation_system.opaque_iterated_composition_relation resolution_approximation_system.iterate_pair_distinct resolution_approximation_system.divisor_data.bounded_coefficient_condition _ fun s =>
+    (reduction_axioms.ackermann4_iterate5_property.iterate_f_omega_monotone 13 1 s).trans (resolution_approximation_system.iterate_ack_bound_ack19 s)
+
+end bounded_height_framework.height_bound_conjectures_2

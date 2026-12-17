@@ -1,0 +1,43 @@
+import Proofs.box_convolution_bounds_3
+import Proofs.convolution_index_submodularity
+
+open MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.entropy_admissibility.Box
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space NumberField number_field_data bounded_height_framework_2.algebraic_number_theory_minkowski bounded_height_framework_2.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms
+
+def box_local_factor (A : masking_structure) (ℓ : Nat.Primes) (y z : A.M.F) (R : ℕ) (i : ℤ) : ℝ≥0∞ :=
+  (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ ((y ⊞₂ z).step (i : ℝ)))
+    ((Finset.Icc (-(R : ℤ)) R).sup fun j => A.B.d_minus ℓ (y.step (j : ℝ) ⊓ z.step ((i - j : ℤ) : ℝ)))
+
+def box_index_step_function : Prop :=
+  ∀ (A : masking_structure) (ℓ : Nat.Primes) (y z : A.M.F) (R : ℕ), matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z R →
+    A.B.mod_index ℓ y z = ∑ i ∈ Finset.Ioc (-(2 * R : ℤ)) (2 * R), (box_local_factor A ℓ y z R i).toReal
+
+def box_index_contour_integral : Prop :=
+  ∀ (A : masking_structure) (y z : A.M.F) (R : ℕ) (i : ℤ), A.finite_step_range_condition y → A.finite_step_range_condition z → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z R →
+    (∀ ℓ, box_local_factor A ℓ y z R i ≠ ∞) ∧ Summable fun ℓ : Nat.Primes => Real.log ℓ * (box_local_factor A ℓ y z R i).toReal
+
+def bilinear_summability_upper_bound : Prop :=
+  ∀ (A : masking_structure) (y z : A.M.F) (R : ℕ), 1 ≤ R → A.finite_step_range_condition y → A.finite_step_range_condition z → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z R →
+    is_admissible_log_weight (fun ℓ => A.B.mod_index ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + 2000 * R * Real.log (2 * R))
+
+def box_reduction_bound : Prop :=
+  ∀ (A : masking_structure) (y z : A.M.F) (R : ℕ) (P : Nat.Primes) (s : Finset (A.computable_with_exp_bound →+* witt_vector_over_Zp P)) (i : ℤ), A.finite_step_range_condition y →
+    A.finite_step_range_condition z → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z R →
+    ∑ τ ∈ s, valued_lattice.rel ((A.fiber_map_x ⟨P, τ⟩ (y ⊞₂ z)).step (i : ℝ)) ((A.fiber_map_x ⟨P, τ⟩ y ⊞₂ A.fiber_map_x ⟨P, τ⟩ z).step (i : ℝ)) ≤
+      A.dim * (box_local_factor A P y z R i).toReal
+
+def box_integral_distance_bound : Prop :=
+  ∀ (A : masking_structure) (y z : A.M.F) (R : ℕ) (P : Nat.Primes) (s : Finset (A.computable_with_exp_bound →+* witt_vector_over_Zp P)), A.finite_step_range_condition y → A.finite_step_range_condition z →
+    matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z R →
+    ∑ τ ∈ s, ∫ p, |p.1 - p.2| ∂step_function_structure_entropy_decomposition_determinant.joint_step_measure (A.fiber_map_x ⟨P, τ⟩ (y ⊞₂ z)) (A.fiber_map_x ⟨P, τ⟩ y ⊞₂ A.fiber_map_x ⟨P, τ⟩ z) ≤
+      A.dim * (2 * A.B.mod_index P y z)
+
+def transport_cost_bound_2 : Prop :=
+  ∀ (A : masking_structure) (y z : A.M.F) (R : ℕ), 1 ≤ R → A.finite_step_range_condition y → A.finite_step_range_condition z → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y R → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z R →
+    A.equiv_structure (fun P => dist (A.fiber_map_x P (y ⊞₂ z)) (A.fiber_map_x P y ⊞₂ A.fiber_map_x P z) ^ 2) (fun ℓ => 8 * R * A.B.mod_index ℓ y z) ∧
+    A.equiv_structure (fun P => inner_product_def (A.fiber_map_x P y) (A.fiber_map_x P z) - inner_product_def y z) (fun ℓ => 4 * R * A.B.mod_index ℓ y z)
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.entropy_admissibility.Box

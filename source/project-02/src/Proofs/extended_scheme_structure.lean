@@ -1,0 +1,29 @@
+import Proofs.height_genus_conjectures
+import Proofs.extended_scheme_properties
+import Proofs.cyclotomic_squarefree_curve
+
+namespace bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties
+
+theorem lifted_weighted_sum : main_prop_structure :=
+  have a := smooth_proper_integral_curve.conjunction_of_all_conditions_bundle.opaque_instance_construction (smooth_proper_integral_curve.seq_elem.before smooth_proper_integral_curve.basic_structure_holds)
+  have b := smooth_proper_integral_curve.derivation_interpolation_data.main_construction smooth_proper_integral_curve.instance_field_extension_valuation_5 a height_bound_conjectures_2.adelic_structure.place_multiplicity_product_formula
+  have s := smooth_proper_integral_curve.derivation_interpolation_data.seq_elem
+  have u := s.valuation_ring_impl b
+  have v := s.lift_preserves_height_bound b u
+  ⟨boundary_divisor_structure.scheme_data_property, boundary_divisor_structure.extended_scheme_structure_instance.def_X, boundary_divisor_structure.change, a.ramification_filtration, a.geometric_structure_bundle_2, smooth_proper_integral_curve.instance_field_extension_valuation_5.order_weight_prop_2 a, b.analytic_solution_set,
+    smooth_proper_integral_curve.instance_field_extension_valuation_5.h_adjoin_valuation a, s.birational_impl_main b, s.prop_impl_chain_2 b, s.birational_implies_main b,
+    smooth_proper_integral_curve.derivation_interpolation_data.extend_nnreal_function.jacobian_presentation, u, v, s.analytic_growth_bounds_4 b, s.nonarch_ext_prop b u v, s.curve_over_field b u v,
+    s.h_affine_open_gen b⟩
+
+theorem feasible_set_def : good_section_axioms ∧ height_comparison_axioms ∧ derivation_existence_conjecture ∧ genus_rank_formula :=
+  ⟨cone_property_2_good_section_axioms lifted_weighted_sum, cone_property_3_height_comparison_axioms lifted_weighted_sum, lemma_k_prop_b lifted_weighted_sum, cone_property_5_genus_rank_formula lifted_weighted_sum⟩
+
+theorem conjunction_2 : height_inequality_with_log_term ∧ valuation_order_characterization_extended_scheme_height_properties ∧ integrality_cardinality_equivalence ∧ height_one_spectrum_properties ∧ height_lower_bound_via_morphism ∧ bound_implies_height_implication :=
+  ⟨cone_property_4_height_inequality_with_log_term lifted_weighted_sum, lemma_k_prop_a lifted_weighted_sum, lemma_k_prop_c lifted_weighted_sum, lemma_k_prop_d lifted_weighted_sum, lemma_k_prop_e lifted_weighted_sum, lemma_k_prop_f lifted_weighted_sum⟩
+
+theorem row : weak_weight_structure ∧ bounded_family_of_curves ∧ graded_index_type :=
+  lemma_k_prop_g lifted_weighted_sum scheme_triple_well_defined scheme_height_bounds.exact height_bound_with_error_thm parametric_height_bound_statement_scheme_height_bounds genus_log_discriminant_conjecture_statement existence_of_curves_with_smoothness_statement counterexample_over_Q_exists
+
+theorem high_dimensional_fiber_supplementary : high_dimensional_fiber_existence := has_high_dimensional_fiber lifted_weighted_sum boundary_divisor_structure.psi_fibre_iff.1 boundary_divisor_structure.psi_fibre_iff.2.1
+
+end bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties

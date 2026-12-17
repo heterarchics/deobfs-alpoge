@@ -1,0 +1,77 @@
+module
+
+public import Proofs.automorphic_independence
+
+@[expose] public section
+
+open MeasureTheory
+open scoped BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+variable {Γ Δ Θ : Type}
+
+namespace independent_family_measure
+theorem sup_over_depends_on_reindex {Z : product_finite_type → Γ} {I : Finset pair_index_type_entropy_decomposition_determinant} (h : DependsOn Z (I : Set pair_index_type_entropy_decomposition_determinant)) (P : Γ → Prop) :
+    probability_x (fun ω => P (Z ω)) = gl_index_type.probability_x fun x : dependent_fin_family_type I => P (Z (extend_fin_fun I x)) :=
+  depends_on_measure_eq_finite_sum (depends_on_composition h (relation_composition_right Z P))
+
+theorem entropy_eq_reindexed_entropy {Z : product_finite_type → Γ} {I : Finset pair_index_type_entropy_decomposition_determinant} (h : DependsOn Z (I : Set pair_index_type_entropy_decomposition_determinant)) :
+    H Z = gl_index_type.H fun x : dependent_fin_family_type I => Z (extend_fin_fun I x) := by
+  classical
+  rw [H, gl_index_type.H, finsum_eq_sum_of_support_subset (s := Finset.univ.image fun x : dependent_fin_family_type I => Z (extend_fin_fun I x))]
+  · exact Finset.sum_congr (by congr) fun c _ => congrArg _ (sup_over_depends_on_reindex h (· = c))
+  · intro c hc
+    by_contra hc'
+    refine hc ((congrArg _ (measure_of_false fun ω e => hc' ?_)).trans Real.negMulLog_zero)
+    exact Finset.mem_image.2 ⟨coordinate_projection_probabilistic_independence_bounds I ω, Finset.mem_univ _, (depends_on_reindex_eq h ω).trans e⟩
+
+theorem depends_on_pair_independent_family_measure_2 {Z : product_finite_type → Γ} {Z' : product_finite_type → Δ} {S : Set pair_index_type_entropy_decomposition_determinant} (h : DependsOn Z S) (h' : DependsOn Z' S) :
+    DependsOn (shifted_pair Z Z') S := fun _ _ e => Prod.ext (h e) (h' e)
+end independent_family_measure
+
+theorem entropy_eq_quotient_card {Z : product_finite_type → Γ} {I : Finset pair_index_type_entropy_decomposition_determinant} (h : DependsOn Z (I : Set pair_index_type_entropy_decomposition_determinant)) : H Z = entropy_entropy_decomposition_determinant I (Setoid.ker Z) := by
+  rw [independent_family_measure.entropy_eq_reindexed_entropy h, eq_quotient_sum]
+  exact gl_index_type.entropy_eq_of_bijection_on_fibers fun _ _ => Quotient.eq
+theorem entropy_nonnegativity_finite_probability_entropy (Z : product_finite_type → Γ) : 0 ≤ H Z :=
+  finsum_nonneg fun _ => Real.negMulLog_nonneg (independent_family_measure.density_nonneg_equidistribution_zeta_properties_2 _) (independent_family_measure.measure_le_one _)
+theorem uniform_random_variable.H [Fintype Γ] {E : product_finite_type → Γ} (h : uniform_random_variable E) : H E = Real.log (Fintype.card Γ) := by
+  obtain ⟨I, hI⟩ := h.1
+  rw [independent_family_measure.entropy_eq_reindexed_entropy hI]
+  exact gl_index_type.entropy_of_uniform_equals_log_card fun c => (independent_family_measure.sup_over_depends_on_reindex hI (· = c)).symm.trans (h.2 c)
+theorem entropy_monotone_deterministic_map {Z : product_finite_type → Γ} {Z' : product_finite_type → Δ} (h : Loc Z) (h' : measurable_wrt Z' Z) : H Z' ≤ H Z := by
+  obtain ⟨I, hI⟩ := h
+  rw [independent_family_measure.entropy_eq_reindexed_entropy hI, independent_family_measure.entropy_eq_reindexed_entropy (independent_family_measure.depends_on_composition hI h')]
+  exact gl_index_type.entropy_le_of_deterministic_map fun _ _ => h' _ _
+theorem entropy_subadditivity_joint {Z : product_finite_type → Γ} {Z' : product_finite_type → Δ} (h : Loc Z) (h' : Loc Z') : H (shifted_pair Z Z') ≤ H Z + H Z' := by
+  obtain ⟨I, hI, hI'⟩ := independent_family_measure.loc_common_support h h'
+  rw [independent_family_measure.entropy_eq_reindexed_entropy hI, independent_family_measure.entropy_eq_reindexed_entropy hI', independent_family_measure.entropy_eq_reindexed_entropy (independent_family_measure.depends_on_pair_independent_family_measure_2 hI hI')]
+  exact gl_index_type.entropy_subadditivity_joint _ _
+theorem Indep.H {Z : product_finite_type → Γ} {Z' : product_finite_type → Δ} (h : Indep Z Z') : H (shifted_pair Z Z') = H Z + H Z' := by
+  obtain ⟨I, hI, hI'⟩ := independent_family_measure.loc_common_support h.1 h.2.1
+  rw [independent_family_measure.entropy_eq_reindexed_entropy hI, independent_family_measure.entropy_eq_reindexed_entropy hI', independent_family_measure.entropy_eq_reindexed_entropy (independent_family_measure.depends_on_pair_independent_family_measure_2 hI hI')]
+  refine gl_index_type.entropy_of_pair_additivity_independent fun a b => ?_
+  rw [← independent_family_measure.sup_over_depends_on_reindex hI (· = a), ← independent_family_measure.sup_over_depends_on_reindex hI' (· = b), ← h.2.2]
+  exact (independent_family_measure.sup_over_depends_on_reindex (independent_family_measure.depends_on_pair_independent_family_measure_2 hI hI') fun x => x.1 = a ∧ x.2 = b).symm
+theorem entropy_joint_bound_disagreement {Z Z' : product_finite_type → Γ} (h : Loc Z) (h' : Loc Z') {N : ℕ} (hN : (Set.range Z).ncard ≤ N) :
+    H (shifted_pair Z Z') - H Z' ≤ Real.binEntropy (probability_x fun ω => Z ω ≠ Z' ω) + (probability_x fun ω => Z ω ≠ Z' ω) * Real.log N := by
+  obtain ⟨I, hI, hI'⟩ := independent_family_measure.loc_common_support h h'
+  have mutual_info_fano_bound_fintype := gl_index_type.fano_inequality (fun x : independent_family_measure.dependent_fin_family_type I => Z (extend_fin_fun I x)) (fun x => Z' (extend_fin_fun I x)) id h.delta_bounded_finite_range.toFinset
+    fun x => by simp
+  have log : Real.log h.delta_bounded_finite_range.toFinset.card ≤ Real.log N :=
+    Real.log_le_log (Nat.cast_pos.2 (Finset.card_pos.2 ⟨Z 0, by simp⟩))
+      (Nat.cast_le.2 (Set.ncard_eq_toFinset_card _ h.delta_bounded_finite_range ▸ hN))
+  rw [independent_family_measure.entropy_eq_reindexed_entropy hI', independent_family_measure.entropy_eq_reindexed_entropy (independent_family_measure.depends_on_pair_independent_family_measure_2 hI hI'),
+    independent_family_measure.sup_over_depends_on_reindex (independent_family_measure.depends_on_pair_independent_family_measure_2 hI hI') fun x => x.1 ≠ x.2]
+  exact mutual_info_fano_bound_fintype.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left log (gl_index_type.density_nonneg_equidistribution_zeta_properties_2 _)))
+theorem entropy_bound_by_disagreement [Fintype Γ] {Z : product_finite_type → Γ} (h : Loc Z) (c₀ : Γ) : H Z ≤ Real.binEntropy (probability_x fun ω => Z ω ≠ c₀) +
+    (probability_x fun ω => Z ω ≠ c₀) * Real.log (Fintype.card Γ) := by
+  obtain ⟨I, hI⟩ := h
+  have mutual_info_fano_bound_fintype := gl_index_type.mutual_info_fano_bound_fintype (fun x : independent_family_measure.dependent_fin_family_type I => Z (extend_fin_fun I x)) (fun _ => ()) fun _ => c₀
+  have unit : gl_index_type.H (fun _ : independent_family_measure.dependent_fin_family_type I => ()) ≤ 0 := by simpa using gl_index_type.entropy_bounded_by_log_card fun _ : independent_family_measure.dependent_fin_family_type I => ()
+  have mono : gl_index_type.H (fun x : independent_family_measure.dependent_fin_family_type I => Z (extend_fin_fun I x)) ≤ gl_index_type.H fun x : independent_family_measure.dependent_fin_family_type I => (Z (extend_fin_fun I x), ()) :=
+    gl_index_type.entropy_le_of_deterministic_map fun _ _ => congrArg Prod.fst
+  rw [independent_family_measure.entropy_eq_reindexed_entropy hI, independent_family_measure.sup_over_depends_on_reindex hI (· ≠ c₀)]
+  rw [gl_index_type.conditional_entropy_finite_probability_entropy] at mutual_info_fano_bound_fintype
+  linarith
+
+end entropy_decomposition_determinant.probabilistic_independence_bounds

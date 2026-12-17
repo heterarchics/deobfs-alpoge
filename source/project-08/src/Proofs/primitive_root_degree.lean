@@ -1,0 +1,10 @@
+module
+public import Proofs.primitive_root_valuation_height
+public import Proofs.bounded_conjugate_orbits
+
+namespace valuation_height_bounds_4
+
+public theorem namespace_valuation_height_bounds_5_3 : primitive_root_degree_bound :=
+  bounded_conjugates_implies_height_condition bounded_conjugates_product_holds
+
+end valuation_height_bounds_4

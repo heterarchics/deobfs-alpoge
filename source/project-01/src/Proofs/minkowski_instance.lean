@@ -1,0 +1,80 @@
+import Proofs.germ_hypotheses_bundle
+import Proofs.place_sign_approximation
+import Proofs.house_bound_exponential_decay
+import Proofs.house_minkowski_bound
+import Proofs.trace_dual_lattice_bound
+import Proofs.minkowski_lattice_point_count
+import Proofs.house_bound_finiteness
+import Proofs.house_bound_integrality
+import Proofs.integral_house_bound
+import Proofs.minkowski_place_bounds
+import Proofs.mobius_inversion_digit_sum
+import Proofs.integral_dependence_height
+import Proofs.integer_approximation_kernel
+import Proofs.number_field_exp_bounds
+import Proofs.house_weighted_sum_bounds
+import Proofs.frame_extension_pushforward
+import Proofs.number_field_trace_bounds
+import Proofs.squarefree_monomial_resultant
+import Proofs.number_field_bounds
+import Proofs.trace_dual_basis
+import Proofs.mv_coeff_degree_one
+import Proofs.norm_bound_closure
+import Proofs.degree_lt_ideal
+import Proofs.jacobian_ring_maximal_ideal
+import Proofs.dedekind_prime_ideal
+import Proofs.approx_congruent_ideal
+import Proofs.minkowski_house_bound_3
+import Proofs.trace_coefficient_evaluation
+import Proofs.minkowski_poly_bound
+import Proofs.polynomial_truncation_agreement
+import Proofs.mv_poly_coeff_truncation
+import Proofs.low_degree_polynomial_ideal
+import Proofs.gauss_norm_properties
+import Proofs.approximation_bound_transfer
+import Proofs.weighted_degree_ideals
+import Proofs.polynomial_coefficient_expansion
+import Proofs.finsupp_swap_ranking
+import Proofs.mv_poly_degree_bound
+import Proofs.staircase_jacobian_determinant
+import Proofs.coefficient_extension
+import Proofs.minkowski_discriminant_bounds
+
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski
+
+theorem code_instance_algebraic_number_theory_minkowski_2 : germ_hypotheses_bundle where
+  code := frame_existence_main_result
+  auxiliary_polynomial_pair := main_result_179 cardinality_lower_bound_instance finite_net_existence_algebraic_number_theory_minkowski_2 minkowski_lattice_point_count_bound_main house_bound_via_finite_set_cover_algebraic_number_theory_minkowski_2 (house_bound_implies_ideal_approximation_algebraic_number_theory_minkowski_2 house_bound_from_embedding)
+  denominator := main_theorem_2_algebraic_number_theory_minkowski
+  finite := ideal_decomposition_main_result
+  infinite := main_integral_dependence_result
+  kernel := integer_approximation_from_rational_algebraic_number_theory_minkowski_2
+  rho_def := main_implication_chain_proved_algebraic_number_theory_minkowski
+  dual_property_10 := main_result_two_algebraic_number_theory_minkowski
+  extend := frame_extension_statement_algebraic_number_theory_minkowski_3
+  value := frame_surjectivity_statement_holds
+  generators := secondary_implication_chain_result_2
+  derivative_of_minimal_polynomial := main_implication_chain_8 dual_basis_property_algebraic_number_theory_minkowski_2 alias_of_mv_coeff_degree_one_2 norm_bound_closure_properties_main_b
+  conductor := main_ideal_surjectivity_theorem
+  maximal := maximal_ideal_finitely_generated_over_Z_algebraic_number_theory_minkowski_2
+  annihilator_exists_2 := maximal_ideal_annihilator_implication
+  power := implication_polynomial_vanishing_to_ideal_membership
+  symbol := is_algebraic_number_theory_minkowski
+  prop_implication_2 := prop_implication_e_proved
+  cons_derivations := main_result_instance_2_algebraic_number_theory_minkowski
+  aux_element_construction := auxiliary_element_construction_variant_two
+  normal := auxiliary_data_existence_via_opaque
+  inverse := factorization_existence_algebraic_number_theory_minkowski_3
+  parameter := approximation_with_ideal_membership_restated
+  small := prop_implication_g_proof
+  monomial := main_theorem_algebraic_number_theory_minkowski_2
+  shift := main_result_second_proof_algebraic_number_theory_minkowski_3
+  order := monomial_ordering_main_result
+  flag := prop_implication_i_algebraic_number_theory_minkowski_2
+  main_result_instance_1_algebraic_number_theory_minkowski_2 := induction_scheme_main_implication
+  presentation := main_result_second_proof_algebraic_number_theory_minkowski_2
+  data := main_result_64
+
+theorem main_existence_statement_instance : main_existence_statement_algebraic_number_theory_minkowski_2 := germ_bundle_implies_conclusion code_instance_algebraic_number_theory_minkowski_2
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski

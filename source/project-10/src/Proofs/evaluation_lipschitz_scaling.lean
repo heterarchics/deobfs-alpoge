@@ -1,0 +1,139 @@
+module
+
+public import Proofs.step_function_boundedness
+public import Proofs.orthogonal_pair_projection
+public import Proofs.step_function_structure
+public import Proofs.pi_submodule_lattice
+
+@[expose] public section
+
+open Filter Topology MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+
+namespace entropy_decomposition_determinant.measure_minkowski_constructions.asymptotic_bounds_and_scaling
+open normed_smul_metric_space
+
+section Lattice
+variable {L : Type*} [valued_complete_lattice L]
+
+private theorem distance_le_delta_bound (x : step_function_structure_entropy_decomposition_determinant L) {a b : ℝ≥0} {δ : ℝ} (h₁ : a - b ≤ δ) (h₂ : b - a ≤ δ) :
+    x.truncate_step a ≤ (x.truncate_step b).bounded_shift δ := fun c => by
+  rw [step_function_structure_entropy_decomposition_determinant.shift_step_eq_translate, step_function_structure_entropy_decomposition_determinant.restrict_step_eq_ite, step_function_structure_entropy_decomposition_determinant.restrict_step_eq_ite]
+  by_cases low : c - δ ≤ -b
+  · rw [ite_eq_left low]; exact le_top
+  rw [ite_eq_right low, ite_eq_right (show ¬c ≤ -a by linarith)]
+  by_cases high : c ≤ a
+  · rw [ite_eq_left high, ite_eq_left (by linarith)]
+    exact x.anti (by linarith)
+  · rw [ite_eq_right high]; exact bot_le
+
+theorem evaluation_lipschitz_bound_asymptotic_bounds_and_scaling (hm : top_val L = 1) (x : step_function_structure_entropy_decomposition_determinant L) (a b : ℝ≥0) : dist (x.truncate_step a) (x.truncate_step b) ≤ |(a : ℝ) - b| := by
+  have h₁ := le_abs_self ((a : ℝ) - b)
+  have h₂ : (b : ℝ) - a ≤ |(a : ℝ) - b| := abs_sub_comm (b : ℝ) a ▸ le_abs_self _
+  simpa [hm] using step_function_structure_entropy_decomposition_determinant.dist_bound_via_shift (abs_nonneg _) (distance_le_delta_bound x h₁ h₂) (distance_le_delta_bound x h₂ h₁)
+
+theorem evaluation_of_zero_is_zero (a : ℝ≥0) : (0 : step_function_structure_entropy_decomposition_determinant L).truncate_step a = 0 := (step_function_structure_entropy_decomposition_determinant.zero_at_zero_orthogonal_pair_lattice_steps.mono a.coe_nonneg).scale_by_idempotent
+
+theorem dist_self_eq_abs (hm : top_val L = 1) (x : step_function_structure_entropy_decomposition_determinant L) : dist x x.shift_by_neg_mean = |x.step_mean| := by
+  rw [dist_comm, step_function_structure_entropy_decomposition_determinant.shift_by_neg_mean, step_function_structure_entropy_decomposition_determinant.dist_translate_eq_abs_orthogonal_pair_lattice_steps_2 hm, abs_neg]
+
+theorem ball_bound_abs_coord (hm : top_val L = 1) {x : step_function_structure_entropy_decomposition_determinant L} {r : ℝ} (h : x.bounded_support_step r) (hr : 0 ≤ r) :
+    |x.step_mean| ≤ r := by
+  have := step_function_structure_entropy_decomposition_determinant.abs_coord_le_dist hm x 0
+  rw [step_function_structure_entropy_decomposition_determinant.mass_zero, sub_zero] at this
+  exact this.trans (h.bounded_z_le_R hr hm.le)
+end Lattice
+
+section admissible_sequence_structure
+variable {K : Type} [Field K] {M : finite_strict_complete_distance.{0} K} {y : M.F} {ρ : ℕ}
+
+theorem scaling_preserves_membership_asymptotic_bounds_and_scaling (h : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y ρ) (n : ℕ) : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations (y.truncate_step n) n := by
+  refine .step_constant_implies_bounded (fun a => ?_) (step_function_structure_entropy_decomposition_determinant.truncation_has_bounded_support y n)
+  have low : ((⌈a⌉ : ℤ) : ℝ) ≤ -n ↔ a ≤ -n := by exact_mod_cast Int.ceil_le (z := -n)
+  have high : ((⌈a⌉ : ℤ) : ℝ) ≤ n ↔ a ≤ n := by exact_mod_cast Int.ceil_le (z := n)
+  simp only [step_function_structure_entropy_decomposition_determinant.restrict_step_eq_ite, NNReal.coe_natCast, low, high, ← h.1 a]
+
+theorem scale_by_idempotent (h : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y ρ) : y.truncate_step ρ = y := step_function_structure_entropy_decomposition_determinant.bounded_support_step.scale_by_idempotent h.exists_bounded
+
+theorem scaled_membership_ceil_bound {r : ℝ} (h : y.bounded_support_step r) {θ : ℝ} (hθ : θ ∈ Set.Ico (0 : ℝ) 1) :
+    matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations ((y.quantize_step 1 θ one_pos).bounded_shift (-θ)) (⌈r⌉₊ + 1) := by
+  have step : ∀ a, ((y.quantize_step 1 θ one_pos).bounded_shift (-θ)).step a = y.step (θ + ⌈a⌉) := fun a => by simp
+  have hr := Nat.le_ceil r
+  refine ⟨fun a => by rw [step, step, Int.ceil_intCast], ?_, ?_⟩
+  · rw [step, Int.ceil_neg, Int.floor_natCast]
+    refine h.low _ ?_
+    push_cast
+    linarith [hθ.2]
+  · rw [step, Int.ceil_add_one, Int.ceil_natCast]
+    refine h.high _ ?_
+    push_cast
+    linarith [hθ.1]
+
+theorem group_action_preserves_predicate {A : admissible_structure_entropy_decomposition_determinant K} {y : A.M.F} (h : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y ρ) (g : exists_renaming_subgroup pair_index_type_entropy_decomposition_determinant) : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations (A.map_scalar_mult g y) ρ :=
+  ⟨fun a => congrArg ((A.act.hom g).app Unit) (h.1 a), (congrArg _ h.2.1).trans (matroid_structure_entropy_decomposition_determinant_2.Hom.hom_map_top_hom_submodule_lattice_action_2 _),
+    (congrArg _ h.2.2).trans (matroid_structure_entropy_decomposition_determinant_2.Hom.hom_map_bot_hom_submodule_lattice_action_2 _)⟩
+end admissible_sequence_structure
+
+section measure_minkowski_constructions
+variable {A : adelic_structure} (d : entropy_structure A) {y z : A.M.F}
+
+theorem sub_unit_has_trivial_valuation (A : adelic_structure) : top_val (A.M.Sub Unit) = 1 := A.mass
+
+theorem scaling_preserves_dimension (y : A.M.F) (c : ℝ) : d.D (y.bounded_shift c) = d.D y := by
+  simpa using d.depth_scalar_mul_exact 1 c y
+
+theorem kernel_eq_image_pi_smul (successor_x : A.finite_step_range_condition y) (t : ℝ≥0) : ∃ y', A.finite_step_range_condition y' ∧ d.D y' ≤ t * d.D y ∧ dist y' (t • y) ≤ 2 ∧
+    ∀ ρ, matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y ρ → matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y' (⌈(t : ℝ) * ρ⌉₊ + 1) := by
+  obtain ⟨θ, hθ, hD⟩ := d.extend_metric_to_depth_n (successor_x.smul t) one_pos
+  refine ⟨((t • y).quantize_step 1 θ one_pos).bounded_shift (-θ), ((successor_x.smul t).quantize_step θ one_pos).bounded_shift _, ?_, ?_,
+    fun ρ h => scaled_membership_ceil_bound (h.exists_bounded.smul t) hθ⟩
+  · rw [scaling_preserves_dimension, ← d.depth_scalar_mul_exact t 0 y, step_function_structure_entropy_decomposition_determinant.shift_zero_eq_id_orthogonal_pair_lattice_steps]
+    exact hD
+  · have shift := step_function_structure_entropy_decomposition_determinant.dist_translate_eq_abs_orthogonal_pair_lattice_steps_2 (sub_unit_has_trivial_valuation A) ((t • y).quantize_step 1 θ one_pos) (-θ)
+    have round := step_function_structure_entropy_decomposition_determinant.floor_shift_dist_bound (θ := θ) one_pos (t • y)
+    rw [sub_unit_has_trivial_valuation, Real.sqrt_one, dist_comm] at round
+    rw [abs_neg, abs_of_nonneg hθ.1] at shift
+    linarith [dist_triangle (((t • y).quantize_step 1 θ one_pos).bounded_shift (-θ)) ((t • y).quantize_step 1 θ one_pos) (t • y), hθ.2]
+
+theorem approximate_scaled_projection {ρ : ℕ} (successor_x : A.finite_step_range_condition y) (hy : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y ρ) (a : ℝ≥0) : ∃ y', A.finite_step_range_condition y' ∧ d.D y' ≤ d.D y ∧
+    dist y' (y.truncate_step a).shift_by_neg_mean ≤ 2 ∧ matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y' ⌈2 * (a : ℝ)⌉₊ := by
+  have hm := sub_unit_has_trivial_valuation A
+  set n := ⌊(a : ℝ)⌋₊
+  have hn : (n : ℝ) ≤ a := Nat.floor_le a.coe_nonneg
+  have hn' : (a : ℝ) < n + 1 := Nat.lt_floor_add_one _
+  set m := (y.truncate_step n).step_mean
+  have mean : |m| ≤ n := ball_bound_abs_coord hm (step_function_structure_entropy_decomposition_determinant.truncation_has_bounded_support y n) (Nat.cast_nonneg n)
+  have q₁ : -(n : ℤ) ≤ ⌈-m⌉ := by
+    have := Int.le_ceil (-m)
+    exact_mod_cast (show -(n : ℝ) ≤ ⌈-m⌉ by linarith [(abs_le.1 mean).2])
+  have q₂ : ⌈-m⌉ ≤ n := Int.ceil_le.2 (by push_cast; linarith [(abs_le.1 mean).1])
+  refine ⟨(y.truncate_step n).bounded_shift (⌈-m⌉ : ℤ), (successor_x.truncate_step n).bounded_shift _, ?_, ?_,
+    ((scaling_preserves_membership_asymptotic_bounds_and_scaling hy n).bounded_shift _).weight_dominate ?_⟩
+  · rw [scaling_preserves_dimension]
+    exact d.degree_shift_bound_height_and_prime_bounds successor_x n
+  · have shift : dist ((y.truncate_step n).bounded_shift (⌈-m⌉ : ℤ)) (y.truncate_step n).shift_by_neg_mean ≤ 1 := by
+      have e : (y.truncate_step n).bounded_shift (⌈-m⌉ : ℤ) = (y.truncate_step n).shift_by_neg_mean.bounded_shift (⌈-m⌉ + m) := by
+        rw [step_function_structure_entropy_decomposition_determinant.shift_by_neg_mean, step_function_structure_entropy_decomposition_determinant.shift_add_compose_orthogonal_pair_lattice_steps]; congr 1; ring
+      rw [e, step_function_structure_entropy_decomposition_determinant.dist_translate_eq_abs_orthogonal_pair_lattice_steps_2 hm, abs_le]
+      constructor <;> linarith [Int.le_ceil (-m), Int.ceil_lt_add_one (-m)]
+    have level : dist (y.truncate_step n).shift_by_neg_mean (y.truncate_step a).shift_by_neg_mean ≤ 1 := by
+      refine (step_function_structure_entropy_decomposition_determinant.proj_distance_le_distance hm _ _).trans ((evaluation_lipschitz_bound_asymptotic_bounds_and_scaling hm y n a).trans ?_)
+      rw [NNReal.coe_natCast, abs_le]
+      constructor <;> linarith
+    linarith [dist_triangle ((y.truncate_step n).bounded_shift (⌈-m⌉ : ℤ)) (y.truncate_step n).shift_by_neg_mean (y.truncate_step a).shift_by_neg_mean]
+  · have : n + n ≤ ⌈2 * (a : ℝ)⌉₊ := by
+      exact_mod_cast (show (n : ℝ) + n ≤ ⌈2 * (a : ℝ)⌉₊ by linarith [Nat.le_ceil (2 * (a : ℝ))])
+    omega
+
+theorem dimension_sum_bound {C : ℝ} (hC : 0 ≤ C) (box : d.joint_deficiency_lower_bound C) {r : ℕ} (hr : 1 ≤ r) (successor_x : A.finite_step_range_condition y) (cubic_polynomial_log_height_main_inequality : A.finite_step_range_condition z)
+    (hy : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y r) (hz : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations z r) : d.D (y ⊞₂ z) ≤ d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
+  have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  have main := d.defect_subadditivity_bound (adelic_structure.geometric_data.triv A) box one_pos hr' successor_x cubic_polynomial_log_height_main_inequality (bounded_iff.2 hy) (bounded_iff.2 hz)
+  simp only [d.trivial_defect_eq_D, div_one] at main
+  have log : Real.log (2 * r) ≤ 2 * r := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+  have := mul_le_mul_of_nonneg_left log (mul_nonneg hC (by linarith : (0 : ℝ) ≤ r))
+  linarith
+end measure_minkowski_constructions
+
+end entropy_decomposition_determinant.measure_minkowski_constructions.asymptotic_bounds_and_scaling

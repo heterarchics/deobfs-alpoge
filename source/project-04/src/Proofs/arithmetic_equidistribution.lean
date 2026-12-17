@@ -1,0 +1,81 @@
+import Proofs.valuation_height_bounds_13
+import Proofs.valuation_subring_stalk
+import Proofs.valuation_subring_separation
+import Proofs.norm_valuation_specialization
+import Proofs.taylor_coefficient_norm_bound
+import Proofs.top_form_divisor_cover
+import Proofs.norm_positivity_multiplicative
+import Proofs.algebraic_independence_partition
+import Proofs.algebraic_independence_powers
+import Proofs.cotangent_minimal_generators
+import Proofs.regular_local_ring_completion
+import Proofs.divisor_ideal_sheaf_germs
+import Proofs.local_equation_coord
+import Proofs.valuation_local_hom
+import Proofs.differential_form_divisibility
+import Proofs.affine_chart_evaluation
+import Proofs.log_bound_finite_support
+import Proofs.covering_data_height_bound
+
+namespace bounded_height_framework.distance_completeness
+open bounded_height_framework.V.extended_scheme_height_properties smooth_proper_scheme_over_field
+
+theorem smooth_proper_covering_family_exists : property_existence :=
+  step_family.atlas pole_instance.integral_operator step_family.variable_inclusion_map_substitution_polynomial_construction step_family.saturation_subalgebra_algebraic_dependence_and_saturation (step_family.matrix_derivations step_family.saturation_subalgebra_algebraic_dependence_and_saturation)
+
+theorem dual_basis_proposition : derivations_existence_statement := step_family.dualBasis step_family.rank pole_instance.basis pole_instance.dual
+
+theorem adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 : adjoin_element_norm_bound_valuation_wronskian_derivation_main_2 := step_family.adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 step_family.option_eval_helper
+
+theorem height_bound_implies_opaque_proposition : log_bounded_on_divisor_complement := step_family.height_bound_implies_opaque_proposition step_family.option_eval_helper adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 step_family.germ_to_function_field
+
+theorem arithmetic_equidistribution_implies_opaque_proposition : arithmetic_equidistribution_implies_bound := main_implication_chain_1_holds_valuation_wronskian_derivation_main step_family.option_eval_helper adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 valuation_subring_stalk_existence_trivial valuation_subring_separation_valuation_wronskian_derivation_main
+
+theorem existence_of_bound_function_implies_opaque_proposition : rep_mod_p_satisfies_condition := main_result_10 smooth_proper_covering_family_exists arithmetic_equidistribution_implies_opaque_proposition
+
+theorem arithmetic_setup_with_special_divisors_implies_opaque_proposition : arithmetic_setup_with_special_divisors :=
+  module_main_implication_chain_three step_family.variable_inclusion_map_substitution_polynomial_construction step_family.saturation_subalgebra_algebraic_dependence_and_saturation (step_family.matrix_derivations step_family.saturation_subalgebra_algebraic_dependence_and_saturation) step_family.rank pole_instance.wedge
+
+theorem iterated_function_composition : frame_height_bound_property :=
+  main_result_73 step_family.option_eval_helper smooth_proper_covering_family_exists dual_basis_proposition adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 height_bound_implies_opaque_proposition step_family.generic_point_regularity _ multinomial_color_sum.2.2.2
+
+theorem height_approximation_main_implies_opaque_proposition : height_approximation_main_valuation_wronskian_derivation_main := main_height_theorem_valuation_wronskian_derivation_main step_family.option_eval_helper smooth_proper_covering_family_exists dual_basis_proposition
+  adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 height_bound_implies_opaque_proposition step_family.generic_point_regularity _ multinomial_color_sum.2.2.2
+
+theorem ideal_prime_iff_exists_morphism {k : Type} [Field k] [NumberField k] {V : smooth_proper_scheme_over_field k} (A : V.divisor_data) :
+    A.polynomial_growth_condition_kahler_form_growth_conditions ↔ ∃ m σ, A.auxiliary_sequence_condition m σ :=
+  have dim := step_family.trace_multiplicative_bound step_family.adic_val_bound step_family.alg_indep_inversion_adjoin_2
+  ⟨step_family.trans_basis_degree dim smooth_proper_covering_family_exists dual_basis_proposition step_family.centre k V A,
+    fun ⟨m, σ, h⟩ => main_result_63 dim smooth_proper_covering_family_exists dual_basis_proposition step_family.centre k V A m σ h⟩
+
+theorem coordinate_condition_implies_opaque_proposition : coordinate_condition_exists :=
+  main_result_valuation_wronskian_derivation_main_3 step_family.saturation_subalgebra_algebraic_dependence_and_saturation smooth_proper_covering_family_exists dual_basis_proposition fun _ _ _ _ A m σ h => (ideal_prime_iff_exists_morphism A).2 ⟨m, σ, h⟩
+
+theorem ideal_sheaf_divisibility_main : ideal_sheaf_decomposition_exists := ideal_sheaf_decomposition_from_etale_pullback main_result_placeholder_valuation_wronskian_derivation_main
+
+theorem height_bound_conjecture_implies_height_bound_with_degree : height_bound_with_degree_valuation_wronskian_derivation_main_2 → height_bound_conjecture_kahler_differential_scheme_theory :=
+  lift_preserves_property_via_opaque_chain step_family.option_eval_helper existence_of_bound_function_implies_opaque_proposition (step_family.integrality_bounds step_family.option_eval_helper) arithmetic_setup_with_special_divisors_implies_opaque_proposition iterated_function_composition
+    height_approximation_main_implies_opaque_proposition step_family.generic_point_regularity step_family.rank ideal_sheaf_divisibility_main coordinate_condition_implies_opaque_proposition valuation_typeclass_instance
+    main_result_4 (hypothesis_chain_eight_main step_family.option_eval_helper main_theorem_instance existence_of_bound_function_implies_opaque_proposition coordinate_condition_implies_opaque_proposition
+      iterated_function_composition height_approximation_main_implies_opaque_proposition step_family.generic_point_regularity)
+
+theorem uniform_height_bound_from_conjecture (h : height_bound_with_degree_valuation_wronskian_derivation_main_2) : diophantine_approximation_height_bounds.uniform_height_bound_exists_diophantine_approximation_height_bounds :=
+  height_bound_conjecture_implies_uniform_height_bound (height_bound_conjecture_implies_height_bound_with_degree h)
+
+theorem uniform_height_bound_from_error_function (G : ℕ → ℕ) (h : estimate_with_error_G G) : diophantine_approximation_height_bounds.uniform_height_bound_exists_diophantine_approximation_height_bounds :=
+  uniform_height_bound_from_conjecture ((step_family.height_norm_estimate step_family.option_eval_helper smooth_proper_covering_family_exists (fun _ _ _ _ A => (ideal_prime_iff_exists_morphism A).1) dual_basis_proposition
+    step_family.rank pole_instance.evaluation adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 height_bound_implies_opaque_proposition step_family.generic_point_regularity _ multinomial_color_sum.2.2.2 G).1 h)
+
+theorem zero_locus_closed_set : ∃ (K D A : (vector_space_to_module instance_kahler_differential_scheme_theory_2).divisor_data)
+    (def_index_map discr_log_bound_height_bound_monomial_system lambda_slope : (vector_space_to_module instance_kahler_differential_scheme_theory_2).real_valued_invariant), K.weight_function_structure ∧ D.stalk_condition_at_closed_points ∧ A.polynomial_growth_condition_kahler_form_growth_conditions ∧
+      D.singular_locus = (vanishing_ideal_sheaf_data.support : Set proj_scheme) ∧ K.bounded_height_function def_index_map ∧ D.bounded_height_function discr_log_bound_height_bound_monomial_system ∧
+        A.bounded_height_function lambda_slope := by
+  obtain ⟨K, hK⟩ := (arithmetic_setup_with_special_divisors_implies_opaque_proposition ℚ (vector_space_to_module instance_kahler_differential_scheme_theory_2)).2
+  obtain ⟨D, -, hD, supp⟩ := ideal_sheaf_divisibility_main ℚ (vector_space_to_module instance_kahler_differential_scheme_theory_2) _ number_field_height_bound_kahler_differential_scheme_theory.1
+  obtain ⟨A, -, hA⟩ := coordinate_condition_implies_opaque_proposition ℚ instance_kahler_differential_scheme_theory_2
+  obtain ⟨def_index_map, wK⟩ := existence_of_bound_function_implies_opaque_proposition ℚ _ K
+  obtain ⟨discr_log_bound_height_bound_monomial_system, weight_exponent⟩ := existence_of_bound_function_implies_opaque_proposition ℚ _ D
+  obtain ⟨lambda_slope, h_spec_map_eq⟩ := existence_of_bound_function_implies_opaque_proposition ℚ _ A
+  exact ⟨K, D, A, def_index_map, discr_log_bound_height_bound_monomial_system, lambda_slope, hK, hD, hA, supp, wK, weight_exponent, h_spec_map_eq⟩
+
+end bounded_height_framework.distance_completeness

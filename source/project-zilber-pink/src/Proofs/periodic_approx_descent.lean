@@ -1,0 +1,14 @@
+import Proofs.opaque_implication_chain_2
+import Proofs.periodic_approximation_2
+import Proofs.automorphism_field_descent
+
+set_option autoImplicit false
+namespace combined_hypotheses_implications
+open fast_growing_bounds_algebraic fast_growing_bounds_algebraic.J field_axiom_consequences
+theorem periodic_approximation_property_holds (h : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2) : periodic_approximation_property :=
+  have o := exists_witness_bounded_search_witness h
+  galois_stability_and_bound_framework.sl2_triple_quadratic_forms.predicate_invariant_under_lift (implies_axiom_bundle_field_properties_4 o) (subobject_property_three_instance o) (automorphic_function_algebra_from_structure o) (object_implies_property_b2 o) (subgroup_finiteness_property_base o) (height_submodule_existence_from_axioms o) (universal_ackermann_bound h) (inductive_step_iterated h)
+theorem field_intersection_descent_property_holds (h : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2) : locally_factorable :=
+  have o := exists_witness_bounded_search_witness h
+  galois_stability_and_bound_framework.homogeneous_vanishing_approximation.field_intersection_descent_property_holds (implies_axiom_bundle_field_properties_4 o) (subobject_property_three_instance o) (object_implies_property_b2 o) (subgroup_finiteness_property_base o) (diophantine_group_condition_from_structure_axiom_bundle_field_properties o)
+end combined_hypotheses_implications

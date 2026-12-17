@@ -1,0 +1,16 @@
+import Proofs.bounded_height_decomposition
+import Proofs.growth_bound_predicates_2
+import Proofs.polynomial_bound_closure
+import Proofs.bounded_complexity_conjecture
+import Proofs.bounded_complexity_conjecture_2
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option synthInstance.maxHeartbeats 80000
+set_option linter.all false
+variable [fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.Sc]
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.descent_approximation_framework
+open Matrix integral_symplectic_embedding
+theorem symmetrize_implies_quaternionic_decomposition (witt_trunc_lift : matrix_determinant_diophantine_approximation.bounded_isometry_decomposition_matrix_determinant_diophantine_approximation) : quaternionic_decomposition_conjecture := fun m => .up (.search_step_with_A ⟨_, fast_growing_bounds_algebraic.polynomial_bound_closure.bounding_exists m⟩ fun R b s => fast_growing_bounds_algebraic.polynomial_bound_closure.bounded_witness_exists m R b s)
+end almost_complex_lattice_automorphic.descent_approximation_framework

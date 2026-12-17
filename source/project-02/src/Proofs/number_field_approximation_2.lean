@@ -1,0 +1,17 @@
+module
+public import Proofs.polynomial_degree_bounds_4
+public import Proofs.coefficient_degree_bound
+public import Proofs.aeval_nonvanishing_2
+public import Proofs.witt_polynomial_jacobian_eval
+public import Proofs.weighted_degree_poly
+public import Proofs.main_implication_chain
+
+@[expose] public section
+
+namespace bounded_height_framework.V.four_distinct_indices
+
+theorem main_result_38 : main_implication_chain_2_number_field_approximation_and_witt_vectors :=
+  main_theorem_implication_chain_holds_number_field_approximation_and_witt_vectors main_existence_statement_number_field_approximation_and_witt_vectors_4 coefficient_degree_bound_theorem main_theorem_number_field_approximation_and_witt_vectors_2
+    evaluation_vanishing_implies_resultant_bound_main trivial_base_case_concludes_iterative_bound
+
+end bounded_height_framework.V.four_distinct_indices

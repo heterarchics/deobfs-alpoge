@@ -1,0 +1,17 @@
+import Proofs.approximation_main_framework
+
+open Filter
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.evaluation_continuity_factorization.main_theorem_framework
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions entropy_decomposition_determinant.module_map_teichmuller entropy_decomposition_determinant.module_map_teichmuller.unitary_approximation_setup entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions bounded_height_framework_2.algebraic_number_theory_minkowski
+open entropy_decomposition_determinant.probabilistic_independence_bounds (alg_closure alg_closure_zmod_p_probabilistic_independence_bounds)
+
+theorem lift_bound_inequality_result : lift_bound_inequality_main_theorem_framework := by
+  intro ι _ _ dep p _ _ W n ζ ξ κ l E P s m_le_m_sq h_subset_11 hp2 not_indep_x hcont hunif h_theta_param
+  obtain ⟨d, c, aeval_homogeneous_scaling_independence_valuation⟩ := h_subset_11 p W n ζ ξ κ l dep E s hp2 not_indep_x hcont hunif
+  obtain ⟨D, ⟨u, hu⟩, infimum_related_value⟩ := (aeval_homogeneous_scaling_independence_valuation.and (m_le_m_sq p (tree_node_tree_pullback_submodule dep) (alg_hom_rename dep) W.M κ d.holds_commutation_under_algebra_map P h_theta_param c)).exists
+  obtain ⟨m, hm⟩ := infimum_related_value u
+  refine ⟨d, D, m, fun y hy x hx T hT d' a ha => ?_⟩
+  refine hm x (gen_set_at_j dep T) _ hT (fun b => ?_) d' a ha
+  exact hu y hy x hx (gen_set_at_j dep T) b

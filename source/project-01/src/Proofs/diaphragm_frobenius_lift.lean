@@ -1,0 +1,22 @@
+module
+public import Proofs.homogeneous_subalgebra_descent
+public import Proofs.frobenius_lifting_descent
+public import Proofs.ideal_membership_homogeneous
+public import Proofs.frobenius_lifting_ratios
+public import Proofs.derivation_pushout
+public import Proofs.kahler_differential_splitting
+public import Proofs.dual_basis_derivations_2
+public import Proofs.unit_ratio_descent
+public import Proofs.derivation_eigenspace
+public import Proofs.determinant_rank_vanishing
+public import Proofs.rank_det_vanishing
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.descent_data_frobenius_lifting
+
+theorem existence_of_diaphragm_structure_descent_data_frobenius_lifting_3 : existence_of_diaphragm_structure_descent_data_frobenius_lifting_2 :=
+  diaphragm_main_implication_instance affine_approximation_main_result unit_ratio_closure_property_conclusion
+    derivation_extension_pushout_result dual_basis_derivations_trivial_instance
+
+end bounded_height_framework_2.gaussian_theta_transformations.descent_data_frobenius_lifting

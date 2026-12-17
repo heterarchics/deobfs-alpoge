@@ -1,0 +1,20 @@
+module
+public import Proofs.gaussian_theta_main_result
+public import Proofs.galois_ideal_stabilizer
+public import Proofs.opaque_main_result
+public import Proofs.prime_ideal_ramification
+public import Proofs.ramification_ideal_factorization
+public import Proofs.approximation_prime_ideal
+public import Proofs.ideal_power_divisibility
+public import Proofs.ideal_norm_bound
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem discriminant_bound_with_ramified_primes_main : discriminant_bound_with_ramified_primes :=
+  main_result_from_multiple_hypotheses trace_congruence_mod_prime_power_holds main_result_opaque_proposition
+    ramification_comap_bound_gaussian_theta_transformations_4 ramification_factorization_existence_gaussian_theta_transformations_3 different_bound_from_trace_ramification log_different_bound_from_divisibility_gaussian_theta_transformations_2
+    log_bound_from_different_divisibility_result
+
+end bounded_height_framework.gaussian_theta_transformations

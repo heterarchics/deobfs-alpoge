@@ -1,0 +1,254 @@
+module
+
+public import Proofs.box_approximation_existence
+import Proofs.fixed_point_projection
+import Proofs.approximation_lift_bound
+import Proofs.outer_measure_properties
+import Proofs.lattice_valuation_preservation
+import Proofs.modular_lattice_step_metric
+
+@[expose] public section
+
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+open normed_smul_metric_space
+
+variable {A : adelic_structure} {d : entropy_structure A} {C : ℝ} {n C₀ : ℕ}
+
+abbrev good_tuple_structure_truncated_gauge_approximation (A : adelic_structure) (n C₀ : ℕ) (s : Sc) := ∀ p : divisibility_constraints_full C₀ s.J, dense_embedding_data (p := p.1) (A.res p.1) n s.lam s.inverse_log_squared
+def good_element_condition_growth_sequence_moments {s : Sc} (𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s) (ς e : ℝ) (y : A.M.F)
+    (x : ∀ p : divisibility_constraints_full C₀ s.J, (product_finite_type → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F) (V : product_finite_type → ℤ) : Prop :=
+  almost_every_def ς fun p => ∀ E, zmod_equidistribution_main s E V → dist (A.res_functorial_map p.1 y) ((𝒮 p).map_2 (x p E)) ≤ e
+
+section Inc
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {weight_bracket_coefficients : alg_closure_zmod_p_probabilistic_independence_bounds p} {lam η : ℝ} (S : dense_embedding_data weight_bracket_coefficients n lam η)
+theorem dense_embedding_data.map_preserves_distance_core_morphism_isometry_2 (x y : S.W.M.F) : dist (S.map_2 x) (S.map_2 y) = dist x y :=
+  (finite_strict_complete_distance.isometry_is_isometry S.φ S.log_cubed_bound).dist_eq x y
+theorem dense_embedding_data.map_preserves_addition_core_morphism_isometry_2 (x y : S.W.M.F) : S.map_2 (x ⊞₂ y) = S.map_2 x ⊞₂ S.map_2 y := finite_strict_complete_distance.isometry_preserves_addition_matroid_filtration_valuation S.φ S.log_cubed_bound x y
+theorem dense_embedding_data.map_preserves_nnneg_smul (c : ℝ≥0) (x : S.W.M.F) : S.map_2 (c • x) = c • S.map_2 x :=
+  step_function_structure_entropy_decomposition_determinant.projection_smul _ S.log_cubed_bound (S.φ.app Unit).map_top' c x
+theorem dense_embedding_data.map_preserves_group_action (g : equiv_relabeling_as_monodromy_matrix) (x : S.W.M.F) : S.map_2 (g • x) = g • S.map_2 x := S.map_preserves_group_smul g x
+theorem dense_embedding_data.map_preserves_dilation (a : ℝ≥0) (x : S.W.M.F) : S.map_2 (x.truncate_step a) = (S.map_2 x).truncate_step a :=
+  step_function_structure_entropy_decomposition_determinant.map_commutes_with_orthogonal_pair_lattice_steps_4 _ S.log_cubed_bound (S.φ.app Unit).map_top' a x
+theorem dense_embedding_data.map_preserves_invariants (x : S.W.M.F) : (S.map_2 x).step_mean = x.step_mean ∧ norm_from_origin (S.map_2 x) = norm_from_origin x :=
+  ⟨finite_strict_complete_distance.isometry_preserves_component S.φ S.log_cubed_bound x, (step_function_structure_entropy_decomposition_determinant.f_preserves_dist_and _ S.log_cubed_bound (S.φ.app Unit).map_top' x x).2⟩
+theorem dense_embedding_data.map_preserves_zero_core_morphism_isometry_2 : S.map_2 0 = 0 := finite_strict_complete_distance.isometry_maps_zero_to_zero_matroid_filtration_valuation S.φ S.log_cubed_bound
+theorem dense_embedding_data.map_commutes_with_locus {Γ : Type} {Z : product_finite_type → Γ} (h : Loc Z) : S.map_2 (kernel_quotient_path_construction S.W Z) = kernel_quotient_path_construction weight_bracket_coefficients Z := S.cone_maps_eq _ (kernel_F_is_valid_point h)
+theorem dense_embedding_data.map_commutes_with_finset_construction (I : Finset pair_index_type_entropy_decomposition_determinant) : S.map_2 (indexed_module_construction S.W I) = indexed_module_construction weight_bracket_coefficients I := S.cone_maps_eq _ ⟨I, path_x.renaming_preserves_support_admissible_path_inner_product le_top⟩
+theorem dense_embedding_data.map_commutes_with_invariant_projection (Γ : Subgroup equiv_relabeling_as_monodromy_matrix) [Finite Γ] (x : S.W.M.F) :
+    S.map_2 (katet_metric_space.proj {y | ∀ g ∈ Γ, g • y = y} x) = katet_metric_space.proj {y | ∀ g ∈ Γ, g • y = y} (S.map_2 x) := by
+  have := Fintype.ofFinite Γ
+  have fixed : ∀ {X : Type} [MulAction equiv_relabeling_as_monodromy_matrix X], {y : X | ∀ g ∈ Γ, g • y = y} = MulAction.fixedPoints Γ X :=
+    Set.ext fun _ => ⟨fun h g => h g g.2, fun h g hg => h ⟨g, hg⟩⟩
+  have : IsIsometricSMul Γ S.W.M.F := ⟨fun g => isometry_smul _ g.1⟩
+  have : IsIsometricSMul Γ weight_bracket_coefficients.M.F := ⟨fun g => isometry_smul _ g.1⟩
+  rw [fixed, fixed, ← katet_metric_space.averaging_projection_fixed_points, ← katet_metric_space.averaging_projection_fixed_points]
+  refine (katet_metric_space.isometry_commutes_barycenter _ _ _ (fun _ _ => by positivity) (by simp) (finite_strict_complete_distance.isometry_is_isometry S.φ S.log_cubed_bound)).trans ?_
+  congr 1
+  exact funext fun g : Γ => S.map_preserves_group_smul g.1 x
+theorem dense_embedding_data.map_commutes_with_linear_combination {k : ℕ} {c : Fin k → ℤ} (hc : Function.Injective fun i => (c i : AlgebraicClosure (ZMod p)))
+    (z : Fin k → S.W.M.F) (s : ℤ) : S.map_2 (morphism_evaluation_at_points p c z s) = morphism_evaluation_at_points p c (fun v => S.map_2 (z v)) s :=
+  (eval_commutes_with_homomorphism p hc S.φ S.log_cubed_bound z s).symm
+end Inc
+
+namespace good_element_condition_growth_sequence_moments
+variable {s : Sc} {𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s} {ς e : ℝ} {y : A.M.F}
+  {x : ∀ p : divisibility_constraints_full C₀ s.J, (product_finite_type → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F} {V : product_finite_type → ℤ}
+theorem mono (h : good_element_condition_growth_sequence_moments 𝒮 ς e y x V) {h_scaled e' : ℝ} (h_mono_3 : ς ≤ h_scaled) (he : e ≤ e') : good_element_condition_growth_sequence_moments 𝒮 h_scaled e' y x V :=
+  almost_every_def.mono h h_mono_3 fun _ H E hE => (H E hE).trans he
+theorem g (h : good_element_condition_growth_sequence_moments 𝒮 ς e y x V) (hx : ∀ p, Eqv (x p)) (hV : Loc V) (g : equiv_relabeling_as_monodromy_matrix) :
+    good_element_condition_growth_sequence_moments 𝒮 ς e (g • y) x (loc_rename g V) := almost_every_def.mono h le_rfl fun p H E hE => by
+  have back : ∀ {Γ : Type} (Z : product_finite_type → Γ), loc_rename g⁻¹ (loc_rename g Z) = Z ∧ loc_rename g (loc_rename g⁻¹ Z) = Z := fun Z =>
+    ⟨funext fun ω => congrArg Z (g.1.symm_apply_apply ω), funext fun ω => congrArg Z (g.1.apply_symm_apply ω)⟩
+  have hat := hE.loc_rename (hV.loc_rename g) g⁻¹
+  rw [(back V).1] at hat
+  rw [← (back E).2, ← hx p g _ hat.1, dense_embedding_data.map_preserves_group_action, projection_commutes_with_smul_probabilistic_independence_bounds_2, _root_.dist_smul]
+  exact H _ hat
+end good_element_condition_growth_sequence_moments
+private theorem log_cardinality_eventually_bounded (n C₀ : ℕ) : ∀ᶠ s : Sc in sc_filter, ∀ p : divisibility_constraints_full C₀ s.J,
+    Real.log (Fintype.card (ZMod ((p.1 : ℕ) ^ n))) ≤ s.J := by
+  filter_upwards [lam_dominates_poly_in_t (n * (C₀ + 1)) 1, eventually_t_le_lam_le_J, eventually_c_le_J 2] with s hl ⟨ht, _, left_kernel_of_one_minus_eps⟩ h2 p
+  have hp : ((p.1 : ℕ) : ℝ) ≤ s.J ^ (C₀ + 1) := by
+    rw [pow_succ']
+    exact p.2.2.trans (by gcongr)
+  rw [ZMod.card, Nat.cast_pow, Real.log_pow]
+  have := Real.log_le_log (by exact_mod_cast p.1.2.pos) hp
+  rw [Real.log_pow] at this
+  calc n * Real.log (p.1 : ℕ) ≤ n * (((C₀ + 1 : ℕ) : ℝ) * s.t) := by gcongr; exact this
+    _ = n * (C₀ + 1) * s.t ^ 1 := by push_cast; ring
+    _ ≤ s.J := hl.trans left_kernel_of_one_minus_eps
+set_option linter.unusedVariables false in
+theorem shifted_solution_transfer (h₀ : 10 ≤ C₀) (c : ℕ) : ∀ᶠ s : Sc in sc_filter, ∀ (𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s) (ς e : ℝ) (y : A.M.F) x
+    (V V' : product_finite_type → ℤ), (∀ p, Eqv (x p) ∧ Le (x p) (kernel_quotient_path_construction (𝒮 p).W)) → parameter_size_constraints_complexity_degree_bounds s n C₀ V' →
+    probability_x (fun ω => V ω ≠ V' ω) ≤ 2 * s.J⁻¹ ^ 5 → good_element_condition_growth_sequence_moments 𝒮 ς e y x V → good_element_condition_growth_sequence_moments 𝒮 ς (e + s.sc_inv_lam_pow_c c) y x V' := by
+  filter_upwards [entropy_bound_for_lambda (c + 1), log_cardinality_eventually_bounded n C₀, eventually_c_le_J 4, eventually_c_le_lam 4, seqs_positive_antitone]
+    with s mutual_info_fano_bound_fintype card left_kernel_of_one_minus_eps hl ⟨_, _, _, anti⟩ 𝒮 ς e y x V V' hx implies_sieve_eventually submodule_setup h
+  refine almost_every_def.mono h le_rfl fun p H E hE => ?_
+  obtain ⟨E₀, pair_AD_satisfies, of_target⟩ := implies_sieve_eventually.2 p
+  have ring_int_embedding : 0 ≤ s.J⁻¹ := by positivity
+  have commutator_prop_imp : s.J⁻¹ ≤ 1 / 4 := by rw [one_div]; gcongr
+  have hat : zmod_equidistribution_main s E₀ V := by
+    refine ⟨pair_AD_satisfies, (sieve_projection_bounds.prob_union_bound_modular_update_probability_2 of_target submodule_setup fun ω h₁ h₂ => ?_).trans ?_⟩
+    · rw [not_not] at h₁ h₂ ⊢
+      rw [h₁, int_to_zmod_reduction, int_to_zmod_reduction, h₂]
+    · nlinarith [mul_le_mul_of_nonneg_left commutator_prop_imp (pow_nonneg ring_int_embedding 4)]
+  have reduced_matrix_construction : probability_x (fun ω => E₀ ω ≠ E ω) ≤ s.J⁻¹ ^ 3 := by
+    refine (sieve_projection_bounds.prob_union_bound_modular_update_probability_2 of_target hE.2 fun ω h₁ h₂ => ?_).trans ?_
+    · rw [not_not] at h₁ h₂ ⊢
+      rw [h₁, h₂]
+    · nlinarith [mul_le_mul_of_nonneg_left commutator_prop_imp (pow_nonneg ring_int_embedding 4), mul_le_mul_of_nonneg_left commutator_prop_imp (pow_nonneg ring_int_embedding 3),
+        pow_nonneg ring_int_embedding 3]
+  have sup_icIci_family : s.J⁻¹ ^ 3 ≤ 1 / 2 := (pow_le_pow_left₀ ring_int_embedding commutator_prop_imp 3).trans (by norm_num)
+  have le : pairwise_approximate_independence 0 (x p) fun E => (1 : ℝ≥0) • kernel_quotient_path_construction (𝒮 p).W E := by simpa only [one_smul] using gamma_order_anti_lex.1 (hx p).2
+  have move := equicontinuous_dist_bound (hx p).1 le pair_AD_satisfies hE.1 reduced_matrix_construction sup_icIci_family
+  have total_cost_group_permutation_cost_bounds := (mutual_info_fano_bound_fintype _ _ (pow_nonneg ring_int_embedding 3) le_rfl (card p)).trans (anti (Nat.le_succ c))
+  have four : 4 ≤ s.lam ^ (c + 1) := hl.trans (le_self_pow₀ (by linarith) (Nat.succ_ne_zero c))
+  refine (dist_triangle _ _ _).trans (add_le_add (H E₀ hat) ?_)
+  rw [dense_embedding_data.map_preserves_distance_core_morphism_isometry_2]
+  refine move.trans (le_trans ?_ total_cost_group_permutation_cost_bounds)
+  rw [mul_zero, zero_add, NNReal.coe_one, mul_one]
+  gcongr
+
+variable (hA : good_curve_structure d C) (h₀ : 10 ≤ C₀)
+include hA h₀
+theorem rational_approximation_step_probabilistic_independence_bounds_3 (c : ℕ) : ∀ᶠ s : Sc in sc_filter, ∀ (𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s) (ς e R B : ℝ) (y : A.M.F) x (V : product_finite_type → ℤ),
+    (∀ p E, uniform_random_variable E → moment_bound_double_factorial (x p E) ∧ norm_from_origin (x p E) ≤ 1 ∧ (x p E).step_mean = 0) → parameter_size_constraints_complexity_degree_bounds s n C₀ V → ς < 1 → e ≤ 1 / 2 →
+    IsRat d y R B → good_element_condition_growth_sequence_moments 𝒮 ς e y x V →
+    ∃ y', IsRat d y' (s.t + 1) B ∧ good_element_condition_growth_sequence_moments 𝒮 ς (e + s.sc_inv_lam_pow_c c) y' x V := by
+  filter_upwards [eventually_small_scale_bound (c + 1), parameter_size_constraints_complexity_degree_bounds.hat, eventually_positive h₀, eventually_c_le_t 100, eventually_t_le_lam_le_J, lam_power_times_seq_decay 2 0 0, seqs_positive_antitone]
+    with s clip hat hn ht ⟨_, candidate_list, _⟩ small ⟨_, _, _, anti⟩ 𝒮 ς e R B y x V hx implies_sieve_eventually h_mono_3 he hy h
+  set a := s.t.toNNReal
+  have ha : (a : ℝ) = s.t := Real.coe_toNNReal _ (by linarith)
+  have root : 10 * √s.t ≤ s.t := by
+    have : 10 ≤ √s.t := Real.le_sqrt_of_sq_le (by linarith)
+    nlinarith [Real.mul_self_sqrt (show 0 ≤ s.t by linarith)]
+  have of_target : ∀ p E, uniform_random_variable E → dist (A.res_functorial_map p.1 y) ((𝒮 p).map_2 (x p E)) ≤ e →
+      dist (A.res_functorial_map p.1 (y.truncate_step a)).shift_by_neg_mean ((𝒮 p).map_2 (x p E)) ≤ e + s.sc_inv_lam_pow_c (c + 1) ∧
+        |(y.truncate_step a).step_mean| ≤ e + s.sc_inv_lam_pow_c (c + 1) := fun p E hE H => by
+    obtain ⟨sub, hn, mean⟩ := hx p E hE
+    have h₁ := clip (x p E) a sub (ha.trans_le (candidate_list.trans (le_self_pow₀ (by linarith) (Nat.succ_ne_zero c))))
+      ((mul_le_of_le_one_right (by positivity) hn).trans (root.trans_eq ha.symm))
+    have h₂ := (step_function_structure_entropy_decomposition_determinant.clamp_operator_lipschitz a).dist_le_mul (A.res_functorial_map p.1 y) ((𝒮 p).map_2 (x p E))
+    rw [← dense_embedding_data.map_preserves_distance_core_morphism_isometry_2, dense_embedding_data.map_preserves_dilation, dist_comm] at h₁
+    rw [NNReal.coe_one, one_mul, ← adelic_structure.proj_dilation] at h₂
+    have h₃ := (dist_triangle _ _ _).trans (add_le_add (h₂.trans H) h₁)
+    have h₄ := proj_distance_le_distance (L := (A.res p.1).M.Sub Unit) (A.res p.1).mass (A.res_functorial_map p.1 (y.truncate_step a))
+      (((𝒮 p).map_preserves_invariants _).1.trans mean)
+    rw [adelic_structure.projection_preserves_mean_and_support] at h₄
+    exact ⟨h₄.1.trans h₃, h₄.2.trans h₃⟩
+  obtain ⟨p, hp⟩ := almost_every_def.almost_every_nonempty h h_mono_3 hn
+  obtain ⟨E, hE⟩ := hat implies_sieve_eventually p
+  have mean := (of_target p E hE.1 (hp E hE)).2
+  have sup_icIci_family : s.sc_inv_lam_pow_c (c + 1) ≤ 1 / 2 := by
+    have := anti (show 0 + 0 + 1 ≤ c + 1 by omega)
+    rw [pow_zero, Sc.sc_inv_lam_pow_c, Sc.sc_inv_lam_pow_c, pow_zero] at small
+    rw [Sc.sc_inv_lam_pow_c, Sc.sc_inv_lam_pow_c] at this
+    rw [Sc.sc_inv_lam_pow_c]
+    linarith
+  refine ⟨_, (hy.truncate_step hA a).mono (by linarith) le_rfl, almost_every_def.mono h le_rfl fun p H E hE => ?_⟩
+  rw [Lift.commutes_with_map_lift_construction_approximation_2]
+  exact (of_target p E hE.1 (H E hE)).1.trans (by linarith [anti (Nat.le_succ c)])
+theorem existence_approximate_solution (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in sc_filter, ∀ (𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s) {Γ : Type} (Z : product_finite_type → Γ) (v : A.M.F)
+    (R B : ℝ) (algebraic_dependence_scaling_algebraic_dependence_bounds : ∀ p, (𝒮 p).W.M.F), Loc Z → IsRat d v R B → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 →
+    ∃ w, IsRat d w (R + 1) (B + s.lam ^ C') ∧ dist w (proj_onto_config_range Z v) ≤ s.sc_inv_lam_pow_c c ∧ almost_every_def (s.sc_inv_lam_pow_c c) fun p =>
+      dist (A.res_functorial_map p.1 w) ((𝒮 p).map_2 (proj_onto_config_range Z (algebraic_dependence_scaling_algebraic_dependence_bounds p))) ≤ dist (A.res_functorial_map p.1 v) ((𝒮 p).map_2 (algebraic_dependence_scaling_algebraic_dependence_bounds p)) + s.sc_inv_lam_pow_c c := by
+  obtain ⟨C', hC'⟩ := Lift.main_approximation_theorem_lift_construction_approximation_2 hA h₀ (c + 1)
+  refine ⟨C', ?_⟩
+  filter_upwards [hC', lam_power_times_seq_decay 3 0 c, eventually_c_le_lam 1, seqs_positive_antitone]
+    with s mean small hl ⟨_, _, pos, _⟩ 𝒮 Γ Z v R B algebraic_dependence_scaling_algebraic_dependence_bounds morphism_evaluation_at_points boolean_component_weight hR hB
+  rw [pow_zero, mul_one, add_zero] at small
+  have h_intro_19 := pos (c + 1)
+  obtain ⟨I, hI, hIP⟩ := ((Lift.proj_fixed_points_approximation morphism_evaluation_at_points v h_intro_19).and
+    (eventually_all.2 fun p => Lift.proj_fixed_points_approximation morphism_evaluation_at_points (algebraic_dependence_scaling_algebraic_dependence_bounds p) h_intro_19)).exists
+  have := Lift.renaming_subgroup_finite Z I
+  obtain ⟨w, hw, of_target, mean_bound⟩ := mean (Lift.renaming_subgroup_2 Z I) v R B boolean_component_weight (hR.trans (pow_le_pow_right₀ hl c.le_succ)) hB
+  refine ⟨w, hw, (dist_triangle _ _ _).trans ((add_le_add of_target hI).trans (by linarith)),
+    mean_bound.mono (by linarith) fun p h₁ => ?_⟩
+  have h₂ := Lift.proj_fixed_points_lipschitz (Lift.renaming_subgroup_2 Z I) (A.res_functorial_map p.1 v) ((𝒮 p).map_2 (algebraic_dependence_scaling_algebraic_dependence_bounds p))
+  have h₃ := hIP p
+  rw [← dense_embedding_data.map_preserves_distance_core_morphism_isometry_2, dense_embedding_data.map_commutes_with_invariant_projection] at h₃
+  exact (dist_triangle4 _ _ _ _).trans ((add_le_add_three h₁ h₂ h₃).trans (by linarith))
+theorem frobenius_composition (c : ℕ) : ∀ᶠ s : Sc in sc_filter, ∀ (𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s) (v : A.M.F) (R B : ℝ) (algebraic_dependence_scaling_algebraic_dependence_bounds : ∀ p, (𝒮 p).W.M.F),
+    IsRat d v R B → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 → almost_every_def (s.sc_inv_lam_pow_c c) fun p =>
+      norm_from_origin (proj_onto_special_set (algebraic_dependence_scaling_algebraic_dependence_bounds p)) ≤ dist (A.res_functorial_map p.1 v) ((𝒮 p).map_2 (algebraic_dependence_scaling_algebraic_dependence_bounds p)) + s.sc_inv_lam_pow_c c := by
+  obtain ⟨C', hC'⟩ := existence_approximate_solution (n := n) hA h₀ (c + 1)
+  filter_upwards [hC', lam_power_times_seq_decay 2 0 c, eventually_c_le_lam 1, seqs_positive_antitone]
+    with s proj small hl ⟨_, _, pos, anti⟩ 𝒮 v R B algebraic_dependence_scaling_algebraic_dependence_bounds boolean_component_weight hR hB
+  rw [pow_zero, mul_one, add_zero] at small
+  obtain ⟨w, -, of_target, mean_bound⟩ := proj 𝒮 (fun _ => ()) v R B algebraic_dependence_scaling_algebraic_dependence_bounds ⟨∅, fun _ _ _ => rfl⟩ boolean_component_weight
+    (hR.trans (pow_le_pow_right₀ hl c.le_succ)) hB
+  rw [barycenter_of_constant_weight, (zero_canonical_projection_iff v).1 (mean_zero_implies boolean_component_weight.mean)] at of_target
+  refine mean_bound.mono (anti c.le_succ) fun p h => ?_
+  rw [barycenter_of_constant_weight] at h
+  have := dist_triangle_left ((𝒮 p).map_2 (proj_onto_special_set (algebraic_dependence_scaling_algebraic_dependence_bounds p))) 0 (A.res_functorial_map p.1 w)
+  rw [← norm_from_origin, ← norm_from_origin, ((𝒮 p).map_preserves_invariants _).2, (projection_preserves_mean_and_support p.1 w).2, norm_from_origin.eq_1 w] at this
+  linarith
+theorem box_approximation_existence_probabilistic_independence_bounds_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in sc_filter, ∀ (𝒮 : good_tuple_structure_truncated_gauge_approximation A n C₀ s) {q q' : ℕ} (B : Box q q') (z : A.M.F)
+    (R D : ℝ) (cross_block_apply : ∀ p, (𝒮 p).W.M.F), 2 ≤ q → 2 ≤ q' → Real.log q + Real.log q' ≤ s.t ^ 2 → IsRat d z R D →
+    R ≤ s.lam ^ c → D ≤ s.J → (∀ p, stabilizer_of_fixed_point (shifted_pair B.X B.Y) (cross_block_apply p)) →
+    ∃ w, IsRat d w (3 * R + 3 * s.lam * s.t ^ 2) (3 * D + s.lam ^ C') ∧ dist w (proj_onto_config_range B.X w) ≤ s.sc_inv_lam_pow_c c ∧
+      norm_from_origin w ≤ 3 * norm_from_origin z + 2 * s.lam * √(Real.log q + Real.log q') + 20 ∧ almost_every_def (s.sc_inv_lam_pow_c c) fun p =>
+        let e := 3 * dist (A.res_functorial_map p.1 z) ((𝒮 p).map_2 (cross_block_apply p)) + 20
+        let u := box_theta_transform (epsilon_bound_probabilistic_independence_bounds s.inverse_log_squared s.lam) B (cross_block_apply p)
+        dist (B.g 6 • A.res_functorial_map p.1 w) ((𝒮 p).map_2 (proj_onto_config_range B.Box_g6_eval u)) ≤ e ∧ norm_from_origin (proj_onto_special_set u) ≤ e ∧ norm_from_origin (proj_onto_special_set (proj_onto_config_range B.Box_g6_eval u)) ≤ e := by
+  obtain ⟨C₁, pre⟩ := Lift.approximation_existence_with_distance_control hA h₀ (c + 3)
+  obtain ⟨C₂, proj⟩ := existence_approximate_solution (n := n) hA h₀ (c + 3)
+  set m := C₁ + C₂
+  refine ⟨m + 1, ?_⟩
+  filter_upwards [pre, proj, frobenius_composition (n := n) hA h₀ (c + 3), Lift.eventually_primes_at_least_seven_lift_construction_approximation_2_3 h₀, eventually_c_le_lam 18, lam_dominates_poly_in_t 1 2, eventually_c_le_t 1,
+    J_dominates_poly_in_lam 3 m, eventually_c_le_J 2, lam_power_times_seq_decay 5 0 c, seqs_positive_antitone]
+    with s pre proj frobenius_composition valuation_bound_abs_norm_power hl candidate_list ht hm left_kernel_of_one_minus_eps small ⟨_, _, pos, anti⟩ 𝒮 q q' B z R D cross_block_apply hq hq' entropy_entropy_decomposition_determinant hz hR hD fix
+  have h1 : 1 ≤ s.lam := by linarith
+  have power_2 : ∀ {a b : ℕ}, a ≤ b → s.lam ^ a ≤ s.lam ^ b := pow_le_pow_right₀ h1
+  have sc_inv_lam_pow_le_one : s.sc_inv_lam_pow_c (c + 3) ≤ 1 := by simpa [Sc.sc_inv_lam_pow_c] using anti (Nat.zero_le (c + 3))
+  have h_inv_lam_pow_ineq : 5 * s.sc_inv_lam_pow_c (c + 3) ≤ s.sc_inv_lam_pow_c c := by
+    rw [pow_zero, mul_one] at small
+    linarith [anti (show c + 0 + 1 ≤ c + 3 by omega)]
+  have step : ∀ a, 18 * s.lam ^ a ≤ s.lam ^ (a + 1) := fun a => by
+    rw [pow_succ, mul_comm]
+    gcongr
+  have pm : s.lam ^ C₁ ≤ s.lam ^ m ∧ s.lam ^ C₂ ≤ s.lam ^ m ∧ 0 ≤ s.lam ^ m :=
+    ⟨power_2 (by omega), power_2 (by omega), by positivity⟩
+  have low : 18 ≤ s.lam * s.t ^ 2 := hl.trans (le_mul_of_one_le_right (by linarith) (one_le_pow₀ ht))
+  have range : 3 * R + 3 * s.lam * s.t ^ 2 ≤ s.lam ^ (c + 3) := by
+    nlinarith [step c, step (c + 2), power_2 (show c + 1 ≤ c + 2 by omega), power_2 (show 2 ≤ c + 2 by omega),
+      mul_le_mul_of_nonneg_left candidate_list (show 0 ≤ s.lam by linarith), pow_nonneg (show 0 ≤ s.lam by linarith) c]
+  have height : 3 * D + 3 * s.lam ^ m ≤ 2 * s.J ^ 2 := by nlinarith
+  rw [← Lift.lift_log_sum B hq hq'] at entropy_entropy_decomposition_determinant ⊢
+  obtain ⟨v, h_pre_condition, pre_image_bound, h_pre_image⟩ := pre (fun i => B.g (degree_triple i) • z) R D B.I (epsilon_bound_probabilistic_independence_bounds s.inverse_log_squared s.lam) (fun _ => hz.g hA _)
+    (hR.trans (power_2 (by omega))) hD entropy_entropy_decomposition_determinant (Lift.sc_bound_by_lambda (by linarith))
+  obtain ⟨u, h_projection_bound, projection_bound, proj_result⟩ := proj 𝒮 (coordinate_projection_probabilistic_independence_bounds B.I) v _ _ (fun p => morphism_evaluation_at_points p.1 (fun i => (degree_triple i : ℤ))
+    (fun i => B.g (degree_triple i) • cross_block_apply p) 6 ⊞₂ epsilon_bound_probabilistic_independence_bounds s.inverse_log_squared s.lam • indexed_module_construction (𝒮 p).W B.I) (image_preserves_automorphic_data _).1 h_pre_condition (by linarith)
+    (by linarith)
+  have h_loc_reindexed : Loc B.Box_g6_eval := Loc.loc_rename ⟨_, depends_on_singleton_modular_update_probability_2 q B.box_dim⟩ _
+  obtain ⟨w, term_lrkveg, h_box_bound, h_fourth_component_6⟩ := proj 𝒮 B.Box_g6_eval u _ _ (fun p => box_theta_transform (epsilon_bound_probabilistic_independence_bounds s.inverse_log_squared s.lam) B (cross_block_apply p)) h_loc_reindexed h_projection_bound
+    (by linarith) (by linarith)
+  have h_frobenius_2 := frobenius_composition 𝒮 u _ _ (fun p => box_theta_transform (epsilon_bound_probabilistic_independence_bounds s.inverse_log_squared s.lam) B (cross_block_apply p)) h_projection_bound (by linarith) (by linarith)
+  have frobenius_composition_result := frobenius_composition 𝒮 w _ _ (fun p => proj_onto_config_range B.Box_g6_eval (box_theta_transform (epsilon_bound_probabilistic_independence_bounds s.inverse_log_squared s.lam) B (cross_block_apply p))) term_lrkveg (by linarith) (by linarith)
+  refine ⟨(B.g 6)⁻¹ • w, (term_lrkveg.g hA _).mono (by linarith) (by linarith [step m]), ?_, ?_,
+    ((((h_pre_image.ramsey_and proj_result).ramsey_and h_fourth_component_6).ramsey_and h_frobenius_2).ramsey_and frobenius_composition_result).mono (by linarith) ?_⟩
+  ·
+    have cc := (config_range_nonempty_closed (X := A.M.F) B.Box_g6_eval).1.cone_is_star_convex (config_range_nonempty_closed B.Box_g6_eval).2
+    rw [← _root_.dist_smul (B.g 6), barycenter_equivariance_probabilistic_independence_bounds_2, smul_inv_smul]
+    exact ((katet_metric_space.proj_le_any_point_in_set cc w (katet_metric_space.proj_mem cc u)).trans h_box_bound).trans (by linarith [pos (c + 3)])
+  · have value_group_of_poly : ∀ (g : equiv_relabeling_as_monodromy_matrix) (y : A.M.F), norm_from_origin (g • y) = norm_from_origin y := fun g y => by
+      rw [norm_from_origin, norm_from_origin, ← _root_.dist_smul g y, smul_zero_eq_zero_indexed_family_kernel_2]
+    have h₁ := Lift.projection_does_not_increase_norm B.Box_g6_eval u
+    have h₂ := Lift.projection_does_not_increase_norm (coordinate_projection_probabilistic_independence_bounds B.I) v
+    simp only [value_group_of_poly, Fin.sum_univ_three] at pre_image_bound ⊢
+    unfold norm_from_origin at h₁ h₂ pre_image_bound ⊢
+    linarith [dist_triangle w (proj_onto_config_range B.Box_g6_eval u) 0, dist_triangle u (proj_onto_config_range (coordinate_projection_probabilistic_independence_bounds B.I) v) 0]
+  · rintro p ⟨⟨⟨⟨h₁, h₂⟩, h₃⟩, h₄⟩, h₅⟩
+    have h₁ := h₁ fun i => (𝒮 p).map_2 (B.g (degree_triple i) • cross_block_apply p)
+    rw [← Lift.lift_eq_sum_shifted B hq hq' (valuation_bound_abs_norm_power p) _ (fix p), dense_embedding_data.map_preserves_addition_core_morphism_isometry_2, dense_embedding_data.map_preserves_nnneg_smul, dense_embedding_data.map_commutes_with_finset_construction,
+      dense_embedding_data.map_commutes_with_linear_combination _ (nat_injective_into_algebraic_closure (valuation_bound_abs_norm_power p))] at h₂
+    have approximation_step_frobenius_approximation_convergence : ∀ g : equiv_relabeling_as_monodromy_matrix, dist (A.res_functorial_map p.1 (g • z)) ((𝒮 p).map_2 (g • cross_block_apply p)) = dist (A.res_functorial_map p.1 z) ((𝒮 p).map_2 (cross_block_apply p)) :=
+      fun g => by rw [projection_commutes_with_smul_probabilistic_independence_bounds_2, dense_embedding_data.map_preserves_group_action, _root_.dist_smul]
+    simp only [approximation_step_frobenius_approximation_convergence, Fin.sum_univ_three] at h₁
+    have h₂ := h₂.trans (add_le_add_left h₁ _)
+    rw [projection_commutes_with_smul_probabilistic_independence_bounds_2, smul_inv_smul]
+    exact ⟨by linarith, by linarith [pos (c + 3)], by linarith⟩
+
+end entropy_decomposition_determinant.probabilistic_independence_bounds

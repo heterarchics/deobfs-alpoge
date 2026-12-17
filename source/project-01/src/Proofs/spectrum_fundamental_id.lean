@@ -1,0 +1,17 @@
+module
+public import Proofs.integral_closure_jacobian_3
+public import Proofs.prime_ideal_factorization_2
+public import Proofs.submodule_rank_nonsingular
+public import Proofs.prime_poly_derivative
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data
+
+public theorem height_one_spectrum_fundamental_identity_admissible_structure_main_existence : prime_ideal_derivations :=
+  prime_ideal_derivations.composition_integral_closure_jacobian prime_ideal_derivations.prime_ideal_principal_factorization_result prime_ideal_derivations.submodule_rank_matrix_nonsingular_result
+    prime_ideal_derivations.prime_polynomial_nonvanishing_derivative
+
+end bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data

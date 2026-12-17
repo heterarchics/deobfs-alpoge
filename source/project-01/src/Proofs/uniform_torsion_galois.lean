@@ -1,0 +1,8 @@
+import Proofs.approximation_spec_factorization_2
+
+namespace galois_stabilizer_arithmetic
+
+theorem uniform_torsion_fixed_property_galois_stabilizer_arithmetic_3 : uniform_torsion_fixed_property_galois_stabilizer_arithmetic_2 := by
+  exact approximation_spec_factorization.uniform_torsion_fixed_property_approximation_spec_factorization
+
+end galois_stabilizer_arithmetic

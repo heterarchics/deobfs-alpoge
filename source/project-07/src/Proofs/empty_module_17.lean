@@ -1,0 +1,2 @@
+module
+public import Proofs.growth_function_approx

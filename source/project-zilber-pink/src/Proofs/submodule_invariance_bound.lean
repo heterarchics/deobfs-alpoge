@@ -1,0 +1,20 @@
+import Proofs.lie_subalgebra_embedding
+import Proofs.lie_algebra_approximation_3
+import Proofs.pairwise_product_span
+set_option autoImplicit false
+noncomputable section
+namespace theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G
+open Matrix Complex matrix_quadratic_form_bounds Filter Topology
+open matrix_quadratic_form_bounds.good_uniformization_hypotheses (coord_is_special conjugate_by_gamma_group_action_analytic_solution)
+open matrix_quadratic_form_bounds.number_theoretic_transfer (shift_le_out p_adic_valuation_bound_spectral_decomposition_core compatible_family_truncated_gauge_approximation kronecker_conjugation_matrix commutator_kronecker int_to_real_matrix span_of_integer_set diophantine_approx_class conjugated_representation map_submodule_by_linear fraction_ring_embedding sub_module_closure_inductive)
+open matrix_quadratic_form_bounds.number_theoretic_transfer.G hiding pair_well_formed index_type_constructor
+attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+variable {g r : ℕ}
+
+theorem recursive_finset (l1 : inverse_sq_list) (choice_q_H_pi_bound : symplectic_action_axiom) (m_divisible_by_three : pade_approximation_main) (choice_cp_log_q_bound : analytic_coordinate_subalgebra) (le_H_plus_one_times_pi : gram_matrix_determinant) (galois_gl_finite_fiber_3 : galois_gl_finite_fiber) (red : self_referential_property) (m1 : seminorm_axioms) (double_poly_map : symplectic_embedding_axioms) (ad_J_is_idempotent_cubed : orbit_decomposition_axioms)
+    (galois_division_valuation : complex_conjugation_axioms) (transfer_integral_closure : orbit_stabilizer_axioms) (galois_analytic_div : symplectic_action_axioms_theta_series_lie_algebra) (stabilizer_axioms : stabilizer_classification_axioms) (pair_descent : orbit_topology_axioms) (card_bound_2 : pair_product_compatibility_axioms) (bounded_integer_linear_systems_result : bounded_integer_linear_systems) (ms : special_set_def) (auxiliary_integral_basis_result : integral_basis_statement) (auxiliary_complex_matrix_G_result : complex_matrix_G) :
+    combined_implications ∧ nonarchimedean_approximation ∧ uniform_bound_proposition ∧ unipotent_element_bound_proposition ∧ main_conjecture_nine_hypotheses ∧ floor_power_bound_existence ∧ derivation_eval_structure.filtration_subset_inclusion ∧ growth_bound_def.torus_properties :=
+  have F : period_domain_seminorm_axiom_bundle := ⟨l1, choice_q_H_pi_bound, m1, double_poly_map, ad_J_is_idempotent_cubed, galois_division_valuation, transfer_integral_closure, galois_analytic_div, pair_descent, card_bound_2⟩
+  ⟨matrix_block_embedding F, tau_difference_formula F, group_representation_closure_property_holds F auxiliary_complex_matrix_G_result, main_reduction_theorem_lie_subalgebra_constructions_and_rational_maps F choice_cp_log_q_bound le_H_plus_one_times_pi galois_gl_finite_fiber_3 red stabilizer_axioms ms auxiliary_integral_basis_result bounded_integer_linear_systems_result, opaque_composition_result F m_divisible_by_three, floor_power_bound_existence_under_lattice_axioms F choice_cp_log_q_bound stabilizer_axioms, lie_algebra_filtration_subset_inclusion F choice_cp_log_q_bound, torus_properties_from_vanishing F⟩
+
+end theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G

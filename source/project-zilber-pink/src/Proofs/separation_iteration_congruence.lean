@@ -1,0 +1,16 @@
+import Proofs.matrix_lie_variety_bounds
+import Proofs.graded_valuation_bounds
+import Proofs.lie_ideal_dimension_bounds
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem mem_open_map_mul : theta_series_lie_algebra.lie_ideal_dimension_bounds.degree_growth_transfer :=
+  theta_series_lie_algebra.lie_ideal_dimension_bounds.main_result_homogeneous_polynomial_nonvanishing (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_three_from_struct ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) K.h_mu_property (axiom_bundle_derivations.bounded_coeff_degree_bound_from_axioms ⟨⟩) approximation_growth_bounds.of_lb_and fromBlocks_2
+    (theta_series_lie_algebra.lie_ideal_dimension_bounds.slice_dimension_bound_from_span (span_of_characteristic_functions_holds_for_structured_element ⟨⟩)) valuation_subadditivity_from_coefficient_lift low
+
+theorem uniform_bounded_ratio_finite : congruence_subgroup_finiteness_bound ∧ congruence_subgroup_finiteness_bound_variant := univ_case_consequence def_complement_element mem_open_map_mul
+
+end good_triples_height.J

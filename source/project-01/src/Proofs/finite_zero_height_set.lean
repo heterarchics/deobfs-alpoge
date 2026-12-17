@@ -1,0 +1,5 @@
+import Proofs.theta_abelian_heights_2
+import Proofs.fiber_finite_conditions
+set_option autoImplicit false
+
+theorem theta_abelian_variety_heights.P.finite_zero_height_set_under_height_bounds (he : theta_abelian_variety_heights.height_logheight_formula) (hk : theta_abelian_variety_heights.tensor_extension_with_matrix_compatibility) (mod : theta_abelian_variety_heights.exists_reduction_family) (main_result_54 : theta_abelian_variety_heights.approximation_height_bound_theta_abelian_variety_heights) : theta_abelian_variety_heights.finite_zero_height_set := theta_abelian_variety_heights.P.combined_construction_2.index_type_constructor he hk mod main_result_54

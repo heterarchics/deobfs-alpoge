@@ -1,0 +1,12 @@
+module
+public import Proofs.conductor_height_bounds
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+def conjecture_a_implies_height_bound : Prop := conductor_divisibility_valuation_height_bounds_5_2 → conductor_bounds → height_bound_conjecture_valuation_height_bounds_5_4
+
+def conjecture_b_implies_lfunction_value_bound : Prop := conductor_divisibility_valuation_height_bounds_5_2 → conductor_divides_1728_disc_valuation_height_bounds_5_2 → l_function_value_bound_valuation_height_bounds_5
+
+end valuation_height_bounds_4

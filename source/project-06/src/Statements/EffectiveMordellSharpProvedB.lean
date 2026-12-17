@@ -1,0 +1,23 @@
+import Statements.EffectiveMordellSharp
+import Proofs.effective_height_bound_bivariate
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace effective_mordell_reference_equalities
+
+theorem absolute_log_height_ref_eq : @EffectiveMordellSharp.AbcStatement.absoluteLogHeight = @_root_.diophantine_approximation_height_bounds.ht := rfl
+theorem place_type_identification : @EffectiveMordellSharp.Arithmetic.PlaneModel.Place = @_root_.bounded_height_framework.height_bound_transcendence.theory_with_continuous_lub := rfl
+theorem plane_model_genus_eq : @EffectiveMordellSharp.Arithmetic.PlaneModel.Genus = @_root_.bounded_height_framework.height_bound_transcendence.integral_covering_and_lifting := rfl
+theorem plane_model_has_large_height_eq : @EffectiveMordellSharp.Arithmetic.PlaneModel.HasLargeHeight = @_root_.bounded_height_framework.height_bound_transcendence.good_polynomial_height_bound_transcendence := rfl
+theorem integral_points_type_eq : @EffectiveMordellSharp.Arithmetic.IntegralPoints.Type' = @_root_.bounded_height_framework.irreducibility_height_bounds.irreducible_poly_transcendental_condition := rfl
+theorem all_degrees_field_term_eq : @EffectiveMordellSharp.Arithmetic.IntegralPoints.AllDegrees.fieldTerm = @_root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.number_field_height_complexity := rfl
+theorem all_degrees_mordell_eq : @EffectiveMordellSharp.Arithmetic.IntegralPoints.AllDegrees.Mordell = @_root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.root_height_bound_statement := rfl
+theorem all_degrees_siegel_eq : @EffectiveMordellSharp.Arithmetic.IntegralPoints.AllDegrees.Siegel = @_root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.height_bound_siegel_lemma := rfl
+
+theorem T_r_determine_point : EffectiveMordellSharp.AllDegrees = (_root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.root_height_bound_statement ∧ _root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.height_bound_siegel_lemma) := rfl
+
+theorem main_gen_properties : EffectiveMordellSharp.AllDegrees := Eq.mpr T_r_determine_point (⟨_root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.root_height_bound_number_field_height_descent, _root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.effective_height_bound_bivariate_number_field_height_descent⟩ : _root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.root_height_bound_statement ∧ _root_.bounded_height_framework.irreducibility_height_bounds.number_field_height_descent.height_bound_siegel_lemma)
+
+end effective_mordell_reference_equalities

@@ -1,0 +1,6 @@
+import Proofs.bounded_n_spectral_transfer
+import Proofs.congruence_subgroup_conductor
+import Proofs.frobenius_hypothesis_property
+
+theorem field_axiom_consequences.implies_conjunction_of_properties : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2 → almost_complex_lattice_automorphic.main_theorem_almost_complex_lattice_automorphic ∧ almost_complex_lattice_automorphic.combined_lattice_properties := fun h =>
+  ⟨axiom_bundle_implications.main_result_step_two (field_axiom_consequences.opaque_property_from_hypothesis h), axiom_bundle_implications.embed_inr_to_complex (field_axiom_consequences.opaque_property_from_hypothesis h)⟩

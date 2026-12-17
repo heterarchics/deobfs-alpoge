@@ -1,0 +1,20 @@
+import Proofs.reduced_arithmetic_construction
+import Proofs.universal_height_bound
+import Proofs.iterated_ackermann_bound_2
+import Proofs.cone_iterate_computability
+import Proofs.computable_iterated_composition
+
+namespace bounded_height_framework.height_bound_conjectures_2
+open V.algebraic_independence_bounding
+
+theorem iterated_ackermann_composite_succ_recurrence (n : ℕ) : iterated_ackermann_composite_height_bound_conjectures_3 (n + 1) = iterated_99_composition (iterated_ackermann_composite_height_bound_conjectures_3 n) := Function.iterate_succ_apply' _ _ _
+
+theorem computability_and_growth_bound_iter22 : computability_and_bound_for_iter22 := by
+  rw [computability_and_bound_for_iter22, iterated_ackermann_composite_succ_recurrence 21, iterated_ackermann_composite_succ_recurrence 20]
+  exact ⟨computability_preservation_result _ (computability_preservation_result _ Cone.cone_iter20_computable), fun _ _ pos le =>
+    integral_covering_and_lifting.height_bound_from_growth_integral_covering_and_lifting adelic_structure.main_result_140 integral_covering_and_lifting.hahn_series_coefficient_bounds.galois_invariant_subfield integral_covering_and_lifting.full_implies_reduced.1 integral_covering_and_lifting.triple_from_pair
+      integral_covering_and_lifting.full_implies_reduced.2.1 Cone.cone_iter20_satisfies_property (Cone.cone_iter20_bounded _ fun _ => le_rfl) pos le⟩
+
+theorem frame_height_of_polynomial_at_point : main_uniform_bound_conjecture := integral_covering_and_lifting.universal_height_bound adelic_structure.main_result_140 computability_and_growth_bound_iter22.2
+
+end bounded_height_framework.height_bound_conjectures_2

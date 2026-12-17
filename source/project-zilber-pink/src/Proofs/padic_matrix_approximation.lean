@@ -1,0 +1,104 @@
+import Mathlib
+import Proofs.nonarchimedean_matrix_bounds
+
+set_option autoImplicit false
+
+namespace almost_complex_lattice_automorphic.weight_decomposition_proximity
+open Matrix
+
+theorem valuation_bound_monotone_weight_decomposition_proximity_3 {n : ℕ} {K : Type} [Field K] {v : Val K} {r r' : ℝ} {A : Matrix (Fin n) (Fin n) K}
+    (h : lifting_condition_integrality_embedding_bounded v r A) (hr : r ≤ r') : lifting_condition_integrality_embedding_bounded v r' A := fun i j => (h i j).trans hr
+
+theorem padic_norm_l_power_mul {l : ℕ} [Fact l.Prime] (i : ℕ) (z : ℚ_[l]) :
+    ‖(l : ℚ_[l]) ^ i * z‖ = ((l : ℝ) ^ i)⁻¹ * ‖z‖ := by
+  rw [norm_mul, Padic.norm_p_pow, _root_.zpow_neg, _root_.zpow_natCast]
+
+theorem gl_matrix_approximation {n l : ℕ} [Fact l.Prime] (i j : ℕ) (a g : GL (Fin n) ℚ_[l])
+    (ha : lifting_condition_integrality_embedding_bounded (p_adic_val l) ((l : ℝ) ^ i) (a⁻¹).1) (hd : lifting_condition_integrality_embedding_bounded (p_adic_val l) (((l : ℝ) ^ (i + j))⁻¹) (g.1 - a.1)) :
+    lifting_condition_integrality_embedding_bounded (p_adic_val l) 1 (a⁻¹ * g).1 ∧ lifting_condition_integrality_embedding_bounded (p_adic_val l) |((l : ℝ) ^ j)⁻¹| ((a⁻¹ * g).1 - 1) := by
+  have e : (a⁻¹ * g).1 - 1 = (a⁻¹).1 * (g.1 - a.1) := by
+    rw [Units.val_mul, mul_sub, Units.inv_mul]
+  have hl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
+  have hp : (0 : ℝ) < (l : ℝ) ^ i := by positivity
+  have r : (l : ℝ) ^ i * ((l : ℝ) ^ (i + j))⁻¹ = ((l : ℝ) ^ j)⁻¹ := by
+    rw [pow_add, mul_inv, ← mul_assoc, mul_inv_cancel₀ hp.ne', one_mul]
+  have b : lifting_condition_integrality_embedding_bounded (p_adic_val l) |((l : ℝ) ^ j)⁻¹| ((a⁻¹ * g).1 - 1) := by
+    rw [e, abs_of_nonneg (by positivity), ← r]
+    exact ha.mul hd (by positivity) (by positivity)
+  refine ⟨?_, b⟩
+  have : (a⁻¹ * g).1 = 1 + ((a⁻¹ * g).1 - 1) := by abel
+  rw [this]
+  refine lifting_condition_integrality_embedding_bounded.add identity_matrix_degree_zero (valuation_bound_monotone_weight_decomposition_proximity_3 b ?_)
+  rw [abs_of_nonneg (by positivity)]
+  exact inv_le_one_of_one_le₀ (one_le_pow₀ hl)
+
+theorem padic_congruence_difference_bound {l : ℕ} [Fact l.Prime] (i N : ℕ) (x y : ℚ_[l]) (hx : ‖(l : ℚ_[l]) ^ i * x‖ ≤ 1)
+    (hy : ‖(l : ℚ_[l]) ^ i * y‖ ≤ 1)
+    (h : PadicInt.toZModPow N (⟨_, hx⟩ : ℤ_[l]) = PadicInt.toZModPow N (⟨_, hy⟩ : ℤ_[l])) :
+    ‖(l : ℚ_[l]) ^ i * (x - y)‖ ≤ (l : ℝ) ^ (-(N : ℤ)) := by
+  let x' : ℤ_[l] := ⟨_, hx⟩
+  let y' : ℤ_[l] := ⟨_, hy⟩
+  have hm : x' - y' ∈ Ideal.span {(l : ℤ_[l]) ^ N} := by
+    rw [← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, h, sub_self]
+  have := (PadicInt.norm_le_pow_iff_mem_span_pow _ N).2 hm
+  rw [PadicInt.norm_def, PadicInt.coe_sub] at this
+  rw [mul_sub]
+  exact this
+
+noncomputable def padic_matrix_reduction {n l : ℕ} [Fact l.Prime] (i N : ℕ) (A : Matrix (Fin n) (Fin n) ℚ_[l]) :
+    Matrix (Fin n) (Fin n) (ZMod (l ^ N)) :=
+  Matrix.of fun k m => if h : ‖(l : ℚ_[l]) ^ i * A k m‖ ≤ 1 then PadicInt.toZModPow N ⟨_, h⟩ else 0
+
+theorem matrix_congruence_implies_valuation_bound {n l : ℕ} [Fact l.Prime] (i j : ℕ) (A B : Matrix (Fin n) (Fin n) ℚ_[l])
+    (hA : lifting_condition_integrality_embedding_bounded (p_adic_val l) ((l : ℝ) ^ i) A) (hB : lifting_condition_integrality_embedding_bounded (p_adic_val l) ((l : ℝ) ^ i) B)
+    (h : padic_matrix_reduction i (2 * i + j) A = padic_matrix_reduction i (2 * i + j) B) :
+    lifting_condition_integrality_embedding_bounded (p_adic_val l) (((l : ℝ) ^ (i + j))⁻¹) (A - B) := by
+  intro k m
+  have hl : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have hp : (0 : ℝ) < (l : ℝ) ^ i := by positivity
+  have hx : ‖(l : ℚ_[l]) ^ i * A k m‖ ≤ 1 := by
+    rw [padic_norm_l_power_mul, inv_mul_le_iff₀ hp, mul_one]; exact hA k m
+  have hy : ‖(l : ℚ_[l]) ^ i * B k m‖ ≤ 1 := by
+    rw [padic_norm_l_power_mul, inv_mul_le_iff₀ hp, mul_one]; exact hB k m
+  have e := congrFun (congrFun h k) m
+  simp only [padic_matrix_reduction, Matrix.of_apply] at e
+  rw [dif_pos hx, dif_pos hy] at e
+  have := padic_congruence_difference_bound i (2 * i + j) _ _ hx hy e
+  rw [padic_norm_l_power_mul, _root_.zpow_neg, _root_.zpow_natCast, inv_mul_le_iff₀ hp] at this
+  show ‖(A - B) k m‖ ≤ _
+  rw [Matrix.sub_apply]
+  calc ‖A k m - B k m‖ ≤ (l : ℝ) ^ i * ((l : ℝ) ^ (2 * i + j))⁻¹ := this
+    _ = ((l : ℝ) ^ (i + j))⁻¹ := by
+      rw [show 2 * i + j = i + (i + j) by ring, pow_add, mul_inv, ← mul_assoc, mul_inv_cancel₀ hp.ne', one_mul]
+
+theorem finite_covering_gl_condition_weight_decomposition_proximity_3 : finite_covering_gl_condition_weight_decomposition_proximity_2 := by
+  intro n L l _ i j
+  classical
+  have ring_equiv_mul_div_identity : l.Prime := Fact.out
+  haveI : NeZero (l ^ (2 * i + j)) := ⟨pow_ne_zero _ ring_equiv_mul_div_identity.ne_zero⟩
+  let X : GL (Fin n) ℚ_[l] → Prop := fun g => g ∈ G L ℚ_[l] ∧ shift_le_out (p_adic_val l) (l ^ i) g
+  let f : Matrix (Fin n) (Fin n) (ZMod (l ^ (2 * i + j))) → GL (Fin n) ℚ_[l] := fun M =>
+    if h : ∃ g, X g ∧ padic_matrix_reduction i (2 * i + j) g.1 = M then h.choose else 1
+  refine ⟨Finset.univ.image f, ?_, ?_⟩
+  · refine Finset.card_image_le.trans ?_
+    rw [Finset.card_univ, Fintype.card_eq_nat_card]
+    apply le_of_eq
+    show Nat.card (Fin n → Fin n → ZMod (l ^ (2 * i + j))) = _
+    rw [Nat.card_fun, Nat.card_fun, Nat.card_zmod, Nat.card_eq_fintype_card (α := Fin n), Fintype.card_fin]
+    rw [← pow_mul, ← pow_mul]
+    congr 1
+    ring
+  · intro g hg hb
+    have h : ∃ g', X g' ∧ padic_matrix_reduction i (2 * i + j) g'.1 = padic_matrix_reduction i (2 * i + j) g.1 := ⟨g, ⟨hg, hb⟩, rfl⟩
+    refine ⟨f (padic_matrix_reduction i (2 * i + j) g.1), Finset.mem_image_of_mem _ (Finset.mem_univ _), ?_⟩
+    have hf : f (padic_matrix_reduction i (2 * i + j) g.1) = h.choose := dif_pos h
+    rw [hf]
+    obtain ⟨⟨haG, term_odarjv⟩, hac⟩ := h.choose_spec
+    have d1 := matrix_congruence_implies_valuation_bound i j _ _ hb.1 term_odarjv.1 hac.symm
+    have d2 := matrix_congruence_implies_valuation_bound i j _ _ term_odarjv.1 hb.1 hac
+    refine Subgroup.mem_inf.2 ⟨(G L ℚ_[l]).mul_mem ((G L ℚ_[l]).inv_mem haG) hg, ?_⟩
+    refine (Submonoid.mem_units_iff _ _).2 ⟨gl_matrix_approximation i j _ g term_odarjv.2 d1, ?_⟩
+    rw [_root_.mul_inv_rev, inv_inv]
+    exact gl_matrix_approximation i j g _ hb.2 d2
+
+end almost_complex_lattice_automorphic.weight_decomposition_proximity

@@ -1,0 +1,89 @@
+import Proofs.galois_degree_discriminant_bound
+import Proofs.galois_extension_existence
+
+namespace matrix_quadratic_forms
+
+open ring_automorphism_lifting.K galois_stabilizer_arithmetic kz_exponential_property group_action_lifting.T vanishing_ideal_cone_geometry lattice_reindexing_linear_maps lattice_reindexing_linear_maps.galois_lattice_torsion Matrix Module NumberField bounded_height_framework.gaussian_theta_transformations discriminant_bound_number_field
+
+theorem degree_bound_explicit_formula_instance : bounded_height_framework.gaussian_theta_transformations.height_discriminant_degree_bounds.degree_bound_with_explicit_formula := by
+  intro M hM z_sub_x_ne_zero g d
+  have N₀ : 4 * M ^ 2 ≠ 0 := by positivity
+  refine ⟨by unfold bounded_height_framework.gaussian_theta_transformations.height_discriminant_degree_bounds.explicit_degree_bound_height_discriminant_degree_bounds; positivity, ?_⟩
+  unfold bounded_height_framework.gaussian_theta_transformations.height_discriminant_degree_bounds.explicit_degree_bound_height_discriminant_degree_bounds
+  rintro K _ A σ Ω S rfl rfl s ⟨U, t, u, N, x, hN, ker⟩ good
+  obtain ⟨e, rfl⟩ : ∃ e : algebraic_closure_Q_galois_stabilizer_arithmetic →+* ℂ, e.comp (algebraMap K algebraic_closure_Q_galois_stabilizer_arithmetic) = σ := by
+    let _ := σ.toAlgebra
+    have : Algebra.IsAlgebraic ℚ algebraic_closure_Q_galois_stabilizer_arithmetic := AlgebraicClosure.isAlgebraic ℚ
+    have : Algebra.IsAlgebraic K algebraic_closure_Q_galois_stabilizer_arithmetic := .tower_top (K := ℚ) K
+    exact ⟨_, (IsAlgClosed.lift : algebraic_closure_Q_galois_stabilizer_arithmetic →ₐ[K] ℂ).comp_algebraMap⟩
+  let B : proper_integral_group_object_galois_stabilizer_arithmetic K := ⟨A.toOver, A.grp, A.proper, A.integral⟩
+  replace x : schematization_data (X := B) t u := ⟨x.1, x.2, x.3, x.4⟩
+  replace s : symmetric_positive_definite_imaginary Ω := s
+  obtain ⟨P, hP⟩ := s.lift_equiv_from_images
+  let j : V (Fin A.dim) →+ low_rank_decomposition_circuit_complexity_encoding_3 B e := (u.comp N.mulVecLin.toAddMonoidHom).comp P.toLinearEquiv.toAddMonoidHom
+  have hj (a) : j a = u (N *ᵥ affine_transform Ω a) := by rw [← hP]; rfl
+  have principal (l) : j (energy_vector l) = 0 := (hj _).trans ((ker _).2 ⟨Sum.elim l.1 l.2, matrix_column_identity_galois_lattice_torsion Ω (Sum.elim l.1 l.2)⟩)
+  have tr : periodicity_data_structure B Ω j := ⟨rfl, s, ⟨fun a z => by
+    obtain ⟨l, q⟩ := (ker _).1 ((hj a).symm.trans z)
+    rw [← matrix_column_identity_galois_lattice_torsion, ← hP] at q
+    exact mem_lattice_iff_exists_index.2 ⟨_, P.injective q⟩, 1, one_ne_zero, fun l q => (mem_lattice_iff_exists_index.1 q).elim fun v q => by
+      rw [one_smul, q, principal]⟩, U, t, u, N, x, hN, hj⟩
+  obtain ⟨L, _, le, deg, root, fix⟩ := existence_of_bounded_extension_containing_roots_of_unity B N₀
+  let _ := (IntermediateField.inclusion le).toRingHom.toAlgebra
+  let ι : L →ₐ[K] algebraic_closure_Q_galois_stabilizer_arithmetic := ⟨algebraMap L algebraic_closure_Q_galois_stabilizer_arithmetic, fun _ => rfl⟩
+  have emb := module_property_of_basis_function s (even_iff_two_dvd.2 (.trans (by decide) z_sub_x_ne_zero)) hM.ne'
+  obtain ⟨c₀, n₀⟩ := Function.ne_iff.1 (emb.2 (affine_transform Ω 0))
+  choose y hy using fun c => ring_automorphism_lifting.K.fixed_point_in_subfield 1 (e.comp (algebraMap L algebraic_closure_Q_galois_stabilizer_arithmetic)).fieldRange
+    (x := bilinear_form_evaluation_matrix_quadratic_forms c * (discrete_gaussian_lattice M Ω (affine_transform Ω 0) c / discrete_gaussian_lattice M Ω (affine_transform Ω 0) c₀)) fun τ hτ => by
+      have hσ (z) (m : z ∈ K) : τ (e z) = e z := hτ _ ⟨⟨z, le m⟩, rfl⟩
+      obtain ⟨γ, hγ⟩ := ring_aut_extends_to_group_action e hσ
+      obtain ⟨ε, hε⟩ := lattice_reindexing_linear_maps.K.exists_rational_lift_of_complex_ex e
+      obtain ⟨phase, k⟩ := main_congruence_result_matrix_quadratic_forms (hσ := hσ) tr principal hM.ne' z_sub_x_ne_zero (hτ _ ⟨⟨ε (1 / 8), root _ (e.injective (by
+        obtain ⟨k, rfl⟩ := z_sub_x_ne_zero
+        rw [map_pow, hε, map_one, ← zpow_natCast, ← ex_mul_pow,
+          approximation_hypotheses_valuation_definitions.ex_periodic_mod_two (t := 0) (16 * k ^ 2) (by push_cast; ring), approximation_hypotheses_valuation_definitions.ex_zero]))⟩, (hε _).trans (by simp)⟩) fun Q o => by
+        obtain ⟨Q, rfl⟩ := torsion_element_lifts_kz_exponential_property (conclusion_implies_final vanishing_ideal_cone_geometry.summand_weight) rfl N₀ o
+        exact ((is_fourier_type.module_map_composition_commutes rfl _ _ (ring_aut_fixes_composite_map hσ) Q).trans (is_fourier_type.module_map_composition_commutes (RingHom.ext fun z => (hγ z).symm) _ _ _ Q).symm).trans
+          (congrArg _ (((fix γ).1 fun z m => e.injective ((hγ z).symm.trans (hτ _ ⟨⟨z, m⟩, rfl⟩))).2 Q
+            (map_injective_for_fields B e rfl (((tree_truncation_data.map B e rfl).map_nsmul _ _).trans (o.trans (map_zero _).symm)))))
+      obtain ⟨a, ha⟩ := k 0 0 (by rw [map_zero, map_zero])
+      have a₀ : a ≠ 0 := fun o => n₀ (by simpa [o] using congrFun ha c₀)
+      rw [map_mul, map_div₀, phase, congrFun ha, congrFun ha]
+      exact congrArg _ (mul_div_mul_left _ _ a₀)
+  simp only [one_pow, pow_one] at hy
+  clear y
+  choose y hy using hy
+  have := galois_ring_of_integers.is_galois_extension_galois_ring_of_integers K
+  have : IsScalarTower ℚ K L := .of_algebraMap_eq' (Subsingleton.elim _ _)
+  have : Normal K ι.fieldRange := IntermediateField.normal_iff_forall_map_le'.2 fun δ => by
+    rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩
+    let δ' : stabilizer_of_intermediate_field K := ⟨δ.toRingEquiv, fun z m => δ.commutes ⟨z, m⟩⟩
+    refine ⟨⟨δ z, kz_exponential_property.fixed_point_in_subfield fun γ => δ.symm_apply_eq.1 ((fix (δ'⁻¹ * galois_stabilizer_arithmetic.project_x le γ * δ')).2
+      ⟨fun r q => δ.symm_apply_eq.2 (γ.2 _ (root (δ r) (by rw [← map_pow, q, map_one]))), fun Q q => ?_⟩ z z.2)⟩, rfl⟩
+    rw [mul_smul, mul_smul, ((fix (galois_stabilizer_arithmetic.project_x le γ)).1 γ.2).2 _ (by rw [smul_comm, q, smul_zero]), inv_smul_smul]
+  have : Normal K L := .of_algEquiv (show L ≃ₐ[K] ι.fieldRange from .ofInjectiveField ι).symm
+  have := NeZero.mk (pow_ne_zero 2 hM.ne')
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot algebraic_closure_Q_galois_stabilizer_arithmetic (M ^ 2)
+  refine ⟨L, _, ‹_›, _, ι, e.comp (algebraMap L algebraic_closure_Q_galois_stabilizer_arithmetic), y, ⟨⟩, le_add_right (((Nat.le_mul_of_pos_left _ finrank_pos).trans_eq
+    (finrank_mul_finrank ℚ K L)).trans deg), rfl, ⟨discrete_gaussian_lattice M Ω (affine_transform Ω 0) c₀, funext fun c => ?_⟩,
+    ⟨⟨ζ, root _ (by rw [mul_comm, pow_mul, hζ.1, one_pow])⟩, .of_map_of_injective (f := algebraMap L algebraic_closure_Q_galois_stabilizer_arithmetic) hζ
+      Subtype.val_injective⟩, fun γ k q => ((fix ⟨γ.toRingEquiv, fun z m => k ⟨z, m⟩⟩).1 fun z m => q ⟨z, m⟩).2,
+    fun w hw hf p _ fiber_ideal_recovery => Ideal.ramificationIdx_eq_one_iff.1 ?_⟩
+  · have v := congrFun (s.gaussian_power_formula M 0) c
+    simp only [ring_automorphism_lifting.K.one_point_coords, ring_automorphism_lifting.K.alg_ev_map, smul_zero, zero_add, sym, Prod.fst_zero, Prod.snd_zero, dotProduct_zero,
+      show embed_real_to_complex_complex_exponential_fundamentals (0 : Fin A.dim → ℝ) = 0 from rfl] at v
+    rw [Pi.smul_apply, Function.comp_apply, hy, smul_eq_mul, mul_left_comm, mul_div_cancel₀ _ n₀,
+      twisted_eval_symmetric_case s.1]
+    simpa [approximation_hypotheses_valuation_definitions.ex_zero] using Or.inl v
+  let v : galois_stabilizer_spec.rule_entry L := ⟨p, ‹_›, Ideal.ne_bot_of_liesOver_of_ne_bot w.ne_bot p⟩
+  rw [show w = v.under (𝓞 K) from IsDedekindDomain.HeightOneSpectrum.ext fiber_ideal_recovery.1] at hw hf
+  have nd : ((4 * M ^ 2 : ℕ) : 𝓞 K) ∉ (v.under (𝓞 K)).asIdeal := fun c => hf
+    (Ideal.mem_of_dvd _ (Nat.cast_dvd_cast (Nat.dvd_factorial N₀.bot_lt le_add_self)) c)
+  refine ramification_index_one_for_trivial_galois_action (fun _ => rfl) v fun γ ⟨F, h⟩ => (fix γ).2
+    ⟨fun z => euclidean_plane.frobenius_fixed_point_root_unity ⟨F.p, F.e, F.above⟩ (fun c => nd (Int.cast_natCast (R := 𝓞 K) _ ▸ c)) h, fun Q => ?_⟩
+  exact good _ hw (.ofRingEquiv (f := γ.1) (map_ratCast γ.1)) (fun z => γ.2 z z.2)
+    ⟨F.p, F.prime, F.e, F.above, fun z q => (congrArg (‖F.e <| γ.1 z - ·‖) (pow_one z)).ge.trans_lt (h z q)⟩ _ Q nd
+
+
+end matrix_quadratic_forms
+

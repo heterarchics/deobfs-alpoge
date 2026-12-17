@@ -1,0 +1,18 @@
+module
+public import Proofs.galois_condition_instance
+public import Proofs.sl2z_modular_forms
+public import Proofs.modular_form_congruence
+public import Proofs.qparam_approximation_bounds
+public import Proofs.eta_quotient_power_series
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem main_conjunction_of_seven_modular_properties (hS : sl2_action_polynomial_identity) (left_kernel_of_one_minus_eps : j_invariant_surjective_equiv) (hL : j_equals_analytic_j_valuation_height_bounds_5) :
+    theta_transformation_law_valuation_height_bounds_5 ∧ theta_modular_covariance ∧ existence_of_beta_sequence_valuation_height_bounds_5 ∧ galois_compatibility_of_beta_valuation_height_bounds_5 ∧ theta_cubic_identities ∧
+      distinct_vectors_ratio_approximation ∧ beta_difference_divisibility_valuation_height_bounds_5 :=
+  ⟨weierstrass_p_weight_two_modular_transformation, theta_function_sl2z_invariance, theta_q_expansion_existence_instance, galois_compatibility_of_beta_result, galois_condition_instance hL,
+    main_result_valuation_height_bounds_5_2 hS left_kernel_of_one_minus_eps, beta_difference_divisibility_holds_valuation_height_bounds_5⟩
+
+end valuation_height_bounds_4

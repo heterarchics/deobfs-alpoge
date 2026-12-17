@@ -1,0 +1,11 @@
+import Proofs.k_data_frame_bundle
+import Proofs.bertini_kolmogorov_valuation
+import Proofs.diophantine_implication_chains
+
+namespace ideal_saturation_main_theorems.K
+
+structure k_data_bundle_prop : Prop where
+  plain : k_data_bundle_structure → main_valuation_theorem_finite_bertini_kolmogorov → finite_bertini_kolmogorov.main_valuation_theorem_finite_bertini_kolmogorov
+  base : D.extended_hypotheses_bundle → B.transcendence_degree_valuation_existence_ambient_hypotheses_valuation_transfer → finite_set_valuation_frame_property → finite_bertini_kolmogorov.Base
+
+end ideal_saturation_main_theorems.K

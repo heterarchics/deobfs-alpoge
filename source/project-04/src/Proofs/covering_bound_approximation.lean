@@ -1,0 +1,123 @@
+module
+public import Proofs.weighted_triple_approx
+public import Proofs.schanuel_growth_parameters
+public import Proofs.eventually_prime_bounds
+public import Proofs.counting_bound_approximation
+
+@[expose] public section
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+variable [bounded_height_framework.schanuel_constants_2.growth_parameters]
+open normed_smul_metric_space sieve_projection_bounds weighted_triple_approximation
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : alg_closure_zmod_p_probabilistic_independence_bounds p} {Γ Δ : Type} {n : ℕ}
+namespace weighted_triple_approximation
+variable [W.IsDense]
+variable {s : Sc} {T : dynamical_system_data W n s.lam (bounded_height_framework.schanuel_constants_2.inv_sq s)} {κ ℓ : ℝ} (ok : valid_encoding_structure_conditional_midpoint_protocol (p ^ n) s.lam (bounded_height_framework.schanuel_constants_2.inv_sq s) (2 * s.J⁻¹ ^ 4) κ ℓ)
+  (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (sz : approximation_condition_weighted_triple_approximation s (p ^ n) q q')
+include ok hj
+omit hp in
+theorem _root_.bounded_height_framework.schanuel_constants_2.dist_bound_same_V {E E' : product_finite_type → ZMod (p ^ n)} {V : product_finite_type → ℤ} (h : zmod_equidistribution_main s E V) (h' : zmod_equidistribution_main s E' V) :
+    dist (s.s_eq_lam • T.G j E) (s.s_eq_lam • T.G j E') ≤ s.lam * κ := by
+  simpa only [Sc.s_eq_lam, ok.lam_to_nnreal_coe_id] using ok.mutual_info_fano_bound_fintype.dist_bound_exact (equivalence_preserved_under_scaling (T.S_G_is j hj.le).eqv s.s_eq_lam)
+    ((T.g_monotone_in_gamma j hj.le).smul s.s_eq_lam) h.1 h'.1 (good_functions_agree_mostly h h')
+include hp sz
+section admissible_sequence_structure
+variable {E : product_finite_type → ZMod (p ^ n)} (hE : uniform_random_variable E) (hi : Indep B.X (shifted_pair E B.Y)) {Y_sum_component : W.M.F}
+  (unique_derivation_implies_homogeneous_irreducibility : Y_sum_component = weighted_triple_map_definition (epsilon_bound_probabilistic_independence_bounds (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam) fun v => s.s_eq_lam • kernel_quotient_path_construction W (division_polynomial_partial_fractions B (degree_triple v)) ⊞₂ s.s_eq_lam • T.G j E)
+include hE hi unique_derivation_implies_homogeneous_irreducibility
+theorem _root_.bounded_height_framework.schanuel_constants_2.covering_bound_main (h_winding_integral : probability_x (fun ω => E ω ≠ reduction_mod_W _ (zmod_to_int_lift B.Y) ω) ≤ 2 * s.J⁻¹ ^ 5) {π : ℝ} (hπ : norm_from_origin (proj_onto_special_set Y_sum_component) ≤ π) :
+    approximate_independence_bound (3 * (s.lam * κ) + 2 * √(20 * s.lam * ℓ * π) + 2 * s.lam * κ) (T.q j) (division_polynomial_partial_fractions B 6)
+      (fun x => (x.val : ZMod (p ^ n))) (proj_onto_config_range (division_polynomial_partial_fractions B 6) Y_sum_component) := by
+  have h_linear_comb_preserves := linear_comb_preserves_property B (relation_left_projection B.X (shifted_pair E B.Y)) (measurable_wrt_trans (relation_right_projection _ _) (relation_right_projection _ _))
+  have measurable_shifted_pair : measurable_wrt E (shifted_pair B.X (shifted_pair E B.Y)) := by main_implication_chain_3_holds_equivalence_block_matrix_properti
+  have measurable_reduction : measurable_wrt (reduction_mod_W (p ^ n) (zmod_to_int_lift B.X)) (shifted_pair B.X (shifted_pair E B.Y)) := by main_implication_chain_3_holds_equivalence_block_matrix_properti
+  have small : ∀ v : ℕ, v ≤ 6 →
+      probability_x (fun ω => span_scaled_element (reduction_mod_W _ (zmod_to_int_lift B.X)) E v ω ≠ ((division_polynomial_partial_fractions B v ω).val : ZMod (p ^ n))) ≤ 2 * s.J⁻¹ ^ 4 := fun v fatou_component => by
+    have := sz.combined_approximation_bound_weighted_triple_approximation B (prob_empty (A := fun ω => reduction_mod_W (p ^ n) (zmod_to_int_lift B.X) ω ≠ _) fun _ h => h rfl).le h_winding_integral fatou_component
+    simp only [reduction_mod_W, zmod_to_int_lift, Int.cast_natCast] at this ⊢
+    linarith [sz.share, sz.inverse_power_nonneg]
+  have h_small_six := small 6 le_rfl
+  rw [Nat.cast_ofNat] at h_small_six
+  refine main_density_estimate_weighted_triple_approximation ok hp hj (.inl rfl) (hi.1.shifted_pair hi.2.1) hE measurable_shifted_pair measurable_reduction (c := fun v => s.s_eq_lam • kernel_quotient_path_construction W (division_polynomial_partial_fractions B (degree_triple v)))
+    (fun v => cond_set_closed_smul ((satisfies_probabilistic_independence_bounds_2 (hi.1.loc_rename _)).mono (h_linear_comb_preserves _)) _) (fun v L hL iL => ?_) unique_derivation_implies_homogeneous_irreducibility hπ (h_linear_comb_preserves 6) h_small_six
+  have hf := equivalence_preserved_under_scaling (T.lifted_G_satisfies_condition j hj).eqv s.s_eq_lam
+  have le := (T.f_eval_valuation_le_one j hj).smul s.s_eq_lam
+  have sc_inv_lam_pow_c := equiv_independent_smoothing_identity hf le hL (indep_trans_right iL (h_linear_comb_preserves (degree_triple v))) fun x => (x.val : ZMod (p ^ n))
+  have total_cost_group_permutation_cost_bounds := ok.mutual_info_fano_bound_fintype.dist_bound_exact hf le (shift hL iL (shift_preserves_condition_weighted_triple_approximation measurable_reduction measurable_shifted_pair (degree_triple v))).1
+    (shift (f := fun ω => ((division_polynomial_partial_fractions B (degree_triple v) ω).val : ZMod (p ^ n))) hL iL fun _ _ e => by simp only [h_linear_comb_preserves _ _ _ e]).1
+    ((prob_mono_modular_update_probability fun ω h e => h (congrArg (L ω + ·) e)).trans (small _ (index_v_le_six v)))
+  rw [show (s.s_eq_lam : ℝ) = s.lam from ok.lam_to_nnreal_coe_id] at total_cost_group_permutation_cost_bounds
+  exact le_trans (sc_inv_lam_pow_c ▸ boxop_contractive_left _ _ _) total_cost_group_permutation_cost_bounds
+theorem _root_.bounded_height_framework.schanuel_constants_2.auxiliary_bound_zero : pairwise_approximate_independence 0 (transport_point_along_coloring (division_polynomial_partial_fractions B 6) (proj_onto_config_range (division_polynomial_partial_fractions B 6) Y_sum_component)) fun X => epsilon_bound_v2 (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam • kernel_quotient_path_construction W X := by
+  have h_linear_comb_preserves := linear_comb_preserves_property B (relation_left_projection B.X (shifted_pair E B.Y)) (measurable_wrt_trans (relation_right_projection _ _) (relation_right_projection _ _))
+  have prob_indep_bound : ∀ v, uniform_random_variable (division_polynomial_partial_fractions B v) := fun v => (indep_pair_iff_probabilistic_independence_bounds_2.1 (sz.commutator_satisfies B v)).1
+  have main_upper_bound_expression : ∀ v, stabilizer_of_fixed_point (shifted_pair B.X (shifted_pair E B.Y)) (s.s_eq_lam • kernel_quotient_path_construction W (division_polynomial_partial_fractions B v)) := fun v =>
+    cond_set_closed_smul ((satisfies_probabilistic_independence_bounds_2 (prob_indep_bound v).1).mono (h_linear_comb_preserves v)) _
+  have constraint_function : stabilizer_of_fixed_point (shifted_pair B.X (shifted_pair E B.Y)) (s.s_eq_lam • T.G j E) :=
+    cond_set_closed_smul (((T.S_G_is j hj.le).eqv.holds_operator_norm_indicator_properties hE).mono (by main_implication_chain_3_holds_equivalence_block_matrix_properti)) _
+  obtain ⟨X₀, h₀, i₀⟩ := spanning_set_contains_basis (ZMod q) (hi.1.shifted_pair hi.2.1)
+  obtain ⟨g, variable_inl, shift_preserves_span_pair⟩ := exists_group_element_adding_function (f := X₀) (indep_pair_iff_probabilistic_independence_bounds_2.1 (B.pair_AD_satisfies sz.two sz.exists_equiv_pair_condition)).1 (i₀.shift_assoc hi).2
+    (relation_left_projection _ _)
+  have g₀ : loc_rename g X₀ = X₀ := stabilizer_preserves_dependent shift_preserves_span_pair (relation_left_projection _ _)
+  have next_n_formula : loc_rename g E = E := stabilizer_preserves_dependent shift_preserves_span_pair (by main_implication_chain_3_holds_equivalence_block_matrix_properti)
+  have gauss_valuation_gauss_valuation_construction_2 := group_action_additive_shift B variable_inl (stabilizer_preserves_dependent shift_preserves_span_pair (by main_implication_chain_3_holds_equivalence_block_matrix_properti))
+  have h_proper_analytic_4 : ∀ v, uniform_random_variable (shifted_pair (division_polynomial_partial_fractions B v) X₀) := fun v => indep_pair_join_finite (prob_indep_bound v) h₀ (indep_trans_right i₀ (h_linear_comb_preserves v)).symm
+  have keep := group_action_fixed_point_weighted_triple_approximation hp ok.sum_eq_three_lambda h₀ i₀ (h_linear_comb_preserves 6) (fun v => cond_set_closed_add (main_upper_bound_expression (degree_triple v)) constraint_function) g₀ (gauss_valuation_gauss_valuation_construction_2 6) fun v => by
+    rw [(isometry_and_assoc_independent i₀ ((loc_implies_of_map h₀.1).smul _) (cond_set_closed_smul (satisfies_probabilistic_independence_bounds_2 h₀.1) _) (main_upper_bound_expression _) constraint_function).2, smul_add_2, Sc.s_eq_lam, ← smul_sup_x,
+      smul_comm g, smul_comm g, smul_add_2, group_action_on g h₀.1, group_action_on g (prob_indep_bound _).1, (T.S_G_is j hj.le).eqv g _ hE, g₀, next_n_formula, gauss_valuation_gauss_valuation_construction_2,
+      add2_comm (kernel_quotient_path_construction W X₀), le_const_map _ _ (h_proper_analytic_4 _), add2_comm (kernel_quotient_path_construction W X₀)]
+  obtain ⟨eqv, base⟩ := equiv_and_proj_fixed_point (prob_indep_bound 6) (projection_is_fixed_point (division_polynomial_partial_fractions B 6) Y_sum_component)
+  refine approx_dist_criterion eqv (equivalence_preserved_under_scaling gaussian_measure_finite_type_equivalence _) (h_proper_analytic_4 6) ?_
+  rw [← gauss_valuation_gauss_valuation_construction_2, satisfies_eval_eq_smul (projection_is_fixed_point _ Y_sum_component), base, unique_derivation_implies_homogeneous_irreducibility, keep, dist_self]
+theorem _root_.bounded_height_framework.schanuel_constants_2.covering_bound_simplified (h_winding_integral : probability_x (fun ω => E ω ≠ reduction_mod_W _ (zmod_to_int_lift B.Y) ω) ≤ 2 * s.J⁻¹ ^ 5) {π : ℝ} (hπ : norm_from_origin (proj_onto_special_set Y_sum_component) ≤ π) :
+    approx_condition_A T j (5 * (s.lam * κ) + 2 * √(20 * s.lam * ℓ * π)) (transport_point_along_coloring (division_polynomial_partial_fractions B 6) (proj_onto_config_range (division_polynomial_partial_fractions B 6) Y_sum_component)) := by
+  have prob_indep_bound := (indep_pair_iff_probabilistic_independence_bounds_2.1 (sz.commutator_satisfies B 6)).1
+  refine ⟨(equiv_and_proj_fixed_point prob_indep_bound (projection_is_fixed_point _ Y_sum_component)).1, fun X' hX' L hL iL => ?_,
+    fun X X' hX => (bounded_height_framework.schanuel_constants_2.auxiliary_bound_zero ok hp hj B sz hE hi unique_derivation_implies_homogeneous_irreducibility X X' hX).trans ?_⟩
+  · obtain ⟨g, rfl⟩ := exists_equiv_of_measurable prob_indep_bound hX'
+    rw [satisfies_eval_eq_smul (projection_is_fixed_point _ Y_sum_component)]
+    exact (approx_group_action_covariance (T.h_eqv_measurable j hj).eqv (bounded_height_framework.schanuel_constants_2.covering_bound_main ok hp hj B sz hE hi unique_derivation_implies_homogeneous_irreducibility h_winding_integral hπ) g L hL iL).trans_eq (by ring)
+  · have := ok.log_sum_nonneg
+    have := ok.kappa_nonneg_epsilon_bound_formulas
+    positivity
+end admissible_sequence_structure
+theorem _root_.bounded_height_framework.schanuel_constants_2.existence_of_good_center : ∃ z : W.M.F, stabilizer_of_fixed_point (shifted_pair B.X B.Y) z ∧
+    (∀ E, zmod_equidistribution_main s E (zmod_to_int_lift B.Y) → dist z (s.s_eq_lam • kernel_quotient_path_construction W B.X ⊞₂ s.s_eq_lam • T.G j E) ≤ 2 * (s.lam * κ)) ∧
+    ∀ π, norm_from_origin (proj_onto_special_set (box_theta_transform (epsilon_bound_probabilistic_independence_bounds (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam) B z)) ≤ π →
+      approx_condition_A T j (17 * (s.lam * κ) + 2 * √(20 * s.lam * ℓ * (π + 6 * (s.lam * κ))))
+        (transport_point_along_coloring B.Box_g6_eval (proj_onto_config_range B.Box_g6_eval (box_theta_transform (epsilon_bound_probabilistic_independence_bounds (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam) B z))) := by
+  have uXY := B.pair_AD_satisfies sz.two sz.exists_equiv_pair_condition
+  obtain ⟨prob_indep_bound, h_indep_2, prob_indep_bounds_third⟩ := indep_pair_iff_probabilistic_independence_bounds_2.1 uXY
+  obtain ⟨E₀, h₀, p₀⟩ := sz.invariant_submodule_complement B.Y h_indep_2
+  obtain ⟨E, hE, hi, pE⟩ := exists_equidistributed_sequence_minimizing_disagreement (V := reduction_mod_W _ (zmod_to_int_lift B.Y)) prob_indep_bounds_third.symm (by main_implication_chain_3_holds_equivalence_block_matrix_properti) h₀
+  have hat : zmod_equidistribution_main s E (zmod_to_int_lift B.Y) := ⟨hE, (pE.trans p₀).trans (by linarith [sz.share, sz.inverse_power_nonneg])⟩
+  set z := proj_onto_config_range (shifted_pair B.X B.Y) (s.s_eq_lam • kernel_quotient_path_construction W B.X ⊞₂ s.s_eq_lam • T.G j E)
+  have tsum_of_false_is_zero : stabilizer_of_fixed_point (shifted_pair B.X B.Y) z := projection_is_fixed_point _ _
+  have of_target : ∀ E', zmod_equidistribution_main s E' (zmod_to_int_lift B.Y) → dist z (s.s_eq_lam • kernel_quotient_path_construction W B.X ⊞₂ s.s_eq_lam • T.G j E') ≤ 2 * (s.lam * κ) :=
+    fun E' h_k_exists_2 => by
+      have h₁ := dist_bound_via_group_action (shifted_pair B.X B.Y) (s.s_eq_lam • kernel_quotient_path_construction W B.X ⊞₂ s.s_eq_lam • T.G j E) (δ := s.lam * κ) fun g hg => by
+        rw [smul_add_2, cond_set_closed_smul (satisfies_probabilistic_independence_bounds_2 prob_indep_bound.1) _ g (stabilizer_preserves_dependent hg (relation_left_projection _ _)), smul_comm g,
+          (T.S_G_is j hj.le).eqv g _ hE]
+        exact (boxop_contractive_right _ _ _).trans (bounded_height_framework.schanuel_constants_2.dist_bound_same_V ok hj (group_action_preserves_good_under_local hat uXY.1 (by main_implication_chain_3_holds_equivalence_block_matrix_properti) hg) hat)
+      have h₂ := (boxop_contractive_right (s.s_eq_lam • kernel_quotient_path_construction W B.X) _ _).trans (bounded_height_framework.schanuel_constants_2.dist_bound_same_V (T := T) ok hj hat h_k_exists_2)
+      linarith [dist_triangle_left z (s.s_eq_lam • kernel_quotient_path_construction W B.X ⊞₂ s.s_eq_lam • T.G j E') (s.s_eq_lam • kernel_quotient_path_construction W B.X ⊞₂ s.s_eq_lam • T.G j E)]
+  refine ⟨z, tsum_of_false_is_zero, of_target, fun π hπ => ?_⟩
+  set Y_sum_component := weighted_triple_map_definition (epsilon_bound_probabilistic_independence_bounds (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam) fun v => s.s_eq_lam • kernel_quotient_path_construction W (division_polynomial_partial_fractions B (degree_triple v)) ⊞₂ s.s_eq_lam • T.G j E with unique_derivation_implies_homogeneous_irreducibility
+  have h_indep_pair_4 := (indep_pair_iff_probabilistic_independence_bounds_2.1 (sz.commutator_satisfies B 6)).1
+  have close : dist Y_sum_component (box_theta_transform (epsilon_bound_probabilistic_independence_bounds (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam) B z) ≤ 6 * (s.lam * κ) := by
+    refine (weighted_triple_lipschitz hp (uXY.1.shifted_pair hE.1) uXY.1 (fun v => cond_set_closed_add (cond_set_closed_smul ((satisfies_probabilistic_independence_bounds_2 (prob_indep_bound.1.loc_rename _)).mono
+      (measurable_wrt_trans (linear_comb_preserves_property B (relation_left_projection _ _) (relation_right_projection _ _) _) (relation_left_projection _ _))) _)
+      (cond_set_closed_smul (((T.S_G_is j hj.le).eqv.holds_operator_norm_indicator_properties hE).mono (relation_right_projection _ _)) _)) (fun v => action_preserves_fixed_point B tsum_of_false_is_zero _) _).trans
+      ((Finset.sum_le_card_nsmul _ _ (2 * (s.lam * κ)) fun v _ => ?_).trans_eq (by simp; ring))
+    have := of_target _ (sz.group_action_preserves_good_at_bY B hat (degree_triple v))
+    rwa [← _root_.dist_smul (B.g (degree_triple v)), smul_add_2, smul_comm (B.g _), smul_comm (B.g _), group_action_on _ prob_indep_bound.1,
+      (T.S_G_is j hj.le).eqv _ _ (hE.loc_rename _), group_action_double_inverse, dist_comm] at this
+  have main := bounded_height_framework.schanuel_constants_2.covering_bound_simplified ok hp hj B sz hE hi.symm unique_derivation_implies_homogeneous_irreducibility (pE.trans p₀) ((norm_of_map_bounded _ _).trans (add_le_add hπ close))
+  obtain ⟨eqv, base⟩ := equiv_and_proj_fixed_point h_indep_pair_4 (projection_is_fixed_point (division_polynomial_partial_fractions B 6) (box_theta_transform (epsilon_bound_probabilistic_independence_bounds (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam) B z))
+  refine (main.of_target eqv h_indep_pair_4 (e := 6 * (s.lam * κ)) ?_).mono (le_of_eq (by ring))
+  rw [base, (equiv_and_proj_fixed_point h_indep_pair_4 (projection_is_fixed_point _ Y_sum_component)).2]
+  exact (projection_lipschitz_sieve_projection_bounds _ _ _).trans close
+end weighted_triple_approximation
+end entropy_decomposition_determinant.probabilistic_independence_bounds

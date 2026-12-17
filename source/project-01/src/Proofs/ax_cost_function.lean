@@ -1,0 +1,8 @@
+import Proofs.bounded_height_framework
+import Proofs.schneider_transcendence_height_2
+
+namespace bounded_height_framework_2.schneider_transcendence_height
+
+theorem ax_cost_function_theorem : pair_nonvanishing_indexed_family := V.height_bound_algebraic_independence.main_conjecture_tower_height_bound V.derivation_logarithmic_matrix.dual_exists_theorem V.derivation_logarithmic_matrix.auxiliary_height_bound_theorem Set.univ V.encoding_to
+
+end bounded_height_framework_2.schneider_transcendence_height

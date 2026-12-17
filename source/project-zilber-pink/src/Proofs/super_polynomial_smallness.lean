@@ -1,0 +1,20 @@
+import Proofs.transcendence_valuation_bound
+import Proofs.height_bound_galois_descent
+import Proofs.valuation_height_diophantine_2
+import Proofs.valuation_injectivity_ring_hom
+import Proofs.diophantine_approximation_height
+import Proofs.ramification_polynomial_witness
+import Proofs.recursive_nullstellensatz_bound
+import Proofs.root_norm_valuation_bound
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.bounded_growth_height_transcendence
+open almost_complex_lattice_automorphic almost_complex_lattice_automorphic.H
+
+theorem of_card_le_r (q : h_zero_set_characterization) (h : h_linear_dependence_transfer) : h_injectivity_bound := valuation_injectivity_ring_hom.general_property_under_hypotheses idempotent_commutes_with_a p_adic_norm_formula val_power_bound main_hypotheses_bundle_automorphic_transfer_framework_2.transcendence_basis_ideal_bound_proved q h
+theorem unit_avoidance_subset (s : field_automorphism_transfer) (h : h_linear_dependence_transfer) (t : primitive_root_conjugation) (p : h_polynomial_valuation_bound) : jet_extension_local := transcendence_basis_automorphism.frame_homomorphism_existence.unit_avoidance_subset p_adic_norm_formula s h t p geometric_nullstellensatz_condition.automorphism_power_factorization_height_bound_galois_descent
+theorem bounded_search_existence (q : h_zero_set_characterization) (h : h_linear_dependence_transfer) (s : field_automorphism_transfer) (c : matrix_quadratic_form_bounds.number_theoretic_transfer.rational_point_approximation_bound) (g : matrix_quadratic_form_bounds.number_theoretic_transfer.solution_set_linear_encoding) : def_family_of_subgroups true := U.setup_implies_main_property idempotent_commutes_with_a main_hypotheses_bundle_automorphic_transfer_framework_2.integral_element_bound_holds (of_card_le_r q h) s c g
+theorem super_polynomially_small_false_case (q : h_zero_set_characterization) (h : h_linear_dependence_transfer) (s : field_automorphism_transfer) (t : primitive_root_conjugation) (p : h_polynomial_valuation_bound) (b : matrix_quadratic_form_bounds.number_theoretic_transfer.prime_field_extension) (g : matrix_quadratic_form_bounds.number_theoretic_transfer.solution_set_linear_encoding) : def_family_of_subgroups false :=
+  R_valuation_height_diophantine_approximation idempotent_commutes_with_a trace_divisibility_bound p_adic_norm_formula val_power_bound mono main_hypotheses_bundle_automorphic_transfer_framework_2.integral_element_bound_holds (of_card_le_r q h) (unit_avoidance_subset s h t p) b g
+
+end fast_growing_bounds_algebraic.bounded_growth_height_transcendence

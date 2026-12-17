@@ -1,0 +1,12 @@
+import Proofs.bivariate_transcendence_inst
+import Proofs.bivariate_transcendence_valuation
+import Proofs.unique_decomposition_cubic
+
+namespace bounded_height_framework.valid_construction.bivariate_transcendence_valuation
+
+theorem main_result_no_bivariate_bijection : no_bivariate_bijection := implication_chain_bivariate_transcendence_valuation main_transcendence_statement_bivariate_transcendence_valuation_3 derivation_valuation_preservation_bivariate_transcendence_valuation_3 transcendental_integral_basis_or_valuation_bivariate_transcendence_valuation_3
+
+theorem of_24_plus_2A : ∀ A : ℕ, A = natural_number_from_triple_eval → injective_odd_power_sum (24 + 2 * A) :=
+  fun A h => diophantine_main_result_instance A (h ▸ pseudo_rank_sum)
+
+end bounded_height_framework.valid_construction.bivariate_transcendence_valuation

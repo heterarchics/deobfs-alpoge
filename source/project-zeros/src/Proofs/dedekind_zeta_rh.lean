@@ -1,0 +1,11 @@
+import Proofs.hecke_character_transfer
+import Proofs.dedekind_zeta_rh_implies
+import Proofs.dedekind_zeta_artin_conjecture
+import Proofs.rh_like_euler_product
+
+namespace invariant_function_structure.weighted_family
+
+theorem dedekind_zeta_rh_implies_universal_rh_like_property (h : spectral_character_approximation.dedekind_zeta_rh) : spectral_character_approximation.universal_rh_like_property :=
+  fun K _ _ c => invariant_function_structure.dedekind_zeta_rh_implies_universal_rh_property h K (convert_back_to_source_structure c)
+
+end invariant_function_structure.weighted_family

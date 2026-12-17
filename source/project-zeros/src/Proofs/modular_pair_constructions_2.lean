@@ -1,0 +1,183 @@
+module
+
+public import Proofs.equidistribution_convolution
+public import Proofs.probabilistic_independence_4
+
+@[expose] public section
+
+open Filter Topology MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds.modular_pair_constructions
+open normed_smul_metric_space katet_metric_space
+variable {p : ℕ} [Fact p.Prime] {W : alg_closure_zmod_p_probabilistic_independence_bounds p} {j : ℕ}
+
+theorem zmod_card_ge_two (p j : ℕ) [Fact p.Prime] : 2 ≤ p ^ (j + 1) :=
+  (Fact.out : p.Prime).two_le.trans (Nat.le_self_pow j.succ_ne_zero p)
+theorem unit_matrix_preserves_relation {R : Type} [CommRing R] [Fintype R] {E₁ E₂ : product_finite_type → R} (h : uniform_random_variable (shifted_pair E₁ E₂))
+    {g : Matrix (Fin 2) (Fin 2) R} (hg : IsUnit g) :
+    uniform_random_variable (shifted_pair (integral_step_def (g 0) ![E₁, E₂]) (integral_step_def (g 1) ![E₁, E₂])) := by
+  convert bijective_map_preserves_independent h (f := fun x => (g.mulVec ![x.1, x.2] 0, g.mulVec ![x.1, x.2] 1))
+    (Finite.injective_iff_bijective.1 fun x y e => by
+      have := Matrix.mulVec_injective_of_isUnit hg (funext fun i => by
+        fin_cases i; exacts [congrArg Prod.fst e, congrArg Prod.snd e])
+      exact Prod.ext (congrFun this 0) (congrFun this 1)) using 1
+  funext ω
+  simp [integral_step_def, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+private theorem teichmuller_lift_of_zero_is_one : tensor_decomposition_constrained p 0 (1 : ZMod (p ^ (j + 1))) = 1 := by
+  haveI : Fact (1 < p ^ (j + 1)) := ⟨zmod_card_ge_two p j⟩
+  simp [tensor_decomposition_constrained, ZMod.val_one]
+section well_formed_decomposition_data
+variable [W.IsDense] (D : dense_data_structure W) {E₁ E₂ : product_finite_type → ZMod (p ^ (j + 1))}
+theorem unit_matrix_convolution_bound (hp : 3 ≤ p) (h : uniform_random_variable (shifted_pair E₁ E₂))
+    {g : Matrix (Fin 2) (Fin 2) (ZMod (p ^ (j + 1)))}
+    (hg : IsUnit g) {γ γ' : ℕ → ℝ → ℝ≥0} (hγ : ∀ i, measurable_bdd_above_on_Ico p (γ i)) (hγ' : ∀ i, measurable_bdd_above_on_Ico p (γ' i)) :
+    corner_distance_structure (weighted_sum_construction_probabilistic_independence_bounds W (j + 1) E₁ ⊞₂ weighted_sum_construction_probabilistic_independence_bounds W (j + 1) E₂)
+      (digit_weighted_sum D (j + 1) γ (integral_step_def (g 0) ![E₁, E₂]) ⊞₂ digit_weighted_sum D (j + 1) γ' (integral_step_def (g 1) ![E₁, E₂]))
+      (digit_weighted_sum D (j + 1) γ (linear_combination_zmod (tensor_decomposition_constrained p 0 (g 0 0)) (tensor_decomposition_constrained p 0 (g 0 1)) E₁ E₂) ⊞₂
+        digit_weighted_sum D (j + 1) γ' (linear_combination_zmod (tensor_decomposition_constrained p 0 (g 1 0)) (tensor_decomposition_constrained p 0 (g 1 1)) E₁ E₂)) := by
+  obtain ⟨u₀, u₁, -⟩ := indep_pair_iff_probabilistic_independence_bounds_3.1 (unit_matrix_preserves_relation h hg)
+  have := p_adic_lift_bound (D := D) (pairwise_distinct_preserved_under_swap h) g hg ![γ, γ'] (fun α => by fin_cases α <;> assumption)
+    (fun α => digit_weighted_sum D (j + 1) (![γ, γ'] α) (integral_step_def (g α) ![E₁, E₂]))
+    (fun α => by fin_cases α; exacts [(weight_family_is_admissible hγ).eqv.span_implies u₀, (weight_family_is_admissible hγ').eqv.span_implies u₁])
+    (fun α => relation_reflexivity_modular_pair_constructions _ _) hp
+  simp [multilinear_form_from_evaluations, finset_sum_split_two] at this
+  convert this using 2 <;>
+  · unfold digit_weighted_sum
+    refine finset_sum_congr_modular_pair_constructions fun i hi => ?_
+    rw [digit_of_linear_combination _ _ _ _ (Finset.mem_range.1 hi)]
+    congr 1
+    funext ω
+    simp [mod_p_linear_combination, integral_step_def, Fin.sum_univ_two]
+theorem sum_convolution_bound (hp : 3 ≤ p) (h : uniform_random_variable (shifted_pair E₁ E₂)) : corner_distance_structure (weighted_sum_construction_probabilistic_independence_bounds W (j + 1) E₁ ⊞₂ weighted_sum_construction_probabilistic_independence_bounds W (j + 1) E₂)
+    (kernel_quotient_path_construction W fun ω => E₁ ω + E₂ ω) (kernel_quotient_path_construction W (linear_combination_zmod 1 1 E₁ E₂)) := by
+  obtain ⟨D⟩ := exp_double_exp_bound (W := W)
+  have d₀ : tensor_decomposition_constrained p 0 (0 : ZMod (p ^ (j + 1))) = 0 := by simp [tensor_decomposition_constrained]
+  have hg : IsUnit (!![1, 1; 1, 0] : Matrix (Fin 2) (Fin 2) (ZMod (p ^ (j + 1)))) := by
+    simp [Matrix.isUnit_iff_isUnit_det]
+  obtain ⟨u₀, u₁, -⟩ := indep_pair_iff_probabilistic_independence_bounds_3.1 (unit_matrix_preserves_relation h hg)
+  have v₀ := (indep_pair_iff_probabilistic_independence_bounds_3.1 (linear_comb_independence one_ne_zero 1 h)).1
+  have v₁ := (indep_pair_iff_probabilistic_independence_bounds_3.1 (linear_comb_independence one_ne_zero 0 h)).1
+  have := unit_matrix_convolution_bound D hp h hg (γ := fun _ => 1) (γ' := 0) (fun _ => measurable_bdd_above_on_Ico.const 1)
+    (fun _ => measurable_bdd_above_on_Ico.const 0)
+  simp [teichmuller_lift_of_zero_is_one, d₀] at this u₀ u₁
+  rw [product_distribution_zero_weight D u₁, product_distribution_zero_weight D v₁, op_zero_right, op_zero_right, unit_weight_recovers_W u₀, unit_weight_recovers_W v₀] at this
+  convert this using 2
+  funext ω
+  simp [integral_step_def, Fin.sum_univ_two]
+end well_formed_decomposition_data
+
+abbrev pair_index_with_even_embedding (p j l : ℕ) : pair_index_type_entropy_decomposition_determinant := index_split (p ^ (j + 1)) (even_embedding l)
+abbrev modular_function_lifted_from_index (p j l : ℕ) : product_finite_type → ZMod (p ^ (j + 1)) := lift_to_zmod_p_pow (single_finsupp_probabilistic_independence_bounds l : finsupp_zmod_p_pow p j)
+def pair_index_finset (p j a b : ℕ) : Finset pair_index_type_entropy_decomposition_determinant := {pair_index_with_even_embedding p j a} ∪ {pair_index_with_even_embedding p j b}
+
+omit [Fact p.Prime] in
+theorem encoding_injective_modular_pair_constructions {a b : ℕ} : pair_index_with_even_embedding p j a = pair_index_with_even_embedding p j b ↔ a = b :=
+  ⟨fun e => even_embedding.injective (congrArg Prod.snd e :), fun e => e ▸ rfl⟩
+omit [Fact p.Prime] in
+theorem evaluation_formula_modular_pair_constructions (l : ℕ) : modular_function_lifted_from_index p j l = crt_push_filter _ (even_embedding l) := eval_single_probabilistic_independence_bounds even_embedding l
+theorem coeff_of_single (l : ℕ) : reduce_mod_p_probabilistic_independence_bounds_3 (single_finsupp_probabilistic_independence_bounds l : finsupp_zmod_p_pow p j) = Finsupp.single l 1 := by
+  rw [reduce_mod_p_probabilistic_independence_bounds_3, Finsupp.mapRange_single, teichmuller_lift_of_zero_is_one]
+theorem teichmuller_nonzero (l : ℕ) : reduce_mod_p_probabilistic_independence_bounds_3 (single_finsupp_probabilistic_independence_bounds l : finsupp_zmod_p_pow p j) ≠ 0 := by
+  rw [coeff_of_single]
+  exact Finsupp.single_ne_zero.2 one_ne_zero
+theorem coset_membership_single_index (l : ℕ) : span_relation_cone_pairing_decomposition {pair_index_with_even_embedding p j l} (modular_function_lifted_from_index p j l) := by
+  refine ⟨nonzero_implies_independent (teichmuller_nonzero l), ?_⟩
+  rw [evaluation_formula_modular_pair_constructions]
+  exact is_probabilistic_independence_bounds_3 (zmod_card_ge_two p j) _
+theorem distinct_cosets_dependence_pair {a b : ℕ} (h : a ≠ b) : span_relation_cone_pairing_decomposition (pair_index_finset p j a b) (shifted_pair (modular_function_lifted_from_index p j a) (modular_function_lifted_from_index p j b)) :=
+  (coset_membership_single_index a).shifted_pair (coset_membership_single_index b) (Finset.disjoint_singleton.2 fun e => h (encoding_injective_modular_pair_constructions.1 e))
+omit [Fact p.Prime] in
+theorem cosets_disjoint {a b c d : ℕ} (h : a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d) :
+    Disjoint (pair_index_finset p j a b) (pair_index_finset p j c d) := by
+  simp [pair_index_finset, encoding_injective_modular_pair_constructions]
+  tauto
+structure dense_subfield_structure_def (W : alg_closure_zmod_p_probabilistic_independence_bounds p) (j d : ℕ) (Ξ h_dense_subspace : W.M.F) : Prop where
+  top_relation : step_function_structure_entropy_decomposition_determinant.is_orthogonal_pair Ξ h_dense_subspace
+  inv : ∀ x : W.M.F, global_stabilizer x → step_function_structure_entropy_decomposition_determinant.good_matrix_predicate Ξ h_dense_subspace x ∧ inner_product_form Ξ x = 0
+  two : ∀ a < d, ∀ b < d, a ≠ b → ∀ x y : W.M.F, renaming_disjoint_stabilizer_probabilistic_independence_bounds_3 (pair_index_finset p j a b) x →
+    renaming_disjoint_stabilizer_probabilistic_independence_bounds_3 (pair_index_finset p j a b) y →
+    shifted_distance_infimum Ξ x y = shifted_distance_infimum (weighted_sum_construction_probabilistic_independence_bounds W (j + 1) (modular_function_lifted_from_index p j a) ⊞₂ weighted_sum_construction_probabilistic_independence_bounds W (j + 1) (modular_function_lifted_from_index p j b)) x y
+  tensor_decomposition_constrained : ∀ (D : dense_data_structure W) (γ : ℕ → ℝ → ℝ≥0), (∀ i, measurable_bdd_above_on_Ico p (γ i)) → ∀ L, uniform_random_variable L →
+    (∀ i < j + 1, measurable_wrt (tensor_decomposition_constrained p i ∘ L) fun ω (α : Fin d) => tensor_decomposition_constrained p i (modular_function_lifted_from_index p j α ω)) →
+    step_function_structure_entropy_decomposition_determinant.good_matrix_predicate Ξ h_dense_subspace (digit_weighted_sum D (j + 1) γ L)
+  neg : ∀ I ⊆ character_set_range (p ^ (j + 1)) even_embedding d, step_function_structure_entropy_decomposition_determinant.good_matrix_predicate Ξ h_dense_subspace (indexed_module_construction W I)
+
+variable [W.IsDense]
+theorem dense_set_properties {n : ℕ} {E : product_finite_type → ZMod (p ^ n)} (hE : uniform_random_variable E) :
+    is_nonpositive_on_special_set (weighted_sum_construction_probabilistic_independence_bounds W n E) ∧ stabilizer_of_coloring E (weighted_sum_construction_probabilistic_independence_bounds W n E) := by
+  obtain ⟨E', -, ind⟩ := exists_independent_rename Unit hE.1
+  obtain ⟨B, hB, -⟩ := hE.indep_implies_exists_basis ind.symm
+  exact (main_decomposition_properties (D := exp_double_exp_bound.some) hE hB).2.1
+theorem dense_subfield_exists (W : alg_closure_zmod_p_probabilistic_independence_bounds p) [W.IsDense] (j d : ℕ) : ∃ Ξ h_dense_subspace, dense_subfield_structure_def W j d Ξ h_dense_subspace := by
+  classical
+  have hq := zmod_card_ge_two p j
+  haveI : NeZero (p ^ (j + 1)) := ⟨by omega⟩
+  have hE : uniform_random_variable fun ω (α : Fin d) => modular_function_lifted_from_index p j α ω := by
+    simpa [evaluation_formula_modular_pair_constructions] using a_measurable hq (Fin.valEmbedding.trans even_embedding)
+  obtain ⟨h_dense_subspace, top_relation, ⟨h_complement_2, h_dominates_image⟩, ⟨h_complement_decomp, h_image_dom⟩, -, h_final_3⟩ :=
+    p_adic_function_decomposition (W := W) hE (by simpa [evaluation_formula_modular_pair_constructions] using generators_are_independent even_embedding hq d)
+  have upper_triangular_forces_zero_column := fun (y : W.M.F) => orthogonal_positive_inner_product_zero (p := y) top_relation ⟨h_complement_2, h_dominates_image.field_ext_property_implies⟩ ⟨h_complement_decomp, h_image_dom.field_ext_property_implies⟩
+  obtain ⟨D⟩ := exp_double_exp_bound (W := W)
+  have seq_q_param_toM : ∀ I, span_relation_cone_pairing_decomposition I (coordinate_projection_probabilistic_independence_bounds I) := fun I => ⟨indep_finset_family I, independent_family_measure.is_iff_ker_eq_independent_family_measure_3.2 (ker_indicator_eq_partition I)⟩
+  have khatri_rao_transpose : ∀ I ⊆ character_set_range (p ^ (j + 1)) even_embedding d,
+      step_function_structure_entropy_decomposition_determinant.good_matrix_predicate (multilinear_form_from_evaluations W (j + 1) fun α : Fin d => modular_function_lifted_from_index p j α) h_dense_subspace (kernel_quotient_path_construction W (coordinate_projection_probabilistic_independence_bounds I)) := by
+    intro I
+    induction I using Finset.induction_on with
+    | empty => exact fun _ => (upper_triangular_forces_zero_column _ fun g => W_Z_satisfies_predicate
+        (independent_family_measure.reindex_is_local ∅) g (funext fun _ => funext fun ⟨_, h⟩ => absurd h (by simp))).1
+    | insert n I hn ih =>
+      intro hI
+      obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 (hI (Finset.mem_insert_self _ _))
+      have shifted_finsupp_construction := coset_membership_single_index (p := p) (j := j) l
+      have hd := Finset.disjoint_singleton_left.2 hn
+      rw [Finset.insert_eq, show kernel_quotient_path_construction W (coordinate_projection_probabilistic_independence_bounds ({pair_index_with_even_embedding p j l} ∪ I)) = _ from
+        (shifted_finsupp_construction.shifted_pair (seq_q_param_toM I) hd).is.top.trans (indep_pair_map_add_and_orthogonal (shifted_finsupp_construction.indep_2 (seq_q_param_toM I) hd)).1]
+      exact (relation_set_nonempty top_relation).box _ (unit_weight_recovers_W (D := D) shifted_finsupp_construction.unit_interval_measure ▸ (relation_set_nonempty top_relation).span_of_finset_pairwise
+        fun i hi => by
+          rw [Finset.mem_range] at hi
+          exact h_final_3 i hi _ (((D.eqv _ (measurable_bdd_above_on_Ico.const 1)).span_implies (shifted_finsupp_construction.unit_interval_measure.comp (digit_injective hi))).mono
+            fun _ _ e => congrFun e ⟨l, Finset.mem_range.1 hl⟩)) _
+        (ih fun m hm => hI (Finset.mem_insert_of_mem hm))
+  have line_condition : ∀ α : ℕ, renaming_disjoint_stabilizer_probabilistic_independence_bounds_3 {pair_index_with_even_embedding p j α} (weighted_sum_construction_probabilistic_independence_bounds W (j + 1) (modular_function_lifted_from_index p j α)) := fun α =>
+    (coset_membership_single_index α).indep_implies_determined (dense_set_properties (coset_membership_single_index α).unit_interval_measure).2
+  refine ⟨_, h_dense_subspace, top_relation, fun x hx => (upper_triangular_forces_zero_column x hx).imp_right And.left,
+    fun a ha b hb hab x y hx hy => ?_, fun D γ hγ L hL h_bit_decode_eq => (relation_set_nonempty top_relation).span_of_finset_pairwise
+      fun i hi => by
+        rw [Finset.mem_range] at hi
+        exact h_final_3 i hi _ (((D.eqv _ (hγ i)).span_implies (hL.comp (digit_injective hi))).mono (h_bit_decode_eq i hi)),
+    fun I hI => ?_⟩
+  · obtain ⟨𝒦, flat, mem, apply_satisfies⟩ := exists_normed_set_containing_family (indep_pi_iff.1 hE).2
+      (x := fun α : Fin d => weighted_sum_construction_probabilistic_independence_bounds W (j + 1) (modular_function_lifted_from_index p j α)) fun α => dense_set_properties ((indep_pi_iff.1 hE).1 α)
+    have cone : convex_cone_with_addition 𝒦 := ⟨flat.zero, flat.smul, flat.box⟩
+    have := convex_hull_like_set.commutative_pair_swap flat (mem ⟨a, ha⟩) flat.zero (mem ⟨b, hb⟩)
+      (cone.span_of_finset_pairwise (s := (Finset.univ.erase ⟨a, ha⟩).erase ⟨b, hb⟩) fun α _ => mem α)
+    rw [op_zero_right, midpoint_zero_left] at this
+    rw [multilinear_form_from_evaluations, ← Finset.insert_erase (Finset.mem_univ (⟨a, ha⟩ : Fin d)), ← Finset.insert_erase
+      (Finset.mem_erase.2 ⟨fun e => hab (congrArg Fin.val e).symm,
+        Finset.mem_univ (⟨b, hb⟩ : Fin d)⟩),
+      independent_sum_insert flat (by simp [Fin.ext_iff, hab]) fun i _ => mem i,
+      independent_sum_insert flat (by simp) fun i _ => mem i]
+    refine (congrArg (shifted_distance_infimum · x y) this).trans (disjoint_add_left_cancels
+      (J := ((Finset.univ.erase ⟨a, ha⟩).erase ⟨b, hb⟩).image fun α : Fin d => pair_index_with_even_embedding p j (α : ℕ)) ?_
+      (apply_satisfies _ (cone.span_of_finset_pairwise fun α _ => mem α)) ((indexed_fixed_set_nonempty_closed _).1.span_of_finset_pairwise fun α hα =>
+        (line_condition α).mono (Finset.singleton_subset_iff.2 (Finset.mem_image_of_mem _ hα)))
+      ((indexed_fixed_set_nonempty_closed _).1.box _ ((line_condition a).mono Finset.subset_union_left) _
+        ((line_condition b).mono Finset.subset_union_right)) hx hy)
+    simp only [Finset.disjoint_left, Finset.mem_image, Finset.mem_erase, pair_index_finset, Finset.mem_union,
+      Finset.mem_singleton]
+    rintro _ ⟨α, ⟨h₁, h₂, -⟩, rfl⟩ (e | e)
+    exacts [h₂ (Fin.ext (encoding_injective_modular_pair_constructions.1 e)), h₁ (Fin.ext (encoding_injective_modular_pair_constructions.1 e))]
+  ·
+    rw [(seq_q_param_toM (character_set_range (p ^ (j + 1)) even_embedding d \ I)).I_decomposition Finset.disjoint_sdiff,
+      Finset.union_sdiff_of_subset hI]
+    refine (relation_set_nonempty top_relation).box _ (khatri_rao_transpose _ Finset.sdiff_subset) _ ?_
+    have top := (top_relation.step_partition_characterization _).1 (khatri_rao_transpose _ subset_rfl)
+    have p₁ := relation_composition_modular_pair_constructions (partition_block.top_relation _) (partition_block.predicate_implies_measure_equality (W := W) h_dominates_image)
+    have p₂ := relation_composition_modular_pair_constructions (partition_block.top_relation _) (partition_block.predicate_implies_measure_equality (W := W) h_image_dom)
+    simp only [normed_smul_metric_space.valid_params_probabilistic_independence_bounds, carrier_eq,
+      show ∀ I, (partition_block.identity_basis I).top W = kernel_quotient_path_construction W (coordinate_projection_probabilistic_independence_bounds I) from fun _ => rfl] at p₁ p₂
+    rw [Set.mem_setOf_eq, top_relation.step_partition_characterization, inner_symm_normed_cone_structure (indexed_module_construction W _), inner_symm_normed_cone_structure (indexed_module_construction W _)]
+    rw [inner_symm_normed_cone_structure (kernel_quotient_path_construction W _), inner_symm_normed_cone_structure (kernel_quotient_path_construction W _)] at top
+    linarith
+end entropy_decomposition_determinant.probabilistic_independence_bounds.modular_pair_constructions

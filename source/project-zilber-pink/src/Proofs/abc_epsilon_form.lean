@@ -1,0 +1,21 @@
+module
+
+public import Proofs.no_small_accuracy_approximation
+public import Proofs.empty_module_9
+public import Proofs.triple_from_coprime_structure
+public import Proofs.rational_density_abc
+public import Proofs.polynomial_height_partition
+public import Proofs.teichmuller_equidistribution
+public import Proofs.teichmuller_module_map_2
+
+@[expose] public section
+
+namespace entropy_decomposition_determinant
+
+theorem abc_epsilon_form_from_presentation (h : exists_presentation_x) : abc_conjecture_epsilon_form := module_map_teichmuller.property_transfer_via_divisor module_map_teichmuller.integrality_transfer_through_injective_map module_map_teichmuller.from_a (module_map_teichmuller.conjugate_bound_inequality h)
+
+theorem abc_epsilon_form_unconditional : abc_conjecture_epsilon_form :=
+  let ⟨c⟩ := circuit_complexity_encoding.no_small_accuracy_approximation_circuit_complexity_encoding.nonempty_under_h
+  abc_epsilon_form_from_presentation (indexed_norm_entropy_fiber.main_application_U c)
+
+end entropy_decomposition_determinant

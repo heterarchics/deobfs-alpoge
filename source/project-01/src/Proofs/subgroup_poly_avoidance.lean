@@ -1,0 +1,8 @@
+import Proofs.good_valuation_transfer
+import Proofs.spec_degree_transfer
+
+namespace ideal_saturation_main_theorems.B
+
+theorem ambient_hypotheses_imply_subgroup_polynomial_avoidance : ambient_hypotheses_bundle_ambient_hypotheses_valuation_transfer → ramification_height := fun o => kth_power_subalgebra_galois_action.subset_lemma o.down
+
+end ideal_saturation_main_theorems.B

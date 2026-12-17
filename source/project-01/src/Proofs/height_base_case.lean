@@ -1,0 +1,9 @@
+import Proofs.dense_vanishing_isomorphism
+import Proofs.height_bound_matrix
+import Proofs.abelian_variety_realization
+
+namespace matrix_quadratic_forms_2
+
+theorem conjunction_structured_data_height_base_case : existence_of_structured_data_matrix_quadratic_forms ∧ existence_of_bounded_height_sequence_matrix_quadratic_forms ∧ existence_base_case := ⟨main_result_155, existence_of_bounded_height_sequence_holds, existence_base_case_instance⟩
+
+end matrix_quadratic_forms_2

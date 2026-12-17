@@ -1,0 +1,20 @@
+import Proofs.valuation_approximation_framework
+import Proofs.admissible_approximation_framework
+import Proofs.valuation_rules
+import Proofs.sieve_separation_bound
+import Proofs.smooth_number_sieve_bounds
+import Proofs.sieving_bound_instance
+import Proofs.prime_interval_power_bound
+
+noncomputable section
+namespace bounded_height_framework.E
+open entropy_decomposition_determinant
+
+theorem main_hypotheses_conjunction_approximation_framework_2 : main_hypotheses_conjunction_approximation_framework_3 :=
+  ⟨sieve_data_bundle.approximation_monotone_in_denominator_smooth_number_sieve_bounds, sieve_data_bundle.mul_valuation_rule_theorem, sieve_data_bundle.add_valuation_rule_theorem, sieve_data_bundle.pow_valuation_rule_theorem, sieve_data_bundle.sqrt_valuation_rule_theorem, sieve_data_bundle.integer_valuation_theorem, sieve_data_bundle.sum_valuation_bound_theorem,
+      sieve_data_bundle.smooth_number_monotone_smooth_number_sieve_bounds,
+    sieve_data_bundle.sieve_additive_property, sieve_data_bundle.sieve_scalar_mult_property, sieve_data_bundle.smooth_number_nonempty_smooth_number_sieve_bounds, sieve_data_bundle.smooth_number_zero_smooth_number_sieve_bounds, sieve_data_bundle.smooth_number_log_bound_proof,
+        sieve_data_bundle.sieve_unit_exp_bound_result,
+    sieve_data_bundle.sieving_bound_property_instance⟩
+
+end bounded_height_framework.E

@@ -1,0 +1,43 @@
+import Proofs.height_bound_conjectures_lattice
+import Proofs.composite_height_bound
+import Proofs.multi_point_approximation_bound
+import Proofs.height_bound_roth_theorem
+
+namespace bounded_height_framework.V.height_bound_roth_theorem
+open bounded_height_framework.V.extended_scheme_height_properties bounded_height_framework.distance_completeness
+open diophantine_approximation_height_bounds (sub_fin_succ)
+
+theorem error_function_transfer_height_bound_roth_theorem_3 : error_function_transfer_height_bound_roth_theorem_2 :=
+  have k := dual_hypotheses_structure_instance
+  have transfer := nonarchimedean_valuation_module_instance k.option_eval_helper iterated_exp_properties_hold.reg iterated_exp_properties_hold.eqn_poly
+  opaque_prop_implies_height_bound_roth_theorem k.option_eval_helper k.dual iterated_exp_properties_hold.reg subfield_closure_instance (k.wronskian_to_basis_cond module_main_theorem_height_bound_roth_theorem)
+    (germ_adjoin_propagation_implication iterated_exp_properties_hold.reg iterated_exp_properties_hold.dependent) main_result_height_bound_roth_theorem_6 (main_theorem_germ iterated_exp_properties_hold.reg iterated_exp_properties_hold.linear)
+    (main_result_height_bound_roth_theorem_5 k.option_eval_helper iterated_exp_properties_hold.reg transfer) (main_result_height_bound_roth_theorem_4 k.option_eval_helper iterated_exp_properties_hold.reg iterated_exp_properties_hold.linear transfer)
+    (trivial_theorem_2 k.option_eval_helper main_hypotheses_structure_is_inhabited.growth_hierarchy_axioms_hold main_hypotheses_structure_is_inhabited.bounded main_hypotheses_structure_is_inhabited.root iterated_exp_properties_hold.reg iterated_exp_properties_hold.dependent transfer)
+    (main_theorem_assembly_height_bound_roth_theorem k.option_eval_helper iterated_exp_properties_hold.reg iterated_exp_properties_hold.linear iterated_exp_properties_hold.dependent)
+
+theorem auxiliary_error_bound_theorem : auxiliary_error_bound_expression := by
+  have root : algebraic_independence_bounding.parametrized_height_bounds.log_height_bounds_2 (four_distinct_indices.tower_growth_function_number_field_approximation_and_witt_vectors 0)^[9] := main_hypotheses_structure_is_inhabited.root 0 _ _ ⟨(main_hypotheses_structure_is_inhabited.growth_hierarchy_axioms_hold 0).1, fun _ => le_rfl⟩
+  have frames := number_field_height.is_height_bound_conjectures_and_lattice_reduction_2
+  unfold number_field_height.height_bound_conjunction_for_g at frames
+  have h := error_function_transfer_height_bound_roth_theorem_3 _ _ (composite_growth_bound_height_bound_roth_theorem main_hypotheses_structure_is_inhabited.bounded root frames)
+  beta_reduce at h
+  unfold auxiliary_error_bound_expression final_bound_with_factorial
+  exact weighted_sum_bound_transfer (X := fun g j => sub_fin_succ 3 (10 ^ 15 * (nested_power_index (four_distinct_indices.tower_growth_function_number_field_approximation_and_witt_vectors 0)^[9] g (exponent_parameter g j) + 1) ^ 5))
+    (Z := fun g _ => sub_fin_succ 3 (threshold_power g 3)) (T := fun g _ => sub_fin_succ 4 (threshold_power g 4)) h
+
+theorem multi_point_approximation_bound_theorem : multi_point_approximation_bound :=
+  have atlas := primitive_element_and_kahler_differential_chain primitive_element_exists_kahler_differential_scheme_theory_3 germ_to_function_field_statement holds_valuation_wronskian_derivation_main
+    (auxiliary_implication_instance holds_valuation_wronskian_derivation_main)
+  have poly := implication_single_a_valuation_wronskian_derivation_main_3 product_formula_axioms_instance_valuation_wronskian_derivation_main
+  multi_point_approximation_bound_consequence product_formula_axioms_instance_valuation_wronskian_derivation_main atlas
+    (implication_chain_b_main_result (implication_a_to_c_via_trace transcendence_basis_mult_property_holds trace_polynomial_representation_holds) atlas dual_hypotheses_structure_instance.dual
+      instance_valuation_wronskian_derivation_main) dual_hypotheses_structure_instance.dual main_theorem_instance_valuation_wronskian_derivation_main derivations_injective_exterior_pairing_kahler_differential_scheme_theory_3 poly
+    (ideal_sheaf_data_main_result product_formula_axioms_instance_valuation_wronskian_derivation_main poly affine_open_covering_property_instance) main_result_21 threshold_hypothesis.2
+    (c := fun g => final_bound_with_factorial g g) auxiliary_error_bound_theorem.diophantine_bound_diagonal_specialization
+
+theorem single_point_approximation_bound_theorem : single_point_approximation_bound :=
+  single_point_approximation_bound_from_multi_point (product_formula_implies_support_finiteness product_formula_axioms_instance_valuation_wronskian_derivation_main) main_result_21
+    (implication_single_d_main product_formula_axioms_instance_valuation_wronskian_derivation_main) multi_point_approximation_bound_theorem
+
+end bounded_height_framework.V.height_bound_roth_theorem

@@ -1,0 +1,10 @@
+import Proofs.density_conjecture_bounds
+import Proofs.ackermann_level_bound
+
+namespace abelian_variety_computability
+
+theorem main_result_ring_integers_conjecture : conjecture_ring_integers_statement := ackermann_level_nine_bound.E_element_sum_zero.1
+
+theorem main_result_degree_bound_conjecture : conjecture_degree_bound_statement := ackermann_level_nine_bound.E_element_sum_zero.2
+
+end abelian_variety_computability

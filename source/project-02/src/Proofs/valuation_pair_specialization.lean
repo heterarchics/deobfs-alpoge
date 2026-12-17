@@ -1,0 +1,90 @@
+import Proofs.constructible_set_curve_property
+import Proofs.basic_structure_existence
+import Proofs.hahn_series_order_4
+import Proofs.valuation_subring_separation_3
+import Proofs.laurent_series_automorphism
+import Proofs.integral_closure_dvr_2
+import Proofs.hahn_series_valuation_lift
+import Proofs.hahn_series_valuation_order
+import Proofs.coprod_closed_immersion
+import Proofs.spec_stalk_factorization
+import Proofs.adic_ring_valuation
+import Proofs.valuation_subring_lattice_order
+import Proofs.ring_equiv_preserves_integral
+import Proofs.formally_smooth_integral_closure
+import Proofs.valuation_subring_transcendence_2
+import Proofs.residue_polynomial_transcendence
+import Proofs.integral_closure_discriminant
+import Proofs.laurent_series_transcendental
+import Proofs.valuation_separation_orthogonal
+import Proofs.function_field_iso_stalks
+import Proofs.discriminant_unramified
+import Proofs.subalgebra_smul_faithful
+import Proofs.transcendence_implication_2
+import Proofs.valuation_ring_transfer_2
+import Proofs.valuation_nonvanishing_2
+import Proofs.valuation_subring_decomp
+import Proofs.subsingleton_curve_pair
+import Proofs.valuation_order_truncation
+import Proofs.valuation_subring_sheaf
+import Proofs.formally_unramified_valuation
+import Proofs.valuation_subalgebra_transfer
+import Proofs.valuation_subring_order
+import Proofs.valuation_subring_prime
+import Proofs.valuation_close_to_base
+import Proofs.stalk_valuation_subring
+import Proofs.valuation_subring_dvr_2
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+
+theorem conjunction_of_all_conditions_bundle : conjunction_of_all_conditions where
+  quotient_prop_def := valuation_order_and_truncation
+  prop_def_4 := valuation_subring_transcendental_adjoin
+  prop_def_3_2 := main_result_92
+  prop_def_4_field_ext_val := formally_smooth_valuation_adjoin
+  h_prop_8 := ring_equiv_preserves_adjoin_properties
+  prop_def_6_2 := valuation_ring_adjoin_property_field_extension_valuation_3
+  prop_def := prop_def_7_established
+  unique_approx := formally_unramified_valuation_decomposition
+  implies_valuation_approx := opaque_main_result_2
+  subalg_approximation := valuation_subring_transfer_and_uniqueness
+  implies_formally_unramified := integral_closure_dvr_finiteness
+  field_ext_valuation_8 := valuation_subring_integral_characterization
+  field_ext_valuation_12 := prop_implication_f_theorem
+  gf_val_implication := opaque_implication_g_holds
+  field_ext_valuation_imp := main_implication_h_result
+  field_ext_valuation := transfer_finite_formally_unramified
+  prop_implication_j_field_ext_val := formally_unramified_coprime_derivative
+  ramification_case := main_prop_implication_k_holds
+  valuation_implication_2 := main_result_prop_implication_l
+  field_valuation_implication := prop_implication_m_main_result
+  theorem_type_six := stalk_valuation_subring_correspondence
+  h_field_valuation := function_field_iso_open_immersion_2
+  field_extension_valuation_4 := valuation_subring_sheaf_point
+  implies_conclusion_a_2 := spec_stalk_integral_closure
+  implies_conclusion_b_2 := valuation_subring_and_adic_ring
+  implies_conclusion := coprod_desc_closed_immersion
+  implies_field_valuation := finite_place_dvr
+  h_valuation_ext := main_implication_4
+  implies_multi_hyp_b := main_result_42
+  implies_multi_hypothesis := subalgebra_faithful_smul_2
+  implies_multi_hyp_d := valuation_close_to_base
+  implies_field_extension_valuation := transcendental_laurent_series_valuation
+  implies_multi_hyp := valuation_nonvanishing_criterion
+  implies_multi_hyp_2 := trivial_implication_4
+
+theorem conclusion_bundle_theorem : conclusion_bundle_structure := conjunction_of_all_conditions_bundle.top (seq_elem.before basic_structure_holds)
+
+theorem pair_existence_statement_theorem : pair_existence_statement := conclusion_bundle_theorem.pair_existence_statement_theorem
+
+theorem pair_construction_statement_theorem : pair_construction_statement := conclusion_bundle_theorem.pair_construction_statement_theorem
+
+theorem specialization_set : prime_approximation_evaluation := conclusion_bundle_theorem.values
+
+theorem separable_polynomial_pair_statement_theorem : separable_polynomial_pair_statement := conclusion_bundle_theorem.separable_polynomial_pair_statement_theorem
+
+theorem valuation_ring_pair_statement_theorem : valuation_ring_pair_statement := conclusion_bundle_theorem.valuation_ring_pair_statement_theorem
+
+theorem curve_valuation_statement_theorem : p_adic_lift_statement := conclusion_bundle_theorem.curve_valuation_statement_theorem
+
+end bounded_height_framework.smooth_proper_integral_curve

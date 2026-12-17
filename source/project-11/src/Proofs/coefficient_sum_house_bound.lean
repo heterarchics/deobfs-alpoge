@@ -1,0 +1,199 @@
+import Proofs.transcendental_derivation_data
+
+noncomputable section
+namespace multivariate_polynomial_homogeneous.house_gauss_norm_bounds
+open bounded_height_framework bounded_height_framework.height_bound_transcendence
+open NumberField Polynomial IntermediateField Module WithZero bounded_height_framework.D
+
+variable {K : Type} [Field K] [NumberField K]
+
+def house_sum_bivariate_poly (P : (𝓞 K)[X][X]) : ℝ :=
+  ∑ i ∈ P.support, ∑ j ∈ (P.coeff i).support, house (((P.coeff i).coeff j : 𝓞 K) : K)
+
+section section_name_2
+variable {R : Type*} [Semiring R] (f : R → ℝ)
+
+private def coeff_sum_of_function (p : R[X]) : ℝ := ∑ j ∈ p.support, f (p.coeff j)
+
+variable {f}
+
+private theorem poly_weighted_sum_expansion (h0 : f 0 = 0) {p : R[X]} {s : Finset ℕ}
+    (hs : p.support ⊆ s) :
+    coeff_sum_of_function f p = ∑ j ∈ s, f (p.coeff j) :=
+  Finset.sum_subset hs fun _ _ hj => by rw [notMem_support_iff.mp hj, h0]
+
+private theorem coeff_sum_nonneg (hnn : ∀ a, 0 ≤ f a) (p : R[X]) : 0 ≤ coeff_sum_of_function f p :=
+  Finset.sum_nonneg fun _ _ => hnn _
+
+private theorem coeff_sum_geq_single_coeff (h0 : f 0 = 0) (hnn : ∀ a, 0 ≤ f a) (p : R[X]) (j : ℕ) :
+    f (p.coeff j) ≤ coeff_sum_of_function f p := by
+  by_cases hj : j ∈ p.support
+  · exact Finset.single_le_sum (f := fun i => f (p.coeff i)) (fun i _ => hnn _) hj
+  · rw [notMem_support_iff.mp hj, h0]
+    exact coeff_sum_nonneg hnn p
+
+private theorem coeff_sum_zero_poly : coeff_sum_of_function f (0 : R[X]) = 0 := by
+  simp [coeff_sum_of_function]
+
+private theorem monomial_weighted_sum_value (h0 : f 0 = 0) (n : ℕ) (c : R) : coeff_sum_of_function f (monomial n c) =
+    f c := by
+  rw [poly_weighted_sum_expansion h0 (support_monomial_subset n c), Finset.sum_singleton,
+      coeff_monomial_same]
+
+private theorem weighted_sum_subadditive_house_gauss_norm_bounds (h0 : f 0 = 0) (bound_add_diophantine_approximation_bounds_7 : ∀ a b, f (a + b) ≤ f a + f b) (p q : R[X]) :
+    coeff_sum_of_function f (p + q) ≤ coeff_sum_of_function f p + coeff_sum_of_function f q := by
+  rw [poly_weighted_sum_expansion h0 (support_add (p := p) (q := q)),
+    poly_weighted_sum_expansion h0 (Finset.subset_union_left (s₂ := q.support)),
+    poly_weighted_sum_expansion h0 (Finset.subset_union_right (s₁ := p.support)),
+        ← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun j _ => by rw [coeff_add]; exact bound_add_diophantine_approximation_bounds_7 _ _
+
+private theorem coeff_sum_finsum_le_height_bound_transcendence (h0 : f 0 = 0) (bound_add_diophantine_approximation_bounds_7 : ∀ a b, f (a + b) ≤ f a + f b) {ι : Type*}
+    (s : Finset ι) (g : ι → R[X]) : coeff_sum_of_function f (∑ i ∈ s, g i) ≤ ∑ i ∈ s, coeff_sum_of_function f (g i) :=
+  Finset.le_sum_of_subadditive (coeff_sum_of_function f) coeff_sum_zero_poly.le (weighted_sum_subadditive_house_gauss_norm_bounds h0 bound_add_diophantine_approximation_bounds_7) s g
+
+private theorem weighted_sum_submultiplicative (h0 : f 0 = 0) (bound_add_diophantine_approximation_bounds_7 : ∀ a b, f (a + b) ≤ f a + f b)
+    (hmul : ∀ a b, f (a * b) ≤ f a * f b) (p q : R[X]) :
+    coeff_sum_of_function f (p * q) ≤ coeff_sum_of_function f p * coeff_sum_of_function f q := by
+  calc coeff_sum_of_function f (p * q)
+      = coeff_sum_of_function f (∑ i ∈ p.support, ∑ j ∈ q.support,
+          monomial (i + j) (p.coeff i * q.coeff j)) := by
+        rw [mul_eq_sum_sum]; rfl
+    _ ≤ ∑ i ∈ p.support, coeff_sum_of_function f (∑ j ∈ q.support, monomial (i + j) (p.coeff i * q.coeff j)) :=
+        coeff_sum_finsum_le_height_bound_transcendence h0 bound_add_diophantine_approximation_bounds_7 _ _
+    _ ≤ ∑ i ∈ p.support, ∑ j ∈ q.support, coeff_sum_of_function f (monomial (i + j) (p.coeff i * q.coeff j)) :=
+        Finset.sum_le_sum fun i _ => coeff_sum_finsum_le_height_bound_transcendence h0 bound_add_diophantine_approximation_bounds_7 _ _
+    _ ≤ ∑ i ∈ p.support, ∑ j ∈ q.support, f (p.coeff i) * f (q.coeff j) :=
+        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => by
+          rw [monomial_weighted_sum_value h0]; exact hmul _ _
+    _ = coeff_sum_of_function f p * coeff_sum_of_function f q := by rw [coeff_sum_of_function, coeff_sum_of_function, Finset.sum_mul_sum]
+
+private theorem coeff_sum_nsmul_le (h0 : f 0 = 0) (bound_add_diophantine_approximation_bounds_7 : ∀ a b, f (a + b) ≤ f a + f b) (m : ℕ) (a : R) :
+    f (m • a) ≤ m * f a := by
+  induction m with
+  | zero => simp [h0]
+  | succ m ih =>
+    rw [succ_nsmul]
+    push_cast
+    linarith [bound_add_diophantine_approximation_bounds_7 (m • a) a]
+
+private theorem house_derivative_bound_height_bound_transcendence (h0 : f 0 = 0) (bound_add_diophantine_approximation_bounds_7 : ∀ a b, f (a + b) ≤ f a + f b)
+    (hnn : ∀ a, 0 ≤ f a) (p : R[X]) : coeff_sum_of_function f (derivative p) ≤ p.natDegree * coeff_sum_of_function f p := by
+  calc coeff_sum_of_function f (derivative p)
+      = coeff_sum_of_function f (∑ n ∈ p.support, C (p.coeff n * n) * X ^ (n - 1)) := by
+        rw [derivative_apply]; rfl
+    _ ≤ ∑ n ∈ p.support, coeff_sum_of_function f (C (p.coeff n * n) * X ^ (n - 1)) := coeff_sum_finsum_le_height_bound_transcendence h0 bound_add_diophantine_approximation_bounds_7 _ _
+    _ ≤ ∑ n ∈ p.support, (p.natDegree : ℝ) * f (p.coeff n) := Finset.sum_le_sum fun n hn => by
+        rw [C_mul_X_pow_eq_monomial, monomial_weighted_sum_value h0, ← nsmul_eq_mul']
+        exact (coeff_sum_nsmul_le h0 bound_add_diophantine_approximation_bounds_7 n _).trans <| mul_le_mul_of_nonneg_right
+          (Nat.cast_le.mpr (le_natDegree_of_mem_supp n hn)) (hnn _)
+    _ = p.natDegree * coeff_sum_of_function f p := by rw [coeff_sum_of_function, Finset.mul_sum]
+
+end section_name_2
+
+private def house_on_ring_of_integers (a : 𝓞 K) : ℝ := house (a : K)
+
+private theorem house_zero_eq_zero_height_bound_transcendence_3 : house_on_ring_of_integers (0 : 𝓞 K) = 0 := by
+  simp [house_on_ring_of_integers, house]
+
+private theorem house_nonneg_height_bound_transcendence (a : 𝓞 K) : 0 ≤ house_on_ring_of_integers a := house_nonneg _
+
+private theorem house_add_le_height_bound_transcendence (a b : 𝓞 K) : house_on_ring_of_integers (a + b) ≤ house_on_ring_of_integers a + house_on_ring_of_integers b := by
+  simpa [house_on_ring_of_integers] using house_add_le (a : K) b
+
+private theorem house_mul_le_height_bound_transcendence (a b : 𝓞 K) : house_on_ring_of_integers (a * b) ≤ house_on_ring_of_integers a * house_on_ring_of_integers b := by
+  simpa [house_on_ring_of_integers] using house_mul_le (a : K) b
+
+private def house_poly (p : (𝓞 K)[X]) : ℝ := coeff_sum_of_function house_on_ring_of_integers p
+
+private theorem house_poly_zero_eq_zero : house_poly (0 : (𝓞 K)[X]) = 0 := coeff_sum_zero_poly
+
+private theorem house_poly_nonneg (p : (𝓞 K)[X]) : 0 ≤ house_poly p :=
+  coeff_sum_nonneg house_nonneg_height_bound_transcendence p
+
+private theorem house_poly_add_le_height_bound_transcendence (p q : (𝓞 K)[X]) :
+    house_poly (p + q) ≤ house_poly p + house_poly q :=
+  weighted_sum_subadditive_house_gauss_norm_bounds house_zero_eq_zero_height_bound_transcendence_3 house_add_le_height_bound_transcendence p q
+
+private theorem house_poly_mul_le_height_bound_transcendence (p q : (𝓞 K)[X]) :
+    house_poly (p * q) ≤ house_poly p * house_poly q :=
+  weighted_sum_submultiplicative house_zero_eq_zero_height_bound_transcendence_3 house_add_le_height_bound_transcendence house_mul_le_height_bound_transcendence p q
+
+private theorem iterated_house_eq_sum (P : (𝓞 K)[X][X]) : house_sum_bivariate_poly P = coeff_sum_of_function house_poly P := rfl
+
+theorem iterated_house_nonneg (P : (𝓞 K)[X][X]) : 0 ≤ house_sum_bivariate_poly P :=
+  coeff_sum_nonneg house_poly_nonneg P
+
+theorem coeff_house_le_iterated_house (P : (𝓞 K)[X][X]) (i j : ℕ) :
+    house (((P.coeff i).coeff j : 𝓞 K) : K) ≤ house_sum_bivariate_poly P :=
+  (coeff_sum_geq_single_coeff house_zero_eq_zero_height_bound_transcendence_3 house_nonneg_height_bound_transcendence (P.coeff i) j).trans
+    ((coeff_sum_geq_single_coeff house_poly_zero_eq_zero house_poly_nonneg P i).trans_eq (iterated_house_eq_sum P).symm)
+
+theorem house_of_constant_poly (p : (𝓞 K)[X]) :
+    house_sum_bivariate_poly (C p) = ∑ j ∈ p.support, house ((p.coeff j : 𝓞 K) : K) := by
+  rw [iterated_house_eq_sum, ← monomial_zero_left, monomial_weighted_sum_value house_poly_zero_eq_zero]
+  rfl
+
+theorem iterated_house_add_le (P Q : (𝓞 K)[X][X]) : house_sum_bivariate_poly (P + Q) ≤ house_sum_bivariate_poly P + house_sum_bivariate_poly Q :=
+  weighted_sum_subadditive_house_gauss_norm_bounds house_poly_zero_eq_zero house_poly_add_le_height_bound_transcendence P Q
+
+theorem house_mul_le_mul_height_bound_transcendence (P Q : (𝓞 K)[X][X]) : house_sum_bivariate_poly (P * Q) ≤ house_sum_bivariate_poly P * house_sum_bivariate_poly Q :=
+  weighted_sum_submultiplicative house_poly_zero_eq_zero house_poly_add_le_height_bound_transcendence house_poly_mul_le_height_bound_transcendence P Q
+
+theorem house_sum_pow_le (P : (𝓞 K)[X][X]) (n : ℕ) : house_sum_bivariate_poly (P ^ n) ≤ max 1 (house_sum_bivariate_poly P) ^ n := by
+  induction n with
+  | zero =>
+    have h1 : house (1 : K) = 1 := by simpa using house_pow (1 : K) 0
+    rw [pow_zero, pow_zero, iterated_house_eq_sum, ← C_1, ← monomial_zero_left,
+      monomial_weighted_sum_value house_poly_zero_eq_zero, house_poly, ← C_1, ← monomial_zero_left,
+      monomial_weighted_sum_value house_zero_eq_zero_height_bound_transcendence_3, house_on_ring_of_integers]
+    simp [h1]
+  | succ n ih =>
+    rw [pow_succ, pow_succ]
+    exact (house_mul_le_mul_height_bound_transcendence _ _).trans <| mul_le_mul ih (le_max_right _ _) (iterated_house_nonneg P)
+      (pow_nonneg (zero_le_one.trans (le_max_left _ _)) n)
+
+theorem house_derivative_le_degree_mul_house (P : (𝓞 K)[X][X]) :
+    house_sum_bivariate_poly (derivative P) ≤ P.natDegree * house_sum_bivariate_poly P :=
+  house_derivative_bound_height_bound_transcendence house_poly_zero_eq_zero house_poly_add_le_height_bound_transcendence house_poly_nonneg P
+
+theorem house_coeff_derivative_sum_le (P : (𝓞 K)[X][X]) (n : ℕ) (hn : ∀ i, (P.coeff i).natDegree ≤ n) :
+    house_sum_bivariate_poly (P.sum fun i p => monomial i (derivative p)) ≤ n * house_sum_bivariate_poly P := by
+  rw [iterated_house_eq_sum, iterated_house_eq_sum, Polynomial.sum_def]
+  calc coeff_sum_of_function house_poly (∑ i ∈ P.support, monomial i (derivative (P.coeff i)))
+      ≤ ∑ i ∈ P.support, coeff_sum_of_function house_poly (monomial i (derivative (P.coeff i))) :=
+        coeff_sum_finsum_le_height_bound_transcendence house_poly_zero_eq_zero house_poly_add_le_height_bound_transcendence _ _
+    _ ≤ ∑ i ∈ P.support, (n : ℝ) * house_poly (P.coeff i) := Finset.sum_le_sum fun i _ => by
+        rw [monomial_weighted_sum_value house_poly_zero_eq_zero]
+        exact (house_derivative_bound_height_bound_transcendence house_zero_eq_zero_height_bound_transcendence_3 house_add_le_height_bound_transcendence house_nonneg_height_bound_transcendence _).trans <|
+          mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (hn i)) (house_poly_nonneg _)
+    _ = n * coeff_sum_of_function house_poly P := by rw [coeff_sum_of_function, Finset.mul_sum]
+
+private theorem house_bound_from_coefficient_bound {P : (𝓞 K)[X][X]} {n : ℕ} {Λ : ℝ} (h : poly_bounded_predicate P n Λ)
+    (i j : ℕ) :
+    house (((P.coeff i).coeff j : 𝓞 K) : K) ≤ Real.exp Λ := by
+  have hl := (h.2 i).2 j
+  rw [Real.log_le_iff_le_exp (lt_of_lt_of_le zero_lt_one (le_max_left _ _))] at hl
+  exact (le_max_right _ _).trans hl
+
+theorem house_bound_polynomial_total {P : (𝓞 K)[X][X]} {n : ℕ} {Λ : ℝ} (h : poly_bounded_predicate P n Λ) :
+    house_sum_bivariate_poly P ≤ (n + 1) ^ 2 * Real.exp Λ := by
+  rw [iterated_house_eq_sum, poly_weighted_sum_expansion house_poly_zero_eq_zero
+      (supp_subset_range (Nat.lt_succ_of_le h.1))]
+  calc ∑ i ∈ Finset.range (n + 1), house_poly (P.coeff i)
+      ≤ ∑ i ∈ Finset.range (n + 1), ((n + 1) * Real.exp Λ : ℝ) := Finset.sum_le_sum fun i _ => by
+        rw [house_poly, poly_weighted_sum_expansion house_zero_eq_zero_height_bound_transcendence_3
+          (supp_subset_range (Nat.lt_succ_of_le (h.2 i).1))]
+        calc ∑ j ∈ Finset.range (n + 1), house_on_ring_of_integers ((P.coeff i).coeff j)
+            ≤ ∑ j ∈ Finset.range (n + 1), Real.exp Λ :=
+              Finset.sum_le_sum fun j _ => house_bound_from_coefficient_bound h i j
+          _ = (n + 1) * Real.exp Λ := by simp
+    _ = (n + 1) ^ 2 * Real.exp Λ := by simp; ring
+
+theorem of_house_le_exp {P : (𝓞 K)[X][X]} {n : ℕ} {Λ : ℝ} (hΛ : 0 ≤ Λ) (total_coeff_degree : P.natDegree ≤ n)
+    (h_deriv_degree_le : ∀ i, (P.coeff i).natDegree ≤ n) (h : house_sum_bivariate_poly P ≤ Real.exp Λ) : poly_bounded_predicate P n Λ := by
+  refine ⟨total_coeff_degree, fun i => ⟨h_deriv_degree_le i, fun j => ?_⟩⟩
+  rw [Real.log_le_iff_le_exp (lt_of_lt_of_le zero_lt_one (le_max_left _ _))]
+  exact max_le (Real.one_le_exp hΛ) ((coeff_house_le_iterated_house P i j).trans h)
+
+end multivariate_polynomial_homogeneous.house_gauss_norm_bounds

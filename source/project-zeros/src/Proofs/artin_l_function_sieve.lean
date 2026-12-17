@@ -1,0 +1,21 @@
+import Proofs.generalized_rh_consequences
+import Proofs.spectral_approximation_transfer
+import Proofs.galois_field_density
+
+namespace spectral_character_approximation.transcendental_integrability
+
+theorem galois_number_field_property_galois_artin_l_function_sieve (h : additive_combinatorics_sieve.Field.field_galois_approximation.field_arithmetic_degree_condition) (hq : main_sieve_bound_statement) :
+    ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L],
+      Nonempty (analytic_input_data (additive_combinatorics_sieve.arith_frob_density L)) → group_action_approximation_property (additive_combinatorics_sieve.arith_frob_density L) :=
+  fun L _ _ _ hD => field_property_transfer_spectral_character_approximation L (additive_combinatorics_sieve.Field.field_galois_approximation.field_condition_implies_unbounded_heights h L) hq hD
+
+theorem galois_rep_l_function_property_from_sieve_and_degree (h : additive_combinatorics_sieve.Field.field_galois_approximation.field_arithmetic_degree_condition) (hq : main_sieve_bound_statement) : galois_rep_L_function_property_spectral_character_approximation :=
+  spectral_character_approximation.Classical.galois_L_function_property_from_generalized_rh (additive_combinatorics_sieve.Field.field_galois_approximation.trivial_implication_field_galois_approximation h) (galois_number_field_property_galois_artin_l_function_sieve h hq)
+
+theorem main_theorem_b_via_alias (h : additive_combinatorics_sieve.Field.field_galois_approximation.field_arithmetic_degree_condition) (hq : main_sieve_bound_statement) : artin_l_function_conjecture_simplified :=
+  spectral_character_approximation.Classical.simplified_artin_conjecture_from_generalized_rh (additive_combinatorics_sieve.Field.field_galois_approximation.trivial_implication_field_galois_approximation h) (galois_number_field_property_galois_artin_l_function_sieve h hq)
+
+theorem main_theorem_c_via_alias (h : additive_combinatorics_sieve.Field.field_galois_approximation.field_arithmetic_degree_condition) (hq : main_sieve_bound_statement) : irreducible_galois_rep_L_function_property :=
+  spectral_character_approximation.Classical.irreducible_galois_L_function_from_generalized_rh (additive_combinatorics_sieve.Field.field_galois_approximation.trivial_implication_field_galois_approximation h) (galois_number_field_property_galois_artin_l_function_sieve h hq)
+
+end spectral_character_approximation.transcendental_integrability

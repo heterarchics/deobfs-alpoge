@@ -1,0 +1,37 @@
+import Proofs.structural_implication_chain
+import Proofs.ideal_theory_implication
+import Proofs.spectral_ideal_implication_chain
+import Proofs.linear_independence_reduction
+import Proofs.auxiliary_main_implication
+import Proofs.homogeneous_nonvanishing
+import Proofs.pderiv_det_valuation
+import Proofs.spectral_transcendence_chain
+import Proofs.opaque_prop_chain_2
+import Proofs.order_instance_derivation
+import Proofs.homogeneous_generator_existence
+import Proofs.ideal_theory_composite
+import Proofs.height_one_dvr_and_bounds
+import Proofs.analytic_environment_instances
+import Proofs.local_ring_unit_auxiliary
+
+namespace ideal_saturation_main_theorems.W
+
+theorem instance_ideal_theory_main : k_data_bundle_prop where
+  f_is_additive := structural_implication_chain
+  degBound := implication_chain_ideal_theory_main_2
+  root_valuation_transfer_holds := implication_chain_ideal_theory_main_3
+  position := auxiliary_data_implies_linear_independence_gl_reduction
+  adjusted_value := auxiliary_implies_main_implication
+  alg_closed_nonvanishing := algebraic_closure_nonvanishing_chain
+  discrete_val_span := discrete_valuation_span_conclusion
+  smooth_dim_one_implies_domain := dvr_factorization_pir
+  cut := smooth_cutoff_inverse
+  order := derivation_determinant_valuation
+  generator := theorem_w_in_namespace
+  inductive_step_prop := main_composite_theorem_ideal_theory_main
+  extend_nnreal_function := auxiliary_implication_chain_to_conjunction
+
+theorem extend_nnreal_function : height_bound_implication_chain :=
+  main_composite_bound sum_map_inl_x E.environment_data_instance.closure_under_arithmetic_2 instance_ideal_theory_main (E.instance_C0.hilbert_nullstellensatz_2 sum_map_inl_x E.environment_data_instance) (auxiliary_data_implies_local_ring_unit sum_map_inl_x) (E.instance_C0.monotone_majorization_2 sum_map_inl_x E.environment_data_instance)
+
+end ideal_saturation_main_theorems.W

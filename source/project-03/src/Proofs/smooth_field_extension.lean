@@ -1,0 +1,115 @@
+import Proofs.field_valuation_structure
+
+noncomputable section
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+
+open height_bound_conjectures_2
+
+namespace transcendental_canonical_model
+
+open CategoryTheory AlgebraicGeometry
+
+attribute [local instance] affine_line_cover_data.is_open_immersion_2 affine_line_cover_data.is_open_immersion
+
+theorem opens_range_cover {R K : Type} [CommRing R] [Field K] [Algebra R K] {φ : K} (G : affine_line_cover_data R φ) :
+    G.a.opensRange ⊔ G.b.opensRange = ⊤ := by
+  ext x
+  have hx : x ∈ Set.range G.a ∪ Set.range G.b := G.cover ▸ Set.mem_univ x
+  simpa using hx
+
+theorem mollified_smooth {R K : Type} [CommRing R] [Field K] [Algebra R K] {φ : K} (G : affine_line_cover_data R φ)
+    (ha : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1)
+      (algebraMap R (convex_closure R φ)))
+    (hb : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1)
+      (algebraMap R (convex_closure R φ⁻¹))) :
+    SmoothOfRelativeDimension 1 G.t := by
+  have : IsZariskiLocalAtSource (@SmoothOfRelativeDimension 1) :=
+    HasRingHomProperty.instIsZariskiLocalAtSource (P := @SmoothOfRelativeDimension 1)
+  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @SmoothOfRelativeDimension 1)
+    (fun i : Bool => cond i G.a.opensRange G.b.opensRange) ?_ ?_
+  · rw [iSup_bool_eq]
+    exact opens_range_cover G
+  · intro i
+    cases i
+    · dsimp only [cond]
+      rw [← IsOpenImmersion.isoOfRangeEq_inv_fac G.b (Scheme.Opens.ι _) (by simp),
+        Category.assoc]
+      refine IsZariskiLocalAtSource.comp (P := @SmoothOfRelativeDimension 1) ?_ _
+      rw [G.b_factors_through_t]
+      exact (HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)).mpr hb
+    · dsimp only [cond]
+      rw [← IsOpenImmersion.isoOfRangeEq_inv_fac G.a (Scheme.Opens.ι _) (by simp),
+        Category.assoc]
+      refine IsZariskiLocalAtSource.comp (P := @SmoothOfRelativeDimension 1) ?_ _
+      rw [G.commuting_matrix_entry_bound_lie_lattice_entry_bounds]
+      exact (HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)).mpr ha
+
+theorem field {F K : Type} [Field F] [Field K] [Algebra F K] {φ : K} (G : affine_line_cover_data F φ)
+    [IsIntegral G.X] (hA : dedekind_fraction_ring_structure (convex_closure F φ)) :
+    ∃ e : G.X.functionField ≃+* K, ∀ c, e (affine_open_ring_hom G.t c) = algebraMap F K c := by
+  have := hA.fraction
+  let gp := genericPoint (Spec (.of (convex_closure F φ)))
+  have hgp : G.a gp = genericPoint G.X := genericPoint_eq_of_isOpenImmersion G.a
+  have homogeneous_submodule_as_span : G.a gp ⤳ genericPoint G.X := hgp ▸ specializes_rfl
+  have : IsIso (G.X.presheaf.stalkSpecializes homogeneous_submodule_as_span) :=
+    (G.X.presheaf.stalkCongr (.of_eq hgp.symm)).isIso_hom
+  let ψ : G.X.functionField ⟶ (Spec (.of (convex_closure F φ))).functionField :=
+    G.X.presheaf.stalkSpecializes homogeneous_submodule_as_span ≫ G.a.stalkMap gp
+  let e1 : G.X.functionField ≃+* (Spec (.of (convex_closure F φ))).functionField :=
+    (asIso ψ).commRingCatIsoToRingEquiv
+  have : IsDomain (CommRingCat.of (convex_closure F φ)) := inferInstanceAs (IsDomain (convex_closure F φ))
+  let _ : Algebra (CommRingCat.of (convex_closure F φ)) (Spec (.of (convex_closure F φ))).functionField :=
+    instAlgebraCarrierFunctionFieldSpec (CommRingCat.of (convex_closure F φ))
+  have := functionField_isFractionRing_of_affine (CommRingCat.of (convex_closure F φ))
+  let _ : Algebra (CommRingCat.of (convex_closure F φ)) K := inferInstanceAs (Algebra (convex_closure F φ) K)
+  have : IsFractionRing (CommRingCat.of (convex_closure F φ)) K := hA.fraction
+  let e2 := IsLocalization.algEquiv (nonZeroDivisors (CommRingCat.of (convex_closure F φ)))
+    (Spec (.of (convex_closure F φ))).functionField K
+  have key : (Scheme.ΓSpecIso (.of F)).inv ≫ G.t.appTop ≫
+      G.X.presheaf.germ ⊤ (genericPoint G.X) (by simp) ≫ ψ =
+      CommRingCat.ofHom (algebraMap F (convex_closure F φ)) ≫
+        StructureSheaf.toStalk (convex_closure F φ) gp := by
+    simp only [ψ]
+    rw [TopCat.Presheaf.germ_stalkSpecializes_assoc, Scheme.Hom.germ_stalkMap]
+    change _ ≫ (G.a ≫ G.t).appTop ≫ _ = _
+    rw [G.commuting_matrix_entry_bound_lie_lattice_entry_bounds]
+    change (Scheme.ΓSpecIso (.of F)).inv ≫
+      (Spec.map (CommRingCat.ofHom (algebraMap F (convex_closure F φ)))).appTop ≫
+      (Spec (.of (convex_closure F φ))).presheaf.germ ⊤ gp (by simp) = _
+    rw [← Scheme.ΓSpecIso_inv_naturality_assoc]
+    rfl
+  refine ⟨e1.trans e2.toRingEquiv, fun c => ?_⟩
+  have h1 : e1 (affine_open_ring_hom G.t c) = algebraMap (CommRingCat.of (convex_closure F φ))
+      (Spec (.of (convex_closure F φ))).functionField (algebraMap F (convex_closure F φ) c) :=
+    congrArg (fun f => f.hom c) key
+  rw [RingEquiv.trans_apply, h1]
+  exact e2.commutes _
+
+end transcendental_canonical_model
+
+theorem opaque_implication_chain_c_result : main_bundle_implies_canonical_model := by
+  intro hE h_last_5 intro_hyp hSR all_evals_vanish h_g_in_i F K _ _ _ _ φ G hK hφ
+  have hV : transcendental_extension_field_extension_valuation F K := hK.1
+  have phi_bound : φ ≠ 0 := hφ.ne_zero
+  have h_phi : Transcendental F φ⁻¹ := fun h => hφ (by simpa using h.inv)
+  have hcov := (intro_hyp F K hV φ hφ).1
+  have hfin : ∀ ψ ∈ ({φ, φ⁻¹} : Set K), Module.Finite (Algebra.adjoin F {ψ})
+      (integralClosure (Algebra.adjoin F {ψ}) K) := by
+    rintro ψ (rfl | rfl)
+    · exact (hE.closure F K _ hφ ((h_last_5 F K hV).1 _ hφ)).1
+    · exact (hE.closure F K _ h_phi ((h_last_5 F K hV).1 _ h_phi)).1
+  have : AlgebraicGeometry.IsProper G.t := (all_evals_vanish F K φ G phi_bound).1 hfin
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 G.t :=
+    transcendental_canonical_model.mollified_smooth G (hSR F K hV _ hcov.1).2 (hSR F K hV _ hcov.2.1).2
+  have : AlgebraicGeometry.GeometricallyIntegral G.t := h_g_in_i F K φ G hK hφ
+  let C : smooth_proper_integral_curve F := ⟨G.X, G.t⟩
+  have : AlgebraicGeometry.IsIntegral G.X := smooth_proper_integral_curve.instIsIntegralX C
+  obtain ⟨e, he⟩ := transcendental_canonical_model.field (G := G) hcov.1
+  have := G.is_open_immersion_2; have := G.is_open_immersion
+  exact ⟨C, CategoryTheory.Iso.refl _, by simp [C],
+    (letI : Algebra F C.field := (affine_open_ring_hom C.hom).toAlgebra; ⟨{ e with commutes' := he }⟩),
+    G.a.opensRange, G.b.opensRange, AlgebraicGeometry.isAffineOpen_opensRange _,
+    AlgebraicGeometry.isAffineOpen_opensRange _, transcendental_canonical_model.opens_range_cover G⟩
+
+end bounded_height_framework.smooth_proper_integral_curve

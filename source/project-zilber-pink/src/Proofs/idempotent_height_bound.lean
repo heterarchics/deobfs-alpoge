@@ -1,0 +1,37 @@
+import Proofs.uniform_iteration_covering
+import Proofs.analytic_quotient_lift
+import Proofs.gamma_power_nilpotent_bound
+import Proofs.bounded_growth_approx
+import Proofs.sl2_triple_quadratic_forms
+import Proofs.quadratic_form_eigenvalue
+import Proofs.nilpotent_adjoint_relations
+import Proofs.matrix_inverse_entry_bounds
+import Proofs.analytic_function_existence
+import Proofs.bilinear_eigenvalue_orth
+import Proofs.zariski_eventual_property
+import Proofs.normalize_at_index
+import Proofs.iterate_ackermann_bound
+import Proofs.iterated_tower_bounds
+import Proofs.opaque_lattice_evaluation
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.analytic_diophantine_approximation.holds_free_lattice_evaluation
+open field_axiom_consequences approximation_data_main
+variable (o : axiom_bundle)
+include o
+theorem hensel_lemma_holds : transfer_principle_theta_series_lie_algebra := quaternionic_adjoin_extension.hensel_lemma_holds (implies_axiom_bundle_field_properties_5 o) (lie_structure_domain_consistency o)
+theorem mid : idempotent_exists := quaternionic_adjoin_extension.mid (implies_axiom_bundle_field_properties_5 o) (lie_structure_domain_consistency o) (algebraic_idempotent_existence_from_structure o) (central_idempotent_axioms_from_structure_axiom_bundle_field_properties o)
+theorem opaque_structural_consequence : eventually_good_tower_exists := polynomial_analyticity.opaque_structural_consequence (submatrix_isomorphism_nonempty_from_valuation_structure o) (hensel_lemma_holds o) (mid o)
+theorem top : analytic_diophantine_approximation.goal_g :=
+  have k := sl2_triple_quadratic_forms.matrix_right_inverse (analytic_chart_existence_from_structure o) (subobject_property_four_instance o)
+  analytic_diophantine_approximation.divisibility_modular_approximation.top (substructure_chart_polynomial_property_holds o) div_nat_map holomorphic_polydisc_bounds.grow_function
+    (analytic_quotient_lift.lift (substructure_chart_polynomial_property_holds o) (eigenvalue_invariance_of_set_from_structure o) (analytic_function_axioms_holds o) fun D => ⟨(subobject_property_four_instance o D).2.2.1, (subobject_property_four_instance o D).1⟩) submodule_extension_structure.teichm_ller_lift
+    (analytic_approximation_on_closed_ball.hypothesis_bundle_implies_main_approximation_bound ⟨normal_subgroup_arc_relation_property_axiom_bundle_field_properties o, normal_subgroup_integral_bruhat_cells_property o, almost_complex_lattice_automorphic.N.matrix_exponential_convergence.matrix_exp_properties_hold, substructure_chart_polynomial_property_holds o⟩)
+    (nilpotent_adjoint_growth_bounds.jet_universe_contains_special_set k sl2_triple_quadratic_forms.Q_a_le_J (sl2_triple_quadratic_forms.eval2_scaling_by_power k (opaque_structural_consequence o)) (algebraic_structure_lift.so3_basis (opaque_structural_consequence o) k sl2_triple_quadratic_forms.Q_a_le_J)) main_hypothesis_parametrization_implies_twist_bound valuation_eq_one_derivations_and_valuations
+    (matrix_inverse_entry_bounds.fiberwise_approximation_from_scaling_hypotheses (implies_axiom_bundle_field_properties_4 o) (automorphic_function_algebra_from_structure o) (transcendence_degree_bound_from_axioms o) algebraic_structure_lift.pi_single_one_degree_bound)
+theorem height_bound_from_main_approximation (a : main_approximation_implication_approximation_data_main) : growth_bound_monotonicity := Nonempty.elim (opaque_nonempty_state_machine o) fun S =>
+  F.iterated_tower_bounds.holds_iterated_tower_bounds_2 (F.holds_free_lattice_evaluation.closure_transfer_across_spans o) (F.holds_free_lattice_evaluation.apply_group_element_at_index o) (F.rational_polynomial_bounds.main_result_34 (implies_axiom_bundle_field_properties_3 o) (F.holds_free_lattice_evaluation.diag_self o)) (F.holds_free_lattice_evaluation.product_height o) ⟨S, F.holds_free_lattice_evaluation.cast_to_complex o S⟩
+    (approximation_data_main.auxiliary_conclusion_from_lv_and_index (top o) polynomial_aeval_transfer.secondary_iteration_function_exists a (opaque_structural_consequence o) (polynomial_analyticity.nonvanishing_components (component_filtration_decomposition_holds o) (algebra_closure_property_from_structure o)
+      (finite_covering_property_from_structure_axiom_bundle_field_properties o) (finite_cover_existence_from_structure o) (valuation_construction_via_power_map_axiom_bundle_field_properties o) (diophantine_group_condition_from_structure_axiom_bundle_field_properties o) (h_satisfies_exponential_diophantine_bound o)
+      (opaque_structural_consequence o)) (F.holds_free_lattice_evaluation.replace_form o) (bounded_lie_approximation_from_structure o))
+end fast_growing_bounds_algebraic.analytic_diophantine_approximation.holds_free_lattice_evaluation

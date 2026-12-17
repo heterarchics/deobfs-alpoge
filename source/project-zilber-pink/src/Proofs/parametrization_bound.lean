@@ -1,0 +1,10 @@
+import Proofs.filtration_dimension_monotone
+import Proofs.block_diagonalization_bound
+
+set_option autoImplicit false
+namespace approximation_growth_bounds.Y
+
+theorem uniform_bounded_ratio_finite : uniform_bounded_degree := univ_case_consequence of_lb_and axiom_bundle_derivations.main_theorem_statement_alias (axiom_bundle_derivations.derive_field_automorphism_compatibility ⟨⟩) approximation_growth_bounds.uniform_bounded_ratio_finite
+theorem good_implies_target (good : base_data_existence_prop) (e : approximation_growth_bounds.reduction_axioms) : reduction_axioms := property_from_good of_lb_and axiom_bundle_derivations.main_theorem_statement_alias good e
+
+end approximation_growth_bounds.Y

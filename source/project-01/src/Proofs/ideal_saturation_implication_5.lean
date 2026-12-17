@@ -1,0 +1,9 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.analytic_norm_vanishing
+
+set_option autoImplicit false
+namespace ideal_saturation_main_theorems
+
+theorem covering_fiber_decomposition : derivation_frame_existence.gram_determinant_properties → analytic_family_derivative_compatibility → derivation_independence_property := analytic_coordinate_subalgebra.to_nat_primrec
+
+end ideal_saturation_main_theorems

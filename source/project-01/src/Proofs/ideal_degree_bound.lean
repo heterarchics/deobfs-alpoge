@@ -1,0 +1,5 @@
+import Proofs.effective_nullstellensatz_induction
+import Proofs.homogeneous_ideal_saturation
+set_option autoImplicit false
+
+theorem ideal_saturation_main_theorems.F.base_hypotheses_imply_ideal_degree_bound : ideal_saturation_main_theorems.F.base_hypotheses_structure → ideal_saturation_main_theorems.F.homogeneous_ideal_has_degree_bound := fun o _ _ _ _ => ideal_saturation_main_theorems.F.height_bound_implications.all o.field

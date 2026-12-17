@@ -1,0 +1,102 @@
+import Proofs.sieve_height_bounds
+import Proofs.q_power_monotonicity_3
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space
+
+namespace iterative_bound
+
+private theorem sup_norm_additivity {L : Type*} [valued_complete_lattice L] (u v : step_function_structure_entropy_decomposition_determinant L) :
+    u.is_rat_of ⊞₂ v.is_rat_of = (u ⊞₂ v).is_rat_of := by
+  rw [step_function_structure_entropy_decomposition_determinant.is_rat_of, step_function_structure_entropy_decomposition_determinant.is_rat_of, step_function_structure_entropy_decomposition_determinant.is_rat_of, step_function_structure_entropy_decomposition_determinant.shift_convolution_commute, normed_smul_metric_space.op_commutativity, step_function_structure_entropy_decomposition_determinant.shift_convolution_commute, normed_smul_metric_space.op_commutativity,
+    step_function_structure_entropy_decomposition_determinant.step_add_compose, step_function_structure_entropy_decomposition_determinant.sup_additivity_of_v, neg_add_rev]
+
+private theorem scalar_shift_norm_bound {A : masking_structure} (g : exists_renaming_subgroup) (y : A.M.F) :
+    normed_smul_metric_space.p_adic_norm_formula (y ⊞₂ g • y).is_rat_of ≤ 2 * normed_smul_metric_space.p_adic_norm_formula y.is_rat_of := by
+  have hg : dist (g • y).is_rat_of 0 = dist y.is_rat_of 0 := by
+    change dist (A.toadmissible_structure_entropy_decomposition_determinant.map_submodule_by_linear g y).is_rat_of 0 = _
+    rw [step_function_structure_entropy_decomposition_determinant.is_rat_of, step_function_structure_entropy_decomposition_determinant.is_rat_of, A.toadmissible_structure_entropy_decomposition_determinant.invariant_under_group_action_admissible_group_action_2]
+    change dist (A.toadmissible_structure_entropy_decomposition_determinant.map_submodule_by_linear g (y.translate_step (-y.step_mean))) 0 = _
+    calc _ = dist (A.toadmissible_structure_entropy_decomposition_determinant.map_submodule_by_linear g (y.translate_step (-y.step_mean))) (A.toadmissible_structure_entropy_decomposition_determinant.map_submodule_by_linear g 0) := by
+          rw [A.toadmissible_structure_entropy_decomposition_determinant.action_fixes_zero]
+      _ = _ := (A.toadmissible_structure_entropy_decomposition_determinant.action_isometry_admissible_group_action g).dist_eq _ _
+  have hb := normed_smul_metric_space.shift_preserves_distance_orthogonal_shift_algebra y.is_rat_of (g • y).is_rat_of 0 0
+  rw [normed_smul_metric_space.op_zero_right] at hb
+  unfold normed_smul_metric_space.p_adic_norm_formula
+  rw [← sup_norm_additivity]
+  linarith
+
+private theorem sqrt_two_power_identity (δ : ℝ) (j : ℕ) :
+    2 * (√2 * δ) / √2 ^ j = 2 * (2 * δ / √2 ^ (j + 1)) := by
+  have hs : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hs0 : √2 ≠ 0 := by positivity
+  have hq : √2 ^ j ≠ 0 := by positivity
+  have e : 2 * δ / (√2 ^ j * √2) = √2 * δ / √2 ^ j := by
+    rw [div_eq_div_iff (by positivity) hq]
+    linear_combination (-(δ * √2 ^ j)) * hs
+  rw [pow_succ, e]
+  ring
+
+end iterative_bound
+
+open iterative_bound in
+theorem transcendence_to_iterative_bound : implication_chain_to_sieve_bilinear_intersection_axioms_3 := by
+  intro hT h_weighted_bound_5 A n S I Φ j₀ h a₀ a₁ a' μ hΦ ha₀ ha₁ ha' hμ j
+  have c0 : 0 ≤ S.c₀ := S.f_prime_additive.nonneg
+  have reduction_implies_bound : 0 ≤ S.entropy_bound_m := by unfold algebraic_cocycle_data.entropy_bound_m; positivity
+  have ad_trace_zero : 0 ≤ S.transpose_2 := Real.sqrt_nonneg _
+  induction j with
+  | zero =>
+    intro y ρ D δ e m hy hρ hD hsym hδ he hm
+    obtain ⟨successor_x, ly, dyadic_divisibility⟩ := hy
+    simp only [pow_zero, one_mul] at hρ hD
+    push_cast at hm
+    have low : S.main_arithmetic_geometry_results y := ⟨successor_x, ly.mono hρ, by linarith⟩
+    have homogeneous_component_preserved_under_move := (h_weighted_bound_5 S I y δ e m low hsym).2 (by linarith)
+    have hε : 0 ≤ 2 * δ + 2 * e + S.transpose_2 := by linarith
+    have hle := hΦ.le y _ low hε fun l => homogeneous_component_preserved_under_move (h l)
+    have matrix_right_inverse : a₁ * (2 * δ + 2 * e + S.transpose_2) ≤ a₁ * (2 * δ + 2 * (e + S.transpose_2)) :=
+      mul_le_mul_of_nonneg_left (by linarith) ha₁
+    simp only [pow_zero, div_one, Nat.cast_zero, zero_mul, add_zero]
+    linarith
+  | succ j ih =>
+    intro y ρ D δ e m hy hρ hD hsym hδ he hm
+    obtain ⟨successor_x, ly, dyadic_divisibility⟩ := hy
+    have zero_pos_def : 0 ≤ A.D y := A.D_nonneg_witness_weighted_valuation successor_x
+    have h_rho_bound_5 : ρ ≤ S.cubic_rational_function_identity := le_trans (Nat.le_mul_of_pos_left ρ (by positivity)) hρ
+    have h_pow_bound_5 : 2 ^ j * (2 * ρ) ≤ S.cubic_rational_function_identity := by rw [← mul_assoc, ← pow_succ]; exact hρ
+    have hpj : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
+    have local_cont_diff_congruence : 2 ^ j * ((2 * D + S.entropy_bound_m) + S.entropy_bound_m) ≤ S.data_structure_height_bounds_and_theta_series_approximation := by
+      have e2 : (2 : ℝ) ^ j * ((2 * D + S.entropy_bound_m) + S.entropy_bound_m) = 2 ^ (j + 1) * (D + S.entropy_bound_m) := by ring
+      rw [e2]; exact hD
+    have h_sum_le_height : D + S.entropy_bound_m ≤ S.data_structure_height_bounds_and_theta_series_approximation := by nlinarith
+    have low : S.main_arithmetic_geometry_results y := ⟨successor_x, ly.mono h_rho_bound_5, by linarith⟩
+    obtain ⟨⟨g, hoff, tau_is_symm⟩, -⟩ := h_weighted_bound_5 S I y δ e m low hsym
+    have fg : A.finite_step_range_condition (g • y) := successor_x.map_submodule_by_linear g
+    have theta_log_map : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations (g • y) ρ := measure_minkowski_constructions.asymptotic_bounds_and_scaling.group_action_preserves_bounded ly g
+    have Dg : A.D (g • y) = A.D y := A.degree_invariant_under_torsor g successor_x
+    have main_arith_result : S.main_arithmetic_geometry_results (g • y) := ⟨fg, theta_log_map.mono h_rho_bound_5, by rw [Dg]; exact low.2.2⟩
+    obtain ⟨hDz, -⟩ := hT S y (g • y) low main_arith_result
+    have hb := hΦ.box y (g • y) low main_arith_result
+    have hi := hΦ.inv g y hoff low
+    have scalar_mul_preserves_valuation : matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box theta_log_map
+    have h_structure : A.D (y ⊞₂ g • y) ≤ 2 * D + S.entropy_bound_m := by linarith
+    have coroot_commutes_with_other_e : 0 ≤ 2 * e + S.transpose_2 := by linarith
+    have h_delta_prime_bound : 0 ≤ √2 * δ := mul_nonneg (Real.sqrt_nonneg 2) hδ
+    push_cast at hm ⊢
+    have hm' : m + S.sieve_constant + ((j : ℝ) + 1) * S.sieve_constant < S.card := by linarith
+    have IH := ih (y ⊞₂ g • y) (2 * ρ) (2 * D + S.entropy_bound_m) (√2 * δ) (2 * e + S.transpose_2) (m + S.sieve_constant)
+      ⟨successor_x.box fg, scalar_mul_preserves_valuation, h_structure⟩ h_pow_bound_5 local_cont_diff_congruence tau_is_symm h_delta_prime_bound coroot_commutes_with_other_e hm'
+    rw [sqrt_two_power_identity] at IH
+    set q := 2 * δ / √2 ^ (j + 1)
+    set Y := normed_smul_metric_space.p_adic_norm_formula y.is_rat_of
+    have hY : 0 ≤ Y := normed_smul_metric_space.norm_nonneg_normed_cone_structure_3 _
+    have hc : 0 ≤ a₀ + j * a' := add_nonneg ha₀ (mul_nonneg (Nat.cast_nonneg j) ha')
+    have matrix_right_inverse : (a₀ + j * a') * normed_smul_metric_space.p_adic_norm_formula (y ⊞₂ g • y).is_rat_of ≤ (a₀ + j * a') * (2 * Y) :=
+      mul_le_mul_of_nonneg_left (scalar_shift_norm_bound g y) hc
+    have matrix_left_inverse : 0 ≤ a' * Y := mul_nonneg ha' hY
+    nlinarith
+
+end bounded_height_framework.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms

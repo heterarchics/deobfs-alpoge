@@ -1,0 +1,2 @@
+module
+public import Proofs.poly_eval_degree_integrality

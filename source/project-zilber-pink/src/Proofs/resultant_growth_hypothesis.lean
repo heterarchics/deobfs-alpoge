@@ -1,0 +1,15 @@
+import Mathlib
+import Proofs.sl2_matrix_divisibility
+import Proofs.modular_form_representation
+import Proofs.weierstrass_j_invariant_lattice
+import Proofs.discriminant_cusp_form
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.J
+
+theorem j_full_hypothesis_holds : abc_analytic_foundation.J.j_full_hypothesis :=
+  ⟨abc_analytic_foundation.J.bad_event_condition_holds, abc_analytic_foundation.J.j_hecke_relation_j_invariant_3, abc_analytic_foundation.J.j_invariant_lattice_correspondence_result_hecke_relation_j_invariant, abc_analytic_foundation.J.j_invariant_conjecture_main_property, abc_analytic_foundation.J.j_extended_combined_conditions_holds⟩
+
+end abc_analytic_foundation.J

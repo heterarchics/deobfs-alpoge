@@ -1,0 +1,50 @@
+module
+public import Proofs.abelian_surface_height_bound
+public import Proofs.evaluation_ideal_prime
+public import Proofs.discriminant_ramified_bound
+public import Proofs.tensor_lift_injectivity
+public import Proofs.embedding_degree_scaling
+public import Proofs.height_lower_bound_lifts
+public import Proofs.local_height_bounds
+public import Proofs.ramification_fundamental_identity_2
+public import Proofs.domain_integrality
+public import Proofs.krull_dim_transcendence_2
+public import Proofs.complex_fderiv_continuity
+public import Proofs.spec_section_evaluation_2
+public import Proofs.density_approximation_theta
+public import Proofs.spec_map_density
+public import Proofs.spec_section_evaluation
+public import Proofs.main_result_57824
+public import Proofs.scheme_section_evaluation
+public import Proofs.normalized_factor_discriminant
+public import Proofs.tensor_product_domain
+public import Proofs.trdeg_tensor_bound
+public import Proofs.scheme_point_vanishing
+public import Proofs.germ_function_independence
+public import Proofs.frechet_derivative_equiv
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem main_theorem_full_hypotheses (hθ : epsilon_height_bound_conjecture) (h₁ : main_existence_statement_gaussian_theta_transformations_2) (hb : theta_ratio_linear_combination_property)
+    (hgen : homogeneous_rational_function_property_gaussian_theta_transformations_2) (hD : dense_preimage_property) (hT : discriminant_bound_with_ramified_primes)
+    (hL : differentiability_of_periodic_function) (hP : ideal_is_prime_gaussian_theta_transformations_4) (hN : zero_monomial_not_in_ideal_gaussian_theta_transformations_4)
+    (hH : homogeneous_component_in_ideal_gaussian_theta_transformations_2) : abelian_surface_height_bound_gaussian_theta_transformations_2 :=
+  abelian_surface_height_bound_full hθ h₁ hb hgen hD hT hL hP hN hH density_implies_approximation_gaussian_theta_transformations_3
+    density_implies_uniqueness_instance tensor_product_is_domain_alias main_krull_dim_trdeg_theorem
+    domain_degree_implies_base_changed_transcendence_bound differentiable_implies_strict_fderiv_gaussian_theta_transformations_2 nonvanishing_fderiv_on_affine_open_gaussian_theta_transformations_3
+    main_implication_chain_holds_gaussian_theta_transformations degree_trivialization_implies_linear_independence linear_independence_implies_function_independence
+    function_independence_implies_coefficient_independence_gaussian_theta_transformations_3 main_result_82 main_result_gaussian_theta_transformations_25
+    embedding_sum_scaling_holds local_factor_scaling_theorem height_one_spectrum_fundamental_identity_gaussian_theta_transformations
+    height_lower_bound_main_result_gaussian_theta_transformations discriminant_bound_from_implication_chain integrality_range_property_theorem
+    main_implication_chain_two_gaussian_theta_transformations_2
+
+theorem main_theorem_reduced_hypotheses (hθ : epsilon_height_bound_conjecture) (h₁ : main_existence_statement_gaussian_theta_transformations_2) (hb : theta_ratio_linear_combination_property)
+    (hgen : homogeneous_rational_function_property_gaussian_theta_transformations_2) (hD : dense_preimage_property) : abelian_surface_height_bound_gaussian_theta_transformations_2 :=
+  main_theorem_full_hypotheses hθ h₁ hb hgen hD discriminant_bound_with_ramified_primes_main differentiability_of_periodic_function_holds
+    evaluation_ideal_is_prime_gaussian_theta_transformations_4 zero_monomial_not_in_ideal_gaussian_theta_transformations_3 homogeneous_components_belong_to_ideal
+
+end bounded_height_framework.gaussian_theta_transformations

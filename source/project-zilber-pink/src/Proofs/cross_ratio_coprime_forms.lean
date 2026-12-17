@@ -1,0 +1,90 @@
+module
+public import Proofs.diophantine_approx_bound_5
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.cross_ratio_and_torsion_bounds
+open NumberField Height IsDedekindDomain Real Module MvPolynomial
+variable {F : Type} [Field F]
+
+def commutator_preserves_commuting (x y : Fin 2 → F) : F := x 0 * y 1 - x 1 * y 0
+def cross_ratio_ratio (a b c u : Fin 2 → F) : F := commutator_preserves_commuting a u * commutator_preserves_commuting b c / (commutator_preserves_commuting a b * commutator_preserves_commuting u c)
+def pairwise_independent {k : ℕ} (x : Fin k → Fin 2 → F) : Prop := ∀ i j, i ≠ j → commutator_preserves_commuting (x i) (x j) ≠ 0
+def four_point_cross_ratio {k : ℕ} (x : Fin k → Fin 2 → F) (q : Fin 4 ↪ Fin k) : F := cross_ratio_ratio (x (q 0)) (x (q 1)) (x (q 2)) (x (q 3))
+def permuted_cross_product_inverse {k : ℕ} (x : Fin k → Fin 2 → F) (σ : Equiv.Perm (Fin k)) : F :=
+  (∏ i, commutator_preserves_commuting (x (σ i)) (x (σ (finRotate k i))))⁻¹
+
+structure homogeneous_form_data (F : Type) [Field F] (δ : ℕ) where
+  form : Fin 2 → MvPolynomial (Fin 2) F
+  homogeneous : ∀ e, (form e).IsHomogeneous δ
+  coprime : ∀ x : Fin 2 → AlgebraicClosure F, (∀ e, aeval x (form e) = 0) → x = 0
+namespace homogeneous_form_data
+variable {δ : ℕ} (f : homogeneous_form_data F δ)
+def lift (x : Fin 2 → F) : Fin 2 → F := fun e => eval x (f.form e)
+def has_degenerate_orbit (x : Fin 2 → F) : Prop := x ≠ 0 ∧ ∃ i j : ℕ, i < j ∧ commutator_preserves_commuting (f.lift^[i] x) (f.lift^[j] x) = 0
+def bounded_degenerate_points (B : ℕ) : Prop := {P : Projectivization F (Fin 2 → F) | f.has_degenerate_orbit P.rep}.encard ≤ B
+variable [NumberField F]
+def size : ℝ := logHeight (fun p : Fin 2 × Fin (δ + 1) =>
+  (f.form p.1).coeff (Finsupp.single (0 : Fin 2) (p.2 : ℕ) + Finsupp.single (1 : Fin 2) (δ - (p.2 : ℕ)))) + finrank ℚ F
+def filtered_module_data (g : homogeneous_form_data F δ) (M : GL (Fin 2) F) : Prop := ∀ x, g.lift (M.val.mulVec x) = M.val.mulVec (f.lift x)
+def gaussian_convexity_structure : Prop := f.has_degenerate_orbit ![0, 1] ∧ f.has_degenerate_orbit ![1, 1] ∧ f.has_degenerate_orbit ![1, 0]
+def minimal_size_among_equivariant : Prop := f.gaussian_convexity_structure ∧ ∀ g M, f.filtered_module_data g M → g.gaussian_convexity_structure → f.size ≤ g.size
+def sub_equiv_mapped_inductive : Prop := f.minimal_size_among_equivariant ∧ IntermediateField.adjoin ℚ {t : F | f.has_degenerate_orbit ![t, 1]} = ⊤
+end homogeneous_form_data
+
+def height_conjectures_and_cross_ratio : Prop := ∀ δ, 2 ≤ δ → ∀ d, ∃ B, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
+  ∀ f : homogeneous_form_data F δ, f.bounded_degenerate_points B
+def uniform_bounded_torsion_bound : Prop := ∀ δ, 2 ≤ δ → ∀ (F : Type) [Field F] [NumberField F], ∃ B, ∀ f : homogeneous_form_data F δ, f.bounded_degenerate_points B
+def bounded_torsion_points_on_elliptic_curve_cross_ratio_and_torsion_bounds_2 : Prop := ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F], ∃ B : ℕ,
+  ∀ (E : WeierstrassCurve F) [E.IsElliptic], {P : E.toAffine.Point | IsOfFinAddOrder P}.encard ≤ B
+def degree_bounded_torsion_points : Prop := ∀ d, ∃ B : ℕ, ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F], finrank ℚ F = d →
+  ∀ (E : WeierstrassCurve F) [E.IsElliptic], {P : E.toAffine.Point | IsOfFinAddOrder P}.encard ≤ B
+
+variable [NumberField F] {k : ℕ}
+def non_unit_prime_height_sum (x : Fin k → Fin 2 → F) : ℝ := ∑ᶠ (v : HeightOneSpectrum (𝓞 F))
+  (_ : ∃ q, v.valuation F (four_point_cross_ratio x q) ≠ 1), log (Ideal.absNorm v.asIdeal)
+def log_height_one_sum (x : Fin k → Fin 2 → F) : ℝ := ∑ q, logHeight₁ (four_point_cross_ratio x q)
+def weighted_homogeneous_height_conjectures_and_cross_ratio (G : MvPolynomial (Fin k × Fin 2) ℤ) (e : ℕ) : Prop :=
+  G ≠ 0 ∧ ∀ i, G.IsWeightedHomogeneous (fun p => if p.1 = i then 1 else 0) e
+
+def height_bound_conjecture_height_conjectures_and_cross_ratio_3 : Prop := ∀ k, 4 ≤ k → ∀ d, ∀ ε > (0 : ℝ), ∃ (G : MvPolynomial (Fin k × Fin 2) ℤ) (e : ℕ) (C : ℝ), weighted_homogeneous_height_conjectures_and_cross_ratio G e ∧
+  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ x : Fin k → Fin 2 → F, pairwise_independent x →
+    aeval (fun p => x p.1 p.2) G ≠ 0 →
+    logHeight (permuted_cross_product_inverse x) ≤ non_unit_prime_height_sum x + ε * log_height_one_sum x + log |(discr F : ℝ)| + C
+def height_upper_bound_scaled_discriminant : Prop := ∀ k, 4 ≤ k → ∀ d, ∀ ε > (0 : ℝ), ∃ (G : MvPolynomial (Fin k × Fin 2) ℤ) (e : ℕ) (C : ℝ), weighted_homogeneous_height_conjectures_and_cross_ratio G e ∧
+  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ x : Fin k → Fin 2 → F, pairwise_independent x →
+    aeval (fun p => x p.1 p.2) G ≠ 0 →
+    logHeight (permuted_cross_product_inverse x) ≤ non_unit_prime_height_sum x + ε * log_height_one_sum x + C * (1 + log |(discr F : ℝ)|)
+def height_bound_for_k_ge_13 : Prop := ∀ k, 13 ≤ k → ∃ C : ℝ, ∀ (F : Type) [Field F] [NumberField F] (x : Fin k → Fin 2 → F),
+  pairwise_independent x → log_height_one_sum x ≤ 3 * k * (k - 1) ^ 2 * (logHeight (permuted_cross_product_inverse x) - non_unit_prime_height_sum x) +
+    10 * k ^ 2 * non_unit_prime_height_sum x + C * finrank ℚ F
+def reduction_map_structure : Prop := (∀ δ, 2 ≤ δ → ∀ d, ∃ B, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
+  ∀ f : homogeneous_form_data F δ, f.sub_equiv_mapped_inductive → f.bounded_degenerate_points B) → height_conjectures_and_cross_ratio
+def extension_of_torsion_bound : Prop := ∀ (F : Type) [Field F] [NumberField F] (δ B : ℕ), 2 ≤ B →
+  (∀ f : homogeneous_form_data F δ, f.minimal_size_among_equivariant → f.bounded_degenerate_points B) → ∀ f : homogeneous_form_data F δ, f.bounded_degenerate_points B
+def height_bound_by_complexity : Prop := ∀ δ, 2 ≤ δ → ∃ C : ℝ, ∀ (F : Type) [Field F] [NumberField F] (f : homogeneous_form_data F δ) x,
+  f.has_degenerate_orbit x → logHeight x ≤ C * f.size
+def homogeneous_polynomials : Prop := ∀ d, ∃ C : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
+  ∀ (S : Set F) (J : ℝ), 1 ≤ J → (∀ t ∈ S, logHeight₁ t ≤ J) → IntermediateField.adjoin ℚ S = ⊤ → log |(discr F : ℝ)| ≤ C * J
+def number_field_bound : Prop := ∀ δ, 2 ≤ δ → ∃ C : ℝ, ∀ j : ℕ, 1 ≤ j → ∀ (F : Type) [Field F] [NumberField F] (f : homogeneous_form_data F δ)
+  (x : Fin (δ ^ j) → Fin 2 → F), pairwise_independent x → (∀ i, f.has_degenerate_orbit (x i)) → non_unit_prime_height_sum x ≤ C * δ ^ j * j * f.size
+def choice {δ : ℕ} (f : homogeneous_form_data F δ) (u : Fin k → Fin 2 → F) (s : Fin k → Bool) : Fin k → Fin 2 → F :=
+  fun i => if s i then f.lift (u i) else u i
+def ultraproduct_transfer_framework : Prop := ∀ δ, 2 ≤ δ → ∃ c > (0 : ℝ), ∀ k, 8 * δ ≤ k → ∀ (F : Type) [Field F] [NumberField F] (f : homogeneous_form_data F δ),
+  f.minimal_size_among_equivariant → (finrank ℚ F : ℝ) ≤ c * f.size → ∀ u : Fin k → Fin 2 → F, (∀ i, f.has_degenerate_orbit (u i)) →
+    (∀ s, pairwise_independent (choice f u s)) → ∃ s, c * k ^ 4 * f.size ≤ log_height_one_sum (choice f u s)
+def good_hypothesis : Prop := ∀ δ, 1 ≤ δ → ∀ k e, ∃ B, ∀ G : MvPolynomial (Fin k × Fin 2) ℤ, weighted_homogeneous_height_conjectures_and_cross_ratio G e →
+  ∀ (F : Type) [Field F] [NumberField F] (f : homogeneous_form_data F δ), ¬ f.bounded_degenerate_points B → ∃ u : Fin k → Fin 2 → F,
+    (∀ i, f.has_degenerate_orbit (u i)) ∧ ∀ s, pairwise_independent (choice f u s) ∧ aeval (fun p => choice f u s p.1 p.2) G ≠ 0
+def bounded_log_height_finite : Prop := ∀ (d : ℕ) (J : ℝ), ∃ B : ℕ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
+  {t : F | logHeight₁ t ≤ J}.encard ≤ B
+def field_structure_main_convergence : Prop := height_bound_conjecture_height_conjectures_and_cross_ratio_3 → height_bound_for_k_ge_13 → reduction_map_structure → height_bound_by_complexity → homogeneous_polynomials → number_field_bound → ultraproduct_transfer_framework → good_hypothesis →
+  bounded_log_height_finite → height_conjectures_and_cross_ratio
+def main_implication_chain_two_cross_ratio_and_torsion_bounds : Prop := height_upper_bound_scaled_discriminant → height_bound_for_k_ge_13 → extension_of_torsion_bound → height_bound_by_complexity → number_field_bound → ultraproduct_transfer_framework → good_hypothesis →
+  bounded_log_height_finite → uniform_bounded_torsion_bound
+def hypothesis_pair_implications : Prop := (diophantine_approximation_height_bounds.affine_slope_growth_bound_diophantine_approximation_height_bounds → height_bound_conjecture_height_conjectures_and_cross_ratio_3) ∧ (diophantine_approximation_height_bounds.uniform_linear_growth_bound → height_upper_bound_scaled_discriminant)
+def bounded_torsion_points_on_elliptic_curve_cross_ratio_and_torsion_bounds_3 : Prop := ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (B : ℕ),
+  (∀ f : homogeneous_form_data F 4, f.bounded_degenerate_points B) → ∀ (E : WeierstrassCurve F) [E.IsElliptic],
+    {P : E.toAffine.Point | IsOfFinAddOrder P}.encard ≤ (2 * B : ℕ)
+end bounded_height_framework.cross_ratio_and_torsion_bounds

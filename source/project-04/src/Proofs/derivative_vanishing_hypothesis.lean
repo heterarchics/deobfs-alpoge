@@ -1,0 +1,24 @@
+module
+public import Proofs.lattice_points_nonzero
+public import Proofs.weierstrass_p_derivatives_5
+public import Proofs.weierstrass_lattice_evaluation
+public import Proofs.coeff_sum_submultiplicative
+public import Proofs.polynomial_degree_bounds_2
+public import Proofs.matrix_vector_rename
+public import Proofs.galois_extension_valuation
+public import Proofs.recursive_weierstrass_eval
+public import Proofs.log_polynomial_growth_bound
+public import Proofs.poly_coefficient_period_pair
+public import Proofs.main_hypothesis_chain
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.main_result_and_hypothesis_chain
+
+open polynomial_coefficient_valuation_bounds in
+theorem main_hypothesis_chain_e_holds : main_hypothesis_chain_e :=
+  main_hypothesis_chain_e_from_ten_assumptions nonzero_lattice_points_holds nonzero_lattice_implies_derivative_expansion main_result_7
+    distance_structure_main_result opaque_main_implication_three is_polynomial_coefficient_valuation_bounds_3 galois_fixed_element_membership
+    composite_proposition_chain is_polynomial_coefficient_valuation_bounds_2 composite_prop_b_instance
+
+end valuation_height_bounds_4.main_result_and_hypothesis_chain

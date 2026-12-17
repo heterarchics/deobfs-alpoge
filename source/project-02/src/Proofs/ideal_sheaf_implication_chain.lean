@@ -1,0 +1,37 @@
+import Proofs.scheme_ideal_approximation
+
+open bounded_height_framework.V.extended_scheme_height_properties
+
+namespace bounded_height_framework.main_multivariable_approximation
+
+def ideal_generation_implies_sheaf_pullback_main_multivariable_approximation_2 : Prop := ideal_generation_property_main_multivariable_approximation → ideal_sheaf_pullback_property
+
+def scheme_covering_to_smooth_rings_implication : Prop := existence_of_scheme_covering_main_multivariable_approximation_3 → ideal_sheaf_pullback_property → smooth_rings_existence
+
+def spanning_to_transcendence_data_implication : Prop := matrix_shift_integrality → existence_of_structured_transcendence_data
+
+def irreducible_poly_to_bounded_lin_indep_implication : Prop := irreducible_polynomial_characterization → bounded_linear_independence_degree
+
+def symbolic_dynamics_to_bounded_ratio_implication : Prop := root_continuation_monodromy → bounded_ratio_of_polynomial_evaluations
+
+def density_to_linear_independence_implication_main_multivariable_approximation_2 : Prop := density_of_nonvanishing_homomorphisms_main_multivariable_approximation_3 → linear_independence_from_norm_bound
+
+def main_implication_chain_e : Prop := weight_bound_properties → root_continuation_monodromy → orderability_in_high_dim → derivation_compatibility_with_analytic_ratio_main_multivariable_approximation_3 → bounded_ratio_of_polynomial_evaluations →
+    nonvanishing_solution_existence
+
+def cone_nonvanishing_existence_from_ratio_bounds : Prop := bounded_ratio_of_polynomial_evaluations → product_eval_bound_on_cone → degree_bound_implication
+
+def linear_independence_from_norm_bound_implies_main_conjecture : Prop := linear_independence_from_norm_bound → dual_extension_main_theorem
+
+def main_implication_chain_b_main_multivariable_approximation : Prop := existence_of_structured_transcendence_data → structured_data_implies → bounded_linear_independence_degree → nonvanishing_solution_existence →
+    degree_bound_implication → dual_extension_main_theorem → log_growth_bound_on_cone → linear_independence_with_weighted_bound → cone_aeval_nonvanishing_implication
+
+def main_implication_chain_c_main_multivariable_approximation : Prop := nonempty_kahler_differential_scheme_theory_2 → smooth_rings_existence → cone_existence_for_smooth_main_multivariable_approximation_3 → pair_property_adjoin_ratios → log_derivative_and_kernel_bounds →
+    cone_aeval_nonvanishing_implication → ideal_membership_implication
+
+def five_hypothesis_ideal_implication_prop : Prop := nonempty_kahler_differential_scheme_theory_2 → smooth_rings_existence → cone_existence_for_smooth_main_multivariable_approximation_3 → pair_property_adjoin_ratios → main_prop_multivariable →
+    cone_aeval_nonvanishing_implication → homogeneous_nonvanishing_implies_witness
+
+def four_prop_implication_chain_main_multivariable_approximation : Prop := property_v_valuation_ring_extension → valuation_subring_from_radical_ideal → ideal_membership_implication → finiteness_of_projective_variety
+
+end bounded_height_framework.main_multivariable_approximation

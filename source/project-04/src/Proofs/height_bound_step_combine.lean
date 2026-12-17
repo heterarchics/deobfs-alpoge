@@ -1,0 +1,11 @@
+module
+public import Proofs.adjoin_eval_representation
+public import Proofs.valuation_ring_homomorphism_2
+
+@[expose] public section
+
+namespace bounded_height_framework.valuation_transcendence_main
+
+theorem borel_step : valuation_height_bounds_4.heights_valuations_kahler.field_lifting_and_implicit_function := specialization_implies_main specialization_extension_property_valuation_transcendence_main_3
+
+end bounded_height_framework.valuation_transcendence_main

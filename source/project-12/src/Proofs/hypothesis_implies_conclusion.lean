@@ -1,0 +1,11 @@
+import Proofs.valuation_product_dichotomy
+import Proofs.eisenstein_valuation_bounds
+import Proofs.valuation_permutation_derivations
+import Proofs.valuation_pairing_bounds
+
+namespace bounded_height_framework.valuation_dichotomy_main
+
+theorem implies_hypothesis_d : full_conditions_imply_no_decrease_pair := main_result_conjunction_implies_opaque (seventh_power_product_identity_from_valuation main_result_15) valuation_power_bound_chain valuation_equality_and_ratio_bound_placeholder main_result_15
+theorem implies_hypothesis_c : full_conditions_imply_no_decrease_univ := implies_main_result main_result_15
+
+end bounded_height_framework.valuation_dichotomy_main

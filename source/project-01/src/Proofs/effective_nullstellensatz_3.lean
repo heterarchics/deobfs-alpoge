@@ -1,0 +1,7 @@
+import Proofs.homogeneous_ideal_saturation_2
+
+namespace ideal_saturation_main_theorems.F
+
+theorem main_implication_12 : base_hypotheses_structure → homogeneous_ideal_has_degree_bound → bounded_degree_factorization_effective_nullstellensatz_implication_chain → witt_vector_valuation_filtration := ideal_map_homogeneous_saturation.primary_implication_chain_for_ideal_bounds
+
+end ideal_saturation_main_theorems.F

@@ -1,0 +1,25 @@
+module
+public import Proofs.elliptic_period_torsion
+public import Proofs.newform_cusp_height_bounds
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+def conjecture_a_valuation_height_bounds_5 : Prop :=
+  rational_multiple_bound → nonzero_leading_coeff_implies_newform_valuation_height_bounds_5_2 → conductor_divides_discriminant_bound_valuation_height_bounds_5_2 → mellin_lfunction_identity → lfunction_is_hasse →
+    period_bound_conjecture
+
+def conjecture_b_valuation_height_bounds_5 : Prop := main_hypothesis_conjunction_valuation_height_bounds_5 → torsion_injection_conjecture
+
+def conjecture_c_valuation_height_bounds_5 : Prop :=
+  iterated_derivative_bound_valuation_height_bounds_5_4 → vertical_strip_growth_bound → derivative_bound_via_growth_valuation_height_bounds_5_3 → height_power_bound_valuation_height_bounds_5 → height_lower_bound_c4_c6 → lattice_norm_lower_bound_by_height_valuation_height_bounds_5_2 →
+    nonzero_leading_coeff_implies_newform_valuation_height_bounds_5_2 → conductor_divides_discriminant_bound_valuation_height_bounds_5_2 → mellin_lfunction_identity → lfunction_is_hasse → local_root_bounds_and_continuity →
+      derivative_bound_conjecture_valuation_height_bounds_5_2
+
+def conjecture_d_valuation_height_bounds_5 : Prop := canonical_height_convergence → height_bound_implies_canonical_height_bound_valuation_height_bounds_5_2
+
+def conjecture_e_valuation_height_bounds_5_2 : Prop :=
+  abc_inequality_implies_abc_variant → abc_implies_hall_with_radical → bounded_sixth_power_divisor → hall_implies_curve_bound_valuation_height_bounds_5_2 → prop_large_power_bound
+
+end valuation_height_bounds_4

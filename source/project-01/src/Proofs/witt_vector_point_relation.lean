@@ -1,0 +1,56 @@
+import Proofs.torsion_permutation_conditions
+
+open Filter
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.full_conditions_bundle.main_theorems_and_valuation_conditions
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space entropy_decomposition_determinant.module_map_teichmuller bounded_height_framework_2.algebraic_number_theory_minkowski
+open entropy_decomposition_determinant.probabilistic_independence_bounds (alg_closure localization_at_prime_derivation_existence_localization transfer_structure_congruence single_finsupp_probabilistic_independence_bounds)
+
+def separation_at_zero_in_valued_lattice : Prop := ∀ (L : Type) [valued_complete_lattice L] (x y : step_function_structure_entropy_decomposition_determinant L), witt_congruence_pair x y 0 → x = y
+
+def distance_descent_step : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (x y : Ω.F) (k : ℕ) (c : ℝ),
+  k ≤ m + 1 → X.Over {N | condition_at_index 1 0 N} x → X.Over {N | condition_at_index 1 0 N} y →
+  witt_congruence_pair ((x ⊞₂ X.ζ (linear_form_shift (single_finsupp_probabilistic_independence_bounds 0) k)) ⊞₂ X.ζ (card_product_bound_T (single_finsupp_probabilistic_independence_bounds 0))) ((y ⊞₂ X.ζ (linear_form_shift (single_finsupp_probabilistic_independence_bounds 0) k)) ⊞₂ X.ζ (card_product_bound_T (single_finsupp_probabilistic_independence_bounds 0))) c → witt_congruence_pair x y c
+
+def over_closure_under_limit_witt_vector_advanced_properties_3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (𝒩 : Set (cost_structure p m)) (x : ℕ → Ω.F) (y : Ω.F),
+  (∀ D, X.Over 𝒩 (x D)) → cauchy_seq_witt_vector p x y → X.Over 𝒩 y
+
+def witt_vector_decomposition_witt_vector_advanced_properties : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (w : witt_vector_finsupp p), w 0 = 0 →
+  ∃ u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p), (∀ l ∈ u, l.1 0 = 0) ∧ (witt_vector_word_sum u).sub_module_monotone_structure (m + 1) w
+
+def componentwise_congruence_transitivity : Prop := p_adic_separation_and_convergence → witt_vector_decomposition_witt_vector_advanced_properties → ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (O : witt_vector_limit_structure X) (w w' : witt_vector_finsupp p),
+  w 0 = 0 → w' 0 = 0 → w.sub_module_monotone_structure (m + 1) w' → O.pt w = O.pt w'
+
+def point_satisfies_relation : Prop := p_adic_separation_and_convergence → ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (O : witt_vector_limit_structure X) (a : localization_at_prime_derivation_existence_localization p m) (j : ℕ),
+  a 0 = 0 → is_initial_value a → j ≤ m + 1 → torsion_point_condition O (witt_vector_of_poly a) j (X.ζ (linear_form_shift a j))
+
+def point_action_compatibility : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (O : witt_vector_limit_structure X) (g : transfer_structure_congruence p m) (v : witt_vector_finsupp p) (j : ℕ) (y : Ω.F),
+  v 0 = 0 → g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0 → sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0 → torsion_point_condition O v j y → torsion_point_condition O (witt_vector_group_action g v) j (X.a g • y)
+
+def teichmuller_update_preserves_relation : Prop := p_adic_separation_and_convergence → distance_descent_step → over_closure_under_limit_witt_vector_advanced_properties_3 → ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (O : witt_vector_limit_structure X) (a : ℕ) (t : (alg_closure p)ˣ)
+  (v : witt_vector_finsupp p) (j : ℕ) (y : Ω.F), a ≠ 0 → v 0 = 0 → j ≤ m + 1 → torsion_point_condition O v j y →
+  ∃ y', torsion_point_condition O (v.update a (WittVector.teichmuller p (t : alg_closure p) * v a)) j y' ∧
+    cauchy_seq_witt_vector p (fun D => units_to_order_iso ((X.coordinate_cell a).tor p D (inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 D t)) • y) y'
+
+def g_fixes_vanishing_shifts : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (g : transfer_structure_congruence p m) (i : ℕ) (a : localization_at_prime_derivation_existence_localization p m) (j : ℕ),
+  a 0 = 0 → a i = 0 → permutation_action_condition g i → X.a g • X.ζ (linear_form_shift a j) = X.ζ (linear_form_shift a j)
+
+def centralizer_commutation_witt_vector_advanced_properties_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (g s : transfer_structure_congruence p m) (i : ℕ), permutation_action_condition s i → g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0 →
+  g.1 (single_finsupp_probabilistic_independence_bounds i) = single_finsupp_probabilistic_independence_bounds i → sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0 → sigma_fst_is_type_fn g (hyp 1 i) = hyp 1 i → s * g = g * s
+
+def action_preserves_limit : Prop := p_adic_separation_and_convergence → ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : finite_strict_complete_distance.{0} (alg_closure p)) (κ : ℝ) (X : equivariant_zeta_structure m Ω κ) (s : transfer_structure_congruence p m) (i a : ℕ) (t : (alg_closure p)ˣ) (y y' : Ω.F),
+  permutation_action_condition s i → a ≠ 0 → a ≠ i → X.a s • y = y →
+  cauchy_seq_witt_vector p (fun D => units_to_order_iso ((X.coordinate_cell a).tor p D (inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 D t)) • y) y' → X.a s • y' = y'
+
+def witt_vector_closure_proposition : Prop := transvection_special_linear → matrix_extension_to_sl → ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (F : Finset ℕ)
+  (C : Set (witt_vector_finsupp p)),
+  (∀ a : localization_at_prime_derivation_existence_localization p m, is_initial_value a → (∀ f ∈ F, a f = 0) → witt_vector_of_poly a ∈ C) →
+  (∀ v v' : witt_vector_finsupp p, v ∈ C → (∀ f ∈ F, v f = 0) → (∀ f ∈ F, v' f = 0) → v.sub_module_monotone_structure (m + 1) v' → v' ∈ C) →
+  (∀ (g : transfer_structure_congruence p m) (v : witt_vector_finsupp p), v ∈ C → (∀ f ∈ F, v f = 0) →
+    (∀ f ∈ F, g.1 (single_finsupp_probabilistic_independence_bounds f) = single_finsupp_probabilistic_independence_bounds f ∧ sigma_fst_is_type_fn g (hyp 1 f) = hyp 1 f) → witt_vector_group_action g v ∈ C) →
+  (∀ (a : ℕ) (t : (alg_closure p)ˣ) (v : witt_vector_finsupp p), v ∈ C → (∀ f ∈ F, v f = 0) → a ∉ F →
+    v.update a (WittVector.teichmuller p (t : alg_closure p) * v a) ∈ C) →
+  ∀ v : witt_vector_finsupp p, v.witt_vector_is_unit_coeff → (∀ f ∈ F, v f = 0) → v ∈ C
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.full_conditions_bundle.main_theorems_and_valuation_conditions

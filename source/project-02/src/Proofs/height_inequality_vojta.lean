@@ -1,0 +1,29 @@
+import Proofs.scheme_height_bounds_2
+import Proofs.genus_discriminant_height_bounds
+import Proofs.adelic_volume_bounds
+import Proofs.frame_bound_constants
+import Proofs.genus_bound_inequality
+import Proofs.valuation_matrix_transcendence
+import Proofs.minimal_prime_valuation
+import Proofs.valuation_system_growth
+
+namespace bounded_height_framework.scheme_height_bounds
+
+open main_approximation_theorem boundary_divisor_structure
+
+theorem height_degree_inequality_holds : main_arithmetic_geometry_results.height_degree_inequality := main_arithmetic_geometry_results.main_result_main_arithmetic_geometry_results extended_scheme_structure_instance (reduced_basis_valuation.diophantine_approximation_bounds.done reduced_basis_valuation.fin_curry_equiv).2.2.1
+
+theorem main_height_inequality_holds : main_arithmetic_geometry_results.MainConclusion :=
+  have v := tensor_product_is_integral_domain_scheme_height_bounds.f_is_additive extended_scheme_structure_instance
+  have t := Loc.iterate_satisfies_property extended_scheme_structure_instance (main_theorems_and_valuation_conditions.done extended_scheme_structure_instance) v
+  main_arithmetic_geometry_results.normalized_aeval extended_scheme_structure_instance (reduced_basis_valuation.diophantine_approximation_bounds.done reduced_basis_valuation.fin_curry_equiv).2.2.1 v main_hypotheses_bundle from_scheme_height_bounds_2 from_scheme_height_bounds_3 (Loc.done t).2.1
+    height_degree_inequality_holds (main_arithmetic_geometry_results.witt_cross_product extended_scheme_structure_instance.def_X) (main_arithmetic_geometry_results.index t)
+
+theorem condition_level_nine_implies_genus_bound (k : Scheme.scheme_data_bundle) (w : smooth_proper_integral_curve.base_change_compatibility_condition) (p : ∀ g, 2 ≤ g → smooth_proper_integral_curve.uniform_height_bound_conjecture_field_extension_valuation g)
+    (s : full_equivalence_data.formally_smooth_derivation_equiv) : genus_bound_with_ratios ∧ genus_bound_linear :=
+  have g := opaque_instance_construction k w
+  main_arithmetic_geometry_results.conjunction_of_two_props_scheme_height_bounds g.place (diophantine_approximation_main_3.scalar_tower_finrank g.scheme_data_property g.trans_derivation g.is_galois_extension_galois_ring_of_integers g.frame_span_basis g.frame_height_bound_3 g.sub_fin_succ)
+    (diophantine_approximation_main_3.multi_implication_chain_to_slice_extension_bound g.scheme_data_property g.place) (implies_valuation_ring_axioms_2 k w) p main_height_inequality_holds (main_arithmetic_geometry_results.constant_coefficient g) (main_arithmetic_geometry_results.minimal_prime_valuation_bound_consequence k g.def_X s)
+    (main_arithmetic_geometry_results.main_result g from_scheme_height_bounds_3)
+
+end bounded_height_framework.scheme_height_bounds

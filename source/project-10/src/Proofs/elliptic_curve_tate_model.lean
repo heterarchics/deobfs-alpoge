@@ -1,0 +1,183 @@
+module
+public import Proofs.lattice_point_counting
+public import Proofs.weierstrass_counting
+public import Proofs.coprime_periodic_sum
+public import Proofs.local_density_bound
+public import Proofs.weierstrass_curve_bijection
+public import Proofs.finite_set_discriminant_lift
+public import Proofs.multiplicative_function_norm
+public import Proofs.coprime_multiplicative_sign
+public import Proofs.weighted_series_summability
+public import Proofs.weierstrass_discriminant_dvd
+public import Proofs.level_lowering_main
+public import Proofs.weierstrass_conductor_prime
+public import Proofs.weierstrass_variable_change
+public import Proofs.cubic_discriminant_root
+public import Proofs.weierstrass_discriminant_p_adic
+public import Proofs.singular_curve_reduction
+public import Proofs.minimal_model_divisibility
+public import Proofs.weierstrass_reducible_mod_p
+public import Proofs.factorization_prod_multiplicative
+public import Proofs.primitive_recursive_power
+public import Proofs.cubic_counting_bound
+public import Proofs.p_adic_disc_valuation
+public import Proofs.elliptic_curve_counting
+public import Proofs.congruence_weierstrass_modular_arithmetic
+public import Proofs.local_factor_product_bound
+public import Proofs.weierstrass_p_adic_model
+public import Proofs.counting_function_exponent_simplify
+public import Proofs.singular_fiber_local_density
+public import Proofs.integral_model_conductor
+public import Proofs.periodic_sum_factorization
+public import Proofs.divisor_sum_approximation
+public import Proofs.quadratic_congruence_root
+public import Proofs.discriminant_scaling
+public import Proofs.singular_curve_reduction_2
+public import Proofs.arithmetic_progression_counting
+public import Proofs.cubic_root_volume_bounds
+public import Proofs.weierstrass_curve_invariants
+public import Proofs.integer_unit_injectivity
+public import Proofs.local_weight_bounds
+public import Proofs.local_factor_weierstrass
+public import Proofs.prime_pow_adic_congruence
+public import Proofs.discriminant_divisor_bound
+public import Proofs.modular_sum_approximation
+public import Proofs.lattice_counting_conjecture
+public import Proofs.prime_power_divisibility
+public import Proofs.shifted_density_formula
+public import Proofs.p_adic_divisibility_bounds
+public import Proofs.weierstrass_p_adic_valuation
+public import Proofs.weierstrass_counting_bounds
+public import Proofs.elliptic_curve_discriminant_2
+public import Proofs.weierstrass_disc_scaling_invariance
+public import Proofs.prime_factor_decomposition
+public import Proofs.p_adic_divisibility_3
+public import Proofs.weierstrass_p_adic_norm
+public import Proofs.avg_function_prime_power
+public import Proofs.p_adic_valuation_divisibility
+public import Proofs.counting_function_geometric_bound
+public import Proofs.power_identity_error_bounds
+public import Proofs.exact_pow_dvd_lemmas
+public import Proofs.elliptic_curve_conductor
+public import Proofs.tate_parameter_conductor
+public import Proofs.padic_discriminant_congruence
+public import Proofs.tate_parameter_preserved
+public import Proofs.weierstrass_model_existence
+public import Proofs.weierstrass_discriminant_valuation
+public import Proofs.valuation_divisibility_transfer
+public import Proofs.cardinality_counting_bound
+public import Proofs.prime_power_local_factors
+public import Proofs.residue_sum_exponential_bound
+public import Proofs.local_density_small_primes
+public import Proofs.prime_power_divisibility_density
+public import Proofs.counting_power_bounds
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.weierstrass_curve_modular_arithmetic
+
+open diophantine_approximation_height_bounds valuation_height_bounds_4.abc_discriminant_gcd
+
+theorem existence_of_special_form_result : existence_of_special_form :=
+  weierstrass_model_existence_from_implication_chain singular_curve_reduction_step1_applied singular_curve_reduction_step2_holds
+    (main_singular_curve_full_reduction_result quadratic_congruence_root_exists_holds cubic_congruence_root_exists_holds)
+    (valuation_induction_implication_weierstrass_curve_modular_arithmetic_2 quadratic_congruence_root_exists_holds) valuation_bound_main_theorem
+
+theorem existence_integral_model_and_kappa_result : existence_of_integral_model_and_kappa := main_special_form_implies_conductor existence_of_special_form_result
+
+theorem unique_tate_parameter_result : unique_tate_parameter :=
+  main_implication_chain_two_proof main_divisibility_transfer_a6_b8_b6 divisibility_transfer_type_II_weierstrass_curve_modular_arithmetic_2 main_theorem_instance_weierstrass_curve_modular_arithmetic_2
+    invariant_transfer_isomorphic_weierstrass_curve_modular_arithmetic_2
+
+theorem uniqueness_integral_model_and_kappa_result : uniqueness_of_integral_model_and_kappa := main_result_54 unique_tate_parameter_result
+
+theorem cusp_count_formula_result : cusp_count_formula :=
+  conductor_and_bound_implies_result_holds uniqueness_integral_model_and_kappa_result (valuation_bound_implication_result valuation_bound_main_theorem)
+
+theorem stable_mod_p_for_p_2_3_result : stable_mod_p_for_p_2_3 local_conductor_of_pair :=
+  main_implication_chain_3_holds_weierstrass_curve_modular_arithmetic approximate_model_existence_weierstrass_curve_modular_arithmetic_2 tate_parameter_preservation
+    valuation_bound_main_theorem
+
+theorem conductor_equals_discriminant_theorem : conductor_equals_discriminant_proposition :=
+  conductor_implication_chain_holds existence_integral_model_and_kappa_result
+    (main_theorem_11 weierstrass_valuation_equals_kappa_plus_one p_adic_valuation_equals_n_plus_six valuation_bound_main_theorem)
+
+theorem valuation_identity_for_diophantine_pair_theorem : valuation_identity_for_diophantine_pair :=
+  conductor_implies_main_result conductor_equals_discriminant_theorem
+
+theorem bijection_on_sets_theorem : bijection_integer_pairs_to_bounded_conductor_curves :=
+  main_bijection_implication_holds elliptic_curve_surjectivity injectivity_of_integer_pair_map_weierstrass_curve_modular_arithmetic_2
+    main_result_invariant_under_variable_change valuation_identity_for_diophantine_pair_theorem
+
+theorem modular_congruence_property_theorem : modular_congruence_property := p_adic_implies_modular_main_theorem main_result_p_adic_congruence_property
+
+theorem multiplicative_function_properties_theorem : multiplicative_function_properties :=
+  multiplicative_function_property_main multiplicative_sum_product_main modular_congruence_property_theorem main_result_coefficient_bounded_property
+
+theorem large_prime_sum_bound_theorem : prop_large_prime_sum_bound :=
+  main_theorem_15
+    (conjecture_holds recurrence_relation_property_holds (local_density_from_periodicity_weierstrass_curve_modular_arithmetic_3 periodic_sum_factorization_main_theorem)
+      local_density_trivial_bound_proof
+      (main_result_shifted_density_implication periodic_sum_factorization_main_theorem (local_density_from_periodicity_weierstrass_curve_modular_arithmetic_3 periodic_sum_factorization_main_theorem)))
+    main_theorem_instance_weierstrass_curve_modular_arithmetic_3
+
+theorem small_prime_value_property_theorem : small_prime_value_property := main_result_59 main_result_16
+
+theorem small_prime_sum_bound_theorem : prop_small_prime_sum_bound := prop_implication_c_holds small_prime_value_property_theorem
+
+theorem euler_product_approximation_holds : prop_euler_product_approximation :=
+  main_theorem_4 multiplicative_function_properties_theorem
+    (main_result_partial_sum_bound multiplicative_function_properties_theorem divisor_sum_equals_euler_product large_prime_sum_bound_theorem
+      small_prime_sum_bound_theorem)
+    large_prime_sum_bound_theorem small_prime_sum_bound_theorem
+
+theorem multipliable_positive_constant_property_holds : multipliable_positive_constant_property :=
+  prop_implication_f_holds euler_product_approximation_holds main_theorem_instance_weierstrass_curve_modular_arithmetic_3 small_prime_sum_bound_theorem
+    volume_asymptotic_formula_holds
+
+theorem lattice_point_existence_holds : lattice_point_existence_valuation_height_bounds_5 :=
+  lift_preserves_finite_cardinality_bound_weierstrass_curve_modular_arithmetic
+    (main_implication_chain_main counting_conjecture_holds main_theorem_weight_function_shape main_result_exponential_sum_bound
+      sum_approximates_volume_main volume_asymptotic_formula_holds tail_volume_bound_abc_discriminant_gcd_2 integer_discriminant_set_finiteness)
+    volume_asymptotic_formula_holds
+
+theorem cardinality_asymptotic_formula_from_card_bounds (C₁ C₂ : ℕ → ℕ) (h₁ : cardinality_bound_with_z_parameter C₁)
+    (h₂ : cardinality_bound_nonzero_norm_exponent C₂) : cardinality_asymptotic_formula C₁ C₂ :=
+  coefficient_comparison h₁ h₂ (main_theorem_prime_power_implies_lattice_point_bound prime_power_of_two_subexponential_abc_discriminant_gcd_2) prime_power_of_two_subexponential_abc_discriminant_gcd_2
+    integer_discriminant_set_finiteness discriminant_factorization_main_theorem
+    (divisor_sum_approximation_chain
+      (factorization_and_divisor_sum_imply_divisor_identity discriminant_factorization_main_theorem divisor_sum_equals_euler_product)
+      (main_factorization_implies_divisor_bound discriminant_factorization_main_theorem divisor_sum_equals_euler_product)
+      main_result_coefficient_bounded_property)
+    (main_result_modular_sum_formula lattice_point_existence_holds modular_congruence_property_theorem main_result_coefficient_bounded_property)
+    (main_result_46 discriminant_scaling_decomposition_main_theorem
+      (hypothesis_implies_scaled_bound_weierstrass_curve_modular_arithmetic_3 discriminant_factorization_main_theorem) discriminant_factorization_main_theorem)
+    counting_bound_from_factorization decomposition_implies_restricted_bound_holds decomposition_implies_prime_bound_holds cardinality_formula_under_restricted_counting_bound
+
+theorem main_counting_theorem_statement_holds : main_counting_theorem_statement :=
+  conditional_counting_theorem card_bound_from_kc_conditions nonzero_bound_from_kc_conditions
+    cardinality_asymptotic_formula_from_card_bounds (main_theorem_prime_power_implies_lattice_point_bound prime_power_of_two_subexponential_abc_discriminant_gcd_2) volume_asymptotic_formula_holds
+    euler_product_approximation_holds main_theorem_cubic_counting_under_hypothesis prop_implication_g_weierstrass_curve_modular_arithmetic_3
+
+theorem effective_error_bound_from_sequences_holds : effective_error_bound_from_sequences :=
+  derive_weierstrass_curve_modular_arithmetic_2 main_counting_theorem_statement_holds
+    stable_mod_p_for_p_2_3_result bijection_on_sets_theorem
+
+theorem epsilon_error_bound_holds : implies_epsilon_error_bound :=
+  epsilon_error_bound_derivation effective_error_bound_from_sequences_holds
+
+theorem asymptotic_equivalence_holds : implies_asymptotic_equivalence :=
+  derive_weierstrass_curve_modular_arithmetic_3 epsilon_error_bound_holds multipliable_positive_constant_property_holds
+    stable_mod_p_for_p_2_3_result level_lowering_main
+
+theorem computability_of_constructed_sequence_holds : computability_of_constructed_sequence :=
+  opaque_prop_implication_i_holds computability_of_derived_sequences_abc_discriminant_gcd_3
+
+theorem counting_error_bound_from_counting_bound (hA : effective_abc_conjecture)
+    (hC : ∃ C : ℕ → ℕ, Computable C ∧ counting_bound_C C) :
+    ∃ D : ℕ → ℕ, Computable D ∧ counting_error_bound_with_exponent_sequence D := by
+  obtain ⟨K, hK, hK'⟩ := hA
+  obtain ⟨C, hC, hC'⟩ := hC
+  exact ⟨_, computability_of_constructed_sequence_holds K C hK hC, effective_error_bound_from_sequences_holds K C hK' hC'⟩
+
+end valuation_height_bounds_4.weierstrass_curve_modular_arithmetic

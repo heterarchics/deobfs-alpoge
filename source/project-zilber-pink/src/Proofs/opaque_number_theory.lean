@@ -1,0 +1,13 @@
+import Proofs.global_root_family_main
+import Proofs.automorphic_basis_extension
+import Proofs.combinatorial_approximation_transfer_2
+import Proofs.polynomial_degree_tower
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.transcendence_axioms_and_spanning_families.holds_free_lattice_evaluation
+open field_axiom_consequences
+theorem prop_corollary (o : axiom_bundle) (F : ℕ → ℕ) (ok : sufficient_hypotheses_structure F) (al : irreducible_triple_structure.transfer_from_height_to_finiteness F) (lv : iterative_sequence_structure) : prop_fast_growing_bounds_algebraic := main_result_under_full_axiom_chain o (triple_lift.iterate_R_ge_two (substructure_chart_polynomial_property_holds o))
+  (orbit_covering_iteration.product_in_dot_level_set (component_filtration_decomposition_holds o) (algebra_closure_property_from_structure o) (implies_axiom_bundle_field_properties_4 o))
+  (orbit_covering_iteration.main_result_23 (component_filtration_decomposition_holds o) (global_root_family_existence_instance o) (domain_regularization_property_holds o) pair_factorization_definitions.conjugation_graded_scaling.sym pair_factorization_definitions.iterate_growth_properties.shift_deriv pair_factorization_definitions.evaluation_ideal_algebraicity.schwarz_lemma_for_polynomials)
+  (sl2_triple_quadratic_forms.fin (implies_axiom_bundle_field_properties_4 o) (subobject_property_three_instance o) (automorphic_function_algebra_from_structure o) (object_implies_property_b2 o) (galois_stability_and_bound_framework.subgroup_finiteness_property_base o) (height_submodule_existence_from_axioms o)) F ok al lv
+end fast_growing_bounds_algebraic.transcendence_axioms_and_spanning_families.holds_free_lattice_evaluation

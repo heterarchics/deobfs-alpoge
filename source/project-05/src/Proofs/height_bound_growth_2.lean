@@ -1,0 +1,51 @@
+import Proofs.jacobian_height_bounds_2
+import Proofs.dual_matrix_existence
+import Proofs.support_linear_indep
+import Proofs.jacobian_determinant_valuation
+import Proofs.pderiv_coefficient_bounds
+import Proofs.height_rename_invariance
+import Proofs.dual_basis_linear_independence
+import Proofs.submatrix_determinant_injectivity
+import Proofs.monomial_degree_bounds
+import Proofs.jacobian_valuation_implication
+import Proofs.height_bound_restatement
+import Proofs.auxiliary_height_inequality
+import Proofs.iterated_square_ideal
+import Proofs.ideal_membership_height
+import Proofs.eval_height_bound_implication
+import Proofs.field_discriminant_lift_bounds
+import Proofs.computable_arithmetic
+import Proofs.system_transfer_bound
+import Proofs.height_scaling_invariance
+import Proofs.place_decomposition_height
+import Proofs.height_bound_growth_prop
+import Proofs.height_bound_chain_2
+import Proofs.computable_approximation
+
+noncomputable section
+namespace bounded_height_framework.derivation_interpolation_data
+open V V.height_bound_system
+
+theorem multinomial_color_sum : equal_sums_powers_main := fun zero_and_unit_vectors 𝒟 e B C h =>
+  final_height_inequality_derivation auxiliary_height_inequality_main (evaluation_to_three_variable_implication_height_bound_growth_functions_3 (ideal_membership_implies_height_bound homogeneous_ideal_membership_main)) zero_and_unit_vectors 𝒟 e B C
+    (main_theorem_restatement dual_exists_main dual_support_property_result main_result_134 derivative_nonvanishing_step_instance relative_height_bound_height_bound_growth_functions alias_of_main_theorem_5
+      (combined_implication_chain_height_bound_growth_functions_3 submatrix_injective_pair_alias multivariate_polynomial_jacobian_nonvanishing_result) zero_and_unit_vectors 𝒟 e B C h)
+
+theorem main_existence_statement_holds_height_bound_growth_functions : main_existence_statement_height_bound_growth_functions :=
+  main_existence_from_hypotheses_height_bound_growth_functions main_result_58 namespace_height_bound_growth_functions place_decomposition_height_bound_height_bound_growth_functions_3 opaque_proposition_holds_height_bound_growth_functions main_height_bound_chain_holds
+    (implies_approximation_proved maximal_irreducible_components exit) main_result_11 vanishing_on_nonbranch_image
+
+theorem uniformly_bounded_finite_collection (h : height_upper_bound_property_diophantine_approximation_framework_2 Set.univ fun C L => C * (1 + L)) : bounded_height_for_all_epsilon :=
+  univ_case_consequence multinomial_color_sum main_existence_statement_holds_height_bound_growth_functions h
+
+theorem invariant_2 (h : ∀ d, height_upper_bound_property_diophantine_approximation_framework_2 {d} fun C L => L + C) : adelic_transcendence_setup :=
+  singleton_case_consequence multinomial_color_sum main_existence_statement_holds_height_bound_growth_functions h
+
+theorem computable_height_bound_from_computable_pair (h : elimination_height_bounds.exists_computable_pair_relation_with_computability) : reduction_axioms :=
+  composite_consequence multinomial_color_sum unconditional_height_bound_height_bound_growth_functions_3 namespace_holds_height_bound_growth_functions h
+
+theorem height_bound_with_linear_discriminant_height_bound_growth_functions {e B : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h : main_height_bound_statement_height_bound_growth_functions_2 True Set.univ e (fun n _ => B n) C) :
+    algebraic_number_theory_minkowski :=
+  univ_witness_consequence multinomial_color_sum h
+
+end bounded_height_framework.derivation_interpolation_data

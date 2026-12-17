@@ -1,0 +1,147 @@
+module
+public import Proofs.equidistribution_box_approximation
+import Proofs.sieve_approximation
+import Proofs.local_approx_distance
+import Proofs.sieve_projection_bounds
+public import Proofs.schanuel_growth_parameters
+public import Proofs.approximation_distance_bound_2
+public import Proofs.sieve_approximation_shift
+public import Proofs.smoothed_eval_bounds
+public import Proofs.inductive_density_approximation
+
+@[expose] public section
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+variable [bounded_height_framework.schanuel_constants_2.OpSubgroupStructure]
+open normed_smul_metric_space sieve_projection_bounds
+private theorem ex_succ_decomposition {n j : ℕ} (hj : j < n) : ex n j = ex n (j + 1) + 1 + 1 := by unfold ex; omega
+private theorem ex_positive (n j : ℕ) : ex n j = (ex n j - 1) + 1 := by unfold ex; omega
+private theorem ex_plus_one_le_2n_plus_51 (n j : ℕ) : ex n j + 1 ≤ 2 * n + 51 := by unfold ex; omega
+private theorem le_succ_probabilistic_independence_bounds (s : Sc) (n C₀ k : ℕ) : s.lift_to_extended_index n C₀ ≤ s.weight_function_sieve_bilinear_intersection_axioms n C₀ (k + 1) :=
+  (Nat.le_self_pow k.succ_ne_zero _).trans (Nat.le_add_right _ _)
+private theorem sqrt_lambda_identity {s : Sc} {n C₀ p : ℕ} (h : bounded_height_framework.schanuel_constants_2.automorphic_data_axioms s n C₀ p) (a : ℕ) :
+    √(s.lam ^ 2 / (bounded_height_framework.schanuel_constants_2.t_pow_r_eq s) (2 * a)) = (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam := by
+  have ht : 0 < (bounded_height_framework.schanuel_constants_2.trace_norm_weight s) := by linarith [h.t_lower_bound]
+  have := h.lam_pos_parameter_bounds_inequalities
+  rw [(h.rho_ge_one _).2, Real.sqrt_eq_iff_mul_self_eq (by positivity) (by unfold bounded_height_framework.schanuel_constants_2.scaled_lambda; positivity), bounded_height_framework.schanuel_constants_2.scaled_lambda, inv_pow]
+  field_simp
+  ring
+variable (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
+include h₀
+theorem _root_.bounded_height_framework.schanuel_constants_2.inductive_step_density
+    [bounded_height_framework.schanuel_constants_2.shift_le_out (n : ℝ)] [bounded_height_framework.schanuel_constants_2.shift_le_out (C₀ : ℝ)] : ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ (p : product_dimension_structure C₀ s.J) (W : alg_closure_zmod_p_probabilistic_independence_bounds p.1) [W.IsDense] (T : flat_sequence W n s.lam (bounded_height_framework.schanuel_constants_2.inv_sq s))
+    (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (saturation_set → ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1))) → W.M.F), approx_condition_A T j δ yo →
+    equivariant_projection T s j δ (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j)) yo → two_condition_approximation_structure T j (10 * δ + 1) (2 * s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1)) yo := by
+  filter_upwards [bounded_height_framework.schanuel_constants_2.eventual_polynomial_bound n h₀,
+    bounded_height_framework.schanuel_constants_2.eventually_X_satisfies_property n (by omega : 1 ≤ C₀)] with s num nilpotent_vector_in_span p W _ T j hj δ yo hS hP
+  have h := num p
+  have hq := h.log_card_zmod_le_J (ex_plus_one_le_2n_plus_51 n j)
+  have invariant_submodule_complement := fun (Y : saturation_set → ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j))) hY =>
+    (nilpotent_vector_in_span _ Y (by rw [ex_positive n j]; exact le_succ_probabilistic_independence_bounds s n C₀ _) hY).2 p
+  have hδ : 0 ≤ δ := by
+    obtain ⟨E, sub_zero_one, -⟩ := integer_module_rank_bound (ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1))) (Z := fun _ => ()) ⟨∅, fun _ _ _ => rfl⟩
+    obtain ⟨E', h_indep_surj, h_surj_6⟩ := integer_module_rank_bound (ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1))) sub_zero_one.1
+    exact dist_nonneg.trans (hS.up E' E (lin_indep_pair_nonzero h_indep_surj sub_zero_one h_surj_6))
+  refine ⟨fun X V hX hi hV => (bounded_height_framework.schanuel_constants_2.divisibility_approximation_bound_sieve_projection_bounds_3 h hj hq hS hP invariant_submodule_complement ?_ hX hi hV).trans (by linarith),
+    fun X E hu => (bounded_height_framework.schanuel_constants_2.negation_shift_approximation h hj hq hS hP invariant_submodule_complement ?_ hu).trans (by linarith)⟩
+  · exact h.approx_le_div (by exact_mod_cast NeZero.pos _) (by rw [ex_succ_decomposition hj]; exact h.ratio _)
+  · rw [ex_positive n j]
+    exact_mod_cast h.ratio_upper_bound_by_inverse_fifth _
+theorem _root_.bounded_height_framework.schanuel_constants_2.existence_of_approximation_params (a' : ℕ)
+    [bounded_height_framework.schanuel_constants_2.shift_le_out (n : ℝ)] [bounded_height_framework.schanuel_constants_2.shift_le_out (C₀ : ℝ)] (h_growth_bound_2 : 6 * a' + 9 ≤ bounded_height_framework.schanuel_constants_2.OpSubgroupStructure.al) : ∃ r a : ℕ, r = 2 * a' + 2 ∧ a = 6 * a' + 8 ∧ (∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ (p : product_dimension_structure C₀ s.J) (W : alg_closure_zmod_p_probabilistic_independence_bounds p.1) [W.IsDense]
+    (T : flat_sequence W n s.lam (bounded_height_framework.schanuel_constants_2.inv_sq s)) (j : ℕ), j < n → ∀ (yo : (saturation_set → ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1))) → W.M.F)
+    (X : saturation_set → ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1))) (X' : saturation_set → ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1))),
+    approx_condition_A T j ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam) yo → two_condition_approximation_structure T j ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam) (2 * s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1)) yo →
+    proper_analytic_action_data (pair_height_add X X') →
+    let v := preserves_truncation X' ((bounded_height_framework.schanuel_constants_2.t_pow_r_eq s) r • yo X ⊞₂ s.lam_eq • gamma_condition W (coprimality_of_Z_up X (inv_apply_2 X')))
+    p_adic_norm_formula (proj_onto_set v) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam →
+    ∃ yh, approx_condition_D T j ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a' * s.lam) yh ∧ ∀ E, zmod_equidistribution_main s E (inv_apply_2 X') → dist v (yh E) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a' * s.lam) := by
+  refine ⟨2 * (a' + 1), 2 * (a' + 1) + (2 * (2 * (a' + 1)) + 1) + 1, by omega, by omega, ?_⟩
+  set r := 2 * (a' + 1) with hr
+  filter_upwards [bounded_height_framework.schanuel_constants_2.eventual_polynomial_bound n h₀,
+    bounded_height_framework.schanuel_constants_2.eventually_X_satisfies_property n (by omega : 1 ≤ C₀),
+    bounded_height_framework.schanuel_constants_2.times_lam_ge_one (r + (2 * r + 1) + 1) (bounded_height_framework.schanuel_constants_2.tower_10_pow_100 (by intro _ _; omega)),
+    bounded_height_framework.schanuel_constants_2.g_and_w_positive_antitone,
+    bounded_height_framework.schanuel_constants_2.eventually_t_power_bound 10 r (a' + 1) (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num)),
+    bounded_height_framework.schanuel_constants_2.eventually_t_power_bound 30 (2 * r + 1) r (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num)),
+    bounded_height_framework.schanuel_constants_2.eventually_t_power_bound 5 0 a' (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num))]
+    with s num nilpotent_vector_in_span one ⟨pos, anti, _⟩ lin product_upper_set last p W _ T j hj yo X X' hS hP hu v boolean_component_weight
+  clear h_growth_bound_2
+  have h := num p
+  have hl := h.lam_pos_parameter_bounds_inequalities
+  have ht : 0 < (bounded_height_framework.schanuel_constants_2.trace_norm_weight s) := by linarith [h.t_lower_bound]
+  obtain ⟨E₀, h_action_data, h_prob_neq_bound⟩ := (nilpotent_vector_in_span _ X' (le_succ_probabilistic_independence_bounds s n C₀ _) (indep_pair_iff_probabilistic_independence_bounds_3.1 hu).2.1).2 p
+  obtain ⟨ρ₁, ρ₂⟩ := h.rho_ge_one r
+  have e₁ : 10 * ((bounded_height_framework.schanuel_constants_2.t_pow_r_eq s) r * ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) (r + (2 * r + 1) + 1) * s.lam)) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) (a' + 1) * s.lam := by
+    have := anti (show a' + 1 + r + 1 ≤ r + (2 * r + 1) + 1 by omega)
+    calc _ = 10 * (bounded_height_framework.schanuel_constants_2.trace_norm_weight s) ^ r * (bounded_height_framework.schanuel_constants_2.scaled_lambda s) (r + (2 * r + 1) + 1) * s.lam := by rw [ρ₂]; ring
+      _ ≤ 10 * (bounded_height_framework.schanuel_constants_2.trace_norm_weight s) ^ r * (bounded_height_framework.schanuel_constants_2.scaled_lambda s) (a' + 1 + r + 1) * s.lam := by gcongr
+      _ ≤ _ := by gcongr
+  have e₂ : √(2 * (3 * (bounded_height_framework.schanuel_constants_2.t_pow_r_eq s) r * s.lam * (bounded_height_framework.schanuel_constants_2.trace_norm_weight s)) * (5 * ((bounded_height_framework.schanuel_constants_2.t_pow_r_eq s) r * ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) (r + (2 * r + 1) + 1) * s.lam)))) ≤
+      (bounded_height_framework.schanuel_constants_2.scaled_lambda s) (a' + 1) * s.lam := by
+    refine Real.sqrt_le_iff.2 ⟨(mul_pos (pos _) hl).le, ?_⟩
+    calc _ = 30 * (bounded_height_framework.schanuel_constants_2.trace_norm_weight s) ^ (2 * r + 1) * (bounded_height_framework.schanuel_constants_2.scaled_lambda s) (r + (2 * r + 1) + 1) * s.lam ^ 2 := by rw [ρ₂]; ring
+      _ ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) r * s.lam ^ 2 := by gcongr
+      _ = _ := by rw [hr, bounded_height_framework.schanuel_constants_2.scaled_lambda, bounded_height_framework.schanuel_constants_2.scaled_lambda]; ring
+  obtain ⟨yh, hM, hd⟩ := bounded_height_framework.schanuel_constants_2.approximation_existence_sieve_projection_bounds_2 h hj (h.log_card_zmod_le_J (ex_plus_one_le_2n_plus_51 n j)) (h.ratio_upper_bound_by_inverse_fifth _) (h.lower_bound_by_scaled_power _) ρ₁ one e₁ e₂
+    (sqrt_lambda_identity h (a' + 1)).le hS hP hu h_action_data h_prob_neq_bound boolean_component_weight
+  have fin : 5 * ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) (a' + 1) * s.lam) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a' * s.lam := by
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (by simpa using last) hl.le
+  exact ⟨yh, hM.mono fin, fun E hE => (hd E hE).trans fin⟩
+theorem _root_.bounded_height_framework.schanuel_constants_2.distance_bound_via_E0 (a' : ℕ)
+    [bounded_height_framework.schanuel_constants_2.shift_le_out (n : ℝ)] [bounded_height_framework.schanuel_constants_2.shift_le_out (C₀ : ℝ)] (h_growth_bound_2 : 2 * a' + 3 ≤ bounded_height_framework.schanuel_constants_2.OpSubgroupStructure.al) : ∃ r : ℕ, r = 2 * a' + 2 ∧ (∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ (p : product_dimension_structure C₀ s.J) (W : alg_closure_zmod_p_probabilistic_independence_bounds p.1) [W.IsDense]
+    (T : flat_sequence W n s.lam (bounded_height_framework.schanuel_constants_2.inv_sq s)) (j : ℕ), j < n → ∀ (X' : saturation_set → ZMod (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1))) (V : saturation_set → ℤ),
+    proper_analytic_action_data X' → Indep X' V → parameter_size_constraints_complexity_degree_bounds s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1))) →
+    ∃ E₀, zmod_equidistribution_main s E₀ (inv_apply_2 X') ∧ ∀ E, zmod_equidistribution_main s E V →
+      dist (preserves_truncation V ((bounded_height_framework.schanuel_constants_2.t_pow_r_eq s) r • T.q j E₀ ⊞₂ s.lam_eq • gamma_condition W (coprimality_of_Z_up X' V))) (s.lam_eq • T.G (j + 1) E) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a' * s.lam) := by
+  refine ⟨2 * (a' + 1), by omega, ?_⟩
+  filter_upwards [bounded_height_framework.schanuel_constants_2.eventual_polynomial_bound n h₀,
+    bounded_height_framework.schanuel_constants_2.eventually_X_satisfies_property n (by omega : 1 ≤ C₀),
+    bounded_height_framework.schanuel_constants_2.times_lam_ge_one (a' + 1) (bounded_height_framework.schanuel_constants_2.tower_10_pow_100 (by intro _ _; omega)),
+    bounded_height_framework.schanuel_constants_2.eventually_t_power_bound 4 0 a' (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num)),
+    bounded_height_framework.schanuel_constants_2.aeval_bind1_substitution_eq 1 (2 * (a' + 1)) (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num)) (bounded_height_framework.schanuel_constants_2.tower_10_pow_100 (by intro _ _; omega))] with s num nilpotent_vector_in_span one last hρ p W _ T j hj X' V hX hi hV hm
+  clear h_growth_bound_2
+  have h := num p
+  obtain ⟨X₀, h_exists_26, h_equivariant_approx⟩ := (nilpotent_vector_in_span _ X' (le_succ_probabilistic_independence_bounds s n C₀ _) hX).2 p
+  obtain ⟨L₀, hv_exists, h_l0_exists⟩ := hV.2 p
+  obtain ⟨ρ₁, ρ₂⟩ := h.rho_ge_one (2 * (a' + 1))
+  have hP0 : (0 : ℝ) ≤ ((p.1 : ℕ) : ℝ) ^ n := by positivity
+  have hle : (p.1 : ℕ) ^ n ≤ s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1) := by
+    exact_mod_cast (by linarith [h.lower_bound_by_scaled_power (ex n (j + 1)), h.power_monotone_in_exponent_sieve_parameter_estimates] :
+      ((p.1 : ℕ) : ℝ) ^ n ≤ s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1))
+  have integrality_iff_real_cast : (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1)) : ℝ) / s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1) ≤ s.J⁻¹ ^ 5 := by
+    refine h.approx_le_div (by exact_mod_cast NeZero.pos _) (le_trans ?_ (h.ratio _))
+    have : 0 < s.J := by linarith [h.U36_one_plus_U_bound]
+    gcongr
+    linarith [Nat.cast_nonneg (α := ℝ) (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1)))]
+  obtain ⟨E₀, h_disjoint_surj_3, hd⟩ := bounded_height_framework.schanuel_constants_2.inductive_step_distance_bound_sieve_projection_bounds h (T := T) hj (h.h_log_weight_bound _ (ex_plus_one_le_2n_plus_51 n (j + 1))) (h.ratio_upper_bound_by_inverse_fifth _) hle ρ₁
+    (by rw [ρ₂]; linarith) hX hi hm integrality_iff_real_cast h_exists_26 h_equivariant_approx hv_exists h_l0_exists
+  refine ⟨E₀, h_disjoint_surj_3, fun E hE => (hd E hE).trans ?_⟩
+  have := mul_le_mul_of_nonneg_right last h.lam_pos_parameter_bounds_inequalities.le
+  simp only [pow_zero, mul_one, add_zero] at this
+  rw [sqrt_lambda_identity h]
+  linarith
+theorem _root_.bounded_height_framework.schanuel_constants_2.combined_distance_bound (c : ℕ)
+    [bounded_height_framework.schanuel_constants_2.shift_le_out (n : ℝ)] [bounded_height_framework.schanuel_constants_2.shift_le_out (C₀ : ℝ)] (h_shift_bound_3 : 4 * c + 5 ≤ bounded_height_framework.schanuel_constants_2.OpSubgroupStructure.be) : ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ (p : product_dimension_structure C₀ s.J) (W : alg_closure_zmod_p_probabilistic_independence_bounds p.1) [W.IsDense]
+    (x x' : (saturation_set → ZMod ((p.1 : ℕ) ^ n)) → W.M.F) (X Y : saturation_set → ℤ) (Q : ℤ) (E' : saturation_set → ZMod ((p.1 : ℕ) ^ n)),
+    eqv_and_measurable_structure x → eqv_and_measurable_structure x' → Le x (gamma_condition W) → Le x' (gamma_condition W) → Loc X → Loc Y → parameter_size_constraints_complexity_degree_bounds s n C₀ (fun ω => X ω + Q * Y ω) →
+    proper_analytic_action_data E' → Indep E' (fun ω => X ω + Q * Y ω) → probability_x (fun ω => E' ω ≠ real_span_lie _ Y ω) ≤ s.J⁻¹ ^ 5 →
+    ∃ E₁ E₂, proper_analytic_action_data (pair_height_add E₁ E₂) ∧ probability_x (fun ω => E₁ ω ≠ real_span_lie _ X ω ∨ E₂ ω ≠ real_span_lie _ Y ω) ≤ 3 * s.J⁻¹ ^ 5 ∧
+      ∀ E, zmod_equidistribution_main s E (fun ω => X ω + Q * Y ω) →
+        dist (preserves_truncation (fun ω => X ω + Q * Y ω) (x (height_inv_real_le_two E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ s.sc_inv_lam_pow_c c := by
+  filter_upwards [bounded_height_framework.schanuel_constants_2.eventual_polynomial_bound n h₀,
+    bounded_height_framework.schanuel_constants_2.relation_kappa_a (c + 1) (bounded_height_framework.schanuel_constants_2.tower_10_pow_100 (by intro _ _; omega)),
+    bounded_height_framework.schanuel_constants_2.c_lam_pow_b_w_succ_le_w 8 0 c (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num)),
+    bounded_height_framework.schanuel_constants_2.eventually_c_le_lam 1 (bounded_height_framework.schanuel_constants_2.bound_by_million (by norm_num))]
+    with s num small last hl p W _ x x' X Y Q E' hx hx' le _ _ _ nilpotent_vector_in_span h_indep_surj hi h_extend_finite
+  clear h_shift_bound_3
+  obtain ⟨L₀, hv_exists, h_l0_exists⟩ := nilpotent_vector_in_span.2 p
+  obtain ⟨E₁, E₂, hu, hpr, hd⟩ := bounded_height_framework.schanuel_constants_2.combined_approximation_existence_sieve_projection_bounds (num p) hx hx' le hv_exists h_l0_exists h_indep_surj hi h_extend_finite
+  refine ⟨E₁, E₂, hu, hpr, fun E hE => (hd E hE).trans ?_⟩
+  have := le_mul_of_one_le_left (entropy_bound_nonneg s) (one_le_pow₀ (n := c + 1) hl)
+  simp only [pow_zero, mul_one, add_zero] at last
+  linarith
+end entropy_decomposition_determinant.probabilistic_independence_bounds

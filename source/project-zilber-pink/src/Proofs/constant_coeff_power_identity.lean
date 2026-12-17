@@ -1,0 +1,65 @@
+import Proofs.weight_bound_inductive_step
+
+noncomputable section
+namespace bounded_height_framework.A
+open entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial bounded_height_framework.height_bound_monomial_system
+
+theorem constant_coeff_power_identity_weight_bound_inductive_estimates (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (r m : ℕ)
+    (f : MvPolynomial (lie_algebra_basis_structure r) ℤ) :
+    conjugate_tau p (ring_dim r m) K (map (Int.castRingHom K) f) =
+      ((aeval (teichm_ller_lift p (ring_dim r m) K) f).coeff 0) ^ p ^ m := by
+  haveI : CharP (main_hypotheses_bundle_automorphic_transfer_framework_2 K (ring_dim r m)) p :=
+    charP_of_injective_algebraMap (MvPolynomial.C_injective _ K) p
+  haveI : ExpChar (main_hypotheses_bundle_automorphic_transfer_framework_2 K (ring_dim r m)) p := ExpChar.prime (Fact.out : p.Prime)
+  have h : (conjugate_tau p (ring_dim r m) K).toRingHom.comp (map (Int.castRingHom K)) =
+      (iterateFrobenius (main_hypotheses_bundle_automorphic_transfer_framework_2 K (ring_dim r m)) p m).comp
+        ((WittVector.constantCoeff (p := p)).comp (aeval (teichm_ller_lift p (ring_dim r m) K)).toRingHom) := by
+    refine MvPolynomial.ringHom_ext (fun a => ?_) (fun l => ?_)
+    · exact RingHom.congr_fun (RingHom.ext_int (((conjugate_tau p (ring_dim r m) K).toRingHom.comp
+        (map (Int.castRingHom K))).comp C) (((iterateFrobenius (main_hypotheses_bundle_automorphic_transfer_framework_2 K (ring_dim r m)) p m).comp
+        ((WittVector.constantCoeff (p := p)).comp (aeval (teichm_ller_lift p (ring_dim r m) K)).toRingHom)).comp C)) a
+    · simp only [RingHom.coe_comp, Function.comp_apply, map_X, AlgHom.toRingHom_eq_coe,
+        AlgHom.coe_toRingHom, aeval_X, iterateFrobenius_def, conjugate_tau, ring_dim, Nat.add_sub_cancel]
+      rfl
+  have := RingHom.congr_fun h f
+  simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+    iterateFrobenius_def] at this
+  exact this
+
+def tor_extended_result (m : ℕ) (j : Fin 7) : tree_node_tree_pullback_submodule (fun _ : Fin 7 => m + 1) := ⟨(j, 0), Nat.succ_pos m⟩
+
+theorem finsupp_single_equals_one (p : ℕ) [Fact p.Prime] (m : ℕ) (j : Fin 7) :
+    degree_2 p (1 : Fin 7 → ℝ) (Finsupp.single (tor_extended_result m j) (p ^ m)) = 1 := by
+  have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
+  simp only [degree_2, Finsupp.weight_apply, Pi.one_apply, one_mul]
+  rw [Finsupp.sum_single_index (by simp)]
+  simp only [dvd_map, tor_extended_result, nsmul_eq_mul, Nat.cast_pow, zero_add, pow_one]
+  rw [pow_succ]
+  field_simp
+
+theorem evaluation_conjugate_membership : frobenius_coefficient_identities := by
+  intro p _ r m k j hk
+  haveI : CharP (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) p :=
+    charP_of_injective_algebraMap (algebraMap (ZMod p) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p)).injective p
+  let v := tor_extended_result m j
+  have hsupp : (X v ^ p ^ m : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (fun _ : Fin 7 => m + 1)).support =
+      {Finsupp.single v (p ^ m)} := by
+    classical
+    rw [X_pow_eq_monomial]
+    simp [support_monomial]
+  have total_coeff_degree := finsupp_single_equals_one p m j
+  refine Submodule.mem_map.2 ⟨X v ^ p ^ m, Submodule.mem_inf.2 ⟨?_, ?_⟩, ?_⟩
+  · refine (mem_closed_superlevel_iff (p := p)).2 fun a ha => ?_
+    rw [hsupp, Finset.mem_singleton] at ha
+    subst ha
+    exact total_coeff_degree.ge
+  · refine (mem_closed_sublevel_iff (p := p)).2 fun a ha => ?_
+    rw [hsupp, Finset.mem_singleton] at ha
+    subst ha
+    rw [total_coeff_degree]
+    exact_mod_cast hk
+  · rw [constant_coeff_power_identity_weight_bound_inductive_estimates]
+    simp only [AlgHom.toLinearMap_apply, map_pow, ev_coeff]
+    rfl
+
+end bounded_height_framework.A

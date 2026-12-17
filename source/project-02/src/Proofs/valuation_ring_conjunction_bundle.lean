@@ -1,0 +1,37 @@
+import Proofs.algebraic_closure_rank
+import Proofs.field_dimension_characterization
+import Proofs.power_series_single_map
+import Proofs.integral_closure_division
+import Proofs.dedekind_integral_closure
+import Proofs.subalgebra_height_bound
+import Proofs.opaque_prop_chain_6
+import Proofs.field_extension_dichotomy
+import Proofs.field_additive_surjective
+import Proofs.submodule_dim_finiteness
+import Proofs.valuation_subring_construction_2
+import Proofs.field_product_formula
+import Proofs.conductor_height_implication
+import Proofs.discrete_valuation_ring
+import Proofs.valuation_ring_integral_order
+import Proofs.integral_closure_finite
+import Proofs.valuation_coefficient_vanishing
+
+namespace bounded_height_framework.height_bound_conjectures_2.Field
+
+theorem seq_elem : valuation_subring_axioms where
+  closure := algebraic_closure_rank_condition_valuation_ring_integral_closure
+  regular := smooth_ae_extension
+  subalgebra_height_bound_2 := field_subalgebra_height_bound
+  main_hypotheses_bundle := field_product_formula_result
+  has_neg_order_element := field_implication_to_valuation_ring_integral_closure_9
+  cardinality_delta_norm_bounds := field_theorem
+  tensor_product_is_integral_domain_scheme_height_bounds := main_theorem_51
+  dimension := main_result_205
+  surjective_cover := field_additive_surjective_map
+  parameter := field_three_hypotheses_to_cone_parameter
+  expansion := field_implication_six_hypotheses_result
+  model := opaque_prop_chain_one_holds
+  valuation_scaling_existence_valuation_ring_core := field_implication_four_hypotheses
+  valuation_ring_implication_3 := field_implication_to_valuation_ring_integral_closure_8
+
+end bounded_height_framework.height_bound_conjectures_2.Field

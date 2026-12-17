@@ -1,0 +1,19 @@
+import Statements.PolynomialValues
+import Proofs.hilbert_irreducibility
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace binary_values_few
+
+theorem binary_values_evaluation_eq : @PolynomialValues.Arithmetic.Deduction.BinaryValues.evaluation = @_root_.bounded_height_framework.valid_construction.hilbert_irreducibility_main.ev := rfl
+theorem any_sector_equals_opaque_reference : @PolynomialValues.Arithmetic.Deduction.BinaryValues.integerEvaluation = @_root_.bounded_height_framework.valid_construction.hilbert_irreducibility_main.val := rfl
+theorem binary_values_landau_few_eq : @PolynomialValues.Arithmetic.Deduction.BinaryValues.LandauFew = @_root_.bounded_height_framework.valid_construction.hilbert_irreducibility_main.value_set_density_bound := rfl
+theorem binary_values_few_if_below_eq : @PolynomialValues.Arithmetic.Deduction.BinaryValues.FewIfBelow = @_root_.bounded_height_framework.valid_construction.hilbert_irreducibility_main.bounded_below_implies_density_bound_hilbert_irreducibility_main_3 := rfl
+
+theorem T_r_determine_point : PolynomialValues.FewValues = (_root_.bounded_height_framework.valid_construction.hilbert_irreducibility_main.bounded_below_implies_density_bound_hilbert_irreducibility_main_3) := rfl
+
+theorem sectors_holds : PolynomialValues.FewValues := Eq.mpr T_r_determine_point _root_.bounded_height_framework.valid_construction.hilbert_irreducibility_main.bounded_below_implies_density_bound_hilbert_irreducibility_main_2
+
+end binary_values_few

@@ -1,0 +1,4 @@
+import Statements.EffectiveShafarevichDefinitions
+import Proofs.ackermann_finite_classification_bounds
+
+theorem main_gen_properties.t_maps_to_aeval : EffectiveShafarevich.Statement := effective_shafarevich_opaque_equivalence.iff.2 _root_.bounded_height_framework.smooth_proper_integral_curve.ackermann_growth_property

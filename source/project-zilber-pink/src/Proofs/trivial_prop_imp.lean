@@ -1,0 +1,4 @@
+import Proofs.zeta_frobenius_hypotheses
+import Proofs.zeta_frobenius_hypotheses_2
+
+theorem zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2.exists_witness_bounded_search_witness (h : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2) : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2 := ⟨h.vector_x, 24, h.ch⟩

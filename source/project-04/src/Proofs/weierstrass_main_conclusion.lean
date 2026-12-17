@@ -1,0 +1,63 @@
+import Proofs.galois_matrix_action
+import Proofs.mod_p_torsion_field
+import Proofs.traceless_matrix_eigenvectors
+import Proofs.prime_bound_weierstrass
+import Proofs.weierstrass_integral_curve
+import Proofs.lattice_norm_separation
+import Proofs.weierstrass_half_period
+import Proofs.weierstrass_period_lattice
+import Proofs.matrix_set_size_hypothesis_chain
+import Proofs.column_space_rank
+import Proofs.main_hypothesis_chain_2
+import Proofs.weierstrass_differential_operator
+import Proofs.derivative_vanishing_hypothesis
+import Proofs.matrix_subgroup_zmod_gauss
+import Proofs.dirichlet_interpolation_kernel
+import Proofs.disk_analytic_bound
+import Proofs.weierstrass_lattice_bounds
+import Proofs.siegel_lemma_variant
+import Proofs.exponential_bound_chain_2
+import Proofs.bounded_height_chain
+import Proofs.subgroup_derivative_bound
+import Proofs.log_height_bound_2
+import Proofs.homogenize_polynomial
+import Proofs.place_product_height
+import Proofs.elliptic_twist_valuation
+import Proofs.weierstrass_elliptic_curve
+import Proofs.elliptic_torsion_lattice
+import Proofs.elliptic_curve_valuation_bounds
+import Proofs.weierstrass_half_period_2
+import Proofs.weierstrass_period_bounds
+import Proofs.weierstrass_height_bounds
+
+namespace valuation_height_bounds_4.main_result_and_hypothesis_chain
+
+open diophantine_approximation_height_bounds
+
+theorem opaque_main_conclusion_from_six_hypotheses (hU : existence_of_period_pair_valuation_height_bounds_5_2) (g_norm_bound : weierstrass_parametrization_surjective) (h_equivariant_perm : p_torsion_product_number_field_valuation_height_bounds_5_3)
+    (hSP : lattice_norm_lower_bound_by_height_valuation_height_bounds_5_2) (rank_bound_inequality : galois_group_eigenvalue_or_full) (hD : galois_image_classification) :
+    combined_conjecture_hypothesis := by
+  have h_finrank_le_s : lattice_norm_and_truncation_bounds := weierstrass_p_and_lattice_sum_bounds_instance
+  have h_admissibility_2 : weierstrass_p_half_period_nonvanishing_main_result_and_hypothesis_chain_2 := weierstrass_p_half_period_nonvanishing_main_result_and_hypothesis_chain_3
+  have h_torsion_bound_2 : complex_torsion_coordinate_bound := main_hypothesis_chain_a_holds hU g_norm_bound hSP h_finrank_le_s h_admissibility_2
+  have hDL : period_lower_bound_and_baker_type :=
+    weierstrass_torsion_height_bounds.bounded_height_chain_conclusion weierstrass_torsion_height_bounds.log_height_bound_conjecture_weierstrass_torsion_height_bounds_3
+      weierstrass_torsion_height_bounds.multivariate_height_bound_weierstrass_torsion_height_bounds_2
+      weierstrass_torsion_height_bounds.main_result_instance_weierstrass_torsion_height_bounds
+      weierstrass_torsion_height_bounds.nonarchimedean_torsion_coordinate_bound_implies_point_bound
+      weierstrass_torsion_height_bounds.lattice_torsion_from_weierstrass_surjectivity
+      weierstrass_torsion_height_bounds.torsion_extension_implication_instance
+      weierstrass_torsion_height_bounds.bounded_height_chain_main
+      weierstrass_torsion_height_bounds.weierstrass_section_theorem
+      weierstrass_torsion_height_bounds.period_bound_implication_weierstrass_torsion_height_bounds_2
+      weierstrass_torsion_height_bounds.main_conclusion_implication_unconditional
+      g_norm_bound hSP h_admissibility_2 nonarchimedean_torsion_coordinate_bound_main h_torsion_bound_2
+  have hAF : linear_dependence_from_vanishing_derivatives :=
+    chain_to_final_goal_proof periodic_analytic_strip_bound_main_result_and_hypothesis_chain_3 disk_analytic_bound_main (implication_to_main_result_main h_finrank_le_s) siegel_lemma_variant_holds
+  have hLE : main_conjecture_statement_main_result_and_hypothesis_chain :=
+    main_hypothesis_chain_f_result h_finrank_le_s hSP hDL (main_hypothesis_chain_c_holds h_admissibility_2 hDL)
+      (main_hypothesis_chain_d_result column_space_theorem h_finrank_le_s) (main_hypothesis_chain_e_holds main_theorem_main_result_and_hypothesis_chain_2 hDL) hAF subgroup_derivative_bound_holds
+  exact main_prime_bound_theorem (conditional_mod_p_torsion_field_proof hU g_norm_bound h_equivariant_perm (main_theorem_main_result_and_hypothesis_chain_3 rank_bound_inequality hD)) hLE
+    namespace_self_reference
+
+end valuation_height_bounds_4.main_result_and_hypothesis_chain

@@ -1,0 +1,326 @@
+module
+public import Proofs.siegel_lemma_statement
+public import Proofs.decay_rate_existence
+public import Proofs.swap_step_approximation
+public import Proofs.sieve_log_bound
+public import Proofs.entropy_decoupling_bound
+public import Proofs.weighted_analytic_order_sum_2
+public import Proofs.truncation_defect_lipschitz
+public import Proofs.coefficient_condition_sieve
+public import Proofs.approximation_bound_monotonicity
+public import Proofs.density_concentration_iteration
+
+@[expose] public section
+
+open MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+namespace additive_combinatorics_sieve
+open entropy_decomposition_determinant entropy_decomposition_determinant.probabilistic_independence_bounds normed_smul_metric_space
+
+theorem field_condition_implies_another (h : galois_field_diophantine_approximation_property) : main_prop_existence := by
+  obtain ⟨c₀, hc₀⟩ := h
+  refine ⟨c₀ + 40, ?_⟩
+  intro w ω S G L z lam Y n B N k q _ hreg volume_real_thin_eq hL2 h_finrank_le_s gamma_reduced_eq subfield_gen_canonical_le etale_lifting_3 h_polarization hnS h_contradiction h_intro_var_32 exists_compatible_beta h_extra_bound_2 rat_smul_apply h_good_regime coordinate_satisfies_H hqz h_witness_3
+  have h_height_bound_6 : (100 : ℝ) ≤ S := hreg.1
+  have hS1 : (1 : ℝ) ≤ S := by linarith
+  have hS0 : (0 : ℝ) < S := by linarith
+  have he0 : (0 : ℝ) ≤ 1 / (2 * (B : ℝ)) := by positivity
+  rcases Nat.eq_zero_or_pos N with rfl | hN1
+  · intro X hX
+    have h0 : (fun (_ : Nat.Primes) (_ : Unit) => fold_list (decay_rate_function k lam) (1 / (2 * (B : ℝ))) 0) = 0 := by
+      funext P u
+      exact density_concentration_iteration.zero_base_density_concentration_iteration _ _
+    rw [h0]
+    exact (w.trivial_field_galois_approximation ω hS0.le n _).mono (by simp) (by simp)
+  have one_le_pow_6 : (1 : ℝ) ≤ S ^ (c₀ + 40) := one_le_pow₀ hS1
+  have from_membership : (1 : ℝ) ≤ k := one_le_pow_6.trans h_intro_var_32
+  have transition_matrix_existence : 0 < k := by exact_mod_cast (show (0 : ℝ) < k by linarith)
+  have h_local_property : S ^ (c₀ + 40) ≤ ((k : ℝ) * S) ^ (c₀ + 40) :=
+    pow_le_pow_left₀ (by linarith) (le_mul_of_one_le_left hS0.le from_membership) _
+  have ht : S ^ (c₀ + 40) ≤ lam / k := h_local_property.trans exists_compatible_beta
+  have h_lam_nonneg : 0 < lam := by
+    by_contra hneg
+    push Not at hneg
+    have : lam / k ≤ 0 := div_nonpos_of_nonpos_of_nonneg hneg (by linarith)
+    linarith [pow_pos hS0 (c₀ + 40)]
+  have h_forall_k : lam / k ≤ lam := div_le_self h_lam_nonneg.le from_membership
+  have h_bound_36 : S ^ (c₀ + 40) ≤ lam := ht.trans h_forall_k
+  have sigmoid_lt_one_x : (1 : ℝ) ≤ lam := one_le_pow_6.trans h_bound_36
+  have h_lam_le_y : lam ≤ Y := (le_self_pow₀ sigmoid_lt_one_x (by omega)).trans h_extra_bound_2
+  have quadratic_form_decomp : S ^ (c₀ + 40) ≤ Y := h_bound_36.trans h_lam_le_y
+  have h_r_bound_le_qy : (1 : ℝ) ≤ Y := sigmoid_lt_one_x.trans h_lam_le_y
+  have log_height_nonneg : (0 : ℝ) < Y := by linarith
+  have theorem_implies : (k : ℝ) * (lam / k) = lam := mul_div_cancel₀ lam (by linarith)
+  obtain ⟨P₀, hP₀⟩ : ω.S.Nonempty := by
+    by_contra kernel_nonzero_2
+    rw [Finset.not_nonempty_iff_eq_empty] at kernel_nonzero_2
+    have := ω.gaussian_sum_one_dim_bound
+    rw [kernel_nonzero_2, Finset.sum_empty] at this
+    norm_num at this
+  have hfq : ∀ P ∈ ω.S, 4 * (P : ℝ) ^ n * S ^ 20 ≤ q := (h_good_regime ()).2
+  have s_pow_20_pos : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS1
+  have h_find_spec : ∀ P ∈ ω.S, (P : ℝ) ^ n ≤ q := by
+    intro P hP
+    have h1 : (0 : ℝ) ≤ (P : ℝ) ^ n := by positivity
+    have h2 := mul_le_mul_of_nonneg_left (show (1 : ℝ) ≤ 4 * S ^ 20 by linarith) h1
+    linarith [hfq P hP]
+  have integral_valued_implies_bounded_denominator : (1 : ℝ) ≤ q := by
+    have h7 : (7 : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast ω.prime_lower_bound_2 P₀ hP₀
+    exact (one_le_pow₀ (by linarith)).trans (h_find_spec P₀ hP₀)
+  have zero_character_bounded_denominator : (0 : ℝ) < q := by linarith
+  have h_bilinear_bound_2 : S ^ 20 ≤ (q : ℝ) := by
+    have h1 : (1 : ℝ) ≤ 4 * (P₀ : ℝ) ^ n := by
+      have h7 : (7 : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast ω.prime_lower_bound_2 P₀ hP₀
+      linarith [one_le_pow₀ (show (1 : ℝ) ≤ (P₀ : ℕ) by linarith) (n := n)]
+    have h2 := mul_le_mul_of_nonneg_right h1 (by positivity : (0 : ℝ) ≤ S ^ 20)
+    linarith [hfq P₀ hP₀]
+  have h_log_product_bound : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ z := by
+    intro P hP
+    have hP0 : (0 : ℝ) < (P : ℕ) := by exact_mod_cast (P.2.pos)
+    rw [← Real.log_pow]
+    exact (Real.log_le_log (by positivity) (h_find_spec P hP)).trans hqz
+  have h_pow_le_pow_48 : 20 * Real.log S ≤ z := by
+    rw [show (20 : ℝ) * Real.log S = Real.log (S ^ 20) by rw [Real.log_pow]; norm_num]
+    exact (Real.log_le_log (by positivity) h_bilinear_bound_2).trans hqz
+  have p0_ge_seven : (7 : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast ω.prime_lower_bound_2 P₀ hP₀
+  have h_log_ge_one_2 : 1 ≤ Real.log (P₀ : ℕ) := by
+    rw [Real.le_log_iff_exp_le (by linarith)]
+    linarith [Real.exp_one_lt_d9]
+  have h_log_le_7 : 1 ≤ Real.log S := by
+    rw [Real.le_log_iff_exp_le hS0]
+    linarith [Real.exp_one_lt_d9]
+  have evals_vanish : (Y : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast (volume_real_thin_eq P₀ hP₀).1.le
+  have h_log_y_eq : Real.log Y ≤ Real.log (P₀ : ℕ) := Real.log_le_log log_height_nonneg evals_vanish
+  have h_sep : (n : ℝ) * Real.log Y ≤ z :=
+    (mul_le_mul_of_nonneg_left h_log_y_eq (Nat.cast_nonneg _)).trans (h_log_product_bound P₀ hP₀)
+  have hnz : (n : ℝ) ≤ z := by
+    have h1 := h_log_product_bound P₀ hP₀
+    have h2 := mul_le_mul_of_nonneg_left h_log_ge_one_2 (Nat.cast_nonneg (α := ℝ) n)
+    linarith
+  have h_n_ge_nine : 9 ≤ n := by omega
+  have n_ge_nine : (9 : ℝ) ≤ n := by exact_mod_cast h_n_ge_nine
+  have h_log_bound_155 : ((c₀ + 40 : ℕ) : ℝ) * Real.log S ≤ Real.log Y := by
+    rw [← Real.log_pow]
+    exact Real.log_le_log (by positivity) quadratic_form_decomp
+  have z_lower_bound_360 : (360 : ℝ) ≤ z := by
+    have h_bound_86 : (40 : ℝ) ≤ ((c₀ + 40 : ℕ) : ℝ) := by push_cast; linarith [Nat.cast_nonneg (α := ℝ) c₀]
+    have h1 := mul_le_mul h_bound_86 h_log_le_7 (by norm_num) (by positivity)
+    have h2 : (40 : ℝ) ≤ Real.log Y := by linarith
+    have h3 := mul_le_mul n_ge_nine h2 (by norm_num) (Nat.cast_nonneg _)
+    linarith
+  have hsq : (360 : ℝ) ≤ Real.sqrt S := by linarith
+  have sum_subset_bound : Real.sqrt S * Real.sqrt S = S := Real.mul_self_sqrt hS0.le
+  have c_le_sq : Real.sqrt S ≤ S := by
+    have := mul_le_mul_of_nonneg_left (show (1 : ℝ) ≤ Real.sqrt S by linarith) (Real.sqrt_nonneg S)
+    linarith
+  have h_sqrt_bound_12 : 360 * Real.sqrt S ≤ S := by
+    have := mul_le_mul_of_nonneg_right hsq (Real.sqrt_nonneg S)
+    linarith
+  have log_y_le_z : Real.log Y ≤ z := by
+    have := mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ n by linarith) (Real.log_nonneg h_r_bound_le_qy)
+    linarith
+  have h_bound_plus_kappa : 2 ≤ Y := by
+    have : (2 : ℝ) ≤ Y := le_trans (le_trans (by linarith) (le_self_pow₀ hS1 (show c₀ + 40 ≠ 0 by omega))) quadratic_form_decomp
+    exact_mod_cast this
+  set ceiling_of_N : ℕ := max q ((2 * Y) ^ (n + 6)) * ⌈S ^ 20⌉₊ with h_n_inl
+  have hceil : 1 ≤ ⌈S ^ 20⌉₊ := Nat.one_le_iff_ne_zero.mpr (by
+    rw [Ne, Nat.ceil_eq_zero, not_le]; positivity)
+  have hmax : (2 * Y) ^ (n + 6) ≤ max q ((2 * Y) ^ (n + 6)) := le_max_right _ _
+  have hpow2 : 2 ≤ (2 * Y) ^ (n + 6) := by
+    calc 2 ≤ 2 * Y := by omega
+      _ ≤ (2 * Y) ^ (n + 6) := Nat.le_self_pow (by omega) _
+  have ceiling_ge_two : 2 ≤ ceiling_of_N := by
+    calc 2 ≤ max q ((2 * Y) ^ (n + 6)) := hpow2.trans hmax
+      _ ≤ ceiling_of_N := Nat.le_mul_of_pos_right _ hceil
+  have : NeZero (Y * ceiling_of_N) := ⟨Nat.mul_ne_zero (by omega) (by omega)⟩
+  have h_pow_bound_25 : (2 * Y) ^ (n + 6) ≤ Y * ceiling_of_N := by
+    calc (2 * Y) ^ (n + 6) ≤ max q ((2 * Y) ^ (n + 6)) := hmax
+      _ ≤ ceiling_of_N := Nat.le_mul_of_pos_right _ hceil
+      _ ≤ Y * ceiling_of_N := Nat.le_mul_of_pos_left _ (by omega)
+  have h_eigenvec : (2 * (Y : ℝ)) ^ (n + 6) ≤ ((Y * ceiling_of_N : ℕ) : ℝ) := by exact_mod_cast h_pow_bound_25
+  have log_bound_11 : Real.log ((Y * ceiling_of_N : ℕ) : ℝ) ≤ 7 * z :=
+    density_concentration_iteration.scaled_count_log_upper_bound hS1 (by omega) (by exact_mod_cast integral_valued_implies_bounded_denominator) (by omega) hnz h_sep hqz h_pow_le_pow_48
+  have h_log_bound_33 : Real.log ((Y * ceiling_of_N : ℕ) : ℝ) ≤ S / 2 := by linarith
+  have h_one_le_y_n : (1 : ℝ) ≤ ((Y * ceiling_of_N : ℕ) : ℝ) := by
+    have : 1 ≤ Y * ceiling_of_N := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
+    exact_mod_cast this
+  have h_eq_q : (q : ℝ) * S ^ 20 ≤ ((Y * ceiling_of_N : ℕ) : ℝ) := by
+    have h1 : (q : ℝ) ≤ ((max q ((2 * Y) ^ (n + 6)) : ℕ) : ℝ) := by exact_mod_cast le_max_left _ _
+    have h2 : S ^ 20 ≤ ((⌈S ^ 20⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
+    have h3 : (1 : ℝ) ≤ Y := h_r_bound_le_qy
+    rw [h_n_inl]
+    push_cast
+    have h4 : (0 : ℝ) ≤ ((max q ((2 * Y) ^ (n + 6)) : ℕ) : ℝ) := Nat.cast_nonneg _
+    calc (q : ℝ) * S ^ 20 ≤ ((max q ((2 * Y) ^ (n + 6)) : ℕ) : ℝ) * ((⌈S ^ 20⌉₊ : ℕ) : ℝ) :=
+          mul_le_mul h1 h2 (by positivity) h4
+      _ ≤ (Y : ℝ) * (((max q ((2 * Y) ^ (n + 6)) : ℕ) : ℝ) * ((⌈S ^ 20⌉₊ : ℕ) : ℝ)) :=
+          le_mul_of_one_le_left (by positivity) h3
+      _ = _ := by push_cast; ring
+  have h_complexity_bound_4 : parameter_size_constraints_complexity_degree_bounds ω S n (fun _ : Unit => Y * ceiling_of_N) := by
+    intro _
+    refine ⟨by linarith, fun P hP => ?_⟩
+    calc 4 * (P : ℝ) ^ n * S ^ 20 ≤ q := hfq P hP
+      _ ≤ q * S ^ 20 := le_mul_of_one_le_right zero_character_bounded_denominator.le s_pow_20_pos
+      _ ≤ _ := h_eq_q
+  have hinv : (S ^ (c₀ + 40))⁻¹ ≤ (S ^ c₀)⁻¹ :=
+    inv_anti₀ (by positivity) (pow_le_pow_right₀ hS1 (by omega))
+  have h_approximation_5 : ω.frame_prop_condition Y (S ^ c₀)⁻¹ := fun P hP =>
+    ⟨(volume_real_thin_eq P hP).1, (volume_real_thin_eq P hP).2.trans (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _))⟩
+  have h_pow_le_pow_45 : S ^ c₀ ≤ S ^ (c₀ + 40) := pow_le_pow_right₀ hS1 (by omega)
+  have b_le_n_2 : (B : ℝ) ≤ n := by exact_mod_cast (show B ≤ n by omega)
+  have hBS : (B : ℝ) ≤ S := by linarith
+  have h_pow_le_y : ((k : ℝ) * (lam / k)) ^ c₀ ≤ Y := by
+    rw [theorem_implies]; exact (pow_le_pow_right₀ sigmoid_lt_one_x (by omega)).trans h_extra_bound_2
+  obtain ⟨matrix_reduction, hR⟩ := hc₀ w ω S G hreg (lam / k) k Y B B n ceiling_of_N (h_pow_le_pow_45.trans ht) (h_pow_le_pow_45.trans h_intro_var_32) h_pow_le_y h_approximation_5
+    etale_lifting_3 hBS (by omega) h_eigenvec h_log_bound_33
+  have h_kt_pos : (0 : ℝ) < lam / k := lt_of_lt_of_le (by positivity) ht
+  have h_card_sum_2 : Measurable (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) := density_concentration_iteration.density_measurable _ _
+  have h_gamma_bound_4 : ∀ μ, adjusted_difference (lam / k) ((k : ℝ) * (lam / k)) μ ≤ 1 := fun μ =>
+    density_concentration_iteration.density_upper_bound_density_concentration_iteration (by rw [theorem_implies]; exact h_lam_nonneg) μ
+  have he1 : 1 / (2 * (B : ℝ)) ≤ 1 := by
+    rw [div_le_one (by positivity)]
+    have : (2 : ℝ) ≤ B := by exact_mod_cast etale_lifting_3
+    linarith
+  have hB1 : 1 ≤ B := by omega
+  have h_remaining_assumption : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := fun P hP => (h_log_product_bound P hP).trans (h_witness_3.trans c_le_sq)
+  have hswap := main_bound_under_log_condition w (G := G) hreg hR h_remaining_assumption
+  have h_last_component_19 := main_bound_with_q_parameter w (G := G) hreg hR h_remaining_assumption
+  have term_cyqaoq : (N : ℝ) ≤ Real.sqrt S := h_contradiction
+  have h_one_le_n_2 : (1 : ℝ) ≤ N := by exact_mod_cast hN1
+  have ideal_power_membership_2 : 4 * (N : ℝ) + 2 ≤ S := by linarith
+  have hz : ∀ r < N, ∀ i, B ≤ i → ∀ μ, fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r i μ = 0 := by
+    intro r _ i hi μ
+    show (iterate_step_gap_bounds.fold_list _ _ r i).toNNReal = 0
+    rw [iterate_step_gap_bounds.vanishes_explicit (h_gamma_bound_4 μ) hB1 r hi]
+    simp
+  have om_le_s_minus_one : ∀ r < N, ∀ i μ,
+      (fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r i μ : ℝ) ≤ S - 1 := by
+    intro r hr i μ
+    have h1 := density_concentration_iteration.quarter_r_bound h_gamma_bound_4 he0 r i μ
+    have h2 : (r : ℝ) ≤ N := by exact_mod_cast hr.le
+    linarith
+  have hlip : ∀ r < N, ∀ i μ μ', 0 < μ → 0 < μ' →
+      |(fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r i μ : ℝ) -
+        fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r i μ'| ≤
+        S * |Real.log μ - Real.log μ'| := by
+    intro r hr i μ μ' hμ hμ'
+    have h1 := density_concentration_iteration.log_lipschitz (lam := (k : ℝ) * (lam / k)) h_kt_pos (by rw [theorem_implies]; exact h_forall_k) he0 r i hμ hμ'
+    have h2 : (r : ℝ) ≤ N := by exact_mod_cast hr.le
+    have h3 : (r : ℝ) / 2 ≤ S := by linarith
+    exact h1.trans (mul_le_mul_of_nonneg_right h3 (abs_nonneg _))
+  have h_cong_lift : ∀ r < N, chain_and_tails_property ω S n
+      (fun _ => ![fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r,
+        fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r]) (paired_index_functions_vector Y ceiling_of_N) := by
+    intro r hr
+    refine ⟨?_, ?_, fun P hP => ⟨?_, ?_, h_remaining_assumption P hP, ?_⟩⟩
+    · intro α
+      fin_cases α
+      · exact density_concentration_iteration.is_loc_density_concentration_iteration_2 Y ceiling_of_N
+      · exact density_concentration_iteration.is_loc_density_concentration_iteration_3 ceiling_of_N
+    · simp; linarith
+    · intro α
+      fin_cases α <;> exact density_concentration_iteration.summable_recursive_vanishing h_card_sum_2 h_gamma_bound_4 hB1 r (by omega)
+    · intro α m μ
+      fin_cases α <;> (simp only [Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith [om_le_s_minus_one r hr m μ])
+    · obtain ⟨E, hE, -⟩ := (hR.2.2 P hP).2
+      exact ⟨E, hE⟩
+  obtain ⟨hc, h_c_def⟩ : ∃ x : ℝ, x = S ^ 30 + 240 * lam * (40 * Real.sqrt (2 * Real.log ((Y * ceiling_of_N : ℕ) : ℝ) + 2) *
+      (1 + Real.log (Real.sqrt (2 * Real.log ((Y * ceiling_of_N : ℕ) : ℝ) + 2) * G ^ 2)) + 4) ^ 2 *
+        Real.log (2 * (2 * (Y : ℝ))) := ⟨_, rfl⟩
+  have h_log_nonneg_63 : 0 ≤ Real.log ((Y * ceiling_of_N : ℕ) : ℝ) := Real.log_nonneg h_one_le_y_n
+  have hσ1 : 1 ≤ Real.sqrt (2 * Real.log ((Y * ceiling_of_N : ℕ) : ℝ) + 2) := by
+    rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
+    exact Real.sqrt_le_sqrt (by linarith)
+  have h_sigma_in_s : Real.sqrt (2 * Real.log ((Y * ceiling_of_N : ℕ) : ℝ) + 2) ≤ S := by
+    rw [Real.sqrt_le_iff]
+    have := mul_le_mul_of_nonneg_right h_height_bound_6 hS0.le
+    exact ⟨hS0.le, by rw [sq]; linarith⟩
+  have height_bound_with_discriminant_height_and_lattice_definitions : 0 ≤ hc := by
+    rw [h_c_def]
+    have : 0 ≤ Real.log (2 * (2 * (Y : ℝ))) := Real.log_nonneg (by linarith)
+    positivity
+  have norm_pos_x : (1 : ℝ) ≤ G := le_trans (one_le_pow₀ hS1) hreg.2.1
+  have h_s_pow_le_lam : S ^ 40 ≤ lam := (pow_le_pow_right₀ hS1 (by omega)).trans h_bound_36
+  have h_diff_implies_strict := density_concentration_iteration.log_product_le_pow (L := S) h_one_le_n_2 h_height_bound_6 norm_pos_x (by linarith) (by linarith [Real.log_le_sub_one_of_pos hS0])
+    hreg.2.2.1 (by linarith) h_r_bound_le_qy coordinate_satisfies_H h_witness_3 h_one_le_y_n log_bound_11 h_s_pow_le_lam
+  have hHL := density_concentration_iteration.log_product_le_pow (L := L) h_one_le_n_2 h_height_bound_6 norm_pos_x hL2 h_finrank_le_s gamma_reduced_eq subfield_gen_canonical_le h_r_bound_le_qy coordinate_satisfies_H h_witness_3 h_one_le_y_n log_bound_11 h_s_pow_le_lam
+  rw [← h_c_def] at h_diff_implies_strict hHL
+  have poly_eval_zero : (N : ℝ) * (hc + S ^ 30) + S ^ 30 + 2 * S ^ 30 ≤ G := by
+    refine h_diff_implies_strict.trans (le_trans ?_ rat_smul_apply)
+    have theta_nonvanishing : (N : ℝ) * z ≤ S := by
+      have := mul_le_mul term_cyqaoq h_witness_3 (by linarith) (Real.sqrt_nonneg _)
+      linarith
+    have linear_le_tower : 4 * 10 ^ 8 * S ^ 4 ≤ lam ^ 2 := by
+      have h1 : S ^ 80 ≤ lam ^ 2 := by
+        calc S ^ 80 = (S ^ 40) ^ 2 := by ring
+          _ ≤ lam ^ 2 := pow_le_pow_left₀ (by positivity) h_s_pow_le_lam 2
+      have h2 : 4 * 10 ^ 8 * S ^ 4 ≤ S ^ 80 := by
+        have h3 : (10 : ℝ) ^ 10 ≤ S ^ 5 := by
+          calc (10 : ℝ) ^ 10 = 100 ^ 5 := by norm_num
+            _ ≤ S ^ 5 := pow_le_pow_left₀ (by norm_num) h_height_bound_6 5
+        have h4 : S ^ 5 * S ^ 4 ≤ S ^ 80 := by
+          rw [← pow_add]; exact pow_le_pow_right₀ hS1 (by norm_num)
+        have h5 := mul_le_mul_of_nonneg_right h3 (pow_pos hS0 4).le
+        have reduction_coordinate_height_dichotomy := pow_pos hS0 4
+        linarith
+      linarith
+    calc 4 * 10 ^ 8 * (N : ℝ) * lam * z * S ^ 3 = 4 * 10 ^ 8 * ((N : ℝ) * z) * lam * S ^ 3 := by ring
+      _ ≤ 4 * 10 ^ 8 * S * lam * S ^ 3 := by gcongr
+      _ = (4 * 10 ^ 8 * S ^ 4) * lam := by ring
+      _ ≤ lam ^ 2 * lam := by gcongr
+      _ = lam ^ 3 := by ring
+  have wronskian_valuation_bounds_2 : (N : ℝ) * (hc + S ^ 30) ≤ G := by linarith [pow_pos hS0 30]
+  have k_mul_lam_div_le_g : (k : ℝ) * (lam / k) ≤ G := by
+    rw [theorem_implies]; linarith [le_self_pow₀ sigmoid_lt_one_x (show 3 ≠ 0 by norm_num)]
+  have term_odirzr : Real.log (((2 * Y : ℕ) : ℝ)) ≤ S := by
+    push_cast
+    rw [Real.log_mul (by norm_num) (by linarith)]
+    have : Real.log 2 < 1 := by
+      have := Real.log_two_lt_d9; linarith
+    linarith
+  have h_s4_le_lam : S ^ 4 ≤ lam / k := (pow_le_pow_right₀ hS1 (by omega)).trans ht
+  have h_bound_96 : ∀ r < N, ∀ B' e', 0 ≤ B' → B' ≤ G → e' ≤ 4 * r / S →
+      w.approximation_with_fixed_radius ω S n (fun _ => ![fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r,
+        fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r]) (paired_index_functions_vector Y ceiling_of_N) B' e' →
+      w.approximation_with_fixed_radius ω S n (fun _ => ![scaled_error_bound_gamma (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ)))
+          (fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r),
+        error_bound_no_gamma (1 / (2 * (B : ℝ))) (fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) r)])
+        (paired_index_functions_vector Y ceiling_of_N) (B' + hc) (e' + 2 / S) := by
+    intro r hr B' e' hB0 h_bound_ge coroot_commutes_with_other_e hH
+    have e_prime_bound : e' ≤ 3 / 2 := by
+      have h2 : (r : ℝ) ≤ N := by exact_mod_cast hr.le
+      have : 4 * (r : ℝ) / S ≤ 3 / 2 := by rw [div_le_iff₀ hS0]; linarith
+      linarith
+    have hst := w.entropy_decoupling_main hreg matrix_reduction le_rfl h_s4_le_lam (by rw [theorem_implies]; exact h_forall_k) k_mul_lam_div_le_g hσ1 h_sigma_in_s term_odirzr h_card_sum_2 h_gamma_bound_4 he0
+      he1 (by omega) (density_concentration_iteration.summable_recursive_vanishing h_card_sum_2 h_gamma_bound_4 hB1 r le_rfl) (om_le_s_minus_one r hr)
+      (fun i μ => density_concentration_iteration.incremental_bound _ he0 r i μ) (hlip r hr) (h_cong_lift r hr) hB0 h_bound_ge e_prime_bound hH
+    refine hst.mono (le_of_eq ?_) le_rfl
+    rw [h_c_def, theorem_implies]
+    push_cast
+    ring
+  have h_inductive_step_2 := w.swap_step_with_q_bound hreg h_card_sum_2 h_gamma_bound_4 he0 he1 (by omega) hz ideal_power_membership_2 height_bound_with_discriminant_height_and_lattice_definitions wronskian_valuation_bounds_2 hswap h_last_component_19 h_bound_96
+  have bounded_coeff_sum : bounded_coefficient_condition_additive_combinatorics_sieve ω S n (fun (_ : Nat.Primes) (_ : Unit) =>
+      fold_list (adjusted_difference (lam / k) ((k : ℝ) * (lam / k))) (1 / (2 * (B : ℝ))) N) := by
+    refine ⟨fun P _ => ⟨fun _ => density_concentration_iteration.summable_recursive_vanishing h_card_sum_2 h_gamma_bound_4 hB1 N (by omega), fun _ m μ => ?_⟩, by simp; linarith, h_remaining_assumption⟩
+    have h1 := density_concentration_iteration.quarter_r_bound h_gamma_bound_4 he0 N m μ
+    linarith
+  have h_approx_cond_14 := main_construction_data_additive_combinatorics_sieve.compatibility_condition_extension_data_boundedness.convex_combination_toward_point hreg bounded_coeff_sum (by simp; linarith) h_complexity_bound_4 h_good_regime (fun _ => h_eq_q)
+    (by linarith) (by rw [div_le_one hS0]; linarith) h_inductive_step_2
+  rw [density_concentration_iteration.equals_density transition_matrix_existence h_lam_nonneg he0 N]
+  intro X hX
+  refine (h_approx_cond_14 X hX).mono ?_ ?_
+  · have hLc : 4 * 10 ^ 8 ≤ L ^ (c₀ + 37) := by
+      calc (4 * 10 ^ 8 : ℝ) ≤ 2 ^ 37 := by norm_num
+        _ ≤ 2 ^ (c₀ + 37) := pow_le_pow_right₀ (by norm_num) (by omega)
+        _ ≤ L ^ (c₀ + 37) := pow_le_pow_left₀ (by norm_num) hL2 _
+    have house_pow_le_pow_house : L ^ (c₀ + 40) = L ^ 3 * L ^ (c₀ + 37) := by rw [← pow_add]; ring_nf
+    have hpos : 0 ≤ (N : ℝ) * lam * z * L ^ 3 := by positivity
+    calc (N : ℝ) * (hc + S ^ 30) + S ^ 30 + 2 * S ^ 30 ≤ 4 * 10 ^ 8 * N * lam * z * L ^ 3 := hHL
+      _ = (N * lam * z * L ^ 3) * (4 * 10 ^ 8) := by ring
+      _ ≤ (N * lam * z * L ^ 3) * L ^ (c₀ + 37) := mul_le_mul_of_nonneg_left hLc hpos
+      _ = N * lam * z * L ^ (c₀ + 40) := by rw [house_pow_le_pow_house]; ring
+  · rw [← add_div, div_le_div_iff_of_pos_right hS0]
+    linarith
+
+end additive_combinatorics_sieve

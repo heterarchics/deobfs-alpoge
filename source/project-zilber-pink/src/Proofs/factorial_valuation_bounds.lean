@@ -1,0 +1,131 @@
+import Proofs.galois_descent_homomorphism
+import Proofs.valuation_comap_galois
+import Proofs.polynomial_growth_closure_2
+
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.H.transcendence_basis_automorphism
+open MvPolynomial matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.polynomial_height_bounds_2 almost_complex_lattice_automorphic.H.countability_and_automorphisms almost_complex_lattice_automorphic.H.valuation_injectivity_ring_hom almost_complex_lattice_automorphic.H.galois_vanishing_ratios almost_complex_lattice_automorphic.data_bundle_almost_complex_lattice_automorphic
+open matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds hiding rho_structure
+open matrix_quadratic_form_bounds.F (proportional_entries_from)
+
+theorem factorial_exponential_bound {a b : ℕ} (h : a ≤ b) : a.factorial ≤ 2 ^ (b * b) := (Nat.factorial_le h).trans
+  ((Nat.factorial_le_pow _).trans (by rw [pow_mul 2]; exact Nat.pow_le_pow_left Nat.lt_two_pow_self.le _))
+
+open Classical in
+theorem jacobson_property_holds : combined_hypothesis_set_a := by
+  intro field_automorphism_transfer_instance hm free _ to_witness pu automorphism_power_factorization_height_bound_galois_descent D C ζ hz m₀ n N e M K _ _ _ j Ψ t b c₀ p hp eval_shift_hom triangular_action_conditions e0 M0 p0 ht
+  generalize hΨ : insert (0 : K) Ψ = h_val_order
+  intro hb
+  have h0 : Ψ ⊆ h_val_order := hΨ ▸ @Finset.subset_insert _ (_) _ _
+  have h1 : ∀ o, b o = 0 ∨ b o ∈ Ψ := fun o => (@Finset.mem_insert _ (_) _ _ _).1 (hΨ ▸ (hb o).1)
+  by_cases hψ : ∀ ψ ∈ Ψ, N * ψ ∈ over_element_in_subring t
+  swap
+  · exact ⟨0, fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ tow => (hψ tow.2.2.1).elim⟩
+  obtain ⟨q, c1, hq, eq⟩ := exists_b_matching_v (T := t) (a := fun c => N * b (some c)) fun c =>
+    (h1 _).elim (fun h => by rw [h, mul_zero]; exact zero_mem _) (hψ _)
+  obtain ⟨𝓖, h_cover_8⟩ := IsNoetherian.noetherian (RingHom.ker (eval_ring_hom_transcendence_valuation_bounds_3 (Subtype.val : h_val_order → K)))
+  choose sz log_height_upper_bound_height_bounds_and_monotonicity using exists_integer_polynomial_relation (τ := h_val_order)
+  obtain ⟨abs_le_one_cases, fr⟩ := free D C ζ hz m₀
+  have x1 := (polynomial_height_bounds_2.rho_structure.const e).mul polynomial_height_bounds_2.rho_structure.identity_is_polynomial_growth
+  have c0_prime_bound := x1.mul polynomial_height_bounds_2.rho_structure.identity_is_polynomial_growth
+  have one_le_y_x := (c0_prime_bound.add polynomial_height_bounds_2.rho_structure.identity_is_polynomial_growth).add (polynomial_height_bounds_2.rho_structure.const (c1 + N * M + 1))
+  have integer_matrix_one := ((property_preserved_under_composition_polynomial_height_bounds_8 (property_preserved_under_composition_polynomial_height_bounds_8 one_le_y_x)).add (polynomial_height_bounds_2.rho_structure.const 1)).add (polynomial_growth_power 2 ((polynomial_growth_power (Fintype.card (Fin (C.r 3)))
+    ((polynomial_height_bounds_2.rho_structure.const (n ^ n)).mul one_le_y_x)).mul one_le_y_x))
+  have n0_times_c0_cubed_bound := (polynomial_height_bounds_2.rho_structure.const m₀).mul polynomial_height_bounds_2.rho_structure.identity_is_polynomial_growth
+  obtain ⟨main_result_step_three, h4⟩ := (((polynomial_height_bounds_2.rho_structure.const (N * M)).add (polynomial_growth_power abs_le_one_cases polynomial_height_bounds_2.rho_structure.identity_is_polynomial_growth)).add (x1.add (c0_prime_bound.mul c0_prime_bound))).add
+    ((n0_times_c0_cubed_bound.mul n0_times_c0_cubed_bound).mul (((integer_matrix_one.mul integer_matrix_one).mul (integer_matrix_one.mul integer_matrix_one)).add ((integer_matrix_one.add (polynomial_height_bounds_2.rho_structure.const 1)).mul integer_matrix_one)))
+  refine ⟨main_result_step_three + 𝓖.sup sz + M + 3, fun a m I s s' x k _ y U N₀ P v 𝒬 w tow hI ht' loc countable_polynomial z0 ad pr r1 r2 minimum_exponential_sum_implies_zero_derivative hQ =>
+    ⟨fun p h => ?_, fun l Y Λ lp Pl homogeneous_valuation_norm_bounds => ?_⟩⟩
+  · obtain ⟨a, b, c, -, π, i, i0, -, d, -, f⟩ := hQ p h
+    exact ⟨a, b, c, f ▸ pow_lt_one₀ zero_le' d i0.ne'⟩
+  by_cases ha : ∀ ψ ∈ Ψ, a ψ < P
+  swap
+  · exact ⟨1, 0, one_pos, Nat.one_le_two_pow, fun p h => (ha fun ψ b => ((hQ p h).2.2.2.1 ψ b).1).elim⟩
+  subst hI
+  replace h4 := h4 (P + Y) (by omega)
+  dsimp only at h4
+  obtain ⟨L, _, _, _, i, J, T, hT, left_kernel_of_one_minus_eps, mon, tr⟩ := p_adic_lift_bound ht j fun r => e * Nat.card Λ.G * a (t r)
+  have bounded_by_rho : (M : L) ≠ 0 := Nat.cast_ne_zero.2 M0.ne'
+  have hu : ∀ o, M * (i (b o) / M) = i (b o) := fun o => mul_div_cancel₀ _ bounded_by_rho
+  have ju : ∀ o, J (i (b o) / M) = root_of_unity_or_theta C ζ I.c₀ p o := fun o => by
+    rw [map_div₀, left_kernel_of_one_minus_eps, (hb o).2, map_natCast, mul_div_cancel_left₀ _ (Nat.cast_ne_zero.2 M0.ne')]
+  obtain ⟨q', V, hq', hV⟩ := algebraically_closed_root_existence Λ hp p0 J fun c => ju (some c)
+  have variable_inl : Nat.card Λ.G ≤ P + Y := Λ.card.2.trans (Nat.le_add_left _ _)
+  have teichmuller_lift_zero_teichmuller_lift_aggregation : ∀ {c}, c ≤ P → e * Nat.card Λ.G * c ≤ e * (P + Y) * (P + Y) := fun h =>
+    Nat.mul_le_mul (Nat.mul_le_mul_left e variable_inl) (h.trans (Nat.le_add_right _ _))
+  obtain ⟨R, fin24_to_fin4_integer_table, etale_lifting_2⟩ := two_polynomial_root_structure hT (t := fun r => i (t r)) (Y := e * (P + Y) * (P + Y) + (P + Y) + (c1 + N * M + 1))
+    (bound_monotonicity_diophantine_approximation_valuation_3 hq' (by omega)) (bound_monotonicity_diophantine_approximation_valuation_3 hq (by omega)) (mul_pos triangular_action_conditions M0) (up_integer_matrix_bound Nat.lt_two_pow_self.le (by omega)) (fun r => by
+      rw [mon]
+      exact ⟨(((lattice_reindexing_linear_maps.projection_2 _).pow _).mul (lattice_reindexing_linear_maps.projection_2 _)).mono (by have := teichmuller_lift_zero_teichmuller_lift_aggregation (ha _ (tow.2.1 r)).le; omega) (by simpa using one_le_pow_two _),
+        mul_mem (pow_mem (mem_adjoin_range_T T _) _) (mem_adjoin_range_T T _)⟩) (u := fun c => i (b (some c)) / M) fun c => by
+      rw [Nat.cast_mul, mul_assoc, hu, ← map_natCast i, ← map_mul,
+        show eval_ring_hom_transcendence_valuation_bounds_3 (fun r => i (t r)) = i.comp (eval_ring_hom_transcendence_valuation_bounds_3 t) from RingHom.ext fun f => (ring_hom_commutes_aeval_valuation_injectivity_ring_hom i t f).symm, ← Polynomial.hom_eval₂, eq, map_zero]
+  generalize e * (P + Y) * (P + Y) + (P + Y) + (c1 + N * M + 1) = Y' at h4 fin24_to_fin4_integer_table etale_lifting_2
+  generalize one_point_weighted_sum_probabilistic_independence_bounds : scaling_factor_existence (scaling_factor_existence Y') + 1 + ((n ^ n * Y') ^ Fintype.card (Fin (C.r 3)) * Y') ^ 2 = Z at h4
+  rw [← Nat.cast_pow] at etale_lifting_2
+  have S : good_tuple_structure_polynomial_representation_and_determinant_solvers Λ I.c₀ p Ψ t N e M ((N * M) ^ scaling_factor_existence Y') a i J T (fun o => i (b o) / M) V := ⟨hm, hz, hp, p0, tow, hT, mon, M0,
+    mul_pos e0 Nat.card_pos, fun o => ⟨ju o, (h1 o).imp (fun h => by rw [h, map_zero, zero_div]) fun h => ⟨_, h, hu o⟩⟩,
+    fun z => ⟨(hV z).1, (etale_lifting_2 _ (hV z).2).1⟩⟩
+  have key : ∀ z : Λ.A × Λ.A, ∃ N' : ℕ, 0 < N' ∧ N' ≤ 2 ^ (Z * Z * (Z * Z) + (Z + 1) * Z) ∧ (V z.1 ≠ V z.2 →
+      ∃ (Q : Polynomial (MvPolynomial _ ℤ)) (μ : _ →₀ ℕ), Q.eval₂ (eval_ring_hom_transcendence_valuation_bounds_3 T) (((N * M) ^ scaling_factor_existence Y' : ℕ) * (V z.1 - V z.2)) = 0 ∧
+        μ.degree = (Q.coeff 0).totalDegree ∧ N' = ((∏ i, (μ i).factorial : ℕ) * (Q.coeff 0).coeff μ).natAbs) := fun z => by
+    by_cases h : V z.1 = V z.2
+    · exact ⟨1, one_pos, Nat.one_le_two_pow, fun a => (a h).elim⟩
+    have := (etale_lifting_2 _ (hV z.1).2).2 _ (hV z.2).2
+    obtain ⟨Q, μ, N', a1, a2, a3, a_le_t_minus_invR_times_J_with_Q, ackermann_bound_by_A⟩ := bounded_coefficient_multivariate_polynomial_existence hT (Z := Z) (mul_ne_zero (Nat.cast_ne_zero.2 (pow_pos (mul_pos triangular_action_conditions M0) _).ne')
+      (sub_ne_zero.2 h)) (height_monotone_in_index this.1 (by omega)) ((orbit_card_bound hT this.2).trans (by omega))
+    exact ⟨N', a_le_t_minus_invR_times_J_with_Q, ackermann_bound_by_A, fun _ => ⟨Q, μ, a1, a2, a3⟩⟩
+  choose N' n0 n1 shift_two using key
+  obtain ⟨NF, f_i_nonzero, f1, f2⟩ := fr l Y Λ homogeneous_valuation_norm_bounds
+  have kX := Nat.mul_le_mul_left m₀ (Λ.card.1.trans (Nat.le_add_left Y P))
+  refine ⟨N * M * NF * (e * Nat.card Λ.G * (e * Nat.card Λ.G * P).factorial) * ∏ z, N' z, 0,
+    mul_pos (mul_pos (mul_pos (mul_pos triangular_action_conditions M0) f_i_nonzero) (mul_pos S.e0 (Nat.factorial_pos _))) (Finset.prod_pos fun z _ => n0 z),
+    up_integer_matrix_bound (product_of_powers_of_two_bound (product_of_powers_of_two_bound (product_of_powers_of_two_bound Nat.lt_two_pow_self.le (up_integer_matrix_bound f1 (Nat.pow_le_pow_left (Nat.le_add_left Y P) abs_le_one_cases)))
+      (product_of_powers_of_two_bound (up_integer_matrix_bound Nat.lt_two_pow_self.le (Nat.mul_le_mul_left e variable_inl)) (factorial_exponential_bound (teichmuller_lift_zero_teichmuller_lift_aggregation le_rfl))))
+      (up_integer_matrix_bound (product_bound_by_power_valuation_injectivity_ring_hom n1) (Nat.mul_le_mul_right _ (by simpa using Nat.mul_le_mul kX kX))))
+      (h4.trans (Nat.pow_le_pow_right (by omega) (by omega))), fun p' h nd O hO => ?_⟩
+  obtain ⟨pp, w_of_EE_identity, w_of_WEx_identity, W_cubed_zero, π, j', ring_int_embedding, left_comp_is_lie_hom, W_Ex_zero_if_EE_eigen, h_val_eq_max, extended_weight_root_height_bounds_3⟩ := hQ p' h
+  rw [← hO] at w_of_EE_identity w_of_WEx_identity W_cubed_zero W_Ex_zero_if_EE_eigen h_val_eq_max extended_weight_root_height_bounds_3
+  rw [Bool.eq_false_iff.2 ht']
+  intro F _ _ _ ξ G ev ok gt hy submatrix_2
+  replace submatrix_2 : ∀ f, analytic_path_structure f P → aeval y f = 0 → aeval ξ f = 0 := fun f a c =>
+    submatrix_2 f a ((ring_hom_commutes_aeval_valuation_injectivity_ring_hom (algebraMap k ℂ) y f).symm.trans (by rw [c, map_zero]))
+  have u := matrix_quadratic_form_bounds.number_theoretic_transfer.height_bound_thue_siegel.valuation_nat_eq_one_when_coprime O (map_natCast (algebraMap k ℂ) p' ▸ (matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.valuation_lt_one_comap_iff O _ _).1 w_of_EE_identity) pp nd
+  have twisted_action_on_triple := divisor_valuation_is_unit (dvd_mul_right _ _) u
+  have ub := divisor_valuation_is_unit (dvd_mul_right _ _) twisted_action_on_triple
+  have nonunit_shift_preserves_nonunit := divisor_valuation_is_unit (dvd_mul_left _ _) twisted_action_on_triple
+  have is_unit_det_of_is_unit := divisor_valuation_is_unit (dvd_mul_right _ _) ub
+  have integer_matrix_one : (y I.z : ℂ) ≠ 0 := fun h => z0 (Subtype.ext h)
+  have nat_poly_bound_growth_bound_predicates : ∀ {c d : k} {r : ℕ}, (O.comap (algebraMap k ℂ)).valuation c = (O.comap (algebraMap k ℂ)).valuation d ^ r →
+      O.valuation c = O.valuation d ^ r := fun h => by
+    rw [← map_pow, matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.comap_valuation_eq_iff_valuation_gauss_sum_transcendence, map_pow, map_pow] at h; exact h
+  have matrix_right_inverse : ∀ f : MvPolynomial h_val_order ℤ, aeval Subtype.val f = 0 → aeval (fun ψ => ξ (s ψ.1)) f = 0 :=
+    (fun f hf => (Ideal.span_le (I := RingHom.ker (eval_ring_hom_transcendence_valuation_bounds_3 fun ψ : h_val_order => ξ (s ψ)))).2 (fun f hf => (aeval_rename _ _ _).symm.trans
+      (submatrix_2 (rename (fun ψ : h_val_order => s ψ) f) (fun t ρ a c => aeval_rename (fun ψ : h_val_order => s ψ) t f ▸ mv_poly_height_bound_mono (log_height_upper_bound_height_bounds_and_monotonicity f)
+        ((Finset.le_sup hf).trans (by omega)) _ ρ a fun _ => c _) ((aeval_rename _ _ _).trans (r1 f (h_cover_8.le (Ideal.subset_span hf))))))
+      (h_cover_8.ge hf))
+  have matrix_left_inverse : ∀ o, ξ (s (b o)) = M * ξ (o.elim I.ζ (I.u false)) := (fun o => by
+      simpa [sub_eq_zero] using submatrix_2 _ (mv_poly_height_bound_mono (mv_poly_height_bound_sub (mv_poly_height_bound_mono (variable_satisfies (s (b o))) (Nat.le_add_left 1 M)) (mv_poly_height_bound_mul
+        (mv_poly_const_height_bound (n := M) Nat.lt_two_pow_self.le) (variable_satisfies (o.elim I.ζ (I.u false))))) (by omega)) (by simp [r2]))
+  have unit_shift_lemma : ∀ r, ξ (s (t r)) = ξ I.z ^ a (t r) * ξ (s' r) := fun r => by
+      simpa [sub_eq_zero] using submatrix_2 _ ((((integer_matrix_properties.X (s (t r))).mono (by omega) le_rfl).sub_2 ((((integer_matrix_properties.X I.z).pow (a (t r))).mul
+        (integer_matrix_properties.X (s' r))).mono (by have := ha _ (tow.2.1 r); omega) (B' := 1) (by simp))).mono le_rfl
+        (by simpa [one_add_one_eq_two] using prime_at_least_two (a := 1) (b := P) (by omega))) (by simp [minimum_exponential_sum_implies_zero_derivative])
+  have pair_four_eq_neg_2 : ∀ z, V z ∈ over_element_in_subring fun o => i (b o) / M := fun z => adjoin_membership_transfer (.id L)
+    (fun c => T_i_in (fun o => i (b o) / M) (some c)) (mem_adjoin_iff_isIntegral_transcendence_valuation_bounds.2 ⟨q', hq'.1, (hV z).2⟩)
+  have K_difference_in_span : ξ I.z ≠ 0 := fun h => integer_matrix_one ((hy _).symm.trans (by rw [h, val_phi_zero]))
+  obtain ⟨φ, g, g_at_base, g1, g2, eta2_over_eta3_cubed, analytic_zeta_polynomial_dependence_result⟩ := S.scaled_y0 tr h0 (fun o => ⟨(hb o).1, hu o⟩) pair_four_eq_neg_2 G ok K_difference_in_span matrix_right_inverse matrix_left_inverse unit_shift_lemma
+  obtain ⟨q'', V', hq'', hV'⟩ := algebraically_closed_root_existence Λ (ok.1.2 false).1 (ok.1.2 false).2.1 G.j (ok.1.2 false).2.2
+  refine S.factorial_power_bound_inductive_growth_and_conjugacy_bounds field_automorphism_transfer_instance to_witness pu automorphism_power_factorization_height_bound_galois_descent eval_shift_hom loc ad pr lp integer_matrix_one w_of_WEx_identity (fun ψ h => ⟨(W_cubed_zero ψ h).1.le, nat_poly_bound_growth_bound_predicates (W_cubed_zero ψ h).2⟩) ((matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.valuation_lt_one_comap_iff O _ _).1 W_Ex_zero_if_EE_eigen)
+    (fun z h c => (matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.valuation_le_comap_iff O _ _ _).1 (h_val_eq_max ⟨z, h⟩ ((matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.valuation_lt_one_comap_iff O _ _).2 c))) (nat_poly_bound_growth_bound_predicates extended_weight_root_height_bounds_3)
+    (Nat.not_dvd_of_pos_of_lt ring_int_embedding (by omega)) (fun O => f2 p hp _ O p0) ?_ (divisor_valuation_is_unit (dvd_mul_right _ _) nonunit_shift_preserves_nonunit) ?_
+    (fun z z' h => ?_) G ev gt hy (fun z => ?_) φ g g_at_base g1 g2 eta2_over_eta3_cubed analytic_zeta_polynomial_dependence_result
+  · rw [mul_right_comm, Nat.cast_mul, map_mul, ub, Nat.cast_pow, map_pow, is_unit_det_of_is_unit, one_pow, one_mul]
+  · rw [Nat.cast_mul, map_mul, divisor_valuation_is_unit (dvd_mul_right _ _) is_unit_det_of_is_unit, divisor_valuation_is_unit (dvd_mul_left _ _) nonunit_shift_preserves_nonunit, one_mul]
+  · obtain ⟨Q, μ, a1, a2, a3⟩ := shift_two (z, z') h
+    exact ⟨Q, μ, a1, a2, a3 ▸ divisor_valuation_is_unit ((Finset.dvd_prod_of_mem N' (Finset.mem_univ (z, z'))).mul_left _) u⟩
+  · rw [← G.j.injective ((hV' z).1.trans (ok.2 false z).symm)]
+    exact adjoin_membership_transfer (.id F) (fun c => T_i_in ξ _) (mem_adjoin_iff_isIntegral_transcendence_valuation_bounds.2 ⟨q'', hq''.1, (hV' z).2⟩)
+
+end almost_complex_lattice_automorphic.H.transcendence_basis_automorphism

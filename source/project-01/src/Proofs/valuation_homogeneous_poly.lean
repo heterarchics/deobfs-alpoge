@@ -1,0 +1,8 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.residue_field_perfect_bound
+
+namespace ideal_saturation_main_theorems
+
+theorem polynomial_valuation_homogeneous_implication : polynomial_action_properties → derivation_frame_existence.valuation_theoretic_facts → coefficient_height_control := fun m _ => valuation_residue_bounds.from_avg m
+
+end ideal_saturation_main_theorems

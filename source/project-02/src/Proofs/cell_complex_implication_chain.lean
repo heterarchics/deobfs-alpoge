@@ -1,0 +1,53 @@
+import Proofs.approximation_system_props
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.cell_complex_analytic_continuation
+open integral_covering_and_lifting.germ_structure_main_theorem
+
+structure manifold_structure : Prop where
+  admissible_axioms_2 : admissible_axioms
+  cells : integral_covering_and_lifting.coefficient_bundle.pair_with_step_bound
+  embedding_structure_valuation_independence_properties : embedding_structure_sieve_bilinear_intersection_axioms
+  implication_chain_3 : integral_schmidt_main
+  over_valuation_subring : germ_structure_exists
+  manifold_implies : germ_factorization_property
+  nonvanishing_implies_approx : nonvanishing_implies_approximation_property
+  lattice_approximation_2 : lattice_approximation
+  hahn_liftability : hahn_series_liftability
+  field_prop : splitting_and_finiteness_property
+
+def cell_structure_implies_opaque_prop : Prop := manifold_structure → main_approximation_property_resolution_approximation_system
+
+def cell_complex_hypotheses_imply_opaque_prop_a : Prop := manifold_structure → ring_hom_preserves_system_properties
+
+def cell_complex_hypotheses_with_prop_b_imply_prop_c : Prop := manifold_structure → ring_hom_preserves_system_properties → nondegeneracy_and_range_property
+
+def cell_complex_hypotheses_with_prop_c_imply_prop_d : Prop := manifold_structure → nondegeneracy_and_range_property → valuation_bound_property_resolution_approximation_system
+
+def cell_complex_hypotheses_imply_opaque_prop_e : Prop := manifold_structure → approximation_with_nonvanishing_property
+
+def cell_complex_hypotheses_imply_opaque_prop_f : Prop := manifold_structure → specialization_with_vanishing_property
+
+def long_implication_chain_to_analytic_continuation_bound_germ_structure_main_theorem : Prop := manifold_structure → main_approximation_property_resolution_approximation_system → ring_hom_preserves_system_properties → nondegeneracy_and_range_property → valuation_bound_property_resolution_approximation_system → approximation_with_nonvanishing_property →
+    specialization_with_vanishing_property → height_bound_via_log_differences
+
+structure valuation_subring_axioms : Prop where
+  cell_implies_prop : cell_structure_implies_opaque_prop
+  implies_prop_a : cell_complex_hypotheses_imply_opaque_prop_a
+  implies_prop_c : cell_complex_hypotheses_with_prop_b_imply_prop_c
+  prop_c_implies_prop_d : cell_complex_hypotheses_with_prop_c_imply_prop_d
+  implies_opaque_e : cell_complex_hypotheses_imply_opaque_prop_e
+  cell_hypotheses_imply_prop : cell_complex_hypotheses_imply_opaque_prop_f
+  analytic_continuation_from_axioms : long_implication_chain_to_analytic_continuation_bound_germ_structure_main_theorem
+
+theorem valuation_subring_axioms.top (h : valuation_subring_axioms) (stalk_ring_hom_compatibility : manifold_structure) : height_bound_via_log_differences := by
+  have cell_implies_prop : main_approximation_property_resolution_approximation_system := h.cell_implies_prop stalk_ring_hom_compatibility
+  have implies_prop_a : ring_hom_preserves_system_properties := h.implies_prop_a stalk_ring_hom_compatibility
+  have implies_prop_c : nondegeneracy_and_range_property := h.implies_prop_c stalk_ring_hom_compatibility implies_prop_a
+  have prop_c_implies_prop_d : valuation_bound_property_resolution_approximation_system := h.prop_c_implies_prop_d stalk_ring_hom_compatibility implies_prop_c
+  have implies_opaque_e : approximation_with_nonvanishing_property := h.implies_opaque_e stalk_ring_hom_compatibility
+  have cell_hypotheses_imply_prop : specialization_with_vanishing_property := h.cell_hypotheses_imply_prop stalk_ring_hom_compatibility
+  have analytic_continuation_from_axioms : height_bound_via_log_differences := h.analytic_continuation_from_axioms stalk_ring_hom_compatibility cell_implies_prop implies_prop_a implies_prop_c prop_c_implies_prop_d
+    implies_opaque_e cell_hypotheses_imply_prop
+  exact analytic_continuation_from_axioms
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.cell_complex_analytic_continuation

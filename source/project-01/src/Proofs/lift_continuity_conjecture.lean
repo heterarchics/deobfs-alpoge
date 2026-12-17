@@ -1,0 +1,38 @@
+import Proofs.tower_equidistribution_conjectures
+
+namespace bounded_height_framework_2.power_of_two_bounds_2
+open entropy_decomposition_determinant entropy_decomposition_determinant.finite_strict_complete_distance
+
+theorem lift_continuity_conjecture_theorem : lift_continuity_conjecture := by
+  intro p _ B _ _ j Ω N κ η r X P G τ L S S' hS
+  have hrel : ∀ A A' : N.Sub Unit, valued_lattice.rel A A' = r_log_bound A - r_log_bound (A ⊓ A') := fun _ _ => rfl
+  have h_rel_eq : ∀ A A' : Ω.Sub Unit, valued_lattice.rel A A' = r_log_bound A - r_log_bound (A ⊓ A') := fun _ _ => rfl
+  have e1 := L.length S
+  rw [inf_eq_left.2 hS] at e1
+  refine ⟨fun h0 k_nonneg_2 hS' => ?_, fun hle => ?_⟩
+  · have e2 := L.length S'
+    have phi_preserves_sum_condition := L.length (S ⊔ S')
+    have bounded_rational_projection_from_linear_map := L.length (S ⊓ S')
+    rw [inf_eq_right.2 h0] at e1
+    rw [inf_eq_left.2 hS', inf_eq_right.2 k_nonneg_2] at e2
+    rw [inf_eq_left.2 (sup_le hS hS'), inf_eq_right.2 (h0.trans le_sup_left)] at phi_preserves_sum_condition
+    rw [inf_eq_left.2 (inf_le_left.trans hS), inf_eq_right.2 (le_inf h0 k_nonneg_2)] at bounded_rational_projection_from_linear_map
+    simp only [Set.mem_Icc] at e1 e2 phi_preserves_sum_condition bounded_rational_projection_from_linear_map
+    have hinf : L.lift (S ⊓ S') = L.lift S ⊓ L.lift S' := L.lift_inf S S' k_nonneg_2
+    have hsup : L.lift S ⊔ L.lift S' ≤ L.lift (S ⊔ S') :=
+      sup_le (L.mono le_sup_left) (L.mono le_sup_right)
+    have m1 := modular_law S S'
+    have rho_inv_mul_eq_one := modular_law (L.lift S) (L.lift S')
+    rw [← hinf] at rho_inv_mul_eq_one
+    refine ⟨?_, ?_⟩
+    · rw [h_rel_eq, hrel, ← hinf, abs_le]
+      constructor <;> linarith
+    · rw [hrel, inf_eq_right.2 hsup]
+      linarith
+  · have e2 := L.length S'
+    rw [inf_eq_left.2 (hle.trans hS)] at e2
+    simp only [Set.mem_Icc] at e1 e2
+    have hK : r_log_bound (S' ⊓ X.kernel_sub P) ≤ r_log_bound (S ⊓ X.kernel_sub P) := val_strictMono_2.monotone (inf_le_inf_right _ hle)
+    linarith
+
+end bounded_height_framework_2.power_of_two_bounds_2

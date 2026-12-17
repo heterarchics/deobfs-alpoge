@@ -1,0 +1,10 @@
+import Proofs.conjunction_bundle_instance_2
+import Proofs.split_poly_discriminant
+import Proofs.finite_place_valuation_lemma
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+theorem invariant_2 : binomial_factor ∧ finrank_scaling ∧ odd_degree_discriminant_root_separation ∧ reverse_polynomial_roots :=
+  adelic_transcendence_setup.seq_elem.top adelic_structure.resultant_vandermonde_product adelic_structure.main_result_140
+
+end bounded_height_framework.height_bound_conjectures_2

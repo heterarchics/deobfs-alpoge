@@ -1,0 +1,4 @@
+import Statements.ArtinHolomorphy
+import Proofs.galois_artin_l_function
+
+theorem artin_holomorphy_proved : ArtinHolomorphy.Statement := spectral_character_approximation.ring_like_structure_on_relation.main_theorem_c_via_alias

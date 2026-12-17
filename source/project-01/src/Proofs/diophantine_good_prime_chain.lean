@@ -1,0 +1,6 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.stabilizer_lattice_factorization_3
+
+namespace ideal_saturation_main_theorems
+theorem diophantine_implies_good_prime_chain : diophantine_hypotheses → flat_implies_good_prime_chain := fun k => analytic_diophantine_approximation.from_avg k.sat
+end ideal_saturation_main_theorems

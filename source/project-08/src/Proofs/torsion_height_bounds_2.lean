@@ -1,0 +1,126 @@
+module
+
+public import Proofs.torsion_height_bound_2
+public import Proofs.adic_spectral_norm_closure
+public import Proofs.amgm_pair_valuation_property
+public import Proofs.weierstrass_derivative_add
+public import Proofs.weierstrass_addition_formula
+public import Proofs.lattice_projection_additivity
+public import Proofs.add_circle_norm_bound
+public import Proofs.weierstrass_valuation_bound
+public import Proofs.weierstrass_curve_period
+public import Proofs.scalar_product_invariance
+public import Proofs.lattice_divisibility_scaled
+public import Proofs.conductor_height_weierstrass
+public import Proofs.discriminant_nonzero
+public import Proofs.lattice_period_membership
+public import Proofs.torsion_structure_theorem
+public import Proofs.meromorphic_valuation_bound
+public import Proofs.galois_torsion_descends
+public import Proofs.galois_rep_torsion
+public import Proofs.weierstrass_derivative
+public import Proofs.weierstrass_p_discriminant
+public import Proofs.height_discriminant_conductor
+public import Proofs.lattice_coset_index
+public import Proofs.nonarch_val_weierstrass_curve
+public import Proofs.galois_adjoin_correspondence
+public import Proofs.weierstrass_addition
+public import Proofs.weierstrass_p_identities
+public import Proofs.eisenstein_series_bounds
+public import Proofs.period_lattice_swap
+public import Proofs.scaled_lattice_period
+public import Proofs.valuation_height_instance
+public import Proofs.nonarchimedean_valuation_props
+public import Proofs.valuation_height_symmetry
+public import Proofs.weierstrass_valuation_bounds_2
+public import Proofs.neg_log_max_min_bounds
+public import Proofs.nonarchimedean_val_bounds
+public import Proofs.nonarchimedean_curve_valuation
+public import Proofs.place_sum_height_formula
+public import Proofs.weierstrass_laurent_limits
+public import Proofs.valuation_dimension_bound
+public import Proofs.galois_valuation_extension
+public import Proofs.conductor_valuation_bounds
+public import Proofs.torsion_height_bound
+public import Proofs.valuation_height
+public import Proofs.weierstrass_discriminant
+public import Proofs.weierstrass_point_commutes
+public import Proofs.canonical_subgroup_torsion
+public import Proofs.trivial_abs_value_height
+public import Proofs.canonical_subgroup_holds
+public import Proofs.weierstrass_variable_change_2
+public import Proofs.rational_height_valuation
+public import Proofs.coprime_curve_height
+public import Proofs.weierstrass_torsion_galois
+public import Proofs.alg_indep_shift_autom
+public import Proofs.torsion_descent
+public import Proofs.torsion_descent_2
+public import Proofs.weierstrass_p_derivative_lattice
+public import Proofs.unipotent_matrix_identities
+public import Proofs.quadratic_cubic_transform
+public import Proofs.weierstrass_p_derivatives_2
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem local_height_addition_formula_on_minimal_model : local_height_addition_formula :=
+  main_result_valuation_height_bounds_5_3 (general_valuation_implies_large_small_case valuation_addition_general_property_valuation_height_bounds_5_3)
+    (general_implies_small_bounded_identity valuation_addition_general_property_valuation_height_bounds_5_3) (nonarchimedean_valuation_properties_bundle valuation_addition_general_property_valuation_height_bounds_5_3)
+
+theorem torsion_local_height_bound_on_minimal_model : torsion_local_height_bound :=
+  local_height_to_torsion_bound local_height_addition_formula_on_minimal_model (additive_implies_multiplicative_unconditional additive_sequence_bound_conclusion)
+
+theorem weierstrass_abc_valuation_bound : weierstrass_abc_bound :=
+  instance_valuation_height_bounds_5_4 height_one_spectrum_abc_instance discriminant_torsion_bound_main
+    (chain_to_valuation_bound_main (variable_change_invariance_from_opaque_hypothesis scaled_affine_isomorphism)
+      torsion_local_height_bound_on_minimal_model discriminant_torsion_bound_main)
+
+theorem global_torsion_height_bound_valuation_height_bounds_5_2 : global_torsion_height_bound_valuation_height_bounds_5_3 :=
+  instance_valuation_height_bounds_5_3 weierstrass_point_map_commutes_valuation_height_bounds_5_3 weierstrass_abc_valuation_bound
+
+theorem uniformization_from_finiteness_valuation_height_bounds_5_2 : uniformization_from_finiteness_valuation_height_bounds_5_3 := fun hf =>
+  have ha := weierstrass_addition_formula_result hf weierstrassP_main weierstrass_laar_limits_result
+  weierstrass_homomorphism_surjectivity_fiber hf (weierstrass_bijection_from_prereqs_valuation_height_bounds_5_2 hf (discriminant_zeros_main_result hf))
+    (weierstrass_addition_formula_from_prerequisites ha (weierstrass_parametrization_main_valuation_height_bounds_5_3 weierstrassP_main ha))
+
+theorem lattice_discriminant_from_finiteness_unconditional : lattice_discriminant_from_finiteness := fun hf =>
+  have hh := discriminant_zeros_main_result hf
+  have ho := modular_discriminant_nonzero hh weierstrassP_main
+  main_theorem_implication_b_valuation_height_bounds_5_2 lattice_index_multiplication_holds
+    (weierstrass_p_lattice_chain_main meromorphic_function_comparison_valuation_height_bounds_5_2 ho weierstrass_laar_limits_result lattice_index_multiplication_holds)
+    (half_period_weierstrass_product_identity_valuation_height_bounds_5 hf hh weierstrassP_main weierstrass_laar_limits_result
+      meromorphic_function_comparison_valuation_height_bounds_5_2 ho)
+
+theorem conditional_j_height_bound_from_three_hypotheses (hu : existence_of_period_pair_valuation_height_bounds_5_2) (hf : weierstrass_p_surjectivity_and_fiber_structure)
+    (hs : lattice_norm_lower_bound_by_height_valuation_height_bounds_5_2) : j_height_bound_conjecture_valuation_height_bounds_5 :=
+  have hg := uniformization_from_finiteness_valuation_height_bounds_5_2 hf
+  have hn := lattice_discriminant_from_finiteness_unconditional hf
+  have hb := main_theorem_implication_d hu (main_theorem_implication_c_placeholder hg hn lattice_quotient_by_torsion_point_unconditional)
+    main_result_instance_valuation_height_bounds_5 hs
+  have hc := main_theorem_implication_f_instance hb
+    (trivial_main_theorem_implication hu hg hn main_namespace_instance_3)
+  have ht := torsion_descent_via_structure weierstrass_point_map_commutes_valuation_height_bounds_5_3
+    (algebraicity_implies_torsion_descent_result finite_galois_stable_set_is_algebraic_result) torsion_structure_theorem hc
+  galois_representation_implication_valuation_height_bounds_5_2 galois_representation_from_torsion_valuation_height_bounds_5_2 galois_correspondence_from_representation_valuation_height_bounds_5_3 ht
+    galois_group_eigenvalue_or_contains_sl2
+    (galois_stable_torsion_height_bound (algebraic_canonical_subgroup_holds weierstrass_point_map_commutes_valuation_height_bounds_5_3 canonical_subgroup_independent_of_generator_valuation_height_bounds_5_2)
+      weierstrass_abc_valuation_bound (height_bound_from_torsion_instance weierstrass_point_map_commutes_valuation_height_bounds_5_3 hb)
+      (height_decomposition_implies_j_bound_result height_decomposition_main_result))
+    (intermediate_field_torsion_height_bound
+      (main_hypothesis_bundle_alias weierstrass_point_map_commutes_valuation_height_bounds_5_3 valuation_extension_galois_ramification_result main_theorem_valuation_height_bounds_5_3
+        global_torsion_height_bound_valuation_height_bounds_5_2 ht)
+      (valuation_construction_implies_dimension_bound height_decomposition_main_result))
+
+theorem conditional_main_consequence_from_four_hypotheses (hu : existence_of_period_pair_valuation_height_bounds_5_2) (hf : weierstrass_p_surjectivity_and_fiber_structure) (hs : lattice_norm_lower_bound_by_height_valuation_height_bounds_5_2)
+    (hj : conjecture_a_implies_finite_sum_equivalence) : main_consequence_package_valuation_height_bounds_5 := fun h =>
+  main_conjunction_of_two_properties (conditional_j_height_bound_from_three_hypotheses hu hf hs) scalar_matrix_height_decomposition_bound (hj h)
+
+theorem implies_uniform_bound_unconditional : implies_uniform_bound_from_height_and_radical :=
+  rational_height_bound_implication_valuation_height_bounds_5_2 height_log_bound_for_rationals_valuation_height_bounds_5_2
+
+theorem conditional_uniform_bound_from_four_hypotheses_v2 (hu : existence_of_period_pair_valuation_height_bounds_5_2) (hf : weierstrass_p_surjectivity_and_fiber_structure)
+    (hs : lattice_norm_lower_bound_by_height_valuation_height_bounds_5_2) (hz : abc_conjecture_implies_curve_height_bound) : abc_implies_uniform_bound := fun h =>
+  implies_uniform_bound_unconditional (conditional_j_height_bound_from_three_hypotheses hu hf hs) (hz h)
+
+end valuation_height_bounds_4

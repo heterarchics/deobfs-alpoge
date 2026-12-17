@@ -1,0 +1,9 @@
+import Proofs.weight_growth_rule_bounds
+
+noncomputable section
+namespace bounded_height_framework.E.local_field_graph_evaluation.approximation_transfer_3
+open entropy_decomposition_determinant
+open entropy_decomposition_determinant.module_map_teichmuller (boolean_formula ultrafilter_data)
+open entropy_decomposition_determinant.module_map_teichmuller.unitary_approximation_setup (expression_node_count)
+
+end bounded_height_framework.E.local_field_graph_evaluation.approximation_transfer_3

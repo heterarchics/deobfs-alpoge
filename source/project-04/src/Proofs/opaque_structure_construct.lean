@@ -1,0 +1,88 @@
+module
+public import Proofs.modular_form_wronskian_bound
+public import Proofs.product_ideal_derivation_val
+public import Proofs.derivation_square_zero_extension
+public import Proofs.adic_derivation_compat
+public import Proofs.prime_ideal_valuation_extension
+public import Proofs.derivation_ideal_nonsingular
+public import Proofs.derivation_ring_hom_commute
+public import Proofs.valuation_subring_point
+public import Proofs.germ_unit_nonvanishing_point
+public import Proofs.affine_open_germ_compat
+public import Proofs.valuation_subring_extension_2
+public import Proofs.matrix_derivation_decomposition
+public import Proofs.kahler_differential_span_3
+public import Proofs.kahler_module_rank_smooth
+public import Proofs.derivation_lift_valuation
+public import Proofs.valuation_subring_adjoin
+public import Proofs.product_formula_instance
+public import Proofs.abs_val_rat_coe
+public import Proofs.lift_preserves_properties
+public import Proofs.valuation_approximation_mono_2
+public import Proofs.valuation_ring_hom_props_2
+public import Proofs.altered_independence_chain
+public import Proofs.stalk_valuation_ring
+public import Proofs.iterate_monotone_bound
+public import Proofs.wronskian_derivation
+public import Proofs.transcendence_dim_bound
+public import Proofs.lift_preserves_conjunction
+public import Proofs.integral_element_transcendence
+public import Proofs.trace_polynomial_repr
+public import Proofs.trace_implication
+public import Proofs.kahler_differential_independence
+public import Proofs.implication_chain_main
+public import Proofs.valuation_norm_bound
+public import Proofs.germ_function_field
+public import Proofs.regular_valuation_quotient
+public import Proofs.product_formula_support
+public import Proofs.proper_closed_generic_point
+public import Proofs.place_conductor_norm
+public import Proofs.valuation_height_main_implication
+public import Proofs.admissibility_height_bound
+
+@[expose] public section
+
+namespace bounded_height_framework.distance_completeness
+
+theorem step_family : polynomial_conditions_structure where
+  prod_ideal_val_bnds := main_theorem_wrapper_valuation_wronskian_derivation_main
+  deriv_sq_zero := derivation_extension_formally_smooth_holds
+  adic_completion_derivation_2 := main_theorem_valuation_wronskian_derivation_main
+  prime_ideal_contain := valuation_subring_extension_local_wrapper
+  derivation_nonsingular := row_independent_implies_nonsingular_submatrix_ref
+  localFrame := opaque_main_theorem_implication_valuation_wronskian_derivation_main
+  centre := instance_valuation_wronskian_derivation_main
+  saturation_subalgebra_algebraic_dependence_and_saturation := holds_valuation_wronskian_derivation_main
+  variable_inclusion_map_substitution_polynomial_construction := germ_to_function_field_statement
+  valuation_subring_construction_3 := closed_point_valuation_stalk_valuation_wronskian_derivation_main_2
+  matrix_derivations := auxiliary_implication_instance
+  parameters := kaehler_differential_span_at_closed_point_main
+  rank := main_theorem_instance_valuation_wronskian_derivation_main
+  deriv_val_compat := main_theorem_proved
+  adjoin_closure := main_theorem_simplified_holds
+  option_eval_helper := product_formula_axioms_instance_valuation_wronskian_derivation_main
+  nonarch_root_bounds := implication_chain_one_instance_valuation_wronskian_derivation_main
+  height_sum_diophantine_approximation_framework_2_2 := lift_preserves_pair_properties_valuation_wronskian_derivation_main_3
+  bound_fn_props := implication_e_holds_valuation_wronskian_derivation_main
+  alg_indep_degree_bounds := lift_preserves_main_result_valuation_wronskian_derivation_main
+  valuation_approx_bounds_2 := main_prop_implication_f
+  genericPoint := main_result_valuation_wronskian_derivation_main_2
+  deriv_det_approx := relation_level_one_preserves_property
+  dualBasis := proves
+  bounded_dep_monotonicity := main_theorem_prop_implication_i
+  diophantine_bound_diagonal_specialization := lift_preserves_conjunction_instance
+  adic_val_bound := transcendence_basis_mult_property_holds
+  alg_indep_inversion_adjoin_2 := trace_polynomial_representation_holds
+  trace_multiplicative_bound := implication_a_to_c_via_trace
+  atlas := primitive_element_and_kahler_differential_chain
+  trans_basis_degree := implication_chain_b_main_result
+  adjoin_element_norm_bound_valuation_wronskian_derivation_main_3 := implication_single_a_valuation_wronskian_derivation_main_3
+  germ_to_function_field := affine_open_covering_property_instance
+  height_bound_implies_opaque_proposition := ideal_sheaf_data_main_result
+  integrality_bounds := product_formula_implies_support_finiteness
+  generic_point_regularity := main_result_29
+  placesOver := implication_single_d_main
+  height_norm_estimate := main_implication_a_holds_valuation_wronskian_derivation_main
+  conjunction_of_three_height_bounds_height_bound_roth_theorem := main_implication_b_holds
+
+end bounded_height_framework.distance_completeness

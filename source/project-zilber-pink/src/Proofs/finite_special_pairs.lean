@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.finite_special_pairs_2
+import Proofs.countable_field_property
+import Proofs.hecke_degree_bound
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.Top
+
+theorem finite_special_pairs_on_curve_holds : abc_analytic_foundation.small_leading_coefficient :=
+  abc_analytic_foundation.C.finite_special_pairs_on_curve_from_countability abc_analytic_foundation.E.e_independence_and_growth_bounds abc_analytic_foundation.C.uniform_degree_bound_corollary
+
+end abc_analytic_foundation.Top

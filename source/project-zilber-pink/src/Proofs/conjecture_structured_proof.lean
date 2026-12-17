@@ -1,0 +1,9 @@
+import Proofs.symplectic_main_conjecture
+import Proofs.bounded_n_spectral_transfer
+import Proofs.field_axiom_consequences
+
+open field_axiom_consequences in
+theorem field_axiom_consequences.main_conjecture_under_symplectic_hypotheses (o : axiom_bundle) : almost_complex_lattice_automorphic.uniform_annihilator_intertwining_subgroup :=
+  almost_complex_lattice_automorphic.spectral_decomposition_core.main_conjecture_under_symplectic_hypotheses (axiom_bundle_derives_torus_shift_covering o) (derive_symplectic_action_axiom o) (prop_16_axiom_bundle_derivations o) (span_surjectivity_from_axiom_bundle_axiom_bundle_derivations o) axiom_bundle_implications.S_squared_difference_bound (ring_homomorphism_properties_from_structure_axiom_bundle_field_properties o) (homomorphism_compatibility_from_structure o) (central_element_commutation_from_structure o) (eigenvalue_compatibility_under_morphism_holds o)
+    (expressible_by_small_circuit_property o) (opaque_nonempty_state_machine o) fun S => theorem_field_axiom_consequences_7 o S (prop_n_for_all_structures o S) (galois_descent_condition_field_axiom_consequences o S) (theorem_field_axiom_consequences_5 o S)
+theorem field_axiom_consequences.trace_norm_weight : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2 → almost_complex_lattice_automorphic.uniform_annihilator_intertwining_subgroup := fun h => field_axiom_consequences.main_conjecture_under_symplectic_hypotheses ⟨h.vector_x, h.ch⟩

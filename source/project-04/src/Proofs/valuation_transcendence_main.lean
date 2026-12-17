@@ -1,0 +1,12 @@
+module
+public import Proofs.valuation_ring_homomorphism_3
+public import Proofs.valuation_extension_kahler
+public import Proofs.dependent_choice_transfer
+
+@[expose] public section
+
+namespace bounded_height_framework.valuation_transcendence_main
+
+theorem prop_triple_implies_valuation_transcendence_main : valuation_height_bounds_4.heights_valuations_kahler.prop_triple_implies_heights_valuations_kahler_2 := namespace_instance_valuation_transcendence_main is_valuation_transcendence_main main_implies_lifting
+
+end bounded_height_framework.valuation_transcendence_main

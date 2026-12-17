@@ -1,0 +1,8 @@
+import Proofs.box_lattice_compatibility
+import Proofs.submodular_summability_bounds
+
+namespace bounded_height_framework.algebraic_number_theory_minkowski.entropy_admissibility.Box
+
+def box_condition_box_convolution_bounds : Prop := matrix_valuation_lattice_height.submodular_like_inequality ∧ matrix_valuation_lattice_height.summable_log_times_b ∧ box_lattice_compatibility
+
+end bounded_height_framework.algebraic_number_theory_minkowski.entropy_admissibility.Box

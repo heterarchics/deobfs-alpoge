@@ -1,0 +1,11 @@
+import Proofs.height_bound_lift
+
+section
+
+namespace bounded_height_framework.V.main_estimates_and_descent.equal_sums_powers_main
+
+open diophantine_approximation_height_bounds NumberField Height Module bounded_height_framework.V.algebraic_independence_bounding
+
+def log_height_coefficient : Prop := parametrized_height_bounds.log_height_coefficient
+
+end bounded_height_framework.V.main_estimates_and_descent.equal_sums_powers_main

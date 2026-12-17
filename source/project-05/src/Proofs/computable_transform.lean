@@ -1,0 +1,43 @@
+module
+public import Proofs.convergence_error_bound
+public import Proofs.squarefree_run_lower_bound
+public import Proofs.squarefree_euler_phi_bound
+public import Proofs.dense_subset_interval_bound
+public import Proofs.subset_product_ineq
+public import Proofs.squarefree_run_bound_2
+public import Proofs.squarefree_shift_counting
+public import Proofs.tail_sum_inverse_sq_bound
+public import Proofs.squarefree_shift_exists
+public import Proofs.inverse_squares_bound
+public import Proofs.squarefree_gap_density_3
+public import Proofs.squarefree_gap_power_bound
+public import Proofs.exponential_bound_k
+public import Proofs.local_to_global_count
+public import Proofs.periodic_counting_error
+public import Proofs.factorial_periodicity
+public import Proofs.squarefree_gap_characterization
+public import Proofs.squarefree_density_bound_2
+public import Proofs.radical_bounded_free_lattice
+public import Proofs.squarefree_gap_counting
+public import Proofs.squarefree_gap_bounds
+public import Proofs.weighted_sum_bounds_2
+public import Proofs.cauchy_sequence_convergence
+public import Proofs.primitive_recursive_bounds_4
+
+@[expose] public section
+
+namespace bounded_height_framework.squarefree_gap_density.equal_sums_powers_main
+
+theorem computable2_implies_another_property {c : ℕ → ℕ → ℕ} (hc : binomial_product_bound c) :
+    convergence_with_error_bound c :=
+  convergence_with_error_bound_from_many_hypotheses hc restatement_of_equal_sums_powers_main squarefree_run_lower_bound_squarefree_gap_density_2 euler_phi_squarefree_bound_instance
+    dense_subset_interval_bound_main subset_product_inequality_main main_result_96 squarefree_run_length_bound_squarefree_gap_density_3 main_result_109 main_theorem_tail_sum_bound
+    local_implies_global_count_theorem periodic_counting_error_bound_main pred_periodic_factorial_sq_proved main_implication_a_equal_sums_powers_main_3 first_squarefree_gap_spec_holds
+    main_result_namespace_inverse_squares_bounds main_implication_b_equal_sums_powers_main_3 main_theorem_6 average_squarefree_gap_power_squarefree_gap_density_2 alias_of_main_theorem_3 implies_tail_sum_bound_result
+    main_result_62 cauchy_sequence_convergence_main
+
+theorem computable2_preserved_under_transform {c : ℕ → ℕ → ℕ} (hc : Computable₂ c) :
+    Computable₂ (composite_arithmetic_expression c) :=
+  computable_curry_preserves_computability_equal_sums_powers_main_3 c hc
+
+end bounded_height_framework.squarefree_gap_density.equal_sums_powers_main

@@ -1,0 +1,8 @@
+import Proofs.height_bound_conjectures
+import Proofs.wronskian_valuation_bound_2
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+theorem dual_annihilator_submodule : good_points_derivations := adelic_structure.dual_annihilator_submodule f_is_additive bump_function_estimate_result positivity
+
+end bounded_height_framework.height_bound_conjectures_2

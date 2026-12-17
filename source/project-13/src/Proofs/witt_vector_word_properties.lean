@@ -1,0 +1,11 @@
+import Proofs.witt_vector_frobenius_7
+
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle
+open bounded_height_framework.algebraic_number_theory_minkowski
+
+def witt_ideal_teichmuller_lift : Prop := forall_odd_prime_implies fun X => asymptotic_equidistribution_prop X
+
+def witt_vector_word_cauchy_property : Prop := forall_odd_prime_implies fun X => witt_vector_word_cauchy X
+
+end bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle

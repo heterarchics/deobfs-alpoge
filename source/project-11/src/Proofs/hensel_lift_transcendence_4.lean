@@ -1,0 +1,46 @@
+import Proofs.frobenius_step_bound
+import Proofs.wit_vector_approximation
+import Proofs.hypothesis_bundle_main
+import Proofs.transcendence_step_hypotheses
+import Proofs.degree_bound_transfer
+import Proofs.convergence_divisibility
+import Proofs.schanuel_height_assembly
+import Proofs.algebraic_indep_instance
+import Proofs.homogeneous_component_vanishing
+import Proofs.trivial_height_bound
+import Proofs.mv_poly_curry_equiv
+import Proofs.polynomial_integrality_eval
+import Proofs.valuation_field_extension
+
+namespace multivariate_polynomial_homogeneous.witt_vector_height_assembly.hensel_lift_transcendence
+open bounded_height_framework bounded_height_framework.V witt_vector_height_assembly.step_finite_decomposition bounded_height_framework.V.algebraic_independence_bounding witt_vector_height_assembly.bounded_solvability_iteration
+
+theorem divisibility_at_seven (a : ℕ) : lift_chain_structure (step_three a 7) (number_field_height_bound_witt_vector_approximation_2 a) :=
+  main_result_step_under_hypotheses growth_hierarchy_axioms_hold iterate_bound_on_shifted_value_main hypothesis_bundle_main_result main_result_11
+      base_bound_implies_prime_existence
+    height_bound_transfer_step weight_preservation_step_conclusion main_result_20 teichmuller_lift_from_weighted_change
+        graph_property_transfer_main
+    graph_property_transfer_second_to_third_number_field_approximation_and_witt_vectors_2 trivial_solvability_from_unit_transfer universal_lift_property_main power_of_two_bounds_2.multisorted_complexity_relation
+        number_field_height_witt.shift_map_composition_number_field_height_witt
+    (hensel_lifting_filtration.witt_frobenius_like_map main_result_19) weighted_degree_support.elim
+        height_bound_main.trivial_property_instance_height_bound_main_2 a
+
+theorem divisibility_at_large_index {i : ℕ} (hi : 8 ≤ i) (a : ℕ) : main_height_bound_statement_witt_vector_approximation_2 a (step_three a i) :=
+  holds_for_large_index (model_implies_property matrix_word_data.degree_bound_transfer_holds) valuation_filtration_witt_vectors.witt_vector_property_placeholder
+      height_bound_main.bounded_poly_closure_main_result growth_hierarchy_axioms_hold existence_of_Q_for_polynomial_system_witt_vector_approximation_2_3
+      jacobian_solvability_from_partial
+    main_elimination_theorem_number_field_approximation_and_witt_vectors_2 (fun a => lift_free_covers_implies_property_witt_vector_approximation_2 (auxiliary_vanishing_and_main_results.instance_construction_algebraic_independence_height_bounds_2 growth_hierarchy_axioms_hold) a
+      height_bound_framework_3.recursive_height_bound_chain.extension_field_existence multivariate_polynomial_homogeneous.recursive_system_structure.algebraic_independence_preservation_step
+          multivariate_polynomial_homogeneous.recursive_system_structure.valuation_transfer_property_holds_integral_over_ideal) divisibility_at_seven hi a
+
+theorem main_construction_exists_hensel_lift_transcendence : main_theorem_statement_hensel_lift_main_2 := chain_of_boxes.zero_has_integer_property.normalized_weyl_element growth_hierarchy_axioms_hold height_bound_scaling_lemma
+    (divisibility_at_large_index le_rfl)
+
+theorem invariant_x : (∀ d n : ℕ, diophantine_approximation_height_bounds.height_bound_property_diophantine_approximation_height_bounds d (1 / (n + 1)) (tower_growth_bound_holds d n)) ∧
+    diophantine_approximation_height_bounds.diophantine_approximation_height_bound_2 :=
+  chain_of_boxes.main_convergence_result_convergence_divisibility growth_hierarchy_axioms_hold (divisibility_at_large_index le_rfl) schanuel_height_assembly.hasse_derivative_list step_down_composition_yields_large_bound
+      number_field_height_closure.height_log_bound_number_field_height_closure
+
+end multivariate_polynomial_homogeneous.witt_vector_height_assembly.hensel_lift_transcendence
+
+theorem multivariate_polynomial_homogeneous.tower_growth_bound_holds : diophantine_approximation_height_bounds.tower_exponential_height_bound := multivariate_polynomial_homogeneous.witt_vector_height_assembly.hensel_lift_transcendence.invariant_x.2

@@ -1,0 +1,10 @@
+import Proofs.iterate_height_bound_convergence
+import Proofs.gate_property_transfer
+import Proofs.triple_lift_iterated_bound
+
+namespace bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds
+
+theorem iterate_reaches_boundary_divisor_structure : iterate4_reaches_boundary_divisor_structure := fun G hG hO G' hle =>
+  bounded_height_framework.V.height_bound_framework_2.gate_implies bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.valuation_algebraic_properties_and_monotonicity.triple_lift_gate_property_proof G G' ⟨hG, hle⟩ hO
+
+end bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds

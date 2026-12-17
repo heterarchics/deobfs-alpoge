@@ -1,0 +1,10 @@
+module
+public import Proofs.iterated_power_growth_bound
+
+@[expose] public section
+
+namespace bounded_height_framework.squarefree_gap_density.equal_sums_powers_main
+
+def iterated_power_tower_computability : Prop := Computable₂ diophantine_approximation_height_bounds.sub_fin_succ
+
+end bounded_height_framework.squarefree_gap_density.equal_sums_powers_main

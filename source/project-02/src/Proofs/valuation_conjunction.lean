@@ -1,0 +1,45 @@
+import Proofs.opaque_order_implication
+import Proofs.group_presentation_sym2
+import Proofs.artin_hasse_cocycle
+import Proofs.word_map_inverse_properties
+import Proofs.group_cocycle_chain
+import Proofs.generator_action_agreement
+import Proofs.stepwise_walk_properties
+import Proofs.cocycle_weight_difference
+import Proofs.group_cocycle_axioms
+import Proofs.edge_coloring_trace
+import Proofs.group_cocycle_valuation
+import Proofs.cocycle_artin_hasse_chain
+import Proofs.minimal_period_expansion
+import Proofs.cocycle_involution_chain
+import Proofs.coloring_automorphism_split
+import Proofs.valuation_antisymmetry_chain
+import Proofs.cocycle_weight_difference_4
+import Proofs.bounded_list_permutation_2
+import Proofs.group_action_stabilizer
+
+namespace bounded_height_framework.height_bound_conjectures_2.group_cocycle_and_valuation_axioms
+
+theorem seq_elem : valuation_subring_axioms where
+  vanishing_ideal_implies_cocycle_axioms_2 := cocycle_action_axioms_from_vanishing_power_ideal
+  artin_hasse_axioms := artin_hasse_properties_from_identity_group_cocycle_and_valuation_axioms
+  prop_chain_to_e_2 := main_theorem_chain_to_e
+  pair_swap_implies_iso := main_result_183
+  chain_to_i := main_prop_chain_instance
+  least := prop_chain_to_k_holds
+  chain := main_theorem_9
+  prop_chain_to_o_2 := instance_group_cocycle_and_valuation_axioms
+  restricted_log_height_good_points_derivations := main_theorem_statement_group_cocycle_and_valuation_axioms
+  prop_chain_5 := main_result_group_cocycle_and_valuation_axioms_2
+  prop_chain_to_u_2 := prop_chain_to_u_result
+  fix := cocycle_inductive_approximation_chain
+  prop_chain_to_y_2 := prop_chain_to_y_holds
+  h_cocycle_preservation := main_prop_chain_to_aa_result
+  twist := prop_chain_to_ac_unconditionally_holds
+  prop_chain_to_ae_2 := prop_chain_to_ae_result
+  exists_normal_filtration := main_result_group_cocycle_and_valuation_axioms_3
+  seven_prop_chain := main_prop_implication_chain_b
+
+theorem valuation_subring_conditions_hold : valuation_subring_conditions := height_one_implies_valuation_subring Order.seq_elem seq_elem
+
+end bounded_height_framework.height_bound_conjectures_2.group_cocycle_and_valuation_axioms

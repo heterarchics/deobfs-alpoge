@@ -1,0 +1,8 @@
+import Proofs.conjecture_hypothesis_conjunction
+import Proofs.soundness_completeness_proof
+
+namespace matrix_quadratic_forms_2
+
+theorem main_conjecture_hypothesis_holds : main_conjecture_hypothesis := derived_conjunction_implies_conjecture_hypothesis formal_system_implies
+
+end matrix_quadratic_forms_2

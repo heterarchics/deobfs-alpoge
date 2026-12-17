@@ -1,0 +1,11 @@
+import Proofs.witt_vector_frobenius_product
+
+namespace bounded_height_framework.algebraic_number_theory_minkowski.evaluation_continuity_factorization.witt_vector_frobenius_product
+open entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions.teichmuller_coefficient_annihilator MvPolynomial
+
+theorem constant_coeff_preserved_witt_product : constant_coeff_preserved_witt_vector_frobenius_product := by
+  intro p _ ι _ dep c K _ y hc
+  rw [witt_product_over_depth, map_prod]
+  exact Finset.prod_eq_one fun β _ => by rw [witt_vector_operation_commutes_with_ring_hom, constantCoeff_X, coeff_zero_of_witt_vector hc]
+
+end bounded_height_framework.algebraic_number_theory_minkowski.evaluation_continuity_factorization.witt_vector_frobenius_product

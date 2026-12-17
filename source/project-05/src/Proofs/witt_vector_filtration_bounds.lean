@@ -1,0 +1,22 @@
+module
+public import Proofs.witt_vector_filtration_8
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.height_bound_implications.derivation_on_polynomial_ring
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions bounded_height_framework.height_bound_implications.shift_invariance_bounds bounded_height_framework.height_bound_implications.Core
+
+theorem combined_witt_filtration_bounds : combined_witt_filtration_lemmas := by
+  intro hInv polynomial_evaluation_main_result poly_eval_hypothesis p _ K _ _ n α β den num c hden hnum l j hj
+  have hD : ∀ j < n, (witt_vector_inl_embedding p K n (β := β) den).coeff j ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p _ K (1 : α ⊕ β → ℝ) ((c : ℝ) * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n)) := by
+    intro j hj
+    have h := (polynomial_evaluation_main_result p K n α β den num c 1 1 hden hnum zero_le_one
+      (fun _ => ⟨zero_le_one, le_rfl⟩) j hj).1
+    rwa [one_mul] at h
+  have morphism_evaluation_at_points := fun j hj => (hInv p K n (α ⊕ β) 1 c (witt_vector_inl_embedding p K n (β := β) den) hD j hj).2
+  exact poly_eval_hypothesis p K n (α ⊕ β) β (rel p K n den num) l (-witt_partial_sum n (witt_vector_inl_embedding p K n (β := β) den)) 1
+    (((n : ℝ) - 1) * c) morphism_evaluation_at_points j hj
+
+end bounded_height_framework.height_bound_implications.derivation_on_polynomial_ring

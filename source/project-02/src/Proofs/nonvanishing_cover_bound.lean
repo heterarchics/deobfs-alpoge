@@ -1,0 +1,162 @@
+import Proofs.order_weight_cocycle_props
+
+noncomputable section
+
+open MeasureTheory Metric Set Filter Topology
+open scoped ENNReal
+
+namespace bounded_height_framework.height_bound_conjectures_2.Order
+open main_multivariable_approximation (lifting_data_valuation_ring_axioms)
+
+private theorem surjective_onto_interval {n : ℕ} {Δ : MvPolynomial (Fin n) ℂ} {K : Set (lifting_data_valuation_ring_axioms n)} (hK : closed_under_bounded_degree Δ K) :
+    ∃ ε > 0, ∃ t : Finset (lifting_data_valuation_ring_axioms n), (∀ c ∈ t, c ∈ K) ∧ K ⊆ (⋃ c ∈ t, ball c ε) ∧
+      closed_under_bounded_degree Δ (cthickening (2 * ε) K) ∧ ∀ c ∈ t, ∀ ξ ∈ ball c (3 * ε), MvPolynomial.eval ξ Δ ≠ 0 := by
+  obtain ⟨δ, hδ, hsub⟩ := hK.1.exists_cthickening_subset_open (t := {ξ | MvPolynomial.eval ξ Δ ≠ 0})
+    (isOpen_ne_fun (MvPolynomial.continuous_eval Δ) continuous_const) hK.2
+  refine ⟨δ / 4, by positivity, ?_⟩
+  obtain ⟨t, weighted_sum_bound_sieve_approximation_implications, hcov⟩ := hK.1.elim_nhds_subcover (fun c => ball c (δ / 4))
+    fun c _ => ball_mem_nhds c (by positivity)
+  refine ⟨t, weighted_sum_bound_sieve_approximation_implications, hcov, ⟨hK.1.cthickening, fun ξ hξ => hsub (cthickening_mono (by linarith) K hξ)⟩, ?_⟩
+  intro c hc ξ hξ
+  exact hsub (mem_cthickening_of_dist_le ξ c δ K (weighted_sum_bound_sieve_approximation_implications c hc) (by have := mem_ball.1 hξ; linarith))
+
+private theorem dimension_bound_via_local_evaluation (prime_lift : finite_dim_eval_bound) {n d : ℕ} {X : Type} {ε : ℝ} (hε : 0 < ε)
+    (t : Finset (lifting_data_valuation_ring_axioms n)) (σ : t → Fin d → lifting_data_valuation_ring_axioms n → X) (V : Submodule ℂ (X → ℂ))
+    (hfin : Module.Finite ℂ V) (hV : V ≠ ⊥)
+    (hcont : ∀ f ∈ V, ∀ (c : t) i, ContinuousOn (f ∘ σ c i) (ball (c : lifting_data_valuation_ring_axioms n) (3 * ε)))
+    (h_sieve_weight : ∀ f ∈ V, ∀ (c : t) i, ∀ ξ ∈ ball (c : lifting_data_valuation_ring_axioms n) ε, ENNReal.ofReal (‖f (σ c i ξ)‖ ^ 2) * volume (ball ξ ε) ≤
+      ∫⁻ z in ball ξ ε, ENNReal.ofReal (‖f (σ c i z)‖ ^ 2))
+    (house_zero_eq_zero_house_function_and_theta_polynomials : ∀ f ∈ V, (∀ (c : t) i, ∀ ζ ∈ ball (c : lifting_data_valuation_ring_axioms n) (2 * ε), f (σ c i ζ) = 0) → f = 0) :
+    ∃ f ∈ V, (∀ c : t, ∀ ξ ∈ ball (c : lifting_data_valuation_ring_axioms n) ε, ∑ i, ‖f (σ c i ξ)‖ ^ 2 ≤ 1) ∧
+      ∃ (c : t) (i : Fin d), ∃ ζ ∈ closedBall (c : lifting_data_valuation_ring_axioms n) (2 * ε),
+        (Module.finrank ℂ V : ℝ) ≤ t.card * (volume (closedBall (0 : lifting_data_valuation_ring_axioms n) (2 * ε))).toReal /
+          (volume (ball (0 : lifting_data_valuation_ring_axioms n) ε)).toReal * d * ‖f (σ c i ζ)‖ ^ 2 := by
+  classical
+  set ball_volume_2 := (volume (ball (0 : lifting_data_valuation_ring_axioms n) ε)).toReal with h_lift_second
+  set ball_volume := (volume (closedBall (0 : lifting_data_valuation_ring_axioms n) (2 * ε))).toReal with h_lift_bound_4
+  have ball_measure_pos : 0 < ball_volume_2 := ENNReal.toReal_pos (measure_ball_pos _ _ hε).ne' measure_ball_lt_top.ne
+  have hsq : ∀ z : ℂ, ENNReal.ofReal (‖z‖ ^ 2) = ‖z‖ₑ ^ 2 := fun z => by
+    rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
+  have hcb : ∀ c : t, closedBall (c : lifting_data_valuation_ring_axioms n) (2 * ε) ⊆ ball (c : lifting_data_valuation_ring_axioms n) (3 * ε) := fun c =>
+    closedBall_subset_ball (by linarith)
+  let g : (t × Fin d) × lifting_data_valuation_ring_axioms n → X := fun y => σ y.1.1 y.1.2 y.2
+  let μ : Measure ((t × Fin d) × lifting_data_valuation_ring_axioms n) := Measure.sum fun a : t × Fin d =>
+    (volume.restrict (closedBall (a.1 : lifting_data_valuation_ring_axioms n) (2 * ε))).map (Prod.mk a)
+  let A : Set ((t × Fin d) × lifting_data_valuation_ring_axioms n) := {y | y.2 ∈ closedBall (y.1.1 : lifting_data_valuation_ring_axioms n) (2 * ε)}
+  let L := LinearMap.funLeft ℂ ℂ g
+  have spectral_diophantine_witness : ∀ (f : X → ℂ) y, L f y = f (σ y.1.1 y.1.2 y.2) := fun _ _ => rfl
+  have measure_univ_eq_x : μ univ = ((t.card * d : ℕ) : ℝ≥0∞) * volume (closedBall (0 : lifting_data_valuation_ring_axioms n) (2 * ε)) := by
+    simp only [μ, Measure.sum_apply _ MeasurableSet.univ, Measure.map_apply measurable_prodMk_left MeasurableSet.univ,
+      preimage_univ, Measure.restrict_apply_univ, Measure.addHaar_closedBall_center, tsum_fintype, Finset.sum_const,
+      Finset.card_univ, Fintype.card_prod, Fintype.card_coe, Fintype.card_fin, nsmul_eq_mul]
+  have : IsFiniteMeasure μ := ⟨by
+    rw [measure_univ_eq_x]; exact ENNReal.mul_lt_top (ENNReal.natCast_lt_top _) measure_closedBall_lt_top⟩
+  have hA : μ Aᶜ = 0 := by
+    simp only [μ, Measure.sum_apply_of_countable, (measurableEmbedding_prodMk_left _).map_apply]
+    refine ENNReal.tsum_eq_zero.2 fun a => ?_
+    rw [Measure.restrict_apply' measurableSet_closedBall]
+    convert measure_empty (μ := (volume : Measure (lifting_data_valuation_ring_axioms n)))
+    ext ζ
+    simp [A]
+  have hae : ∀ (P : (t × Fin d) × lifting_data_valuation_ring_axioms n → Prop) a, (∀ᵐ y ∂μ, P y) →
+      ∀ᵐ ζ ∂volume.restrict (closedBall (a.1 : lifting_data_valuation_ring_axioms n) (2 * ε)), P (a, ζ) := fun P a h =>
+    ae_of_ae_map measurable_prodMk_left.aemeasurable (ae_mono (Measure.le_sum _ a) h)
+  have hinj : ∀ f ∈ V, (∀ᵐ y ∂μ, L f y = 0) → f = 0 := fun f hf h => house_zero_eq_zero_house_function_and_theta_polynomials f hf fun c i => by
+    have h1 := ae_restrict_of_ae_restrict_of_subset ball_subset_closedBall (hae _ (c, i) h)
+    exact Measure.eqOn_open_of_ae_eq (f := f ∘ σ c i) (g := 0) h1 isOpen_ball
+      ((hcont f hf c i).mono (ball_subset_ball (by linarith))) continuousOn_const
+  let φ := L.domRestrict V
+  have hφ : Function.Injective φ := (injective_iff_map_eq_zero φ).2 fun v frame_derivative_formula =>
+    Subtype.ext (hinj v v.2 (Eventually.of_forall fun y => congr_fun frame_derivative_formula y))
+  have hrange : φ.range = V.map L := LinearMap.range_domRestrict V L
+  have hrank : Module.finrank ℂ (V.map L) = Module.finrank ℂ V := by
+    rw [← hrange, LinearMap.finrank_range_of_inj hφ]
+  have := hfin
+  have h_finite_subset : Module.Finite ℂ (V.map L) := Module.Finite.map V L
+  have hW : V.map L ≠ ⊥ := by
+    obtain ⟨f, hf, rational_in_zmultiples_implies_zero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hV
+    refine (Submodule.ne_bot_iff _).2 ⟨L f, Submodule.mem_map_of_mem hf, fun h => rational_in_zmultiples_implies_zero ?_⟩
+    exact hinj f hf (Eventually.of_forall fun y => congr_fun h y)
+
+  have hmem : ∀ F ∈ V.map L, MemLp F 2 μ ∧ (F =ᵐ[μ] 0 → F = 0) := by
+    rintro F hF
+    obtain ⟨f, hf, rfl⟩ := Submodule.mem_map.1 hF
+    refine ⟨?_, fun h => by rw [hinj f hf h, map_zero]⟩
+    have homogeneous_poly_eval_bound_galois_valuation_analytic_structure : ∀ a : t × Fin d, ∃ C, ∀ ζ ∈ closedBall (a.1 : lifting_data_valuation_ring_axioms n) (2 * ε), ‖f (σ a.1 a.2 ζ)‖ ≤ C := fun a =>
+      (isCompact_closedBall _ _).exists_bound_of_continuousOn ((hcont f hf a.1 a.2).mono (hcb a.1))
+    choose C hC using homogeneous_poly_eval_bound_galois_valuation_analytic_structure
+    refine MemLp.of_bound ?_ (∑ a, |C a|) ((show ∀ᵐ y ∂μ, y ∈ A from mem_ae_iff.2 hA).mono fun y hy => ?_)
+    · refine aestronglyMeasurable_sum_measure_iff.2 fun a =>
+        (measurableEmbedding_prodMk_left (β := lifting_data_valuation_ring_axioms n) a).aestronglyMeasurable_map_iff.2 ?_
+      exact ((hcont f hf a.1 a.2).mono (hcb a.1)).aestronglyMeasurable measurableSet_closedBall
+    · rw [spectral_diophantine_witness]
+      exact (hC y.1 y.2 hy).trans ((le_abs_self _).trans
+        (Finset.single_le_sum (f := fun a => |C a|) (fun _ _ => abs_nonneg _) (Finset.mem_univ y.1)))
+  obtain ⟨F, h_remaining_4, hint, y, hyA, hdim⟩ := prime_lift _ μ A (V.map L) h_finite_subset hW hA hmem
+  obtain ⟨f, hf, rfl⟩ := Submodule.mem_map.1 h_remaining_4
+  have hint' : ∑ a : t × Fin d, ∫⁻ ζ in closedBall (a.1 : lifting_data_valuation_ring_axioms n) (2 * ε), ‖f (σ a.1 a.2 ζ)‖ₑ ^ 2 ≤ 1 := by
+    rw [lintegral_sum_measure, tsum_fintype] at hint
+    refine le_of_eq_of_le (Finset.sum_congr rfl fun a _ => ?_) hint
+    rw [(measurableEmbedding_prodMk_left (β := lifting_data_valuation_ring_axioms n) a).lintegral_map]
+    rfl
+  refine ⟨(Real.sqrt ball_volume_2 : ℂ) • f, V.smul_mem _ hf, fun c ξ hξ => ?_, y.1.1, y.1.2, y.2, hyA, ?_⟩
+  · have hle : ∑ i, ENNReal.ofReal (‖f (σ c i ξ)‖ ^ 2) * volume (ball ξ ε) ≤ 1 := by
+      refine le_trans (b := ∑ i : Fin d, ∫⁻ ζ in closedBall (c : lifting_data_valuation_ring_axioms n) (2 * ε), ‖f (σ c i ζ)‖ₑ ^ 2) ?_
+        (le_trans ?_ hint')
+      · exact Finset.sum_le_sum fun i _ => (h_sieve_weight f hf c i ξ hξ).trans (by
+          simp_rw [hsq]
+          exact lintegral_mono_set (ball_subset_closedBall.trans' (ball_subset_ball' (by
+            have := mem_ball.1 hξ; linarith))))
+      · rw [Fintype.sum_prod_type]
+        exact Finset.single_le_sum (f := fun c' : t => ∑ i : Fin d,
+          ∫⁻ ζ in closedBall (c' : lifting_data_valuation_ring_axioms n) (2 * ε), ‖f (σ c' i ζ)‖ₑ ^ 2) (fun _ _ => bot_le) (Finset.mem_univ c)
+    have hball : volume (ball ξ ε) = ENNReal.ofReal ball_volume_2 := by
+      rw [Measure.addHaar_ball_center, h_lift_second, ENNReal.ofReal_toReal measure_ball_lt_top.ne]
+    simp_rw [hball, ← ENNReal.ofReal_mul (sq_nonneg _)] at hle
+    rw [← ENNReal.ofReal_sum_of_nonneg fun i _ => mul_nonneg (sq_nonneg _) ball_measure_pos.le, ENNReal.ofReal_le_one] at hle
+    refine le_of_eq_of_le (Finset.sum_congr rfl fun i _ => ?_) hle
+    rw [Pi.smul_apply, smul_eq_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow,
+      Real.sq_sqrt ball_measure_pos.le, mul_comm]
+  · rw [← hrank]
+    refine hdim.trans (le_of_eq ?_)
+    rw [measureReal_def, measure_univ_eq_x, ENNReal.toReal_mul, ENNReal.toReal_natCast, ← h_lift_bound_4, spectral_diophantine_witness, Pi.smul_apply, smul_eq_mul,
+      norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow, Real.sq_sqrt ball_measure_pos.le]
+    field_simp
+    push_cast
+    ring
+
+theorem order_discriminant_nonvanishing_from_twist_and_dim : order_prop_3_order_weight_and_properties_3 := by
+  intro f_is_additive prime_lift n Δ K hK
+  obtain ⟨ε, hε, t, weighted_sum_bound_sieve_approximation_implications, hcov, hK', hΔ⟩ := surjective_onto_interval hK
+  refine ⟨cthickening (2 * ε) K, t.card * (volume (closedBall (0 : lifting_data_valuation_ring_axioms n) (2 * ε))).toReal /
+    (volume (ball (0 : lifting_data_valuation_ring_axioms n) ε)).toReal, hK', ?_⟩
+  intro X _ U V hU h_open_cover hfin hV hVK
+  obtain ⟨-, -, hsplit, -⟩ := f_is_additive.lintegral_tsum_ite_eq_change_of_vars n X U hU
+  have hs : ∀ c : t, ∃ σ : Fin U.degree_2 → lifting_data_valuation_ring_axioms n → X, (∀ i, U.local_section (ball (c : lifting_data_valuation_ring_axioms n) (3 * ε)) (σ i)) ∧
+      ∀ ξ ∈ ball (c : lifting_data_valuation_ring_axioms n) (3 * ε), BijOn (fun i => σ i ξ) univ (U.fiber_of_p ξ) := fun c =>
+    hsplit _ isOpen_ball (convex_ball _ _) fun ξ hξ => h_open_cover ▸ hΔ c c.2 ξ hξ
+  choose σ hσ hbij using hs
+  have hdiff : ∀ f ∈ V, ∀ (c : t) i, DifferentiableOn ℂ (f ∘ σ c i) (ball (c : lifting_data_valuation_ring_axioms n) (3 * ε)) :=
+    fun f hf c i => (hVK f hf).1 _ _ (hσ c i)
+  have hsub : ∀ (c : lifting_data_valuation_ring_axioms n) ξ, ξ ∈ ball c ε → ball ξ ε ⊆ ball c (3 * ε) := fun c ξ hξ =>
+    ball_subset_ball' (by have := mem_ball.1 hξ; linarith)
+  obtain ⟨f, h_f_property, hbound, c, i, ζ, hζ, hrank⟩ := dimension_bound_via_local_evaluation prime_lift hε t σ V hfin hV
+    (fun f hf c i => (hdiff f hf c i).continuousOn)
+    (fun f hf c i ξ hξ =>
+      ((f_is_additive.pole_instance.complex_analytic_subalgebra_discriminant_fiber_algebra n _ isOpen_ball).1 _ (hdiff f hf c i)).2 ξ ε hε (hsub c ξ hξ))
+    (fun f hf h0 => (hVK f hf).2 fun x hx hxK => by
+      obtain ⟨c, hc, hxc⟩ := mem_iUnion₂.1 (hcov hxK)
+      obtain ⟨i, -, hi⟩ := (hbij ⟨c, hc⟩ (U.p x) (ball_subset_ball (by linarith) hxc)).surjOn ⟨hx, rfl⟩
+      rw [← hi]
+      exact h0 ⟨c, hc⟩ i _ (ball_subset_ball (by linarith) hxc))
+  have zeta_in_ball : ζ ∈ ball (c : lifting_data_valuation_ring_axioms n) (3 * ε) := closedBall_subset_ball (by linarith) hζ
+  obtain ⟨h_sigma_zeta, h_rank_bound_5⟩ := (hσ c i).2.2 ζ zeta_in_ball
+  refine ⟨f, h_f_property, fun ξ hξ => ?_, σ c i ζ, h_sigma_zeta, ?_, hrank⟩
+  · obtain ⟨c', hc', h_complex_lift⟩ := mem_iUnion₂.1 (hcov hξ)
+    have hb := hbij ⟨c', hc'⟩ ξ (ball_subset_ball (by linarith) h_complex_lift)
+    rw [← hb.image_eq, finsum_mem_image hb.injOn, finsum_mem_univ, finsum_eq_sum_of_fintype]
+    exact hbound ⟨c', hc'⟩ ξ h_complex_lift
+  · rw [h_rank_bound_5]
+    exact mem_cthickening_of_dist_le ζ c (2 * ε) K (weighted_sum_bound_sieve_approximation_implications c c.2) (mem_closedBall.1 hζ)
+
+end bounded_height_framework.height_bound_conjectures_2.Order

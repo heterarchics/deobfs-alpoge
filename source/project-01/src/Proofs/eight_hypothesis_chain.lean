@@ -1,0 +1,9 @@
+import Proofs.height_growth_induction
+import Proofs.spectral_valuation_transfer
+
+namespace ideal_saturation_main_theorems.E
+
+theorem eight_hypothesis_implication_chain : auxiliary_data_spectral_sl2_analytic → environment_bundle → monotone_majorization → complex_equivalence_condition → integral_solution_existence_computable_height_bounds_4 → embedding_height_bound_main_implication_chain_5 → field_embedding_compatibility_main_implication_chain_5 → number_field_solution_height_bound → representable_via case_a_positive_b_positive_interpolation → computable_height_growth_bound :=
+  fun o e => height_bounds_and_monotonicity.computable_height_growth_bound_under_hypotheses o e (main_result_E_main_implication_chain_5 o e)
+
+end ideal_saturation_main_theorems.E

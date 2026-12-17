@@ -1,0 +1,7 @@
+import Proofs.nondegenerate_polynomial
+import Proofs.exponential_circle_measure
+set_option autoImplicit false
+
+namespace derivation_frame_existence.spectral_sl2_analytic
+theorem main_implication_chain_spectral_sl2_analytic_14 : height_bound_system := exponential_circle_measures.all
+end derivation_frame_existence.spectral_sl2_analytic

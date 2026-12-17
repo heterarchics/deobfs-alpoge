@@ -1,0 +1,47 @@
+import Proofs.hypothesis_bundle_instance
+import Proofs.homogeneous_bivariate_eval
+import Proofs.gl_action_homogeneity
+import Proofs.height_algebra_map
+import Proofs.ring_hom_eval_scaling
+import Proofs.homogeneous_form_eval
+import Proofs.fderiv_injectivity_implication
+import Proofs.mixed_monomial_independence
+import Proofs.iterate_height_scaling
+import Proofs.homogeneous_poly_vandermonde
+import Proofs.power_bound_projection
+import Proofs.diophantine_implication_chain_2
+import Proofs.number_field_descent
+import Proofs.periodic_points_height
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace height_comparison_framework
+
+theorem valuation_compatible_data.instance_m0 : valuation_compatible_data.main_proof_structure where
+  m0 := M.some_property_instance_fraction_ring
+  m1 := M.make_polynomial_system_proof
+  rho_inv_mul_eq_one := M.lifting_from_hypotheses_symmetric_matrix_foundation_3
+  implication_chain_14 := valuation_compatible_data.implication_chain_14
+  galois_division_valuation := M.matrix_prop_instance
+  transfer_integral_closure := M.eigenvalue_scaling_condition_holds
+  galois_analytic_div := M.opaque_element_satisfies_opaque_property
+  pair_base_change_exists := M.pair_base_change_existence_instance
+  base_change_height_relations := M.main_result_under_hypotheses_diophantine_approximation_main_2
+  chart_existence := M.main_result_assembly_diophantine_approximation_main_2
+  pair_descent := M.pair_descent_existence_from_def_properties
+  analytic_range_cont _ := M.fiber_cardinality_bound_instance
+  f1 := valuation_compatible_data.pair_one_eq_base
+  f2 := valuation_compatible_data.pair_two_eq_int
+  main_result_implication_chain_main_implication_chains := valuation_compatible_data.main_result_implication_chain_main_implication_chains
+  main_descent_theorem_main_implication_chains := valuation_compatible_data.main_descent_theorem_main_implication_chains
+  injective_derivative_and_divisibility_imply_size_preserving_reduction := valuation_compatible_data.injective_derivative_and_divisibility_imply_size_preserving_reduction
+  pair_three_eq_not := valuation_compatible_data.pair_three_eq_not
+
+theorem derivation_coefficient_uniqueness (de : ℕ) : submodule_weight_bounds de := valuation_compatible_data.main_theorem_main_implication_chains valuation_compatible_data.anonymous_instance_construction valuation_compatible_data.instance_m0 de
+
+theorem property_height_comparison_framework_3 (de : ℕ) : bounded_periodic_points_conjecture_height_comparison_framework de :=
+  have implication_chain_14 := valuation_compatible_data.implication_chain_14 M.some_property_instance_fraction_ring (M.lifting_from_hypotheses_symmetric_matrix_foundation_3 C.small_height_null_vector_main M.some_property_instance_fraction_ring)
+  valuation_compatible_data.theorem_main_implication M.some_property_instance_fraction_ring implication_chain_14 (valuation_compatible_data.injective_derivative_and_divisibility_imply_size_preserving_reduction implication_chain_14 (M.matrix_prop_instance M.some_property_instance_fraction_ring implication_chain_14)) de (derivation_coefficient_uniqueness de)
+
+end height_comparison_framework

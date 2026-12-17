@@ -1,0 +1,30 @@
+import Proofs.analytic_shift_factorization
+import Proofs.kernel_multiset_quotient_dim
+import Proofs.symplectic_algebra_iso
+import Proofs.shift_recurrence_factorization
+import Proofs.separability_polynomial
+import Proofs.generic_factorization
+import Proofs.arithmetic_specialization_injectivity
+import Proofs.analytic_solution_uniqueness
+import Proofs.curve_hom_separation
+import Proofs.subfield_closure_intermediate
+import Proofs.continuous_function_subalgebra
+import Proofs.scaled_root_equivalence
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.analytic_shift_and_subalgebra
+
+theorem seq_elem : valuation_subring_axioms where
+  sep_poly_char := separability_polynomial_characterization_analytic_shift_and_subalgebra_3
+  finrank_quotient_I_eq_a := quotient_finite_dim_over_base
+  implies_fiberwise_factorization_2 := fiberwise_factorization_holds
+  implies_rank_inj := main_result_implies_rank_injectivity
+  separating_polynomial_def := main_transcendental_result_holds
+  implies_generic_factorization_2 := implies_generic_factorization_holds
+  implies_deform_factor := separation_implies_deformation_factorization
+  transport := alg_equiv_adjoin_integrality
+  central := central_prop_main_result
+  discriminant_fiber_aux := aux_prop_analytic_shift_and_subalgebra
+  aux_prop_3 := arithmetic_specialization_injectivity_discriminant_fiber_algebra
+  bogomolov_main_from_period := auxiliary_prop_implies_bogomolov_main
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.analytic_shift_and_subalgebra

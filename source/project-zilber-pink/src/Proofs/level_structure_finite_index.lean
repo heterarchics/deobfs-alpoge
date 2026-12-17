@@ -1,0 +1,12 @@
+import Proofs.group_property_bounds
+import Proofs.frobenius_lift_bundle
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem arithmetic_condition_from_level_orbit_closure_and_subspace_codimension : main_theorem_implication_chain_good_triples_height :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.theorem_main_result_level_8 (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) (height_properties_axiom_from_structure ⟨⟩) (main_height_axiom_from_structure ⟨⟩) good_triples_structure_bound g_satisfies_property_8.alg g_satisfies_property_8.irreducible_not_divides_linear_form
+
+end good_triples_height.J

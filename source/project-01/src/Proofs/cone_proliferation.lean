@@ -1,0 +1,21 @@
+module
+public import Proofs.frobenius_lifting_instances
+public import Proofs.witt_vector_lifting_2
+public import Proofs.weighted_homogeneous_basis
+public import Proofs.frobenius_lifting
+public import Proofs.weighted_homogeneous_cone
+public import Proofs.witt_vector_unit_coeff
+public import Proofs.witt_vector_aeval_properties
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.descent_data_frobenius_lifting
+
+theorem cone_proliferation_infinite_field_proof : cone_proliferation_with_infinite_field :=
+  implies_combined_implication_chain witt_vector_coeff_one_property_main (lifting_from_preliminary_holds witt_vector_coeff_one_property_main)
+    (approximation_from_preliminary_descent_data_frobenius_lifting_2 bounded_degree_representative_exists) simultaneous_nonvanishing_descent_data_frobenius_lifting_3
+
+theorem main_implication_cone_proof : main_implication_statement_descent_data_frobenius_lifting :=
+  proliferation_implies_main_result cone_proliferation_infinite_field_proof
+
+end bounded_height_framework_2.gaussian_theta_transformations.descent_data_frobenius_lifting

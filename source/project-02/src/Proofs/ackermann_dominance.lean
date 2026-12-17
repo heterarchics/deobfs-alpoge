@@ -1,0 +1,11 @@
+import Proofs.laurent_vanishing_dominance
+import Proofs.valuation_bound_derivations
+import Proofs.strong_approximation_lift
+import Proofs.main_bundle
+
+namespace bounded_height_framework.height_bound_conjectures_2
+
+theorem iterated_ackermann_dominance : iterated_ack_dominance :=
+  reduction_axioms.laurent_vanishing_implies_iterated_ack_dominance reduction_axioms.seq_elem reduction_axioms.step_family valuation_bound_on_derivations_height_bound_conjectures_3_2
+
+end bounded_height_framework.height_bound_conjectures_2

@@ -1,0 +1,147 @@
+import Proofs.cone_bound_implication_chain
+import Proofs.tensor_decomposition_cover
+
+namespace bounded_height_framework_2.main_multivariable_approximation.cone_bound_implication_chain
+
+def ideal_generation_implies_chart_cover_refinement_cone_bound_implication_chain_3 : Prop := ideal_generation_property_main_multivariable_approximation → refinement_of_chart_cover
+
+def smooth_transcendence_witness_existence : Prop := exists_smooth_quasi_compact_integral_scheme → local_smooth_cover_for_ideal_cone_bound_implication_chain_2 → existence_of_scheme_covering_main_multivariable_approximation_3 → refinement_of_chart_cover → existence_smooth_transcendence_witness
+
+def combinatorial_geometric_existence_from_fiber_and_cone : Prop := homogeneous_fiber_properties → cone_existence_for_smooth_main_multivariable_approximation_3 → uniform_submodule_generation → eventual_polynomial_representation → main_combinatorial_geometric_existence_cone_bound_implication_chain_2
+
+def span_to_main_existence_statement : Prop := matrix_shift_integrality → main_existence_statement_cone_bound_implication_chain
+
+def main_implication_chain_e : Prop := weight_bound_properties → homogeneous_fiber_properties → symbolic_dynamics_data → covering_space_lift_exists → derivation_compatibility_with_analytic_ratio_main_multivariable_approximation_3 →
+    bounded_ratio_of_polynomial_evaluations → nonvanishing_solution_existence
+
+def cone_nonvanishing_existence_from_ratio_bounds : Prop := bounded_ratio_of_polynomial_evaluations → product_eval_bound_on_cone → degree_bound_implication
+
+def linear_independence_from_norm_bound_implies_main_conjecture : Prop := linear_independence_from_norm_bound → dual_extension_main_theorem
+
+def local_boundedness_to_linear_independence_implication : Prop := bounded_linear_independence_degree → linear_independence_with_weighted_bound → log_growth_bound_on_cone → nonvanishing_solution_existence →
+    degree_bound_implication → dual_extension_main_theorem → local_boundedness_implication
+
+def five_hypothesis_ideal_implication_prop : Prop := log_derivative_and_kernel_bounds → existence_smooth_transcendence_witness → main_combinatorial_geometric_existence_cone_bound_implication_chain_2 → main_existence_statement_cone_bound_implication_chain → local_boundedness_implication →
+    homogeneous_nonvanishing_implies_witness
+
+def finite_projective_set_implication : Prop := finite_exceptional_set_from_witness_cone_bound_implication_chain_3 → infinite_set_ideal_approximation_main_multivariable_approximation_2 → homogeneous_nonvanishing_implies_witness → finite_projective_set_with_constraints_cone_bound_implication_chain_3
+
+structure boundary_divisor_structure : Prop where
+  main_implication_20 : weight_bound_properties
+  cone_reg_prop : homogeneous_fiber_properties
+  second_derivative_axioms_2 : second_derivative_axioms
+  circle_avg_identities : circle_average_identities
+  analytic_inverse : analytic_vector_inverse
+  idempotent : analytic_projection_factorization
+  cauchy_integral_torus_2 : cauchy_integral_torus
+  derivative_norm_bound_2 : derivative_norm_integral_bound
+  analytic_factorization_4 : analytic_factorization_2
+  cone_log_bound : cone_positive_definite_log_bound
+  cone_normalization : cone_analytic_normalization
+  cone_exp_avg_bound : cone_exponential_average_bound_main_multivariable_approximation_2
+  deriv_regularity : cone_gauge_function_bound
+  cone_trivialization : cone_analytic_trivialization
+  cone_approx_prop : cone_approximation_property_main_multivariable_approximation
+  extend : main_implication_framework
+  analytic_solution_set : symbolic_dynamics_data
+  ideal_generation_prop_2 : ideal_generation_property_main_multivariable_approximation
+  resolution : exists_smooth_quasi_compact_integral_scheme
+  principal : local_smooth_cover_for_ideal_cone_bound_implication_chain_2
+  scheme_covering_implication : existence_of_scheme_covering_main_multivariable_approximation_3
+  cone_existence : cone_existence_for_smooth_main_multivariable_approximation_3
+  span_to_transcendence_basis_existence_main : matrix_shift_integrality
+  analytic_solution_data : covering_space_lift_exists
+  deriv_compat_2 : derivation_compatibility_with_analytic_ratio_main_multivariable_approximation_3
+  bounded_ratio_impl : bounded_ratio_of_polynomial_evaluations
+  lin_indep_from_norm : linear_independence_from_norm_bound
+  bounded_lin_indep : bounded_linear_independence_degree
+  lin_indep_weighted_bound : linear_independence_with_weighted_bound
+  finite_exceptional_set_from_witness_cone_bound_implication_chain_2 : finite_exceptional_set_from_witness_cone_bound_implication_chain_3
+  component : infinite_set_ideal_approximation_main_multivariable_approximation_2
+
+structure birational_geometry_bundle_valuation_extension_main_theorems : Prop where
+  weight_bound_to_norm : prop_a_weight_bound_to_norm_equivalence
+  dual_frame_valuation_extension_dual_height_bound_instances : matrix_polynomial_tools
+  cone_bound_implication_2 : prop_c_cone_bound_implication_chain
+  cone_bound_implication : prop_d_cone_bound_implication_chain
+  prop_e : prop_e_cone_bound_implication_chain
+  valuation_conductor_inequality : prop_f_cone_bound_implication_chain
+  prop_g_main_approx : prop_g_main_multivariable_approximation
+  regular : prop_h_cone_bound_implication_chain
+  rescale : exponential_twist_preservation
+  computable_structure_def : hermitian_matrix_identities
+  prop_j_ten_to_integral : prop_j_ten_hypotheses_to_uniform_integral_bound
+  flow : prop_k_cone_bound_implication_chain
+  families : divided_slopes_chain_rule
+  circle_avg_estimates : circle_average_estimates
+  prop_n_hypothesis : prop_n_hypothesis_chain
+  discr_bound_2 : prop_o_hypothesis_chain
+  gram_determinant_2 : gram_determinant
+  chain_a_implication : prop_chain_a_implication
+  local_approx_implication : potential_local_approximation_implication_chain
+  prop_chain_c_implication_2 : prop_chain_c_implication
+  bounding_function_f : prop_chain_a_main_multivariable_approximation
+  circle_avg_jensen : circle_average_jensen_2
+  prop_chain_implication_2 : prop_chain_f_implication
+  ideal_gen_implies_chain : ideal_generation_implies_chart_cover_refinement_cone_bound_implication_chain_3
+  subalg_deriv_stability : smooth_transcendence_witness_existence
+  uniform_submodule_generation_2 : uniform_submodule_generation
+  eventual_poly_rep : eventual_polynomial_representation
+  comb_geom_exist : combinatorial_geometric_existence_from_fiber_and_cone
+  span_to_main : span_to_main_existence_statement
+  main_implication_chain_e_2 : main_implication_chain_e
+  cone_nonvanish : cone_nonvanishing_existence_from_ratio_bounds
+  reduce_to_single_pivot : linear_independence_from_norm_bound_implies_main_conjecture
+  local_boundedness_to_linear_independence_implication_2 : local_boundedness_to_linear_independence_implication
+  homogeneous_polynomial_ideal_implication_holds : five_hypothesis_ideal_implication_prop
+  finite_projective_set_with_constraints_cone_bound_implication_chain_2 : finite_projective_set_implication
+
+theorem birational_bundle_conclusion (i : boundary_divisor_structure) (s : birational_geometry_bundle_valuation_extension_main_theorems) : homogeneous_nonvanishing_implies_witness ∧ finite_projective_set_with_constraints_cone_bound_implication_chain_3 := by
+  have weight_bound_to_norm : regularity_conditions := s.weight_bound_to_norm i.main_implication_20 i.cone_reg_prop
+  have dual_frame_valuation_extension_dual_height_bound_instances : gauss_norm_2 := s.dual_frame_valuation_extension_dual_height_bound_instances i.second_derivative_axioms_2 i.main_implication_20 i.cone_reg_prop weight_bound_to_norm
+  have cone_bound_implication_2 : hermitian_metric_and_integral_formula := s.cone_bound_implication_2 i.second_derivative_axioms_2 i.circle_avg_identities i.main_implication_20 i.cone_reg_prop
+  have cone_bound_implication : scaling_log_bound := s.cone_bound_implication i.main_implication_20 cone_bound_implication_2
+  have prop_e : scaling_limit_existence := s.prop_e i.analytic_inverse i.idempotent
+  have valuation_conductor_inequality : limit_closure_of_admissible := s.valuation_conductor_inequality i.cone_reg_prop weight_bound_to_norm
+  have prop_g_main_approx : cone_approximation_existence := s.prop_g_main_approx i.cauchy_integral_torus_2 i.main_implication_20 i.cone_reg_prop i.derivative_norm_bound_2 weight_bound_to_norm
+    cone_bound_implication_2 cone_bound_implication prop_e valuation_conductor_inequality
+  have regular : analytic_extension_into_cone := s.regular i.main_implication_20 i.derivative_norm_bound_2 cone_bound_implication
+  have rescale : exponential_twist_preservation := s.rescale
+  have computable_structure_def : auxiliary_data_structure_matrix_quadratic_forms := s.computable_structure_def i.main_implication_20 i.cone_reg_prop weight_bound_to_norm cone_bound_implication_2
+  have prop_j_ten_to_integral : uniform_integral_bound := s.prop_j_ten_to_integral i.second_derivative_axioms_2 i.circle_avg_identities i.main_implication_20 i.cone_reg_prop i.analytic_factorization_4 i.cone_log_bound
+    weight_bound_to_norm cone_bound_implication_2 computable_structure_def
+  have flow : local_extension_map := s.flow i.cone_reg_prop
+  have families : fiberwise_deformation := s.families flow
+  have circle_avg_estimates : circle_average_bound_cone_bound_implication_chain := s.circle_avg_estimates i.circle_avg_identities i.main_implication_20 i.cone_reg_prop
+    cone_bound_implication_2
+  have prop_n_hypothesis : functional_lower_bound := s.prop_n_hypothesis i.second_derivative_axioms_2 i.circle_avg_identities i.main_implication_20 i.cone_reg_prop
+    i.cone_normalization i.cone_exp_avg_bound i.deriv_regularity weight_bound_to_norm cone_bound_implication_2 rescale prop_j_ten_to_integral families circle_avg_estimates
+  have discr_bound_2 : pointwise_functional_bound := s.discr_bound_2 i.main_implication_20 i.cone_trivialization cone_bound_implication prop_e prop_g_main_approx regular
+    prop_n_hypothesis
+  have gram_determinant_2 : admissible_potential_axioms := s.gram_determinant_2 i.main_implication_20 i.cone_reg_prop weight_bound_to_norm cone_bound_implication_2
+  have chain_a_implication : potential_envelope_existence := s.chain_a_implication i.second_derivative_axioms_2 i.main_implication_20 i.cone_reg_prop i.cone_approx_prop cone_bound_implication_2 gram_determinant_2
+  have local_approx_implication : potential_local_approximation := s.local_approx_implication i.second_derivative_axioms_2 i.main_implication_20 i.cone_reg_prop cone_bound_implication_2 gram_determinant_2 chain_a_implication
+  have prop_chain_c_implication_2 : local_log_bound_on_cone := s.prop_chain_c_implication_2 i.second_derivative_axioms_2 i.main_implication_20 i.cone_reg_prop i.extend cone_bound_implication_2
+    gram_determinant_2 local_approx_implication
+  have bounding_function_f : log_derivative_and_kernel_bounds := s.bounding_function_f i.main_implication_20 i.cone_reg_prop
+  have circle_avg_jensen : product_eval_bound_on_cone := s.circle_avg_jensen i.second_derivative_axioms_2 i.circle_avg_identities i.main_implication_20 weight_bound_to_norm
+  have prop_chain_implication_2 : log_growth_bound_on_cone := s.prop_chain_implication_2 i.cauchy_integral_torus_2 i.main_implication_20 i.analytic_solution_set weight_bound_to_norm
+    dual_frame_valuation_extension_dual_height_bound_instances gram_determinant_2 discr_bound_2 prop_chain_c_implication_2
+  have ideal_gen_implies_chain : refinement_of_chart_cover := s.ideal_gen_implies_chain i.ideal_generation_prop_2
+  have subalg_deriv_stability : existence_smooth_transcendence_witness := s.subalg_deriv_stability i.resolution i.principal i.scheme_covering_implication ideal_gen_implies_chain
+  have uniform_submodule_generation_2 : uniform_submodule_generation := s.uniform_submodule_generation_2
+  have eventual_poly_rep : eventual_polynomial_representation := s.eventual_poly_rep
+  have comb_geom_exist : main_combinatorial_geometric_existence_cone_bound_implication_chain_2 := s.comb_geom_exist i.cone_reg_prop i.cone_existence uniform_submodule_generation_2 eventual_poly_rep
+  have span_to_main : main_existence_statement_cone_bound_implication_chain := s.span_to_main i.span_to_transcendence_basis_existence_main
+  have main_implication_chain_e_2 : nonvanishing_solution_existence := s.main_implication_chain_e_2 i.main_implication_20 i.cone_reg_prop i.analytic_solution_set i.analytic_solution_data
+    i.deriv_compat_2 i.bounded_ratio_impl
+  have cone_nonvanish : degree_bound_implication := s.cone_nonvanish i.bounded_ratio_impl circle_avg_jensen
+  have reduce_to_single_pivot : dual_extension_main_theorem := s.reduce_to_single_pivot i.lin_indep_from_norm
+  have local_boundedness_to_linear_independence_implication_2 : local_boundedness_implication := s.local_boundedness_to_linear_independence_implication_2 i.bounded_lin_indep i.lin_indep_weighted_bound prop_chain_implication_2
+    main_implication_chain_e_2 cone_nonvanish reduce_to_single_pivot
+  have homogeneous_polynomial_ideal_implication_holds : homogeneous_nonvanishing_implies_witness := s.homogeneous_polynomial_ideal_implication_holds bounding_function_f subalg_deriv_stability comb_geom_exist span_to_main
+    local_boundedness_to_linear_independence_implication_2
+  have finite_projective_set_with_constraints_cone_bound_implication_chain_2 : finite_projective_set_with_constraints_cone_bound_implication_chain_3 := s.finite_projective_set_with_constraints_cone_bound_implication_chain_2 i.finite_exceptional_set_from_witness_cone_bound_implication_chain_2 i.component homogeneous_polynomial_ideal_implication_holds
+  exact ⟨homogeneous_polynomial_ideal_implication_holds, finite_projective_set_with_constraints_cone_bound_implication_chain_2⟩
+
+end bounded_height_framework_2.main_multivariable_approximation.cone_bound_implication_chain

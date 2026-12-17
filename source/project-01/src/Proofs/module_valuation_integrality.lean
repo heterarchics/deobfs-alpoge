@@ -1,0 +1,6 @@
+import Proofs.derivation_valuation_integral
+import Proofs.cross_ratio_derivations
+set_option autoImplicit false
+namespace ideal_saturation_main_theorems.K
+theorem k_module_implication : k_data_bundle_structure → multi_subalgebra_valuation_integrality → finite_set_valuation_frame_property := fun o gamma_bound_to_self_bound => derivation_valuation_integral_element.top o gamma_bound_to_self_bound B.monomial_decomposition.det_update_col_def
+end ideal_saturation_main_theorems.K

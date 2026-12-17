@@ -1,0 +1,21 @@
+module
+
+public import Proofs.riemann_hypothesis_proof
+public import Proofs.galois_field_density
+
+@[expose] public section
+
+noncomputable section
+
+namespace spectral_character_approximation
+
+theorem galois_field_instance_available : additive_combinatorics_sieve.uniform_nonempty_property :=
+  additive_combinatorics_sieve.h_implies_main_hypothesis (additive_combinatorics_sieve.galois_field_property_implies_nonempty_condition
+    (additive_combinatorics_sieve.implies_field_galois_approximation (additive_combinatorics_sieve.field_condition_implies_another additive_combinatorics_sieve.siegel_lemma_holds)))
+
+theorem galois_number_field_instance (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : additive_combinatorics_sieve.Field.field_galois_approximation.uniform_nonempty_property L :=
+  additive_combinatorics_sieve.Field.field_galois_approximation.h_implies_main_hypothesis (additive_combinatorics_sieve.Field.field_galois_approximation.galois_field_property_implies_nonempty_condition L
+    (additive_combinatorics_sieve.Field.field_galois_approximation.implies_field_galois_approximation
+      (additive_combinatorics_sieve.Field.field_galois_approximation.field_condition_implies_another (additive_combinatorics_sieve.Field.field_galois_approximation.siegel_lemma_holds L))))
+
+end spectral_character_approximation

@@ -1,0 +1,33 @@
+import Proofs.coefficient_prime_valuation_bound
+
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.M
+open fast_growing_bounds_algebraic fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber
+variable [Sc]
+section
+variable {S : bound_predicate} {u v : ℕ → ℕ} {a i j : ℕ}
+theorem conditional_select_2.conditional_select (x : shift_le_out S (theta_function_properties_trace_identities_and_valuation_bounds a) i) : shift_le_out S (bounded_commuting_family (↑) fun _ : ℕ => a) i := shift_le_out.big_o_const_of_const
+theorem conditional_select_2.prime_in_base_ring (x : shift_le_out S (bounded_commuting_family (↑) u) i) (y : shift_le_out S (bounded_commuting_family (↑) v) j) : shift_le_out S (bounded_commuting_family (↑) fun X => u X + v X) (Nat.add 1 (Nat.add i j)) := shift_le_out.nat_big_o_add
+theorem conditional_select_2.pm (x : shift_le_out S (bounded_commuting_family (↑) u) i) (y : shift_le_out S (bounded_commuting_family (↑) v) j) : shift_le_out S (bounded_commuting_family (↑) fun X => u X * v X) (Nat.add 1 (Nat.add i j)) := shift_le_out.nat_big_o_mul
+theorem conditional_select_2.pp (x : shift_le_out S (bounded_commuting_family (↑) u) i) (y : shift_le_out S (theta_function_properties_trace_identities_and_valuation_bounds a) j) : shift_le_out S (bounded_commuting_family (↑) fun X => u X ^ a) (Nat.add 1 (Nat.add i j)) := shift_le_out.nat_big_o_pow
+theorem conditional_select_2.proj_omega_action (x : shift_le_out S (bounded_commuting_family (↑) u) i) : shift_le_out S (eventually_at_top_filter fun c => ∀ X, 2 ≤ X → u X ≤ X ^ c) i := shift_le_out.big_o_nat_le_poly
+theorem conditional_select_2.filter_add_step (a : ℕ) (h : a ≤ 16 := by decide) : shift_le_out S (theta_function_properties_trace_identities_and_valuation_bounds a) 2 := .tower_step_of_pointwise (T := theta_function_properties_trace_identities_and_valuation_bounds (16 : ℕ)) (fun _ e => h.trans e) (x := shift_le_out.self_2)
+end
+theorem tower_growth_inequality_sl2_triple_approximation (n r d c1 c2 abs_le_one_cases main_result_step_three : ℕ) : flat_instance_indexed_norm_entropy_fiber.root_system_parameters ((theta_function_properties_trace_identities_and_valuation_bounds n).tower_le_prod ((theta_function_properties_trace_identities_and_valuation_bounds r).tower_le_prod ((theta_function_properties_trace_identities_and_valuation_bounds d).tower_le_prod ((theta_function_properties_trace_identities_and_valuation_bounds c1).tower_le_prod ((theta_function_properties_trace_identities_and_valuation_bounds c2).tower_le_prod ((theta_function_properties_trace_identities_and_valuation_bounds abs_le_one_cases).tower_le_prod (theta_function_properties_trace_identities_and_valuation_bounds main_result_step_three))))))) 999 theta_function_properties_trace_identities_and_valuation_bounds
+    fun c : ℕ => ∀ W : ℕ, 2 ≤ W → ((4 * (2 * ((2 * ((2 * n ^ 4 * (1 + main_result_step_three) ^ c1 * (16 * c1 * (W + W ^ d) ^ c2 + 2 + 16 * W) + 1) * (1 + main_result_step_three) ^ c1) + 1) ^ n) ^ n * W ^ main_result_step_three)) ^ (abs_le_one_cases * 4) *
+      W ^ abs_le_one_cases + 1) * r ≤ W ^ c := by
+  suffices h : ∀ R, n ≤ R → r ≤ R → d ≤ R → c1 ≤ R → c2 ≤ R → abs_le_one_cases ≤ R → main_result_step_three ≤ R → ∀ W : ℕ, 2 ≤ W → ((4 * (2 * ((2 * ((2 * n ^ 4 * (1 + main_result_step_three) ^ c1 * (16 * c1 * (W + W ^ d) ^ c2 + 2 + 16 * W) + 1) * (1 + main_result_step_three) ^ c1) + 1) ^ n) ^ n * W ^ main_result_step_three)) ^ (abs_le_one_cases * 4) *
+      W ^ abs_le_one_cases + 1) * r ≤ W ^ integral_matrix 999 R from
+    .of_exists_and_bound ⟨_, h (n + r + d + c1 + c2 + abs_le_one_cases + main_result_step_three) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)⟩ fun R s =>
+      ⟨_, le_refl (integral_matrix 999 R), h R s.1 s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2.1 s.2.2.2.2.2.1 s.2.2.2.2.2.2⟩
+  intro R hn hr hd h1 h2 h3 h4
+  have i : shift_le_out (theta_function_properties_trace_identities_and_valuation_bounds R) (bounded_commuting_family (↑) fun X : ℕ => X) 2 := shift_le_out.nat_cast_is_O_two
+  have x : ∀ {m}, m ≤ R → shift_le_out (theta_function_properties_trace_identities_and_valuation_bounds R) (theta_function_properties_trace_identities_and_valuation_bounds m) 0 := fun l => ⟨fun _ e => l.trans e⟩
+  have E := conditional_select_2.prime_in_base_ring (conditional_select_2.prime_in_base_ring (conditional_select_2.pm (conditional_select_2.pm (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 16)) (conditional_select_2.conditional_select (x h1))) (conditional_select_2.pp (conditional_select_2.prime_in_base_ring i (conditional_select_2.pp i (x hd))) (x h2))) (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 2))) (conditional_select_2.pm (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 16)) i)
+  have q := conditional_select_2.pp (conditional_select_2.prime_in_base_ring (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 1)) (conditional_select_2.conditional_select (x h4))) (x h1)
+  have Y := conditional_select_2.pm (conditional_select_2.pm (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 2)) (conditional_select_2.pp (conditional_select_2.pp (conditional_select_2.prime_in_base_ring (conditional_select_2.pm (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 2)) (conditional_select_2.pm (conditional_select_2.prime_in_base_ring (conditional_select_2.pm (conditional_select_2.pm (conditional_select_2.pm (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 2)) (conditional_select_2.pp (conditional_select_2.conditional_select (x hn)) (conditional_select_2.filter_add_step 4))) q) E) (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 1))) q))
+    (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 1))) (x hn)) (x hn))) (conditional_select_2.pp i (x h4))
+  exact (conditional_select_2.proj_omega_action (conditional_select_2.pm (conditional_select_2.prime_in_base_ring (conditional_select_2.pm (conditional_select_2.pp (conditional_select_2.pm (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 4)) Y) (@shift_le_out.mul _ _ _ _ _ _ (x h3) (conditional_select_2.filter_add_step 4))) (conditional_select_2.pp i (x h3))) (conditional_select_2.conditional_select (conditional_select_2.filter_add_step 1))) (conditional_select_2.conditional_select (x hr)))).le R le_rfl _
+    (tower_index_monotone (by decide) le_rfl)
+end almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.M

@@ -1,0 +1,28 @@
+import Proofs.successor_property_hypotheses
+import Proofs.polynomial_l1_height
+import Proofs.log_height_growth_bound
+import Proofs.growth_fn_tower_bound
+import Proofs.resultant_bezout_divisibility
+import Proofs.height_base_expansion
+import Proofs.jacobian_det_valuation_bounds
+import Proofs.linear_independence_subst
+import Proofs.mv_polynomial_derivatives
+import Proofs.irreducible_field_extension
+import Proofs.growth_function_bounds_2
+import Proofs.namespace_auxiliary_ref
+
+namespace bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results
+open bounded_height_framework_2.V.four_distinct_indices
+
+theorem growth_hierarchy_bundle_construction (f_is_additive : growth_hierarchy_axioms_number_field_approximation_and_witt_vectors) : main_result_hypotheses_bundle where
+  f_is_additive := f_is_additive
+  height := main_result_auxiliary_vanishing_and_main_results
+  root := auxiliary_polynomial_vanishing_holds
+  kernel := prop_def_3_holds
+  inverse := prop_def_4_holds
+  parameters := base_case_implication_alias
+  factor := alternative_base_case_implication_number_field_approximation_and_witt_vectors_3
+  generator := inductive_step_for_main_existence_number_field_approximation_and_witt_vectors_2 main_theorem_instance_auxiliary_vanishing_and_main_results factor_with_nonvanishing_derivative_holds main_auxiliary_field_extension_bound
+  model := bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results.quadruple_successor_cover_property
+
+end bounded_height_framework_2.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results

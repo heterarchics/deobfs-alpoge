@@ -1,0 +1,13 @@
+module
+public import Proofs.galois_modular_characters
+public import Proofs.galois_eigenmap_torsion
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem weierstrass_parametrization_implies_primitive_root_determinant (h_weierstrass_surjective : weierstrass_parametrization_surjective) (h_phi_3 : p_torsion_product_number_field_valuation_height_bounds_5_3) :
+    weierstrass_primitive_root_determinant :=
+  main_theorem_implies (weil_pairing_galois_action_primitive_root h_weierstrass_surjective h_phi_3)
+
+end valuation_height_bounds_4

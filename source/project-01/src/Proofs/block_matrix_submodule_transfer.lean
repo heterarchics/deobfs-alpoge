@@ -1,0 +1,106 @@
+import Proofs.number_field_repr_matrix
+
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski
+open entropy_decomposition_determinant NumberField Module number_field_data
+
+namespace number_field_moment_matrix
+
+private theorem block_matrix_submodule_map {R : Type} [CommRing R] {M : matroid_structure_entropy_decomposition_determinant_2.{0} R} {ι κ ι' κ' : Type} [Fintype ι] [Fintype κ]
+    [Fintype ι'] [Fintype κ'] (a : Matrix κ ι R) (a' : Matrix κ' ι' R) (X : M.Sub κ) (X' : M.Sub κ') :
+    (X.reindex_T a).Sub_sum (X'.reindex_T a') = matroid_structure_entropy_decomposition_determinant_2.Sub.reindex_T (Matrix.fromBlocks a 0 0 a') (X.Sub_sum X') :=
+  matroid_structure_entropy_decomposition_determinant_2.Sub.ext fun x => by
+    simp only [matroid_structure_entropy_decomposition_determinant_2.Sub.mem_sub_sup, matroid_structure_entropy_decomposition_determinant_2.Sub.mem_sub_comap, matrix_toLin_fromBlocks, mulVec_zero_2, add_zero, zero_add]
+    rfl
+
+variable {A : adelic_structure} {F : Type} [Field F] [NumberField F] {ω : Basis (Fin (finrank ℚ F)) ℤ (𝓞 F)}
+  {B : structure_tate_data A F} (valuation_frame_bundle : compatible_basis_structure (ω := ω) B) (e : Basis (integral_data F) ℤ (𝓞 F × 𝓞 F)) {ι κ : Type} [Fintype ι]
+  [Fintype κ]
+
+def indicator_on_two_labels (S : B.M.Sub ι) : A.M.Sub (ι × integral_data F) :=
+  adelic_structure.mapped_sub (repr_matrix_forward ω e ι) (adelic_structure.sub_equiv_congr (valuation_frame_bundle.st.e ι S) (valuation_frame_bundle.st.e ι S))
+
+omit [Fintype κ] in
+private theorem bottom_submodule_trivial :
+    matroid_structure_entropy_decomposition_determinant_2.Sub.reindex_T (matrix_map_int_to_ring ℚ (repr_matrix_forward ω e ι)) (⊥ : A.M.Sub (ι × integral_data F)) = ⊥ := by
+  classical
+  exact matroid_structure_entropy_decomposition_determinant_2.Sub.sub_comap_bot_eq_bot (by rw [← asymptotic_growth_condition.int_matrix_map_mul_gaussian_theta_transformations, matrix_inverse_right, asymptotic_growth_condition.int_matrix_map_one_gaussian_theta_transformations])
+
+omit [Fintype κ] in
+private theorem map_eq_comap_for_sum_type (Z : A.M.Sub ((ι × Fin (finrank ℚ F)) ⊕ (ι × Fin (finrank ℚ F)))) :
+    matroid_structure_entropy_decomposition_determinant_2.Sub.map (matrix_map_int_to_ring ℚ (repr_matrix_forward ω e ι)) Z = matroid_structure_entropy_decomposition_determinant_2.Sub.reindex_T (matrix_map_int_to_ring ℚ (repr_matrix_inverse ω e ι)) Z := by
+  classical
+  exact matroid_structure_entropy_decomposition_determinant_2.Sub.sub_map_eq_comap_of_inverse_submodule_lattice_operations_2 (by rw [← asymptotic_growth_condition.int_matrix_map_mul_gaussian_theta_transformations, matrix_inverse_left, asymptotic_growth_condition.int_matrix_map_one_gaussian_theta_transformations])
+    (by rw [← asymptotic_growth_condition.int_matrix_map_mul_gaussian_theta_transformations, matrix_inverse_right, asymptotic_growth_condition.int_matrix_map_one_gaussian_theta_transformations]) Z
+
+private theorem block_matrix_submodule_product {n : Type} [Fintype n] (t : Matrix κ (ι × n) ℤ) (X : A.M.Sub (ι × n)) :
+    adelic_structure.sub_equiv_congr (adelic_structure.mapped_sub t X) (adelic_structure.mapped_sub t X) = adelic_structure.mapped_sub (Matrix.fromBlocks t 0 0 t) (adelic_structure.sub_equiv_congr X X) := by
+  dsimp only [adelic_structure.sub_equiv_congr, adelic_structure.mapped_sub]
+  rw [asymptotic_growth_condition.map_int_matrix_from_blocks_integer_matrix_height_bounds_2, matroid_structure_entropy_decomposition_determinant_2.Sub.sub_map_fromBlocks]
+
+theorem map_submodule_commutes_with_transfer (t : Matrix κ ι (𝓞 F)) (S : B.M.Sub ι) :
+    indicator_on_two_labels valuation_frame_bundle e (S.map (quotient_alg_hom_cyclotomic_quotient_ring_construction t) : B.M.Sub κ) = adelic_structure.mapped_sub (scaled_repr_matrix e t) (indicator_on_two_labels valuation_frame_bundle e S) := by
+  unfold indicator_on_two_labels
+  rw [valuation_frame_bundle.st.map, block_matrix_lattice_determinant.matrix_det_basis_change ω valuation_frame_bundle.b_eq, ← asymptotic_growth_condition.minor_of_product, ← matrix_block_intertwining,
+    asymptotic_growth_condition.minor_of_product]
+  exact congrArg _ (block_matrix_submodule_product _ _)
+
+theorem integer_matrix_map_submodule_commutes (t : Matrix κ ι ℤ) (S : B.M.Sub ι) :
+    indicator_on_two_labels valuation_frame_bundle e (S.map (matrix_map_int_to_ring F t) : B.M.Sub κ) = adelic_structure.mapped_sub (scalar_block_matrix_algebraic_number_theory_minkowski_2 (integral_data F) t) (indicator_on_two_labels valuation_frame_bundle e S) := by
+  have h : (matrix_map_int_to_ring F t : Matrix κ ι F) = quotient_alg_hom_cyclotomic_quotient_ring_construction (matrix_map_int_to_ring (𝓞 F) t) := by ext; simp [quotient_alg_hom_cyclotomic_quotient_ring_construction, matrix_map_int_to_ring]
+  rw [h, map_submodule_commutes_with_transfer, integer_matrix_to_e_basis]
+
+theorem equiv_map_submodule_commutes (f : ι ≃ κ) (S : B.M.Sub ι) :
+    indicator_on_two_labels valuation_frame_bundle e (S.map (equivalence_permutation_matrix F f) : B.M.Sub κ) =
+      adelic_structure.bounded_equiv (f.prodCongr (Equiv.refl (integral_data F))) (indicator_on_two_labels valuation_frame_bundle e S) := by
+  rw [← block_matrix_lattice_determinant.change_ring_equiv_index, integer_matrix_map_submodule_commutes, block_matrix_lattice_determinant.block_matrix_equiv_e, adelic_structure.mapped_sub,
+    block_matrix_lattice_determinant.change_ring_equiv_index]
+
+theorem comap_submodule_eq_transfer (t : Matrix κ ι ℤ) (S : B.M.Sub κ) :
+    indicator_on_two_labels valuation_frame_bundle e (S.reindex_T (matrix_map_int_to_ring F t) : B.M.Sub ι) =
+      matroid_structure_entropy_decomposition_determinant_2.Sub.reindex_T (matrix_map_int_to_ring ℚ (scalar_block_matrix_algebraic_number_theory_minkowski_2 (integral_data F) t)) (indicator_on_two_labels valuation_frame_bundle e S) := by
+  classical
+  have hV := matrix_block_intertwining ω e (matrix_map_int_to_ring (𝓞 F) t)
+  rw [integer_matrix_to_q_basis, integer_matrix_to_e_basis] at hV
+  have hN : Matrix.fromBlocks (scalar_block_matrix_algebraic_number_theory_minkowski_2 (Fin (finrank ℚ F)) t) 0 0 (scalar_block_matrix_algebraic_number_theory_minkowski_2 (Fin (finrank ℚ F)) t) *
+      repr_matrix_inverse ω e ι = repr_matrix_inverse ω e κ * scalar_block_matrix_algebraic_number_theory_minkowski_2 (integral_data F) t := by
+    calc _ = repr_matrix_inverse ω e κ * (repr_matrix_forward ω e κ * Matrix.fromBlocks (scalar_block_matrix_algebraic_number_theory_minkowski_2 (Fin (finrank ℚ F)) t) 0 0
+            (scalar_block_matrix_algebraic_number_theory_minkowski_2 (Fin (finrank ℚ F)) t)) * repr_matrix_inverse ω e ι := by
+          rw [← Matrix.mul_assoc, matrix_inverse_right, Matrix.one_mul]
+      _ = repr_matrix_inverse ω e κ * scalar_block_matrix_algebraic_number_theory_minkowski_2 (integral_data F) t := by
+          rw [hV, Matrix.mul_assoc, Matrix.mul_assoc, matrix_inverse_left, Matrix.mul_one]
+  unfold indicator_on_two_labels
+  dsimp only [adelic_structure.sub_equiv_congr, adelic_structure.mapped_sub]
+  rw [valuation_frame_bundle.st.comap, block_matrix_lattice_determinant.change_ring_block_matrix, block_matrix_submodule_map, ← asymptotic_growth_condition.map_int_matrix_from_blocks_integer_matrix_height_bounds_2, map_eq_comap_for_sum_type,
+    map_eq_comap_for_sum_type, matroid_structure_entropy_decomposition_determinant_2.Sub.sub_comap_comap, matroid_structure_entropy_decomposition_determinant_2.Sub.sub_comap_comap, ← asymptotic_growth_condition.int_matrix_map_mul_gaussian_theta_transformations, ← asymptotic_growth_condition.int_matrix_map_mul_gaussian_theta_transformations, hN]
+
+theorem inf_comap_eq_transfer (t : Matrix κ ι (𝓞 F)) (S : B.M.Sub ι) :
+    indicator_on_two_labels valuation_frame_bundle e (S ⊓ matroid_structure_entropy_decomposition_determinant_2.Sub.reindex_T (quotient_alg_hom_cyclotomic_quotient_ring_construction t) (⊥ : B.M.Sub κ)) =
+      adelic_structure.psi_bot_comap (scaled_repr_matrix e t) (indicator_on_two_labels valuation_frame_bundle e S) := by
+  have hX : valuation_frame_bundle.st.e ι (S ⊓ matroid_structure_entropy_decomposition_determinant_2.Sub.reindex_T (quotient_alg_hom_cyclotomic_quotient_ring_construction t) (⊥ : B.M.Sub κ)) =
+      adelic_structure.psi_bot_comap (patched_algebra_field_extension ω t) (valuation_frame_bundle.st.e ι S) := by
+    rw [map_inf, valuation_frame_bundle.st.comap, map_bot, block_matrix_lattice_determinant.matrix_det_basis_change ω valuation_frame_bundle.b_eq]
+    rfl
+  have morphism_evaluation_at_points : adelic_structure.sub_equiv_congr (adelic_structure.psi_bot_comap (patched_algebra_field_extension ω t) (valuation_frame_bundle.st.e ι S)) (adelic_structure.psi_bot_comap (patched_algebra_field_extension ω t) (valuation_frame_bundle.st.e ι S)) =
+      adelic_structure.psi_bot_comap (repr_matrix_forward ω e κ * Matrix.fromBlocks (patched_algebra_field_extension ω t) 0 0 (patched_algebra_field_extension ω t))
+        (adelic_structure.sub_equiv_congr (valuation_frame_bundle.st.e ι S) (valuation_frame_bundle.st.e ι S)) := by
+    dsimp only [adelic_structure.sub_equiv_congr, adelic_structure.psi_bot_comap]
+    rw [asymptotic_growth_condition.int_matrix_map_mul_gaussian_theta_transformations, ← matroid_structure_entropy_decomposition_determinant_2.Sub.sub_comap_comap, bottom_submodule_trivial,
+      asymptotic_growth_condition.map_int_matrix_from_blocks_integer_matrix_height_bounds_2, asymptotic_growth_condition.block_matrix_pairing_decomposition]
+  unfold indicator_on_two_labels
+  rw [hX, morphism_evaluation_at_points, matrix_block_intertwining, asymptotic_growth_condition.integer_matrix_preimage_map_interaction]
+
+theorem transfer_scales_measure (S : B.M.Sub ι) : finite_strict_complete_distance.r_log_bound (indicator_on_two_labels valuation_frame_bundle e S) = 2 * (finrank ℚ F : ℝ) * finite_strict_complete_distance.r_log_bound S := by
+  have h := finite_strict_complete_distance.entropy_map_add_comap (matrix_map_int_to_ring ℚ (repr_matrix_forward ω e ι)) (adelic_structure.sub_equiv_congr (valuation_frame_bundle.st.e ι S) (valuation_frame_bundle.st.e ι S))
+  rw [bottom_submodule_trivial, inf_bot_eq, finite_strict_complete_distance.val_bot_eq_zero_matroid_filtration_valuation, add_zero, finite_strict_complete_distance.entropy_of_sum_add, valuation_frame_bundle.st.r_log_bound,
+    Fintype.card_fin] at h
+  rw [indicator_on_two_labels, adelic_structure.mapped_sub, ← h]
+  ring
+
+theorem transfer_preserves_finite_index {S : B.M.Sub ι} (hS : B.sub_module_closure_inductive S) : A.sub_module_closure_inductive (indicator_on_two_labels valuation_frame_bundle e S) :=
+  adelic_structure.vanishing_map_forward _ (adelic_structure.vanishing_product (valuation_frame_bundle.word ι S hS) (valuation_frame_bundle.word ι S hS))
+
+end number_field_moment_matrix
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski

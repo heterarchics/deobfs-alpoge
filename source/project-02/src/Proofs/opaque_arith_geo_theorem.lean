@@ -1,0 +1,25 @@
+import Proofs.matrix_equivalence_lifting
+import Proofs.cell_complex_implication_chain
+import Proofs.jacobian_chart_bundle
+import Proofs.meromorphic_germ_field
+import Proofs.valuation_ring_uniformizer
+import Proofs.germ_power_surjectivity
+import Proofs.root_scaling_separability
+import Proofs.analytic_continuation
+import Proofs.polynomial_map_injectivity
+import Proofs.ring_hom_complex_map_preservation
+import Proofs.root_continuation_monodromy
+import Proofs.cone_valuation_inequality_2
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system
+open integral_covering_and_lifting.germ_structure_main_theorem integral_covering_and_lifting.coefficient_bundle
+
+theorem opaque_theorem_with_function_arguments (r : reduced_arithmetic_data) (curve_decomposition_on_zero_set : cell_complex_analytic_continuation.valuation_subring_axioms) (sub_fin_succ : embedding_structure_sieve_bilinear_intersection_axioms → main_conjecture)
+    (size : embedding_structure_sieve_bilinear_intersection_axioms → logarithmic_growth_bound_resolution_approximation_system) : global_bound_from_system := by
+  obtain ⟨point, -, uniform_valuation_bound_valuation_bound_construction, -, galois_invariant_subfield, chain_implies_def, height, weights, last, -⟩ := r
+  exact final_conclusion_resolution_approximation_system galois_invariant_subfield chain_implies_def Cone.descent_to_finitely_generated_subalgebra_cone_fundamental_theory (curve_decomposition_on_zero_set.top ⟨(step_finite_decomposition.full_implies_reduced f_is_additive).restrict_analytic_to_real_segment, canonical_chain, point, uniform_valuation_bound_valuation_bound_construction,
+    meromorphic_germ_field, chart_section_properties, germ_power_surjectivity chart_section_properties, analytic_continuation_punctured, polynomial_map_injectivity canonical_chain,
+    ring_hom_map_preservation canonical_chain (polynomial_root_scaling root_continuation_monodromy.seq_elem.root_continuity_axiom_2 root_continuation_monodromy.puiseux_root_resolution_theorem chart_section_properties)⟩) (sub_fin_succ point)
+    (size point) weights Cone.cone_implies_differential_operator_structure height last
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system

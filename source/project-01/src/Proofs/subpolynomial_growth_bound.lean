@@ -1,0 +1,15 @@
+import Mathlib
+import Proofs.diophantine_ratio_bounds
+import Proofs.sl2_matrix_divisibility
+import Proofs.place_weight_vanishing
+import Proofs.lattice_point_counting
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.E
+
+theorem subpolynomial_growth_bound_holds : abc_analytic_foundation.E.subpolynomial_growth_bound :=
+  abc_analytic_foundation.E.e_condition_prop_implies abc_analytic_foundation.P.distinct_embeddings_close_at_prime_holds abc_analytic_foundation.J.smith_normal_form_main_result_d abc_analytic_foundation.J.hecke_relation_axioms_hold abc_analytic_foundation.J.combined_hecke_conditions_hold abc_analytic_foundation.H.subvariety_counting_finiteness
+
+end abc_analytic_foundation.E

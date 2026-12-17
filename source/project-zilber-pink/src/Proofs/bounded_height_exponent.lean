@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.torsion_dimension_growth_bound
+import Proofs.torsion_bound_monotone
+import Proofs.elliptic_curve_discriminant_bounds
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.G
+
+theorem bounded_height_exponent_conjecture_holds : abc_analytic_foundation.shifted_family :=
+  abc_analytic_foundation.G.main_implication_chain_instance_cm_elliptic_curves_and_torsion_bounds abc_analytic_foundation.G.main_result_unqualified abc_analytic_foundation.G.analytic_zeta_polynomial_dependence_holds
+
+end abc_analytic_foundation.G

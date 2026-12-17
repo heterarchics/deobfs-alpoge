@@ -1,0 +1,134 @@
+import Proofs.explicit_height_bound
+import Proofs.computable_height_representatives
+import Proofs.fermat_ideal_jacobian
+import Proofs.closure_computability
+import Proofs.measurable_closure_axioms
+import Proofs.valuation_subring_homogeneous
+import Proofs.height_bound_conjectures_lattice
+import Proofs.primrec_arithmetic
+import Proofs.bounded_coeff_base_case
+import Proofs.computable_height_bounds_5
+import Proofs.ring_hom_evaluation_commute
+import Proofs.computable_height_bound_5
+import Proofs.denominator_valuation_approx
+import Proofs.decomposition_height_bound
+import Proofs.supplementary_homogeneous
+import Proofs.mv_poly_subst_adjoin
+import Proofs.bounded_coeff_height
+import Proofs.norm_quotient_bound_estimates
+import Proofs.ideal_power_membership_bound
+import Proofs.bounded_coefficient_construction
+import Proofs.valuation_descend_composition
+import Proofs.valuation_condition_bounds
+import Proofs.integral_degree_bounds
+import Proofs.homogeneous_coeff_bound
+import Proofs.antidiag_card_bound
+import Proofs.lattice_basis_coordinate_bound
+import Proofs.trace_valuation_bounds
+import Proofs.spectrum_approximation
+import Proofs.polynomial_coefficient_bound_2
+import Proofs.computable_height_bound_4
+import Proofs.exponent_complexity_bound
+import Proofs.bounded_height_existence_3
+import Proofs.height_bound_finiteness_2
+import Proofs.bounded_poly_enumeration
+import Proofs.nonvanishing_preservation
+import Proofs.computable_height_closure
+import Proofs.polynomial_eval_closure
+import Proofs.bounded_rational_combination
+import Proofs.graded_data_measurable_structure
+import Proofs.implication_chain_step
+import Proofs.metric_integral_bound
+import Proofs.primrec_height_bound
+import Proofs.proposition_implication
+import Proofs.primitive_recursive_height_bound
+import Proofs.eval_valuation_substitution
+import Proofs.continuous_sigma_section
+import Proofs.denominator_clearing_jacobian
+import Proofs.det_valuation_independence
+
+namespace derivation_frame_existence.primcodable_structure
+
+theorem instance_C0 : main_theorem_interface where
+  C0 := implies_spectral_sl2_analytic_3
+  C1 := base_case_finite_dimensional
+  main_rank_bound := implication_to
+  ring_hom_commutes := transcendence_transfer_holds
+  small_height_null_vector := subharmonic_global_bound_chain
+  pigeonhole_height_bound_height_comparison_framework := bounded_coefficients_implies_valuation_ring_approximation
+  existence_of_good_step := decomposition_to_height_bound_implication
+  monomial_decomposition := supplementary_result_instance
+  mv_poly_subst_adjoin := main_composite_theorem_computable_height_bounds_4
+  product_ideal_membership_ideal_membership_bounds := bounded_coefficients_imply_log_height_bound
+  norm_quotient_bound := tower_bound_properties_instance
+  D1 := base_hypotheses_imply_main_result
+  D2 := theorem_implication
+  ring_hom_valuation_descend := main_composition_theorem_3
+  ultraproduct_germs_and_hyperfilter := triple_implication_chain_spectral_sl2_analytic
+  symmetric_maps_and_von_mangoldt_structure := main_implication_chain_step_spectral_sl2_analytic
+  unified_hypotheses_bundle := main_theorem_computable_height_bounds_4
+  transcendence_basis_valuation_finiteness := modular_implication
+  transcendence_degree_extension_finiteness := lattice_basis_coordinate_bound_top_level
+  numerical_bounds := main_composition_theorem_computable_height_bounds_4
+  h_height_spectrum := height_one_spectrum_approximation_from_closure_and_tower
+  polynomial_coefficient_bound := main_implication_8
+  height_bound_13 := computable_height_bound_chain_computable_height_bounds_4
+  h_factorial_disc := ten_proposition_implication_chain
+  computable_height_bound_2 := ten_hypothesis_implication_chain_computable_height_bounds_4
+  bounded_height_finite_cover := height_bound_implies_finite_set
+  poly_degree_enumeration_bound := computable_height_finite_cover_implication
+
+theorem closure_axioms_instance_with_rings : closure_axioms_structure where
+  elliptic_curve_axioms := implication_between_properties
+  product_manifold_block_decomposition := main_implication_spectral_sl2_analytic_7
+  matrix_auxiliary_linear_relation_existence := theorem_spectral_sl2_analytic
+  bounded_rational_combination := implication_chain_computable_height_bounds_4_3
+  wirtinger_coefficients := main_implication_chain_7
+  pullback_positivity_and_local_frame_existence := implication_chain
+  polynomial_height_bounds_2 := main_implication_chain_spectral_sl2_analytic_18
+  quadratic_form_integral_limit := main_implication_chain_transfer
+
+theorem conjunction_x : auxiliary_prop_structure :=
+  have a := main_assumptions_bundle_conclusion
+  have x := main_hypotheses_bundle_holds
+  have l := instance_of_structure
+  ⟨x.finite_cover_val_subring a.compactness, x.log_deriv_decomp a.h_aeval_inj_height,
+    x.h_height_specialization a.main_height_inequality_schneider_transcendence_height_2 (x.reg a.evaluation l.derivation_axioms_2) x.aux_height_bound, x.derivation_stabilizing_submodule a.subalg_deriv_stability l.derivation_axioms_2,
+    x.valuation_bound_derivation a.span_to_transcendence_basis_existence_main a.bounded_ratio_impl
+      (x.wedge_well_defined a.analytic_solution_set a.cauchy_integral_torus_2 a.analytic_solution_data a.deriv_compat_2 l.derivation_axioms_2) (x.deriv_to_log_convex a.second_derivative_axioms_2)
+      (x.below a.lin_indep_weighted_bound a.bounded_lin_indep (x.bounded_degree_polynomial_representation_height_integrality_etal a.lin_indep_from_norm)) x.candidate_solution_finset_solution_search_encoding_3⟩
+
+theorem extend_nnreal_function : computable_height_bound_exists_computable_height_bounds_4 ∧ computable_integer_coefficient_bound_exists_computable_height_bounds_4 ∧ height_bound_theorem ∧ noetherian_fiberwise_analysis :=
+  have l := instance_of_structure
+  main_composite_bound derivation_compatibility_under_update_computable_height_bounds_4 full_closure_structure_holds bounded_minimization_computable_holds closure_axioms_instance_with_rings instance_C0 (opaque_conditional_main_statement bounded_height_framework_2.schneider_transcendence_height.valuation_wronskian_bound_main_schneider_transcendence_height main_assumptions_bundle_conclusion.compactness)
+    (hypothesis_chain_implies_primitive_recursive_height implies_spectral_sl2_analytic_3 base_case_finite_dimensional (bounded_coefficients_imply_log_height_bound base_case_finite_dimensional) (implies_prop_a_to_b (subharmonic_global_bound_chain base_case_finite_dimensional)) bounded_height_framework_2.additive_point_functor.is_height_bound_conjectures_and_lattice_reduction_2) (main_result_derivation_frame_existence cons_one_prefix l conjunction_x)
+    l.operational_identities (l.h_subst_implies_integral l.operational_identities) l.nullstellensatz_exists l.valuation_facts l.height_bound_14 (l.valuation_substitution_prop l.operational_identities)
+    (l.traceDual l.valuation_facts) l.trace_bnd_implies_norm_bnd
+
+theorem computable_height_bound_for_transformed_polynomials : computable_height_bound_exists_computable_height_bounds_4 := extend_nnreal_function.1
+theorem computable_integer_coefficient_bound_under_jacobian : computable_integer_coefficient_bound_exists_computable_height_bounds_4 := extend_nnreal_function.2.1
+theorem explicit_height_bound_theorem : height_bound_theorem := extend_nnreal_function.2.2.1
+theorem fiber_card : noetherian_fiberwise_analysis := extend_nnreal_function.2.2.2
+theorem integral_finite_representative_set_exists : integral_finite_representative_set :=
+  full_hypotheses_continuous_sigma_section implies_spectral_sl2_analytic_3 instance_of_structure.operational_identities (subst_identities_imply_compatible_shifts instance_of_structure.operational_identities) (height_bound_implies_finite_set instance_of_structure.height_bound_14) computable_height_bound_for_transformed_polynomials
+theorem property_inductive_step : hypothesis_bundle_A :=
+  have l := instance_of_structure
+  have pointwise_subset_of_family_eq := l.operational_identities
+  have ge := l.holds_commutation_under_algebra_map (l.h_degree_at_least_three l.nullstellensatz_exists pointwise_subset_of_family_eq (l.h_subst_implies_integral pointwise_subset_of_family_eq) (main_result_derivation_frame_existence cons_one_prefix l conjunction_x) conjunction_x.h_height_specialization l.height_bound_14
+    (l.eval_poly_ring_hom pointwise_subset_of_family_eq l.lift_to_QD l.height_bound_14 l.height_bound_expression_valuation_height_bounds_5))
+  implies_main_result_spectral_sl2_analytic_2 pointwise_subset_of_family_eq l.valuation_facts (l.valuation_substitution_prop pointwise_subset_of_family_eq) l.height_poly_eval (l.polynomial_bound_implies_main pointwise_subset_of_family_eq l.valuation_facts l.height_bound_14 (l.prop_f_instance l.nullstellensatz_exists pointwise_subset_of_family_eq l.valuation_facts)
+    (l.valuation_substitution_prop pointwise_subset_of_family_eq) (l.norm_bounds pointwise_subset_of_family_eq) (l.reduce_to_single_pivot l.valuation_facts (l.dualBasis l.reduced) (l.traceDual l.valuation_facts) l.trace_bnd_implies_norm_bnd)
+    l.h_bounded_degree_galois ge)
+
+end derivation_frame_existence.primcodable_structure
+
+namespace derivation_frame_existence.computable_ideal_enumeration
+
+theorem computable_height_bound_for_transformed_polynomials : computable_height_bound_exists_computable_height_bounds_4 := primcodable_structure.computable_height_bound_for_transformed_polynomials
+theorem computable_integer_coefficient_bound_under_jacobian : computable_integer_coefficient_bound_exists_computable_height_bounds_4 := primcodable_structure.computable_integer_coefficient_bound_under_jacobian
+theorem explicit_height_bound_theorem : height_bound_theorem := primcodable_structure.explicit_height_bound_theorem
+theorem fiber_card : noetherian_fiberwise_analysis := primcodable_structure.fiber_card
+theorem integral_finite_representative_set_exists : integral_finite_representative_set := primcodable_structure.integral_finite_representative_set_exists
+theorem property_inductive_step : hypothesis_bundle_A := primcodable_structure.property_inductive_step
+
+end derivation_frame_existence.computable_ideal_enumeration

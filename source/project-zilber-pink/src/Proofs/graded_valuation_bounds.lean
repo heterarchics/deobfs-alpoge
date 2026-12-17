@@ -1,0 +1,30 @@
+import Proofs.group_property_bounds
+import Proofs.ackermann_lie_ideal_bound
+import Proofs.congruence_subgroup_bound
+import Proofs.algebraic_dependence_valuation
+import Proofs.lie_ideal_dimension_bounds_2
+import Proofs.block_matrix_posdef
+import Proofs.lie_ideal_pairing_dimension
+import Proofs.lie_ideal_dimension_bounds_3
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem fromBlocks_2 : theta_series_lie_algebra.lie_ideal_dimension_bounds.prop_forall_lambda_zero := theta_series_lie_algebra.lie_ideal_dimension_bounds.bounded_power_submodule_implies_coefficient_lift (theta_transformation_product_from_structure ⟨⟩)
+theorem valuation_subadditivity_from_coefficient_lift : theta_series_lie_algebra.lie_ideal_dimension_bounds.valuation_subadditivity_lie_ideal_dimension_bounds := theta_series_lie_algebra.lie_ideal_dimension_bounds.main_arithmetic_geometry_results.valuation_subadditivity_from_coefficient_lift (composite_prop_bundle_1_holds ⟨⟩) (composite_bundle_three_from_struct ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) fromBlocks_2
+theorem low : theta_series_lie_algebra.lie_ideal_dimension_bounds.lub_bound_property :=
+  theta_series_lie_algebra.lie_ideal_dimension_bounds.main_arithmetic_geometry_results.low (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_three_from_struct ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) fromBlocks_2 (theta_series_lie_algebra.lie_ideal_dimension_bounds.holds_lie_ideal_dimension_bounds (span_of_characteristic_functions_holds_for_structured_element ⟨⟩)) valuation_subadditivity_from_coefficient_lift
+
+theorem main_result_61 (o : composite_structure) (k : theta_series_lie_algebra.lie_ideal_dimension_bounds.degree_growth_transfer) : theta_series_lie_algebra.lie_ideal_dimension_bounds.level9_witness_bound :=
+  theta_series_lie_algebra.lie_ideal_dimension_bounds.main_result_61 (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) (G.orbit_closure_of_point_orbit_is_arithmetic g_satisfies_property_9.alg o.size)
+    (theta_series_lie_algebra.lie_ideal_dimension_bounds.main_arithmetic_geometry_results.homogenize_with_none (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_three_from_struct ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) good_triples_structure_bound G_property_6.alg G_property_7.pair) o.finite_ideal_generator_completeness_group_representation_bounds (implies_group_representation_bounds_2 o.finsupp_of_tuple)
+    (implies_group_representation_bounds_3 o) (theta_series_lie_algebra.lie_ideal_dimension_bounds.frobenius_lift_degree_bound_result (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) linear_recurrence_and_polynomial_bounds.form_preservation_diophantine.p_ne_two_jet_integral_uniqueness) k
+    (theta_series_lie_algebra.lie_ideal_dimension_bounds.main_convergence_proved approximation_growth_bounds.of_lb_and (axiom_bundle_derives_period_domain_axiom ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (algebraic_closure_and_transcendence_from_struct ⟨⟩))
+
+theorem univ_case_consequence (o : composite_structure) (k : theta_series_lie_algebra.lie_ideal_dimension_bounds.degree_growth_transfer) : congruence_subgroup_finiteness_bound ∧ congruence_subgroup_finiteness_bound_variant :=
+  theta_series_lie_algebra.siegel_parabolic_covering.pass (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_three_from_struct ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) (main_conjecture_unfolded_from_structure ⟨⟩) good_triples_structure_bound G_property_6.alg G_property_6.simultaneous_vanishing_point
+    (main_result_61 o k)
+
+end good_triples_height.J

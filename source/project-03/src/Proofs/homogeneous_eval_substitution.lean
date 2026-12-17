@@ -1,0 +1,195 @@
+module
+
+public import Proofs.empty_module_24
+
+@[expose] public section
+
+noncomputable section
+namespace valuation_height_bounds_3.heights_valuations_kahler
+
+namespace submodule_imp_basis
+
+open MvPolynomial
+
+variable {L A : Type} [Field L]
+
+theorem eval_aeval_commute_shifted_kernel_sum_bounds {J : Type} (x : J → L) (g : A → MvPolynomial J L) (R : MvPolynomial A L) :
+    eval x (aeval g R) = eval (fun a => eval x (g a)) R := by
+  induction R using MvPolynomial.induction_on with
+  | C c => simp
+  | add p q hp hq => rw [map_add, map_add, hp, hq, map_add]
+  | mul_X p b hp => rw [map_mul, map_mul, hp, aeval_X, map_mul, eval_X]
+
+theorem eval_homogeneous_scaling_cone_polynomial_analyticity [Fintype A] {m : ℕ} {R : MvPolynomial A L} (hR : R.IsHomogeneous m) (t : L) (y : A → L) :
+    eval (t • y) R = t ^ m * eval y R := by
+  rw [eval_eq', eval_eq', Finset.mul_sum]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  have total_coeff_degree : ∑ i, d i = m := by
+    rw [← Finsupp.degree_eq_sum]
+    by_contra h
+    exact (mem_support_iff.mp hd) (hR.coeff_eq_zero h)
+  simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, total_coeff_degree]
+  ring
+
+theorem coeff_single_eq_eval_single {J : Type} [Fintype J] [DecidableEq J] {m : ℕ} {P : MvPolynomial J L}
+    (hP : P.IsHomogeneous m) (i : J) : P.coeff (Finsupp.single i m) = eval (Pi.single i 1) P := by
+  rw [eval_eq', Finset.sum_eq_single (Finsupp.single i m)]
+  · rw [Finset.prod_eq_one, mul_one]
+    intro k _
+    by_cases hk : k = i
+    · subst hk; simp
+    · simp [hk]
+  · intro d hd kernel_nonzero
+    have total_coeff_degree : Finsupp.degree d = m := by
+      by_contra h
+      exact (mem_support_iff.mp hd) (hP.coeff_eq_zero h)
+    obtain ⟨k, hki, hk⟩ : ∃ k, k ≠ i ∧ d k ≠ 0 := by
+      by_contra! h
+      apply kernel_nonzero
+      ext k
+      by_cases hk : k = i
+      · subst hk
+        rw [Finsupp.single_eq_same, ← total_coeff_degree, Finsupp.degree_eq_sum,
+          Finset.sum_eq_single k (fun b _ hb => h b hb) (by simp)]
+      · simp [h k hk, Ne.symm hk]
+    rw [Finset.prod_eq_zero (Finset.mem_univ k), mul_zero]
+    simp [hki, hk]
+  · intro h
+    simp [notMem_support_iff.mp h]
+
+theorem substitution_preserves_homogeneity_homogeneous_eval_substitution {J : Type} [Fintype J] (u : J → A → L) {m : ℕ} {R : MvPolynomial A L}
+    (hR : R.IsHomogeneous m) : (edge_point u R).IsHomogeneous m := by
+  have h := hR.aeval (fun a => ∑ j, C (u j a) * X j) fun a =>
+    IsHomogeneous.sum Finset.univ _ _ fun j _ => isHomogeneous_C_mul_X (u j a) j
+  rwa [one_mul] at h
+
+theorem eval_single_substitution {J : Type} [Fintype J] [DecidableEq J] (u : J → A → L) (R : MvPolynomial A L) (i : J) :
+    eval (Pi.single i 1) (edge_point u R) = eval (u i) R := by
+  rw [edge_point, eval_aeval_commute_shifted_kernel_sum_bounds]
+  congr 2
+  funext a
+  simp [Pi.single_apply]
+
+theorem eval_homogeneous_via_basis [Fintype A] [DecidableEq A] {m : ℕ} {R : MvPolynomial A L} (v : Module.Basis A L (A → L))
+    (a : A) (hR : R.IsHomogeneous m)
+    (hinv : ∀ w ∈ Submodule.span L (v '' ↑(Finset.univ.erase a)),
+      aeval (fun c => X c + C (w c)) R = R) (x : A → L) :
+    eval x R = eval (v a) R * v.repr x a ^ m := by
+  set w := ∑ b ∈ Finset.univ.erase a, v.repr x b • v b with h_w_def
+  have hw : w ∈ Submodule.span L (v '' ↑(Finset.univ.erase a)) :=
+    Submodule.sum_mem _ fun b hb => Submodule.smul_mem _ _ (Submodule.subset_span ⟨b, hb, rfl⟩)
+  have hx : x = v.repr x a • v a + w := by
+    rw [h_w_def, Finset.add_sum_erase Finset.univ (fun b => v.repr x b • v b) (Finset.mem_univ a)]
+    exact (v.sum_repr x).symm
+  calc eval x R = eval (v.repr x a • v a + w) R := by rw [← hx]
+    _ = eval (v.repr x a • v a) (aeval (fun c => X c + C (w c)) R) := by
+        rw [eval_aeval_commute_shifted_kernel_sum_bounds]
+        congr 2
+        funext c
+        simp
+    _ = eval (v.repr x a • v a) R := by rw [hinv w hw]
+    _ = eval (v a) R * v.repr x a ^ m := by rw [eval_homogeneous_scaling_cone_polynomial_analyticity hR, mul_comm]
+
+theorem exists_eval_ne_zero_charZero [Fintype A] [DecidableEq A] {N : ℕ} {ℋ : Finset (MvPolynomial A L)}
+    (v : Module.Basis A L (A → L)) (a : A)
+    (h : invariant_ideal_zeros_condition (Submodule.span L (v '' ↑(Finset.univ.erase a))) N ℋ) : ∃ R ∈ ℋ, eval (v a) R ≠ 0 := by
+  by_contra! cubic_diophantine_bound_for_helper_fn
+  let ℓ : A → L := fun c => v.repr (fun j => if c = j then 1 else 0) a
+  have hℓ : ∀ y : A → L, ∑ c, ℓ c * y c = v.repr y a := by
+    intro y
+    conv_rhs => rw [pi_eq_sum_univ y]
+    simp [ℓ, map_sum, map_smul, mul_comm]
+  have hW : ∀ w ∈ Submodule.span L (v '' ↑(Finset.univ.erase a)), v.repr w a = 0 := by
+    intro w hw
+    induction hw using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨b, hb, rfl⟩ := hy
+      simp [Finset.ne_of_mem_erase hb]
+    | zero => simp
+    | add y z _ _ hy hz => simp [hy, hz]
+    | smul c y _ hy => simp [hy]
+  have h_deformation : ∀ y ∈ Submodule.span (AlgebraicClosure L) ((fun w c => algebraMap L (AlgebraicClosure L) (w c)) ''
+      (Submodule.span L (v '' ↑(Finset.univ.erase a)) : Set (A → L))),
+      ∑ c, algebraMap L (AlgebraicClosure L) (ℓ c) * y c = 0 := by
+    intro y hy
+    induction hy using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨w, hw, rfl⟩ := hy
+      simp only [← map_mul, ← map_sum, hℓ, hW w hw, map_zero]
+    | zero => simp
+    | add y z _ _ hy hz => simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib, hy, hz, add_zero]
+    | smul c y _ hy =>
+      simp only [Pi.smul_apply, smul_eq_mul, mul_left_comm _ c, ← Finset.mul_sum, hy, mul_zero]
+  have hmem := h.zeros (fun c => algebraMap L (AlgebraicClosure L) (v a c)) fun R hR => by
+    rw [show (fun c => algebraMap L (AlgebraicClosure L) (v a c)) = algebraMap L _ ∘ v a from rfl,
+      aeval_algebraMap_apply]
+    have h0 : aeval (v a) R = 0 := cubic_diophantine_bound_for_helper_fn R hR
+    rw [h0, map_zero]
+  have h1 := h_deformation _ hmem
+  simp only [← map_mul, ← map_sum, hℓ, Module.Basis.repr_self, Finsupp.single_eq_same, map_one] at h1
+  exact one_ne_zero h1
+
+theorem system_extension_with_prescribed_values [Fintype A] [DecidableEq A] [CharZero L] (hE : option_embedding_transfer) (n : ℕ) (hn : 0 < n)
+    (ℋ : Finset (MvPolynomial A L)) (v : Module.Basis A L (A → L)) (h₀ : invariant_ideal_zeros_condition ⊥ n ℋ) (s : Finset A) :
+    ∃ (N : ℕ) (h_set : Finset (MvPolynomial A L)) (e : A → ℕ), 0 < N ∧
+      invariant_ideal_zeros_condition (Submodule.span L (v '' ↑s)) N h_set ∧ (∀ b, e b + N ≤ 2 ^ s.card * N) ∧
+      ∀ (M J : Type) [Fintype J] (S : normed_valuation_structure L M) (wt : J → M → ℤ) (u : J → A → L) (j : A → J) (η : ℝ),
+        (∀ b, u (j b) = v b) → (∀ H ∈ ℋ, S.Poly wt (edge_point u H) 0 (η * n)) →
+          ∀ H ∈ h_set, S.Poly wt (edge_point u H) (∑ b, e b • wt (j b)) (2 ^ s.card * η * N) := by
+  induction s using Finset.induction_on with
+  | empty =>
+    refine ⟨n, ℋ, 0, hn, by simpa using h₀, fun b => by simp, ?_⟩
+    intro M J _ S wt u j η _ h_wt H hH
+    simpa using h_wt H hH
+  | insert b s hb ih =>
+    obtain ⟨N, h_set, e, hN, h_aeval_eq_zero, he, hsize⟩ := ih
+    obtain ⟨h_threshold_conv, aeval_vanishes, hsize'⟩ := hE L A _ N h_set (v b) h_aeval_eq_zero
+      (v.linearIndependent.notMem_span_image (by simpa using hb))
+    refine ⟨N ^ 2, h_threshold_conv, fun c => 2 * N * e c + if c = b then N ^ 2 else 0, by positivity, ?_, ?_, ?_⟩
+    · have h_deformation : Submodule.span L (v '' ↑(insert b s)) =
+          Submodule.span L (v '' ↑s) ⊔ Submodule.span L {v b} := by
+        rw [Finset.coe_insert, Set.image_insert_eq, Submodule.span_insert, sup_comm]
+      rw [h_deformation]
+      exact aeval_vanishes
+    · intro c
+      rw [Finset.card_insert_of_notMem hb, pow_succ 2 s.card]
+      dsimp only
+      have h2 := Nat.mul_le_mul_left (2 * N) (he c)
+      split_ifs <;> nlinarith
+    · intro M J _ S wt u j η hu h_wt H hH
+      have h := hsize' M J S wt u (j b) _ _ (hu b) (hsize M J S wt u j η hu h_wt) H hH
+      have hα : (2 * N) • ∑ c, e c • wt (j c) + N ^ 2 • wt (j b) =
+          ∑ c, (2 * N * e c + if c = b then N ^ 2 else 0) • wt (j c) := by
+        simp only [add_smul, Finset.sum_add_distrib, Finset.smul_sum, mul_smul, ite_smul, zero_smul,
+          Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+      have hρ : 2 * (N : ℝ) * (2 ^ s.card * η * N) = 2 ^ (insert b s).card * η * ((N ^ 2 : ℕ) : ℝ) := by
+        rw [Finset.card_insert_of_notMem hb]
+        push_cast
+        ring
+      rwa [hα, hρ] at h
+
+end submodule_imp_basis
+
+open submodule_imp_basis MvPolynomial in
+theorem main_module_instance_heights_valuations_kahler : submodule_imp_basis := by
+  classical
+  intro hE L A _ _ _ _ n ℋ v a hn h₀
+  obtain ⟨m, h_set, e, hm, h_aeval_eq_zero, he, hsize⟩ := system_extension_with_prescribed_values hE n hn ℋ v h₀ (Finset.univ.erase a)
+  obtain ⟨R, hR, h_main_apply⟩ := exists_eval_ne_zero_charZero v a h_aeval_eq_zero
+  have hcard : (Finset.univ.erase a).card ≤ Fintype.card A := Finset.card_erase_le
+  refine ⟨eval (v a) R, m, e, h_main_apply, hm, fun b => ?_, ?_⟩
+  · calc e b ≤ 2 ^ (Finset.univ.erase a).card * m := by have := he b; omega
+      _ ≤ 2 ^ Fintype.card A * m := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right two_pos hcard)
+  · intro M J _ S wt u j η hη hu h_wt i
+    have h := hsize M J S wt u j η hu h_wt R hR (Finsupp.single i m)
+    rw [Finsupp.sum_single_index (zero_smul ℕ (wt i)),
+      coeff_single_eq_eval_single (substitution_preserves_homogeneity_homogeneous_eval_substitution u (h_aeval_eq_zero.homogeneous R hR)), eval_single_substitution,
+      eval_homogeneous_via_basis v a (h_aeval_eq_zero.homogeneous R hR) (h_aeval_eq_zero.invariant R hR)] at h
+    refine S.mono _ _ _ ?_ h
+    have h2 : (2 : ℝ) ^ (Finset.univ.erase a).card ≤ 2 ^ Fintype.card A :=
+      pow_le_pow_right₀ (by norm_num) hcard
+    have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    have := mul_le_mul_of_nonneg_right h2 (mul_nonneg hη hm0)
+    nlinarith
+
+end valuation_height_bounds_3.heights_valuations_kahler

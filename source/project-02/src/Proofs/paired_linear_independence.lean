@@ -1,0 +1,82 @@
+import Proofs.submodule_rank_pair_property
+import Proofs.pair_linear_indep_valuation
+
+noncomputable section
+
+namespace bounded_height_framework.reduced_basis_valuation.Pair.pair_linear_independent_valuation
+
+open Module
+open scoped NNReal
+
+variable {Ω V V' : Type} [Field Ω] [AddCommGroup V] [Module Ω V] [AddCommGroup V'] [Module Ω V'] {r : ℕ}
+
+def pair_append_embedding (j : V ≃+ V') (e : Fin r → V) : Fin (r + r) → V × V' :=
+  Fin.append (fun i => (e i, 0)) (fun i => (0, (j ∘ e) i))
+
+theorem pair_sum_cast_nat_add_decomposition (j : V ≃+ V') (e : Fin r → V) (a : Fin (r + r) → Ω) :
+    ∑ i, a i • pair_append_embedding j e i =
+      (∑ i, a (Fin.castAdd r i) • e i, ∑ i, a (Fin.natAdd r i) • (j ∘ e) i) := by
+  rw [Fin.sum_univ_add]
+  ext <;> simp only [pair_append_embedding, Fin.append_left, Fin.append_right, Prod.fst_sum, Prod.snd_sum, Prod.fst_add,
+    Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_zero, Finset.sum_const_zero, add_zero, zero_add]
+
+theorem pair_sum_append_decomposition (j : V ≃+ V') (e : Fin r → V) (x y : Fin r → Ω) :
+    ∑ i, Fin.append x y i • pair_append_embedding j e i = (∑ i, x i • e i, ∑ i, y i • (j ∘ e) i) := by
+  rw [pair_sum_cast_nat_add_decomposition]
+  simp only [Fin.append_left, Fin.append_right]
+
+theorem pair_linear_independent_pair_linear_independent_valuation {j : V ≃+ V'} {e : Fin r → V} (he : LinearIndependent Ω e)
+    (poly_subst_rename : LinearIndependent Ω (j ∘ e)) : LinearIndependent Ω (pair_append_embedding j e) := by
+  rw [Fintype.linearIndependent_iff]
+  intro a ha
+  rw [pair_sum_cast_nat_add_decomposition] at ha
+  have h1 := Fintype.linearIndependent_iff.mp he _ (congrArg Prod.fst ha)
+  have h2 := Fintype.linearIndependent_iff.mp poly_subst_rename _ (congrArg Prod.snd ha)
+  intro i
+  induction i using Fin.addCases with
+  | left i => exact h1 i
+  | right i => exact h2 i
+
+theorem pair_span_eq_both (j : V ≃+ V') (e : Fin r → V) :
+    Submodule.span Ω (Set.range (pair_append_embedding j e)) = both Ω j e := by
+  apply le_antisymm
+  · rw [Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    induction i using Fin.addCases with
+    | left i =>
+      simp only [pair_append_embedding, Fin.append_left]
+      exact Submodule.mem_prod.mpr ⟨Submodule.subset_span ⟨i, rfl⟩, Submodule.zero_mem _⟩
+    | right i =>
+      simp only [pair_append_embedding, Fin.append_right]
+      exact Submodule.mem_prod.mpr ⟨Submodule.zero_mem _, Submodule.subset_span ⟨i, rfl⟩⟩
+  · rintro ⟨v, w⟩ hvw
+    obtain ⟨frame_derivative_formula, hw⟩ := Submodule.mem_prod.mp hvw
+    obtain ⟨x, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun Ω).mp frame_derivative_formula
+    obtain ⟨y, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun Ω).mp hw
+    rw [← pair_sum_append_decomposition]
+    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+
+theorem pair_finrank_eq_two_r {j : V ≃+ V'} {e : Fin r → V} (he : LinearIndependent Ω e)
+    (poly_subst_rename : LinearIndependent Ω (j ∘ e)) : finrank Ω (both Ω j e) = r + r := by
+  rw [← pair_span_eq_both, finrank_span_eq_card (pair_linear_independent_pair_linear_independent_valuation he poly_subst_rename), Fintype.card_fin]
+
+theorem pair_valuation_sup_pair_linear_independent_valuation {b : Valuation Ω ℝ≥0} {ν : V → ℝ≥0} {ν' : V' → ℝ≥0} {j : V ≃+ V'}
+    {e : Fin r → V} (h : orthogonal_basis b ν e) (h' : orthogonal_basis b ν' (j ∘ e)) :
+    orthogonal_basis b (fun p : V × V' => ν p.1 ⊔ ν' p.2) (pair_append_embedding j e) := by
+  intro a
+  rw [pair_sum_cast_nat_add_decomposition]
+  simp only
+  rw [h, h']
+  apply le_antisymm
+  · apply sup_le <;> apply Finset.sup_le <;> intro i _
+    · exact Finset.le_sup (f := fun i => b (a i)) (Finset.mem_univ (Fin.castAdd r i))
+    · exact Finset.le_sup (f := fun i => b (a i)) (Finset.mem_univ (Fin.natAdd r i))
+  · apply Finset.sup_le
+    intro i _
+    induction i using Fin.addCases with
+    | left i =>
+      exact le_sup_of_le_left (Finset.le_sup (f := fun i => b (a (Fin.castAdd r i))) (Finset.mem_univ i))
+    | right i =>
+      exact le_sup_of_le_right (Finset.le_sup (f := fun i => b (a (Fin.natAdd r i))) (Finset.mem_univ i))
+
+end bounded_height_framework.reduced_basis_valuation.Pair.pair_linear_independent_valuation

@@ -1,0 +1,39 @@
+import Proofs.core_height_conjecture
+import Proofs.ideal_containment_growth
+import Proofs.height_bound_lifting
+import Proofs.cone_property_theta_transforms
+import Proofs.abelian_surface_theta
+import Proofs.discriminant_log_bound_2
+import Proofs.discriminant_ramified_bound
+import Proofs.theta_ratio_linear_comb
+import Proofs.rational_function_approximation
+import Proofs.galois_extension_existence
+import Proofs.height_bound_extension
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem homogeneous_rational_function_property_gaussian_theta_transformations_3 : homogeneous_rational_function_property_gaussian_theta_transformations_2 :=
+  matrix_quadratic_forms.rational_function_approximation_matrix_quadratic_forms_3
+
+theorem log_height_bound_under_reduced_existence (hP : reduced_existence_statement) : log_height_bound_conjecture_gaussian_theta_transformations :=
+  property_P_and_AC_implies_S hP modular_inverse_implies_coprime_gaussian_theta_transformations_3
+
+theorem epsilon_height_bound_under_core_and_reduced (hC : bounded_height_framework.height_bound_implications.Core.core_property_statement) (hP : reduced_existence_statement) :
+    epsilon_height_bound_conjecture :=
+  epsilon_bound_from_log_height (core_property_implies_height_bound_conjecture hC) (log_height_bound_under_reduced_existence hP)
+
+theorem uniform_log_discriminant_bound_under_core_and_reduced (hC : bounded_height_framework.height_bound_implications.Core.core_property_statement)
+    (hP : reduced_existence_statement) : uniform_log_discriminant_bound :=
+  hypothesis_implies_uniform_bound (epsilon_height_bound_under_core_and_reduced hC hP)
+
+theorem abelian_surface_height_bound_under_core_and_reduced (hC : bounded_height_framework.height_bound_implications.Core.core_property_statement) (hP : reduced_existence_statement) :
+    abelian_surface_height_bound_gaussian_theta_transformations_2 :=
+  main_theorem_reduced_hypotheses (epsilon_height_bound_under_core_and_reduced hC hP) matrix_quadratic_forms.galois_extension_existence_for_abelian_variety
+    matrix_quadratic_forms.theta_ratio_linear_combination_property_proof homogeneous_rational_function_property_gaussian_theta_transformations_3
+    matrix_quadratic_forms.trivial_theorem_matrix_quadratic_forms
+
+theorem core_implies_gaussian_theta_transformations (hC : bounded_height_framework.height_bound_implications.Core.core_property_statement) : height_bound_main_statement_gaussian_theta_transformations :=
+  hT_hA_h_implies (core_property_implies_height_bound_conjecture hC) matrix_quadratic_forms.height_bound_with_extension_exists
+    discriminant_bound_with_ramified_primes_main
+
+end bounded_height_framework.gaussian_theta_transformations

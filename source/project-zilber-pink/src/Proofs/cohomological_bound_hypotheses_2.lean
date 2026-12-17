@@ -1,0 +1,17 @@
+import Proofs.orbit_set_good_sets
+import Proofs.adelic_cover_integral_basis
+
+set_option autoImplicit false
+namespace cohomological_bound_hypotheses
+
+structure combined_hypotheses_zeta_frobenius_hypotheses_2 : Prop where
+  to_transfer_data : almost_complex_lattice_automorphic.main_property_bundle
+  st : almost_complex_lattice_automorphic.siegel_parabolic_covering
+  jet_universe_contains_special_set : almost_complex_lattice_automorphic.spectral_data_statement
+  alg : almost_complex_lattice_automorphic.master_axioms
+  base : almost_complex_lattice_automorphic.divisibility_base_property
+  as : almost_complex_lattice_automorphic.good_uniformization_hypotheses
+  partial_sum_mul_element : almost_complex_lattice_automorphic.bounded_lattice_approximation
+  count : almost_complex_lattice_automorphic.counting_bound_abc_analytic_foundation
+
+end cohomological_bound_hypotheses

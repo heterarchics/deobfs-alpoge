@@ -1,0 +1,202 @@
+import Statements.FueterPolyaConjecture
+import Proofs.no_bivariate_bijection
+
+theorem smooth_curve_field.szpiro_corollaries_definitions_match :
+    @FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.NoRatPairing = @_root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.no_bivariate_bijection ∧
+    @FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.RatInjective = @_root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.injective_odd_power_sum :=
+  ⟨rfl, rfl⟩
+
+theorem smooth_curve_field.tower_height : @FueterPolyaConjecture.Arithmetic.ConstantTuple.constantSizeC = @_root_.bounded_height_framework.hilbert_nullstellensatz_core.tower_height := rfl
+
+theorem smooth_curve_field.comparison_constant_equals_reference : @FueterPolyaConjecture.Arithmetic.BoundConstants.ConstantFamily.comparisonConstant = @_root_.bounded_height_framework.E.pair_correlation_complexity.comparison_constant_equals_reference := rfl
+
+theorem smooth_curve_field.diagonal_complexity : @FueterPolyaConjecture.Arithmetic.BoundConstants.ConstantFamily.comparisonConstantDiagonal = @_root_.bounded_height_framework.E.pair_correlation_complexity.diagonal_complexity := by
+  delta FueterPolyaConjecture.Arithmetic.BoundConstants.ConstantFamily.comparisonConstantDiagonal _root_.bounded_height_framework.E.pair_correlation_complexity.diagonal_complexity
+  rw [smooth_curve_field.comparison_constant_equals_reference]
+
+theorem smooth_curve_field.auxiliary_constant_equals_reference : @FueterPolyaConjecture.Arithmetic.BoundConstants.auxiliaryConstant = @_root_.bounded_height_framework.E.auxiliary_constant_equals_reference := rfl
+
+theorem smooth_curve_field.composite_bound_p : @FueterPolyaConjecture.Arithmetic.BoundConstants.constantM = @_root_.bounded_height_framework.E.composite_bound_p := rfl
+
+theorem smooth_curve_field.constant_c_equals_reference : @FueterPolyaConjecture.Arithmetic.BoundConstants.constantC = @_root_.bounded_height_framework.E.constant_c_equals_reference := by
+  delta FueterPolyaConjecture.Arithmetic.BoundConstants.constantC _root_.bounded_height_framework.E.constant_c_equals_reference
+  rw [smooth_curve_field.tower_height]
+
+theorem smooth_curve_field.squared_polynomial_bound : @FueterPolyaConjecture.Arithmetic.BoundConstants.constantH = @_root_.bounded_height_framework.E.squared_polynomial_bound := rfl
+
+theorem smooth_curve_field.triple_composition_bound : @FueterPolyaConjecture.Arithmetic.BoundConstants.derivativeConstant = @_root_.bounded_height_framework.E.triple_composition_bound := by
+  delta FueterPolyaConjecture.Arithmetic.BoundConstants.derivativeConstant _root_.bounded_height_framework.E.triple_composition_bound
+  rw [smooth_curve_field.composite_bound_p, smooth_curve_field.constant_c_equals_reference, smooth_curve_field.squared_polynomial_bound]
+
+theorem smooth_curve_field.e_base_sequence : @FueterPolyaConjecture.Arithmetic.BoundConstants.constantZero = @_root_.bounded_height_framework.E.e_base_sequence := by
+  delta FueterPolyaConjecture.Arithmetic.BoundConstants.constantZero _root_.bounded_height_framework.E.e_base_sequence
+  rw [smooth_curve_field.diagonal_complexity, smooth_curve_field.auxiliary_constant_equals_reference, smooth_curve_field.triple_composition_bound]
+
+theorem smooth_curve_field.primitive_element_constant_eq : @FueterPolyaConjecture.Arithmetic.primitiveElementConstant = @_root_.bounded_height_framework.primitive_element_constant_eq := rfl
+
+theorem smooth_curve_field.norm_form_constant_eq : @FueterPolyaConjecture.Arithmetic.normFormConstant = @_root_.bounded_height_framework.norm_form_constant_eq := rfl
+
+theorem smooth_curve_field.cRel : @FueterPolyaConjecture.Arithmetic.kappa1 = @_root_.bounded_height_framework.mixed_degree_bound_bounded_height_framework := rfl
+
+theorem smooth_curve_field.block_size_eq : @FueterPolyaConjecture.Arithmetic.blockSize = @_root_.bounded_height_framework.block_size_eq := by
+  delta FueterPolyaConjecture.Arithmetic.blockSize _root_.bounded_height_framework.block_size_eq
+  rw [smooth_curve_field.primitive_element_constant_eq, smooth_curve_field.norm_form_constant_eq, smooth_curve_field.cRel]
+
+theorem smooth_curve_field.roth_subspace_kappa2_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa2 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa2_eq := rfl
+
+theorem smooth_curve_field.roth_subspace_kappa3_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa3 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa3_eq := rfl
+
+theorem smooth_curve_field.roth_subspace_kappa4_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa4 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa4_eq := rfl
+
+theorem smooth_curve_field.roth_subspace_kappa5_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa5 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa5_eq := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa5 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa5_eq
+  rw [smooth_curve_field.roth_subspace_kappa4_eq]
+
+theorem smooth_curve_field.roth_subspace_kappa6_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa6 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa6_eq := rfl
+
+theorem smooth_curve_field.roth_subspace_kappa7_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa7 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa7_eq := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa7 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa7_eq
+  rw [smooth_curve_field.roth_subspace_kappa6_eq]
+
+theorem smooth_curve_field.roth_subspace_kappa8_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa8 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa8_eq := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa8 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa8_eq
+  rw [smooth_curve_field.roth_subspace_kappa6_eq, smooth_curve_field.roth_subspace_kappa7_eq]
+
+theorem smooth_curve_field.scaled_offset : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa9 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.scaled_offset := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa9 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.scaled_offset
+  rw [smooth_curve_field.roth_subspace_kappa8_eq]
+
+theorem smooth_curve_field.power_of_four_bound : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa10 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.power_of_four_bound := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa10 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.power_of_four_bound
+  rw [smooth_curve_field.roth_subspace_kappa6_eq, smooth_curve_field.scaled_offset]
+
+theorem smooth_curve_field.roth_subspace_kappa11_eq : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa11 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa11_eq := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa11 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.roth_subspace_kappa11_eq
+  rw [smooth_curve_field.roth_subspace_kappa8_eq, smooth_curve_field.scaled_offset]
+
+theorem smooth_curve_field.cubic_expression : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa12 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.cubic_expression := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa12 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.cubic_expression
+  rw [smooth_curve_field.roth_subspace_kappa5_eq, smooth_curve_field.power_of_four_bound, smooth_curve_field.roth_subspace_kappa11_eq]
+
+theorem smooth_curve_field.linear_in_d_bound : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa13 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.linear_in_d_bound := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa13 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.linear_in_d_bound
+  rw [smooth_curve_field.roth_subspace_kappa8_eq, smooth_curve_field.scaled_offset, smooth_curve_field.power_of_four_bound]
+
+theorem smooth_curve_field.scaled_cubic : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa14 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.scaled_cubic := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa14 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.scaled_cubic
+  rw [smooth_curve_field.roth_subspace_kappa8_eq, smooth_curve_field.scaled_offset, smooth_curve_field.cubic_expression]
+
+theorem smooth_curve_field.kappa15_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa15 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa15_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa15 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa15_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa5_eq, smooth_curve_field.scaled_offset]
+
+theorem smooth_curve_field.kappa16_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa16 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa16_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa16 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa16_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa2_eq, smooth_curve_field.power_of_four_bound, smooth_curve_field.scaled_cubic]
+
+theorem smooth_curve_field.recursive_step_base : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa17 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.recursive_step_base := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa17 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.recursive_step_base
+  rw [smooth_curve_field.roth_subspace_kappa11_eq, smooth_curve_field.cubic_expression, smooth_curve_field.linear_in_d_bound, smooth_curve_field.kappa16_eq_reference]
+
+theorem smooth_curve_field.kappa18_pointwise_eq_reference (N q d t u : ℕ) : ∀ j : ℕ, FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa18 N q d t u j = _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa18_eq_reference N q d t u j
+  | 0 => by rw [FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa18, _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa18_eq_reference]
+  | 1 => by rw [FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa18, _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa18_eq_reference, smooth_curve_field.kappa16_eq_reference]
+  | j + 2 => by rw [FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa18, _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa18_eq_reference, smooth_curve_field.kappa18_pointwise_eq_reference N q d t u (j + 1), smooth_curve_field.kappa16_eq_reference, smooth_curve_field.recursive_step_base]
+
+theorem smooth_curve_field.kappa18_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa18 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa18_eq_reference := by
+  funext N q d t u j
+  exact smooth_curve_field.kappa18_pointwise_eq_reference N q d t u j
+
+theorem smooth_curve_field.recurrence_term : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa19 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.recurrence_term := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa19 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.recurrence_term
+  rw [smooth_curve_field.kappa16_eq_reference, smooth_curve_field.recursive_step_base, smooth_curve_field.kappa18_eq_reference]
+
+theorem smooth_curve_field.kappa20_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa20 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa20_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa20 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa20_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa5_eq]
+
+theorem smooth_curve_field.kappa21_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa21 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa21_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa21 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa21_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa11_eq, smooth_curve_field.linear_in_d_bound, smooth_curve_field.kappa15_eq_reference, smooth_curve_field.kappa20_eq_reference]
+
+theorem smooth_curve_field.kappa22_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa22 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa22_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa22 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa22_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa5_eq, smooth_curve_field.power_of_four_bound, smooth_curve_field.roth_subspace_kappa11_eq, smooth_curve_field.cubic_expression, smooth_curve_field.linear_in_d_bound, smooth_curve_field.scaled_cubic, smooth_curve_field.kappa15_eq_reference, smooth_curve_field.kappa16_eq_reference, smooth_curve_field.recursive_step_base, smooth_curve_field.kappa18_eq_reference, smooth_curve_field.recurrence_term, smooth_curve_field.kappa20_eq_reference, smooth_curve_field.kappa21_eq_reference]
+
+theorem smooth_curve_field.kappa23_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa23 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa23_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa23 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa23_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa5_eq, smooth_curve_field.linear_in_d_bound, smooth_curve_field.kappa15_eq_reference]
+
+theorem smooth_curve_field.dimension_bound_N_d : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa24 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.dimension_bound_N_d := rfl
+
+theorem smooth_curve_field.scaled_bound_N_q_d_t : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa25 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.scaled_bound_N_q_d_t := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa25 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.scaled_bound_N_q_d_t
+  rw [smooth_curve_field.linear_in_d_bound, smooth_curve_field.dimension_bound_N_d]
+
+theorem smooth_curve_field.kappa26_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa26 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa26_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa26 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa26_eq_reference
+  rw [smooth_curve_field.roth_subspace_kappa3_eq, smooth_curve_field.roth_subspace_kappa5_eq, smooth_curve_field.kappa15_eq_reference, smooth_curve_field.kappa20_eq_reference]
+
+theorem smooth_curve_field.kappa27_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa27 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa27_eq_reference := rfl
+
+theorem smooth_curve_field.kappa28_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa28 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa28_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa28 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa28_eq_reference
+  rw [smooth_curve_field.kappa23_eq_reference, smooth_curve_field.scaled_bound_N_q_d_t, smooth_curve_field.kappa26_eq_reference, smooth_curve_field.kappa27_eq_reference]
+
+theorem smooth_curve_field.kappa29_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa29 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa29_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa29 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa29_eq_reference
+  rw [smooth_curve_field.kappa22_eq_reference]
+
+theorem smooth_curve_field.kappa30_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa30 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa30_eq_reference := rfl
+
+theorem smooth_curve_field.composed_bound : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa31 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.composed_bound := rfl
+
+theorem smooth_curve_field.kappa32_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa32 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa32_eq_reference := rfl
+
+theorem smooth_curve_field.kappa33_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa33 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa33_eq_reference := rfl
+
+theorem smooth_curve_field.kappa34_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa34 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa34_eq_reference := rfl
+
+theorem smooth_curve_field.cubic_exp_bound : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa35 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.cubic_exp_bound := rfl
+
+theorem smooth_curve_field.two_d_plus_two : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa36 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.two_d_plus_two := rfl
+
+theorem smooth_curve_field.kappa37_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa37 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa37_eq_reference := rfl
+
+theorem smooth_curve_field.kappa38_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa38 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa38_eq_reference := rfl
+
+theorem smooth_curve_field.kappa39_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa39 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa39_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa39 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa39_eq_reference
+  rw [smooth_curve_field.kappa37_eq_reference, smooth_curve_field.kappa38_eq_reference]
+
+theorem smooth_curve_field.bound_A_shifted : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa40 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.bound_A_shifted := rfl
+
+theorem smooth_curve_field.kappa41_eq_reference : @FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa41 = @_root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa41_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Roth.Subspace.kappa41 _root_.bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.kappa41_eq_reference
+  rw [smooth_curve_field.e_base_sequence, smooth_curve_field.block_size_eq, smooth_curve_field.kappa28_eq_reference, smooth_curve_field.kappa29_eq_reference, smooth_curve_field.kappa30_eq_reference, smooth_curve_field.composed_bound]
+
+theorem smooth_curve_field.subspace_constant_eq_reference : @FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.subspaceConstant = @_root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.subspace_constant_eq_reference := by
+  delta FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.subspaceConstant _root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.subspace_constant_eq_reference
+  rw [smooth_curve_field.kappa32_eq_reference, smooth_curve_field.kappa33_eq_reference, smooth_curve_field.kappa34_eq_reference, smooth_curve_field.cubic_exp_bound, smooth_curve_field.two_d_plus_two, smooth_curve_field.kappa39_eq_reference, smooth_curve_field.bound_A_shifted, smooth_curve_field.kappa41_eq_reference]
+
+theorem smooth_curve_field.sum_two_evals : @FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.sumOfTwoBounds = @_root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.sum_two_evals := rfl
+
+theorem smooth_curve_field.termsConst : @FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.termsConst = @_root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.natural_number_from_triple_eval := by
+  delta FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.termsConst _root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.natural_number_from_triple_eval
+  rw [smooth_curve_field.subspace_constant_eq_reference, smooth_curve_field.sum_two_evals]
+
+theorem smooth_curve_field.fueter_polya_rational_statement_conjunction :
+    FueterPolyaConjecture.RationalStatement _root_.bounded_height_framework.valid_construction.bivariate_transcendence_valuation.natural_number_from_triple_eval = ((type_of% @bounded_height_framework.valid_construction.bivariate_transcendence_valuation.main_result_no_bivariate_bijection) ∧
+      (type_of% @bounded_height_framework.valid_construction.bivariate_transcendence_valuation.of_24_plus_2A)) :=
+  rfl
+
+theorem smooth_curve_field.T_r_determine_point :
+    FueterPolyaConjecture.RationalCase = ((type_of% @bounded_height_framework.valid_construction.bivariate_transcendence_valuation.main_result_no_bivariate_bijection) ∧
+      (type_of% @bounded_height_framework.valid_construction.bivariate_transcendence_valuation.of_24_plus_2A)) :=
+  (congrArg FueterPolyaConjecture.RationalStatement smooth_curve_field.termsConst).trans smooth_curve_field.fueter_polya_rational_statement_conjunction
+
+theorem smooth_curve_field.with_forms_holds : FueterPolyaConjecture.RationalCase :=
+  smooth_curve_field.T_r_determine_point.mpr ⟨@bounded_height_framework.valid_construction.bivariate_transcendence_valuation.main_result_no_bivariate_bijection, @bounded_height_framework.valid_construction.bivariate_transcendence_valuation.of_24_plus_2A⟩
+
+theorem smooth_curve_field.fueter_polya_integer_implies_full (h : FueterPolyaConjecture.IntegerStatement) : FueterPolyaConjecture.Statement :=
+  ⟨h, smooth_curve_field.with_forms_holds⟩

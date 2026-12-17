@@ -1,0 +1,51 @@
+module
+public import Proofs.probabilistic_independence_map
+public import Proofs.schanuel_growth_parameters
+public import Proofs.local_approximation_property
+public import Proofs.rational_approximation_shadowing
+
+@[expose] public section
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+variable [bounded_height_framework.schanuel_constants_2.OpSubgroupStructure]
+open normed_smul_metric_space
+variable {A : matroid_structure_entropy_decomposition_determinant_3} (d : entropy_structure A) (n C₀ : ℕ)
+def _root_.bounded_height_framework.schanuel_constants_2.eventually_rational_approximation_probabilistic_independence_bounds (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ (𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s) (V : saturation_set → ℤ), parameter_size_constraints_complexity_degree_bounds s n C₀ V →
+  (∀ ω, |(V ω : ℝ)| ≤ s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j)) →
+  ∃ y, IsRat d y ((bounded_height_framework.schanuel_constants_2.trace_norm_weight s) + 1) (s.lam ^ c) ∧ bounded_height_framework.schanuel_constants_2.reduction_compatibility_descent_data_morphisms_pole_submodules 𝒮 ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a) ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a) y (fun p => (𝒮 p).T.G j) V
+variable {n C₀}
+structure _root_.bounded_height_framework.schanuel_constants_2.structure_rational_lift_with_offset {s : Sc} (𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s) {j : ℕ} (B : box_of_consecutive_weights s n C₀ j) (G : A.M.F) (ε D : ℝ) : Prop where
+  rat : IsRat d G ((bounded_height_framework.schanuel_constants_2.trace_norm_weight s) + 1) D
+  lift : bounded_height_framework.schanuel_constants_2.reduction_compatibility_descent_data_morphisms_pole_submodules 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (inv_apply_2 B.Y)
+  off : ∃ I, renaming_disjoint_stabilizer_probabilistic_independence_bounds_3 I G ∧ trace_JAJA (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1)) B.box_dim ∉ I
+structure _root_.bounded_height_framework.schanuel_constants_2.galois_descent_data_galois_descent_heights {s : Sc} (𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s) {j : ℕ} (B : box_of_consecutive_weights s n C₀ j) (y : A.M.F) (R D ε : ℝ) : Prop where
+  rat : IsRat d y R D
+  h_proj_dist_bound : dist y (preserves_truncation B.X y) ≤ s.sc_inv_lam_pow_c 2
+  shadow : weight_exception_sum_bound ε fun p => ∃ yo, approx_condition_A (𝒮 p).T j (ε * s.lam) yo ∧ step_function_threshold_probabilistic_independence_bounds (yo B.X) R ∧
+    dist (A.field_map p.1 y) ((𝒮 p).core_morphism_map (yo B.X)) ≤ ε * s.lam
+def _root_.bounded_height_framework.schanuel_constants_2.row_op_closed_property {s : Sc} {j : ℕ} (B : box_of_consecutive_weights s n C₀ j) (y G : A.M.F) (ς e : ℝ) : Prop :=
+  weight_exception_sum_bound ς fun p : product_dimension_structure C₀ s.J => dist (B.g p.1 • (A.field_map p.1 y ⊞₂ epsilon_bound_v2 (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam • A.field_map p.1 G))
+    (A.field_map p.1 y ⊞₂ epsilon_bound_v2 (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam • A.field_map p.1 G) ≤ e
+variable (n C₀)
+def _root_.bounded_height_framework.schanuel_constants_2.paired_relation_structure (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ 𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s, ∃ (l : ℕ) (y : A.M.F),
+  IsRat d y (s.lam ^ 3) (s.lam ^ c) ∧ weight_exception_sum_bound ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a) fun p => ∃ yo, approx_condition_A (𝒮 p).T j ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam) yo ∧
+    equivariant_projection (𝒮 p).T s j ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam) (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j)) yo ∧
+    dist (A.field_map p.1 y) ((𝒮 p).core_morphism_map (yo (submodule_finite_support_basis (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n j + 1)) l))) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam
+def _root_.bounded_height_framework.schanuel_constants_2.level_4_approximation_property (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ 𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s, ∃ (l : ℕ) (y : A.M.F),
+  IsRat d y (s.lam ^ 4) (s.lam ^ c) ∧ weight_exception_sum_bound ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a) fun p => ∃ yh, approx_condition_D (𝒮 p).T j ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam) yh ∧
+    ∀ E, zmod_equidistribution_main s E (inv_apply_2 (submodule_finite_support_basis (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1)) l)) →
+      dist (A.field_map p.1 y) ((𝒮 p).core_morphism_map (yh E)) ≤ (bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam
+def _root_.bounded_height_framework.schanuel_constants_2.four_distinct_indices (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ 𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s, ∃ (l : ℕ) (y : A.M.F),
+  IsRat d y (s.lam ^ 5) (s.lam ^ c) ∧
+    bounded_height_framework.schanuel_constants_2.reduction_compatibility_descent_data_morphisms_pole_submodules 𝒮 ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a) ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a * s.lam) y (fun p => (𝒮 p).T.q j) (inv_apply_2 (submodule_finite_support_basis (s.weight_function_sieve_bilinear_intersection_axioms n C₀ (ex n (j + 1) + 1)) l))
+variable {n C₀}
+def _root_.bounded_height_framework.schanuel_constants_2.rational_shadowing_existence {s : Sc} (𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s) (x : ∀ p : product_dimension_structure C₀ s.J, (saturation_set → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F)
+    (z ε D : ℝ) : Prop :=
+  ∀ L, equidistribution_bound_probabilistic_independence_bounds s.J z L → ∃ y, IsRat d y ((bounded_height_framework.schanuel_constants_2.trace_norm_weight s) + 1) D ∧ bounded_height_framework.schanuel_constants_2.reduction_compatibility_descent_data_morphisms_pole_submodules 𝒮 ε ε y x L
+def _root_.bounded_height_framework.schanuel_constants_2.sc_bound_coefficient (s : Sc) : ℝ := (1 + 3 / √(bounded_height_framework.schanuel_constants_2.trace_norm_weight s)) * lo (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam * log_ratio_expr (bounded_height_framework.schanuel_constants_2.inv_sq s)
+variable (n C₀)
+def _root_.bounded_height_framework.schanuel_constants_2.bounded_rational_shadowing (C₁ : ℝ) (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.good_filter, ∀ (𝒮 : bounded_height_framework.schanuel_constants_2.compatible_family_truncated_gauge_approximation A n C₀ s) (z : ℝ), 10 * s.sc_log_nat_ceil_bound n C₀ ≤ z →
+  z ≤ C₁ * s.J → bounded_height_framework.schanuel_constants_2.rational_shadowing_existence d 𝒮 (fun p => (𝒮 p).T.G j) z ((bounded_height_framework.schanuel_constants_2.scaled_lambda s) a) ((bounded_height_framework.schanuel_constants_2.sc_bound_coefficient s) * j * z + s.lam ^ c)
+end entropy_decomposition_determinant.probabilistic_independence_bounds

@@ -1,0 +1,10 @@
+import Proofs.cyclotomic_height_bounds
+import Proofs.matrix_diagonalization_valuation
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.transcendence_flatness_framework.analytic_root_selection
+
+theorem nonsingular_matrix_diagonalization_from_annihilation (e_map_i_idempotent : K.submodule_span_by_small_degree) : nonsingular_matrix_diagonalization := span_covers_top e_map_i_idempotent
+theorem valuation_ring_membership_from_automorphic_forms (alternating_form : K.bounded_equivalence_extension_on_valuation_subrings) (v1 : K.eval_subst_valuation) : valuation_ring_membership_criterion := fun _ _ _ _ _ => nullstellensatz_single_valuation alternating_form v1
+
+end fast_growing_bounds_algebraic.transcendence_flatness_framework.analytic_root_selection

@@ -1,0 +1,7 @@
+import Proofs.bounded_complex_properties_2
+import Proofs.det_height_valuation
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.K.holds_free_lattice_evaluation
+theorem flat : matrix_coefficient_valuation := filtration_structure_filtration_weight_decomposition.flat is_K bounded_complex_number_property_holds_root_norm_and_integrality
+end fast_growing_bounds_algebraic.K.holds_free_lattice_evaluation

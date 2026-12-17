@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.add_valuation_conversion
+import Proofs.polynomial_coeff_identities
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.M
+
+theorem M_property_holds : elliptic_torsion_conjecture.M.limit_height_properties := elliptic_torsion_conjecture.M.polynomial_coefficient_identities.injective_fderiv_existence_from_int_matrix elliptic_torsion_conjecture.M.main_result_unconditional_matrix_derivation_solution
+
+end elliptic_torsion_conjecture.M

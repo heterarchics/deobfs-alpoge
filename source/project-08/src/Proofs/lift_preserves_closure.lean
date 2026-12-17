@@ -1,0 +1,16 @@
+module
+public import Proofs.poly_height_bounds
+public import Proofs.poly_coefficient_norm
+public import Proofs.bounded_complexity_framework
+public import Proofs.multivariate_poly_coefficient_height
+public import Proofs.companion_matrix_content
+public import Proofs.polynomial_l1_norm
+
+@[expose] public section
+
+namespace bounded_height_framework.V.algebraic_independence_bounding.size_bound_class
+
+theorem alias_lift_preserves_closure_under_ops : lift_preserves_bounded_complexity_framework :=
+  main_theorem_hypotheses_implication_bounded_complexity_framework_3 main_theorem_wrapper_bounded_complexity_framework algebraic_element_minimal_polynomial_result charpoly_degree_bound_main algebraic_sum_product_matrix_instance main_resultant_theorem_bounded_complexity_framework
+
+end bounded_height_framework.V.algebraic_independence_bounding.size_bound_class

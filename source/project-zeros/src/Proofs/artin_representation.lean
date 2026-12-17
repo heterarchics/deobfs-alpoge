@@ -1,0 +1,9 @@
+import Proofs.galois_artin_l_function
+import Proofs.galois_rep_invariants
+
+namespace spectral_character_approximation.galois_artin_conjecture
+
+theorem galois_artin_representation_conjecture_holds : galois_artin_representation_conjecture :=
+  representation_invariants.implies_representation_invariants spectral_character_approximation.ring_like_structure_on_relation.galois_rep_l_function_property_from_sieve_and_degree
+
+end spectral_character_approximation.galois_artin_conjecture

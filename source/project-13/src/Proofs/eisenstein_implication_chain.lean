@@ -1,0 +1,9 @@
+import Proofs.implication_chain_framework
+import Proofs.zmod_lattice_update
+
+namespace bounded_height_framework.E.implication_chain_framework.approximation_transfer_3.eisenstein_implication_chain_e
+open bounded_height_framework.E.implication_chain_framework
+
+theorem eisenstein_auxiliary_implication_chain : prop_implication_chain_e_implication_chain_framework := fun _ _ _ => approximation_transfer_3.update_preservation_bounds.zmod_lattice_distance_bound_update_preservation_bounds
+
+end bounded_height_framework.E.implication_chain_framework.approximation_transfer_3.eisenstein_implication_chain_e

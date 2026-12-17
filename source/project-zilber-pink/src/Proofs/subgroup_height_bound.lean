@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.adic_valuation_bounds_2
+import Proofs.adic_approximation_error_bounds
+import Proofs.shifted_sum_polynomial_factor
+import Proofs.torsion_absval_bounds
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.V
+
+theorem height_bound_for_nonmember_subgroup_holds : elliptic_torsion_conjecture.V.height_bound_for_nonmember_subgroup := elliptic_torsion_conjecture.V.torsion_absolute_value_bounds.main_theorem_with_expansion elliptic_torsion_conjecture.C.main_result_24 elliptic_torsion_conjecture.C.trivial_implication_torsion_valuation_bounds elliptic_torsion_conjecture.C.explicit_formula_for_weierstrass_p_torsion_valuation_bounds_3
+
+end elliptic_torsion_conjecture.V

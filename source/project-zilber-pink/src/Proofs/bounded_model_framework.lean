@@ -1,0 +1,158 @@
+module
+public import Proofs.galois_height_implication
+public import Proofs.bounded_height_computation
+
+@[expose] public section
+
+open scoped BigOperators
+noncomputable section
+namespace bounded_height_framework.height_bound_implications.bounded_model_framework
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial NumberField IsDedekindDomain Filter
+open bounded_height_framework.height_bound_implications.Core bounded_height_framework.height_bound_implications.rational_point_def
+
+def main_estimates_and_descent (g : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=
+  P.totalDegree ≤ g ∧ ∑ a ∈ P.support, (P.coeff a).natAbs ≤ 2 ^ g
+def bounded_univariate_poly_of_mv (g : ℕ) {σ : Type} (q : Polynomial (MvPolynomial σ ℤ)) : Prop :=
+  q.natDegree ≤ g ∧ ∀ k, main_estimates_and_descent g (q.coeff k)
+def algebraic_structure_bounded_at_level (g : ℕ) {γ ι η ζ φ : Type} (𝒜 : polynomial_data_structure γ ι η ζ φ) : Prop :=
+  main_estimates_and_descent g 𝒜.D ∧ bounded_univariate_poly_of_mv g 𝒜.W ∧ (∀ f, bounded_univariate_poly_of_mv g (𝒜.be f)) ∧ (∀ f i, bounded_univariate_poly_of_mv g (𝒜.y f i)) ∧
+    (∀ f i, bounded_univariate_poly_of_mv g (𝒜.coefficient_true_branch f i)) ∧ (∀ f i, bounded_univariate_poly_of_mv g (𝒜.lifting_with_ring_hom f i)) ∧ ∀ f i, bounded_univariate_poly_of_mv g (𝒜.twist_unit f i)
+def system_size_bound (g : ℕ) {γ Φ B : Type} {s : ℕ} (𝓜 : presentation_data_descent_data_frobenius_lifting γ s Φ B) : Prop :=
+  main_estimates_and_descent g 𝓜.dl ∧ bounded_univariate_poly_of_mv g 𝓜.W ∧ (∀ f, bounded_univariate_poly_of_mv g (𝓜.el f)) ∧ (∀ f, bounded_univariate_poly_of_mv g (𝓜.mp f)) ∧
+    ∀ β, main_estimates_and_descent g (𝓜.P β)
+
+theorem mv_poly_eventually_bounded {σ : Type} (P : MvPolynomial σ ℤ) : ∀ᶠ g in atTop, main_estimates_and_descent g P := by
+  filter_upwards [eventually_ge_atTop P.totalDegree, eventually_ge_atTop (∑ a ∈ P.support, (P.coeff a).natAbs)]
+    with g h₁ h₂
+  exact ⟨h₁, h₂.trans Nat.lt_two_pow_self.le⟩
+
+theorem poly_of_mv_poly_eventually_bounded {σ : Type} (q : Polynomial (MvPolynomial σ ℤ)) : ∀ᶠ g in atTop, bounded_univariate_poly_of_mv g q := by
+  filter_upwards [eventually_ge_atTop q.natDegree,
+    (Filter.eventually_all_finset q.support).2 fun k _ => mv_poly_eventually_bounded (q.coeff k)] with g h₁ h₂
+  refine ⟨h₁, fun k => ?_⟩
+  by_cases hk : q.coeff k = 0
+  · rw [hk]
+    exact ⟨by simp, by simp⟩
+  · exact h₂ k (Polynomial.mem_support_iff.2 hk)
+
+theorem algebraic_structure_eventually_bounded {γ ι η ζ φ : Type} [Finite η] [Finite ζ] [Finite φ] (𝒜 : polynomial_data_structure γ ι η ζ φ) :
+    ∀ᶠ g in atTop, algebraic_structure_bounded_at_level g 𝒜 :=
+  (mv_poly_eventually_bounded _).and <| (poly_of_mv_poly_eventually_bounded _).and <|
+    (eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _).and <|
+    (eventually_all.2 fun _ => eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _).and <|
+    (eventually_all.2 fun _ => eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _).and <|
+    (eventually_all.2 fun _ => eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _).and
+    (eventually_all.2 fun _ => eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _)
+
+theorem model_eventually_bounded {γ Φ B : Type} [Finite Φ] [Finite B] {s : ℕ} (𝓜 : presentation_data_descent_data_frobenius_lifting γ s Φ B) :
+    ∀ᶠ g in atTop, system_size_bound g 𝓜 :=
+  (mv_poly_eventually_bounded _).and <| (poly_of_mv_poly_eventually_bounded _).and <|
+    (eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _).and <|
+    (eventually_all.2 fun _ => poly_of_mv_poly_eventually_bounded _).and (eventually_all.2 fun _ => mv_poly_eventually_bounded _)
+
+def p_adic_frobenius_condition (s n k t a κ E k' : ℕ) : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime], κ < p →
+  ∀ (K : Type) [Field K] [CharP K p] [Infinite K] (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Nonempty σ]
+    (den : MvPolynomial α (WittVector p K)) (num : β → MvPolynomial α (WittVector p K)) (e : σ → α) (u : φ → α)
+    (P : local_chart_data_theta_series_lie_algebra K n (α ⊕ β)), Fintype.card σ ≤ s → Function.Injective e → den.totalDegree ≤ k → (∀ l, (num l).totalDegree ≤ k) →
+    witt_denominator_power p K n (β := β) den ≠ 0 → localization_condition_witt_vector_polynomial_idioms p K n den num e u k P → ∃ 𝒳, submodule_condition_witt_vector_polynomial_idioms p K n den num e u a t κ E k' P 𝒳
+def polynomial_auxiliary_condition (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Fintype φ] [Nonempty σ] (n k κ m J₀ Q : ℕ) : Prop :=
+  ∀ (J : ℝ) (z : α ⊕ β → ℤ) (den : MvPolynomial α ℤ) (num : β → MvPolynomial α ℤ) (e : σ → α)
+      (u : φ → α) (τ : α ⊕ β → ℝ) (γ : ℝ) (M : ℤ), J₀ ≤ J → Function.Injective e →
+      (∀ l, one_le_pow_2 (z l) ≤ τ l * J ∧ 0 ≤ τ l ∧ τ l ≤ k) → height_bound_algebraic_independence k Q J den → (∀ l, height_bound_algebraic_independence k Q J (num l)) →
+      eval (z ∘ .inl) den ≠ 0 → (∀ l, eval (z ∘ .inl) den * z (.inr l) = eval (z ∘ .inl) (num l)) →
+      (∀ f, 0 < z (.inl (u f))) → Pairwise (fun f f' => IsCoprime (z (.inl (u f))) (z (.inl (u f')))) →
+      0 ≤ γ → γ + 1 / k ≤ ∑ f, one_le_pow_2 (z (.inl (u f))) / J → M ≠ 0 → one_le_pow_2 M ≤ k * J →
+      (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M → ∃ P ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ (probabilistic_independence_bounds.positive_valuation_set p) τ γ,
+        localization_condition_witt_vector_polynomial_idioms p (probabilistic_independence_bounds.positive_valuation_set p) n (up p den) (fun l => up p (num l)) e u k P) →
+      ∃ H : MvPolynomial σ ℤ, H ≠ 0 ∧ H.IsHomogeneous κ ∧ height_bound_algebraic_independence κ m J H ∧ eval (fun s => z (.inl (e s))) H = 0
+def number_field_auxiliary_condition {γ σ ν η ζ φ : Type} (𝒜 : polynomial_data_structure γ (σ ⊕ ν) η ζ φ) (δ n C infinite_place_coefficient_data k κ m J₀ Q : ℕ) : Prop :=
+  ∀ (J : ℝ) (c : γ → ℤ) (t : σ ⊕ ν → ℚ) (M : ℤ), J₀ ≤ J → (∀ g, Q * one_le_pow_2 (c g) ≤ J) → 𝒜.admissible_tree_pullback_submodule c →
+      (∀ l, Height.logHeight₁ (t l) ≤ k * J) → eval_eval_ring_hom c t 𝒜.D ≠ 0 → (∀ f i, ((𝒜.lifting_with_ring_hom f i).map (eval_eval_ring_hom c t)).Separable) →
+      M ≠ 0 → one_le_pow_2 M ≤ k * J →
+      ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (ϑ : L) (Ps : Finset Nat.Primes) (cls : Nat.Primes → φ)
+        (w : Nat.Primes → e7_structure L) (τ : L →+* ℂ), Nat.card (L ≃ₐ[ℚ] L) ≤ δ → (𝒜.W.map (eval_eval_ring_hom c (polynomial_data_structure.scaled_y0 t L))).Splits →
+        (∀ f i, ((𝒜.lifting_with_ring_hom f i).map (eval_eval_ring_hom c (polynomial_data_structure.scaled_y0 t L))).Splits) → eval_mod_p c (polynomial_data_structure.scaled_y0 t L) ϑ 𝒜.W = 0 → (∀ f, 𝒜.T_maps_B_to_L c t ϑ f ≠ 0) →
+        (∀ q ∉ Ps, ∀ l, 0 ≤ padicValRat (q : ℕ) (t (.inl l))) → ∑ q ∈ Ps, Real.log (q : ℕ) ≤ k * J →
+        (∀ q ∈ Ps, Over (w q) q ∧ (∀ i, (w q).valuation L (𝒜.x_var_high c t ϑ (cls q) i) ≤ 1) ∧
+          (∀ i, (w q).valuation L (𝒜.evaluate_over_D c t ϑ (cls q) i) ≤ 1) ∧
+          (𝒜.holds_scheme_height_bounds (cls q) = false → δ < (q : ℕ) ∧ ∀ i, ramification_controlled_set (w q) (𝒜.a2_2 c t ϑ (cls q) i))) →
+        (∀ i, Q * Real.log (max 1 ‖τ (𝒜.x_var_high c t ϑ 𝒜.inf i)‖) ≤ J) → (∀ i, Q * Real.log (max 1 ‖τ (𝒜.evaluate_over_D c t ϑ 𝒜.inf i)‖) ≤ J) →
+        J / k ≤ (∑ q ∈ Ps, (matrix_compatibility_under_map (w q) q (𝒜.T_maps_B_to_L c t ϑ (cls q)) - 1 - if 𝒜.holds_scheme_height_bounds (cls q) then (C * (infinite_place_coefficient_data + 1) : ℝ) else 0) *
+          Real.log (q : ℕ)) - Real.log ‖τ (𝒜.T_maps_B_to_L c t ϑ 𝒜.inf)‖ →
+        (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M →
+          ∃ (Q₀ : main_hypotheses_bundle_automorphic_transfer_framework_2 (probabilistic_independence_bounds.positive_valuation_set p) fun _ : σ => n) (R : φ → main_hypotheses_bundle_automorphic_transfer_framework_2 (probabilistic_independence_bounds.positive_valuation_set p) fun _ : η ⊕ ζ => n), Q₀ ≠ 0 ∧
+            Q₀ ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ _ 1 k ∧ ∀ f, R f ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ _ 1 k ∧
+              R f ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ _ (Sum.elim 0 1) infinite_place_coefficient_data ∧ 𝒜.complex_structure_matrix c p n f Q₀ (R f)) →
+        projection_pair_data κ m J fun l => t (.inl l)
+def minimal_polynomial_auxiliary_condition {γ Φ B : Type} {s : ℕ} (𝓜 : presentation_data_descent_data_frobenius_lifting γ s Φ B) (k κ m J₀ Q : ℕ) : Prop :=
+  ∀ (J : ℝ) (c : γ → ℤ) (t : Fin s → ℚ) (E : ℤ), J₀ ≤ J → (∀ g, Q * one_le_pow_2 (c g) ≤ J) → 𝓜.admissible_tree_pullback_submodule c →
+      (∀ i, Height.logHeight₁ (t i) ≤ k * J) → eval_eval_ring_hom c t 𝓜.dl ≠ 0 → (∀ f, ((𝓜.mp f).map (eval_eval_ring_hom c t)).Separable) →
+      E ≠ 0 → Q * one_le_pow_2 E ≤ J →
+      ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (ϑ : L) (w : Nat.Primes → e7_structure L) (β : Nat.Primes → B)
+        (τ : L →+* ℂ) (βi : B), Nat.card (L ≃ₐ[ℚ] L) ≤ k → (𝓜.W.map (eval_eval_ring_hom c fun i => (t i : L))).Splits →
+        (∀ f, ((𝓜.mp f).map (eval_eval_ring_hom c fun i => (t i : L))).Splits) → eval_mod_p c (fun i => (t i : L)) ϑ 𝓜.W = 0 →
+        (∀ q : Nat.Primes, Over (w q) q ∧ (¬ ((q : ℕ) : ℤ) ∣ E → ∀ i, ramification_controlled_set (w q) (𝓜.val c t ϑ (𝓜.fr (β q) i)))) →
+        J / k ≤ (∑ᶠ q : Nat.Primes, (matrix_compatibility_under_map (w q) q (𝓜.val c t ϑ (𝓜.real_to_complex (β q))) - 𝓜.unit_sum_mod_p c t ϑ (w q) (β q)) * Real.log (q : ℕ)) -
+          Real.log ‖τ (𝓜.val c t ϑ (𝓜.real_to_complex βi))‖ →
+        projection_pair_data κ m J t
+
+def polynomial_bound_holds (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Fintype φ] [Nonempty σ] (n k g m : ℕ), 0 < n → 0 < k →
+    n + k + Fintype.card α + Fintype.card β + Fintype.card σ + Fintype.card φ ≤ g →
+    polynomial_auxiliary_condition α β σ φ n k (entropy_bound_function g) m (bounded_iff_threshold g m) (bounded_iff_threshold g m)
+def number_field_bound_holds (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] (n k g m : ℕ), 0 < n → 0 < k →
+    n + k + Fintype.card σ + Fintype.card ν + Fintype.card ζ + Fintype.card φ ≤ g →
+    core_main_condition σ ν ζ φ n k (entropy_bound_function g) m (bounded_iff_threshold g m) (bounded_iff_threshold g m)
+def galois_structure_bound_holds (lift_scale_factor : ℕ → ℕ → ℕ) (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (δ n : ℕ) (γ σ ν η ζ φ : Type) [Fintype γ] [Fintype σ] [Fintype ν] [Fintype η] [Fintype ζ] [Fintype φ]
+    (𝒜 : polynomial_data_structure γ (σ ⊕ ν) η ζ φ) (infinite_place_coefficient_data k g m : ℕ), 0 < n → 0 < k → 𝒜.W.natDegree ≤ δ → (∀ f i, (𝒜.lifting_with_ring_hom f i).natDegree ≤ δ) →
+    δ + n + infinite_place_coefficient_data + k + Fintype.card γ + Fintype.card σ + Fintype.card ν + Fintype.card η + Fintype.card ζ +
+      Fintype.card φ ≤ g → algebraic_structure_bounded_at_level g 𝒜 → number_field_auxiliary_condition 𝒜 δ n (lift_scale_factor δ n) infinite_place_coefficient_data k (entropy_bound_function g) m (bounded_iff_threshold g m) (bounded_iff_threshold g m)
+def minimal_structure_bound_holds (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : presentation_data_descent_data_frobenius_lifting γ s Φ B) (k g m : ℕ), 0 < s → 0 < k →
+    s + k + Fintype.card γ + Fintype.card Φ + Fintype.card B ≤ g → system_size_bound g 𝓜 →
+    minimal_polynomial_auxiliary_condition 𝓜 k (entropy_bound_function g) m (bounded_iff_threshold g m) (bounded_iff_threshold g m)
+
+theorem main_equivalence_bounded_model_framework : main_existence_statement_witt_vector_polynomial_idioms ↔ ∀ s n k : ℕ, 0 < n → ∃ t : ℕ, ∀ a : ℕ, ∃ κ E k' : ℕ, p_adic_frobenius_condition s n k t a κ E k' :=
+  Iff.rfl
+
+variable {lift_scale_factor : ℕ → ℕ → ℕ} {entropy_bound_function : ℕ → ℕ} {bounded_iff_threshold : ℕ → ℕ → ℕ}
+
+theorem polynomial_bound_holds.polynomial_bound_implies_main (h : polynomial_bound_holds entropy_bound_function bounded_iff_threshold) : filtered_submodule_main_theorem :=
+  fun α β σ φ _ _ _ _ _ n k hn hk => ⟨_, fun m => ⟨_, _, h α β σ φ n k _ m hn hk le_rfl⟩⟩
+
+theorem number_field_bound_holds.lie_ideal_is_full (h : number_field_bound_holds entropy_bound_function bounded_iff_threshold) : is_bounded_degree_poly_eval :=
+  fun σ ν ζ φ _ _ _ _ n k hn hk => ⟨_, fun m => ⟨_, _, h σ ν ζ φ n k _ m hn hk le_rfl⟩⟩
+
+theorem galois_structure_bound_holds.galois_bound_implies_main (h : galois_structure_bound_holds lift_scale_factor entropy_bound_function bounded_iff_threshold) : core_galois_main_statement := by
+  intro δ n hn
+  refine ⟨lift_scale_factor δ n, fun γ σ ν η ζ φ _ _ _ _ _ _ 𝒜 infinite_place_coefficient_data k hk hW hm => ?_⟩
+  obtain ⟨g, hg, hb⟩ := ((eventually_ge_atTop (δ + n + infinite_place_coefficient_data + k + Fintype.card γ + Fintype.card σ + Fintype.card ν +
+    Fintype.card η + Fintype.card ζ + Fintype.card φ)).and (algebraic_structure_eventually_bounded 𝒜)).exists
+  exact ⟨_, fun m => ⟨_, _, h δ n γ σ ν η ζ φ 𝒜 infinite_place_coefficient_data k g m hn hk hW hm hg hb⟩⟩
+
+theorem minimal_structure_bound_holds.minimal_bound_implies_main (h : minimal_structure_bound_holds entropy_bound_function bounded_iff_threshold) : structure_full_axioms := by
+  intro γ Φ B _ _ _ s 𝓜 k hs hk
+  obtain ⟨g, hg, hb⟩ := ((eventually_ge_atTop (s + k + Fintype.card γ + Fintype.card Φ + Fintype.card B)).and
+    (model_eventually_bounded 𝓜)).exists
+  exact ⟨_, fun m => ⟨_, _, h γ Φ B s 𝓜 k g m hs hk hg hb⟩⟩
+
+def scaled_bound_bounded_model_framework_2 (size : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ) (g m : ℕ) : ℕ := (bounded_iff_threshold (size g) m + 1) * size g
+def polynomial_bound_with_size (entropy_bound_function : ℕ → ℕ) (size : ℕ → ℕ → ℕ) : Prop :=
+  ∀ B : ℕ → ℕ, finite_type_bound_property B → polynomial_bound_holds entropy_bound_function fun g m => (B (size g m) + 1) * size g m
+def polynomial_to_number_field_transfer (size : ℕ → ℕ) : Prop :=
+  ∀ (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ), polynomial_bound_holds entropy_bound_function bounded_iff_threshold → number_field_bound_holds (entropy_bound_function ∘ size) (scaled_bound_bounded_model_framework_2 size bounded_iff_threshold)
+def number_field_to_galois_transfer (lift_scale_factor : ℕ → ℕ → ℕ) (size : ℕ → ℕ) : Prop :=
+  ∀ (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ), number_field_bound_holds entropy_bound_function bounded_iff_threshold → galois_structure_bound_holds lift_scale_factor (entropy_bound_function ∘ size) (scaled_bound_bounded_model_framework_2 size bounded_iff_threshold)
+def size_compatibility_condition (lift_scale_factor : ℕ → ℕ → ℕ) (size : ℕ → ℕ) : Prop :=
+  ∀ (entropy_bound_function : ℕ → ℕ) (bounded_iff_threshold : ℕ → ℕ → ℕ), galois_structure_bound_holds lift_scale_factor entropy_bound_function bounded_iff_threshold → minimal_structure_bound_holds (entropy_bound_function ∘ size) (scaled_bound_bounded_model_framework_2 size bounded_iff_threshold)
+
+theorem iterated_size_composition {B : ℕ → ℕ} {size_composition : ℕ → ℕ → ℕ} {size₁ size₂ size_two : ℕ → ℕ} (hB : finite_type_bound_property B)
+    (h₀ : polynomial_bound_with_size entropy_bound_function size_composition) (h₁ : polynomial_to_number_field_transfer size₁) (h₂ : number_field_to_galois_transfer lift_scale_factor size₂) (h₃ : size_compatibility_condition lift_scale_factor size_two) :
+    minimal_structure_bound_holds (((entropy_bound_function ∘ size₁) ∘ size₂) ∘ size_two) (scaled_bound_bounded_model_framework_2 size_two (scaled_bound_bounded_model_framework_2 size₂ (scaled_bound_bounded_model_framework_2 size₁
+      fun g m => (B (size_composition g m) + 1) * size_composition g m))) :=
+  h₃ _ _ (h₂ _ _ (h₁ _ _ (h₀ B hB)))
+
+end bounded_height_framework.height_bound_implications.bounded_model_framework

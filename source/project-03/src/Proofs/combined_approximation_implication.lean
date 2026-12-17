@@ -1,0 +1,17 @@
+module
+public import Proofs.height_bound_roth_implication
+public import Proofs.valuation_derivation_props
+public import Proofs.polynomial_rename_invariance
+public import Proofs.polynomial_renaming_construction
+public import Proofs.poly_jacobian_nonvanishing
+public import Proofs.log_coefficient_bounds
+public import Proofs.tower_ineq_bounds
+
+@[expose] public section
+
+namespace bounded_height_framework.V.height_bound_roth_theorem
+
+theorem combined_implication_four_instance : singleton_degree_approximation :=
+  combined_implication_4_height_bound_roth_theorem germ_derivations_independent_holds log_height_bound_statement_holds main_result_52 jacobian_nonvanishing_property_witness germ_polynomial_height_transfer_instance parameter_inequality_chain_holds
+
+end bounded_height_framework.V.height_bound_roth_theorem

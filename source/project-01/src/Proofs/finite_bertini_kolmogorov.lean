@@ -1,0 +1,85 @@
+import Proofs.algebraic_independence_chain
+import Proofs.universal_poly_vanishing
+import Proofs.graded_component_ideal
+import Proofs.ring_hom_specialization_2
+import Proofs.orbit_encoding_dichotomy
+import Proofs.witt_vector_separation
+import Proofs.valuation_implication_chain_2
+import Proofs.implication_chain_deduction
+import Proofs.valuation_order_derivations
+import Proofs.transcendence_main_implication
+import Proofs.valuation_automorphism_bound
+import Proofs.ideal_finite_witness
+import Proofs.minimal_valuation_subalgebra
+import Proofs.valuation_subring_decomposition
+import Proofs.valuation_ring_derivations
+import Proofs.adjoin_ratios_finitely_generated
+import Proofs.valuation_inequality_hypothesis
+import Proofs.integral_membership_hypothesis
+import Proofs.valuation_subalgebra_implication
+import Proofs.ideal_property_implication
+import Proofs.finite_ideal_selection
+import Proofs.differential_subalgebra_valuation
+import Proofs.local_field_data_instances
+import Proofs.valuation_frame_height_bound
+import Proofs.degree_four_torsion_bound
+
+open bounded_height_framework_2
+
+namespace ideal_saturation_main_theorems.K
+
+theorem instance_K_d : D.second_branch_implication_chain where
+  branch_implication_3 := D.implication_chain_4
+  universal_parametrization_main := D.universal_polynomial_system_from_vanishing_condition
+  ideal_decomp_val_cond := D.main_implication_chain_main_implication_chain_4_3
+  second_branch_impl := D.main_result_45
+  second_branch_impl_2 := D.main_theorem_chain
+  components := D.witt_vector_field_separation_implication
+  valuation_extension_condition := D.implies_chain
+  derivation_bound_chain := D.implication_chain_D
+  branch_implication := D.implies_statement
+  branch_implication_2 := D.hypothesis_implies_conclusion_main_implication_chain_4
+  ring_aut_eq_ratios := D.main_implication_chain_main_implication_chain_4_2
+  holds := D.computable_height_bound_from_gauge_data
+
+theorem instance_K_g : G.main_theorem_package where
+  to_skeleton := G.extended_hypothesis_implies_minimal_valuation_subalgebra
+  chartAt := G.main_implication_chain_valuation_subalgebra_implications
+  valuation_monotone := G.valuation_subalgebra_implication_chain
+  main_implication_21 := G.theorem_chain
+  valuation_tools := G.extended_hypothesis_implies_valuation_inequality
+  integral_membership := G.extended_hypothesis_implies_integral_membership
+  valuation_ring_inclusion := G.six_hypotheses_imply_conclusion_valuation_subalgebra_implications
+  inter_implication_j := G.extended_hypothesis_implies_ideal_property
+  pick := G.extended_hypothesis_implies_finite_ideal_selection
+  inst := G.theorem_composition_implication
+
+theorem theorem_K_g : G.extended_hypothesis_structure :=
+  ⟨K_prop_3, closure_axioms_instance_with_rings.witt_vector_polynomial_construction sum_map_inl_x, closure_axioms_instance_with_rings.bounded_degree_growth sum_map_inl_x irreducibility_data_holds (closure_axioms_instance_with_rings.witt_vector_polynomial_construction sum_map_inl_x) B.ambient_hypotheses_bundle_holds.local_ring_unit_property_2⟩
+
+theorem theorem_K_b : B.height_bound_via_auxiliary_polynomial := auxiliary_polynomial_height_bound_conclusion K_prop ideal_saturation_main_theorems.conjunction_x.1.h_height_specialization
+
+theorem theorem_K_d : D.height_bound_via := valuation_frame_implies_height_bound K_prop (D.auxiliary_data_implies_height_bound_chain sum_map_inl_x schneider_transcendence_height.ax_cost_function_theorem B.height_bound_finite_place_inequality_holds
+  (D.valuation_wronskian_height_bound_chain sum_map_inl_x derivation_frame_existence.main_assumptions_bundle_conclusion.compactness schneider_transcendence_height.valuation_wronskian_bound_main_schneider_transcendence_height (valuation_ideal_quotient_finite sum_map_inl_x)))
+
+end ideal_saturation_main_theorems.K
+
+namespace ideal_saturation_main_theorems.finite_bertini_kolmogorov
+
+theorem theorem_finite_bertini_kolmogorov : computable_ideal_bound_two_params := derive_final_result sum_map_inl_x closure_axioms_instance_with_rings stability_axiom_structure_witness valuation_transfer_conditions_hold.1 (K.auxiliary_to_division_height_bound K.theorem_K_b)
+
+theorem theorem_conjunction : bounded_degree_ideal_equigenericity.height_bound_theorem ∧ bounded_degree_ideal_equigenericity.algebraic_elements_in_bottom ∧ bounded_degree_ideal_equigenericity.computable_enumeration_number_fields :=
+  B.main_composite_bound B.ambient_hypotheses_bundle_holds B.instance_of_structure B.transcendence_degree_valuation_existence_holds K.theorem_K_b
+
+theorem finite_bertini_kolmogorov_general_statement : finite_bertini_kolmogorov_classification_2.computable_ideal_bound_two_params := fun a b ha hb =>
+  D.unit_vector_list a b ha (D.d_instance_main_implication_chain_4_2.vanishing_to_gl D.d_instance_main_implication_chain_4_3 valuation_transfer_conditions_hold.1 K.theorem_K_d a b ha hb)
+
+theorem finite_ideal_classification_result : finite_bertini_kolmogorov_classification_2.effective_bounded_finiteness :=
+  D.main_implication_theorem D.d_instance_main_implication_chain_4_3 K.K_prop_3 D.d_instance_main_implication_chain_4_2 K.instance_K_d D.d_instance_main_implication_chain_4_4 D.bounded_rationals_finite B.transcendence_degree_valuation_existence_holds K.theorem_K_d
+
+theorem bounded_generation_result : valuation_ring_ideal_equivalence.bounded_generation := (G.main_composite_bound K.theorem_K_g K.instance_K_g).2 finite_ideal_classification_result
+
+theorem ab_bound_implies_n_bound_result : valuation_ring_ideal_equivalence.height_spectrum_approximation_condition :=
+  K.instance_K_g.inst K.theorem_K_g (K.instance_K_g.to_skeleton K.theorem_K_g) (K.instance_K_g.chartAt K.theorem_K_g (K.instance_K_g.to_skeleton K.theorem_K_g))
+
+end ideal_saturation_main_theorems.finite_bertini_kolmogorov

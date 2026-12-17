@@ -1,0 +1,8 @@
+import Proofs.bounded_height_framework
+import Proofs.schneider_transcendence_height_2
+
+namespace bounded_height_framework.schneider_transcendence_height
+
+theorem ax_cost_function_theorem : regularity_lift_condition := V.height_bound_algebraic_independence.opaque_main_conjecture V.derivation_logarithmic_matrix.dual_exists_theorem V.derivation_logarithmic_matrix.auxiliary_height_bound_theorem Set.univ V.encoding_to
+
+end bounded_height_framework.schneider_transcendence_height

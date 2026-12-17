@@ -1,0 +1,12 @@
+import Proofs.residue_type_conclusion
+import Proofs.fin_prod_pair_decomposition
+import Proofs.group_rep_closure_2
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem residue_type_well_defined (e : finite_ideal_generator_completeness_good_triples_height) (t : existence_of_polynomial_representation) : composite_structure := residue_type_conclusion e t fiber_set_bounded_dependence_structure group_representation_closure_property_holds
+
+end good_triples_height.J

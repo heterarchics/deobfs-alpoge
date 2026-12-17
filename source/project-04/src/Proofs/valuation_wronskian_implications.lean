@@ -1,0 +1,70 @@
+import Proofs.schneider_transcendence_height_2
+
+namespace bounded_height_framework.schneider_transcendence_height
+
+def opaque_prop_2 : Prop := galois_invariant_kahler → galois_preserving_kahler → alg_closed_kahler_algebraic
+
+def opaque_prop : Prop := alg_closed_kahler_algebraic → alg_closed_extended_containment_schneider_transcendence_height
+
+def chart_compatible_derivations : Prop := alg_closed_extended_containment_schneider_transcendence_height → transcendental_projection_existence → alg_closed_projection_existence
+
+def derivation_witness_decomposition : Prop := alg_closed_projection_existence → ax_schneider_transcendence
+
+def evaluation_implication : Prop := ax_schneider_transcendence → char_p_evaluation_identity → infinite_place_bounds
+
+def frame_evaluation_implication : Prop := ax_schneider_transcendence → char_p_evaluation_identity → ax_valuation_divisibility
+
+def compactness_implication : Prop := ax_finite_valuation_cover → ax_nonarchimedean_valuation_subring → ax_rat_approximation_bound → ax_valuation_divisibility → ax_height_bound
+
+def frame_compactness_implication : Prop := pair_nonvanishing_indexed_family → infinite_place_bounds → ax_height_bound → ax_asymptotic_height_bound
+
+def implies_schneider_transcendence_height_2 : Prop := ax_asymptotic_height_bound → ax_homogeneous_polynomial_nonvanishing → main_height_inequality_schneider_transcendence_height_3
+
+def implies_schneider_transcendence_height_3 : Prop := main_height_inequality_schneider_transcendence_height_3 → auxiliary_polynomial_existence_schneider_transcendence_height_3
+
+def implies_schneider_transcendence_height_4 : Prop := auxiliary_polynomial_existence_schneider_transcendence_height_3 → valuation_bound_for_all_extensions_schneider_transcendence_height_3
+
+structure conjunction_bundle_main_implication_framework : Prop where
+  galois_inv_kahler : galois_invariant_kahler
+  galois_preserving_kahler_2 : galois_preserving_kahler
+  h_aeval_inj_height : opaque_prop_2
+  alg_closed_extended_containment_valuation_approximation_3 : opaque_prop
+  transcendental_projection : transcendental_projection_existence
+  retraction : chart_compatible_derivations
+  localFrame : derivation_witness_decomposition
+  evaluation : char_p_evaluation_identity
+  compactness : ax_finite_valuation_cover
+  nonarch_val_subring : ax_nonarchimedean_valuation_subring
+  ax_approx_bound : ax_rat_approximation_bound
+  ax_existence_lifted_data_witt_vector_valuation_filtration_2 : evaluation_implication
+  frame_eval_implies : frame_evaluation_implication
+  compactness_implication_2 : compactness_implication
+  frame_compactness : frame_compactness_implication
+  ax_poly_nonvanishing : ax_homogeneous_polynomial_nonvanishing
+  main_height_inequality_schneider_transcendence_height_2 : implies_schneider_transcendence_height_2
+  auxiliary_polynomial_existence_schneider_transcendence_height_2 : implies_schneider_transcendence_height_3
+  valuation_bound_for_all_extensions_schneider_transcendence_height_2 : implies_schneider_transcendence_height_4
+
+theorem birational_bundle_conclusion (s : conjunction_bundle_main_implication_framework) (frames : pair_nonvanishing_indexed_family) : main_height_inequality_schneider_transcendence_height_3 ∧ auxiliary_polynomial_existence_schneider_transcendence_height_3 ∧ valuation_bound_for_all_extensions_schneider_transcendence_height_3 := by
+  have galois_inv_kahler : galois_invariant_kahler := s.galois_inv_kahler
+  have galois_preserving_kahler_2 : galois_preserving_kahler := s.galois_preserving_kahler_2
+  have h_aeval_inj_height : alg_closed_kahler_algebraic := s.h_aeval_inj_height galois_inv_kahler galois_preserving_kahler_2
+  have alg_closed_extended_containment_valuation_approximation_3 : alg_closed_extended_containment_schneider_transcendence_height := s.alg_closed_extended_containment_valuation_approximation_3 h_aeval_inj_height
+  have transcendental_projection : transcendental_projection_existence := s.transcendental_projection
+  have retraction : alg_closed_projection_existence := s.retraction alg_closed_extended_containment_valuation_approximation_3 transcendental_projection
+  have localFrame : ax_schneider_transcendence := s.localFrame retraction
+  have evaluation : char_p_evaluation_identity := s.evaluation
+  have compactness : ax_finite_valuation_cover := s.compactness
+  have nonarch_val_subring : ax_nonarchimedean_valuation_subring := s.nonarch_val_subring
+  have ax_approx_bound : ax_rat_approximation_bound := s.ax_approx_bound
+  have ax_existence_lifted_data_witt_vector_valuation_filtration_2 : infinite_place_bounds := s.ax_existence_lifted_data_witt_vector_valuation_filtration_2 localFrame evaluation
+  have frame_eval_implies : ax_valuation_divisibility := s.frame_eval_implies localFrame evaluation
+  have compactness_implication_2 : ax_height_bound := s.compactness_implication_2 compactness nonarch_val_subring ax_approx_bound frame_eval_implies
+  have frame_compactness : ax_asymptotic_height_bound := s.frame_compactness frames ax_existence_lifted_data_witt_vector_valuation_filtration_2 compactness_implication_2
+  have ax_poly_nonvanishing : ax_homogeneous_polynomial_nonvanishing := s.ax_poly_nonvanishing
+  have main_height_inequality_schneider_transcendence_height_2 : main_height_inequality_schneider_transcendence_height_3 := s.main_height_inequality_schneider_transcendence_height_2 frame_compactness ax_poly_nonvanishing
+  have auxiliary_polynomial_existence_schneider_transcendence_height_2 : auxiliary_polynomial_existence_schneider_transcendence_height_3 := s.auxiliary_polynomial_existence_schneider_transcendence_height_2 main_height_inequality_schneider_transcendence_height_2
+  have valuation_bound_for_all_extensions_schneider_transcendence_height_2 : valuation_bound_for_all_extensions_schneider_transcendence_height_3 := s.valuation_bound_for_all_extensions_schneider_transcendence_height_2 auxiliary_polynomial_existence_schneider_transcendence_height_2
+  exact ⟨main_height_inequality_schneider_transcendence_height_2, auxiliary_polynomial_existence_schneider_transcendence_height_2, valuation_bound_for_all_extensions_schneider_transcendence_height_2⟩
+
+end bounded_height_framework.schneider_transcendence_height

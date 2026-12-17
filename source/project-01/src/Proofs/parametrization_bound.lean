@@ -1,0 +1,10 @@
+import Proofs.filtration_dimension_monotone
+import Proofs.block_diagonalization_bound
+
+set_option autoImplicit false
+namespace approximation_growth_bounds.Y
+
+theorem parametrization_bound_conjecture : separating_polynomial_property_bounded_degree_variety_conjectures := univ_case_consequence projection_fixes_span axiom_bundle_derivations.subgroup_triple_property_holds_unconditionally (axiom_bundle_derivations.derive_field_automorphism_compatibility ⟨⟩) approximation_growth_bounds.parametrization_bound_conjecture
+theorem good_implies_target (good : base_data_existence_prop) (e : approximation_growth_bounds.reduction_axioms) : reduction_axioms := property_from_good projection_fixes_span axiom_bundle_derivations.subgroup_triple_property_holds_unconditionally good e
+
+end approximation_growth_bounds.Y

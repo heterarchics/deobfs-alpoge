@@ -1,0 +1,18 @@
+module
+public import Proofs.hilbert_nullstellensatz_extension
+public import Proofs.rational_function_persistence
+
+@[expose] public section
+
+namespace bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results
+open bounded_height_framework.V.algebraic_independence_bounding bounded_height_framework.V.four_distinct_indices
+
+def auxiliary_vanishing_via_height_bound_witness : Prop := torus_chart_compatibility height_bound_from_witness
+
+def auxiliary_vanishing_via_height_bound_polynomial_root : Prop := torus_chart_compatibility parametrized_height_bounds.log_height_bounds_2
+
+def submatrix_determinant_properties : Prop := torus_chart_compatibility growth_function_dominance
+
+def auxiliary_vanishing_via_nonvanishing_denominator : Prop := torus_chart_compatibility resultant_height_bounds_3
+
+end bounded_height_framework.diophantine_approximation_bounds.entropy_method_data.auxiliary_vanishing_and_main_results

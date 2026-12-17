@@ -1,0 +1,3 @@
+import Proofs.approximation_transfer
+
+theorem cohomological_bound_hypotheses.existence_of_good_chart_and_polynomials (c : almost_complex_lattice_automorphic.group_action_analytic_solution.domain_topology_conditions) : almost_complex_lattice_automorphic.smoothness_elimination_density.goal_g := almost_complex_lattice_automorphic.smoothness_elimination_density.T.top c

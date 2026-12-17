@@ -1,0 +1,102 @@
+import Proofs.exterior_power_span_lemmas
+
+noncomputable section
+
+open bounded_height_framework_2.V.extended_scheme_height_properties
+
+namespace bounded_height_framework_2.main_multivariable_approximation
+
+namespace vandermonde_exterior_span
+
+variable {k K : Type} [Field k] [Field K] [Algebra k K] {n : ℕ}
+
+theorem valuation_ratio_in_subring {O : ValuationSubring K} {ι : Type} {x : ι → K} {b : ι} (hb : x b ≠ 0)
+    (hmax : ∀ a, O.valuation (x a) ≤ O.valuation (x b)) (a : ι) : x a / x b ∈ O := by
+  rw [← O.valuation_le_one_iff, map_div₀, div_le_one₀ ((Valuation.pos_iff _).2 hb)]
+  exact hmax a
+
+variable [CharZero k] {ξ : Fin n → K} {D : Fin n → Derivation k K K}
+
+theorem transcendence_basis_valuation_membership (hξ : IsTranscendenceBasis k ξ)
+    (hD : ∀ i j, D j (ξ i) = if i = j then 1 else 0)
+    {M : ℕ} {x : Fin M → K} (hx : ∀ b, x b ≠ 0) (L : Fin M → (Fin (n + 1) → Fin M) → k)
+    {O : ValuationSubring K} (hO : ∀ a : k, algebraMap k K a ∈ O) {b : Fin M}
+    (hmax : ∀ a, O.valuation (x a) ≤ O.valuation (x b)) :
+    mem_span_of_set_in_exterior_power k n (O : Set K) ((swap_properties (fun a α => algebraMap k K (L a α)) x (derivation_extension_main_multivariable_approximation x D) /
+      x b ^ (n + 2)) • kaehler_differential_wedge k n ξ) := by
+  have hy := valuation_ratio_in_subring (hx b) hmax
+  have e : swap_properties (fun a α => algebraMap k K (L a α)) x (derivation_extension_main_multivariable_approximation x D) / x b ^ (n + 2) =
+      ∑ a, ∑ α, (algebraMap k K (L a α) * (x a / x b)) *
+        det_update_col_def (derivation_extension_main_multivariable_approximation (fun i => x i / x b) D) α := by
+    unfold swap_properties
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun α _ => ?_
+    rw [vandermonde_det_change_of_basis x D b (hx b) α]
+    field_simp [hx b]
+    ring
+  rw [e, Finset.sum_smul]
+  refine finset_sum_mem_span_of_set _ _ fun a _ => ?_
+  rw [Finset.sum_smul]
+  refine finset_sum_mem_span_of_set _ _ fun α _ => ?_
+  rw [mul_smul, vandermonde_expansion_formula hξ hD]
+  refine mem_span_of_set_in_exterior_power.smul (mul_mem (hO _) (hy a)) (finset_sum_mem_span_of_set _ _ fun c _ => ?_)
+  exact mem_span_of_set_in_exterior_power.smul (mul_mem (pow_mem (neg_mem (one_mem O)) _) (hy _))
+    (decomposable_mem_span_of_set fun i => hy _)
+
+end vandermonde_exterior_span
+
+open vandermonde_exterior_span
+
+theorem structured_data_implies_valuation_subring_cover : structured_data_implies := by
+  intro k K _ _ _ _ n Y ξ D l ζ hN m j s hjm hs hS
+  obtain ⟨hξ, hD, hζ, h_lift_preserves_pair, -⟩ := hN
+  set T : tensor_exterior_power k K n m := PiTensorProduct.tprod K fun _ : Fin m => kaehler_differential_wedge k n ξ with hT
+  set e : Fin (n + 1) → K := Fin.cons 1 ξ with he
+  refine ⟨⟨ξ, hξ⟩, m, fun i => (s * e i * ζ ^ m) • T, ⟨?_, ξ, hξ.1, fun i => ?_⟩, fun i O hO => ?_⟩
+  · exact smul_ne_zero (mul_ne_zero (mul_ne_zero hs (by simp [he])) (pow_ne_zero _ hζ))
+      (tprod_vandermonde_nonzero hξ m)
+  · simp only [he, Fin.cons_succ, Fin.cons_zero, smul_smul]
+    congr 1
+    ring
+  obtain ⟨b, hb⟩ := Finite.exists_max fun b => O.valuation (Y.x b)
+  obtain ⟨i₀, hi₀⟩ := Finite.exists_max fun i => O.valuation (e i)
+  have house_one_le_one_house_function_and_theta_polynomials : 1 ≤ O.valuation (e i₀) := by simpa [he] using hi₀ 0
+  have kernel_nonzero : e i₀ ≠ 0 := fun h => by simp [h] at house_one_le_one_house_function_and_theta_polynomials
+  have hxb := Y.x_ne b
+  have hW : mem_span_of_set_in_exterior_power k n (O : Set K) ((e i₀ * ζ / Y.x b ^ (n + 2)) • kaehler_differential_wedge k n ξ) := by
+    have h := transcendence_basis_valuation_membership hξ hD Y.x_ne (l i₀) hO hb
+    rw [h_lift_preserves_pair i₀] at h
+    exact h
+  have hd : s * Y.x b ^ ((n + 2) * m) * e i / e i₀ ^ m ∈ O := by
+    obtain ⟨i', hi'⟩ := hS b O hO
+    have hpos : 0 < O.valuation (e i₀ ^ m) := by
+      rw [map_pow]
+      exact pow_pos (lt_of_lt_of_le zero_lt_one house_one_le_one_house_function_and_theta_polynomials) m
+    rw [← O.valuation_le_one_iff, map_div₀, div_le_one₀ hpos, map_mul]
+    calc O.valuation (s * Y.x b ^ ((n + 2) * m)) * O.valuation (e i)
+        ≤ O.valuation (e i₀) ^ j * O.valuation (e i₀) := by
+          refine mul_le_mul' (hi'.trans ?_) (hi₀ i)
+          rw [map_pow]
+          exact pow_le_pow_left₀ zero_le (hi₀ i') j
+      _ = O.valuation (e i₀) ^ (j + 1) := (pow_succ _ _).symm
+      _ ≤ O.valuation (e i₀) ^ m := pow_le_pow_right₀ house_one_le_one_house_function_and_theta_polynomials hjm
+      _ = O.valuation (e i₀ ^ m) := (map_pow _ _ _).symm
+  have hω : (s * e i * ζ ^ m) • T = (s * Y.x b ^ ((n + 2) * m) * e i / e i₀ ^ m) •
+      (PiTensorProduct.tprod K fun _ : Fin m => (e i₀ * ζ / Y.x b ^ (n + 2)) • kaehler_differential_wedge k n ξ :
+        tensor_exterior_power k K n m) := by
+    have house_pow_le_pow_house := (PiTensorProduct.tprod K).map_smul_univ
+      (fun _ : Fin m => e i₀ * ζ / Y.x b ^ (n + 2)) fun _ => kaehler_differential_wedge k n ξ
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at house_pow_le_pow_house
+    rw [house_pow_le_pow_house, hT, smul_smul]
+    congr 1
+    have hX : Y.x b ^ (n + 2) ≠ 0 := pow_ne_zero _ hxb
+    rw [pow_mul, div_pow, mul_pow]
+    generalize Y.x b ^ (n + 2) = X at hX ⊢
+    field_simp
+  change is_expressible_over_set k n m (O : Set K) ((s * e i * ζ ^ m) • T)
+  rw [hω]
+  exact smul_tprod_mem_span_of_set hd hW
+
+end bounded_height_framework_2.main_multivariable_approximation

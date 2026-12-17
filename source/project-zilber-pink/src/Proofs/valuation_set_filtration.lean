@@ -1,0 +1,574 @@
+import Proofs.weight_bound_inductive_step
+import Proofs.witt_vector_rename_weight
+
+noncomputable section
+namespace bounded_height_framework.A
+open entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial bounded_height_framework.height_bound_monomial_system
+
+namespace filtered_module_valuation_bounds
+
+section gen
+variable {p : ℕ} [Fact p.Prime] {ι : Type} {dep : ι → ℕ} {K : Type} [Field K] {ω : ι → ℝ}
+
+theorem valuation_of_sum_expansion (ω : ι → ℝ) (a : spanning_communicator_condition dep) :
+    degree_2 p ω a = ∑ v ∈ a.support, (a v : ℝ) * (ω v.1.1 * dvd_map p v) := by
+  simp only [degree_2, Finsupp.weight_apply, Finsupp.sum, nsmul_eq_mul]
+
+theorem filtered_module_monotone_in_threshold {x y : ℝ} {Q : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep} (hQ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x) (h : x ≤ y) : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y :=
+  mem_closed_sublevel_iff.2 fun a ha => (mem_closed_sublevel_iff.1 hQ a ha).trans h
+
+theorem one_in_filtered_module_at_zero : (1 : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω 0 := by
+  simpa using mem_set_mul_pow_grade (Submodule.zero_mem (weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω 0)) 0
+
+theorem filtered_module_submultiplicative (x y : ℝ) : weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y ≤ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (x + y) :=
+  Submodule.mul_le.2 fun _ ha _ hb => mem_set_mul_add_grade ha hb
+
+theorem submodule_product_monotone_valuation_set_filtration_properties {M M' N N' : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)} (hM : M ≤ M') (hN : N ≤ N') {x : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep}
+    (hx : x ∈ M * N) : x ∈ M' * N' :=
+  Submodule.mul_le.2 (fun _ ha _ hb => Submodule.mul_mem_mul (hM ha) (hN hb)) hx
+
+theorem valuation_set_monotone_valuation_set_filtration_properties {x y : ℝ} (h : x ≤ y) : weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x ≤ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y := fun _ hQ => filtered_module_monotone_in_threshold hQ h
+
+theorem product_in_module_valuation (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {x y : ℝ} {P Q : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep}
+    (hP : P ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x) (hQ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y) : P * Q ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (x + y) := by
+  have h1 : P * Q ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y := Submodule.mul_mem_mul hP hQ
+  rw [mul_assoc] at h1
+  exact submodule_product_monotone_valuation_set_filtration_properties le_rfl (filtered_module_submultiplicative x y) h1
+
+theorem product_in_module_valuation_symm (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {x y : ℝ} {P Q : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep}
+    (hP : P ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x) (hQ : Q ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y) : P * Q ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (y + x) := by
+  rw [mul_comm P Q]; exact product_in_module_valuation M hQ hP
+
+theorem product_two_module_valuations (A B : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {x y : ℝ} {P Q : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep}
+    (hP : P ∈ A * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x) (hQ : Q ∈ B * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y) : P * Q ∈ (A * B) * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (x + y) := by
+  have h1 : P * Q ∈ A * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x * (B * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y) := Submodule.mul_mem_mul hP hQ
+  rw [mul_mul_mul_comm] at h1
+  exact submodule_product_monotone_valuation_set_filtration_properties le_rfl (filtered_module_submultiplicative x y) h1
+
+theorem module_valuation_monotone (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {x y : ℝ} {P : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep} (hP : P ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω x) (h : x ≤ y) :
+    P ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω y :=
+  submodule_product_monotone_valuation_set_filtration_properties le_rfl (valuation_set_monotone_valuation_set_filtration_properties h) hP
+
+theorem module_element_at_zero_level (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {P : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep} (hP : P ∈ M) : P ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω 0 := by
+  simpa using Submodule.mul_mem_mul hP (one_in_filtered_module_at_zero (p := p) (ω := ω))
+
+theorem finset_prod_valuation {α : Type} (S : Finset α) (f : α → main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) (c : α → ℝ)
+    (h : ∀ i ∈ S, f i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (c i)) : ∏ i ∈ S, f i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (∑ i ∈ S, c i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simpa using one_in_filtered_module_at_zero
+  | insert j S hj ih =>
+    rw [Finset.prod_insert hj, Finset.sum_insert hj]
+    exact mem_set_mul_add_grade (h j (Finset.mem_insert_self _ _)) (ih fun i evaluate_two_var_poly => h i (Finset.mem_insert_of_mem evaluate_two_var_poly))
+
+end gen
+
+section pair_representation_set
+variable {p : ℕ} [Fact p.Prime] {ι : Type} {dep : ι → ℕ} {K : Type} [Field K] {ω : ι → ℝ}
+
+theorem product_valuation_module_bound {α : Type} [DecidableEq α] (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) (A : α → Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep))
+    (y : α → main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) {a b c e β : ℝ} (one_le_exp_beta : e + a ≤ β) (h_norm_sq : b ≤ β) (h_c_le_beta : c ≤ β)
+    (hA : ∀ i, A i ≤ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω e)
+    (hy : ∀ i, y i ∈ A i * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω a ⊔ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω b) (hc : ∀ i, y i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω c)
+    (S : Finset α) :
+    (∏ i ∈ S, A i ≤ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (S.card * e)) ∧
+    ∏ i ∈ S, y i ∈ (∏ i ∈ S, A i) * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (S.card * a) ⊔ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (S.card * β) := by
+  induction S using Finset.induction_on with
+  | empty =>
+    simp only [Finset.prod_empty, Finset.card_empty, Nat.cast_zero, zero_mul]
+    refine ⟨?_, Submodule.mem_sup_left ?_⟩
+    · rw [Submodule.one_eq_span, Submodule.span_le, Set.singleton_subset_iff]
+      exact one_in_filtered_module_at_zero
+    · have h1 : (1 : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) ∈ (1 : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) := Submodule.one_le.mp le_rfl
+      simpa using Submodule.mul_mem_mul h1 (one_in_filtered_module_at_zero (p := p) (ω := ω))
+  | insert j S hj ih =>
+    obtain ⟨ih_result_4, ihy⟩ := ih
+    rw [Finset.prod_insert hj, Finset.prod_insert hj, Finset.card_insert_of_notMem hj]
+    have hn : (0 : ℝ) ≤ S.card := Nat.cast_nonneg _
+    refine ⟨Submodule.mul_le.2 fun x hx z hz => filtered_module_monotone_in_threshold (mem_set_mul_add_grade (hA j hx) (ih_result_4 hz)) (by push_cast; linarith), ?_⟩
+    obtain ⟨x1, hx1, c0_prime_bound, hx2, hxx⟩ := Submodule.mem_sup.1 ihy
+    rw [← hxx]
+    obtain ⟨one_le_y_x, hy1, y2, hy2, h_eval_pair⟩ := Submodule.mem_sup.1 (hy j)
+    have h_weight_membership : x1 ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (S.card * e + S.card * a) :=
+      Submodule.mul_le.2 (fun u hu v boolean_component_weight => mem_set_mul_add_grade (ih_result_4 hu) boolean_component_weight) hx1
+    have e1 : y j * (x1 + c0_prime_bound) = one_le_y_x * x1 + y2 * x1 + y j * c0_prime_bound := by rw [← h_eval_pair]; ring
+    rw [e1]
+    refine add_mem (add_mem (Submodule.mem_sup_left ?_) (Submodule.mem_sup_right ?_)) (Submodule.mem_sup_right ?_)
+    · exact module_valuation_monotone _ (product_two_module_valuations _ _ hy1 hx1) (by push_cast; linarith)
+    · exact module_valuation_monotone _ (product_in_module_valuation M hy2 h_weight_membership) (by push_cast; nlinarith [mul_le_mul_of_nonneg_left one_le_exp_beta hn])
+    · exact module_valuation_monotone _ (product_in_module_valuation_symm M (hc j) hx2) (by push_cast; nlinarith)
+
+theorem aeval_monomial_fin2 (U : Fin 2 → main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) (s : Fin 2 →₀ ℕ) (c : K) :
+    aeval U (monomial s c) = c • (U 0 ^ s 0 * U 1 ^ s 1) := by
+  rw [aeval_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _), Fin.prod_univ_two, Algebra.smul_def]
+
+theorem support_degree_bound_fin2 {h : MvPolynomial (Fin 2) K} {δ : ℕ} (hh : h.totalDegree ≤ δ) {s : Fin 2 →₀ ℕ}
+    (hs : s ∈ h.support) : s 0 + s 1 ≤ δ := by
+  have := le_totalDegree hs
+  rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two] at this
+  omega
+
+theorem mv_poly_eval_mem_filtered {e : ℝ} (he : 0 ≤ e) (U : Fin 2 → main_hypotheses_bundle_automorphic_transfer_framework_2 K dep) (hU : ∀ i, U i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω e)
+    (h : MvPolynomial (Fin 2) K) (δ : ℕ) (hh : h.totalDegree ≤ δ) :
+    aeval U h ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (δ * e) := by
+  have hsum := h.as_sum
+  rw [hsum, map_sum]
+  refine Submodule.sum_mem _ fun s hs => ?_
+  rw [aeval_monomial_fin2]
+  refine Submodule.smul_mem _ _ (filtered_module_monotone_in_threshold (mem_set_mul_add_grade (mem_set_mul_pow_grade (hU 0) _) (mem_set_mul_pow_grade (hU 1) _)) ?_)
+  have h2 : ((s 0 : ℕ) : ℝ) + s 1 ≤ δ := by exact_mod_cast support_degree_bound_fin2 hh hs
+  nlinarith [mul_le_mul_of_nonneg_right h2 he]
+
+theorem power_difference_in_ideal (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {e : ℝ} (he : 0 ≤ e) {u u' : main_hypotheses_bundle_automorphic_transfer_framework_2 K dep}
+    (hu : u ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω e) (hu' : u' ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω e) (hd : u - u' ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω 0) (n : ℕ) :
+    u ^ n - u' ^ n ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (n * e) := by
+  rw [← geom_sum₂_mul, mul_comm (∑ i ∈ Finset.range n, u ^ i * u' ^ (n - 1 - i)) (u - u')]
+  have hs : ∑ i ∈ Finset.range n, u ^ i * u' ^ (n - 1 - i) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (n * e) := by
+    refine Submodule.sum_mem _ fun i evaluate_two_var_poly => filtered_module_monotone_in_threshold (mem_set_mul_add_grade (mem_set_mul_pow_grade hu i) (mem_set_mul_pow_grade hu' (n - 1 - i))) ?_
+    have hi' := Finset.mem_range.1 evaluate_two_var_poly
+    have h1 : i + (n - 1 - i) ≤ n := by omega
+    have h2 : ((i : ℕ) : ℝ) + ((n - 1 - i : ℕ) : ℝ) ≤ n := by exact_mod_cast h1
+    nlinarith [mul_le_mul_of_nonneg_right h2 he]
+  simpa using product_in_module_valuation M hd hs
+
+theorem multivariate_aeval_difference_valuation (M : Submodule K (main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)) {e : ℝ} (he : 0 ≤ e) (U U' : Fin 2 → main_hypotheses_bundle_automorphic_transfer_framework_2 K dep)
+    (hU : ∀ i, U i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω e) (hU' : ∀ i, U' i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω e)
+    (hd : ∀ i, U i - U' i ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω 0) (h : MvPolynomial (Fin 2) K) (δ : ℕ) (hh : h.totalDegree ≤ δ) :
+    aeval U h - aeval U' h ∈ M * weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω (δ * e) := by
+  have hsum := h.as_sum
+  rw [hsum, map_sum, map_sum, ← Finset.sum_sub_distrib]
+  refine Submodule.sum_mem _ fun s hs => ?_
+  rw [aeval_monomial_fin2, aeval_monomial_fin2, ← smul_sub]
+  refine Submodule.smul_mem _ _ ?_
+  have e1 : U 0 ^ s 0 * U 1 ^ s 1 - U' 0 ^ s 0 * U' 1 ^ s 1 =
+      (U 0 ^ s 0 - U' 0 ^ s 0) * U 1 ^ s 1 + U' 0 ^ s 0 * (U 1 ^ s 1 - U' 1 ^ s 1) := by ring
+  rw [e1]
+  have h2 : ((s 0 : ℕ) : ℝ) + s 1 ≤ δ := by exact_mod_cast support_degree_bound_fin2 hh hs
+  refine add_mem (module_valuation_monotone M (product_in_module_valuation M (power_difference_in_ideal M he (hU 0) (hU' 0) (hd 0) _) (mem_set_mul_pow_grade (hU 1) _)) ?_)
+    (module_valuation_monotone M (product_in_module_valuation_symm M (mem_set_mul_pow_grade (hU' 0) _) (power_difference_in_ideal M he (hU 1) (hU' 1) (hd 1) _)) ?_) <;>
+    nlinarith [mul_le_mul_of_nonneg_right h2 he]
+
+end pair_representation_set
+
+section copy
+variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K]
+
+theorem homogeneous_polynomial_valuation {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} (h0 : ∀ l, 1 ≤ dep l)
+    {f : MvPolynomial ι K} {δ : ℕ} (hf : f.IsHomogeneous δ) : conjugate_tau p dep K f ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K 1 δ :=
+  witt_filtration_valuation_bound.subset_inclusion (frobenius_preserves_homogeneity h0 hf)
+
+theorem alg_hom_commutes_aeval {σ τ B : Type} [CommRing B] [Algebra K B] (φ : MvPolynomial σ K →ₐ[K] B)
+    (x : τ → MvPolynomial σ K) (h : MvPolynomial τ K) : φ (aeval x h) = aeval (fun i => φ (x i)) h := by
+  rw [← AlgHom.comp_apply, MvPolynomial.comp_aeval]
+
+theorem witt_vector_coeff_zero_eq_constant_coeff {S : Type} [CommRing S] (x : WittVector p S) : x.coeff 0 = WittVector.constantCoeff x := rfl
+
+theorem ev_of_X_eq_coeff_zero_pow {ι : Type} {m : ℕ} {S : Type} [CommRing S] [Algebra K S] (ζ : triplet_structure p ι S) (x : ι) :
+    ev K (fun _ : ι => m + 1) ζ (conjugate_tau p (fun _ : ι => m + 1) K (X x)) = (ζ x).coeff 0 ^ p ^ m := by
+  have : (teichm_ller_lift p (fun _ : ι => m + 1) K x).coeff 0 = X ⟨(x, 0), Nat.succ_pos m⟩ := by
+    simp [teichm_ller_lift, WittVector.coeff_mk]
+  rw [conjugate_tau, aeval_X, this, map_pow]
+  exact congrArg (· ^ p ^ m) (ev_coeff (K := K) (dep := fun _ : ι => m + 1) ζ ⟨(x, 0), Nat.succ_pos m⟩)
+
+theorem teichmuller_X_coeff_zero_pow {r m : ℕ} (l : lie_algebra_basis_structure r) : conjugate_tau p (ring_dim r m) K (X l) = (teichm_ller_lift p (ring_dim r m) K l).coeff 0 ^ p ^ m := by
+  rw [conjugate_tau, aeval_X]
+  show (teichm_ller_lift p (ring_dim r m) K l).coeff 0 ^ p ^ (m + 1 - 1) = _
+  rw [Nat.add_sub_cancel]
+
+variable (K) in
+def linear_substitution_pair (r : ℕ) : Fin 2 → MvPolynomial (lie_algebra_basis_structure r) K := ![X lie_algebra_basis_structure.a, X lie_algebra_basis_structure.c - X lie_algebra_basis_structure.a]
+variable (K) in
+def weighted_monomial_pair (r : ℕ) : Fin 2 → MvPolynomial (lie_algebra_basis_structure r) K := ![X lie_algebra_basis_structure.property_z_monotone_in_R ^ r * X lie_algebra_basis_structure.coefficient_zero_on_inr, X lie_algebra_basis_structure.restrict_last_coords ^ r * X lie_algebra_basis_structure.index_three]
+
+theorem eval_commutes_with_aeval_filtered_module_valuation_bounds {r m : ℕ} (h : MvPolynomial (Fin 2) K) :
+    ev K (const_fin_fun 2 (m + 1)) (pair_of_elements p K r m) (conjugate_tau p (const_fin_fun 2 (m + 1)) K h) = conjugate_tau p (ring_dim r m) K (aeval (weighted_monomial_pair K r) h) := by
+  have key : (ev K (const_fin_fun 2 (m + 1)) (pair_of_elements p K r m)).comp (conjugate_tau p (const_fin_fun 2 (m + 1)) K) =
+      (conjugate_tau p (ring_dim r m) K).comp (aeval (weighted_monomial_pair K r)) := by
+    refine MvPolynomial.algHom_ext fun i => ?_
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, aeval_X, ev_of_X_eq_coeff_zero_pow]
+    fin_cases i
+    · simp only [pair_of_elements, weighted_monomial_pair, Fin.zero_eta, Matrix.cons_val_zero]
+      rw [witt_vector_coeff_zero_eq_constant_coeff, map_mul, map_pow, ← witt_vector_coeff_zero_eq_constant_coeff, ← witt_vector_coeff_zero_eq_constant_coeff, map_mul, map_pow, teichmuller_X_coeff_zero_pow, teichmuller_X_coeff_zero_pow]
+      ring
+    · simp only [pair_of_elements, weighted_monomial_pair, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      rw [witt_vector_coeff_zero_eq_constant_coeff, map_mul, map_pow, ← witt_vector_coeff_zero_eq_constant_coeff, ← witt_vector_coeff_zero_eq_constant_coeff, map_mul, map_pow, teichmuller_X_coeff_zero_pow, teichmuller_X_coeff_zero_pow]
+      ring
+  exact DFunLike.congr_fun key h
+
+theorem rel_2_maps_to_linear_minus_weighted (r : ℕ) : (map (Int.castRingHom K) (rel r 2) : MvPolynomial (lie_algebra_basis_structure r) K) = linear_substitution_pair K r 0 - weighted_monomial_pair K r 0 := by
+  simp [rel, linear_substitution_pair, weighted_monomial_pair]
+
+theorem rel_3_4_maps_to_linear_minus_weighted (r : ℕ) : (map (Int.castRingHom K) (rel r 4) + map (Int.castRingHom K) (rel r 3) :
+    MvPolynomial (lie_algebra_basis_structure r) K) = linear_substitution_pair K r 1 - weighted_monomial_pair K r 1 := by
+  simp [rel, linear_substitution_pair, weighted_monomial_pair]
+  ring
+
+theorem componentwise_eval_equals_rename_aeval {r : ℕ} (d : ℕ) (h : MvPolynomial (Fin 2) K) (i : Fin d) :
+    evaluate_two_var_poly K d r h i = rename (fun y => (y, i)) (aeval (linear_substitution_pair K r) h) := by
+  rw [alg_hom_commutes_aeval, evaluate_two_var_poly]
+  refine congrArg (fun f => aeval f h) (funext fun j => ?_)
+  fin_cases j <;> simp [linear_substitution_pair]
+
+theorem linear_substitution_is_homogeneous_degree_1 {r : ℕ} (j : Fin 2) : (linear_substitution_pair K r j).IsHomogeneous 1 := by
+  fin_cases j
+  · exact isHomogeneous_X K _
+  · exact (isHomogeneous_X K _).sub (isHomogeneous_X K _)
+
+theorem weighted_monomial_is_homogeneous_degree_r_plus_1 {r : ℕ} (j : Fin 2) : (weighted_monomial_pair K r j).IsHomogeneous (1 * r + 1) := by
+  fin_cases j
+  · exact ((isHomogeneous_X K _).pow r).mul (isHomogeneous_X K _)
+  · exact ((isHomogeneous_X K _).pow r).mul (isHomogeneous_X K _)
+
+theorem linear_substitution_in_weighted_norm_ball_1 {r m : ℕ} (j : Fin 2) : conjugate_tau p (ring_dim r m) K (linear_substitution_pair K r j) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K 1 1 := by
+  simpa using homogeneous_polynomial_valuation (p := p) (dep := ring_dim r m) (fun _ => Nat.le_add_left 1 m) (linear_substitution_is_homogeneous_degree_1 (K := K) (r := r) j)
+
+theorem weighted_monomial_in_weighted_norm_ball_r_plus_1 {r m : ℕ} (j : Fin 2) : conjugate_tau p (ring_dim r m) K (weighted_monomial_pair K r j) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K 1 ((r : ℝ) + 1) := by
+  simpa using homogeneous_polynomial_valuation (p := p) (dep := ring_dim r m) (fun _ => Nat.le_add_left 1 m) (weighted_monomial_is_homogeneous_degree_r_plus_1 (K := K) (r := r) j)
+
+end copy
+
+section bound_composed
+variable {p : ℕ} [Fact p.Prime]
+
+theorem difference_of_aevals_in_ideal_times_norm_ball (hR : frobenius_coefficient_identities) (r m k : ℕ) (hk : 1 ≤ k) (h : MvPolynomial (Fin 2) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p)) (δ : ℕ)
+    (hh : h.totalDegree ≤ δ) :
+    conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h) - conjugate_tau p (ring_dim r m) _ (aeval (weighted_monomial_pair _ r) h) ∈
+      submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (δ * ((r : ℝ) + 1)) := by
+  rw [alg_hom_commutes_aeval, alg_hom_commutes_aeval]
+  refine multivariate_aeval_difference_valuation _ (by positivity) _ _ (fun i => filtered_module_monotone_in_threshold (linear_substitution_in_weighted_norm_ball_1 i) (by linarith [(Nat.cast_nonneg r : (0:ℝ) ≤ r)]))
+    (fun i => weighted_monomial_in_weighted_norm_ball_r_plus_1 i) (fun i => ?_) h δ hh
+  rw [← map_sub]
+  fin_cases i
+  · rw [show linear_substitution_pair (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r ((fun i => i) ⟨0, by omega⟩) - weighted_monomial_pair _ r ((fun i => i) ⟨0, by omega⟩) =
+      linear_substitution_pair _ r 0 - weighted_monomial_pair _ r 0 from rfl, ← rel_2_maps_to_linear_minus_weighted]
+    exact module_element_at_zero_level _ (hR p r m k 2 hk)
+  · rw [show linear_substitution_pair (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r ((fun i => i) ⟨1, by omega⟩) - weighted_monomial_pair _ r ((fun i => i) ⟨1, by omega⟩) =
+      linear_substitution_pair _ r 1 - weighted_monomial_pair _ r 1 from rfl, ← rel_3_4_maps_to_linear_minus_weighted, map_add]
+    exact module_element_at_zero_level _ (add_mem (hR p r m k 4 hk) (hR p r m k 3 hk))
+
+end bound_composed
+
+section weighted_norm_combining_bound
+variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m : ℕ}
+
+theorem weighted_norm_combining_bound {Q : main_hypotheses_bundle_automorphic_transfer_framework_2 K (ring_dim r m)} (ω : lie_algebra_basis_structure r → ℝ) (hω : ∀ x, 0 ≤ ω x) {A B : ℝ}
+    (h1 : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K (coefficients_small_mod_p {lie_algebra_basis_structure.coefficient_zero_on_inr}) A) (h2 : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K (coefficients_small_mod_p {lie_algebra_basis_structure.index_three}) A)
+    (h3 : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K (coefficients_small_mod_p {lie_algebra_basis_structure.property_z_monotone_in_R}) B) (h4 : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K (coefficients_small_mod_p {lie_algebra_basis_structure.restrict_last_coords}) B)
+    (h5 : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K (coefficients_small_mod_p ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ)) 0) :
+    Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) K ω (ω lie_algebra_basis_structure.coefficient_zero_on_inr * A + ω lie_algebra_basis_structure.index_three * A + ω lie_algebra_basis_structure.property_z_monotone_in_R * B + ω lie_algebra_basis_structure.restrict_last_coords * B) := by
+  classical
+  have hS : 0 ≤ ∑ y, ω y := Finset.sum_nonneg fun y _ => hω y
+  have hle : ∀ x, ω x ≤ ω lie_algebra_basis_structure.coefficient_zero_on_inr * coefficients_small_mod_p {lie_algebra_basis_structure.coefficient_zero_on_inr} x + ω lie_algebra_basis_structure.index_three * coefficients_small_mod_p {lie_algebra_basis_structure.index_three} x + ω lie_algebra_basis_structure.property_z_monotone_in_R * coefficients_small_mod_p {lie_algebra_basis_structure.property_z_monotone_in_R} x +
+      ω lie_algebra_basis_structure.restrict_last_coords * coefficients_small_mod_p {lie_algebra_basis_structure.restrict_last_coords} x + (∑ y, ω y) * coefficients_small_mod_p ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ) x := by
+    intro x
+    have n1 := mul_nonneg (hω lie_algebra_basis_structure.coefficient_zero_on_inr) (witt_filtration_valuation_bound.weight_nonneg_graded_ideal_witt_constructions {lie_algebra_basis_structure.coefficient_zero_on_inr} x)
+    have shift_two := mul_nonneg (hω lie_algebra_basis_structure.index_three) (witt_filtration_valuation_bound.weight_nonneg_graded_ideal_witt_constructions {lie_algebra_basis_structure.index_three} x)
+    have degree_triple := mul_nonneg (hω lie_algebra_basis_structure.property_z_monotone_in_R) (witt_filtration_valuation_bound.weight_nonneg_graded_ideal_witt_constructions {lie_algebra_basis_structure.property_z_monotone_in_R} x)
+    have square_cubic_bound := mul_nonneg (hω lie_algebra_basis_structure.restrict_last_coords) (witt_filtration_valuation_bound.weight_nonneg_graded_ideal_witt_constructions {lie_algebra_basis_structure.restrict_last_coords} x)
+    have triple_product_cubic_bound := mul_nonneg hS (witt_filtration_valuation_bound.weight_nonneg_graded_ideal_witt_constructions ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ) x)
+    by_cases hx : x ∈ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords} : Finset (lie_algebra_basis_structure r))
+    · simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · have : coefficients_small_mod_p {lie_algebra_basis_structure.coefficient_zero_on_inr} (lie_algebra_basis_structure.coefficient_zero_on_inr : lie_algebra_basis_structure r) = 1 := by simp [coefficients_small_mod_p]
+        rw [this] at n1 ⊢; linarith
+      · have : coefficients_small_mod_p {lie_algebra_basis_structure.index_three} (lie_algebra_basis_structure.index_three : lie_algebra_basis_structure r) = 1 := by simp [coefficients_small_mod_p]
+        rw [this] at shift_two ⊢; linarith
+      · have : coefficients_small_mod_p {lie_algebra_basis_structure.property_z_monotone_in_R} (lie_algebra_basis_structure.property_z_monotone_in_R : lie_algebra_basis_structure r) = 1 := by simp [coefficients_small_mod_p]
+        rw [this] at degree_triple ⊢; linarith
+      · have : coefficients_small_mod_p {lie_algebra_basis_structure.restrict_last_coords} (lie_algebra_basis_structure.restrict_last_coords : lie_algebra_basis_structure r) = 1 := by simp [coefficients_small_mod_p]
+        rw [this] at square_cubic_bound ⊢; linarith
+    · have : coefficients_small_mod_p ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ) x = 1 := by
+        show (if x ∈ ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ : Finset (lie_algebra_basis_structure r)) then (1 : ℝ) else 0) = 1
+        exact if_pos (Finset.mem_compl.2 hx)
+      rw [this] at triple_product_cubic_bound ⊢
+      have := Finset.single_le_sum (fun y _ => hω y) (Finset.mem_univ x)
+      linarith
+  refine mem_closed_sublevel_iff.2 fun a ha => ?_
+  have e : degree_2 p (fun x => ω lie_algebra_basis_structure.coefficient_zero_on_inr * coefficients_small_mod_p {lie_algebra_basis_structure.coefficient_zero_on_inr} x + ω lie_algebra_basis_structure.index_three * coefficients_small_mod_p {lie_algebra_basis_structure.index_three} x + ω lie_algebra_basis_structure.property_z_monotone_in_R * coefficients_small_mod_p {lie_algebra_basis_structure.property_z_monotone_in_R} x +
+      ω lie_algebra_basis_structure.restrict_last_coords * coefficients_small_mod_p {lie_algebra_basis_structure.restrict_last_coords} x + (∑ y, ω y) * coefficients_small_mod_p ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ) x) a =
+      ω lie_algebra_basis_structure.coefficient_zero_on_inr * degree_2 p (coefficients_small_mod_p {lie_algebra_basis_structure.coefficient_zero_on_inr}) a + ω lie_algebra_basis_structure.index_three * degree_2 p (coefficients_small_mod_p {lie_algebra_basis_structure.index_three}) a + ω lie_algebra_basis_structure.property_z_monotone_in_R * degree_2 p (coefficients_small_mod_p {lie_algebra_basis_structure.property_z_monotone_in_R}) a +
+      ω lie_algebra_basis_structure.restrict_last_coords * degree_2 p (coefficients_small_mod_p {lie_algebra_basis_structure.restrict_last_coords}) a + (∑ y, ω y) * degree_2 p (coefficients_small_mod_p ({lie_algebra_basis_structure.coefficient_zero_on_inr, lie_algebra_basis_structure.index_three, lie_algebra_basis_structure.property_z_monotone_in_R, lie_algebra_basis_structure.restrict_last_coords}ᶜ)) a := by
+    simp only [valuation_of_sum_expansion, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  have matrix_right_inverse := mul_le_mul_of_nonneg_left (mem_closed_sublevel_iff.1 h1 a ha) (hω lie_algebra_basis_structure.coefficient_zero_on_inr)
+  have matrix_left_inverse := mul_le_mul_of_nonneg_left (mem_closed_sublevel_iff.1 h2 a ha) (hω lie_algebra_basis_structure.index_three)
+  have unit_shift_lemma := mul_le_mul_of_nonneg_left (mem_closed_sublevel_iff.1 h3 a ha) (hω lie_algebra_basis_structure.property_z_monotone_in_R)
+  have pair_four_eq_neg_2 := mul_le_mul_of_nonneg_left (mem_closed_sublevel_iff.1 h4 a ha) (hω lie_algebra_basis_structure.restrict_last_coords)
+  have K_difference_in_span := mul_le_mul_of_nonneg_left (mem_closed_sublevel_iff.1 h5 a ha) hS
+  have := valuation_ring_monotone_in_bound (p := p) hle a
+  rw [e] at this
+  linarith
+
+end weighted_norm_combining_bound
+
+theorem degree_lower_bound_filtered_module_valuation_bounds {r : ℕ} (s l m : ℕ) (hr : 2 ≤ r) :
+    2 * (spectral_decomposition_core m * (l + s)) + 2 * (spectral_decomposition_core m * (l + 2 * s * r)) ≤ helper_expr_b r s l m := by
+  have h1 : l + 2 * s * r ≤ 2 * r * (l + s) := by nlinarith
+  have h2 : spectral_decomposition_core m * (l + 2 * s * r) ≤ spectral_decomposition_core m * (2 * r * (l + s)) := Nat.mul_le_mul_left _ h1
+  have hR : r ≤ r ^ 4 := Nat.le_self_pow (by norm_num) r
+  have h3 : 2 + 4 * r ≤ 36 * r ^ 4 := by omega
+  calc 2 * (spectral_decomposition_core m * (l + s)) + 2 * (spectral_decomposition_core m * (l + 2 * s * r))
+      ≤ 2 * (spectral_decomposition_core m * (l + s)) + 2 * (spectral_decomposition_core m * (2 * r * (l + s))) := by omega
+    _ = (2 + 4 * r) * (spectral_decomposition_core m * (l + s)) := by ring
+    _ ≤ (36 * r ^ 4) * (spectral_decomposition_core m * (l + s)) := Nat.mul_le_mul_right _ h3
+    _ = helper_expr_b r s l m := by unfold helper_expr_b; ring
+
+def weighted_degree_sum_filtered_module_valuation_bounds (r s l m : ℕ) (τ : lie_algebra_basis_structure r → ℝ) : ℝ :=
+  τ lie_algebra_basis_structure.coefficient_zero_on_inr * ((spectral_decomposition_core m * (l + s) : ℕ) : ℝ) + τ lie_algebra_basis_structure.index_three * ((spectral_decomposition_core m * (l + s) : ℕ) : ℝ) +
+    τ lie_algebra_basis_structure.property_z_monotone_in_R * ((spectral_decomposition_core m * (l + 2 * s * r) : ℕ) : ℝ) + τ lie_algebra_basis_structure.restrict_last_coords * ((spectral_decomposition_core m * (l + 2 * s * r) : ℕ) : ℝ)
+
+def good_set_definition (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (τ : lie_algebra_basis_structure r → ℝ) : Set (main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)) :=
+  {Q | Q ∈ (Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) {variable_to_witt p _ r m lie_algebra_basis_structure.min_gap_nnreal ^ (spectral_decomposition_core m * (l - (2 * s + 1)))} ⊔
+      submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k) * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (helper_expr_b r s l m) ∧
+    Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (helper_expr_b r s l m) ∧ Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ τ (weighted_degree_sum_filtered_module_valuation_bounds r s l m τ)}
+
+section section_start_27
+variable {p : ℕ} [Fact p.Prime]
+
+theorem coefficient_membership (r m : ℕ) (j : Fin 2) :
+    valuation_weight_filtration.coeff_in_filter_scaled (graded_ideal_generator p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (m + 1) Finset.univ) ((r + 1 : ℕ) : ℤ) m
+      (pair_of_elements p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m j) := by
+  have hu : ∀ y : lie_algebra_basis_structure r, valuation_weight_filtration.coeff_in_filter_scaled (graded_ideal_generator p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (m + 1) Finset.univ) 1 m
+      (teichm_ller_lift p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) y) := fun y =>
+    (valuation_on_basis_polynomial (n := m + 1) Finset.univ y m).of_equality (by simp)
+  fin_cases j
+  · exact (((hu lie_algebra_basis_structure.property_z_monotone_in_R).pow r).mul (hu lie_algebra_basis_structure.coefficient_zero_on_inr)).of_equality (by push_cast; ring)
+  · exact (((hu lie_algebra_basis_structure.restrict_last_coords).pow r).mul (hu lie_algebra_basis_structure.index_three)).of_equality (by push_cast; ring)
+
+theorem evaluation_in_span_product_module (h_eval_factor : evaluation_factorization_weight_bound_inductive_estimates) (remainder_containment : remainder_submodule_containment) {r s l m k : ℕ} (hr : 2 ≤ r) (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 < p)
+    (hk : helper_expr_b r s l m ≤ k) (τ : lie_algebra_basis_structure r → ℝ) (hτ : ∀ x, 0 ≤ τ x) (δ : ℕ) {x : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (const_fin_fun 2 (m + 1))}
+    (hx : x ∈ span_product_submodule p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) m (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s δ) :
+    ev (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (const_fin_fun 2 (m + 1)) (pair_of_elements p _ r m) x ∈
+      Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (good_set_definition p r s l m k τ) *
+        weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (2 * helper_expr_a r s l m + ((r : ℝ) + 1) * δ) := by
+  have exists_integer_valued_element_sharing_kernel : span_product_submodule p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) m (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s δ ≤
+      (Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (good_set_definition p r s l m k τ) *
+        weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (2 * helper_expr_a r s l m + ((r : ℝ) + 1) * δ)).comap
+        (ev (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (const_fin_fun 2 (m + 1)) (pair_of_elements p _ r m)).toLinearMap := by
+    refine Submodule.span_le.2 ?_
+    rintro _ ⟨P, hP, A, hA, rfl⟩
+    rw [SetLike.mem_coe, Submodule.mem_comap, AlgHom.toLinearMap_apply, map_mul]
+    obtain ⟨triplet_structure, hE, bound_iterated, k_leq_R_bound, card_le_two_pow_T, block_matrix_assembly, le_two_pow_T⟩ := h_eval_factor p r s l m P hr hl hp hP
+    have hK := remainder_containment p r s l m k P triplet_structure hr hl hp hk hP hE
+    have h_sum_bound_12 := weighted_norm_combining_bound (p := p) 1 (fun _ => zero_le_one) bound_iterated k_leq_R_bound card_le_two_pow_T block_matrix_assembly le_two_pow_T
+    have h_log_le_sub_one_2 := degree_lower_bound_filtered_module_valuation_bounds s l m hr
+    have h_bound_61 : triplet_structure ∈ good_set_definition p r s l m k τ := by
+      refine ⟨hK, filtered_module_monotone_in_threshold h_sum_bound_12 ?_, weighted_norm_combining_bound τ hτ bound_iterated k_leq_R_bound card_le_two_pow_T block_matrix_assembly le_two_pow_T⟩
+      simp only [Pi.one_apply, one_mul]
+      have : ((2 * (spectral_decomposition_core m * (l + s)) + 2 * (spectral_decomposition_core m * (l + 2 * s * r)) : ℕ) : ℝ) ≤ (helper_expr_b r s l m : ℝ) := by
+        exact_mod_cast h_log_le_sub_one_2
+      push_cast at this ⊢
+      linarith
+    rw [hE]
+    have hX : ∀ y : lie_algebra_basis_structure r, variable_to_witt p _ r m y ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 1 := fun y => by
+      show conjugate_tau p (ring_dim r m) _ (X y) ∈ _
+      simpa using homogeneous_polynomial_valuation (p := p) (dep := ring_dim r m) (fun _ => Nat.le_add_left 1 m) (isHomogeneous_X (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) y)
+    have hab : variable_to_witt p _ r m lie_algebra_basis_structure.property_z_monotone_in_R * variable_to_witt p _ r m lie_algebra_basis_structure.restrict_last_coords ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 (1 + 1) :=
+      mem_set_mul_add_grade (hX lie_algebra_basis_structure.property_z_monotone_in_R) (hX lie_algebra_basis_structure.restrict_last_coords)
+    have eval_valuation_bound := witt_filtration_valuation_bound.ev_poly_mem (p := p) (dep := ring_dim r m) (K := entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (m := m)
+      (fun _ => le_rfl) (c := r + 1) (z := pair_of_elements p _ r m) (coefficient_membership r m) hA
+    rw [show (variable_to_witt p _ r m lie_algebra_basis_structure.property_z_monotone_in_R * variable_to_witt p _ r m lie_algebra_basis_structure.restrict_last_coords) ^ helper_expr_a r s l m * triplet_structure *
+        ev (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (const_fin_fun 2 (m + 1)) (pair_of_elements p _ r m) A =
+        triplet_structure * ((variable_to_witt p _ r m lie_algebra_basis_structure.property_z_monotone_in_R * variable_to_witt p _ r m lie_algebra_basis_structure.restrict_last_coords) ^ helper_expr_a r s l m *
+          ev (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (const_fin_fun 2 (m + 1)) (pair_of_elements p _ r m) A) by ring]
+    refine Submodule.mul_mem_mul (Submodule.subset_span h_bound_61) (filtered_module_monotone_in_threshold (mem_set_mul_add_grade (mem_set_mul_pow_grade hab _) eval_valuation_bound) ?_)
+    push_cast; linarith
+  exact exists_integer_valued_element_sharing_kernel hx
+
+end section_start_27
+
+section nsmul_2
+variable {p : ℕ} [Fact p.Prime]
+
+theorem alg_hom_maps_product_submodule {K A B : Type} [Field K] [CommRing A] [CommRing B] [Algebra K A] [Algebra K B]
+    (f : A →ₐ[K] B) {M N : Submodule K A} {x : A} (hx : x ∈ M * N) :
+    f x ∈ M.map f.toLinearMap * N.map f.toLinearMap := by
+  rw [← Submodule.map_mul]; exact Submodule.mem_map_of_mem hx
+
+theorem nullspace_membership_step {K : Type} [Field K] {ι κ φ : Type} {n k : ℕ} {rr : triplet_structure p κ (main_hypotheses_bundle_automorphic_transfer_framework_2 K fun _ : ι => n)}
+    {τ : ι → ℝ} {γ : ℕ → ℝ} {U : ℕ → φ → main_hypotheses_bundle_automorphic_transfer_framework_2 K fun _ : ι => n} {j : ℕ} {x : main_hypotheses_bundle_automorphic_transfer_framework_2 K fun _ : ι => n}
+    (h1 : x ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : ι => n) K 1 k) (h2 : x ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : ι => n) K τ (γ j))
+    (h3 : ∀ f, x ∈ (Submodule.span K {U j f} ⊔ evaluation_submodule_bounded_height_framework p K n k rr ⊔ bounded_height_framework.null p K n k rr τ γ U j) *
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : ι => n) K 1 k) :
+    x ∈ bounded_height_framework.null p K n k rr τ γ U (j + 1) := by
+  rw [bounded_height_framework.null]
+  exact Submodule.mem_sup_right (Submodule.mem_inf.2 ⟨Submodule.mem_inf.2 ⟨h1, h2⟩, (Submodule.mem_iInf _).2 h3⟩)
+
+theorem map_of_module_le_target_module (witt_vector_rename : witt_vector_map_rename_properties) (d r m k : ℕ) (i : Fin d) (x : ℝ) :
+    (weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 x).map (alg_hom_extension p _ d r m i).toLinearMap ≤
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 x :=
+  Submodule.map_le_iff_le_comap.2 fun Q hQ => (witt_vector_rename p d r m k i).2.2 1 x Q hQ
+
+theorem linear_map_preserves_span_product (witt_vector_rename : witt_vector_map_rename_properties) (d r m k : ℕ) (i : Fin d) (S : Set (main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)))
+    (a b : ℝ) {x : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)}
+    (hx : x ∈ Submodule.span _ S * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 a ⊔ submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 b) :
+    alg_hom_extension p _ d r m i x ∈ Submodule.span _ ((alg_hom_extension p _ d r m i).toLinearMap '' S) * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 a ⊔
+      submodule_from_polynomials p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) d r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 b := by
+  obtain ⟨u, hu, v, boolean_component_weight, rfl⟩ := Submodule.mem_sup.1 hx
+  rw [map_add]
+  refine add_mem (Submodule.mem_sup_left ?_) (Submodule.mem_sup_right ?_)
+  · have := alg_hom_maps_product_submodule (alg_hom_extension p _ d r m i) hu
+    rw [Submodule.map_span] at this
+    exact submodule_product_monotone_valuation_set_filtration_properties le_rfl (map_of_module_le_target_module witt_vector_rename d r m k i a) this
+  · exact submodule_product_monotone_valuation_set_filtration_properties (witt_vector_rename p d r m k i).1 (map_of_module_le_target_module witt_vector_rename d r m k i b) (alg_hom_maps_product_submodule _ boolean_component_weight)
+
+theorem polynomial_power_membership_under_map (witt_vector_rename : witt_vector_map_rename_properties) (d r m k : ℕ) (i : Fin d) (G : ℕ) (x : ℝ) {Q : main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (ring_dim r m)}
+    (hQ : Q ∈ (Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) {variable_to_witt p _ r m lie_algebra_basis_structure.min_gap_nnreal ^ G} ⊔ submodule_from_polys p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) r m k) *
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 x) :
+    alg_hom_extension p _ d r m i Q ∈ (Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) {conjugate_tau p (constant_ring_dimension_map d r m) _ (X (lie_algebra_basis_structure.min_gap_nnreal, i)) ^ G} ⊔
+      submodule_from_polynomials p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) d r m k) * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 x := by
+  refine submodule_product_monotone_valuation_set_filtration_properties ?_ (map_of_module_le_target_module witt_vector_rename d r m k i x) (alg_hom_maps_product_submodule (alg_hom_extension p _ d r m i) hQ)
+  rw [Submodule.map_sup, Submodule.map_span, Set.image_singleton]
+  refine sup_le_sup (le_of_eq ?_) (witt_vector_rename p d r m k i).1
+  rw [AlgHom.toLinearMap_apply, map_pow, variable_to_witt, (witt_vector_rename p d r m k i).2.1, rename_X]
+
+theorem variable_in_unit_module (d r m : ℕ) (y : lie_algebra_basis_structure r × Fin d) :
+    conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X y) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 1 := by
+  simpa using homogeneous_polynomial_valuation (p := p) (dep := constant_ring_dimension_map d r m) (fun _ => Nat.le_add_left 1 m)
+    (isHomogeneous_X (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) y)
+
+theorem product_of_elements_in_module {d r s l m κ k : ℕ} (τ : lie_algebra_basis_structure r → ℝ)
+    (hk : d * (helper_expr_b r s l m + spectral_decomposition_core m * (l - (2 * s + 1))) ≤ k)
+    (g : Fin d → main_hypotheses_bundle_automorphic_transfer_framework_2 (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (constant_ring_dimension_map d r m))
+    (hg : ∀ i, g i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 (helper_expr_b r s l m) ∧
+      g i ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ (fun x => τ x.1) (weighted_degree_sum_filtered_module_valuation_bounds r s l m τ) ∧
+      g i ∈ (Submodule.span _ {conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X (lie_algebra_basis_structure.min_gap_nnreal, i)) ^ (spectral_decomposition_core m * (l - (2 * s + 1)))} ⊔
+        submodule_from_polynomials p _ d r m k) * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 (helper_expr_b r s l m)) :
+    ∏ i, g i ∈ null_submodule_family p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) d r m k τ (indicator_nnreal_module_map_teichmuller d r s l m κ τ) (degree_sequence d s l m κ) 1 := by
+  classical
+  have hG : (0 : ℝ) ≤ ((spectral_decomposition_core m * (l - (2 * s + 1)) : ℕ) : ℝ) := Nat.cast_nonneg _
+  have hK0 : (0 : ℝ) ≤ (helper_expr_b r s l m : ℝ) := Nat.cast_nonneg _
+  have h_k_le_d : (d : ℝ) * ((helper_expr_b r s l m : ℝ) + ((spectral_decomposition_core m * (l - (2 * s + 1)) : ℕ) : ℝ)) ≤ k := by exact_mod_cast hk
+  have moller_character_formula : (0 : ℝ) ≤ d := Nat.cast_nonneg _
+  have hA : ∀ i : Fin d, Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p)
+      {conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X (lie_algebra_basis_structure.min_gap_nnreal, i)) ^ (spectral_decomposition_core m * (l - (2 * s + 1)))} ≤
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 ((spectral_decomposition_core m * (l - (2 * s + 1)) : ℕ) : ℝ) := fun i =>
+    (Submodule.span_singleton_le_iff_mem _ _).2 (filtered_module_monotone_in_threshold (mem_set_mul_pow_grade (variable_in_unit_module d r m (lie_algebra_basis_structure.min_gap_nnreal, i)) _) (by simp))
+  have hy : ∀ i, g i ∈ Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p)
+      {conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X (lie_algebra_basis_structure.min_gap_nnreal, i)) ^ (spectral_decomposition_core m * (l - (2 * s + 1)))} *
+        weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 (helper_expr_b r s l m) ⊔ submodule_from_polynomials p _ d r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 (helper_expr_b r s l m) := fun i => by
+    rw [← Submodule.sup_mul]; exact (hg i).2.2
+  have hP := (product_valuation_module_bound (submodule_from_polynomials p _ d r m k) _ g (β := ((spectral_decomposition_core m * (l - (2 * s + 1)) : ℕ) : ℝ) + helper_expr_b r s l m)
+    le_rfl (by linarith) (by linarith) hA hy (fun i => (hg i).1) Finset.univ).2
+  simp only [Finset.card_univ, Fintype.card_fin] at hP
+  have hU : ∏ i : Fin d, conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X (lie_algebra_basis_structure.min_gap_nnreal, i)) ^ (spectral_decomposition_core m * (l - (2 * s + 1))) =
+      (∏ i, conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X (index_to_variable r 0, i))) ^ degree_sequence d s l m κ 0 := by
+    rw [Finset.prod_pow]; rfl
+  refine nullspace_membership_step (rr := eval_rel_product p _ d r m) (τ := fun x => τ x.1) (γ := indicator_nnreal_module_map_teichmuller d r s l m κ τ)
+    (U := fun j (_ : Unit) => (∏ i, conjugate_tau p (constant_ring_dimension_map d r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) (X (index_to_variable r j, i))) ^ degree_sequence d s l m κ j)
+    (j := 0) ?_ ?_ fun f => ?_
+  · refine filtered_module_monotone_in_threshold (finset_prod_valuation _ g _ fun i _ => (hg i).1) ?_
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    nlinarith [mul_nonneg moller_character_formula hG]
+  · refine filtered_module_monotone_in_threshold (finset_prod_valuation _ g _ fun i _ => (hg i).2.1) (le_of_eq ?_)
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, indicator_nnreal_module_map_teichmuller, weighted_degree_sum_filtered_module_valuation_bounds]
+    push_cast; ring
+  · obtain ⟨u, hu, v, boolean_component_weight, huv⟩ := Submodule.mem_sup.1 hP
+    rw [← huv]
+    refine add_mem (submodule_product_monotone_valuation_set_filtration_properties ?_ (valuation_set_monotone_valuation_set_filtration_properties (by nlinarith [mul_nonneg moller_character_formula hG])) hu)
+      (submodule_product_monotone_valuation_set_filtration_properties (le_sup_right.trans le_sup_left) (valuation_set_monotone_valuation_set_filtration_properties (by linarith)) boolean_component_weight)
+    rw [Submodule.prod_span_singleton, hU]
+    exact le_sup_left.trans le_sup_left
+
+end nsmul_2
+
+theorem degree_bound_inequality_filtered_module_valuation_bounds {d r : ℕ} (s l m κ δ : ℕ) (hd : 1 ≤ d) (hr : 2 ≤ r) (hδ : δ ≤ κ) :
+    d * (helper_expr_b r s l m + 2 * helper_expr_a r s l m + (r + 1) * δ) ≤ threshold_k d r s l m κ / 2 := by
+  have hR : r ≤ r ^ 4 := Nat.le_self_pow (by norm_num) r
+  have e1 : helper_expr_b r s l m = 36 * (r ^ 4 * (spectral_decomposition_core m * (l + s))) := by unfold helper_expr_b; ring
+  have hg : helper_expr_a r s l m ≤ r ^ 4 * (spectral_decomposition_core m * l) := by
+    unfold helper_expr_a
+    calc spectral_decomposition_core m * ((r - 1) * l - s * r) ≤ spectral_decomposition_core m * (r * l) :=
+          Nat.mul_le_mul_left _ ((Nat.sub_le _ _).trans (Nat.mul_le_mul_right l (Nat.sub_le r 1)))
+      _ = r * (spectral_decomposition_core m * l) := by ring
+      _ ≤ r ^ 4 * (spectral_decomposition_core m * l) := Nat.mul_le_mul_right _ hR
+  have h1 : r ^ 4 * (spectral_decomposition_core m * l) ≤ r ^ 4 * (spectral_decomposition_core m * (l + s + 1)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (by omega))
+  have h2 : r ^ 4 * (spectral_decomposition_core m * (l + s)) ≤ r ^ 4 * (spectral_decomposition_core m * (l + s + 1)) :=
+    Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (by omega))
+  have h_iso : κ + 1 ≤ exists_renaming_subgroup d κ (d + 1) := by
+    unfold exists_renaming_subgroup
+    exact Nat.le_mul_of_pos_left _ (Nat.pow_pos (by omega : 0 < 8 * d))
+  have h3 : (r + 1) * δ ≤ (50 * r ^ 4) * exists_renaming_subgroup d κ (d + 1) :=
+    (Nat.mul_le_mul_left _ (by omega : δ ≤ κ + 1)).trans (Nat.mul_le_mul (by omega) h_iso)
+  have e2 : threshold_k d r s l m κ / 2 = d * (50 * (r ^ 4 * (spectral_decomposition_core m * (l + s + 1))) + 50 * r ^ 4 * exists_renaming_subgroup d κ (d + 1)) := by
+    unfold threshold_k
+    rw [show 100 * d * r ^ 4 * (spectral_decomposition_core m * (l + s + 1) + exists_renaming_subgroup d κ (d + 1)) =
+      2 * (d * (50 * (r ^ 4 * (spectral_decomposition_core m * (l + s + 1))) + 50 * r ^ 4 * exists_renaming_subgroup d κ (d + 1))) by ring]
+    exact Nat.mul_div_cancel_left _ (by norm_num)
+  rw [e2, e1]
+  exact Nat.mul_le_mul_left _ (by omega)
+
+theorem degree_bound_inequality_simplified {d r : ℕ} (s l m κ : ℕ) (hr : 2 ≤ r) :
+    d * (helper_expr_b r s l m + spectral_decomposition_core m * (l - (2 * s + 1))) ≤ threshold_k d r s l m κ := by
+  have hR : 1 ≤ r ^ 4 := Nat.one_le_pow _ _ (by omega)
+  have e1 : helper_expr_b r s l m = 36 * (r ^ 4 * (spectral_decomposition_core m * (l + s))) := by unfold helper_expr_b; ring
+  have h0 : spectral_decomposition_core m * (l - (2 * s + 1)) ≤ r ^ 4 * (spectral_decomposition_core m * (l + s + 1)) :=
+    (Nat.mul_le_mul_left _ (by omega : l - (2 * s + 1) ≤ l + s + 1)).trans (Nat.le_mul_of_pos_left _ hR)
+  have h2 : r ^ 4 * (spectral_decomposition_core m * (l + s)) ≤ r ^ 4 * (spectral_decomposition_core m * (l + s + 1)) :=
+    Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (by omega))
+  have e2 : threshold_k d r s l m κ = d * (100 * (r ^ 4 * (spectral_decomposition_core m * (l + s + 1))) + 100 * (r ^ 4 * exists_renaming_subgroup d κ (d + 1))) := by
+    unfold threshold_k; ring
+  rw [e2, e1]
+  exact Nat.mul_le_mul_left _ (by omega)
+
+end filtered_module_valuation_bounds
+
+open filtered_module_valuation_bounds in
+theorem main_inequality_hypothesis_holds : main_submodule_inclusion := by
+  intro h_param_ineq_2 hR witt_vector_rename h_eval_factor remainder_containment s l m κ d r k hd hr hl hk p _ hp h δ h0 hh hδ h_analytic_at_10 τ hτ
+  obtain ⟨norm_inv_two_real_le_one, -, h_third_result⟩ := h_param_ineq_2 s l m κ d r hd hr
+  have hrp : r ^ 2 < p := by omega
+  have h_log_le_sub_one_2 : helper_expr_b r s l m ≤ k := by omega
+  have from_membership : 1 ≤ k := by omega
+  have htd : h.totalDegree ≤ δ := (hh.totalDegree h0).le
+  have house_one_le_one_house_function_and_theta_polynomials : conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h) ∈
+      Submodule.span _ (good_set_definition p r s l m k τ) * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (2 * helper_expr_a r s l m + ((r : ℝ) + 1) * δ) ⊔
+        submodule_from_polys p _ r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) _ 1 (δ * ((r : ℝ) + 1)) := by
+    have hE := evaluation_in_span_product_module h_eval_factor remainder_containment hr hl hrp h_log_le_sub_one_2 τ hτ δ h_analytic_at_10
+    rw [eval_commutes_with_aeval_filtered_module_valuation_bounds] at hE
+    rw [← sub_add_cancel (conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h)) (conjugate_tau p (ring_dim r m) _ (aeval (weighted_monomial_pair _ r) h))]
+    exact add_mem (Submodule.mem_sup_right (difference_of_aevals_in_ideal_times_norm_ball hR r m k from_membership h δ htd)) (Submodule.mem_sup_left hE)
+  have h_last_component_30 : conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (ring_dim r m) (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) 1 (δ * 1) := by
+    rw [alg_hom_commutes_aeval]; exact mv_poly_eval_mem_filtered zero_le_one _ (fun j => linear_substitution_in_weighted_norm_ball_1 j) h δ htd
+  have hyi : ∀ i, conjugate_tau p (constant_ring_dimension_map d r m) _ (evaluate_two_var_poly _ d r h i) =
+      alg_hom_extension p _ d r m i (conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h)) := fun i => by
+    rw [componentwise_eval_equals_rename_aeval]; exact ((witt_vector_rename p d r m k i).2.1 _).symm
+  have h_le_hi : conjugate_tau p (constant_ring_dimension_map d r m) _ (factored_polynomial (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) d r h κ δ 0) =
+      ∏ i, alg_hom_extension p _ d r m i (conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h)) := by
+    rw [← Finset.prod_congr rfl (fun i _ => hyi i), ← map_prod]
+    congr 1
+    simp [factored_polynomial]
+  rw [h_le_hi]
+  have hg0 : (0 : ℝ) ≤ helper_expr_a r s l m := Nat.cast_nonneg _
+  have hK0 : (0 : ℝ) ≤ helper_expr_b r s l m := Nat.cast_nonneg _
+  have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
+  have h_delta_nonneg_3 : (0 : ℝ) ≤ δ := Nat.cast_nonneg _
+  have moller_character_formula : (0 : ℝ) ≤ d := Nat.cast_nonneg _
+  have h_mul_nonneg_2 := mul_nonneg hr0 h_delta_nonneg_3
+  have coeff_is_algebraic : ∀ i, Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) ((alg_hom_extension p _ d r m i).toLinearMap '' good_set_definition p r s l m k τ) ≤
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_ring_dimension_map d r m) _ 1 (helper_expr_b r s l m) := fun i =>
+    Submodule.span_le.2 (by rintro _ ⟨Q, hQ, rfl⟩; exact (witt_vector_rename p d r m k i).2.2 1 _ Q hQ.2.1)
+  have hP := (product_valuation_module_bound (submodule_from_polynomials p _ d r m k) (fun i => Submodule.span _ ((alg_hom_extension p _ d r m i).toLinearMap '' good_set_definition p r s l m k τ))
+    (fun i => alg_hom_extension p _ d r m i (conjugate_tau p (ring_dim r m) _ (aeval (linear_substitution_pair _ r) h)))
+    (β := (helper_expr_b r s l m : ℝ) + (2 * helper_expr_a r s l m + ((r : ℝ) + 1) * δ)) le_rfl (by nlinarith) (by nlinarith) coeff_is_algebraic
+    (fun i => linear_map_preserves_span_product witt_vector_rename d r m k i _ _ _ house_one_le_one_house_function_and_theta_polynomials) (fun i => (witt_vector_rename p d r m k i).2.2 1 _ _ h_last_component_30) Finset.univ).2
+  simp only [Finset.card_univ, Fintype.card_fin] at hP
+  have hb := (Nat.cast_le (α := ℝ)).2 (degree_bound_inequality_filtered_module_valuation_bounds s l m κ δ hd hr hδ)
+  push_cast at hb
+  have evaluate_at_infty : ∏ i, Submodule.span (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) ((alg_hom_extension p _ d r m i).toLinearMap '' good_set_definition p r s l m k τ) ≤
+      null_submodule_family p (entropy_decomposition_determinant.probabilistic_independence_bounds.positive_valuation_set p) d r m k τ (indicator_nnreal_module_map_teichmuller d r s l m κ τ) (degree_sequence d s l m κ) 1 := by
+    rw [Submodule.prod_span]
+    refine Submodule.span_le.2 fun z hz => ?_
+    rw [Set.mem_finset_prod] at hz
+    obtain ⟨g, hg, rfl⟩ := hz
+    refine product_of_elements_in_module τ ((degree_bound_inequality_simplified s l m κ hr).trans hk) g fun i => ?_
+    obtain ⟨Q, hQ, h_mem_univ⟩ := hg (Finset.mem_univ i)
+    rw [← h_mem_univ]
+    exact ⟨(witt_vector_rename p d r m k i).2.2 1 _ Q hQ.2.1, (witt_vector_rename p d r m k i).2.2 τ _ Q hQ.2.2, polynomial_power_membership_under_map witt_vector_rename d r m k i _ _ hQ.1⟩
+  obtain ⟨u, hu, v, boolean_component_weight, huv⟩ := Submodule.mem_sup.1 hP
+  rw [← huv]
+  refine add_mem (submodule_product_monotone_valuation_set_filtration_properties (evaluate_at_infty.trans le_sup_left) (valuation_set_monotone_valuation_set_filtration_properties ?_) hu) (submodule_product_monotone_valuation_set_filtration_properties le_sup_right (valuation_set_monotone_valuation_set_filtration_properties ?_) boolean_component_weight)
+  · nlinarith [mul_nonneg moller_character_formula hK0]
+  · nlinarith
+
+end bounded_height_framework.A

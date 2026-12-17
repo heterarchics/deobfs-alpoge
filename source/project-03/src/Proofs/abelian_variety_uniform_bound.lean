@@ -1,0 +1,22 @@
+module
+public import Proofs.witt_kahler_derivation
+public import Proofs.valuation_ring_hom_props_5
+public import Proofs.derivation_valuation_transfer_2
+public import Proofs.valuation_subring_existence
+public import Proofs.uniformizer_existence
+public import Proofs.valuation_trdeg_transfer
+public import Proofs.kaehler_differential_valuation_2
+public import Proofs.field_extension_trdeg
+
+@[expose] public section
+
+namespace valuation_height_bounds_3.heights_valuations_kahler
+
+theorem submodule_order_embedding : abelian_variety_data := by
+  intro k K _ _ _ _ D t hK hD A _ s hs
+  exact bounded_height_framework.valuation_transcendence_main.theorem_valuation_transcendence_main
+    (bounded_height_framework.valuation_transcendence_main.kaehler_differential_valuation_implication bounded_height_framework.valuation_transcendence_main.valuation_subring_uniformizer_main bounded_height_framework.valuation_transcendence_main.main_result_66
+      bounded_height_framework.valuation_transcendence_main.kaehler_differential_valuation_characterization_holds bounded_height_framework.valuation_transcendence_main.field_extension_property_implication_valuation_transcendence_main_3)
+    bounded_height_framework.valuation_transcendence_main.finite_set_polynomial_identity_instance k K hK D t hD A s hs
+
+end valuation_height_bounds_3.heights_valuations_kahler

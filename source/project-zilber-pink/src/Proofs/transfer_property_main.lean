@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.algebraic_bounded_conjugates
+import Proofs.integer_point_bounds
+
+set_option autoImplicit false
+
+namespace almost_complex_lattice_automorphic.lie_adjugation_intertwining
+
+theorem transfer_property_S (property_N : matrix_quadratic_form_bounds.F.countable_subfield_galois_property_irreducible_component_dimension_3) (field_special_element_in_closure : almost_complex_lattice_automorphic.F.special_element_in_closure) (combined_symplectic_specialization_result : almost_complex_lattice_automorphic.F.product_ideal_membership_ideal_membership_bounds) (re : self_referential_property) (bs : transfer_structure_congruence.existence_of_special_jets) (S : zeta_measure_structure) : predicate_b_implies_predicate_c S :=
+  main_conclusion_under_hypotheses_lie_adjugation_intertwining S property_N field_special_element_in_closure combined_symplectic_specialization_result (bounded_integer_solutions.linear_form_in_ideal re bs)
+
+end almost_complex_lattice_automorphic.lie_adjugation_intertwining

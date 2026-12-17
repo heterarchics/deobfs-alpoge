@@ -1,0 +1,23 @@
+import Proofs.flat_module_criterion
+import Proofs.flat_growth_bound
+import Proofs.main_existence_instance
+import Proofs.conjunction_bundle_result
+import Proofs.bounded_approximation_positive
+import Proofs.minkowski_lattice_existence
+import Proofs.division_approximation_transfer
+
+namespace bounded_height_framework.Flat
+open bounded_height_framework.algebraic_number_theory_minkowski bounded_height_framework.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms
+
+theorem flat_existence_from_ring_and_frame (ring : divisibility_ideal_closure_properties) (derivative_of_minimal_polynomial : different_ideal_power_divisibility) (frame : bounded_divisor_existence_algebraic_number_theory_minkowski_3) : flatness_condition_prop :=
+  flat_module_result ring derivative_of_minimal_polynomial frame
+    (lattice_reduction_implies_approximation_algebraic_number_theory_minkowski_3 main_instance_or_result gram_schmidt_bound_via_rho_unconditional gram_schmidt_ratio_bound_holds unitriangular_integer_factorization_algebraic_number_theory_minkowski_2) main_existence_statement_instance
+    bounded_height_number_field_structure.extended_scheme_structure_instance bounded_height_number_field_structure.seq_elem
+
+theorem flat_conclusion_with_bounds (bound_with_fin_indices : flatness_condition_prop) (h : flat_structure_flatness_system_polynomials_and_solution_existence) (s : paired_orthogonality.valuation_subring_axioms) :
+    flat_symmetric_bound paired_orthogonality.flat_growth_function (algebraic_number_theory_minkowski.paired_orthogonality.tower_exponent_bound_main_estimates_and_descent 2) ∧ flat_complexity_bound :=
+  have named := paired_orthogonality.flat_structure_symmetric_bound_with_growth h s main_result_approximation_property bounded_approximation_secondary_result division_approximation_from_opaque (B := flat_bound_function 2) (by decide)
+    fun a ha => bound_with_fin_indices 2 a two_pos ha
+  ⟨named, paired_orthogonality.flat_implies_main named⟩
+
+end bounded_height_framework.Flat

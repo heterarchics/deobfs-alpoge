@@ -1,0 +1,34 @@
+import Proofs.ideal_degree_bound
+import Proofs.nullstellensatz_witness
+import Proofs.base_span_condition
+import Proofs.prime_ideal_restriction
+import Proofs.nullstellensatz_implication_3
+import Proofs.effective_nullstellensatz_3
+import Proofs.field_map_primality
+import Proofs.image_prime_field_maps
+import Proofs.prime_ideal_transcendence_2
+import Proofs.effective_nullstellensatz_chain
+import Proofs.chain_implication_transfer
+import Proofs.degree_four_torsion_bound
+import Proofs.spectral_transcendence_chain
+
+namespace ideal_saturation_main_theorems.F
+
+theorem instance_of_effective_nullstellensatz_implication_chain : implication_chain_structure where
+  degree_bound_4 := base_hypotheses_imply_ideal_degree_bound
+  implication_3 := base_hypotheses_to_nullstellensatz_witness
+  split := bivariate_polynomial_substitution
+  prime_ideal_restriction := base_hypotheses_imply_prime_ideal_restriction
+  implication_chain_19 := implication_chain_effective_nullstellensatz_implication_chain_3
+  iterate_lift_bounded := main_implication_12
+  primality_preserved := F_implication
+  connected := auxiliary_data_implies_image_prime
+  transfer := base_hypotheses_imply_transcendence_transfer
+  maximal := implication_chain_effective_nullstellensatz_implication_chain_2
+  natural := f_implies_chain
+
+theorem valuation_subring_transfer_property_effective_nullstellensatz_implication_chain : poly_ring_map_commutes :=
+  main_theorem_effective_nullstellensatz_implication_chain ⟨sum_map_inl_x, D.d_instance_main_implication_chain_4_3.f_is_additive, W.dvr_factorization_pir sum_map_inl_x E.environment_data_instance.closure_under_arithmetic_2, D.d_instance_main_implication_chain_4_2.proper D.d_instance_main_implication_chain_4_3, D.d_instance_main_implication_chain_4_2.summand D.d_instance_main_implication_chain_4_3⟩
+    instance_of_effective_nullstellensatz_implication_chain
+
+end ideal_saturation_main_theorems.F

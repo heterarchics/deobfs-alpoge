@@ -1,0 +1,79 @@
+module
+
+public import Proofs.box_combinatorics
+import Proofs.name_consistent_eval
+import Proofs.nested_coproduct_cases
+import Proofs.surjective_role_dispatch
+
+@[expose] public section
+
+namespace entropy_decomposition_determinant.circuit_complexity_encoding
+open Finset sorting_network_permutation_bounds Classical
+open cone_color_count (bool_vec)
+open W (F)
+open Comp (depends_on_single_coord fin_function_fin_equiv_combinatorics inv_fun_decode encode_decode_roundtrip_combinatorics encode_lt_two_pow encode_injective_combinatorics encode_eq_sum)
+open Fintype (card)
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+noncomputable section
+
+open bounded_approximation_arrays
+
+def decomposition_property_circuit_complexity_encoding_2 (P : approx_params) (k σ₁ nR : ℕ) (perturbation_weight sz : Bool → ℕ) {X index_type_third_coproduct : Type} [Fintype X] [Fintype index_type_third_coproduct] (E : (index_type_third_coproduct → F) → nnreal_weighted_index)
+    (f : (X → F) → nnreal_weighted_index) : Prop :=
+  ∃ (R : Type) (_ : Fintype R) (approximation_step_frobenius_approximation_convergence : R → Option (ℕ × Bool)) (V : (R → F) → (X → F) → nnreal_weighted_index), construction_data_main_estimates_and_descent P k f approximation_step_frobenius_approximation_convergence V ∧
+    card R ≤ nR ∧ ∀ lam_ge_100, ∃ auxiliary_structure_analytic_functions_and_graded_rings : ((R ⊕ X) ⊕ Fin (perturbation_weight lam_ge_100) × index_type_third_coproduct → F) → nnreal_weighted_index, expressible_by_small_circuit_val (sz lam_ge_100) auxiliary_structure_analytic_functions_and_graded_rings ∧ (∀ x, is_sign_type_value (auxiliary_structure_analytic_functions_and_graded_rings x)) ∧
+      ∀ κ, lam_ge_100 = true ∨ good_function_structure_probabilistic_independence_bounds σ₁ approximation_step_frobenius_approximation_convergence κ → ∀ x,
+        V κ x = ∑ w, auxiliary_structure_analytic_functions_and_graded_rings (Sum.elim (Sum.elim κ x) w) * ∏ j, E fun i => w (j, i)
+
+theorem decomposition_existence_circuit_complexity_encoding_2 {P : approx_params} {k σ₁ nR z_j_not_in_T G q₀ u l Λ : ℕ} {idx_2 : Bool → ℕ} {X option_bool_fin_pair_type AuxiliaryDataStructure subexponential_growth : Type} [Fintype X] [Fintype option_bool_fin_pair_type]
+    [Fintype AuxiliaryDataStructure] [Fintype subexponential_growth] (e : X ≃ option_bool_fin_pair_type × bool_vec l) {E : (AuxiliaryDataStructure ⊕ subexponential_growth × bool_vec l → F) → nnreal_weighted_index} {f : (X → F) → nnreal_weighted_index}
+    (h : displacement_control_property P k σ₁ nR z_j_not_in_T G q₀ u idx_2 E fun w => f fun i => w (e i).1 (e i).2)
+    (h1 : ∀ b, 2 * (idx_2 b * (u + card (AuxiliaryDataStructure ⊕ subexponential_growth × bool_vec l)) + card X + 1) ≤ 2 ^ Λ) (h2 : nR < 2 ^ Λ) (h3 : q₀ ≤ 2 ^ Λ) :
+    decomposition_property_circuit_complexity_encoding_2 P k σ₁ nR idx_2 (fun b => 2 * idx_2 b * u * (q₀ + 3 * Λ) ^ 1020 + nR +
+      10 ^ 6 * (idx_2 b * card (AuxiliaryDataStructure ⊕ subexponential_growth × bool_vec l) + card X + 1) * (Λ + l + 1) ^ 3) E f := by
+  obtain ⟨R, option_bool_fin_sum_type, _, _, approximation_step_frobenius_approximation_convergence, V, h_sigma_3, hR, h_threshold_le_t, H⟩ := h
+  have hX : card X = card (option_bool_fin_pair_type × bool_vec l) := Fintype.card_congr e
+  let ε : (X → F) ≃ (option_bool_fin_pair_type → boolean_formula l) := (e.arrowCongr (.refl F)).trans (Equiv.curry ..)
+  refine ⟨R, ‹_›, approximation_step_frobenius_approximation_convergence, fun κ x => V κ (ε x), ?_, hR, fun lam_ge_100 => ?_⟩
+  · simpa [ε] using h_sigma_3.equiv_invariance_of_predicate ε
+  have h1 := h1 lam_ge_100
+  rw [mul_add (idx_2 lam_ge_100)] at h1
+  have h_indicator_sum : card option_bool_fin_pair_type ≤ card X := by
+    rw [hX, Fintype.card_prod]
+    exact Nat.le_mul_of_pos_right _ Fintype.card_pos
+  obtain ⟨supported_by_K_only, h0⟩ := option_injective_embedding_into_functions (A := option_bool_fin_pair_type) (K := Fin Λ) (by rw [Fintype.card_fin]; omega)
+  obtain ⟨option_indexed_sequence, k_nonneg_2⟩ := option_injective_embedding_into_functions (A := option_bool_fin_sum_type) (K := Fin Λ) (by rw [Fintype.card_fin]; omega)
+  obtain ⟨val_le_sup, tg, hF, -, intro_hypothesis⟩ := H lam_ge_100 (Fin (idx_2 lam_ge_100)) (Fin Λ) (Fin Λ) supported_by_K_only option_indexed_sequence (idx_2 lam_ge_100 * u) (q₀ + 3 * Λ) Λ h0 k_nonneg_2
+    (by simp) (by simp) (by simp only [Fintype.card_fin]; omega) (by omega) h3
+  have hΛ := name_consistent_decoding.tree_cardinality_bound (option_bool_fin_pair_type := option_bool_fin_pair_type) (source_index_type := Fin (idx_2 lam_ge_100)) (AuxiliaryDataStructure := AuxiliaryDataStructure) (subexponential_growth := subexponential_growth) (l := l)
+  have h_flat_inequality := name_consistent_decoding.multivariate_eval e h0 k_nonneg_2 hF (hΛ.trans (by rw [Fintype.card_fin]; omega))
+  rw [Fintype.card_fin, ← hX] at h_flat_inequality
+  refine ⟨_, @degree_monotone_circuit_complexity_encoding .valuation_trivial _ _ _ _ h_flat_inequality ?_, fun _ => is_sign_type_value.ite_one_zero _, fun κ hκ x => name_consistent_decoding.expand_via_constraints (intro_hypothesis κ hκ) (ε x)⟩
+  simp only [mul_assoc]
+  omega
+
+theorem main_complexity_bound_circuit_complexity_encoding_2 [Val] {P : approx_params} {k σ₁ nR T weight_bracket_coefficients x : ℕ} {perturbation_weight sz : Bool → ℕ} {X index_type_third_coproduct Q : Type} [Fintype X] [Fintype index_type_third_coproduct]
+    [Fintype Q] {E : (index_type_third_coproduct → F) → nnreal_weighted_index} {f : (X → F) → nnreal_weighted_index} (h : decomposition_property_circuit_complexity_encoding_2 P k σ₁ nR perturbation_weight sz E f) (h0 : E 0 = 1)
+    (hT : 10 ^ 8 ≤ T) (h1 : card Q * 2 ^ T ≤ P.Q) (h2 : 2 * k * P.σ ≤ σ₁ * (weight_bracket_coefficients * 2 ^ T))
+    (h3 : (card Q + weight_bracket_coefficients + 1) * T ^ 5 ≤ x) (h4 : x ≤ 2 ^ T) (h5 : card Q * nR ≤ 2 ^ T) :
+    main_hypothesis_structure_main_estimates_and_descent_3 P.dual_pair_separation P.i₀ P.c ⟨k, 0, 10 ^ 6 * (card Q * (sz false + perturbation_weight false * card index_type_third_coproduct + nR + (k + 1) * T) +
+                                                           weight_bracket_coefficients * (sz true + perturbation_weight true * card index_type_third_coproduct + nR + card X) + (k + 1) * T ^ 2) + 2 * x * T ^ 4, x * T ^ 2,
+                                                           card Q * (nR + perturbation_weight false * card index_type_third_coproduct + 3 * T) + weight_bracket_coefficients * (nR + card X + perturbation_weight true * card index_type_third_coproduct + 3 * T)⟩
+      (product_of_evaluations_circuit_complexity_encoding (T := T) (J := Q) f) (both (product_no_Q_index (J := Q ⊕ Fin weight_bracket_coefficients) (coproduct_type := Fin T ⊕ Fin T) (Kv := Fin nR ⊕ X))
+        (product_of_evaluations_circuit_complexity_encoding (J := Q × Fin (perturbation_weight false) ⊕ Fin weight_bracket_coefficients × Fin (perturbation_weight true)) E)) :=
+  let ⟨_, _, _, _, hV, hR, H⟩ := h
+  main_complexity_theorem_circuit_complexity_encoding_2 hV hR H h0 hT h1 h2 h3 h4 h5
+
+def sign_type_with_integer (d : ℕ) (v : Fin (d + 1) → F) : SignType × ℤ := (1, (fin_function_fin_equiv_combinatorics v : ℤ) - 2 ^ d)
+
+theorem encoding_key_value [V : Val] {dual_pair_separation : Frame} {T i c h D₁ m d k W : ℕ} {J index_type_third_coproduct : Type} [Fintype J] [Fintype index_type_third_coproduct] {E : (index_type_third_coproduct → F) → nnreal_weighted_index}
+    (hE : ∀ x, norm_from_origin D₁ (E x) ≤ 2 ^ m ∧ support_in_range 0 i (E x)) (h0 : 0 < D₁) (h1 : D₁ * m + m < 2 ^ d) (h2 : 2 ^ d ≤ dual_pair_separation.D)
+    (hV : ∀ j ≤ i, V.compatibility_condition_extension_data_boundedness j (sign_type_with_integer d)) (h3 : card index_type_third_coproduct + (i + 1) * (d + 1) + 3 ≤ k) (h4 : 2 * card J ≤ W * 2 ^ (2 * k))
+    (hF : dual_pair_separation.Flat i (i + 1) h) (hc : c + 2 * (card J * k + 1) * 2 ^ T + dual_pair_separation.s ≤ h) :
+    main_hypothesis_structure_main_estimates_and_descent_3 dual_pair_separation i c ⟨1, card J * k, 10 * (card J * k + 1), 0, card J * k + 1⟩ (product_of_evaluations_circuit_complexity_encoding (T := T) (J := J) E)
+      (product_without_bool_split (Q := Fin W) (J := Fin (2 ^ (2 * k))) (coproduct_type := Fin (k - 2)) (Kv := Fin 2)) :=
+  sign_type_construction.pre hE h0 h1 h2 hV h3 h4 hF hc
+
+end
+end entropy_decomposition_determinant.circuit_complexity_encoding

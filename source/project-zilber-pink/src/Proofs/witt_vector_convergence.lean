@@ -1,0 +1,11 @@
+import Proofs.witt_vector_frobenius_4
+
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle
+open bounded_height_framework.algebraic_number_theory_minkowski
+
+def witt_ideal_teichmuller_lift : Prop := forall_prime_ne_two_predicate fun X => witt_vector_word_convergence X
+
+def witt_vector_word_cauchy_property : Prop := forall_prime_ne_two_predicate fun X => witt_vector_word_cauchy X
+
+end bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle

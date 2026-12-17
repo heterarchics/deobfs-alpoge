@@ -1,0 +1,249 @@
+import Proofs.minkowski_aux_polynomials
+
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski
+open MvPolynomial
+
+variable {R : Type} [CommRing R] {r : ℕ}
+
+private def ideal_of_low_degree_polys (R : Type) [CommRing R] (r k : ℕ) : Ideal (MvPolynomial (Fin r) R) where
+  carrier := {p | ∀ μ : Fin r →₀ ℕ, μ.degree < k → p.coeff μ = 0}
+  add_mem' := by
+    intro p q hp hq μ hμ
+    simp [hp μ hμ, hq μ hμ]
+  zero_mem' := by intro μ _; simp
+  smul_mem' := by
+    intro c p hp μ hμ
+    rw [smul_eq_mul, coeff_mul]
+    refine Finset.sum_eq_zero fun x hx => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
+    have h2 : x.1.degree + x.2.degree = μ.degree := by rw [← map_add, hx]
+    rw [hp x.2 (by omega), mul_zero]
+
+private lemma mem_ideal_iff_coeff_zero {k : ℕ} {p : MvPolynomial (Fin r) R} :
+    p ∈ ideal_of_low_degree_polys R r k ↔ ∀ μ : Fin r →₀ ℕ, μ.degree < k → p.coeff μ = 0 := Iff.rfl
+
+private lemma equiv_mod_degree_lt_iff {m : ℕ} {p q : MvPolynomial (Fin r) R} :
+    polynomial_truncation_agreement m p q ↔ p - q ∈ ideal_of_low_degree_polys R r m := by
+  simp only [polynomial_truncation_agreement, mem_ideal_iff_coeff_zero, coeff_sub, sub_eq_zero]
+
+private lemma ideal_monotone_decreasing {k l : ℕ} (exists_compatible_beta : k ≤ l) : ideal_of_low_degree_polys R r l ≤ ideal_of_low_degree_polys R r k :=
+  fun _ hp μ hμ => hp μ (lt_of_lt_of_le hμ exists_compatible_beta)
+
+private lemma all_polys_in_zero_ideal (p : MvPolynomial (Fin r) R) : p ∈ ideal_of_low_degree_polys R r 0 :=
+  fun _ hμ => absurd hμ (Nat.not_lt_zero _)
+
+private lemma ideal_mul_degree_additivity {k l : ℕ} {p q : MvPolynomial (Fin r) R}
+    (hp : p ∈ ideal_of_low_degree_polys R r k) (hq : q ∈ ideal_of_low_degree_polys R r l) : p * q ∈ ideal_of_low_degree_polys R r (k + l) := by
+  intro μ hμ
+  rw [coeff_mul]
+  refine Finset.sum_eq_zero fun x hx => ?_
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
+  have h2 : x.1.degree + x.2.degree = μ.degree := by rw [← map_add, hx]
+  rcases lt_or_ge x.1.degree k with h | h
+  · rw [hp _ h, zero_mul]
+  · rw [hq _ (by omega), mul_zero]
+
+private lemma variable_in_augmentation_ideal_one (i : Fin r) : (X i : MvPolynomial (Fin r) R) ∈ ideal_of_low_degree_polys R r 1 := by
+  intro μ hμ
+  have : μ = 0 := (Finsupp.degree_eq_zero_iff μ).1 (by omega)
+  subst this
+  exact coeff_zero_X i
+
+private lemma ideal_elem_constant_coeff_zero {p : MvPolynomial (Fin r) R} (hp : p ∈ ideal_of_low_degree_polys R r 1) :
+    constantCoeff p = 0 :=
+  hp 0 (by simp)
+
+private lemma power_in_aug_ideal_mul {k : ℕ} {p : MvPolynomial (Fin r) R} (hp : p ∈ ideal_of_low_degree_polys R r k)
+    (n : ℕ) : p ^ n ∈ ideal_of_low_degree_polys R r (n * k) := by
+  induction n with
+  | zero => simpa using all_polys_in_zero_ideal (1 : MvPolynomial (Fin r) R)
+  | succ n ih => rw [pow_succ, Nat.succ_mul]; exact ideal_mul_degree_additivity ih hp
+
+private lemma product_in_aug_ideal_sum {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (s : Finset (Fin r)) (d : Fin r →₀ ℕ) :
+    ∏ j ∈ s, A j ^ d j ∈ ideal_of_low_degree_polys R r (∑ j ∈ s, d j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using all_polys_in_zero_ideal (1 : MvPolynomial (Fin r) R)
+  | insert j s hj ih =>
+    rw [Finset.prod_insert hj, Finset.sum_insert hj]
+    have h := power_in_aug_ideal_mul (hA j) (d j)
+    rw [mul_one] at h
+    exact ideal_mul_degree_additivity h ih
+
+private lemma bind_preserves_aug_ideal {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) {k : ℕ} {p : MvPolynomial (Fin r) R}
+    (hp : p ∈ ideal_of_low_degree_polys R r k) : bind₁ A p ∈ ideal_of_low_degree_polys R r k := by
+  rw [as_sum p, map_sum]
+  refine Ideal.sum_mem _ fun μ hμ => ?_
+  rw [bind₁_monomial]
+  refine Ideal.mul_mem_left _ _ (ideal_monotone_decreasing ?_ (product_in_aug_ideal_sum hA μ.support μ))
+  by_contra h
+  exact (mem_support_iff.1 hμ) (hp μ (by rw [Finsupp.degree_apply]; omega))
+
+private lemma diff_pow_in_aug_ideal_succ {a x : MvPolynomial (Fin r) R}
+    (ha : a ∈ ideal_of_low_degree_polys R r 1) (hx : x ∈ ideal_of_low_degree_polys R r 1) (hax : a - x ∈ ideal_of_low_degree_polys R r 2)
+    (n : ℕ) : a ^ n - x ^ n ∈ ideal_of_low_degree_polys R r (n + 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have e : a ^ (n + 1) - x ^ (n + 1) = (a - x) * a ^ n + x * (a ^ n - x ^ n) := by ring
+    rw [e]
+    refine Ideal.add_mem _ (ideal_monotone_decreasing ?_ (ideal_mul_degree_additivity hax (power_in_aug_ideal_mul ha n)))
+      (ideal_monotone_decreasing ?_ (ideal_mul_degree_additivity hx ih)) <;> omega
+
+private lemma diff_prod_monomials_aug_ideal {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2)
+    (s : Finset (Fin r)) (d : Fin r →₀ ℕ) :
+    ∏ j ∈ s, A j ^ d j - ∏ j ∈ s, X j ^ d j ∈ ideal_of_low_degree_polys R r (∑ j ∈ s, d j + 1) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert j s hj ih =>
+    rw [Finset.prod_insert hj, Finset.prod_insert hj, Finset.sum_insert hj]
+    have e : A j ^ d j * ∏ i ∈ s, A i ^ d i - X j ^ d j * ∏ i ∈ s, X i ^ d i =
+        (A j ^ d j - X j ^ d j) * ∏ i ∈ s, A i ^ d i +
+          X j ^ d j * (∏ i ∈ s, A i ^ d i - ∏ i ∈ s, X i ^ d i) := by ring
+    rw [e]
+    have h1 := diff_pow_in_aug_ideal_succ (hA j) (variable_in_augmentation_ideal_one j) (h_mul_le_10 j) (d j)
+    have h2 := power_in_aug_ideal_mul (variable_in_augmentation_ideal_one (R := R) j) (d j)
+    rw [mul_one] at h2
+    refine Ideal.add_mem _ (ideal_monotone_decreasing ?_ (ideal_mul_degree_additivity h1 (product_in_aug_ideal_sum hA s d)))
+      (ideal_monotone_decreasing ?_ (ideal_mul_degree_additivity h2 ih)) <;> omega
+
+private lemma bind_minus_id_aug_ideal_succ {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) {k : ℕ}
+    {p : MvPolynomial (Fin r) R} (hp : p ∈ ideal_of_low_degree_polys R r k) :
+    bind₁ A p - p ∈ ideal_of_low_degree_polys R r (k + 1) := by
+  rw [as_sum p, map_sum, ← Finset.sum_sub_distrib]
+  refine Ideal.sum_mem _ fun μ hμ => ?_
+  rw [bind₁_monomial, monomial_eq, Finsupp.prod, ← mul_sub]
+  refine Ideal.mul_mem_left _ _ (ideal_monotone_decreasing ?_ (diff_prod_monomials_aug_ideal hA h_mul_le_10 _ μ))
+  by_contra h
+  exact (mem_support_iff.1 hμ) (hp μ (by rw [Finsupp.degree_apply]; omega))
+
+private lemma bind_congruent_mod_ideal {I : Ideal (MvPolynomial (Fin r) R)}
+    {A B : Fin r → MvPolynomial (Fin r) R} (hAB : ∀ i, A i - B i ∈ I)
+    (p : MvPolynomial (Fin r) R) : bind₁ A p - bind₁ B p ∈ I := by
+  induction p using MvPolynomial.induction_on with
+  | C a => simp
+  | add p q hp hq => rw [map_add, map_add, add_sub_add_comm]; exact I.add_mem hp hq
+  | mul_X p i hp =>
+    rw [map_mul, map_mul, bind₁_X_right, bind₁_X_right,
+      show bind₁ A p * A i - bind₁ B p * B i =
+        (bind₁ A p - bind₁ B p) * A i + bind₁ B p * (A i - B i) by ring]
+    exact I.add_mem (I.mul_mem_right _ hp) (I.mul_mem_left _ (hAB i))
+
+private def codimension_irreducible_component_dimension_3 (A : Fin r → MvPolynomial (Fin r) R) : Module.End R (MvPolynomial (Fin r) R) :=
+  1 - (bind₁ A).toLinearMap
+
+private lemma identity_minus_bind_apply (A : Fin r → MvPolynomial (Fin r) R) (p : MvPolynomial (Fin r) R) :
+    codimension_irreducible_component_dimension_3 A p = p - bind₁ A p := rfl
+
+private lemma iterate_identity_minus_bind_aug {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) {k : ℕ}
+    {p : MvPolynomial (Fin r) R} (hp : p ∈ ideal_of_low_degree_polys R r k) (n : ℕ) :
+    (codimension_irreducible_component_dimension_3 A ^ n) p ∈ ideal_of_low_degree_polys R r (k + n) := by
+  induction n with
+  | zero => simpa using hp
+  | succ n ih =>
+    rw [pow_succ', Module.End.mul_apply, identity_minus_bind_apply, ← neg_sub, ← add_assoc]
+    exact neg_mem (bind_minus_id_aug_ideal_succ hA h_mul_le_10 ih)
+
+private def partial_inverse_partial_sum (A : Fin r → MvPolynomial (Fin r) R) (m : ℕ) (i : Fin r) :
+    MvPolynomial (Fin r) R :=
+  (∑ n ∈ Finset.range m, codimension_irreducible_component_dimension_3 A ^ n) (X i)
+
+private lemma partial_inverse_in_aug_one {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) (m : ℕ)
+    (i : Fin r) : partial_inverse_partial_sum A m i ∈ ideal_of_low_degree_polys R r 1 := by
+  rw [partial_inverse_partial_sum, LinearMap.sum_apply]
+  exact Ideal.sum_mem _ fun n _ =>
+    ideal_monotone_decreasing (by omega) (iterate_identity_minus_bind_aug hA h_mul_le_10 (variable_in_augmentation_ideal_one i) n)
+
+private lemma bind_partial_inverse_close_to_id {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) (m : ℕ)
+    (i : Fin r) : bind₁ A (partial_inverse_partial_sum A m i) - X i ∈ ideal_of_low_degree_polys R r m := by
+  have key := mul_neg_geom_sum (codimension_irreducible_component_dimension_3 A) m
+  rw [show (1 : Module.End R (MvPolynomial (Fin r) R)) - codimension_irreducible_component_dimension_3 A = (bind₁ A).toLinearMap from
+    sub_sub_cancel _ _] at key
+  have h := LinearMap.congr_fun key (X i)
+  simp only [Module.End.mul_apply, AlgHom.toLinearMap_apply, LinearMap.sub_apply,
+    Module.End.one_apply] at h
+  rw [partial_inverse_partial_sum, h, sub_sub_cancel_left]
+  simpa using neg_mem (iterate_identity_minus_bind_aug hA h_mul_le_10 (all_polys_in_zero_ideal (X i)) m)
+
+private lemma bind_partial_inverse_composition_close {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) (m : ℕ)
+    (y : MvPolynomial (Fin r) R) : bind₁ A (bind₁ (partial_inverse_partial_sum A m) y) - y ∈ ideal_of_low_degree_polys R r m := by
+  have h := bind_congruent_mod_ideal (A := fun i => bind₁ A (partial_inverse_partial_sum A m i)) (B := X)
+    (bind_partial_inverse_close_to_id hA h_mul_le_10 m) y
+  rwa [bind₁_X_left, AlgHom.id_apply, ← bind₁_bind₁] at h
+
+private lemma bind1_preserves_ideal_membership {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) {m : ℕ}
+    {x : MvPolynomial (Fin r) R} (hx : bind₁ A x ∈ ideal_of_low_degree_polys R r m) : x ∈ ideal_of_low_degree_polys R r m := by
+  suffices ∀ k ≤ m, x ∈ ideal_of_low_degree_polys R r k from this m le_rfl
+  intro k
+  induction k with
+  | zero => exact fun _ => all_polys_in_zero_ideal x
+  | succ k ih =>
+    intro hk
+    have e : x = bind₁ A x - (bind₁ A x - x) := by ring
+    rw [e]
+    exact Ideal.sub_mem _ (ideal_monotone_decreasing hk hx)
+      (bind_minus_id_aug_ideal_succ hA h_mul_le_10 (ih (by omega)))
+
+private lemma bind1_composition_approximates_identity {A : Fin r → MvPolynomial (Fin r) R}
+    (hA : ∀ j, A j ∈ ideal_of_low_degree_polys R r 1) (h_mul_le_10 : ∀ j, A j - X j ∈ ideal_of_low_degree_polys R r 2) (m : ℕ)
+    (y : MvPolynomial (Fin r) R) : bind₁ (partial_inverse_partial_sum A m) (bind₁ A y) - y ∈ ideal_of_low_degree_polys R r m := by
+  refine bind1_preserves_ideal_membership hA h_mul_le_10 ?_
+  rw [map_sub]
+  exact bind_partial_inverse_composition_close hA h_mul_le_10 m (bind₁ A y)
+
+private def shear_map (i₁ : Fin r) (a : Fin r → R) (j : Fin r) : MvPolynomial (Fin r) R :=
+  X j - C (a j) * X i₁
+
+private lemma linear_change_inverse {i₁ : Fin r} {a : Fin r → R} (ha : a i₁ = 0)
+    (η : MvPolynomial (Fin r) R) : bind₁ (shear_map i₁ a) (bind₁ (shear_map i₁ (-a)) η) = η := by
+  rw [bind₁_bind₁]
+  have e : (fun i => bind₁ (shear_map i₁ a) (shear_map i₁ (-a) i)) = X := by
+    funext i
+    simp only [shear_map, map_sub, map_mul, bind₁_X_right, bind₁_C_right, Pi.neg_apply, ha,
+      map_zero, zero_mul, sub_zero, map_neg]
+    ring
+  rw [e, bind₁_X_left, AlgHom.id_apply]
+
+private lemma linear_change_in_first_ideal_power (i₁ : Fin r) (a : Fin r → R) (j : Fin r) :
+    shear_map i₁ a j ∈ ideal_of_low_degree_polys R r 1 :=
+  Ideal.sub_mem _ (variable_in_augmentation_ideal_one j) (Ideal.mul_mem_left _ _ (variable_in_augmentation_ideal_one i₁))
+
+private lemma aeval_equals_bind1_composition (i₁ : Fin r) (a : Fin r → R) (h : Fin r → MvPolynomial (Fin r) R)
+    (η : MvPolynomial (Fin r) R) :
+    aeval (coordinate_shift_substitution i₁ a h) η = bind₁ (shear_map i₁ a) (bind₁ (fun i => X i + h i) η) := by
+  rw [aeval_eq_bind₁, bind₁_bind₁]
+  rfl
+
+theorem factorization_existence_algebraic_number_theory_minkowski_3 : factorization_existence_algebraic_number_theory_minkowski_2 := by
+  intro R _ r m i₁ a h ha hh
+  set F : Fin r → MvPolynomial (Fin r) R := fun i => X i + h i with hF
+  have h2 : ∀ i, h i ∈ ideal_of_low_degree_polys R r 2 := fun i => by simpa using equiv_mod_degree_lt_iff.1 (hh i)
+  have h_bound_114 : ∀ i, F i - X i ∈ ideal_of_low_degree_polys R r 2 := fun i => by simpa [hF] using h2 i
+  have spectrum_map_composition : ∀ i, F i ∈ ideal_of_low_degree_polys R r 1 := fun i =>
+    Ideal.add_mem _ (variable_in_augmentation_ideal_one i) (ideal_monotone_decreasing (by omega) (h2 i))
+  have hΨ := partial_inverse_in_aug_one spectrum_map_composition h_bound_114 m
+  refine ⟨fun i => bind₁ (partial_inverse_partial_sum F m) (shear_map i₁ (-a) i), ⟨fun i => ⟨?_, ?_⟩, fun η => ⟨?_, ?_⟩⟩⟩
+  · exact ideal_elem_constant_coeff_zero (bind_preserves_aug_ideal hΨ (linear_change_in_first_ideal_power i₁ (-a) i))
+  · exact ideal_elem_constant_coeff_zero (bind_preserves_aug_ideal (linear_change_in_first_ideal_power i₁ a) (spectrum_map_composition i))
+  · have e := linear_change_inverse (i₁ := i₁) (a := -a) (by simp [ha]) (bind₁ F η)
+    rw [neg_neg] at e
+    rw [equiv_mod_degree_lt_iff, aeval_equals_bind1_composition, aeval_eq_bind₁, ← bind₁_bind₁, ← hF, e]
+    exact bind1_composition_approximates_identity spectrum_map_composition h_bound_114 m η
+  · have key := bind_preserves_aug_ideal (linear_change_in_first_ideal_power i₁ a)
+      (bind_partial_inverse_composition_close spectrum_map_composition h_bound_114 m (bind₁ (shear_map i₁ (-a)) η))
+    rw [map_sub, linear_change_inverse ha] at key
+    rw [equiv_mod_degree_lt_iff, aeval_equals_bind1_composition, aeval_eq_bind₁, ← bind₁_bind₁, ← hF]
+    exact key
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski

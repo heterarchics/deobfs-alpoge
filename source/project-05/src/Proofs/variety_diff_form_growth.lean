@@ -1,0 +1,24 @@
+module
+public import Proofs.kahler_differential_cover
+public import Proofs.proj_spectrum_properties
+public import Proofs.kahler_differential_main_2
+public import Proofs.away_localization_elimination
+public import Proofs.homog_localization_nontrivial
+public import Proofs.projective_chamber_cover
+public import Proofs.distinguished_localization
+public import Proofs.proj_basic_open_nonempty
+public import Proofs.scheme_function_field_localization
+public import Proofs.two_var_rational_field
+public import Proofs.rational_point_spec_map
+
+@[expose] public section
+
+namespace bounded_height_framework.V.extended_scheme_height_properties
+
+theorem existence_1d_variety_with_form_instance : existence_1d_variety_with_form :=
+  main_implication_chain_conclusion_kahler_differential_scheme_theory proj_bivariate_polynomials_integral main_theorem_kahler_differential_scheme_theory main_morphism_smooth_rel_dim_1
+    all_chambers_nonempty projective_scheme_covered_by_two_chambers distinguished_element_nonzero_main_result
+    main_result_holds_2 main_result_15 kaehler_differential_nonzero_instance
+    residue_field_isomorphic_to_rationals
+
+end bounded_height_framework.V.extended_scheme_height_properties

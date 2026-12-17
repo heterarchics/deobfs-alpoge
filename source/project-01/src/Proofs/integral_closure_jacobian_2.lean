@@ -1,0 +1,20 @@
+module
+public import Proofs.transcendence_cone_poly
+public import Proofs.approximation_cone_lift
+public import Proofs.jacobian_transcendental_specialization
+public import Proofs.polynomial_degree_construction
+public import Proofs.integral_closure_criterion
+public import Proofs.determinant_homogeneity
+public import Proofs.integral_closure_bound_2
+public import Proofs.coeff_bound_algebra
+public import Proofs.discriminant_integrality_dependence
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data
+open cone_transcendental_construction integral_closure_bound
+
+public theorem third_implication_holds : transcendence_cone_existence :=
+  transcendence_cone_existence.main_composition_theorem_transcendence_cone_existence transcendence_cone_existence.unconditional_cone_existence (cone_construction_from_hypotheses action_2
+    (cone_diophantine_approximation_holds integral_closure_bound_main_result public_theorem opaque_public_theorem) cone_target_map inverse)
+    main_result_177 trivial_placeholder_prop_i
+
+end bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data

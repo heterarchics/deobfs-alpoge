@@ -1,0 +1,8 @@
+import Proofs.valuation_galois
+import Proofs.uniform_growth_lower_bound
+
+namespace cohomological_bound_hypotheses
+open almost_complex_lattice_automorphic
+theorem transfer_integral_dependence_bounded_ratio (h : Z.integral_dependence_bounded_ratio) : measurable_bounded_measurable_bounded_integrability.integral_dependence_bounded_ratio := h
+theorem eventual_multiplication_by_coordinates_transfer (h : Z.eventual_multiplication_by_coordinates) : measurable_bounded_measurable_bounded_integrability.eventual_multiplication_by_coordinates := h
+end cohomological_bound_hypotheses

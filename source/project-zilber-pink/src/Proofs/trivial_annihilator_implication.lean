@@ -1,0 +1,6 @@
+import Proofs.polynomial_growth_bounds_3
+import Proofs.uniform_growth_lower_bound
+
+namespace almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.J
+theorem filtration_matroid (h : Z.uniform_growth_bound) : uniform_growth_bound := h
+end almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.J

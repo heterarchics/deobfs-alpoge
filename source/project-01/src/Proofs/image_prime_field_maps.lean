@@ -1,0 +1,7 @@
+import Proofs.homogeneous_ideal_saturation_2
+
+namespace ideal_saturation_main_theorems.F
+
+theorem auxiliary_data_implies_image_prime : base_hypotheses_structure → strong_effective_nullstellensatz_inductive_step → matrix_split_data → witt_vector_valuation_filtration → primality_preserved_under_field_maps → preconnected_nonvanishing_set := ideal_map_homogeneous_saturation.secondary_implication_chain_for_nullstellensatz
+
+end ideal_saturation_main_theorems.F

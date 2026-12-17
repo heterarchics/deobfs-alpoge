@@ -1,0 +1,299 @@
+module
+public import Proofs.weierstrass_isogeny_frame
+public import Proofs.matrix_classification_sign
+public import Proofs.galois_weber_prime_bound
+public import Proofs.frame_determinant
+public import Proofs.steedman_symbol_multiplicative
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.entropy_structure
+
+open diophantine_approximation_height_bounds IsDedekindDomain NumberField Real Module UpperHalfPlane Matrix
+open scoped MatrixGroups Classical
+
+variable {F : Type} [Field F] [NumberField F] {W : WeierstrassCurve F} {p : ℕ} [Fact p.Prime] {L : Type}
+  [Field L] [NumberField L]
+
+private theorem galois_automorphism_lift_2 [IsGalois ℚ L] (a b : F →+* L) :
+    ∃ s : L ≃ₐ[ℚ] L, (s : L →+* L).comp a = b := by
+  let χ : a.toRatAlgHom.fieldRange ≃ₐ[ℚ] b.toRatAlgHom.fieldRange :=
+    (AlgHom.equivFieldRange a.toRatAlgHom).symm.trans (AlgHom.equivFieldRange b.toRatAlgHom)
+  refine ⟨χ.liftNormal L, RingHom.ext fun y => ?_⟩
+  have h := χ.liftNormal_commutes L (AlgHom.equivFieldRange a.toRatAlgHom y)
+  have hχ : χ (AlgHom.equivFieldRange a.toRatAlgHom y) = AlgHom.equivFieldRange b.toRatAlgHom y := by
+    simp [χ]
+  rw [hχ] at h
+  exact h
+
+omit [NumberField F] in
+private theorem determinant_invariant_under_galois (f : Frame W p L) (s : L ≃ₐ[ℚ] L) (a : F →+* L) :
+    (f.J ((s : L →+* L).comp a)).det = (f.J a).det := by
+  have hS := frame_det_nonzero f s a
+  rcases f.sj_comm_or s a with h | h
+  · have h' := congrArg Matrix.det h
+    rw [Matrix.det_mul, Matrix.det_mul] at h'
+    exact mul_left_cancel₀ hS (by linear_combination -h')
+  · have h' := congrArg Matrix.det h
+    rw [Matrix.det_mul, Matrix.det_neg, Matrix.det_mul] at h'
+    norm_num at h'
+    exact mul_left_cancel₀ hS (by linear_combination -h')
+
+private abbrev galois_action_on_embeddings : MulAction (L ≃ₐ[ℚ] L) (F →+* L) where
+  smul s a := (s : L →+* L).comp a
+  one_smul _ := RingHom.ext fun _ => rfl
+  mul_smul _ _ _ := RingHom.ext fun _ => rfl
+
+private def stabilizer_subgroup_of_embedding_pair (a b : F →+* L) : Subgroup (L ≃ₐ[ℚ] L) :=
+  letI := galois_action_on_embeddings (F := F) (L := L)
+  MulAction.stabilizer (L ≃ₐ[ℚ] L) (a, b)
+
+omit [NumberField F] in
+private theorem mem_galois_stab_iff_comp_eq {a b : F →+* L} {s : L ≃ₐ[ℚ] L} :
+    s ∈ stabilizer_subgroup_of_embedding_pair a b ↔ (s : L →+* L).comp a = a ∧ (s : L →+* L).comp b = b := by
+  let _ := galois_action_on_embeddings (F := F) (L := L)
+  exact MulAction.mem_stabilizer_iff.trans Prod.ext_iff
+
+private theorem galois_stab_index_bound (a b : F →+* L) {d : ℕ} (hd : finrank ℚ F ≤ d) :
+    (stabilizer_subgroup_of_embedding_pair a b).index ≤ d ^ 2 := by
+  let _ := galois_action_on_embeddings (F := F) (L := L)
+  have : Finite (F →+* L) := Finite.of_equiv _ (RingHom.equivRatAlgHom F L).symm
+  have hc : Nat.card (F →+* L) ≤ d :=
+    (Nat.card_congr (RingHom.equivRatAlgHom F L)).trans_le ((card_algHom_le_finrank ℚ F L).trans hd)
+  change (MulAction.stabilizer (L ≃ₐ[ℚ] L) (a, b)).index ≤ d ^ 2
+  rw [MulAction.index_stabilizer]
+  calc (MulAction.orbit (L ≃ₐ[ℚ] L) (a, b)).ncard ≤ Nat.card ((F →+* L) × (F →+* L)) :=
+        Set.ncard_le_card _
+    _ = Nat.card (F →+* L) * Nat.card (F →+* L) := Nat.card_prod _ _
+    _ ≤ d * d := Nat.mul_le_mul hc hc
+    _ = d ^ 2 := (sq d).symm
+
+private theorem galois_fixed_field_degree_eq_index [IsGalois ℚ L] (H : Subgroup (L ≃ₐ[ℚ] L)) :
+    finrank ℚ (IntermediateField.fixedField H) = H.index := by
+  have h2 := Module.finrank_mul_finrank ℚ (IntermediateField.fixedField H) L
+  have hpos : 0 < Nat.card H := Nat.card_pos
+  rw [IntermediateField.finrank_fixedField_eq_card H, ← IsGalois.card_aut_eq_finrank ℚ L,
+    ← H.card_mul_index] at h2
+  exact Nat.eq_of_mul_eq_mul_right hpos (h2.trans (mul_comm _ _))
+
+private theorem no_anticommuting_pair_mod_p (hp : p ≠ 2) {A J : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (hA : A.det ≠ 0) (left_kernel_of_one_minus_eps : J.det ≠ 0) (h₁ : A * J = J * A) (h₂ : A * J = -(J * A)) : False := by
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    intro h
+    have h' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+    rw [ZMod.natCast_eq_zero_iff] at h'
+    exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp h')
+  have h0 : (2 : ZMod p) • (J * A) = 0 := by
+    rw [two_smul]
+    nth_rewrite 1 [← h₁]
+    rw [h₂, neg_add_cancel]
+  have comap_eq_p : J * A = 0 := (smul_eq_zero.mp h0).resolve_left h2
+  have h' := congrArg Matrix.det comap_eq_p
+  rw [Matrix.det_mul, Matrix.det_zero] at h'
+  exact mul_ne_zero left_kernel_of_one_minus_eps hA h'
+
+private theorem conjugated_commutation_transfer {T Y g J : Matrix (Fin 2) (Fin 2) (ZMod p)} {k : ZMod p}
+    (hT : T.det ≠ 0) (hY : Y.det ≠ 0) (h : T * Y = k • (Y * g))
+    (hn : T * J = J * T ∨ T * J = -(J * T)) :
+    g * (Y⁻¹ * J * Y) = Y⁻¹ * J * Y * g ∨ g * (Y⁻¹ * J * Y) = -(Y⁻¹ * J * Y * g) := by
+  have h_det_is_unit : IsUnit Y.det := isUnit_iff_ne_zero.mpr hY
+  have h_diag_nonneg : Y⁻¹ * Y = 1 := Matrix.nonsing_inv_mul Y h_det_is_unit
+  have h_mul_inv_eq_one : Y * Y⁻¹ = 1 := Matrix.mul_nonsing_inv Y h_det_is_unit
+  have hk : k ≠ 0 := by
+    rintro rfl
+    rw [zero_smul] at h
+    have h' := congrArg Matrix.det h
+    rw [Matrix.det_mul, Matrix.det_zero] at h'
+    exact mul_ne_zero hT hY h'
+  have hg : g = k⁻¹ • (Y⁻¹ * T * Y) := by
+    rw [Matrix.mul_assoc, h, Matrix.mul_smul, ← Matrix.mul_assoc, h_diag_nonneg, Matrix.one_mul, smul_smul,
+      inv_mul_cancel₀ hk, one_smul]
+  have hc : ∀ X Z : Matrix (Fin 2) (Fin 2) (ZMod p), Y⁻¹ * X * Y * (Y⁻¹ * Z * Y) = Y⁻¹ * (X * Z) * Y := by
+    intro X Z
+    rw [show Y⁻¹ * X * Y * (Y⁻¹ * Z * Y) = Y⁻¹ * X * (Y * Y⁻¹) * Z * Y by simp only [Matrix.mul_assoc],
+      h_mul_inv_eq_one, Matrix.mul_one]
+    simp only [Matrix.mul_assoc]
+  rw [hg, Matrix.smul_mul, Matrix.mul_smul, hc, hc]
+  rcases hn with hn | hn
+  · left
+    rw [hn]
+  · right
+    rw [hn, Matrix.mul_neg, Matrix.neg_mul, smul_neg]
+
+private theorem projective_rep_index_two_subgroup (hp : p ≠ 2) {Γ : Type} [Group Γ]
+    (g : Γ → Matrix (Fin 2) (Fin 2) (ZMod p)) (J : Matrix (Fin 2) (Fin 2) (ZMod p)) (left_kernel_of_one_minus_eps : J.det ≠ 0)
+    (hg : ∀ s, (g s).det ≠ 0)
+    (hmul : ∀ s t, ∃ ε : ZMod p, (ε = 1 ∨ ε = -1) ∧ g (s * t) = ε • (g s * g t))
+    (hn : ∀ s, g s * J = J * g s ∨ g s * J = -(J * g s)) :
+    ∃ K : Subgroup Γ, K.index ≤ 2 ∧ ∀ s ∈ K, g s * J = J * g s := by
+  have intro_hypothesis_7 : ∀ A C : Matrix (Fin 2) (Fin 2) (ZMod p), A * J = J * A → C * J = J * C →
+      A * C * J = J * (A * C) := by
+    intro A C hA hC
+    rw [Matrix.mul_assoc, hC, ← Matrix.mul_assoc, hA, Matrix.mul_assoc]
+  have hNN : ∀ A C : Matrix (Fin 2) (Fin 2) (ZMod p), A * J = -(J * A) → C * J = -(J * C) →
+      A * C * J = J * (A * C) := by
+    intro A C hA hC
+    rw [Matrix.mul_assoc, hC, Matrix.mul_neg, ← Matrix.mul_assoc, hA, Matrix.neg_mul, neg_neg,
+      Matrix.mul_assoc]
+  have h_c0_le_n : ∀ A C : Matrix (Fin 2) (Fin 2) (ZMod p), A * J = J * A → C * J = -(J * C) →
+      A * C * J = -(J * (A * C)) := by
+    intro A C hA hC
+    rw [Matrix.mul_assoc, hC, Matrix.mul_neg, ← Matrix.mul_assoc, hA, Matrix.mul_assoc]
+  have h_n_ne_zero_2 : ∀ A C : Matrix (Fin 2) (Fin 2) (ZMod p), A * J = -(J * A) → C * J = J * C →
+      A * C * J = -(J * (A * C)) := by
+    intro A C hA hC
+    rw [Matrix.mul_assoc, hC, ← Matrix.mul_assoc, hA, Matrix.neg_mul, Matrix.mul_assoc]
+  have hsC : ∀ (ε : ZMod p) (A : Matrix (Fin 2) (Fin 2) (ZMod p)), A * J = J * A →
+      ε • A * J = J * (ε • A) := by
+    intro ε A hA
+    rw [Matrix.smul_mul, Matrix.mul_smul, hA]
+  have hsN : ∀ (ε : ZMod p) (A : Matrix (Fin 2) (Fin 2) (ZMod p)), A * J = -(J * A) →
+      ε • A * J = -(J * (ε • A)) := by
+    intro ε A hA
+    rw [Matrix.smul_mul, Matrix.mul_smul, hA, smul_neg]
+  have hex : ∀ s, g s * J = J * g s → g s * J = -(J * g s) → False := fun s h₁ h₂ =>
+    no_anticommuting_pair_mod_p hp (hg s) left_kernel_of_one_minus_eps h₁ h₂
+  have poly_eval_mul_c : ∀ s t, (g s * J = J * g s ↔ g t * J = J * g t) → g (s * t) * J = J * g (s * t) := by
+    intro s t hst
+    obtain ⟨ε, -, h⟩ := hmul s t
+    rw [h]
+    rcases hn s with hs | hs
+    · exact hsC ε _ (intro_hypothesis_7 _ _ hs (hst.mp hs))
+    · rcases hn t with ht | ht
+      · exact (hex s (hst.mpr ht) hs).elim
+      · exact hsC ε _ (hNN _ _ hs ht)
+  have h_sub_bound : ∀ s t, g s * J = J * g s → g t * J = -(J * g t) →
+      g (s * t) * J = -(J * g (s * t)) := by
+    intro s t hs ht
+    obtain ⟨ε, -, h⟩ := hmul s t
+    rw [h]
+    exact hsN ε _ (h_c0_le_n _ _ hs ht)
+  have h_anticommute : ∀ s t, g s * J = -(J * g s) → g t * J = J * g t →
+      g (s * t) * J = -(J * g (s * t)) := by
+    intro s t hs ht
+    obtain ⟨ε, -, h⟩ := hmul s t
+    rw [h]
+    exact hsN ε _ (h_n_ne_zero_2 _ _ hs ht)
+  have h1 : g 1 * J = J * g 1 := by
+    have h := poly_eval_mul_c 1 1 Iff.rfl
+    rwa [one_mul] at h
+  have hinv : ∀ s, g s⁻¹ * J = J * g s⁻¹ ↔ g s * J = J * g s := by
+    intro s
+    constructor
+    · intro h
+      rcases hn s with hs | hs
+      · exact hs
+      · have h' := h_sub_bound s⁻¹ s h hs
+        rw [inv_mul_cancel] at h'
+        exact (hex 1 h1 h').elim
+    · intro h
+      rcases hn s⁻¹ with hs | hs
+      · exact hs
+      · have h' := h_anticommute s⁻¹ s hs h
+        rw [inv_mul_cancel] at h'
+        exact (hex 1 h1 h').elim
+  let K : Subgroup Γ :=
+    { carrier := {s | g s * J = J * g s}
+      mul_mem' := fun {s t} hs ht => poly_eval_mul_c s t (iff_of_true hs ht)
+      one_mem' := h1
+      inv_mem' := fun {s} hs => (hinv s).mpr hs }
+  refine ⟨K, ?_, fun s hs => hs⟩
+  by_cases cubic_diophantine_bound_for_helper_fn : ∀ s, g s * J = J * g s
+  · rw [show K = ⊤ from eq_top_iff.mpr fun s _ => cubic_diophantine_bound_for_helper_fn s, Subgroup.index_top]
+    norm_num
+  push Not at cubic_diophantine_bound_for_helper_fn
+  obtain ⟨x, hx⟩ := cubic_diophantine_bound_for_helper_fn
+  have hsurj : Function.Surjective fun c : Bool => cond c (x : Γ ⧸ K) ((1 : Γ) : Γ ⧸ K) := by
+    intro q
+    obtain ⟨y, rfl⟩ := QuotientGroup.mk_surjective q
+    by_cases hy : g y * J = J * g y
+    · refine ⟨false, QuotientGroup.eq.mpr ?_⟩
+      show g (1⁻¹ * y) * J = J * g (1⁻¹ * y)
+      rw [inv_one, one_mul]
+      exact hy
+    · refine ⟨true, QuotientGroup.eq.mpr ?_⟩
+      exact poly_eval_mul_c _ _ (iff_of_false (fun h => hx ((hinv x).mp h)) hy)
+  rw [Subgroup.index_eq_card]
+  calc Nat.card (Γ ⧸ K) ≤ Nat.card Bool := Nat.card_le_card_of_surjective _ hsurj
+    _ = 2 := by simp
+
+private theorem j_invariant_commutation_mod_p {B : ℕ → ℕ} (hB : add_order_bound_j_invariant_torsion B) (f : Frame W p L)
+    (hΔ : W.Δ ≠ 0) (hj : j_invariant_variant W ≠ 0) (hj' : j_invariant_variant W ≠ 1728) (preservation : cm_by_integer_multiplication W) {d : ℕ}
+    (hd : finrank ℚ F ≤ d) (hp : 1000 ≤ p) (h_not_in_ball : 1000 * B (60 * d ^ 2) < p) (a b : F →+* L)
+    {Y : Matrix (Fin 2) (Fin 2) (ZMod p)} (hY : Y.det ≠ 0)
+    (hrel : ∀ s ∈ stabilizer_subgroup_of_embedding_pair a b, ∃ k : ZMod p, f.S s b * Y = k • (Y * f.S s a)) :
+    Y * f.J a = f.J b * Y ∨ Y * f.J a = -(f.J b * Y) := by
+  have := f.exists_galois_extension_containing_all_shift_preimages
+  have hp2 : p ≠ 2 := by omega
+  have h_det_is_unit : IsUnit Y := (Matrix.isUnit_iff_isUnit_det Y).mpr (isUnit_iff_ne_zero.mpr hY)
+  have h_diag_nonneg : Y * Y⁻¹ = 1 := Matrix.mul_nonsing_inv Y (isUnit_iff_ne_zero.mpr hY)
+  have h_det_bound_3 : (f.J b).det = (f.J a).det := by
+    obtain ⟨s₀, rfl⟩ := galois_automorphism_lift_2 a b
+    exact determinant_invariant_under_galois f s₀ a
+  have left_kernel_of_one_minus_eps : ∀ c, (f.J c).det ≠ 0 := fun c => by simpa using (f.conjunction_of_three_properties_weierstrass_torsion_effective_bo c).2 0
+  have h_det_conj_eq : (Y⁻¹ * f.J b * Y).det = (f.J a).det := by rw [Matrix.det_conj' h_det_is_unit, h_det_bound_3]
+  have trace_zero_nonsingular : trace_zero_nonsingular_det (Y⁻¹ * f.J b * Y) := by
+    refine ⟨?_, fun x => ?_⟩
+    · rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, h_diag_nonneg, Matrix.one_mul]
+      exact (f.conjunction_of_three_properties_weierstrass_torsion_effective_bo b).1
+    · rw [Matrix.det_conj' h_det_is_unit]
+      exact (f.conjunction_of_three_properties_weierstrass_torsion_effective_bo b).2 x
+  have hG : ∀ s : stabilizer_subgroup_of_embedding_pair a b, (s : L →+* L).comp a = a ∧ (s : L →+* L).comp b = b :=
+    fun s => mem_galois_stab_iff_comp_eq.mp s.2
+  have hmul : ∀ s t : stabilizer_subgroup_of_embedding_pair a b, ∃ ε : ZMod p, (ε = 1 ∨ ε = -1) ∧
+      f.S ↑(s * t) a = ε • (f.S s a * f.S t a) := by
+    intro s t
+    obtain ⟨ε, hε, h⟩ := steedman_sgn_character_multiplicativity f hj hj' hp s t a
+    rw [(hG t).1] at h
+    exact ⟨ε, hε, h⟩
+  obtain ⟨K₁, hK₁, h_projective⟩ := projective_rep_index_two_subgroup hp2 (fun s : stabilizer_subgroup_of_embedding_pair a b => f.S s a)
+    (f.J a) (left_kernel_of_one_minus_eps a) (fun s => frame_det_nonzero f s a) hmul fun s => by
+      have h := f.sj_comm_or s a
+      rwa [(hG s).1] at h
+  obtain ⟨K₂, hK₂, proj_rep_result⟩ := projective_rep_index_two_subgroup hp2 (fun s : stabilizer_subgroup_of_embedding_pair a b => f.S s a)
+    (Y⁻¹ * f.J b * Y) (h_det_conj_eq ▸ left_kernel_of_one_minus_eps a) (fun s => frame_det_nonzero f s a) hmul fun s => by
+      obtain ⟨k, hk⟩ := hrel s s.2
+      have h := f.sj_comm_or s b
+      rw [(hG s).2] at h
+      exact conjugated_commutation_transfer (frame_det_nonzero f s b) hY hk h
+  have h_inv_hermitian : ((K₁ ⊓ K₂).map (stabilizer_subgroup_of_embedding_pair a b).subtype).index ≤ 4 * d ^ 2 := by
+    rw [Subgroup.index_map_subtype]
+    calc (K₁ ⊓ K₂).index * (stabilizer_subgroup_of_embedding_pair a b).index ≤ (2 * 2) * d ^ 2 :=
+          Nat.mul_le_mul (Subgroup.index_inf_le.trans (Nat.mul_le_mul hK₁ hK₂))
+            (galois_stab_index_bound a b hd)
+      _ = 4 * d ^ 2 := by norm_num
+  have total_coeff_degree : finrank ℚ (IntermediateField.fixedField ((K₁ ⊓ K₂).map (stabilizer_subgroup_of_embedding_pair a b).subtype)) ≤
+      60 * d ^ 2 := by
+    rw [galois_fixed_field_degree_eq_index]
+    omega
+  by_cases eval2_homogeneous_scaling_compatible_embedding_lifting : ∀ s ∈ (K₁ ⊓ K₂).map (stabilizer_subgroup_of_embedding_pair a b).subtype, is_scalar_matrix (f.S s a)
+  · exfalso
+    have h := prime_lower_bound_from_fixed_field hB f hΔ hj hj' preservation hp a _
+      (fun s hs => ⟨(mem_galois_stab_iff_comp_eq.mp (Subgroup.map_subtype_le _ hs)).1, eval2_homogeneous_scaling_compatible_embedding_lifting s hs⟩) total_coeff_degree
+    omega
+  push Not at eval2_homogeneous_scaling_compatible_embedding_lifting
+  obtain ⟨_, hs, hns⟩ := eval2_homogeneous_scaling_compatible_embedding_lifting
+  obtain ⟨t, ⟨ht₁, ht₂⟩, rfl⟩ := Subgroup.mem_map.mp hs
+  rcases matrix_classification_up_to_sign hp2 (f.conjunction_of_three_properties_weierstrass_torsion_effective_bo a) trace_zero_nonsingular h_det_conj_eq (h_projective t ht₁) (proj_rep_result t ht₂)
+    hns with h | h
+  · left
+    rw [← h, ← Matrix.mul_assoc, ← Matrix.mul_assoc, h_diag_nonneg, Matrix.one_mul]
+  · right
+    rw [← neg_neg (f.J a), ← h, Matrix.mul_neg, ← Matrix.mul_assoc, ← Matrix.mul_assoc, h_diag_nonneg,
+      Matrix.one_mul]
+
+theorem integral_j_invariant_commutation {B : ℕ → ℕ} (hB : add_order_bound_j_invariant_torsion B) (f : Frame W p L) (hΔ : W.Δ ≠ 0)
+    (hj : j_invariant_variant W ≠ 0) (hj' : j_invariant_variant W ≠ 1728) (preservation : cm_by_integer_multiplication W) {d : ℕ} (hd : finrank ℚ F ≤ d)
+    (hp : 1000 ≤ p) (h_not_in_ball : 1000 * B (60 * d ^ 2) < p) (a b : F →+* L) {X₀ : Matrix (Fin 2) (Fin 2) ℤ}
+    (h_x_nonneg : perm_preserves_agreement_sets X₀ (f.τ a) (f.τ b)) (hgen : ∀ X, perm_preserves_agreement_sets X (f.τ a) (f.τ b) → ∃ k : ℤ, X = k • X₀)
+    (hY : (X₀.map ((↑) : ℤ → ZMod p)).det ≠ 0) :
+    X₀.map ((↑) : ℤ → ZMod p) * f.J a = f.J b * X₀.map ((↑) : ℤ → ZMod p) ∨ X₀.map ((↑) : ℤ → ZMod p) * f.J a = -(f.J b * X₀.map ((↑) : ℤ → ZMod p)) := by
+  refine j_invariant_commutation_mod_p hB f hΔ hj hj' preservation hd hp h_not_in_ball a b hY fun s hs => ?_
+  obtain ⟨hsa, quadratic_form_bound_by_rank⟩ := mem_galois_stab_iff_comp_eq.mp hs
+  have hX' : perm_preserves_agreement_sets X₀ (f.τ ((s : L →+* L).comp a)) (f.τ ((s : L →+* L).comp b)) := by
+    rw [hsa, quadratic_form_bound_by_rank]
+    exact h_x_nonneg
+  obtain ⟨k, hk⟩ := frame_matrix_scalar_relation f hΔ hj hj' hp s a b h_x_nonneg (by rw [hsa, quadratic_form_bound_by_rank]; exact hgen)
+  exact ⟨k, hk⟩
+
+end valuation_height_bounds_4.entropy_structure

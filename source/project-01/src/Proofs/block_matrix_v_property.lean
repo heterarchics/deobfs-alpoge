@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.adic_valuation_bounds
+import Proofs.adic_approximation_error_bounds
+import Proofs.torsion_absval_bounds
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.V
+
+theorem V_property_instance : elliptic_torsion_conjecture.V.height_bound_inequality_elliptic_main_results := elliptic_torsion_conjecture.V.torsion_absolute_value_bounds.main_theorem_under_hypotheses_torsion_absolute_value_bounds elliptic_torsion_conjecture.C.main_result_38 elliptic_torsion_conjecture.C.trivial_implication_torsion_valuation_bounds
+
+end elliptic_torsion_conjecture.V

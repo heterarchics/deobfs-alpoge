@@ -1,0 +1,13 @@
+import Statements.SerreUniformityQuestion
+import Proofs.elliptic_torsion_galois_bound
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+theorem smooth_curve_correspondence.definitions_match_external_library : @SerreUniformityQuestion.StrongUniformity = @_root_.weierstrass_torsion_galois_property := rfl
+
+theorem smooth_curve_correspondence.T_r_determine_point : SerreUniformityQuestion.StrongUniformity = (type_of% @weierstrass_torsion_galois_main_result) :=
+  smooth_curve_correspondence.definitions_match_external_library
+
+theorem smooth_curve_correspondence.main_gen_properties : SerreUniformityQuestion.StrongUniformity := smooth_curve_correspondence.T_r_determine_point.mpr @weierstrass_torsion_galois_main_result

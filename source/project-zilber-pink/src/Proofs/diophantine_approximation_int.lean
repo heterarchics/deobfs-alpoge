@@ -1,0 +1,312 @@
+import Proofs.integer_matrix_adjugate
+import Proofs.growth_bound_predicates_2
+import Proofs.orthogonality_approximation
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option synthInstance.maxHeartbeats 80000
+set_option linter.all false
+variable [fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.Sc]
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation
+open Matrix
+set_option maxHeartbeats 1600000 in
+theorem diophantine_approximation_integer_constraints : diophantine_approximation_with_integer_constraints := by
+  intro ι _
+  classical
+  set n := Fintype.card ι with hn
+  set h_n_def_2 : ℕ := n.factorial * (16 * n + 1) ^ n with h_adjugate_bound_2
+  set K₁ : ℕ := n * (n * (4 * h_n_def_2)) + 1 with hK₁
+  refine ⟨n + 1, fun C => ?_⟩
+  have h_eq_10 : fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.shift_le_x ((fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.theta_function_properties_trace_identities_and_valuation_bounds n).tower_le_prod (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.theta_function_properties_trace_identities_and_valuation_bounds C)) (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.theta_function_properties_trace_identities_and_valuation_bounds fun s : Fin (n + 1) => K₁ * ((C + 5) * K₁) ^ (s : ℕ)) (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.tower_10_pow_100 8) := by
+    have e1 : K₁ = (n * (n * (4 * (n.factorial * (16 * n + 1) ^ n))) + 1) := by simp only [hK₁, h_adjugate_bound_2]
+    have k_leq_R_bound : fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.shift_le_x ((fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.theta_function_properties_trace_identities_and_valuation_bounds n).tower_le_prod (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.theta_function_properties_trace_identities_and_valuation_bounds C)) (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.theta_function_properties_trace_identities_and_valuation_bounds ((n * (n * (4 * (n.factorial * (16 * n + 1) ^ n))) + 1) * ((C + 5) * (n * (n * (4 * (n.factorial * (16 * n + 1) ^ n))) + 1)) ^ n)) (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.tower_10_pow_100 8) := inferInstance
+    refine ⟨fun R hR z => ?_⟩
+    have h1 : _ ≤ fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.integral_matrix (fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.tower_10_pow_100 8) R := k_leq_R_bound.le R hR
+    refine le_trans ?_ h1
+    show K₁ * ((C + 5) * K₁) ^ (z : ℕ) ≤ _
+    rw [e1]
+    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (Nat.mul_pos (by omega) (Nat.succ_pos _)) (Nat.le_of_lt_succ z.2))
+  refine ⟨fun s => K₁ * ((C + 5) * K₁) ^ (s : ℕ), fun τ l hτ => ?_⟩
+  set θ : ℕ := (C + 5) * K₁ with hθ
+  have hK1 : 1 ≤ K₁ := by omega
+  have h_theta_le_bound : 1 ≤ θ := by rw [hθ]; nlinarith
+  set int_to_rat_coe : (ι → ℤ) → (ι → ℚ) := fun m i => (m i : ℚ) with cq_ne_zero
+  set theta_function_properties_trace_identities_and_valuation_bounds : ℕ → Set (ι → ℤ) := fun j =>
+    {m | ∑ i, |m i| ≤ 4 ∧ |∑ i, (m i : ℝ) * l i| ≤ (θ : ℝ) ^ j * τ} with local_smoothness
+  set W : ℕ → Submodule ℚ (ι → ℚ) := fun j => Submodule.span ℚ (int_to_rat_coe '' theta_function_properties_trace_identities_and_valuation_bounds j) with hW
+  have hmono : Monotone W := by
+    intro j j' hjj'
+    apply Submodule.span_mono
+    apply Set.image_mono
+    intro m hm
+    refine ⟨hm.1, hm.2.trans ?_⟩
+    have : (θ : ℝ) ^ j ≤ (θ : ℝ) ^ j' := pow_le_pow_right₀ (by exact_mod_cast h_theta_le_bound) hjj'
+    nlinarith
+  obtain ⟨s, hs, hWs⟩ := monotone_submodule_chain_stabilizes W hmono n (by simp [hn])
+  have hfin : (theta_function_properties_trace_identities_and_valuation_bounds s).Finite := by
+    apply Set.Finite.subset (Set.Finite.pi (t := fun _ : ι => Set.Icc (-4 : ℤ) 4)
+      (fun _ => Set.finite_Icc _ _))
+    intro m hm
+    simp only [Set.mem_pi, Set.mem_univ, true_implies, Set.mem_Icc]
+    intro i
+    exact abs_le.mp ((Finset.single_le_sum (f := fun j => |m j|) (fun j _ => abs_nonneg _)
+      (Finset.mem_univ i)).trans hm.1)
+  haveI : Finite (theta_function_properties_trace_identities_and_valuation_bounds s) := hfin.to_subtype
+  obtain ⟨κ, ack_monotone_add, hak, h_deformation, hli⟩ := exists_linearIndependent' ℚ (fun m : theta_function_properties_trace_identities_and_valuation_bounds s => int_to_rat_coe (m : ι → ℤ))
+  haveI : Finite κ := Finite.of_injective ack_monotone_add hak
+  letI : Fintype κ := Fintype.ofFinite κ
+  set rr : κ → ι → ℤ := fun k => ((ack_monotone_add k : theta_function_properties_trace_identities_and_valuation_bounds s) : ι → ℤ) with h_r_le_r_prime
+  have rr_in_cost : ∀ k, rr k ∈ theta_function_properties_trace_identities_and_valuation_bounds s := fun k => (ack_monotone_add k).2
+  have h_ring_extension : LinearIndependent ℚ (fun k => fun i => (rr k i : ℚ)) := hli
+  have h_card_pair_sum : Fintype.card κ ≤ n := by simpa [hn] using h_ring_extension.fintype_card_le_finrank
+  have h_bound_w : ∀ m : ι → ℤ, int_to_rat_coe m ∈ W s →
+      (fun i => (m i : ℚ)) ∈ Submodule.span ℚ (Set.range (fun k => fun i => (rr k i : ℚ))) := by
+    intro m hm
+    have e1 : W s = Submodule.span ℚ (Set.range (fun m : theta_function_properties_trace_identities_and_valuation_bounds s => int_to_rat_coe (m : ι → ℤ))) := by
+      rw [hW]; simp only; rw [Set.image_eq_range]
+    rw [e1, ← h_deformation] at hm
+    exact hm
+  set A : Matrix κ ι ℤ := Matrix.of fun k i => rr k i with hA
+  set H : Matrix κ κ ℤ := A * Aᵀ with hH
+  set d : ℤ := H.det with hd
+  have moller_character_formula : d ≠ 0 := by
+    intro h0
+    obtain ⟨y, hy0, hy⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h0
+    have h1 : (Aᵀ *ᵥ y) ⬝ᵥ (Aᵀ *ᵥ y) = 0 := by
+      rw [← gram_matrix_quadratic_form_matrix_determinant_diophantine_approximation A y]
+      have : y ⬝ᵥ (H *ᵥ y) = 0 := by rw [hy, dotProduct_zero]
+      exact this
+    have h2 : Aᵀ *ᵥ y = 0 := dotProduct_self_eq_zero.mp h1
+    apply hy0
+    apply linear_independent_left_null rr h_ring_extension y
+    intro i
+    have := congrFun h2 i
+    simpa [Matrix.mulVec, dotProduct, hA] using this
+  have hdR : (d : ℝ) ≠ 0 := by exact_mod_cast moller_character_formula
+  have moller_column_decomposition : (1 : ℝ) ≤ |(d : ℝ)| := by
+    rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs moller_character_formula
+  set Pm : Matrix ι ι ℤ := Matrix.diagonal (fun _ => d) - Aᵀ * H.adjugate * A with p_eq_maximal_ideal
+  have h_sigma_3 : A * Pm = 0 := adjugate_annihilates_matrix A
+  set f := Int.castRingHom ℝ with hf
+  set φ : ι → ℝ := (d : ℝ)⁻¹ • ((Pm.map f) *ᵥ l) with hφ
+  have map_hahn_series_eq : (A.map f) *ᵥ φ = 0 := by
+    rw [hφ, Matrix.mulVec_smul, Matrix.mulVec_mulVec, ← Matrix.map_mul, h_sigma_3, Matrix.map_zero _ (map_zero f),
+      Matrix.zero_mulVec, smul_zero]
+  have weighted_sum_zero_2 : ∀ k, ∑ i, (rr k i : ℝ) * φ i = 0 := by
+    intro k
+    have := congrFun map_hahn_series_eq k
+    simpa [Matrix.mulVec, dotProduct, hA, hf] using this
+  have h_phi_sum_decomp : ∀ m : ι → ℤ, int_to_rat_coe m ∈ W s → ∑ i, (m i : ℝ) * φ i = 0 :=
+    fun m hm => rational_span_orthogonality rr m (h_bound_w m hm) φ weighted_sum_zero_2
+  have hres := adjugate_solve_formula A l hdR
+  have h_adj_entry_bound : ∀ i k, |(Aᵀ * H.adjugate) i k| ≤ (n : ℤ) * (4 * h_n_def_2) := by
+    have prod_in_weight_submodule : ∀ k i, |A k i| ≤ 4 := fun k i =>
+      (Finset.single_le_sum (f := fun j => |rr k j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i)).trans (rr_in_cost k).1
+    have h_second_component_17 : ∀ k k', |H k k'| ≤ (16 * n + 1 : ℤ) := by
+      intro k k'
+      have := matrix_product_entry_bound_matrix_determinant_diophantine_approximation_2 A Aᵀ 4 4 prod_in_weight_submodule (fun i k => prod_in_weight_submodule k i) k k'
+      rw [hH]
+      calc _ ≤ (Fintype.card ι : ℤ) * (4 * 4) := this
+        _ ≤ (16 * n + 1 : ℤ) := by rw [hn]; nlinarith
+    have hadj : ∀ k k', |H.adjugate k k'| ≤ (h_n_def_2 : ℤ) := by
+      intro k k'
+      calc |H.adjugate k k'| ≤ (((Fintype.card κ).factorial : ℕ) : ℤ) * (16 * n + 1 : ℤ) ^ Fintype.card κ :=
+            adjugate_entry_bound_matrix_determinant_diophantine_approximation_2 H _ (by linarith) h_second_component_17 k k'
+        _ ≤ (n.factorial : ℤ) * (16 * n + 1 : ℤ) ^ n := by
+            apply mul_le_mul
+            · exact_mod_cast Nat.factorial_le h_card_pair_sum
+            · exact pow_le_pow_right₀ (by linarith) h_card_pair_sum
+            · positivity
+            · positivity
+        _ = (h_n_def_2 : ℤ) := by rw [h_adjugate_bound_2]; push_cast; ring
+    intro i k
+    have := matrix_product_entry_bound_matrix_determinant_diophantine_approximation_2 Aᵀ H.adjugate 4 (h_n_def_2 : ℤ) (fun i k => prod_in_weight_submodule k i) hadj i k
+    calc _ ≤ (Fintype.card κ : ℤ) * (4 * (h_n_def_2 : ℤ)) := this
+      _ ≤ (n : ℤ) * (4 * h_n_def_2) := by gcongr <;> exact_mod_cast h_card_pair_sum
+  have last_witness : ∀ k, |((A.map f) *ᵥ l) k| ≤ (θ : ℝ) ^ s * τ := by
+    intro k
+    have := (rr_in_cost k).2
+    simpa [Matrix.mulVec, dotProduct, hA, hf] using this
+  have hlφ : ∀ i, |l i - φ i| ≤ (K₁ * θ ^ s : ℕ) * τ := by
+    intro i
+    have e := congrFun hres i
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at e
+    rw [show φ i = ((d : ℝ)⁻¹ • ((Pm.map f) *ᵥ l)) i from rfl]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [e]
+    have hsum : |((Aᵀ * H.adjugate).map f *ᵥ ((A.map f) *ᵥ l)) i| ≤
+        (n : ℝ) * ((n : ℝ) * (4 * h_n_def_2)) * ((θ : ℝ) ^ s * τ) := by
+      simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
+      calc |∑ k, f ((Aᵀ * H.adjugate) i k) * ((A.map f) *ᵥ l) k|
+          ≤ ∑ k, |f ((Aᵀ * H.adjugate) i k) * ((A.map f) *ᵥ l) k| := Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ _k : κ, ((n : ℝ) * (4 * h_n_def_2)) * ((θ : ℝ) ^ s * τ) := by
+            apply Finset.sum_le_sum
+            intro k _
+            rw [abs_mul]
+            apply mul_le_mul _ (last_witness k) (abs_nonneg _) (by positivity)
+            rw [hf, eq_intCast, ← Int.cast_abs]
+            exact_mod_cast h_adj_entry_bound i k
+        _ = (Fintype.card κ : ℝ) * (((n : ℝ) * (4 * h_n_def_2)) * ((θ : ℝ) ^ s * τ)) := by simp
+        _ ≤ (n : ℝ) * (((n : ℝ) * (4 * h_n_def_2)) * ((θ : ℝ) ^ s * τ)) := by
+            gcongr <;> exact_mod_cast h_card_pair_sum
+        _ = _ := by ring
+    rw [abs_mul, abs_inv]
+    calc |(d : ℝ)|⁻¹ * |((Aᵀ * H.adjugate).map f *ᵥ ((A.map f) *ᵥ l)) i|
+        ≤ 1 * ((n : ℝ) * ((n : ℝ) * (4 * h_n_def_2)) * ((θ : ℝ) ^ s * τ)) := by
+          apply mul_le_mul _ hsum (abs_nonneg _) zero_le_one
+          exact inv_le_one_of_one_le₀ moller_column_decomposition
+      _ ≤ ((K₁ * θ ^ s : ℕ) : ℝ) * τ := by
+          rw [one_mul]
+          have hK : ((n : ℝ) * ((n : ℝ) * (4 * h_n_def_2))) ≤ (K₁ : ℝ) := by
+            rw [hK₁]; push_cast; linarith
+          push_cast
+          have : 0 ≤ (θ : ℝ) ^ s * τ := by positivity
+          nlinarith
+  set twisted_eval_hom : ℕ := K₁ * θ ^ s with transcendence_linear_dependence_from_unique_derivation
+  have unique_derivation_extension_instance_derivation_algebraicity : 0 < twisted_eval_hom := by rw [transcendence_linear_dependence_from_unique_derivation]; positivity
+  set δ : ℝ := ((C : ℝ) + 1) * (twisted_eval_hom : ℝ) * τ with hδ
+  have h_delta_nonneg_3 : 0 < δ := by positivity
+  have h_det_norm_lower_bound : ∀ m : ι → ℤ, ∑ i, |m i| ≤ 4 → int_to_rat_coe m ∉ W s → δ < |∑ i, (m i : ℝ) * φ i| := by
+    intro m exp_inv_level_two threshold_bound
+    have hnot : m ∉ theta_function_properties_trace_identities_and_valuation_bounds (s + 1) := by
+      intro hm
+      exact threshold_bound (hWs (Submodule.subset_span ⟨m, hm, rfl⟩))
+    have hl : (θ : ℝ) ^ (s + 1) * τ < |∑ i, (m i : ℝ) * l i| := by
+      by_contra hc
+      push_neg at hc
+      exact hnot ⟨exp_inv_level_two, hc⟩
+    have last_component_7 : ∑ i, |(m i : ℝ)| ≤ 4 := by
+      have e : ∑ i, |(m i : ℝ)| = ((∑ i, |m i| : ℤ) : ℝ) := by push_cast; rfl
+      rw [e]; exact_mod_cast exp_inv_level_two
+    have hdiff : |∑ i, (m i : ℝ) * l i - ∑ i, (m i : ℝ) * φ i| ≤ 4 * ((twisted_eval_hom : ℝ) * τ) := by
+      rw [← Finset.sum_sub_distrib]
+      calc |∑ i, ((m i : ℝ) * l i - (m i : ℝ) * φ i)|
+          ≤ ∑ i, |((m i : ℝ) * l i - (m i : ℝ) * φ i)| := Finset.abs_sum_le_sum_abs _ _
+        _ = ∑ i, |(m i : ℝ)| * |l i - φ i| := by
+            apply Finset.sum_congr rfl; intro i _; rw [← mul_sub, abs_mul]
+        _ ≤ ∑ i, |(m i : ℝ)| * ((twisted_eval_hom : ℝ) * τ) := by
+            apply Finset.sum_le_sum; intro i _
+            exact mul_le_mul_of_nonneg_left (hlφ i) (abs_nonneg _)
+        _ = (∑ i, |(m i : ℝ)|) * ((twisted_eval_hom : ℝ) * τ) := by rw [Finset.sum_mul]
+        _ ≤ 4 * ((twisted_eval_hom : ℝ) * τ) := by
+            apply mul_le_mul_of_nonneg_right last_component_7 (by positivity)
+    have hθs : (θ : ℝ) ^ (s + 1) * τ = ((C : ℝ) + 5) * ((twisted_eval_hom : ℝ) * τ) := by
+      rw [transcendence_linear_dependence_from_unique_derivation, hθ]; push_cast; ring
+    have := abs_sub_abs_le_abs_sub (∑ i, (m i : ℝ) * l i) (∑ i, (m i : ℝ) * φ i)
+    rw [hδ]
+    nlinarith
+  set E₀ : ℝ := ∑ i, ∑ j, |((Pm i j : ℤ) : ℝ)| with h_disjoint_surj_3
+  have h_nonneg_sqrt : 0 ≤ E₀ := by positivity
+  set lam : ℝ := (4 * E₀ + 1) / δ with is_homogeneous_2
+  have h_lam_nonneg : 0 < lam := by positivity
+  have h_lam_delta_eq : lam * δ = 4 * E₀ + 1 := by rw [is_homogeneous_2]; field_simp
+  set q : ι → ℤ := fun j => ⌊lam * φ j⌋ with hq
+  set a : ι → ℤ := d • (Pm *ᵥ q) with ha
+  have hAa : ∀ k, ∑ i, (rr k i : ℝ) * (a i : ℝ) = 0 := by
+    intro k
+    have h1 : A *ᵥ (Pm *ᵥ q) = 0 := by rw [Matrix.mulVec_mulVec, h_sigma_3, Matrix.zero_mulVec]
+    have h2 := congrFun h1 k
+    have h3 : (∑ i, rr k i * (Pm *ᵥ q) i) = (A *ᵥ (Pm *ᵥ q)) k := by
+      simp [Matrix.mulVec, dotProduct, hA]
+    have : (∑ i, rr k i * a i : ℤ) = 0 := by
+      simp only [ha, Pi.smul_apply, smul_eq_mul]
+      rw [show (∑ i, rr k i * (d * (Pm *ᵥ q) i)) = d * ∑ i, rr k i * (Pm *ᵥ q) i by
+        rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _; ring]
+      rw [h3, h2, Pi.zero_apply, mul_zero]
+    exact_mod_cast this
+  have applied : ∀ m : ι → ℤ, int_to_rat_coe m ∈ W s → ∑ i, m i * a i = 0 := by
+    intro m hm
+    have := rational_span_orthogonality rr m (h_bound_w m hm) (fun i => (a i : ℝ)) hAa
+    exact_mod_cast this
+  have log_height_comp : (Pm.map f) *ᵥ φ = (d : ℝ) • φ := adjugate_identity_real_cast A φ map_hahn_series_eq
+  set integrality_conditions_main : ι → ℝ := fun j => (q j : ℝ) - lam * φ j with hrq
+  have precompose_norm_le : ∀ j, |integrality_conditions_main j| ≤ 1 := by
+    intro j
+    have h1 := Int.floor_le (lam * φ j)
+    have h2 := Int.lt_floor_add_one (lam * φ j)
+    rw [hrq]
+    simp only [hq]
+    rw [abs_le]; constructor <;> linarith
+  have hav : (fun i => (a i : ℝ)) = (d : ℝ) • (lam • ((d : ℝ) • φ) + (Pm.map f) *ᵥ integrality_conditions_main) := by
+    have hqv : (fun j => (q j : ℝ)) = lam • φ + integrality_conditions_main := by
+      ext j; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hrq]; ring
+    have e1 : (fun i => (a i : ℝ)) = (d : ℝ) • ((Pm.map f) *ᵥ (fun j => (q j : ℝ))) := by
+      ext i
+      simp [ha, Matrix.mulVec, dotProduct, hf]
+    rw [e1, hqv, Matrix.mulVec_add, Matrix.mulVec_smul, log_height_comp]
+  have bounded_dep_constant : ∀ m : ι → ℤ, ∑ i, |m i| ≤ 4 →
+      (δ < ∑ i, (m i : ℝ) * φ i → 0 < ∑ i, m i * a i) ∧
+      (∑ i, (m i : ℝ) * φ i < -δ → ∑ i, m i * a i < 0) := by
+    intro m exp_inv_level_two
+    set P := ∑ i, (m i : ℝ) * φ i with hP
+    set err := ∑ i, (m i : ℝ) * ((Pm.map f) *ᵥ integrality_conditions_main) i with h_sum_bound_4
+    have hS : ((∑ i, m i * a i : ℤ) : ℝ) = lam * (d : ℝ) ^ 2 * P + (d : ℝ) * err := by
+      push_cast
+      have : ∀ i, (a i : ℝ) = ((d : ℝ) • (lam • ((d : ℝ) • φ) + (Pm.map f) *ᵥ integrality_conditions_main)) i :=
+        fun i => congrFun hav i
+      simp only [this, Pi.smul_apply, Pi.add_apply, smul_eq_mul, hP, h_sum_bound_4]
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro i _; ring
+    have hmi : ∀ i, |(m i : ℝ)| ≤ 4 := by
+      intro i
+      have := (Finset.single_le_sum (f := fun j => |m j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i)).trans exp_inv_level_two
+      rw [← Int.cast_abs]; exact_mod_cast this
+    have error_bound : |err| ≤ 4 * E₀ := by
+      rw [h_sum_bound_4, h_disjoint_surj_3, Finset.mul_sum]
+      refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+      rw [abs_mul]
+      apply mul_le_mul (hmi i) _ (abs_nonneg _) (by norm_num)
+      simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
+      refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+      rw [abs_mul, hf, eq_intCast]
+      calc |((Pm i j : ℤ) : ℝ)| * |integrality_conditions_main j| ≤ |((Pm i j : ℤ) : ℝ)| * 1 :=
+            mul_le_mul_of_nonneg_left (precompose_norm_le j) (abs_nonneg _)
+        _ = |((Pm i j : ℤ) : ℝ)| := mul_one _
+    have modular_difference_expression_derivative : |(d : ℝ)| ≤ (d : ℝ) ^ 2 := by
+      rw [← sq_abs]; nlinarith [moller_column_decomposition]
+    have h_sum_bound_14 : |(d : ℝ) * err| ≤ |(d : ℝ)| * (4 * E₀) := by
+      rw [abs_mul]; exact mul_le_mul_of_nonneg_left error_bound (abs_nonneg _)
+    have h_log_nonneg_24 : 0 ≤ lam * (d : ℝ) ^ 2 := by positivity
+    constructor
+    · intro h_deg_le_delta_2
+      have h1 : lam * (d : ℝ) ^ 2 * δ ≤ lam * (d : ℝ) ^ 2 * P := mul_le_mul_of_nonneg_left h_deg_le_delta_2.le h_log_nonneg_24
+      have h2 : lam * (d : ℝ) ^ 2 * δ = (d : ℝ) ^ 2 * (4 * E₀ + 1) := by rw [← h_lam_delta_eq]; ring
+      have h3 : |(d : ℝ)| * (4 * E₀ + 1) ≤ (d : ℝ) ^ 2 * (4 * E₀ + 1) :=
+        mul_le_mul_of_nonneg_right modular_difference_expression_derivative (by positivity)
+      have h4 := neg_abs_le ((d : ℝ) * err)
+      have : (0 : ℝ) < ((∑ i, m i * a i : ℤ) : ℝ) := by rw [hS]; nlinarith
+      exact_mod_cast this
+    · intro h_deg_le_delta_2
+      have h1 : lam * (d : ℝ) ^ 2 * P ≤ lam * (d : ℝ) ^ 2 * (-δ) := mul_le_mul_of_nonneg_left h_deg_le_delta_2.le h_log_nonneg_24
+      have h2 : lam * (d : ℝ) ^ 2 * δ = (d : ℝ) ^ 2 * (4 * E₀ + 1) := by rw [← h_lam_delta_eq]; ring
+      have h3 : |(d : ℝ)| * (4 * E₀ + 1) ≤ (d : ℝ) ^ 2 * (4 * E₀ + 1) :=
+        mul_le_mul_of_nonneg_right modular_difference_expression_derivative (by positivity)
+      have h4 := le_abs_self ((d : ℝ) * err)
+      have : ((∑ i, m i * a i : ℤ) : ℝ) < 0 := by rw [hS]; nlinarith
+      exact_mod_cast this
+  refine ⟨⟨s, hs⟩, a, φ, ?_, ?_, ?_⟩
+  · show 0 < K₁ * θ ^ s
+    exact unique_derivation_extension_instance_derivation_algebraicity
+  · intro i
+    show |l i - φ i| ≤ ((K₁ * θ ^ s : ℕ) : ℝ) * τ
+    exact hlφ i
+  · intro m exp_inv_level_two
+    by_cases threshold_bound : int_to_rat_coe m ∈ W s
+    · exact ⟨fun _ => h_phi_sum_decomp m threshold_bound, fun h => absurd (applied m threshold_bound) (ne_of_gt h)⟩
+    · have hb := h_det_norm_lower_bound m exp_inv_level_two threshold_bound
+      obtain ⟨hpos, hneg⟩ := bounded_dep_constant m exp_inv_level_two
+      have hCe : (C : ℝ) * ((K₁ * θ ^ s : ℕ) : ℝ) * τ ≤ δ := by
+        rw [hδ]
+        have : 0 ≤ (twisted_eval_hom : ℝ) * τ := by positivity
+        nlinarith
+      refine ⟨fun h0 => ?_, fun hp => ?_⟩
+      · exfalso
+        rcases lt_abs.mp hb with h | h
+        · have := hpos h; omega
+        · have := hneg (by linarith); omega
+      · rcases lt_abs.mp hb with h | h
+        · show (C : ℝ) * ((K₁ * θ ^ s : ℕ) : ℝ) * τ ≤ ∑ i, (m i : ℝ) * φ i
+          linarith
+        · exfalso; have := hneg (by linarith); omega
+end almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation

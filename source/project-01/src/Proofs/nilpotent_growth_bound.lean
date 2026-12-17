@@ -1,0 +1,177 @@
+import Proofs.analytic_equiv_bounds
+
+set_option autoImplicit false
+
+open Matrix
+
+namespace matrix_quadratic_form_bounds.number_theoretic_transfer
+
+theorem scalar_matrix_mult_eq_smul {κ : Type} [Fintype κ] [DecidableEq κ] (M : Matrix κ κ ℤ) (r : ℤ) :
+    M * algebraMap ℤ (Matrix κ κ ℤ) r = r • M := by
+  rw [← Algebra.commutes, ← Algebra.smul_def]
+
+theorem matrix_power_entry_bound_number_theoretic_transfer {κ : Type} [Fintype κ] [DecidableEq κ] (T : Matrix κ κ ℤ) (C : ℝ)
+    (hT : ∀ n : ℕ, bounded_by_m (C * (n + 1)) (T ^ n)) (k : ℕ) (a b : κ) :
+    |(((T - 1) ^ k) a b : ℝ)| ≤ C * (k + 1) * 2 ^ k := by
+  have e : (T - 1) ^ k = ∑ j ∈ Finset.range (k + 1), T ^ j * (-1) ^ (k - j) * (k.choose j : Matrix κ κ ℤ) := by
+    rw [sub_eq_add_neg, (Commute.neg_right (Commute.one_right T)).add_pow]
+  rw [e, Matrix.sum_apply, Int.cast_sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have h2 : ∑ j ∈ Finset.range (k + 1), (k.choose j : ℝ) = 2 ^ k := by exact_mod_cast Nat.sum_range_choose k
+  calc ∑ j ∈ Finset.range (k + 1), |(((T ^ j * (-1) ^ (k - j) * (k.choose j : Matrix κ κ ℤ)) a b : ℤ) : ℝ)|
+      ≤ ∑ j ∈ Finset.range (k + 1), C * (k + 1) * (k.choose j : ℝ) := Finset.sum_le_sum fun j hj => by
+        have hjk : j ≤ k := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
+        have hc : ((-1 : Matrix κ κ ℤ)) ^ (k - j) * (k.choose j : Matrix κ κ ℤ) =
+            algebraMap ℤ (Matrix κ κ ℤ) ((-1) ^ (k - j) * k.choose j) := by
+          rw [map_mul, map_pow, map_neg, map_one, map_natCast]
+        rw [mul_assoc, hc, scalar_matrix_mult_eq_smul, Matrix.smul_apply, smul_eq_mul, Int.cast_mul, abs_mul]
+        have h1 : |((((-1) ^ (k - j) * k.choose j : ℤ)) : ℝ)| = k.choose j := by
+          push_cast; rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]; exact abs_of_nonneg (by positivity)
+        have h3 : |(((T ^ j) a b : ℤ) : ℝ)| ≤ C * (k + 1) := by
+          have := hT j a b
+          rw [Int.norm_eq_abs] at this
+          have valuation_compat_3 : 0 ≤ C * (j + 1) := (abs_nonneg _).trans this
+          have hj1 : (0 : ℝ) < j + 1 := by positivity
+          have hC : 0 ≤ C := nonneg_of_mul_nonneg_left valuation_compat_3 hj1
+          have : (j : ℝ) ≤ k := by exact_mod_cast hjk
+          nlinarith
+        rw [h1, mul_comm]
+        exact mul_le_mul_of_nonneg_right h3 (by positivity)
+    _ = C * (k + 1) * 2 ^ k := by rw [← Finset.mul_sum, h2]
+
+theorem nilpotent_from_growth_bound {κ : Type} [Fintype κ] [DecidableEq κ] (T : Matrix κ κ ℤ) (C : ℝ) (hD : derivation_structure_standard_etale_charts 4 (T - 1))
+    (hT : ∀ n : ℕ, bounded_by_m (C * (n + 1)) (T ^ n)) : ∃ K, (T - 1) ^ K = 0 := by
+  by_cases hκ : IsEmpty κ
+  · exact ⟨0, Subsingleton.elim _ _⟩
+  obtain ⟨a0⟩ := not_isEmpty_iff.1 hκ
+  have hC : 1 ≤ C := by
+    have := hT 0 a0 a0
+    simpa using this
+  choose A hA using hD
+  let consistency_condition_masking_complexity_framework : Matrix κ κ ℤ := Matrix.of A
+  have h_mem_5 : T - 1 = (4 : ℤ) • consistency_condition_masking_complexity_framework := by
+    ext a b; rw [hA a b]; rfl
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, 2 * C ≤ m := ⟨⌈2 * C⌉₊, Nat.le_ceil _⟩
+  have exponential_inverse_for_level_two : ((m + 1 : ℕ) : ℝ) ≤ ((2 ^ m : ℕ) : ℝ) := by exact_mod_cast Nat.lt_two_pow_self (n := m)
+  push_cast at exponential_inverse_for_level_two
+  have hk : C * ((2 * m : ℕ) + 1 : ℝ) < 2 ^ (2 * m) := by
+    push_cast
+    rw [pow_mul]
+    have h4 : ((m : ℝ) + 1) ^ 2 ≤ (2 ^ m) ^ 2 := pow_le_pow_left₀ (by positivity) exponential_inverse_for_level_two 2
+    have : (2 : ℝ) ^ 2 = 4 := by norm_num
+    rw [show ((2 : ℝ) ^ 2) ^ m = ((2 : ℝ) ^ m) ^ 2 by rw [← pow_mul, ← pow_mul, mul_comm]]
+    nlinarith
+  refine ⟨2 * m, ?_⟩
+  ext a b
+  have homogeneous_poly_eval_bound_galois_valuation_analytic_structure := matrix_power_entry_bound_number_theoretic_transfer T C hT (2 * m) a b
+  rw [h_mem_5, smul_pow, Matrix.smul_apply, smul_eq_mul] at homogeneous_poly_eval_bound_galois_valuation_analytic_structure ⊢
+  have hx : (((consistency_condition_masking_complexity_framework ^ (2 * m)) a b : ℤ) : ℝ) = 0 := by
+    by_contra kernel_nonzero
+    have h1 : (1 : ℝ) ≤ |(((consistency_condition_masking_complexity_framework ^ (2 * m)) a b : ℤ) : ℝ)| := by
+      have : (consistency_condition_masking_complexity_framework ^ (2 * m)) a b ≠ 0 := fun h => kernel_nonzero (by rw [h]; simp)
+      exact_mod_cast Int.one_le_abs this
+    push_cast at homogeneous_poly_eval_bound_galois_valuation_analytic_structure
+    rw [abs_mul, abs_pow, abs_of_pos (by norm_num : (0 : ℝ) < 4)] at homogeneous_poly_eval_bound_galois_valuation_analytic_structure
+    have h4 : (4 : ℝ) ^ (2 * m) = 2 ^ (2 * m) * 2 ^ (2 * m) := by
+      rw [← mul_pow]; norm_num
+    have h5 : (0 : ℝ) < 2 ^ (2 * m) := by positivity
+    have hk' : C * (2 * (m : ℝ) + 1) < 2 ^ (2 * m) := by have := hk; push_cast at this; exact this
+    rw [h4] at homogeneous_poly_eval_bound_galois_valuation_analytic_structure
+    have e1 : (2 : ℝ) ^ (2 * m) * 2 ^ (2 * m) ≤ 2 ^ (2 * m) * 2 ^ (2 * m) * |(((consistency_condition_masking_complexity_framework ^ (2 * m)) a b : ℤ) : ℝ)| :=
+      le_mul_of_one_le_right (by positivity) h1
+    have e2 : C * (2 * (m : ℝ) + 1) * 2 ^ (2 * m) < 2 ^ (2 * m) * 2 ^ (2 * m) := mul_lt_mul_of_pos_right hk' h5
+    linarith
+  rw [Matrix.zero_apply]
+  exact_mod_cast (show ((4 : ℤ) ^ (2 * m) * (consistency_condition_masking_complexity_framework ^ (2 * m)) a b : ℝ) = 0 by push_cast; rw [hx, mul_zero])
+
+theorem teichm_ller_lift : jet_uniqueness_up_to_twist := by
+  intro κ _ _ T C hD hT
+  classical
+  by_contra kernel_nonzero
+  obtain ⟨K, hK⟩ := nilpotent_from_growth_bound T C hD hT
+  set ν := T - 1 with hν
+  have hex : ∃ N, ν ^ N = 0 := ⟨K, hK⟩
+  have hN : ν ^ Nat.find hex = 0 := Nat.find_spec hex
+  have hlt : ∀ j < Nat.find hex, ν ^ j ≠ 0 := fun j hj => Nat.find_min hex hj
+  have h_scaled_bound_6 : 3 ≤ Nat.find hex := by
+    by_contra h
+    push_neg at h
+    apply kernel_nonzero
+    have e : ν ^ 2 = ν ^ Nat.find hex * ν ^ (2 - Nat.find hex) := by rw [← pow_add]; congr 1; omega
+    rw [← sq, e, hN, zero_mul]
+  obtain ⟨m, hm⟩ : ∃ m, m = Nat.find hex - 3 := ⟨_, rfl⟩
+  have exponential_inverse_for_level_two : ν ^ (m + 2) ≠ 0 := hlt _ (by omega)
+  have m_ge_three : ∀ j, 3 ≤ j → ν ^ (m + j) = 0 := fun j hj => by
+    rw [show m + j = Nat.find hex + (j - 3) by omega, pow_add, hN, zero_mul]
+  have exp_nilpotent_intertiner : ∀ n : ℕ, T ^ n * ν ^ m = ν ^ m + n • ν ^ (m + 1) + (n.choose 2) • ν ^ (m + 2) := by
+    intro n
+    have analytic_approx_2 : T = ν + 1 := by rw [hν]; abel
+    rw [analytic_approx_2, (Commute.one_right ν).add_pow, Finset.sum_mul]
+    have log_height_bound_2 : ∀ j, ν ^ j * 1 ^ (n - j) * (n.choose j : Matrix κ κ ℤ) * ν ^ m = (n.choose j) • ν ^ (m + j) :=
+      fun j => by
+        rw [one_pow, mul_one, mul_assoc, Nat.cast_comm, ← mul_assoc, ← pow_add, ← nsmul_eq_mul', add_comm j m]
+    simp only [log_height_bound_2]
+    have hA : ∑ j ∈ Finset.range (n + 1), (n.choose j) • ν ^ (m + j) =
+        ∑ j ∈ Finset.range (3 + (n + 1)), (n.choose j) • ν ^ (m + j) := by
+      refine Finset.sum_subset (Finset.range_mono (Nat.le_add_left (n + 1) 3)) fun j _ hj => ?_
+      rw [Finset.mem_range, not_lt] at hj
+      rw [Nat.choose_eq_zero_of_lt (by omega), zero_smul]
+    rw [hA, Finset.sum_range_add]
+    have hB : ∑ x ∈ Finset.range (n + 1), (n.choose (3 + x)) • ν ^ (m + (3 + x)) = 0 :=
+      Finset.sum_eq_zero fun x _ => by rw [m_ge_three (3 + x) (by omega), smul_zero]
+    rw [hB, add_zero]
+    simp [Finset.sum_range_succ, Nat.choose_one_right]
+  obtain ⟨a, b, hab⟩ : ∃ a b, (ν ^ (m + 2)) a b ≠ 0 := by
+    by_contra h
+    push_neg at h
+    exact exponential_inverse_for_level_two (Matrix.ext h)
+  have hC : 1 ≤ C := by
+    have := hT 0 a a
+    simpa using this
+  have h_diag_bound_2 : (1 : ℝ) ≤ |(((ν ^ (m + 2)) a b : ℤ) : ℝ)| := by exact_mod_cast Int.one_le_abs hab
+  set α : ℝ := (((ν ^ m) a b : ℤ) : ℝ)
+  set β : ℝ := (((ν ^ (m + 1)) a b : ℤ) : ℝ)
+  set γ : ℝ := (((ν ^ (m + 2)) a b : ℤ) : ℝ)
+  have hγ : 1 ≤ |γ| := h_diag_bound_2
+  set S : ℝ := ∑ c, |(((ν ^ m) c b : ℤ) : ℝ)|
+  have hS : 0 ≤ S := Finset.sum_nonneg fun c _ => abs_nonneg _
+  have hbound : ∀ n : ℕ, |α + n * β + (n.choose 2 : ℝ) * γ| ≤ C * (n + 1) * S := fun n => by
+    have e : α + n * β + (n.choose 2 : ℝ) * γ = (((T ^ n * ν ^ m) a b : ℤ) : ℝ) := by
+      rw [exp_nilpotent_intertiner n, Matrix.add_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.smul_apply]
+      simp only [nsmul_eq_mul, Int.cast_add, Int.cast_mul, Int.cast_natCast]
+      rfl
+    rw [e, Matrix.mul_apply, Int.cast_sum, Finset.mul_sum]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun c _ => ?_)
+    rw [Int.cast_mul, abs_mul]
+    have := hT n a c
+    rw [Int.norm_eq_abs] at this
+    exact mul_le_mul_of_nonneg_right this (abs_nonneg _)
+  set K : ℝ := C * S + |α| + |β|
+  have hK0 : 0 ≤ K := by
+    have : 0 ≤ C * S := mul_nonneg (by linarith) hS
+    positivity
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, 2 * K + 4 ≤ n := ⟨⌈2 * K + 4⌉₊, Nat.le_ceil _⟩
+  have hb := hbound n
+  have norm_inv_two_complex_le_one : ((n.choose 2 : ℕ) : ℝ) = n * (n - 1) / 2 := Nat.cast_choose_two ℝ n
+  rw [norm_inv_two_complex_le_one] at hb
+  have quadratic_form_real_part_nonnegativity : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have habs := abs_le.1 hb
+  have h1 : |(n : ℝ) * (n - 1) / 2 * γ| ≤ C * (n + 1) * S + |α| + n * |β| := by
+    have := abs_sub_abs_le_abs_sub ((n : ℝ) * (n - 1) / 2 * γ) (-(α + n * β))
+    have e1 : |-(α + n * β)| ≤ |α| + n * |β| := by
+      rw [abs_neg]; refine (abs_add_le _ _).trans ?_; rw [abs_mul, abs_of_nonneg quadratic_form_real_part_nonnegativity]
+    rw [sub_neg_eq_add, show (n : ℝ) * (n - 1) / 2 * γ + (α + n * β) = α + n * β + n * (n - 1) / 2 * γ by ring] at this
+    linarith
+  have hpos : (0 : ℝ) ≤ n * (n - 1) / 2 := by
+    have : (1 : ℝ) ≤ n := by linarith
+    positivity
+  rw [abs_mul, abs_of_nonneg hpos] at h1
+  have h2 : (n : ℝ) * (n - 1) / 2 ≤ (n : ℝ) * (n - 1) / 2 * |γ| := le_mul_of_one_le_right hpos hγ
+  have h3 : C * (n + 1) * S + |α| + n * |β| ≤ K * (n + 1) := by
+    have hCS : C * (n + 1) * S = C * S * (n + 1) := by ring
+    have : 0 ≤ |α| := abs_nonneg _
+    have : 0 ≤ |β| := abs_nonneg _
+    nlinarith
+  nlinarith
+
+end matrix_quadratic_form_bounds.number_theoretic_transfer

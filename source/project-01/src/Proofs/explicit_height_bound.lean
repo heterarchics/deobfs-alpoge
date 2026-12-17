@@ -1,0 +1,150 @@
+import Proofs.trace_embedding_properties
+import Proofs.derivation_frame_existence_2
+import Proofs.auxiliary_system_exists_2
+import Proofs.poly_substitution_id
+import Proofs.derivation_frame_existence_3
+import Proofs.derivation_axioms_hold
+import Proofs.galois_stable_product
+import Proofs.weighted_poly_induction
+import Proofs.valuation_extension_transfer
+import Proofs.matrix_substituted_polynomial
+import Proofs.derivation_subring_coefficients
+import Proofs.base_case_conclusion
+import Proofs.derivation_good_system_reduction
+import Proofs.reducible_global_frame
+import Proofs.secondary_height_bound
+import Proofs.valuation_height_chain
+import Proofs.homogeneous_valuation_transfer
+import Proofs.valuation_bound_derivations
+import Proofs.valuation_derivation_factorization
+import Proofs.derivation_frame_implication
+import Proofs.valuation_derivation_bound
+import Proofs.poly_substitution_transfer
+import Proofs.homogeneous_poly_valuation
+import Proofs.substitution_finiteness
+import Proofs.free_lattice_eval
+import Proofs.gram_determinant_properties
+import Proofs.nonzero_slope_bundle
+import Proofs.opaque_implication_chain_11
+import Proofs.opaque_implication_step
+import Proofs.derivation_coeff_bound
+import Proofs.fraction_ring_integrality
+import Proofs.dual_basis_derivation
+import Proofs.bounded_valuation_determinant
+import Proofs.valuation_subring_integral
+import Proofs.conjugate_norm_height
+import Proofs.valuation_root_coefficient_bounds
+import Proofs.derivation_frame_implication_2
+import Proofs.substitution_main_result
+import Proofs.homogeneous_coeff_bounds
+import Proofs.lattice_quotient_basis_bound
+import Proofs.valuation_trace_span_decomposition
+import Proofs.trace_embedding_bounds
+import Proofs.chained_implication_frame
+import Proofs.trace_integrality_condition
+import Proofs.implication_chain_step_2
+import Proofs.finite_gen_matrices
+import Proofs.bounded_galois_extension
+import Proofs.polynomial_growth_valuation
+import Proofs.computable_height_bound_2
+import Proofs.valuation_height_bound_2
+import Proofs.finite_reduction_witness
+import Proofs.gl_scalar_valuation_lemmas
+import Proofs.bounded_moves_finiteness
+import Proofs.valuation_finite_subcover
+import Proofs.alg_closed_kahler_implication
+import Proofs.valuation_height_specialization
+import Proofs.smooth_transcendence_witness
+import Proofs.transcendence_basis_chain
+import Proofs.valuation_finiteness
+import Proofs.chain_implication_derivation
+import Proofs.auxiliary_height_bound
+import Proofs.symbolic_dynamics_implication
+import Proofs.log_weight_lipschitz
+import Proofs.transcendence_bounded_freeness_3
+import Proofs.weighted_lin_independence
+import Proofs.aux_fraction_ring
+import Proofs.valuation_homogeneous_dichotomy
+
+namespace derivation_frame_existence
+
+theorem instance_of_structure : main_axiom_structure where
+  nullstellensatz_exists := auxiliary_system_exists_instance
+  operational_identities := substitution_operational_identities_property
+  h_subst_implies_integral := implies_derivation_frame_existence
+  derivation_axioms_2 := derivation_axioms_hold
+  E_element_sum_zero := galois_stable_product_condition_holds
+  h_support_condition := substitution_identities_imply_nonvanishing_transformation
+  lift := comm_square_over_spec
+  implies_unimodular_subst := lift_implies_derivation_frame_existence
+  covering_slice := polynomial_action_implies_derivation_control
+  base := opaque_base_theorem
+  desc := derivation_axioms_to_good_system_reduction
+  global_frame := reducible_system_implies_global_frame_existence
+  flow := main_result_174
+  gram_det_props := gram_determinant_properties_holds
+  positive := covering_fiber_decomposition
+  gl_invariance := opaque_implication_chain_4
+  derivation_coeff_bound := opaque_implication_chain_step
+  log_product_decomposition_log_height_infinite_place_bound := main_implication_chain_10
+  valuation_bound_main_statement_holds := valuation_chain_implies_fraction_ring_integral
+  h_preservation := implication_chain_derivation_frame_existence_4
+  core := main_theorem_assembly_derivation_frame_existence
+  variant_with_algebraic_independence_2 := diophantine_full_statement_type_alias
+  consistent_selection_sum := finite_family_valuation_decomposition_implication
+  transcendence_degree_valuation_existence_holds := finite_set_valuation_frame_implication_chain
+  lift_to_QD := secondary_height_lower_bound_derivation_frame_existence
+  valuation_facts := valuation_theoretic_facts_alias
+  height_bound_14 := height_bound_properties_theorem
+  height_bound_expression_valuation_height_bounds_5 := main_height_bound_result
+  eval_poly_ring_hom := valuation_subring_germ_compat
+  h_degree_at_least_three := valuation_height_bound_chain_implication
+  holds_commutation_under_algebra_map := implies_main_result_derivation_frame_existence_2
+  prop_f_instance := main_implication_chain_4
+  valuation_substitution_prop := implies_main_result_via_substitution
+  norm_bounds := main_implication_3_2
+  reduced := reduced_tau_conditions_hold
+  traceDual := integral_closure_transcendental_adjoin
+  trace_bnd_implies_norm_bnd := trace_bounded_implies_norm_bounded_derivation_frame_existence_2
+  dualBasis := reduced_tau_implies_trace_integrality
+  reduce_to_single_pivot := partial_derivative_degree_bounds
+  h_bounded_degree_galois := bounded_degree_galois_closure_trivial
+  glue := spec_inclusion_compatibility
+  height_poly_eval := finite_generation_integral_matrices_assertion
+  polynomial_bound_implies_main := main_theorem_implication_ideal_saturation_main_theorems_2
+  computable_height_bound_for_transformed_polynomials := computable_height_bound_chain_derivation_frame_existence
+  computable_integer_coefficient_bound_under_jacobian := valuation_substitution_chain_implies_height_bound
+  finiteness := main_implication_to_finite_witness_bounded_limit
+  explicit_height_bound_theorem := diophantine_height_bound_chain
+  finite_set_covers_transformed_polynomials := main_finiteness_chain
+
+theorem instance_K_d : second_branch_implication_chain where
+  implies_finite := substitution_identities_imply_linear_substitution_finiteness
+  h_valuation_finite := seven_hypothesis_implication_chain_derivation_frame_existence
+  finite_homogeneous_substitution_property_homogenization_finiteness := substitution_identities_imply_finite_homogeneous_property
+
+theorem main_hypotheses_bundle_holds : bounded_height_framework where
+  finite_cover_val_subring := finite_valuation_cover_implies_finite_subcover
+  log_deriv_decomp := cross_file_implication
+  derivation_stabilizing_submodule := two_props_imply_smooth_transcendence_witness
+  reg := chain_of_implications_quadratic_bound
+  aux_height_bound := auxiliary_height_bound_property_theorem
+  h_height_specialization := height_bound_algebraic_independent_specialization_derivation_frame_existence_2
+  wedge_well_defined := exterior_power_and_dual_basis
+  deriv_to_log_convex := log_weight_lipschitz_from_second_derivative
+  bounded_degree_polynomial_representation_height_integrality_etal := stalk_local_hom_splitting
+  below := main_result_41
+  candidate_solution_finset_solution_search_encoding_3 := auxiliary_fraction_ring_property_holds
+  valuation_bound_derivation := chain_of_implications_derivation_frame_existence
+  hilbert_irreducibility_criterion_applied := implication_chain_derivation_frame_existence_2
+  h_finiteness := valuation_finiteness_implication_chain
+
+theorem finiteness : finite_witness_bounded_limit := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).1
+theorem computable_height_bound_for_transformed_polynomials : computable_height_bound_exists_computable_height_bounds_4 := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).2.1
+theorem computable_integer_coefficient_bound_under_jacobian : computable_integer_coefficient_bound_exists_computable_height_bounds_4 := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).2.2.1
+theorem explicit_height_bound_theorem : field_galois_approximation.height_bound_theorem := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).2.2.2.1
+theorem finite_set_covers_transformed_polynomials : field_galois_approximation.computable_enumeration_number_fields := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).2.2.2.2.1
+theorem finite_homogeneous_substitution_property_homogenization_finiteness : field_galois_approximation.finite_homogeneous_substitution_property_derivation_frame_existence_3 := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).2.2.2.2.2.1
+theorem hilbert_irreducibility_criterion_applied : field_galois_approximation.homogeneous_valuation_dichotomy := (trace_embedding_properties cons_one_prefix instance_of_structure instance_K_d main_hypotheses_bundle_holds).2.2.2.2.2.2
+
+end derivation_frame_existence

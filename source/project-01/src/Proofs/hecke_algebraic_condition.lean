@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.hecke_algebraicity_countable
+import Proofs.elliptic_curve_j_invariant
+import Proofs.complex_embedding_extension
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.C
+
+theorem zero_set_implies_algebraic_abc_hecke_algebraicity_2 : abc_analytic_foundation.C.zero_set_implies_algebraic_abc_hecke_algebraicity_3 :=
+  abc_analytic_foundation.C.equivariance_implies_algebraicity abc_analytic_foundation.G.bounded_separating_polynomial_bound abc_analytic_foundation.C.mod3_specialization_property_unconditional
+
+end abc_analytic_foundation.C

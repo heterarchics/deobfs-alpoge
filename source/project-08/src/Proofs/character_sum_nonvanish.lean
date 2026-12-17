@@ -1,0 +1,26 @@
+module
+public import Proofs.matrix_det_character_sum
+public import Proofs.sl2_adjugate_conjugation
+public import Proofs.conic_matrix_card_bound
+public import Proofs.tangent_vector_isotropic
+public import Proofs.isotropic_vector_prop
+public import Proofs.isotropic_vector_independence
+public import Proofs.normalized_vector_injectivity
+public import Proofs.additive_char_orthogonality
+public import Proofs.prime_dot_product_bounds
+
+@[expose] public section
+
+namespace bounded_height_framework.diophantine_approximation_bounds.modular_forms_eisenstein_galois
+
+open valuation_height_bounds_4
+
+theorem character_sum_linear_independence_implies_nonvanishing (h : additive_character_sums_zmod) : nonvanishing_double_sum :=
+  main_result_modular_forms_eisenstein_galois_3 linear_equation_card_bound_main
+    (alias_linear_independent_three_vectors namespace_modular_forms_eisenstein_galois isotropic_span_property_holds)
+    (injective_implies_normalized_holds injective_first_column_holds) (character_linear_independence_implies_exponential_sum_vanishing h)
+
+theorem character_sum_implication_result : character_sum_implication :=
+  fun h => nonvanishing_double_sum_implies_character_sum (character_sum_linear_independence_implies_nonvanishing h)
+
+end bounded_height_framework.diophantine_approximation_bounds.modular_forms_eisenstein_galois

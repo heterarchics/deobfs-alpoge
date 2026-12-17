@@ -1,0 +1,24 @@
+import Proofs.continuous_lub_selection_2
+import Proofs.bounded_presentation_base
+import Proofs.unramified_embedding_sep
+import Proofs.prime_lift_factorization
+import Proofs.prime_lift_embedding
+import Proofs.canonical_frobenius_reduction
+import Proofs.uniform_measure_box_twist
+import Proofs.witt_vector_covering_system
+import Proofs.covering_system_sieving
+import Proofs.extension_existence_constant
+import Proofs.transfer_structure_bundle
+import Proofs.flatness_condition
+
+namespace bounded_height_framework.Flat
+open entropy_decomposition_determinant bounded_height_framework.algebraic_number_theory_minkowski bounded_height_framework.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms
+
+theorem flat_module_result (ring : divisibility_ideal_closure_properties) (derivative_of_minimal_polynomial : different_ideal_power_divisibility) (frame : bounded_divisor_existence_algebraic_number_theory_minkowski_3) (basis : torsion_module_structure)
+    (minkowski_level : main_existence_statement_algebraic_number_theory_minkowski_2) (extended_scheme_structure_instance : bounded_height_number_field_structure.main_prop_structure) (seq_elem : bounded_height_number_field_structure.valuation_subring_axioms) : flatness_condition_prop :=
+  flat_implies_flatness_condition ring fun F _ _ T s m J hyp one left_kernel_of_one_minus_eps =>
+    bounded_height_number_field_structure.main_derivation (exists_frobenius_map_preserves_rank_algebraic_number_theory_minkowski_3 (G.base_case_theorem_holds.elim opaque_nonempty_from_m)) bounded_height_number_field_structure.main_existence_with_constant_2000 entropy_admissibility.box_twist_condition_at_2000
+      (prime_lift_factorization_implies_embedding unramified_embedding_separation_algebraic_number_theory_minkowski_3 main_result_194) ring derivative_of_minimal_polynomial frame basis minkowski_level (covering_system_implies_sieving_existence full_conditions_bundle.covering_system_property_witt_vector_fundamentals)
+      extended_scheme_structure_instance seq_elem F T s m J hyp one (paired_orthogonality.threshold_bound_le_iff.1 left_kernel_of_one_minus_eps)
+
+end bounded_height_framework.Flat

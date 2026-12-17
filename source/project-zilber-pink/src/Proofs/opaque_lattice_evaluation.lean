@@ -1,0 +1,31 @@
+import Proofs.field_axiom_consequences
+import Proofs.diophantine_transfer_bounds_2
+import Proofs.analytic_extension_property
+import Proofs.real_power_inequality
+import Proofs.definable_set_density
+import Proofs.transcendence_degree_bound_3
+import Proofs.structural_decomposition_analytic
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.F.holds_free_lattice_evaluation
+open field_axiom_consequences
+variable (o : axiom_bundle)
+include o
+theorem diag_self : minimal_set_structure := almost_complex_lattice_automorphic.bounded_lattice_approximation.M.center_minimality_under_group_action (implies_axiom_bundle_field_properties_4 o) (field_structure_lie_algebra_invariant_property o) (field_structure_slice_set_lattice_property o) (field_property_five_instance_axiom_bundle_field_properties o) (local_dimension_property_from_structure o)
+theorem auxiliary_main : analytic_extension_property_covering_density_bounds := almost_complex_lattice_automorphic.transcendence_degree.M.analytic_extension_property_under_structured_hypotheses (field_structure_lie_algebra_invariant_property o) (field_property_four_instance o) (normal_subgroup_arc_relation_property_axiom_bundle_field_properties o) (normal_subgroup_integral_bruhat_cells_property o) (local_dimension_property_from_structure o) (lie_algebra_local_bound_from_structure o) (field_prop_2_threshold_at_least_one_from_axioms o)
+  (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (field_prop_4_dimension_equals_height_from_axioms o) (height_submodule_existence_from_axioms o) (diag_self o) (slice_intersection_rank_bound_from_structure o)
+theorem replace_form : existence_positive_bound := rational_polynomial_bounds.existence_positive_bound_from_hypotheses (implies_axiom_bundle_field_properties_4 o) (finite_cover_existence_from_structure o) (diophantine_group_condition_from_structure_axiom_bundle_field_properties o)
+theorem closure_transfer_across_spans : spec_condition_for_adjoined := almost_complex_lattice_automorphic.transfer_structure_congruence.p_adic_density_averaging.opaque_conclusion_from_field_and_transform_hypotheses (countable_subfield_galois_property_axiom_bundle_derivations o) (main_implication_statement_from_axioms o) (implies_axiom_bundle_field_properties_4 o) (field_property_four_instance o) (field_property_five_instance_axiom_bundle_field_properties o) (field_property_six_instance_axiom_bundle_field_properties o)
+  (finite_centers_finite_from_field o) (diag_self o) (automorphic_function_algebra_from_structure o) (replace_form o) (local_dimension_property_from_structure o) (structure_property_1 o)
+theorem of_lb_and : approximation_growth_bounds.transcendence_degree.K.symplectic_structure := ⟨prop_f1_implies_eventual_algebraicity o, countable_subfield_galois_property_axiom_bundle_derivations o, field_prop_2_threshold_at_least_one_from_axioms o, field_prop_3_main_conclusion_with_hypotheses_from_axioms o, main_implication_statement_from_axioms o, field_prop_4_dimension_equals_height_from_axioms o, height_submodule_existence_from_axioms o, prop_F_holds_axiom_bundle_derivations_3 o, prop_F_holds_axiom_bundle_derivations_4 o, prop_F_holds_axiom_bundle_derivations_8 o, field_prop_1_galois_characterization_from_axioms o⟩
+theorem apply_group_element_at_index : reduction_exists := param_matrix (of_lb_and o) (implies_axiom_bundle_field_properties_4 o) (field_property_five_instance_axiom_bundle_field_properties o) (torsion_base_equivalence_from o) (diophantine_group_condition_from_structure_axiom_bundle_field_properties o) (automorphic_function_algebra_from_structure o) (function_space_separation_from o)
+  (object_implies_property_b2 o) (almost_complex_lattice_automorphic.transcendence_degree.M.lie_algebra_slice_properties (field_structure_lie_algebra_invariant_property o) (field_structure_slice_set_lattice_property o) (field_property_four_instance o) (local_dimension_property_from_structure o) (diag_self o) (auxiliary_main o))
+theorem small_nats_distinct_mod_p_private : density_bound_existence := differential_matrix_data.structural_implication_from_four_hypotheses (main_subspace_theorem_from_structure o) (normal_subgroup_integral_bruhat_cells_property o) (analytic_chart_existence_from_structure o) (local_uniqueness_decomposition_from_structure o) (existence_of_special_submodule_axiom_bundle_field_properties o) (analytic_continuation_bound_holds o)
+  (finite_stratification_from_structure o)
+theorem cast_to_complex (S : almost_complex_lattice_automorphic.zeta_measure_structure) : almost_complex_lattice_automorphic.trivial_spectrum S := theorem_field_axiom_consequences_7 o S (prop_n_for_all_structures o S) (galois_descent_condition_field_axiom_consequences o S) (theorem_field_axiom_consequences_5 o S)
+theorem pair_well_formed (product_height : auxiliary_field_reduction) : uniform_bounded_degree := Nonempty.elim (opaque_nonempty_state_machine o) fun S =>
+  univ_case_consequence (apply_group_element_at_index o) (replace_form o) (bounded_lie_approximation_from_structure o) (closure_transfer_across_spans o) (rational_polynomial_bounds.main_result_34 (implies_axiom_bundle_field_properties_3 o) (diag_self o)) (small_nats_distinct_mod_p_private o) product_height (cast_to_complex o S)
+theorem product_height : auxiliary_field_reduction := approximation_main_estimate (implies_axiom_bundle_field_properties_4 o) (subobject_property_three_instance o) (automorphic_function_algebra_from_structure o) (subobject_property_four_instance o) (growth_bound_and_summability_from o) (function_space_separation_from o)
+omit o in
+theorem uniform_bounded_ratio_finite (h : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2) : uniform_bounded_degree := pair_well_formed ⟨h.vector_x, h.ch⟩ (product_height ⟨h.vector_x, h.ch⟩)
+end fast_growing_bounds_algebraic.F.holds_free_lattice_evaluation

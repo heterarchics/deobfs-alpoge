@@ -1,0 +1,17 @@
+import Proofs.rational_integer_multiples
+import Proofs.growth_bound_predicates_2
+import Proofs.polynomial_bound_closure
+import Proofs.bounded_complexity_conjecture
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option synthInstance.maxHeartbeats 80000
+set_option linter.all false
+variable [fast_growing_bounds_algebraic.flat_instance_indexed_norm_entropy_fiber.Sc]
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation
+open Matrix
+section section_name_48
+variable {m : ℕ}
+end section_name_48
+theorem bounded_isometry_decomposition_exists : bounded_isometry_decomposition_matrix_determinant_diophantine_approximation := fun m => ⟨2 * m + 3, fast_growing_bounds_algebraic.polynomial_bound_closure.at_2m_plus_3 m⟩
+end almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation

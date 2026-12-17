@@ -1,0 +1,19 @@
+import Statements.BogomolovMiyaokaYauDefinitions
+import Proofs.proper_flat_smooth_pullback
+import Proofs.computable_height_bound
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+namespace bogomolov_miyaoka_yau
+
+theorem t_maps_to_aeval : BogomolovMiyaokaYau.Statement :=
+  smooth_curve_field_eqs.iff.mpr ⟨bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.computable_bound_existence_from_height_property,
+    bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.feasible_set_def.1,
+    bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.feasible_set_def.2.1,
+    bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.feasible_set_def.2.2.1,
+    bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.feasible_set_def.2.2.2,
+    bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.pullback_proper_flat_smooth_characterization_extended_scheme_height_properties_2,
+    bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties.high_dimensional_fiber_supplementary⟩
+
+end bogomolov_miyaoka_yau

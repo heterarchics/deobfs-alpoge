@@ -1,0 +1,8 @@
+import Proofs.ramsey_type_lift
+import Proofs.exp_growth_bounds
+
+namespace bounded_height_framework.hilbert_nullstellensatz_core.field_extension_data
+
+theorem trivial_implication_wrapper : tower_data_probabilistic_independence_bounds.main_implication_final := opaque_property_implication bounded_cardinality_statement_main
+
+end bounded_height_framework.hilbert_nullstellensatz_core.field_extension_data

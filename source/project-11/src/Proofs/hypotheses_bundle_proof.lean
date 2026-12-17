@@ -1,0 +1,21 @@
+import Proofs.approximation_exponent_algebra
+import Proofs.approximation_threshold
+import Proofs.diophantine_approximation_witness
+import Proofs.polynomial_inequality_witness
+import Proofs.sieve_entropy_bound
+
+namespace multivariate_polynomial_homogeneous
+
+def hypotheses_bundle : Prop :=
+  approximation_monotone_in_exponent_multivariate_polynomial_homogeneous ∧ approximation_mul_multivariate_polynomial_homogeneous ∧ approximation_add_multivariate_polynomial_homogeneous ∧ approximation_pow_multivariate_polynomial_homogeneous ∧ approximation_sqrt ∧ approximation_integer ∧
+  approximation_sum_multivariate_polynomial_homogeneous ∧ approx_monotone_in_threshold ∧ approx_additive ∧ approx_finite_intersection ∧ approx_nonempty_below_card_multivariate_polynomial_homogeneous_2 ∧
+  approx_trivial_zero_multivariate_polynomial_homogeneous_2 ∧ approx_from_weighted_log_sum_multivariate_polynomial_homogeneous_2 ∧ approx_from_integer_bound ∧ witness_existence_from_size_bound ∧
+  sieve_property_statement
+
+theorem hypotheses_bundle_holds : hypotheses_bundle :=
+  ⟨approximation_monotone_proof, approximation_mul_proof, approximation_add_proof, approximation_pow_proof, approximation_sqrt_proof, approximation_integer_proof,
+    main_result_approximation_sum, approx_monotone_in_threshold_proof, approx_additive_proof, approx_finite_intersection_proof, approx_nonempty_below_card_multivariate_polynomial_homogeneous_3,
+    approx_trivial_zero_multivariate_polynomial_homogeneous_3, approx_from_weighted_log_sum_multivariate_polynomial_homogeneous_3, approx_from_integer_bound_trivial, witness_existence_proved,
+    sieve_property_proof_trivial⟩
+
+end multivariate_polynomial_homogeneous

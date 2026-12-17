@@ -1,0 +1,13 @@
+module
+public import Proofs.polynomial_homogenization_lift
+public import Proofs.poly_homogenization_lift
+public import Proofs.drop_option_polynomial
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data
+
+public theorem lift_preserves_field_extension_height_bound : polynomial_homogenization_lift :=
+  polynomial_homogenization_lift.main_result_dual_derivations_frobenius polynomial_homogenization_lift.variable_substitution_lift_main polynomial_homogenization_lift.option_variable_elimination_result
+
+end bounded_height_framework_2.gaussian_theta_transformations.single_map_equivalence_data

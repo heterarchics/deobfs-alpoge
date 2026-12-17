@@ -1,0 +1,23 @@
+module
+public import Proofs.theta_series_modular_forms
+public import Proofs.theta_series_summability
+public import Proofs.gaussian_theta_bounds
+public import Proofs.theta_series_gaussian_bound_2
+public import Proofs.theta_series_sum_sq_bound
+public import Proofs.eta_multiplier_theta_series
+public import Proofs.gaussian_sum_bounds
+public import Proofs.theta_series_norm_bounds
+public import Proofs.prime_lower_bound_chain
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+open bounded_height_framework.diophantine_approximation_bounds.modular_forms_eisenstein_galois
+
+theorem theta_sum_l2_bound_and_bilinear_parameterization : valuation_height_bounds_4.theta_sum_and_bilinear_bound :=
+  secondary_proposition_chain_result
+    (chain_to_sum_sq_bound_conclusion sum_abs_theta_series_component_le_theta_series theta_lower_bound_by_sum_sq_holds theta_series_square_inequality_main)
+    (main_theta_expansion_gaussian_bound_implies_coefficient_bound main_theorem_modular_forms_eisenstein_galois gaussian_sum_bound_holds theta_lower_bound_by_sum_sq_holds)
+
+end valuation_height_bounds_4

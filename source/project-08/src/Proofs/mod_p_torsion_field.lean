@@ -1,0 +1,23 @@
+module
+public import Proofs.division_points_galois_equiv
+public import Proofs.weierstrass_parametrization
+public import Proofs.scaled_lattice_periods
+public import Proofs.period_pair_reduction
+public import Proofs.galois_weierstrass_addition
+public import Proofs.weierstrass_torsion_points
+public import Proofs.elliptic_lattice_torsion
+public import Proofs.field_torsion_rationality
+public import Proofs.root_adjoin_finite_extension
+public import Proofs.two_torsion_weierstrass
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.main_result_and_hypothesis_chain
+
+open torsion_rationality_and_weierstrass_parametrization in
+theorem conditional_mod_p_torsion_field_proof : conditional_mod_p_torsion_field :=
+  division_points_galois_equivariance_main implies_weierstrass_parametrization scaled_lattice_period_pair_scaling normalized_period_pair_exists_torsion_rationality_and_weierstrass_parametrization_2
+    galois_compatible_with_addition_instance main_torsion_rationality_result trivial_self_application
+    field_bound_implication_main root_adjoins_finite_extension_restated main_torsion_theorem
+
+end valuation_height_bounds_4.main_result_and_hypothesis_chain

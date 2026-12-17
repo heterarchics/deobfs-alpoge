@@ -1,0 +1,35 @@
+module
+public import Proofs.witt_vector_divisibility_bound
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework_2.diophantine_approximation_bounds.approximation_teichmuller.birational_geometry_bundle_valuation_extension_main_theorems
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial NumberField Module diophantine_approximation_height_bounds bounded_height_framework_2.height_bound_implications.ratio_in_submodule bounded_height_framework_2.V.number_field_p_adic_transfer
+open bounded_height_framework_2.V (ring_hom_from_pq)
+
+theorem main_implication_chain_consequence_diophantine_approximation_main_4 : main_implication_chain_diophantine_approximation_main_4 := by
+  intro hSA h_param_29 h_intro_42 h_intro_110 d N n k a a' κ E hn
+  obtain ⟨c₀, hc₀⟩ := hSA d N n k a a' κ E hn
+  refine ⟨c₀, fun G => ?_⟩
+  obtain ⟨k₀, hk₀⟩ := hc₀ G
+  refine ⟨k₀, fun k' hk' γ α β σ μ _ _ _ _ den num e u mon τ γ' t s witness_4 F _ _ c x p _ ϕ H_product_rule total_coeff_degree h_nat_degree_bound_3 hrange hτ hs
+    h_forall_b_y h0 hj h_ideal_membership_6 => ?_⟩
+  have h_sum_elim_eq : (fun q : (β ⊕ Bool ⊕ μ × μ) × Fin d => eval₂ ((WittVector.map C).comp (ϕ q.2))
+      (fun l => teichm_ller_lift p (fun _ : variable_index_type_number_field_p_adic_transfer α β μ × Fin d => n) (probabilistic_independence_bounds.alg_closure p) (l, q.2))
+      (constraint_polynomial_system_number_field_p_adic_transfer (specialize c den) (fun l => specialize c (num l)) e u a E mon q.1)) =
+      fun q => eval₂ (WittVector.map C)
+        (fun l => teichm_ller_lift p (fun _ : variable_index_type_number_field_p_adic_transfer α β μ × Fin d => n) (probabilistic_independence_bounds.alg_closure p) (l, q.2))
+        (constraint_polynomial_system_number_field_p_adic_transfer (specialize (ϕ q.2 ∘ c) den) (fun l => specialize (ϕ q.2 ∘ c) (num l)) e u a E mon q.1) := by
+    funext q
+    rw [← MvPolynomial.eval₂_map, h_intro_42.1, h_intro_42.2, funext fun l => h_intro_42.2 _ _ _ _ (ϕ q.2) c (num l)]
+  rw [h_sum_elim_eq] at h_ideal_membership_6
+  obtain ⟨i, hi⟩ := hk₀ k' hk' p (probabilistic_independence_bounds.alg_closure p) α β σ μ (fun i => specialize (ϕ i ∘ c) den)
+    (fun i l => specialize (ϕ i ∘ c) (num l)) e u mon τ γ' t s witness_4 total_coeff_degree h_nat_degree_bound_3 hrange hτ hs h_forall_b_y h0 hj
+    (fun q => ϕ q.2 (x q.1)) h_ideal_membership_6
+  by_contra product_rule_arg
+  refine h_param_29 F d p ϕ _ H_product_rule product_rule_arg i ?_
+  rw [map_mul, map_mul, map_mul, RingHom.map_det, ← h_intro_110]
+  exact hi
+
+end bounded_height_framework_2.diophantine_approximation_bounds.approximation_teichmuller.birational_geometry_bundle_valuation_extension_main_theorems

@@ -1,0 +1,8 @@
+import Proofs.main_approximation_theorem
+import Proofs.diophantine_approximation_conjecture
+
+namespace bounded_height_framework.scheme_height_bounds.main_approximation_theorem
+
+def main_conjecture_five_hypotheses_prop : Prop := main_hypotheses_bundle_main_approximation_theorem → finite_set_statement → bundled_prop_structure_with_evaluation_and_reduction → Core → main_conjecture_statement_scheme_height_bounds_3 → uniform_height_bound_statement_scheme_height_bounds
+
+end bounded_height_framework.scheme_height_bounds.main_approximation_theorem

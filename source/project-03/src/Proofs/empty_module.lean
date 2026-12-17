@@ -1,0 +1,9 @@
+import Proofs.empty_module_16
+import Proofs.gaussian_theta_transforms
+import Proofs.jacobian_vanishing_ideal
+import Proofs.gaussian_theta_transformations_9
+import Proofs.gaussian_theta_ideals
+import Proofs.kahler_wedge_period_integral
+import Proofs.congruence_lattice_membership
+import Proofs.weighted_homogeneous_independence
+import Proofs.gaussian_theta_transitivity

@@ -1,0 +1,33 @@
+import Proofs.monic_splitting_finite_place
+import Proofs.schwarz_lemma_polynomial_roots
+import Proofs.root_separation_height
+import Proofs.finite_place_log_bound
+import Proofs.nonarchimedean_root_bounds
+import Proofs.finrank_scaling_ineq
+import Proofs.condition_c_implication
+import Proofs.schannuel_root_separation
+import Proofs.integer_poly_discriminant
+import Proofs.integer_poly_approximation
+import Proofs.root_magnitude_inequality
+import Proofs.binomial_factor_existence
+import Proofs.discriminant_embedding_bound
+import Proofs.reverse_polynomial_roots
+
+namespace bounded_height_framework.height_bound_conjectures_2.adelic_transcendence_setup
+
+theorem seq_elem : valuation_subring_axioms where
+  discriminant_bound_3 := main_result_schannuel_implication_chain
+  mobius_lift_poly := instance_schannuel_implication_chain_2
+  aux_poly_eval := main_theorem_schannuel_implication_chain
+  pell_approx := integer_polynomial_approximation_schannuel_implication_chain_3
+  schanuel_to_trinomial := main_result_instance_schannuel_implication_chain
+  implication_2 := main_theorem_instance_schannuel_implication_chain
+  finite_to_infinite := instance_schannuel_implication_chain_3
+  bad_prime_bound := trivial_theorem_bad_prime_bound_instance
+  hypotheses_chain := hypotheses_chain_c_conclusion
+  cond_a_implies := condition_a_holds_schannuel_implication_chain
+  h_condition_b_2 := module_main_result_2
+  cond_c_impl := condition_c_theorem
+  cond_d_implies := condition_d_unconditional
+
+end bounded_height_framework.height_bound_conjectures_2.adelic_transcendence_setup

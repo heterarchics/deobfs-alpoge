@@ -1,0 +1,15 @@
+module
+public import Proofs.uniform_height_bound_3
+public import Proofs.minpoly_height_transfer
+public import Proofs.height_bound_conjecture_4
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.diophantine_approximation_bounds.equal_sums_powers_main.pls_height_bound_system
+open elimination_height_bounds NumberField Height MvPolynomial Module bounded_height_framework.V.integral_closure_condition_integral_closure_valuation_correspondence bounded_height_framework.V.algebraic_independence_bounding
+
+def lift_transfer_property_pls_height_bound_system_2 : Prop := vanishing_on_nonbranch → ∀ G G' : ℕ → ℕ, Lift G G' → bounded_height_framework.V.height_bound_framework_2.weighted_family.multivariate_height_bound_height_bounds_transfer G →
+  bounded_height_framework.V.algebraic_independence_bounding.constructible_set_conclusion_bundle.system_height_bound_height_bound_implication_chain G → bounded_height_framework.V.algebraic_independence_bounding.constructible_set_conclusion_bundle.system_height_transfer G → uniform_height_bound_pls_height_bound_system G'
+
+end bounded_height_framework.diophantine_approximation_bounds.equal_sums_powers_main.pls_height_bound_system

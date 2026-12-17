@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.deg_lex_monomial_order
+import Proofs.mv_poly_degree_embedding
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.X
+
+theorem place_wise_matrix_height_bound_valuation_height_main : elliptic_torsion_conjecture.X.normalized_projection_continuity := elliptic_torsion_conjecture.X.rational_dependence_implies_place_wise_height_bound elliptic_torsion_conjecture.E.rational_linear_dependence_instance
+
+end elliptic_torsion_conjecture.X

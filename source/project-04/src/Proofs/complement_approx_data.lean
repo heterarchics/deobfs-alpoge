@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.homogeneous_substitution_inverse
+import Proofs.pderiv_degree_bounds
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.E
+
+theorem existence_of_complement_approximation_data : elliptic_torsion_conjecture.E.euclidean_plane := elliptic_torsion_conjecture.E.main_result_field_extension_existence_3_3 elliptic_torsion_conjecture.E.nonvanishing_linear_combination_exists_field_extension_existence_3 elliptic_torsion_conjecture.E.main_result_field_extension_existence_3_2
+
+end elliptic_torsion_conjecture.E

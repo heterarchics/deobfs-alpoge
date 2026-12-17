@@ -1,0 +1,12 @@
+import Proofs.langlands_chamber_conditions
+
+namespace bounded_height_framework_2.witt_vector_valuation_filtration
+open bounded_height_framework_2.V.four_distinct_indices
+
+def imp_prop_a : Prop := growth_hierarchy_axioms_number_field_approximation_and_witt_vectors → infinite_place_bound_witt_vector_valuation_filtration_3
+
+def imp_prop_b : Prop := growth_hierarchy_axioms_number_field_approximation_and_witt_vectors → relative_height_bound_gaussian_theta_transformations
+
+def imp_prop_c : Prop := growth_hierarchy_axioms_number_field_approximation_and_witt_vectors → degree_bound_from_heights
+
+end bounded_height_framework_2.witt_vector_valuation_filtration

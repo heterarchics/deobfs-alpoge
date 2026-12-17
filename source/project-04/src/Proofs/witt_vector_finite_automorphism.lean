@@ -1,0 +1,9 @@
+import Proofs.valuation_intermediate_field
+import Proofs.derivation_extension
+set_option autoImplicit false
+
+namespace derivation_approximation_framework.valuation_transcendence_basis
+
+theorem witt_vector_finite_automorphism_implication : derivation_approximation_framework.finite_automorphism_implication := fun _ sub to_function vec main_result_assembly_valuation_subring_algebra_extension_invariance _ _ _ _ _ _ cl gt => A.fin sub to_function vec main_result_assembly_valuation_subring_algebra_extension_invariance cl gt
+
+end derivation_approximation_framework.valuation_transcendence_basis

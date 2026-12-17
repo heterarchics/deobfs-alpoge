@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.division_algebra_height_chain
+import Proofs.height_field_extension_3
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.weierstrass_period_bounds
+
+theorem field_embedding_preservation_weierstrass_period_bounds : elliptic_torsion_conjecture.weierstrass_period_bounds.division_algebra_main_chain.field_embedding_preservation_division_algebra_main_chain :=
+  fun F E _ _ _ _ φ x => elliptic_torsion_conjecture.G.invariant_under_embedding_height_bounds_and_derivations F E φ x
+
+end elliptic_torsion_conjecture.weierstrass_period_bounds

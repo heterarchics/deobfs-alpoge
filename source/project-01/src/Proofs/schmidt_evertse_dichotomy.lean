@@ -1,0 +1,60 @@
+import Proofs.poly_degree_bound_derivative
+
+namespace schmidt_evertse_ferretti_toolkit
+
+open elimination_height_bounds MvPolynomial NumberField Height Module Function Set
+
+variable {e : ℕ → ℕ} {C : ℕ → ℕ → ℕ} {n r : ℕ} {F : Type} [Field F] [NumberField F]
+
+theorem logHeight_monotone_under_surjection {ι ι' : Type} [Finite ι] [Finite ι'] {x : ι → F} {y : ι' → F}
+    (h : ∀ l, ∃ m, x l = y m) : logHeight x ≤ logHeight y := by
+  choose φ hφ using h
+  rw [show x = y ∘ φ from funext hφ]
+  exact logHeight_comp_le φ y
+
+theorem Schhmidt_Evertse_Ferretti_dichotomy (h : determinant_height_bound_statement e C) {σ ι B : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] [Fintype B]
+    [DecidableEq B] (β : ι → B) {f : σ → ι} (hf : Injective f) {ρ : ι → MvPolynomial ι ℤ} (hn : Fintype.card ι ≤ n)
+    (hρ : ∀ l ∉ range f, choice_admissibility β n (ρ l)) {x : ι → F} (hx : finite_dg_structure f ρ x) :
+    (∃ H : MvPolynomial σ ℤ, H ≠ 0 ∧ choice_admissibility (β ∘ f) (e n) H ∧ aeval (x ∘ f) H = 0) ∨ ∃ v, dual_tangent_basis_schmidt_evertse_ferretti_toolkit_2 f ρ x v ∧
+      logHeight (fun I : {I : σ → ι // β ∘ I = β ∘ f} => tangent_determinant v I.1) ≤ ∑ s, log_height_by_label β x (β (f s)) +
+        (1 / (n + 1) : ℝ) * ∑ b, log_height_by_label β x b + C n (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
+  classical
+  let E : σ ⊕ {l // l ∉ range f} ≃ ι := .ofBijective (Sum.elim f Subtype.val)
+    ⟨hf.sumElim Subtype.val_injective fun s l hl => l.2 ⟨s, hl⟩, fun l => by
+      by_cases hl : l ∈ range f
+      · exact hl.elim fun s hs => ⟨.inl s, hs⟩
+      · exact ⟨.inr ⟨l, hl⟩, rfl⟩⟩
+  have hE : ∀ s, E.symm (f s) = .inl s := fun s => E.symm_apply_eq.2 rfl
+  have hxE : (x ∘ E) ∘ E.symm = x := by ext l; simp
+  have key : ∀ (w : _ → F) (l : ι), ∑ m, w m * aeval (x ∘ E) (pderiv m (rename E.symm (ρ l))) =
+      ratio_mod_p x (w ∘ E.symm) (ρ l) := fun w l => (derivative_commutes_with_rename E.symm (x ∘ E) w (ρ l)).trans (by rw [hxE])
+  set M : Matrix {l // l ∉ range f} {l // l ∉ range f} F :=
+    .of fun i j => aeval (x ∘ E) (pderiv (.inr j) (rename E.symm (ρ i))) with hM
+  have det_bound_divisibility : M.det ≠ 0 := fun h0 => by
+    obtain ⟨u, hu, h_mul_vec_zero⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
+    have := hx.unique (Sum.elim 0 u ∘ E.symm) (fun s => by simp [hE]) fun l hl => by
+      rw [← key, Fintype.sum_sum_type, ← Pi.zero_apply (M := fun _ => F) (⟨l, hl⟩ : {l // l ∉ range f}), ← h_mul_vec_zero]
+      simp [hM, Matrix.mulVec, dotProduct, mul_comm]
+    exact hu (funext fun j => by simpa using congrFun this (E (.inr j)))
+  choose u hu using fun s : σ => Matrix.mulVec_surjective_iff_isUnit.2
+    ((Matrix.isUnit_iff_isUnit_det M).2 det_bound_divisibility.isUnit) fun i => -aeval (x ∘ E) (pderiv (.inl s) (rename E.symm (ρ i)))
+  have htan : ∀ s (i : {l // l ∉ range f}), ∑ m, Sum.elim (fun t => if s = t then 1 else 0) (u s) m *
+      aeval (x ∘ E) (pderiv m (rename E.symm (ρ i))) = 0 := fun s i => by
+    have := congrFun (hu s) i
+    simp only [hM, Matrix.mulVec, dotProduct, Matrix.of_apply] at this
+    simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
+      Finset.mem_univ, ite_true, mul_comm (u s _), this, add_neg_cancel]
+  have hb : ∀ b, log_height_by_label (β ∘ E) (x ∘ E) b ≤ log_height_by_label β x b := fun b =>
+    logHeight_monotone_under_surjection fun l => ⟨⟨E l.1, l.2⟩, rfl⟩
+  refine (h n σ _ B (β ∘ E) (fun i => rename E.symm (ρ i)) ((Fintype.card_congr E).trans_le hn)
+    (fun i => rename_injective_height_transfer_and_size_bounds id (fun l => by simp) E.symm.injective (hρ i i.2)) F (x ∘ E)
+    (fun s => Sum.elim (fun t => if s = t then 1 else 0) (u s))
+    (fun i => by rw [aeval_rename, hxE]; exact hx.zero i i.2) det_bound_divisibility (fun _ _ => rfl) htan).imp_right fun hI => ?_
+  refine ⟨fun s => Sum.elim (fun t => if s = t then 1 else 0) (u s) ∘ E.symm,
+    ⟨fun s t => by simp [hE], fun s l hl => (key _ l).symm.trans (htan s ⟨l, hl⟩)⟩, le_trans ?_ (hI.trans ?_)⟩
+  · refine logHeight_monotone_under_surjection fun I => ⟨⟨E.symm ∘ I.1, funext fun s => ?_⟩, rfl⟩
+    exact (congrArg β (E.apply_symm_apply _)).trans (congrFun I.2 s)
+  · gcongr with s _ b
+    exacts [hb _, hb _]
+
+end schmidt_evertse_ferretti_toolkit

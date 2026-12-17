@@ -1,0 +1,63 @@
+import Proofs.witt_valuation_bundle
+import Proofs.witt_poly_truncation_eval
+import Proofs.witt_frobenius_vanishing
+import Proofs.growth_function_dominance
+import Proofs.ambient_scheme_bounds
+import Proofs.witt_vector_filtration_bounds_2
+import Proofs.degree_bound_height
+import Proofs.witt_vector_degree_bounds
+import Proofs.witt_vector_filtration_20
+import Proofs.witt_truncation_agreement
+import Proofs.degree_ideal_properties
+import Proofs.monomial_coeff_extract
+import Proofs.ax_hth_main_step
+import Proofs.final_main_result
+import Proofs.ax_hth_unit_scaled_step
+import Proofs.matrix_coefficient_bound
+import Proofs.filtered_submodule_powers
+import Proofs.shift_coefficient_bound
+import Proofs.bounded_poly_approximation
+import Proofs.place_log_height_bounds
+import Proofs.matrix_reduction_main
+import Proofs.matrix_lu_decomposition
+import Proofs.opaque_implication_chain_3
+import Proofs.degree_bound_monotone
+import Proofs.height_degree_bounds_2
+import Proofs.iterated_growth_contra
+
+namespace bounded_height_framework_2.witt_vector_valuation_filtration
+
+theorem seq_elem : birational_geometry_bundle_valuation_extension_main_theorems where
+  build_monic_poly := witt_filtration_implies_evaluation_vanishing
+  algebra := vanishing_implies_degree_bound_transfer
+  wide := implication_growth_bound_instance
+  g_interpolation_def := number_field_reduction_bound
+  input := main_namespace_alias_witt_vector_valuation_filtration_3
+  chain := final_height_bound_result
+  finite_field_main_approximation := main_theorem_chain_one_witt_vector_valuation_filtration_3_3
+  extended_substitution_polynomial := extended_substitution_polynomial
+  linear := main_theorem_58
+  inverse := formal_inverse_function_existence_main
+  exists_floor_interval := schwarz_lemma_type_result
+  computable_pred_degree_bounded := ax_hth_main_step_result
+  normal := theorem_final_result
+  fin2_decompose := unit_scaled_ax_hth_step
+  pair_generator := matrix_coefficient_bound_unconditional
+  main_contradiction_circuit_complexity_encoding := main_theorem_chain_six_holds
+  iterate_lift_bounded := main_theorem_implication_public
+  plain := bounded_poly_closure_implies_auxiliary_approximation
+  kinds := diophantine_implication_assembly
+  matrix_reduction_implication_2 := matrix_reduction_main_result
+  decomposition := graded_decomposition_instance
+  build_chain_data := opaque_implication_chain_8
+  small := witt_vector_level_module_instance
+  step := hypothesis_chain_for_main_holds
+  reduce_to_single_pivot := main_conjecture_tower_height_bound
+
+theorem sufficient_condition_for_small_combination_witt_vector_valuation_filtration_3_3 : sufficient_condition_for_small_combination_witt_vector_valuation_filtration_3_2 := extract_conclusion_one seq_elem
+
+theorem tower_degree_bound_witt_vector_valuation_filtration_3_3 : tower_degree_bound_witt_vector_valuation_filtration_3_2 := extract_conclusion_two seq_elem
+
+theorem diophantine_approximation_bound_witt_vector_valuation_filtration_3_4 : diophantine_approximation_bound_witt_vector_valuation_filtration_3_2 := tower_bound_implies_diophantine tower_degree_bound_witt_vector_valuation_filtration_3_3
+
+end bounded_height_framework_2.witt_vector_valuation_filtration

@@ -1,0 +1,8 @@
+import Proofs.diophantine_implication_chains
+import Proofs.valuation_matrix_transfer
+
+namespace ideal_saturation_main_theorems.D
+
+theorem implication_chain_4 : extended_hypotheses_bundle → B.derivation_decomposition_with_jacobian_ambient_hypotheses_valuation_transfer → algebraic_independence_valuation_transfer_main_implication_chain_4 := fun o f => poly_q.alg_indep_elim o.derivation_axioms_2 f
+
+end ideal_saturation_main_theorems.D

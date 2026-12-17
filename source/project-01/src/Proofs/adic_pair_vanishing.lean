@@ -1,0 +1,6 @@
+import Proofs.ideal_saturation_inst
+
+namespace computable_ideal_bound_torsion
+theorem base_case_trivial_instance : ideal_saturation_main_theorems.height_bounds_and_homogenization 1 0 := ideal_saturation_main_theorems.predicate_holds_one_zero
+theorem preimage_2 : ideal_saturation_main_theorems.spectral_sl2_analytic.conclusion_hypotheses := ideal_saturation_main_theorems.spectral_sl2_analytic.preimage_2
+end computable_ideal_bound_torsion

@@ -1,0 +1,46 @@
+import Proofs.nevanlinna_schottky_adjunction
+import Proofs.holomorphic_lift_volume
+import Proofs.fiberwise_integral_change_var
+import Proofs.meromorphic_order_properties
+import Proofs.linear_form_residual_density
+import Proofs.cone_dimension_filtration
+import Proofs.dual_polynomial_annihilation
+import Proofs.forward_difference_stability
+import Proofs.fiber_decomposition_order_identities
+import Proofs.valuation_weighted_sum_bounds
+import Proofs.asymptotic_roots_approximation
+import Proofs.punctured_ball_measure
+import Proofs.vanishing_submodule_dim
+import Proofs.norm_shift_lipschitz
+import Proofs.filtration_shift_stabilization
+import Proofs.convex_filtration_rank
+import Proofs.graded_shift_operator
+import Proofs.gaussian_kernel_formula
+import Proofs.local_bounded_weighted_spaces
+import Proofs.slice_evaluation_finiteness
+
+namespace bounded_height_framework.height_bound_conjectures_2.noetherian_fiberwise_analysis
+
+theorem seq_elem : conjunction_bundle_main_implication_framework where
+  h_polynomial_existence := dual_polynomial_annihilation
+  fiberwise_integral_finiteness_2 := linear_integral_bounds
+  torsion_module_main_result := filtered_module_shift_properties
+  det_limit_noetherian := asymptotic_roots_approximation
+  saturation := graded_shift_operators
+  cond_implication_prop := holomorphic_lift_volume
+  cond_implication_b := linear_form_residual_and_density
+  fiber_sum_integral := slice_evaluation_and_factorization
+  intermediate_field_of_rat_func := main_theorem_cond_implication_d
+  cond_impl_e := local_bounded_weighted_spaces
+  pointCount := vanishing_submodule_dimension
+  cond_implication_2 := cond_implication_f_chain
+  cond_implication_g_2 := main_theorem_5
+  separation := gaussian_kernel_formula
+  cond_implication := main_result_28
+  basis_existence := meromorphic_order_and_laurent_analysis
+  cond_implication_j_2 := main_conditional_implication_result
+  shifted_filtration_dimension_formula_height_bound_conjectures_3 := main_result_cond_implication_k
+  linear_dim_growth := cond_implication_l_noetherian_fiberwise_analysis_3
+  adjunction := nevanlinna_schottky_growth
+
+end bounded_height_framework.height_bound_conjectures_2.noetherian_fiberwise_analysis

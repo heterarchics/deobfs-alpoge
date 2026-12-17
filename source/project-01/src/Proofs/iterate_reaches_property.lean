@@ -1,0 +1,11 @@
+module
+public import Proofs.strong_growth_ackermann_bound
+
+@[expose] public section
+
+namespace bounded_height_framework_2.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds
+open bounded_height_framework_2.V.primcodable_structure
+
+def iterate_reaches_property (k : ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G : ℕ → ℕ, good_basis_data G → uniform_bound_existence_height_and_lattice_definitions G → lift_chain_structure (iterated_99_composition^[k] G) P
+
+end bounded_height_framework_2.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds

@@ -1,0 +1,7 @@
+import Proofs.frame_pade_approximation
+import Proofs.adic_lifting_condition
+
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.pade_approximation_main
+def prop_pade_approximation_main : Prop := filtration_structure_module_map_teichmuller_2.uniformly_eventually_holds_p_adic_valuation_galois_2 fun e _ => matrix_degree_bounded.ultrafilter_limit_structure_probabilistic_independence_bounds_3 e.𝒜
+end almost_complex_lattice_automorphic.pade_approximation_main

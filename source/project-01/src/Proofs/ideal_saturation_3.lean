@@ -1,0 +1,5 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.flatten_multivariate_poly
+namespace ideal_saturation_main_theorems
+theorem implies_ideal_saturation_main_theorems_6 : d_operator_axioms := uniform_bounded_choice.from_avg
+end ideal_saturation_main_theorems

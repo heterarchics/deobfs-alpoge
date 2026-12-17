@@ -1,0 +1,13 @@
+import Proofs.computability_under_hypotheses
+import Proofs.computable_height_ops
+
+namespace bounded_height_framework.E.weak_weight_structure
+open bounded_height_framework
+
+theorem computability_of_combined_degree_bound_holds : computability_under_hypotheses := fun _ _ =>
+  computable_mul_bounded_height_framework (computable_mul_bounded_height_framework (computable_const_nat_bounded_height_framework 32) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_nat_bounded_height_framework 1)) (computable_const_nat_bounded_height_framework 2)))
+    (computable_add_bounded_height_framework (computable_add_bounded_height_framework (computable_mul_bounded_height_framework (computable_mul_bounded_height_framework (computable_const_nat_bounded_height_framework 128) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_nat_bounded_height_framework 2)) (computable_const_nat_bounded_height_framework 2)))
+      (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_nat_bounded_height_framework 2)) (computable_const_nat_bounded_height_framework 5))) (computable_mul_bounded_height_framework (computable_const_nat_bounded_height_framework 16) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_nat_bounded_height_framework 2)) (computable_const_nat_bounded_height_framework 5))))
+      (computable_mul_bounded_height_framework (computable_const_nat_bounded_height_framework 16) (computable_pow_bounded_height_framework (computable_add_bounded_height_framework Computable.id (computable_const_nat_bounded_height_framework 1)) (computable_const_nat_bounded_height_framework 3))))
+
+end bounded_height_framework.E.weak_weight_structure

@@ -1,0 +1,9 @@
+import Proofs.primrec_computable_closure
+import Proofs.weil_height_norm_bounds
+import Proofs.number_field_degree_bounds
+
+namespace bounded_height_framework.E.weak_weight_structure
+
+def computability_under_hypotheses : Prop := primrec2_pow_primitive_recursive_computability_3 → primcodable_arithmetic_closure → Computable multivariate_polynomial_homogeneous.number_field_height_witt.combined_degree_bound_number_field_height_witt
+
+end bounded_height_framework.E.weak_weight_structure

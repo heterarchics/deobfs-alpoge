@@ -1,0 +1,13 @@
+import Proofs.padic_norm_computability
+import Proofs.span_orthogonality_finvec
+import Proofs.computable_divisibility_predicates
+import Proofs.adic_galois_invariance
+
+namespace matrix_quadratic_forms_2
+
+theorem computability_structure_from_field [Primcodable galois_stabilizer_spec.algebraic_closure_Q_galois_stabilizer_arithmetic] (field : computable_add_mul_on_algebraic_closure) : computability_structure :=
+  have : number_field_discriminant_height_bounds.prime_ideal_containment_set.computable_ring := ⟨field.1, field.2⟩
+  ⟨computable_pred_divisibility_and_bilinear, padic_predicate_computable, computable_ratio_condition padic_predicate_computable field,
+    number_field_discriminant_height_bounds.galois_stable_sets_ring_automorphisms.computable_gen_membership number_field_discriminant_height_bounds.list_aut_equiv_computable_pred_main, computable_pred_span_membership, computable_span_membership_iff⟩
+
+end matrix_quadratic_forms_2

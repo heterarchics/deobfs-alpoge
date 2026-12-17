@@ -1,0 +1,50 @@
+import Proofs.rational_point_cover
+import Proofs.nuhl_transcendence
+import Proofs.valuation_filtration_graded
+import Proofs.ghost_component_witt_bound
+import Proofs.witt_reindex_weight
+import Proofs.witt_frobenius_truncation
+import Proofs.lattice_modular_arithmetic
+import Proofs.approximation_basis_instance
+import Proofs.witt_vector_weight_filtration
+import Proofs.witt_coefficient_filter_bound
+import Proofs.witt_verschiebung_boundedness
+import Proofs.witt_verschiebung_valuation
+import Proofs.witt_verschiebung_filtration_2
+import Proofs.witt_vector_filtration_poly
+import Proofs.valuation_filter_weight
+import Proofs.filtration_power_coefficients
+import Proofs.weighted_degree_filtration
+import Proofs.euler_product_factorization
+import Proofs.restricted_sum_weight
+import Proofs.weighted_sum_bounds
+import Proofs.partition_function_bounds
+import Proofs.filtered_module_rank
+import Proofs.witt_verschiebung_eval
+import Proofs.weight_level_finite_sets
+import Proofs.teichmuller_power_vanishing
+import Proofs.witt_vector_truncation_bound
+import Proofs.witt_vector_filter_bounds_2
+import Proofs.valuation_filtered_ring
+import Proofs.witt_vector_filtration_bounds
+import Proofs.witt_vector_norm_coeff
+
+namespace bounded_height_framework.V
+
+open bounded_height_framework.height_bound_implications.derivation_on_polynomial_ring in
+theorem all_naturals_are_units_holds : bounded_height_framework.height_bound_implications.shift_invariance_bounds.derivation_height_bounds :=
+  hypotheses_imply_conclusion (rational_point_counting_hypotheses witt_vector_teichmuller_alias frobenius_coefficient_bound_witt_vector_filtration_and_weighted_graded_3 complexity_bound_B scalar_mult_coefficient_bound_main combined_witt_filtration_bounds
+    main_result_63 main_theorem_33 corollary_pull_power_identity witt_vector_ring_homomorphism witt_vector_property) main_result_witt_approximation witt_vector_differential_divisibility_instance
+    main_existence_result_2 clear
+
+open bounded_height_framework.height_bound_implications.padic_integrality in
+theorem basis_existence_property_holds : bounded_height_framework.height_bound_implications.Core.basis_existence_property_core_diophantine_approximation := approximation_implies_basis_instance core_holds
+
+open bounded_height_framework.height_bound_implications.bounded_pole_structure in
+theorem existence_good_polynomial_three_asserted : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p], witt_vector_weighted_frobenius p K :=
+  fun p _ K _ _ => large_opaque_conclusion p K (witt_main_result p) multivariate_polynomial_filtration_bound_conclusion (witt_vector_main_result_2 p) (prime_field_has_frobenius p K)
+    (witt_filtration_exists_for_field p K) (main_theorem_char_p_2 p K) (main_result_in_char_p_holds p K) (multiply_by_X_s_aeval p K) (holds_for_all_primes p)
+    (main_result_wrapper p) (shifted_weight_bound_for_all_primes p) (main_result_7_2 p) (filtered_module_nonzero_element_for_every_field K) (main_result_prime_field_2 p K)
+    (main_result_prime_field_witt_verschiebung_filtration p K)
+
+end bounded_height_framework.V

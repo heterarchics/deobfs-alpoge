@@ -1,0 +1,19 @@
+import Statements.AbcInequalityRelative
+import Proofs.diophantine_tower_bounds
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_relative_form_equality
+
+theorem absolute_log_height_definitional_equality : @AbcInequalityRelative.AbcStatement.absoluteLogHeight = @_root_.diophantine_approximation_height_bounds.ht := rfl
+theorem logarithmic_radical_statement_eq : @AbcInequalityRelative.AbcStatement.logarithmicRadical = @_root_.diophantine_approximation_height_bounds.normalized_varying_places_height := rfl
+theorem relative_at_definitional_equality : @AbcInequalityRelative.Arithmetic.RelativeForm.RelativeAt = @_root_.bounded_height_framework.field_jacobian_criterion_main.height_bound_statement_field_jacobian_criterion_main := rfl
+theorem abc_relative_fixed_degree_equality : @AbcInequalityRelative.Arithmetic.FixedDegree.AbcRelativeFixedDegree = @_root_.bounded_height_framework.witt_vector_valuation_filtration.tower_degree_bound_witt_vector_valuation_filtration_3_2 := rfl
+
+theorem T_r_determine_point : AbcInequalityRelative.RelativeForm = (_root_.bounded_height_framework.witt_vector_valuation_filtration.tower_degree_bound_witt_vector_valuation_filtration_3_2) := rfl
+
+theorem relative_form_holds : AbcInequalityRelative.RelativeForm := Eq.mpr T_r_determine_point _root_.bounded_height_framework.witt_vector_valuation_filtration.tower_degree_bound_witt_vector_valuation_filtration_3_3
+
+end abc_relative_form_equality

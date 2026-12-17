@@ -1,0 +1,23 @@
+module
+public import Proofs.wronskian_dual_height_bound
+public import Proofs.main_conjecture_height_bound
+public import Proofs.bounded_degree_system
+public import Proofs.monomial_product_homogeneity
+public import Proofs.weighted_homogeneous_euler
+public import Proofs.minimal_prime_specialization
+public import Proofs.algebraic_adjoin_differentials
+public import Proofs.weighted_poly_approximation
+public import Proofs.height_bound_frames
+public import Proofs.maps_to_ring_hom
+public import Proofs.log_height_sum_bound
+public import Proofs.log_discriminant_height
+
+@[expose] public section
+
+namespace bounded_height_framework.V.height_bound_system
+
+theorem main_result_128 (bound_with_fin_indices : uniform_finiteness_condition) (gate : all_degree_approximation) : elimination_height_bounds.height_bound_system :=
+  main_theorem_height_bound_system bound_with_fin_indices derivation_logarithmic_matrix.dual_exists_main derivation_logarithmic_matrix.auxiliary_height_bound_theorem gate height_bound_algebraic_independence.main_conjecture_bound_statement_height_bound_algebraic_independence finite_search_yields_rational_solution main_result_module_statement vanishing_on_nonbranch_image
+    maximal_irreducible_components exit implies_approximation_proved height_bound_with_frames_holds frames_property_linear_growth_main main_result_11 main_bound_proposal_holds
+
+end bounded_height_framework.V.height_bound_system

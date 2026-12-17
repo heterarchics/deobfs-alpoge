@@ -1,0 +1,11 @@
+import Proofs.good_valuation_transfer
+import Proofs.derivation_adjoin_chain
+import Proofs.derivation_extension_valuation
+set_option autoImplicit false
+
+namespace ideal_saturation_main_theorems.B
+
+theorem chained_implication_to_valuation_bound : ambient_hypotheses_bundle_ambient_hypotheses_valuation_transfer → axiom_structure_exists → nonvanishing_with_valuation_control → transfer_to_algebraically_closed → valuation_bound_with_derivations_ambient_hypotheses_valuation_transfer := fun o =>
+  existence_of_good_step.from_avg o.derivation_axioms_2 o.local_ring_unit_property_2 o.prop_finite_descent o.down fun _ _ _ _ _ h => derivation_extension_valuation.lift_to_over_mk algebraic_closure_Q_galois_stabilizer_arithmetic h
+
+end ideal_saturation_main_theorems.B

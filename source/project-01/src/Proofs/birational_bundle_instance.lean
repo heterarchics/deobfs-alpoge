@@ -1,0 +1,185 @@
+import Background.smooth_resolution_schemes
+import Proofs.birational_bundle_conclusion
+import Proofs.bounded_presentation_exists
+import Proofs.complexify_bilinear_form
+import Proofs.polar_integral_fubini
+import Proofs.analytic_on_open_set
+import Proofs.second_derivative_equivalence
+import Proofs.mollifier_construction
+import Proofs.mean_value_inequality_bound
+import Proofs.mollified_approximation_bounds
+import Proofs.hermitian_eigenvalue_bounds
+import Proofs.analysis_limit_helpers
+import Proofs.exp_integral_bound
+import Proofs.directional_derivative_smooth
+import Proofs.mollification_l2_convergence
+import Proofs.mollifier_convergence
+import Proofs.fderiv_weight_l2_estimates
+import Proofs.smooth_transition_integral
+import Proofs.multivariable_approximation_3
+import Proofs.smooth_extension_quadratic_form
+import Proofs.cauchy_binet_gram_det
+import Proofs.analytic_ball_exp_bounds
+import Proofs.vitali_covering_approximation
+import Proofs.hessian_approximation
+import Proofs.multivariable_approximation_4
+import Proofs.polynomial_lipschitz_growth
+import Proofs.root_approximation_analytic
+import Proofs.multivariable_approximation_5
+import Proofs.shifted_polynomial_roots
+import Proofs.smooth_approximation_bounds
+import Proofs.squared_norm_perturbation
+import Proofs.mv_polynomial_approximation
+import Proofs.cone_fiber_properties
+import Proofs.jacobian_cone_quadratic_form
+import Proofs.hermitian_manifold_instance
+import Proofs.norm_quadratic_integral_bounds
+import Proofs.hermitian_scaling_bound
+import Proofs.polynomial_unit_ball_approx
+import Proofs.unit_ball_integrability_class
+import Proofs.cone_relation_holomorphic
+import Proofs.norm_sq_energy_scalar_invariance
+import Proofs.norm_quadratic_bound
+import Proofs.analytic_extension_sphere
+import Proofs.analytic_posdef_cholesky
+import Proofs.analytic_norm_integral_bounds
+import Proofs.cone_coordinate_estimates
+import Proofs.hermitian_trace_bound
+import Proofs.quadratic_form_compact_bound
+import Proofs.nonneg_trivial_implication
+import Proofs.cone_analytic_section
+import Proofs.dot_product_analytic_deriv
+import Proofs.trivial_base_case
+import Proofs.norm_ratio_taylor_bounds
+import Proofs.analytic_continuity_complex
+import Proofs.multivariable_approx
+import Proofs.unit_disk_integral_transfer
+import Proofs.smooth_shift_approximation
+import Proofs.softplus_sigmoid_scaled_2
+import Proofs.quadratic_defect_angle
+import Proofs.dual_basis_approximation
+import Proofs.second_derivative_smoothness_2
+import Proofs.vector_norm_ratio_limits
+import Proofs.multivariable_approximation_norm
+import Proofs.norm_analytic_continuity
+import Proofs.analytic_nonvanishing_polynomial
+import Proofs.quadratic_form_scaling
+import Proofs.graded_ring_proj_spec
+import Proofs.localized_ideal_generation
+import Proofs.scheme_cover_lift
+import Proofs.scheme_resolution_property
+import Proofs.homogeneous_euler_identity
+import Proofs.homogeneous_eval_representation
+import Proofs.low_degree_approximation
+import Proofs.vandermonde_derivations
+import Proofs.valuation_subring_cover_2
+import Proofs.irreducible_poly_char
+import Proofs.irreducible_degree_implication
+import Proofs.algebraic_dependence_eval
+import Proofs.partial_deriv_poly_eval
+import Proofs.poly_coefficient_norm_bound
+import Proofs.aeval_continuity_density
+import Proofs.multivariable_approximation
+import Proofs.nonvanishing_cone_solution
+import Proofs.alg_hom_eval_lift
+import Proofs.homogenize_eval_independence
+import Proofs.approximation_ratio_bounds
+import Proofs.algebraic_eval_inductive
+
+namespace bounded_height_framework_2.main_multivariable_approximation
+
+theorem exists_cone_with_stratification_property : ∃ R : ideal_sheaf_smooth_resolution.stratification_class.{0}, ideal_sheaf_smooth_resolution.resolution_axiom_A R :=
+  ideal_sheaf_smooth_resolution.holds_ideal_sheaf_smooth_resolution_4.imp fun _ h => h.1
+
+theorem seq_elem : birational_geometry_bundle_valuation_extension_main_theorems where
+  second_derivative_axioms_2 := second_derivative_axioms_holds
+  circle_avg_identities := circle_average_identities_restated
+  cauchy_integral_torus_2 := complex_analytic_domain_main_result
+  equiv_solution_concepts := hypothesis_implies_conclusion_a
+  mollified_function_value := main_theorem_mollification
+  harmonic_approx := mean_value_inequality_instance
+  second_deriv_at_max := main_result_prop_triple_implication
+  second_deriv_hessian_bounds := main_result_86
+  weighted_homogeneous_main := main_result_18
+  subharmonic_jensen_bounds_2 := quadruple_implication_chain_b
+  bochner_inequality := bochner_inequality_main_theorem
+  h_triple_implication_2 := main_result_prop_triple_implication_b
+  chain_a_main := main_prop_implication_chain_a
+  implication_chain_b := main_theorem_implication_chain_b
+  smooth_norm_props := main_result_prop_implication_chain_c
+  weighted_approximation_2 := main_result_166
+  prop_chain_e_3 := second_derivatives_imply_real_to_complex_approximation
+  main_implication_20 := main_result_77
+  smooth_approx_tools := main_implication_chain_g
+  covering_approximation_property_2 := covering_approximation_property_instance
+  prop_implication_main := main_result_59
+  partition_perturbation_invariance_2 := holds_main_multivariable_approximation
+  analytic_solution_set := transcendental_locus_properties
+  analytic_continuation_imaginary_axis := main_theorem_placeholder_main_multivariable_approximation
+  implication_chain_j_2 := main_implication_chain_result_main_multivariable_approximation
+  liouville_growth := main_result_main_multivariable_approximation
+  main_implication_24 := placeholder_prop_implication_chain_l
+  pointwise := prop_implication_chain_main_main_multivariable_approximation
+  lin_indep_weighted_bound := implication_chain_n_main_multivariable_approximation
+  cone_reg_prop := homogeneous_fiber_properties_main_result
+  dual_frame_valuation_extension_dual_height_bound_instances := main_result_from_implication_chain
+  cone_bound_implication_2 := prop_c_hermitian_manifold_instance
+  derivative_norm_bound_2 := derivative_norm_integral_bound_trivial
+  cone_bound_implication := final_main_result
+  analytic_inverse := analytic_vector_inverse_main
+  idempotent := analytic_projection_factorization_holds
+  cone_trivialization := main_result_prop_implication_chain_main_multivariable_approximation
+  prop_g_main_approx := main_theorem_cone_bound_implication_chain_3
+  regular := prop_h_instance_main_multivariable_approximation
+  h_real_complex_decomp := kaehler_differential_main_result_holds
+  analytic_factorization_4 := main_result_112
+  cone_normalization := lift_preserves_transcendental_property
+  gram_determinant_2 := main_theorem_55
+  computable_structure_def := prop_i_from_weight_and_hermitian_hypotheses
+  cone_log_bound := final_main_theorem
+  prop_f_hypothesis := prop_hypothesis_chain_f_trivial_implication
+  fin2_decompose := main_result_27
+  families := derivation_extension_implies_cone_approximation_cone_bound_implication_chain
+  circle_avg_estimates := trivial_base_case_prop_m
+  cone_exp_avg_bound := cone_exponential_average_bound_main_multivariable_approximation_3
+  deriv_regularity := hypothesis_chain_j_holds
+  prop_n_hypothesis := module_prop_n_assertion
+  discr_bound_2 := main_result_prop_o_cone_bound_implication_chain
+  cone_approx_prop := opaque_hypothesis_chain
+  chain_a_implication := main_result_prop_chain_a
+  local_approx_implication := main_theorem_main_multivariable_approximation_2
+  extend := approximate_derivation_valuation_extension
+  prop_chain_c_implication_2 := top_level_prop_chain_conclusion
+  h_chain_p_impl := hypothesis_chain_proposition
+  bounding_function_f := main_theorem_prop_chain_d
+  circle_avg_jensen := main_prop_chain_evidence
+  prop_chain_implication_2 := prop_chain_f_main_result
+  main_multivariable_approx := main_result_167
+  scheme_covering_implication := existence_of_scheme_covering_main_multivariable_approximation_2
+  ideal_generation_prop_2 := ideal_generation_property_holds
+  ideal_gen_implies_sheaf_pullback := ideal_generation_implies_sheaf_pullback_main_multivariable_approximation_3
+  covering_implication_2 := resolution_implies_main_result exists_cone_with_stratification_property
+  cone_existence := cone_existence_for_smooth_main_multivariable_approximation_2
+  birational := elliptic_curve_membership
+  span_to_transcendence_basis_existence_main := span_to_transcendence_basis_existence_main_multivariable_approximation_2
+  h_spanning_implies := main_result_6
+  structured_implies := structured_data_implies_valuation_subring_cover
+  irred_poly_char := irreducible_polynomial_characterization_holds
+  bounded_lin_indep := opaque_prop_implication_4_holds
+  analytic_solution_data := existence_of_analytic_solution_data_main_multivariable_approximation_2
+  deriv_compat_2 := derivation_compatibility_with_analytic_ratio_main_multivariable_approximation_2
+  bounded_ratio_impl := symbolic_dynamics_implication
+  density_main_approx := density_of_nonvanishing_homomorphisms_main_multivariable_approximation_2
+  lin_indep_from_norm := prop_implication_6_main_main_multivariable_approximation
+  main_implication_chain_e_2 := main_theorem_nonvanishing_cone_solution
+  cone_nonvanish := polynomial_ratio_implies_cone_nonvanishing
+  reduce_to_single_pivot := partial_derivative_degree_bounds
+  chain_b := prop_implication_chain_b_holds_main_multivariable_approximation
+  ideal_membership_implication_holds := prop_implication_chain_c_main_multivariable_approximation_3
+  homogeneous_polynomial_ideal_implication_holds := prop_def_i
+
+theorem ideal_membership_implication_holds : ideal_membership_implication := (birational_bundle_conclusion seq_elem bounded_presentation_nonempty).1
+
+theorem homogeneous_polynomial_ideal_implication_holds : homogeneous_nonvanishing_implies_witness := (birational_bundle_conclusion seq_elem bounded_presentation_nonempty).2
+
+end bounded_height_framework_2.main_multivariable_approximation

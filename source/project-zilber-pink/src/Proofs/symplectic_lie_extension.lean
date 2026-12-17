@@ -1,0 +1,33 @@
+import Proofs.cocycle_lie_ideal
+import Proofs.fin4_modular_rational_integer
+import Proofs.height_machine_bundle
+
+set_option autoImplicit false
+noncomputable section
+namespace matrix_quadratic_form_bounds
+open Matrix Complex MvPolynomial
+attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+variable {g : ℕ}
+
+namespace poly_q
+
+theorem symplectic_action_implies_cocycle_monotonicity : symplectic_action_axiom → cocycle_and_monotonicity := fun _ => cocycle_monotonicity_holds
+theorem prop_3677 : symplectic_action_axiom → automorphism_symplectic_coherence_matrix_quadratic_form_bounds → automorphism_inverse_symplectic_matrix_quadratic_form_bounds → eigenvalue_bound_set := c_i_nonzero
+theorem prop_3678 : cocycle_and_monotonicity → global_approximation_property → eigenvalue_bound_set → zero_sum_existence := main_result_step_two
+theorem matrix_divisibility_scaling_lie_ideal_classification_and_cocycle : matrix_divisibility_scaling_matrix_quadratic_form_bounds := matrix_divisibility_scaling_result
+theorem subspace_relation_preservation_lie_ideal_classification_and_cocycle : pade_approximation_main → matrix_divisibility_scaling_matrix_quadratic_form_bounds → ring_hom_commutes := fun _ => abs_le_one_cases
+theorem existence_of_gamma_extension_lie_ideal_classification_and_cocycle : symplectic_action_axiom → axiom_equivariance → axiom_compact_finiteness → differential_order → automorphism_transitivity_and_group_action_matrix_quadratic_form_bounds → cocycle_and_monotonicity → primality_on_support → zero_sum_existence → F.lie_algebra_padic_definitions → m_def_11 := main_result_step_three
+theorem subspace_containment_from_relation_lie_ideal_classification_and_cocycle : symplectic_action_axiom → pade_approximation_main → analytic_coordinate_subalgebra → gram_matrix_determinant → field_descent_valuation → eigenvalue_bound_set → main_rank_bound → matrix_divisibility_scaling_matrix_quadratic_form_bounds → ring_hom_commutes → functor_preserves_fn := fun _ _ _ => linear_bound_coefficient
+theorem existence_of_lie_extension_lie_ideal_classification_and_cocycle : symplectic_action_axiom → galois_gl_finite_fiber → field_descent_valuation → local_orbit_stability → differential_order → automorphism_transitivity_and_group_action_matrix_quadratic_form_bounds → m_property → primality_on_support → zero_sum_existence → m_def_11 → functor_preserves_fn → F.lie_algebra_padic_definitions → functor_preserves_tg :=
+  fun a b c d e f _ => main_result_final a b c d e f
+theorem equal_rank_lie_extension_lie_ideal_classification_and_cocycle : symplectic_action_axiom → galois_gl_finite_fiber → field_descent_valuation → axiom_equivariance → axiom_compact_finiteness → differential_order → primality_on_support → eigenvalue_bound_set → zero_sum_existence → ring_hom_commutes → m_def_11 → functor_preserves_tg → F.lie_algebra_padic_definitions → monomial_decomposition :=
+  fun a b c d e _ => main_classification_result a b c d e
+theorem lie_isomorphism_from_orbit_cover_lie_ideal_classification_and_cocycle : symplectic_action_axiom → galois_gl_finite_fiber → field_descent_valuation → axiom_equivariance → axiom_compact_finiteness → eigenvalue_bound_set → main_rank_bound → ring_hom_commutes → functor_preserves_tg → mv_poly_subst_adjoin := secondary_classification_result
+theorem specialization_preserves_fixed_space_relation_lie_ideal_classification_and_cocycle : pade_approximation_main → analytic_coordinate_subalgebra → automorphism_inverse_symplectic_matrix_quadratic_form_bounds → eigenvalue_bound_set → matrix_divisibility_scaling_matrix_quadratic_form_bounds → product_ideal_membership_ideal_membership_bounds := fun _ _ => combined_symplectic_specialization_result
+theorem lie_lattice_transfer_property_lie_ideal_classification_and_cocycle : self_referential_minimal_divisor_alt → bounded_lattice_approximation → analytic_coordinate_subalgebra → galois_gl_finite_fiber → field_descent_valuation → axiom_dimension_formula → special_element_in_closure → special_elements_countable_zero_rank → eigenvalue_bound_set → ring_hom_commutes → monomial_decomposition → mv_poly_subst_adjoin → product_ideal_membership_ideal_membership_bounds → lie_lattice_transfer_property_matrix_quadratic_form_bounds := conj
+theorem all (o : hypothesis_bundle_with_implications) : hypothesis_bundle_with_implications :=
+  { o with symplectic_action_implies_cocycle_monotonicity := symplectic_action_implies_cocycle_monotonicity, prop_3677 := prop_3677, prop_3678 := prop_3678, matrix_divisibility_scaling_lie_ideal_classification_and_cocycle := matrix_divisibility_scaling_lie_ideal_classification_and_cocycle, subspace_relation_preservation_lie_ideal_classification_and_cocycle := subspace_relation_preservation_lie_ideal_classification_and_cocycle, existence_of_gamma_extension_lie_ideal_classification_and_cocycle := existence_of_gamma_extension_lie_ideal_classification_and_cocycle, subspace_containment_from_relation_lie_ideal_classification_and_cocycle := subspace_containment_from_relation_lie_ideal_classification_and_cocycle, existence_of_lie_extension_lie_ideal_classification_and_cocycle := existence_of_lie_extension_lie_ideal_classification_and_cocycle,
+           equal_rank_lie_extension_lie_ideal_classification_and_cocycle := equal_rank_lie_extension_lie_ideal_classification_and_cocycle, lie_isomorphism_from_orbit_cover_lie_ideal_classification_and_cocycle := lie_isomorphism_from_orbit_cover_lie_ideal_classification_and_cocycle, specialization_preserves_fixed_space_relation_lie_ideal_classification_and_cocycle := specialization_preserves_fixed_space_relation_lie_ideal_classification_and_cocycle, lie_lattice_transfer_property_lie_ideal_classification_and_cocycle := lie_lattice_transfer_property_lie_ideal_classification_and_cocycle }
+
+end poly_q
+end matrix_quadratic_form_bounds

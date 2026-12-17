@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.homogeneous_substitution_inverse
+import Proofs.pderiv_degree_bounds
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.E
+
+theorem main_result_58 : elliptic_torsion_conjecture.E.grid_pair := elliptic_torsion_conjecture.E.main_result_field_extension_existence_3_3 elliptic_torsion_conjecture.E.nonvanishing_linear_combination_public elliptic_torsion_conjecture.E.substitution_degree_bounds_public
+
+end elliptic_torsion_conjecture.E

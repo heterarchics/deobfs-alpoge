@@ -1,0 +1,12 @@
+import Proofs.opaque_predicate_bounds
+import Proofs.factorial_bound_representation
+import Proofs.mv_poly_vanishing_bounds
+
+set_option autoImplicit false
+
+namespace matrix_quadratic_form_bounds.N
+
+theorem root_map_closed_map : reduction_main_conjunction ∧ divisibility_and_base_condition ∧ ring_iso_image_condition ∧ log_height_bound_siegel_theta_bound (N_factorial_bound iterated_growth_bounds.size) (N_combined_bound iterated_growth_bounds.size) (N_sum_bound iterated_growth_bounds.size) ∧ multivariate_polynomial_vanishing_siegel_theta_bound n_aux_definition rel :=
+  ⟨reduction_main_conjunction_holds_siegel_theta_bound_2, opaque_main_result_siegel_theta_bound, opaque_theorem_15, size_function_has_property, composition_n_aux_and_rel⟩
+
+end matrix_quadratic_form_bounds.N

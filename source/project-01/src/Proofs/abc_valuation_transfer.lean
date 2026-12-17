@@ -1,0 +1,50 @@
+import Proofs.auxiliary_data_existence
+import Proofs.closure_axioms_instance
+import Proofs.abc_coordinate_extension
+import Proofs.implication_chain_saturation
+import Proofs.abc_local_max_bound
+import Proofs.ideal_saturation_implication_3
+import Proofs.holomorphic_integral_bounds
+import Proofs.abc_compactness
+import Proofs.partition_log_implication
+import Proofs.ramification_analytic_abc
+import Proofs.abc_eval_surjectivity
+import Proofs.proliferation_implication
+import Proofs.weighted_sum_ratio_bound
+import Proofs.derivation_valuation_main
+
+open bounded_height_framework_2.main_multivariable_approximation
+
+namespace ideal_saturation_main_theorems
+
+theorem resolution_implication_chain_instance : resolution_implication_chain where
+  resolve := abc_conjecture_implies_coordinate_ratio_extension
+  derivation_valuation_main_2 := implication_chain_ideal_saturation_main_theorems_5
+  second_order_bound := abc_conjecture_implies_local_max_bound
+  measure_comparison := implication_chain_ideal_saturation_main_theorems_4
+  resolution_implies_bound := implies_main_result_ideal_saturation_main_theorems
+  compactness_limit := abc_implies_compactness_subsequence_limit
+  vanishing_hom_set := opaque_four_prop_implication_chain
+  vanishing_divisibility := abc_to_vanishing_weight_divisibility
+  resolution_implication := abc_conjecture_implies_evaluation_surjectivity
+  proliferation_weight := main_implication_chain_to_abstract_proliferation
+
+theorem abc_conjecture_holds : full_assumptions_bundle_extended :=
+  have z := derivation_frame_existence.main_assumptions_bundle_conclusion
+  have s := seq_elem
+  have substitution_hom := s.equiv_solution_concepts z.second_derivative_axioms_2
+  have sum_is_type_fn := s.mollified_function_value substitution_hom
+  ⟨z, substitution_hom, s.harmonic_approx, s.weighted_approximation_2 z.second_derivative_axioms_2 z.cauchy_integral_torus_2 sum_is_type_fn (s.smooth_norm_props z.second_derivative_axioms_2 (s.implication_chain_b z.second_derivative_axioms_2
+    (s.h_triple_implication_2 z.second_derivative_axioms_2 s.bochner_inequality) (s.chain_a_main z.cauchy_integral_torus_2 sum_is_type_fn))), s.analytic_continuation_imaginary_axis z.second_derivative_axioms_2,
+    s.pointwise z.cauchy_integral_torus_2 z.analytic_solution_set, s.liouville_growth z.cauchy_integral_torus_2 z.analytic_solution_set,
+    derivation_frame_existence.main_hypotheses_bundle_holds.wedge_well_defined z.analytic_solution_set z.cauchy_integral_torus_2 z.analytic_solution_data z.deriv_compat_2 derivation_frame_existence.instance_of_structure.derivation_axioms_2⟩
+
+theorem irreducibility_data_holds : irreducibility_data :=
+  ⟨derivation_approximation_framework.Top.unique_derivation_extension_main, derivation_approximation_framework.Top.derivation_valuation_dichotomy_main, derivation_approximation_framework.Top.valuation_extension_property_main, derivation_approximation_framework.Top.height_function_diameter_properties_derivation_valuation_main_theorems, derivation_approximation_framework.Top.norm_small_vector_lattice_conclusion, derivation_approximation_framework.Top.height_function_characterizes_triviality_derivation_valuation_main_theorems,
+    derivation_approximation_framework.Top.height_property_existence_and_transfer_theorem, derivation_approximation_framework.Top.prime_ideal_proportionality_theorem, derivation_approximation_framework.Top.derivation_trivial_action_derivation_valuation_main_theorems, derivation_approximation_framework.Top.top_level_prop_5, derivation_approximation_framework.Top.top_level_prop_11⟩
+
+theorem valuation_transfer_conditions_hold : prop_valuation_transfer_condition ∧ prop_ideal_valuation_transfer_condition := main_resolution_theorem_ideal_saturation_main_theorems sum_map_inl_x irreducibility_data_holds closure_axioms_instance_with_rings ratio_le_sum_cross abc_conjecture_holds resolution_implication_chain_instance
+
+theorem ideal_valuation_transfer_condition_holds : prop_ideal_valuation_transfer_condition := valuation_transfer_conditions_hold.2
+
+end ideal_saturation_main_theorems

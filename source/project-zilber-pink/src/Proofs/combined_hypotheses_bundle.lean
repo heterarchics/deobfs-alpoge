@@ -1,0 +1,10 @@
+import Proofs.admissible_submodule_convergence
+import Proofs.bounded_covering_family
+
+structure fast_growing_bounds_algebraic.J.combined_six_hypotheses_bundle : Prop where
+  sufficient_hypotheses_imply_main_result : fast_growing_bounds_algebraic.uniform_bounded_finiteness
+  equivalence_implies_property_transfer : fast_growing_bounds_algebraic.reduction_axioms
+  good_parameters_existence : fast_growing_bounds_algebraic.separation_with_field_bound
+  extension_is_galois : fast_growing_bounds_algebraic.galois_automorphisms_alg_closure
+  fiber_count_table : fast_growing_bounds_algebraic.graph_size_condition
+  fixed_complexity_existence : fast_growing_bounds_algebraic.growth_bound_monotonicity

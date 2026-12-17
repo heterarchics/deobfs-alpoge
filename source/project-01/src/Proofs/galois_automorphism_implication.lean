@@ -1,0 +1,5 @@
+import Proofs.alg_ind_iso_eval
+import Proofs.homogeneous_vanishing_2
+set_option autoImplicit false
+
+theorem height_chain_conjectures.approximation_germ_main.implication_a_o_e_f_to_q : height_chain_conjectures.approximation_germ_main.conjecture_triple_galois_automorphism_implies_prime_proportionality := height_chain_conjectures.bidegree_submodule.pow fun _ _ _ _ _ _ h => h.inv_2

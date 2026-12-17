@@ -1,0 +1,91 @@
+module
+public import Proofs.bezout_resultant_bound_2
+public import Proofs.polynomial_l1_norm
+public import Proofs.separable_shifted_polynomials
+public import Proofs.local_density_factors
+public import Proofs.periodic_count_density
+public import Proofs.radical_valuation_bounds
+public import Proofs.local_root_density
+public import Proofs.root_count_progression
+public import Proofs.complexity_lower_bounds
+public import Proofs.computable_function_ops
+public import Proofs.kth_power_free_density
+public import Proofs.local_density_root_counting_2
+public import Proofs.squarefree_counting
+public import Proofs.bezout_squarefree_counting
+public import Proofs.bezout_root_count
+public import Proofs.root_count_mod_bound
+public import Proofs.finset_shift_cardinality_2
+public import Proofs.euler_product_density
+public import Proofs.polynomial_degree_support_bound
+public import Proofs.base_e_polynomial_encoding
+public import Proofs.poly_height_bounds
+public import Proofs.mv_poly_gcd_density
+public import Proofs.schwartz_zippel_density
+public import Proofs.fiber_count_prime_factor_bound
+public import Proofs.zero_count_base_case
+public import Proofs.fin_succ_poly_equiv
+public import Proofs.poly_degree_rename
+public import Proofs.separable_height_bound
+public import Proofs.valuation_log_contrib
+public import Proofs.algebraic_integer_height_bound
+public import Proofs.discriminant_root_bounds
+public import Proofs.irreducible_factor_height
+public import Proofs.root_count_local_density
+public import Proofs.prime_square_nondivisibility
+public import Proofs.mv_poly_eval_height_bound
+public import Proofs.mv_poly_density_counting
+public import Proofs.multivariate_density_root_counting
+public import Proofs.computable_iteration_height
+public import Proofs.squarefree_zero_count
+public import Proofs.valuation_discriminant_bound
+public import Proofs.padic_valuation_irreducible
+public import Proofs.local_density_root_counting
+public import Proofs.periodic_predicate_counting
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.residue_field_derivations
+
+theorem approximation_error_bound_from_K : approximation_bound_from_K :=
+  bezout_root_count_to_approximation_bound bezout_bound_main_theorem opaque_theorem_root_count_bound
+    (main_result_26 opaque_theorem_root_count_bound) finset_shift_bundle
+    auxiliary_polynomial_degree_coefficient_bound_main separability_preserved_by_shifted_composition main_implication_chain_one_local_density_root_counting_3
+    main_theorem_45 main_result_coprime_count_error_bound main_implication_chain_three_local_density_root_counting_2
+    main_result_27
+
+theorem no_kth_power_root_lower_bound : no_kth_power_root_bound :=
+  bezout_root_count_to_no_kth_power bezout_bound_main_theorem opaque_theorem_root_count_bound
+    main_implication_chain_five_local_density_root_counting_2
+
+theorem large_kth_power_free_value_from_K : kth_power_free_from_K :=
+  approximation_and_no_kth_power_to_kth_power_free approximation_error_bound_from_K
+    no_kth_power_root_lower_bound main_implication_chain_six_local_density_root_counting_2
+
+theorem squarefree_counting_bound_from_K : squarefree_counting_from_K :=
+  approximation_and_six_over_pi2_to_squarefree_counting approximation_error_bound_from_K
+    sum_equals_six_over_pi_squared implication_chain_approximation_to_squarefree_counting
+
+theorem squarefree_in_interval_from_K_bound : squarefree_from_K_bound :=
+  squarefree_counting_implies_bound_from_K squarefree_counting_bound_from_K
+    implication_chain_b_holds_local_density_root_counting
+
+theorem computability_of_derived_functions_holds : computability_of_derived_functions :=
+  main_result_derived_functions_computable
+
+theorem uniform_squarefree_bound_holds : uniform_squarefree_bound :=
+  uniform_squarefree_bound_main opaque_degree_bound_product degree_bound_factor_local_density_root_counting_2
+    main_two_polynomial_bezout_result main_result_local_density_root_counting main_result_48
+    main_result_prime_divisor_from_schwartz_zippel zero_count_base_case_proof
+    zero_count_induction_main_result height_bound_from_constant_instance algebraic_integer_height_bound_local_density_root_counting
+    discriminant_bound_from_generator_result main_result_19 interval_squarefree_consequence_local_density_root_counting_2
+    (main_result_26 opaque_theorem_root_count_bound) finset_shift_bundle
+    valuation_bound_from_discriminant_local_density_root_counting main_result_10 squarefree_factorization_from_degree_bound
+    bezout_derivative_from_hypothesis_main alias_of_main_theorem_2 main_theorem_instance_local_density_root_counting
+    main_density_approximation_theorem polynomial_density_exact_formula_local_density_root_counting_2 periodic_set_counting_bound_main
+    final_multivariate_consequence_local_density_root_counting_2
+
+theorem computable_X0_from_C_holds : computable_X0_from_C :=
+  computability_of_X0_from_C
+
+end valuation_height_bounds_4.residue_field_derivations

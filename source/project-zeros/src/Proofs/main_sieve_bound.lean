@@ -1,0 +1,25 @@
+module
+
+public import Proofs.sieve_power_bounds
+public import Proofs.galois_field_instances
+public import Proofs.bounded_index_compression_5
+public import Proofs.secondary_construction_existence
+public import Proofs.solution_transport
+public import Proofs.iterative_approximation
+public import Proofs.filter_convergence_hypotheses
+public import Proofs.complexity_bound_proof
+
+@[expose] public section
+
+noncomputable section
+
+namespace spectral_character_approximation
+
+theorem main_sieve_bound_holds : main_sieve_bound_statement :=
+  sieve_bootstrap_existence.opaque_composition_theorem_sieve_bootstrap_existence galois_field_instance_available
+    (main_sieve_estimate.bounded_index_compression.hypothesis_implies_conclusion_bounded_index_compression galois_field_instance_available (pairing_pattern_structure.main_complexity_bound_proved (Filter.filter' galois_field_instance_available) galois_field_instance_available))
+    (subexponential_matrix.hypothesis_implies_main_property_gap_condition_sieve_construction galois_field_instance_available (canonical_submodule_pair.pair_loc_respects_loc galois_field_instance_available))
+    (main_sieve_estimate.grid_index_bounds.filter_composition_property galois_field_instance_available (pairing_pattern_structure.main_complexity_bound_proved (Filter.filter' galois_field_instance_available) galois_field_instance_available)
+      (Filter.filter' galois_field_instance_available))
+
+end spectral_character_approximation

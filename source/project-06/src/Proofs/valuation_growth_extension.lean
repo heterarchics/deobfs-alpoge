@@ -1,0 +1,126 @@
+module
+public import Proofs.field_extension_transfer
+import Proofs.polynomial_l1_norm_height
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.algebraic_independence_bounding.Field
+open MvPolynomial
+
+namespace valuation_growth_extension
+
+theorem mv_poly_degree_prod {ι τ : Type} (s : Finset τ) (b : τ → MvPolynomial ι ℤ) (e : ℕ)
+    (hb : ∀ t ∈ s, main_estimates_and_descent e (b t)) : main_estimates_and_descent (s.card * e) (∏ t ∈ s, b t) := by
+  refine ⟨(totalDegree_finsetProd s b).trans ?_, ?_⟩
+  · have h := Finset.sum_le_card_nsmul s (fun t => (b t).totalDegree) e fun t ht => (hb t ht).1
+    simpa using h
+  · have h₁ := bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.max_coeff_prod_le_prod_polynomial_l1_norm_height s b
+    have h₂ : ∏ t ∈ s, bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.mv_polynomial_coefficient_sum_abs (b t) ≤ ∏ _t ∈ s, 2 ^ e :=
+      Finset.prod_le_prod fun t ht => (hb t ht).2
+    rw [Finset.prod_const, ← pow_mul, mul_comm e] at h₂
+    exact h₁.trans h₂
+
+theorem integrality_degree_monotone_polynomial_homogenization_lift {ι : Type} {e e' : ℕ} {P : MvPolynomial ι ℤ} (h : e ≤ e') (hP : main_estimates_and_descent e P) :
+    main_estimates_and_descent e' P :=
+  ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩
+
+theorem iterate_growth_lower_bound_field_lifting_and_implicit_function {G : ℕ → ℕ} (hG : good_function_structure_probabilistic_independence_bounds G) (n b : ℕ) : b ≤ G^[n] b := by
+  induction n generalizing b with
+  | zero => exact le_rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply]
+    refine le_trans ?_ (ih (G b))
+    calc b ≤ b + 2 := Nat.le_add_right b 2
+      _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
+      _ ≤ G b := hG.2 b
+
+theorem lift_inequality_bound_valuation_growth_extension {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) : g * G g ≤ G' g := by
+  have hg : g ≤ G g := iterate_growth_lower_bound_field_lifting_and_implicit_function hL.1 1 g
+  have h₂ : g * G g ≤ G^[2] g := by
+    calc g * G g ≤ G g * G g := Nat.mul_le_mul_right _ hg
+      _ ≤ (G g + 2) ^ (G g + 2) := by
+        rw [← pow_two]
+        exact (Nat.pow_le_pow_left (Nat.le_add_right _ 2) 2).trans
+          (Nat.pow_le_pow_right (by omega) (Nat.le_add_left 2 _))
+      _ ≤ G (G g) := hL.1.2 _
+      _ = G^[2] g := rfl
+  calc g * G g ≤ G^[2] g := h₂
+    _ ≤ G^[97] (G^[2] g) := iterate_growth_lower_bound_field_lifting_and_implicit_function hL.1 97 _
+    _ = G^[99] g := (Function.iterate_add_apply G 97 2 g).symm
+    _ ≤ G' g := hL.2 g
+
+theorem bounded_point_existence {K F ι : Type} [Field K] [Field F] (w : ι → K) (w' : ι → F) (hw : zero_preserving_map w w') :
+    ∃ z : pointed_stalk_hom K F, (∀ (x : K) (a b : MvPolynomial ι ℤ), aeval w' b ≠ 0 → aeval w b * x = aeval w a → x ∈ z.A) ∧
+      ∀ l, w l ∈ z.A ∧ z.val (w l) = w' l := by
+  let M₀ : Submonoid (MvPolynomial ι ℤ) :=
+    { carrier := {p | aeval w' p ≠ 0}
+      mul_mem' := fun {p q} hp hq => by
+        simp only [Set.mem_ofPred_eq, map_mul] at hp hq ⊢
+        exact mul_ne_zero hp hq
+      one_mem' := by simp }
+  have h_continuous_bound : ∀ s : M₀, aeval w' (s : MvPolynomial ι ℤ) ≠ 0 := fun s => s.2
+  let ψ : Localization M₀ →+* K := IsLocalization.lift (M := M₀) (S := Localization M₀)
+    (g := (aeval w).toRingHom) fun s => Ne.isUnit fun h => h_continuous_bound s (hw _ h)
+  let ψ' : Localization M₀ →+* F := IsLocalization.lift (M := M₀) (S := Localization M₀)
+    (g := (aeval w').toRingHom) fun s => Ne.isUnit (h_continuous_bound s)
+  have hψ : ∀ p, ψ (algebraMap (MvPolynomial ι ℤ) (Localization M₀) p) = aeval w p :=
+    fun p => IsLocalization.lift_eq _ _
+  have hψ' : ∀ p, ψ' (algebraMap (MvPolynomial ι ℤ) (Localization M₀) p) = aeval w' p :=
+    fun p => IsLocalization.lift_eq _ _
+  have existence_of_differentiable_determinant_function : ∀ x ∈ RingHom.ker ψ, ψ' x = 0 := by
+    intro x hx
+    rw [RingHom.mem_ker] at hx
+    obtain ⟨⟨p, s⟩, e⟩ := IsLocalization.surj M₀ x
+    dsimp only at e
+    have e₁ := congrArg ψ e
+    have e₂ := congrArg ψ' e
+    rw [map_mul, hψ, hψ, hx, zero_mul] at e₁
+    rw [map_mul, hψ', hψ', hw p e₁.symm] at e₂
+    exact (mul_eq_zero.mp e₂).resolve_right (h_continuous_bound s)
+  let φ : ψ.range →+* F :=
+    (Ideal.Quotient.lift (RingHom.ker ψ) ψ' existence_of_differentiable_determinant_function).comp (RingHom.quotientKerEquivRange ψ).symm.toRingHom
+  have complex_sign_to_zmod2 : ∀ x, (pointed_stalk_hom.mk ψ.range φ).val (ψ x) = ψ' x := by
+    intro x
+    unfold pointed_stalk_hom.val
+    split_ifs with hm
+    · have e : (RingHom.quotientKerEquivRange ψ).symm ⟨ψ x, hm⟩ = Ideal.Quotient.mk (RingHom.ker ψ) x := by
+        rw [RingEquiv.symm_apply_eq]
+        exact Subtype.ext rfl
+      simp only [φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, e,
+        Ideal.Quotient.lift_mk]
+    · exact absurd (RingHom.mem_range_self ψ x) hm
+  refine ⟨pointed_stalk_hom.mk ψ.range φ, ?_, fun l => ⟨?_, ?_⟩⟩
+  · intro x a b hb hab
+    have hbw : aeval w b ≠ 0 := fun h => hb (hw b h)
+    show x ∈ ψ.range
+    have e := congrArg ψ (IsLocalization.mk'_spec (Localization M₀) a (⟨b, hb⟩ : M₀))
+    rw [map_mul, hψ, hψ] at e
+    refine RingHom.mem_range.mpr ⟨_, mul_right_cancel₀ hbw (e.trans ?_)⟩
+    rw [← hab, mul_comm]
+  · show w l ∈ ψ.range
+    exact RingHom.mem_range.mpr ⟨algebraMap (MvPolynomial ι ℤ) (Localization M₀) (X l), by rw [hψ, aeval_X]⟩
+  · have e := complex_sign_to_zmod2 (algebraMap (MvPolynomial ι ℤ) (Localization M₀) (X l))
+    rwa [hψ, hψ', aeval_X, aeval_X] at e
+
+end valuation_growth_extension
+
+open valuation_growth_extension in
+theorem field_module_main_theorem : valuation_growth_extension := by
+  intro G G' hL hS E g ι _ w 𝒢 hw hgen h𝒢
+  have hq : ∀ f : 𝒢, ∃ a b : MvPolynomial ι ℤ, main_estimates_and_descent (G g) a ∧ main_estimates_and_descent (G g) b ∧ aeval w b ≠ 0 ∧
+      aeval w b * (f : E.K) = aeval w a := fun f =>
+    hS.2.2.2.2.1 E g ι w f hw (h𝒢.2 f f.2) (by rw [hgen]; exact IntermediateField.mem_top)
+  choose a b hab using hq
+  refine ⟨∏ f, b f, ?_, ?_, ?_⟩
+  · refine integrality_degree_monotone_polynomial_homogenization_lift ?_ (mv_poly_degree_prod Finset.univ b (G g) fun f _ => (hab f).2.1)
+    rw [Finset.card_univ, Fintype.card_coe]
+    exact (Nat.mul_le_mul_right _ h𝒢.1).trans (lift_inequality_bound_valuation_growth_extension hL g)
+  · rw [map_prod]
+    exact Finset.prod_ne_zero_iff.mpr fun f _ => (hab f).2.2.1
+  · intro F _ w' homogeneous_submodule_as_span hh
+    rw [map_prod, Finset.prod_ne_zero_iff] at hh
+    obtain ⟨z, hz, hl⟩ := bounded_point_existence w w' homogeneous_submodule_as_span
+    exact ⟨z, fun f hf => hz f (a ⟨f, hf⟩) (b ⟨f, hf⟩) (hh _ (Finset.mem_univ _)) (hab ⟨f, hf⟩).2.2.2, hl⟩
+
+end bounded_height_framework.V.algebraic_independence_bounding.Field

@@ -1,0 +1,15 @@
+module
+public import Proofs.torsion_modular_form_alt
+public import Proofs.torsion_galois_modular
+public import Proofs.period_pair_lattice_shifts
+public import Proofs.eisenstein_formula_instance
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem main_theorem_implication_a_valuation_height_bounds_5_2 : main_theorem_implication_a_valuation_height_bounds_5_3 :=
+  intermediate_results_implies_main_theorem_a alternative_torsion_galois_modular_form_implication main_conjunction_prop_result
+    eisenstein_g2_g3_formula_instance torsion_galois_implies_main_modular_construction
+
+end valuation_height_bounds_4

@@ -1,0 +1,12 @@
+import Proofs.gaussian_step_distance
+
+section
+
+noncomputable section
+
+namespace bounded_height_framework.E.step_function_submodule_bounds
+
+def main_conjunction_prop_rational_projection_lattice_bounds : Prop :=
+  positivity_and_upper_bound ∧ euclidean_plane ∧ full_sum_bounds_and_degree_inequality ∧ ideal_theory_coefficients ∧ integral_extension_automorphism ∧ finite_prime_sum_large_values_bound_rational_projection_lattice_bounds_3 ∧ prime_exceptional_set_bound ∧ reduction_lattice_bound ∧ galois_root_adjoin ∧ gaussian_lipschitz_bound ∧ cross_sum_definition ∧ efficient_domain_existence ∧ gaussian_dist_bound_prop
+
+end bounded_height_framework.E.step_function_submodule_bounds

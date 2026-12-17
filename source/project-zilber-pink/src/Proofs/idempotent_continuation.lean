@@ -1,0 +1,11 @@
+import Proofs.group_property_bounds
+import Proofs.analytic_continuation_params
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem finsupp_of_tuple : analytic_continuation_principle_good_triples_height := C.cube_neg_self_set_countable G_has_property
+
+end good_triples_height.J

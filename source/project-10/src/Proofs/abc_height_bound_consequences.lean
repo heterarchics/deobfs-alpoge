@@ -1,0 +1,76 @@
+module
+public import Proofs.canonical_height_bounds
+public import Proofs.canonical_height_lower_bound
+public import Proofs.step_valuation_lemmas
+public import Proofs.elliptic_height_bound_2
+public import Proofs.quadratic_height_limit
+public import Proofs.monomial_polynomial_bounds
+public import Proofs.duplication_map_discriminant
+public import Proofs.elliptic_curve_doubling
+public import Proofs.elliptic_duplication_height
+public import Proofs.elliptic_curve_duplication_lift
+public import Proofs.duplication_padic_gcd
+public import Proofs.homogeneous_poly_split_pair
+public import Proofs.duplication_map_iteration
+public import Proofs.polynomial_sequence_recurrence
+public import Proofs.elliptic_curve_height
+public import Proofs.discriminant_height_bound
+public import Proofs.elliptic_height_bound_3
+public import Proofs.elliptic_curve_height_bounds
+public import Proofs.canonical_height_bound
+public import Proofs.log_prime_factor_bounds
+public import Proofs.padic_valuation_bounds
+public import Proofs.height_shift_linear_bound
+public import Proofs.elliptic_curve_valuation
+public import Proofs.coprime_bad_prime
+public import Proofs.elliptic_reduction_valuation
+public import Proofs.scaled_curve_transform
+public import Proofs.minimal_form_existence
+public import Proofs.weierstrass_curve_iso
+public import Proofs.isogeny_divisibility_bound
+public import Proofs.duplication_map_iterate
+public import Proofs.weierstrass_discriminant_scaling
+public import Proofs.bounded_additive_order
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem theorem_a (h : strong_abc_with_radical) : canonical_height_lower_bound_log_max_valuation_height_bounds_5_3 :=
+  canonical_height_lower_bound_log_max_valuation_height_bounds_5_2 height_axioms_bundle_assembled doubling_proportional_to_map_main duplication_gcd_divisibility_main
+    duplication_log_bound_valuation_height_bounds_5_3 main_theorem_12 linear_independence_implies_nonsingular_main
+    main_determinant_divisibility_result no_common_factor_at_bad_prime_applied main_result_51
+    main_result_padic_valuation_sum_inequality main_result_implication_chain alternative_implication_chain_result_valuation_height_bounds_5
+    good_reduction_no_special_points_proved good_reduction_implies_factorial_torsion good_reduction_implies_torsion_bound
+    main_theorem_3 main_result_55 main_result_bundle
+    (canonical_height_lower_bound_under_hypotheses height_axioms_bundle_assembled.1 main_result_44) h
+
+theorem theorem_b (h : strong_abc_with_radical) : canonical_height_lower_bound_log_disc_valuation_height_bounds_5_3 :=
+  canonical_height_lower_bound_log_disc_valuation_height_bounds_5_4 (theorem_a h)
+
+theorem theorem_c (h : strong_abc_with_radical) : uniform_bounded_torsion_valuation_height_bounds_5_3 :=
+  uniform_bounded_torsion_valuation_height_bounds_5_2 height_axioms_bundle_assembled doubling_proportional_to_map_main duplication_gcd_divisibility_main
+    duplication_log_bound_valuation_height_bounds_5_3 main_theorem_12 linear_independence_implies_nonsingular_main
+    main_determinant_divisibility_result no_common_factor_at_bad_prime_applied main_result_51
+    main_result_padic_valuation_sum_inequality main_result_implication_chain alternative_implication_chain_result_valuation_height_bounds_5
+    good_reduction_no_special_points_proved good_reduction_implies_factorial_torsion good_reduction_implies_torsion_bound
+    main_theorem_3 main_result_55 bounded_additive_order_main_theorem
+    group_iso_under_scaling_proof minimal_form_existence minimal_model_main_result h
+
+theorem theorem_d (h : strong_abc_with_radical) : uniform_bounded_torsion_finset_valuation_height_bounds_5_3 :=
+  descent_imply_target_valuation_height_bounds_5_3 doubling_proportional_to_map_main (theorem_c h)
+
+theorem theorem_e (h : strong_abc_with_radical) (hL : elliptic_curve_height_bound_valuation_height_bounds_5_2) :
+    bounded_integer_points_in_subgroup :=
+  multiple_hypotheses_imply_final_valuation_height_bounds_5_3 hL (theorem_a h)
+    (alternative_implication_chain_result_valuation_height_bounds_5 height_axioms_bundle_assembled.1 doubling_proportional_to_map_main duplication_gcd_divisibility_main
+      duplication_log_bound_valuation_height_bounds_5_3)
+    height_axioms_bundle_assembled.2.2.1 height_axioms_bundle_assembled.2.1 (theorem_d h)
+
+theorem lang_conjecture_height_bound_implication (hM : bounded_sixth_power_divisor) (h : strong_abc_with_radical) :
+    lang_conjecture_height_bound :=
+  combined_height_bound_implication_valuation_height_bounds_5_3 (theorem_a h)
+    (isogeny_to_height_implication_holds hM variable_change_additive_map_valuation_height_bounds_5_2) height_axioms_bundle_assembled
+    height_shift_bounded_main
+
+end valuation_height_bounds_4

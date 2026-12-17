@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.monomial_eval_product
+import Proofs.monomial_cardinality
+import Proofs.monomial_eval_span
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.H
+
+theorem multivariate_polynomial_vanishing_result : abc_analytic_foundation.H.bounded_degree_and_evaluation_matrix :=
+  abc_analytic_foundation.H.main_result_132 abc_analytic_foundation.H.cardinality_bound_monomial_span_quadratic_relation_2 abc_analytic_foundation.H.cardinality_lower_bound_main abc_analytic_foundation.H.main_result_78
+
+end abc_analytic_foundation.H

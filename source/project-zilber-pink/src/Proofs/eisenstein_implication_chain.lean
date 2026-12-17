@@ -1,0 +1,9 @@
+import Proofs.implication_chain_framework
+import Proofs.matrix_row_update_preservation
+
+namespace bounded_height_framework.E.implication_chain_framework.polynomial_function_family.prop_pmt_transfer_estimate
+open bounded_height_framework.E.implication_chain_framework
+
+theorem height_bound_unfold : prop_implication_chain_e_implication_chain_framework := fun _ _ _ => polynomial_function_family.update_preservation_bounds.trivial_property_instance_update_preservation_bounds
+
+end bounded_height_framework.E.implication_chain_framework.polynomial_function_family.prop_pmt_transfer_estimate

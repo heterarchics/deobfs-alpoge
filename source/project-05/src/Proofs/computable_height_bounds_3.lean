@@ -1,0 +1,27 @@
+module
+public import Proofs.iterated_growth_bound
+public import Proofs.derivation_valuation_bound
+public import Proofs.integral_closure_transitivity
+public import Proofs.derivation_integrality_descent
+public import Proofs.galois_alg_closure
+public import Proofs.iterate_monotone_integral
+public import Proofs.algebraic_adjoin_divisibility
+public import Proofs.integral_derivation_valuation
+public import Proofs.valuation_wronskian_lift
+public import Proofs.lift_growth_bounds
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.derivation_valuation_main
+open diophantine_approximation_height_bounds NumberField Height MvPolynomial Module bounded_height_framework.V bounded_height_framework.V.algebraic_independence_bounding bounded_height_framework.V.height_bound_framework_2 bounded_height_framework.V.height_bound_framework_2.transcendence_height_bounds
+open bounded_height_framework.height_bound_counting_lift
+
+theorem seq_elem : composite_hypothesis_structure_bivariate_transcendence_valuation :=
+  ⟨main_result_53, main_implication_chain_3, trivial_property_implication_integral_closure, galois_invariant_implies_alg_closed_kahler_derivation_valuation_main, lift_preserves_transcendental_extension_main, unit_lift_preserves_basis_holds, derivation_valuation_from_transcendence_basis,
+    lift_preserves_pair_bound_instance, dominated_function_property_transfer_derivation_valuation_main_2⟩
+
+theorem multinomial_color_sum (k : verification_structure_A) (weak : height_upper_bound_property_with_derivation_valuation) (invariant_2 : height_bound_counting_lift.adelic_transcendence_setup) (w : def_convergent_sequence_a) (e : def_convergent_sequence_b) : equal_sums_powers_main :=
+  final_composite_result k seq_elem weak invariant_2 w e
+
+end bounded_height_framework.derivation_valuation_main

@@ -1,0 +1,58 @@
+import Proofs.poly_system_solvability
+import Proofs.witt_vector_polynomial_evaluation
+import Proofs.growth_function_dominance
+import Proofs.witt_vector_filtration_bound
+import Proofs.poly_degree_height_bound
+import Proofs.witt_vector_degree_bounds
+import Proofs.witt_vector_truncation_4
+import Proofs.degree_ideal_poly
+import Proofs.frobenius_witt_polynomial
+import Proofs.witt_vector_filtration_7
+import Proofs.witt_vector_filtration_11
+import Proofs.witt_vector_filtration_13
+import Proofs.valuation_filtration_chain
+import Proofs.witt_nilpotence_bounds
+import Proofs.polynomial_evaluation_encoding
+import Proofs.place_height_approximation
+import Proofs.scaled_point_matrix_reduction
+import Proofs.matrix_lu_determinant_bounds
+import Proofs.height_degree_bounds
+import Proofs.degree_monotone_predicates
+import Proofs.iterated_growth_contradiction
+
+namespace bounded_height_framework.witt_vector_valuation_filtration
+
+theorem seq_elem : birational_geometry_bundle_main_estimates_and_descent where
+  lift_poly_with_tau_coefficients := witt_filtration_implies_evaluation_vanishing
+  algebra := vanishing_implies_degree_bound_transfer
+  wide := implication_growth_bound_instance
+  g_interpolation_def := number_field_reduction_bound
+  input := main_namespace_alias_witt_vector_valuation_filtration_3
+  chain := final_height_bound_result
+  finite_field_main_approximation := main_theorem_chain_one_witt_vector_valuation_filtration_3_3
+  mvpolynomial_variable_map := mvpolynomial_variable_map
+  linear := main_theorem_13
+  inverse := formal_inverse_function_existence_main
+  clamped_quantized_step := schwarz_lemma_type_result
+  lift_poly_to_extended_vars := ax_hth_main_step_result
+  normal := main_theorem_from_auxiliary_properties
+  pair_adjoin_ratios := ax_hth_with_units_step_witt_vector_valuation_filtration_3_3
+  pair_generator := matrix_coefficient_bound_unconditional
+  main_contradiction_circuit_complexity_encoding := main_theorem_chain_six_unconditional
+  piecewise_reflection_function := growth_bound_from_coefficient_divisibility
+  plain := auxiliary_implication_tertiary
+  kinds := main_result_module
+  matrix_reduction_implication_2 := scaled_integral_point_implies_matrix_reduction
+  decomposition := galois_invariant_approximation_instance
+  build_chain_data := main_theorem_implication_chain_2_wrapper
+  small := witt_vector_module_instance_witt_vector_valuation_filtration_3
+  step := main_theorem_implication_chain_4_wrapper
+  reduce_to_single_pivot := chain_hypotheses_module_instance
+
+theorem sufficient_condition_for_small_combination_witt_vector_valuation_filtration_3_3 : small_solution_existence_witt_vector_valuation_filtration_3 := satisfies_property_2 seq_elem
+
+theorem tower_degree_bound_witt_vector_valuation_filtration_3_3 : tower_degree_bound_witt_vector_valuation_filtration_3_2 := satisfies_property seq_elem
+
+theorem diophantine_approximation_bound_witt_vector_valuation_filtration_3_4 : diophantine_approximation_bound_witt_vector_valuation_filtration_3_2 := tower_bound_implies_diophantine tower_degree_bound_witt_vector_valuation_filtration_3_3
+
+end bounded_height_framework.witt_vector_valuation_filtration

@@ -1,0 +1,8 @@
+import Proofs.bounded_coeff_dependence
+import Proofs.schneider_transcendence_height_2
+
+namespace derivation_frame_existence.primcodable_structure
+
+def conditional_main_proposition : Prop := bounded_height_framework_2.schneider_transcendence_height.ax_schneider_transcendence → bounded_height_framework_2.schneider_transcendence_height.ax_finite_valuation_cover → pair_with_step_bound
+
+end derivation_frame_existence.primcodable_structure

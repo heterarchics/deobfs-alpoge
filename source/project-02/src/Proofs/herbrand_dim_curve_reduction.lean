@@ -1,0 +1,14 @@
+import Proofs.valuation_ring_conjunction_bundle
+import Proofs.hahn_series_integral_lift
+import Proofs.slope_field_instance
+import Proofs.jacobian_chart_bundle
+import Proofs.adic_valuation_instance
+
+namespace bounded_height_framework.height_bound_conjectures_2.Field.herbrand_dimension_formula_2
+open integral_covering_and_lifting.coefficient_bundle (canonical_chain)
+
+theorem degree_plus_one_le_val_plus_bound : herbrand_dimension_formula := seq_elem.top canonical_chain Field.seq_elem.closure (Field.seq_elem.main_hypotheses_bundle Field.seq_elem.closure)
+
+theorem admissible_extension_algHom : number_field_construction := main_result_cells canonical_chain (integral_covering_and_lifting.zeta_function_structure.seq_elem.val_ev_dominated_by_const canonical_chain) degree_plus_one_le_val_plus_bound
+
+end bounded_height_framework.height_bound_conjectures_2.Field.herbrand_dimension_formula_2

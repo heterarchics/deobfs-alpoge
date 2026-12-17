@@ -1,0 +1,120 @@
+import Proofs.valid_configuration
+import Proofs.weighted_determinant_grading
+import Proofs.submatrix_det_supremum
+import Proofs.height_strict_increase
+import Proofs.analytic_factorization_smooth
+import Proofs.orthogonal_projection_minimizer
+import Proofs.matrix_mul_property_chain
+import Proofs.integral_matrix_decomposition
+import Proofs.valuation_bound_implication
+import Proofs.polynomial_pairing_properties
+import Proofs.resultant_homogeneity
+import Proofs.log_valuation_support
+import Proofs.banded_matrix_degree_bound
+import Proofs.valuation_subring_matrix_2
+import Proofs.derivation_valuation_integrality
+import Proofs.defect_element_valuation
+import Proofs.lattice_fraction_ring
+import Proofs.rational_cone_approximation
+import Proofs.nonarchimedean_valuation
+import Proofs.germ_existence
+import Proofs.induction_scheme_implication
+import Proofs.positive_rank_no_zero_slope
+import Proofs.derivation_commutator_bounds
+import Proofs.opaque_lattice_implication
+import Proofs.filtered_submodule_filtration
+import Proofs.flat_composition_growth
+import Proofs.intermediate_field_implies
+import Proofs.derivation_valuation_transfer
+import Proofs.valuation_derivation_property
+import Proofs.derivation_valuation_implication
+import Proofs.integral_valuation_derivations
+import Proofs.valuation_data_bundle_implication
+import Proofs.valuation_invariance_bounds
+import Proofs.nonarchimedean_det_valuation
+import Proofs.valuation_transcendence_basis_2
+import Proofs.dvr_valuation_integrality_bounds
+import Proofs.fraction_ring_integral_chain
+import Proofs.transcendence_basis_valuation_2
+import Proofs.subalgebra_valuation_chain
+import Proofs.module_valuation_integrality
+import Proofs.derivation_valuation_framework
+import Proofs.opaque_base_theorem
+import Proofs.transcendence_degree_valuation
+import Proofs.differential_ideal_witness
+import Proofs.valuation_bounded_approximation
+import Proofs.valuation_compactness
+import Proofs.valuation_bound_descent
+
+open derivation_approximation_framework.Top
+
+namespace ideal_saturation_main_theorems.K
+
+theorem K_local_instance : full_local_data_structure where
+  loc := valid_configuration_alias
+  weighted_det_axioms := weighted_determinant_axioms_hold
+  bounded_invariant := valid_configuration_implies_height_existence
+  height_strict_increase := height_strict_increase_property_holds
+  extend := approximate_derivation_valuation_extension
+  exists_near_neighbor_subset := convex_combination_variance_bound_holds
+  supremum_bound := implication_chain_derivation_valuation_framework
+  matrix_valuation_factorization := matrix_valuation_subring_factorization_derivation_valuation_framework_3
+  valuation_bound_11 := main_implication_chain_derivation_valuation_framework_3
+  valuation_framework := factorial_pairing_symmetry_and_nonvanishing_derivation_valuation_framework_2
+  invariant := combining_hypotheses_implies_equivariance_preserving
+  h_height_bound := theorem_implication_chain_derivation_valuation_framework
+  tensor := product_fiber_local_sections
+  split := bivariate_polynomial_substitution
+
+theorem K_fields_instance : k_frame_data where
+  fields := implication_to_derivation_valuation_framework_3
+  transformed_tuple := implies_main_result_k_data
+  atlas := opaque_type_function_composition
+  bounded_linear_rep := lp_norm_integral_representation
+  ext_val := implies_derivation_valuation_framework_2
+  germ := germ_existence
+  main_result_instance_1_algebraic_number_theory_minkowski_2 := induction_scheme_main_implication
+  positive := covering_fiber_decomposition
+  slope_lattice_derivation := nonzero_slope_implies_lattice_existence_derivation_valuation_framework_2
+  construct_jacket_instance := k_namespace_opaque_implication
+  h_weight_limit := k_data_implies_polynomial_growth
+  count := k_bundle_and_polynomial_growth_imply_flat_composition
+  constants := K_implies
+  restrict := stalk_function_field_integral_scheme
+  valuation_property := k_data_bundle_implies_valuation_property
+  k_data_bundle := implies_from_derivation_valuation_framework
+  poly_mem_under_val := k_data_implies_polynomial_valuation_membership
+  opaque_implication_from_three_hypotheses := k_data_bundle_implies_opaque_conclusion
+  diagonal := main_implication_chain_derivation_valuation_framework_4
+  contra := opaque_proposition_implication_derivation_valuation_framework
+  sub_prop := long_hypothesis_chain_implies_algebraic_tuple_valuation
+  h_frame_3 := main_theorem_implication_chain_derivation_valuation_framework_3
+  valuation_bound_main_statement_holds := valuation_chain_implies_fraction_ring_integral
+  auxiliary_mvpoly_construction := opaque_composition_theorem_derivation_valuation_framework
+  multi_valuation_chain := multi_subalgebra_valuation_integrality_chain
+  toFrame := k_module_implication
+
+theorem K_prop_2 : k_data_bundle_structure :=
+  have o := B.ambient_hypotheses_bundle_holds
+  ⟨full_implies_reduced_local_data K_local_instance, o.derivation_axioms_2, o.E_element_sum_zero, o.finite_cover_val_subring, o.log_deriv_decomp, derivation_frame_existence.instance_of_structure.global_frame (derivation_frame_existence.instance_of_structure.desc o.derivation_axioms_2), o.dvr_characterization_of_range, o.noetherian_prop, o.derivation_preserves_integral_2, o.c_prime_is_valid, o.rings, o.derivation_valuation_main_2,
+    B.main_implication_chain_ambient_hypotheses_valuation_transfer derivation_frame_existence.main_assumptions_bundle_conclusion.subalg_deriv_stability o.derivation_axioms_2, unique_derivation_extension_main, derivation_valuation_dichotomy_main, valuation_extension_property_main, height_function_diameter_properties_derivation_valuation_main_theorems, norm_small_vector_lattice_conclusion, height_property_existence_and_transfer_theorem, prime_ideal_proportionality_theorem, valuation_ring_derivation_extension_main, valuation_ring_special_element_existence_main, derivation_vanishing_on_adjoin_main, valuation_over_or_comap_holds, height_bound_algebraic_elements_derivation_valuation_main_theorems, differential_ideal_condition_holds_derivation_valuation_main_theorems, factorization_condition_holds, witness_condition_B_holds,
+    valuation_height_framework.separating_poly_degree.valuation_bounded_approximation_from_factorization (valuation_height_framework.valuation_bound_descent.derivation_order_bound_from_hypotheses unique_derivation_extension_main valuation_extension_property_main derivation_valuation_dichotomy_main height_function_diameter_properties_derivation_valuation_main_theorems) factorization_condition_holds differential_ideal_condition_holds_derivation_valuation_main_theorems valuation_height_framework.ultrafilter_valuation_compactness.compact_set_of_matrices⟩
+
+theorem K_prop : finite_set_valuation_frame_property := (main_composite_bound K_prop_2 K_fields_instance).2
+
+theorem K_prop_3 : D.extended_hypotheses_bundle :=
+  have o := B.ambient_hypotheses_bundle_holds
+  have b := B.instance_of_structure
+  have gl_integral_lift := b.valuation_divisibility_axioms o
+  ⟨o, b.valuation_bound_adjoin o, b.axiom_structure_exists_2 o, gl_integral_lift, b.good_point_exists o, b.spec_transfer o gl_integral_lift (b.generic_transfer o gl_integral_lift (b.good_point_exists o)), b.exists_derivation_on_quotient_by_principal_ideal o,
+    b.uniform_spec_transfer o, b.finiteness_statement_2 o⟩
+
+end ideal_saturation_main_theorems.K
+
+namespace ideal_saturation_main_theorems.finite_bertini_kolmogorov
+
+theorem sub_prop : main_valuation_theorem_finite_bertini_kolmogorov := K.implies_derivation_valuation_framework_3 K.K_prop_2 (K.main_composite_bound K.K_prop_2 K.K_fields_instance).1
+
+theorem lift_to_extended_index : Base := K.opaque_base_theorem K.K_prop_3 B.transcendence_degree_valuation_existence_holds K.K_prop
+
+end ideal_saturation_main_theorems.finite_bertini_kolmogorov

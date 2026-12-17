@@ -1,0 +1,14 @@
+import Proofs.empty_module_15
+import Proofs.algebraic_number_height
+import Proofs.weighted_vanishing_setup
+import Proofs.degree_bound_reduction
+set_option autoImplicit false
+open Filter IntermediateField E291425 algebraic_height_dependence
+open scoped ENNReal Classical
+noncomputable section
+namespace transcendental_extension_setup
+abbrev F : Type := RatFunc algebraic_closure_Q_ideal_saturation_main_theorems
+instance : transcendental_extension_class_derivation_conductor_valuation algebraic_closure_Q_ideal_saturation_main_theorems F := transcendental_generates_whole_ring RatFunc.transcendental_X RatFunc.adjoin_X
+section
+end
+end transcendental_extension_setup

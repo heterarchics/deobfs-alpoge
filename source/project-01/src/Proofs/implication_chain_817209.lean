@@ -1,0 +1,7 @@
+import Proofs.good_valuation_transfer
+import Proofs.algebraic_independence_finite
+set_option autoImplicit false
+
+namespace ideal_saturation_main_theorems.B
+theorem implication_chain_12 : ambient_hypotheses_bundle_ambient_hypotheses_valuation_transfer → good_point_uniqueness_and_base_change → existence_good_point_prime_generates → bounded_degree_ideal_equigenericity.height_bound_theorem → bounded_degree_ideal_equigenericity.algebraic_elements_in_bottom := fun o => reindex_chart_construction.from_avg o.sat o.gen o.field o.unit_ratio_nonvanishing o.height_bound_14
+end ideal_saturation_main_theorems.B

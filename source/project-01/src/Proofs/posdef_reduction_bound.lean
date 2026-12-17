@@ -1,0 +1,18 @@
+module
+
+public import Proofs.symplectic_reduction_properties
+public import Proofs.block_matrix_construction
+public import Proofs.lll_positive_definite_reduction
+
+set_option autoImplicit false
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations
+
+theorem positive_definite_integer_reduction_bound_holds : positive_definite_integer_reduction_bound_gaussian_theta_transformations_2 :=
+  iterated_growth_bounds.entropy_decomposition_matrix_word_quotient_entropy_2.lll_decomposition_implies_reduction_properties iterated_growth_bounds.entropy_decomposition_matrix_word_quotient_entropy_2.lll_decomposition_exists_lattice_reduction_congruence_2
+
+end bounded_height_framework_2.gaussian_theta_transformations

@@ -1,0 +1,13 @@
+module
+
+public import Proofs.witt_vector_teichmuller_4
+public import Proofs.witt_vector_decomposition
+
+@[expose] public section
+
+noncomputable section
+namespace spectral_character_approximation.witt_vector_p_adic_framework.witt_vector_fundamentals.main_theorems_and_valuation_conditions
+
+def implication_prop_def : Prop := witt_vector_teichmuller_approximation → witt_vector_decomposition_witt_vector_advanced_properties
+
+end spectral_character_approximation.witt_vector_p_adic_framework.witt_vector_fundamentals.main_theorems_and_valuation_conditions

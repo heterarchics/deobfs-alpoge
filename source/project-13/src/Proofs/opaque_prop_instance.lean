@@ -1,0 +1,40 @@
+import Proofs.bundled_ten_property
+import Proofs.axiom_conjunction_holds
+import Proofs.main_hypotheses_conjunction
+import Proofs.master_conjunction_placeholder
+import Proofs.reduced_hypothesis_main
+import Proofs.conjunction_fourteen_props
+import Proofs.bound_properties_conj
+import Proofs.step_function_additivity
+import Proofs.prime_bound_positivity
+import Proofs.weight_growth_rule_bounds
+import Proofs.local_weight_bound
+import Proofs.lattice_map_homomorphism
+import Proofs.tree_evaluation_bound
+import Proofs.valuation_perturbation_bounds
+import Proofs.psi_lower_bound_instance
+import Proofs.lattice_eval_bounds
+import Proofs.submodule_rank_bounds
+import Proofs.matroid_norm_bound
+import Proofs.list_sum_monotone_bound
+import Proofs.prime_bound_helpers
+import Proofs.graph_evaluation_bounds
+
+namespace bounded_height_framework.E.ultrafilter_data
+
+theorem opaque_prop_structure_instance : bundled_ten_property_structure where
+  var := all_axioms_conjunction_holds
+  construct_triple_from_structure := main_hypotheses_conjunction_approximation_framework_2
+  rep := homogeneous_eval_membership_relation.master_conjunction_placeholder
+  combined_approximation_property_holds := homogeneous_eval_membership_relation.combined_approximation_property_holds
+  fib := implication_chain_framework.reduced_hypothesis_set_holds
+  main_result_e := implication_chain_framework.main_result_e
+  steps :=
+    let ⟨e1, e2, choice_I2_lower_bound, period_matrix_col0, mk, monomial_sum_is_homogeneous, double_poly_map, r1, r2, _, epsilon_index⟩ := step_function_submodule_bounds.conjunction_of_fourteen_props
+    ⟨e1, e2, choice_I2_lower_bound, period_matrix_col0, mk, monomial_sum_is_homogeneous, double_poly_map, r1, r2, epsilon_index⟩
+  lift_to_QD := ultraproduct_transfer_framework.all_bound_properties_conjunction_result all_axioms_conjunction_holds main_hypotheses_conjunction_approximation_framework_2 homogeneous_eval_membership_relation.master_conjunction_placeholder
+  exact := global_zeta_properties.f_is_additive
+  feasible_set_def := local_field_graph_evaluation.approximation_transfer_3.elementary_result_placeholder local_field_graph_evaluation.weight_growth_bound_instance local_field_graph_evaluation.up_preserves_bound_result local_field_graph_evaluation.up_atom_preserves_bound_result local_field_graph_evaluation.rule_rank_bound_instance
+      local_field_graph_evaluation.approximation_transfer_3.rule_evaluation_bound_graph_evaluation_list_bounds
+
+end bounded_height_framework.E.ultrafilter_data

@@ -1,0 +1,16 @@
+import Mathlib
+import Proofs.weierstrass_frame_lambda
+import Proofs.elliptic_torsion_bound_2
+import Proofs.additive_valuation_construction
+import Proofs.height_one_spectrum_transfer
+import Proofs.bivariate_monomial_poly
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.F
+
+theorem main_result_50 : elliptic_torsion_conjecture.F.uniform_scaling_bound :=
+  elliptic_torsion_conjecture.F.conditional_height_inequality_result elliptic_torsion_conjecture.F.weierstrass_torsion_bound_restated elliptic_torsion_conjecture.G.height_ratio_bound_under_ring_hom_height_bounds_and_derivations_2 elliptic_torsion_conjecture.G.mahler_measure_nonneg_formula_holds elliptic_torsion_conjecture.G.height_inequality_rational_function_holds
+
+end elliptic_torsion_conjecture.F

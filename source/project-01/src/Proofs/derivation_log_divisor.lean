@@ -1,0 +1,9 @@
+import Proofs.good_valuation_transfer
+import Proofs.cross_ratio_derivations
+set_option autoImplicit false
+
+namespace ideal_saturation_main_theorems.B
+
+theorem derivation_log_divisor_main_implication : ambient_hypotheses_bundle_ambient_hypotheses_valuation_transfer → derivation_log_divisor_existence → derivation_decomposition_with_jacobian_ambient_hypotheses_valuation_transfer := fun o => monomial_decomposition.extend_derivations_to_adjoin o.derivation_axioms_2
+
+end ideal_saturation_main_theorems.B

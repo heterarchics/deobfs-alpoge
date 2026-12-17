@@ -1,0 +1,94 @@
+module
+public import Proofs.ultrafilter_discriminant_bounds
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Algebra.Algebra.Hom.Rat
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.adelic_transcendence_setup.weighted_family.monic_factor_lift_util
+open Polynomial
+
+theorem monic_factor_lift {𝒮 : setup_data} (X : structure_submodule_embedding_data 𝒮) {L : Type} [Field L] (j : 𝒮.𝔸.L →+* L)
+    (x : L) (g : 𝒮.𝔸.L[X]) (hg : g.Monic) (hx : g.eval₂ j x = 0) (hc : ∀ n, g.coeff n ∈ X.ι.fieldRange) :
+    ∃ q : X.K[X], q.Monic ∧ q.eval₂ (j.comp X.ι) x = 0 := by
+  have hl : g ∈ Polynomial.lifts X.ι :=
+    (Polynomial.lifts_iff_coeff_lifts g).2 fun n => RingHom.mem_fieldRange.1 (hc n)
+  obtain ⟨q, hq, -, hqm⟩ := Polynomial.lifts_and_natDegree_eq_and_monic hl hg
+  exact ⟨q, hqm, by rw [← hx, ← hq, Polynomial.eval₂_map]⟩
+
+end bounded_height_framework.V.adelic_transcendence_setup.weighted_family.monic_factor_lift_util
+
+namespace bounded_height_framework.V.adelic_transcendence_setup.weighted_family
+
+theorem main_result_order_simple_implication : monic_factor_lift_util := by
+  intro dual ext lintegral_tsum_ite_eq_change_of_vars 𝒮 L _ _ j K₀ _ _ ι hfg halg
+  classical
+  obtain ⟨t, ht⟩ := hfg
+  choose g hgm hg using halg
+  let y : Finset 𝒮.𝔸.L := t.biUnion fun x => (g (ι x)).support.image (g (ι x)).coeff
+  obtain ⟨X, hX⟩ := (lintegral_tsum_ite_eq_change_of_vars 𝒮).1 y
+  let : Algebra X.K L := (j.comp X.ι).toAlgebra
+  have hint : ∀ x ∈ t, IsIntegral X.K (ι x) := by
+    intro x hx
+    obtain ⟨q, hqm, hq⟩ := monic_factor_lift_util.monic_factor_lift X j (ι x) (g (ι x)) (hgm _) (hg _) fun n => by
+      by_cases hn : n ∈ (g (ι x)).support
+      · rw [hX]
+        exact Subfield.subset_closure
+          (Or.inr (Finset.mem_biUnion.2 ⟨x, hx, Finset.mem_image_of_mem _ hn⟩))
+      · rw [Polynomial.notMem_support_iff.1 hn]
+        exact zero_mem _
+    exact ⟨q, hqm, hq⟩
+  let K₁ : IntermediateField X.K L := IntermediateField.adjoin X.K (ι '' (t : Set K₀))
+  have h_algebra_map_eq : Algebra.IsAlgebraic X.K K₁ :=
+    IntermediateField.isAlgebraic_adjoin (by rintro _ ⟨x, hx, rfl⟩; exact hint x hx)
+  have hmem : ∀ x, ι x ∈ K₁ := by
+    intro x
+    have hx : x ∈ IntermediateField.adjoin ℚ (t : Set K₀) := by rw [ht]; trivial
+    have hle : (IntermediateField.adjoin ℚ (t : Set K₀)).toSubfield ≤ K₁.toSubfield.comap ι := by
+      rw [IntermediateField.adjoin_toSubfield, Subfield.closure_le]
+      rintro z (⟨q, rfl⟩ | hz)
+      · change ι (algebraMap ℚ K₀ q) ∈ K₁
+        rw [← RingHom.comp_apply, eq_ratCast]
+        exact SubfieldClass.ratCast_mem K₁ q
+      · exact IntermediateField.subset_adjoin X.K _ ⟨z, hz, rfl⟩
+    exact hle hx
+  let T₁ : Fin X.s → K₁ := algebraMap X.K K₁ ∘ X.T
+  have hb₀ : IsTranscendenceBasis X.κ T₁ := X.basis.algebraMap_comp
+  let κ₁ : IntermediateField ℚ K₁ := X.κ.map (algebraMap X.K K₁).toRatAlgHom
+  have hκ₁ : ∀ x ∈ X.κ, algebraMap X.K K₁ x ∈ κ₁ := fun x hx => ⟨x, hx, rfl⟩
+  let φ : X.κ →+* κ₁ :=
+    ((algebraMap X.K K₁).comp (algebraMap X.κ X.K)).codRestrict κ₁ fun x => hκ₁ x x.2
+  let : Algebra X.κ κ₁ := φ.toAlgebra
+  have : IsScalarTower X.κ κ₁ K₁ := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : FaithfulSMul X.κ κ₁ := (faithfulSMul_iff_algebraMap_injective _ _).2 φ.injective
+  have : Algebra.IsIntegral X.κ κ₁ := by
+    refine ⟨fun z => ?_⟩
+    obtain ⟨x, hx, hxz⟩ := z.2
+    have : φ ⟨x, hx⟩ = z := Subtype.ext hxz
+    rw [← this]
+    exact isIntegral_algebraMap
+  have hb₁ : IsTranscendenceBasis κ₁ T₁ := (Algebra.IsIntegral.isTranscendenceBasis_iff X.κ κ₁).1 hb₀
+  obtain ⟨D, h_etale_chart, h_norm_bound_7⟩ := dual K₁ κ₁ X.s T₁ hb₁
+  have group_morphism_eq_of_hom_eq : ∀ a f, D a (algebraMap X.K K₁ f) = algebraMap X.K K₁ (X.D a f) := by
+    intro a
+    have h0 := ext X.K X.κ K₁ (Fin X.s) X.T X.basis
+      ((D a).compAlgebraMap X.K - (Algebra.linearMap X.K K₁).compDer (X.D a)) (fun x hx => by
+        simp [X.vertical a x hx, h_etale_chart a _ (hκ₁ x hx)]) fun b => by
+        have := h_norm_bound_7 a b
+        simp only [T₁, Function.comp_apply] at this
+        simp [this, X.dual, apply_ite (algebraMap X.K K₁)]
+    intro f
+    have := congrArg (fun d : Derivation ℚ X.K K₁ => d f) h0
+    simpa [sub_eq_zero] using this
+  refine ⟨X, K₁, inferInstance, inferInstance, inferInstance,
+    { κ := X.κ, T := X.T, basis := X.basis, instance_construction_discriminant_height_main := h_algebra_map_eq, D := D,
+      vertical := fun a x hx => h_etale_chart a _ (hκ₁ x hx), dual := h_norm_bound_7 },
+    ι.codRestrict K₁ hmem, algebraMap K₁ L, rfl, ?_, ?_, group_morphism_eq_of_hom_eq⟩
+  · ext x
+    rfl
+  · ext x
+    rfl
+
+end bounded_height_framework.V.adelic_transcendence_setup.weighted_family

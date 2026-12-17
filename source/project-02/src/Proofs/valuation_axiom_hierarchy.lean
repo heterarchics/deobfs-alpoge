@@ -1,0 +1,107 @@
+import Proofs.valuation_ring_quantifiers
+import Proofs.valuation_ring_extension_4
+
+namespace bounded_height_framework.filter_structure_shift_lift_convexity
+
+structure prop_trivial : Prop
+
+structure prop_extends_trivial : Prop extends prop_trivial where
+  construct_jacket_instance : filter_structure_shift_lift_convexity.combinatorial_structure_probabilistic_independence_bounds_2
+
+structure prop_extends_two : Prop extends prop_extends_trivial where
+  valuation_conductor_inequality : filter_structure_shift_lift_convexity.limit_closure_of_admissible
+
+structure base_axiom_with_valuation_ring_extension : Prop extends prop_extends_two where
+  finite_cover_val_subring : filter_structure_shift_lift_convexity.valuation_ring_extension_and_finite_cover
+
+structure level_two_axiom_with_linear_independence_decomposition : Prop extends base_axiom_with_valuation_ring_extension where
+  evaluate_point : filter_structure_shift_lift_convexity.valuation_subring_linear_independence_decomposition
+
+structure level_three_axiom_with_integral_basis_base_change : Prop extends level_two_axiom_with_linear_independence_decomposition where
+  linear_vars_excluding : filter_structure_shift_lift_convexity.integral_basis_base_change_valuation_ring_axioms_2
+
+structure level_five_axiom : Prop extends level_three_axiom_with_integral_basis_base_change where
+  lift_to_QD : filter_structure_shift_lift_convexity.ultraproduct_transfer_framework
+
+structure basic_property_axiom : Prop extends level_five_axiom where
+  basic : filter_structure_shift_lift_convexity.submodule_generation_predicate
+
+structure closure_property_axiom : Prop extends basic_property_axiom where
+  closure : filter_structure_shift_lift_convexity.frame_element_transcendence
+
+structure frame_property_axiom : Prop extends closure_property_axiom where
+  frame : filter_structure_shift_lift_convexity.Frame
+
+structure lattice_property_axiom : Prop extends frame_property_axiom where
+  lattice : filter_structure_shift_lift_convexity.padic_integrality
+
+structure derive_property_axiom : Prop extends lattice_property_axiom where
+  derive : filter_structure_shift_lift_convexity.derivation_nondegeneracy
+
+structure level_ten_axiom_instance : Prop extends derive_property_axiom where
+  valuation_subring_set : filter_structure_shift_lift_convexity.valuation_subring_associated_set
+
+structure level_eleven_axiom_instance : Prop extends level_ten_axiom_instance where
+  efficient_chart_covering : filter_structure_shift_lift_convexity.valuation_subring_representation
+
+structure locality_axiom_structure : Prop extends level_eleven_axiom_instance where
+  locality : filter_structure_shift_lift_convexity.valuation_subring_membership_valuation_ring_axioms
+
+structure connected_property_structure : Prop extends locality_axiom_structure where
+  connected : filter_structure_shift_lift_convexity.def_derivation_height_main_2
+
+structure sections_property_structure : Prop extends connected_property_structure where
+  sections : filter_structure_shift_lift_convexity.divisor_class_properties
+
+structure level_fifteen_axiom_structure : Prop extends sections_property_structure where
+  base_degree_dominates_2 : filter_structure_shift_lift_convexity.valuation_bound_and_surjectivity
+
+structure exact_property_structure : Prop extends level_fifteen_axiom_structure where
+  exact : filter_structure_shift_lift_convexity.global_zeta_properties
+
+structure has_lift_property_structure : Prop extends exact_property_structure where
+  lift : filter_structure_shift_lift_convexity.Lift
+
+structure has_finite_property_structure : Prop extends has_lift_property_structure where
+  finite : filter_structure_shift_lift_convexity.finite_generation_condition
+
+structure has_additive_surjective_map_property_structure : Prop extends has_finite_property_structure where
+  surjective_cover : filter_structure_shift_lift_convexity.surjective_pair_condition
+
+structure has_join_property : Prop extends has_additive_surjective_map_property_structure where
+  join : filter_structure_shift_lift_convexity.prime_sum_bounded_measurable
+
+structure has_property_valuation_ring_axioms_2 : Prop extends has_join_property where
+  valuation_independence : filter_structure_shift_lift_convexity.valuation_independence_main_theorems
+
+structure has_contract_property : Prop extends has_property_valuation_ring_axioms_2 where
+  contract : filter_structure_shift_lift_convexity.strict_cardinality_reduction
+
+structure has_property_valuation_ring_axioms_3 : Prop extends has_contract_property where
+  onepoint_action : filter_structure_shift_lift_convexity.frame_data_structure_transcendence_main_implications
+
+structure has_property_valuation_ring_axioms_4 : Prop extends has_property_valuation_ring_axioms_3 where
+  half_module : filter_structure_shift_lift_convexity.integral_data
+
+structure has_property_valuation_ring_axioms_5 : Prop extends has_property_valuation_ring_axioms_4 where
+  torsor_construction : filter_structure_shift_lift_convexity.chart_data_matrix_quadratic_forms
+
+structure has_property_valuation_ring_axioms_6 : Prop extends has_property_valuation_ring_axioms_5 where
+  tail_span : filter_structure_shift_lift_convexity.support_function_maximizer_membership
+
+structure has_generate_property : Prop extends has_property_valuation_ring_axioms_6 where
+  generate : filter_structure_shift_lift_convexity.local_kahler_spanning
+
+structure has_property_valuation_ring_axioms_7 : Prop extends has_generate_property where
+  opaque_main_result_6 : filter_structure_shift_lift_convexity.existence_of_good_prime
+
+structure has_canonical_property : Prop extends has_property_valuation_ring_axioms_7 where
+  canonical : filter_structure_shift_lift_convexity.height_approximation_main
+
+structure has_property_valuation_ring_axioms_8 : Prop extends has_canonical_property where
+  orthogonality_idempotent_trichotomy_2 : filter_structure_shift_lift_convexity.orthogonality_idempotent_trichotomy
+
+structure has_property_valuation_ring_axioms_9 : Prop extends has_property_valuation_ring_axioms_8 where
+  smooth_proper_covering_family_exists : filter_structure_shift_lift_convexity.property_existence
+
+end bounded_height_framework.filter_structure_shift_lift_convexity

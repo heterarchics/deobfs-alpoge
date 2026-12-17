@@ -1,0 +1,12 @@
+import Proofs.group_property_bounds
+import Proofs.poly_separation_growth_bounds
+
+set_option autoImplicit false
+
+namespace good_triples_height.J
+open matrix_quadratic_form_bounds period_domain_axioms
+
+theorem auxiliary_result_J (c : analytic_continuation_principle_good_triples_height) : dimensional_cardinality_bound :=
+  theta_series_lie_algebra.lie_algebra_polynomial_separation.opaque_group_theorem_with_bounded_parameters (composite_prop_bundle_1_holds ⟨⟩) (span_of_characteristic_functions_holds_for_structured_element ⟨⟩) (composite_bundle_4_from_struct ⟨⟩) N.reduction_main_conjunction_holds_siegel_theta_bound_2 good_triples_structure_bound c G_property_7.alg G_property_7.iterated_99_composition G_property_7.cons_vector_def lie_algebra_dual_basis_bound_main
+
+end good_triples_height.J

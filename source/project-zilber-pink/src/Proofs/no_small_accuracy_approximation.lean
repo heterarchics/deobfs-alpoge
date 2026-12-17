@@ -1,0 +1,13 @@
+module
+public import Proofs.circuit_complexity_contradiction
+public import Proofs.accuracy_approximation_bounds
+
+@[expose] public section
+
+namespace entropy_decomposition_determinant.circuit_complexity_encoding
+
+theorem no_small_accuracy_approximation_circuit_complexity_encoding : no_small_accuracy_approximation_entropy_decomposition_determinant := by
+  by_contra h
+  exact contradiction_from_hypotheses_circuit_complexity_encoding_3 (approximation_lower_bounds.no_small_accuracy_implies_dyadic_decomposition_conjecture h) (approximation_lower_bounds.no_small_accuracy_implies_spanning_set_decomposition_conjecture h)
+
+end entropy_decomposition_determinant.circuit_complexity_encoding

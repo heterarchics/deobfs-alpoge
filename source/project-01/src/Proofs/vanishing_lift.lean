@@ -1,0 +1,11 @@
+module
+public import Proofs.simultaneous_vanishing_lift_3
+public import Proofs.growth_transfer_property
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.simultaneous_vanishing_lift
+
+theorem is_simultaneous_vanishing_lift : implies_simultaneous_vanishing_lift := uniform_filtration_lift_structure.growth_transfer_property_alt
+
+end bounded_height_framework_2.gaussian_theta_transformations.simultaneous_vanishing_lift

@@ -1,0 +1,9 @@
+module
+
+public import Proofs.admissible_group_action
+public import Proofs.independent_uniform_measure
+public import Proofs.coordinate_dependence_reindex
+public import Proofs.independent_family_props
+public import Proofs.renaming_dependent_functions
+public import Proofs.independent_rename_partition
+public import Proofs.entropy_dependence_restriction

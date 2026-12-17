@@ -1,0 +1,44 @@
+import Proofs.witt_vector_approximation_4
+import Proofs.graded_weight_subalgebra
+
+open scoped BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.diophantine_approximation_main_2
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial
+open bounded_height_framework_2.E.diophantine_approximation_main_2.graded_weight_subalgebra
+
+namespace coeff_weight_membership
+
+theorem witt_vector_map_teichmuller_property {ι : Type} {s : ℕ} (p : ℕ) [Fact p.Prime] (n k : ℕ) (τ : ι → ℝ) (m : ℕ)
+    (c : WittVector p (probabilistic_independence_bounds.alg_closure p)) :
+    valuation_weight_filtration.coeff_in_filter_scaled (filtered_subalgebra_def (ι := ι) (φ := Unit) (s := s) p (probabilistic_independence_bounds.alg_closure p) n k τ) 0 m
+      (WittVector.map (C : probabilistic_independence_bounds.alg_closure p →+* computable_with_exp_bound (probabilistic_independence_bounds.alg_closure p) (fun _ : bounded_height_framework_2.E.diophantine_approximation_main_2.index_type_v1 ι Unit s => n)) c) := by
+  have hk : ∀ x : probabilistic_independence_bounds.alg_closure p, algebraMap (probabilistic_independence_bounds.alg_closure p) (computable_with_exp_bound (probabilistic_independence_bounds.alg_closure p)
+      (fun _ : bounded_height_framework_2.E.diophantine_approximation_main_2.index_type_v1 ι Unit s => n)) x ∈
+      (filtered_subalgebra_def (ι := ι) (φ := Unit) (s := s) p (probabilistic_independence_bounds.alg_closure p) n k τ).F 0 := by
+    intro x
+    change _ ∈ weightedHomogeneousSubmodule _ _ _
+    rw [mem_weightedHomogeneousSubmodule, MvPolynomial.algebraMap_eq]
+    exact isWeightedHomogeneous_C _ _
+  exact valuation_weight_filtration.coeff_in_filter_scaled.const_nat_is_pred hk c
+
+end coeff_weight_membership
+
+open coeff_weight_membership in
+theorem coeff_weight_membership_proof : coeff_weight_membership := by
+  intro ι κ _ _ n s k τ u p _ ρ E hE i j _
+  apply weighted_homogeneous_mem_submodule
+  have key : valuation_weight_filtration.coeff_in_filter_scaled (filtered_subalgebra_def (ι := ι) (φ := Unit) (s := s) p (probabilistic_independence_bounds.alg_closure p) n k τ) (E i : ℤ) j
+      (eval_witt_polynomial_diophantine_approximation_main_9 p n (height_product_height_and_lattice_definitions (s := s) n k τ E ρ u) (Sum.inl i)) := by
+    simp only [eval_witt_polynomial_diophantine_approximation_main_9, height_product_height_and_lattice_definitions, weighted_degree_shift_diophantine_approximation_main_9]
+    rw [← coe_eval₂Hom, map_sum]
+    refine valuation_weight_filtration.coeff_in_filter_scaled.G_sum fun a ha => ?_
+    rw [coe_eval₂Hom, eval₂_monomial, Finsupp.prod]
+    refine ((witt_vector_map_teichmuller_property p n k τ j _).mul (witt_vector_product_bound _ _ _ (fun v => (bounded_height_framework_2.E.diophantine_approximation_main_2.nat_weight_function n k τ v : ℤ))
+      fun v _ => witt_vector_single_element p _ n k τ v j)).computable_rep_preserved_under_eq ?_
+    rw [zero_add, weight_as_sum_over_support, extend_weight_to_target (φ := Unit) (s := s) n k τ _ a (hE i a ha)]
+  have h := key j le_rfl
+  rw [Nat.cast_mul, Nat.cast_pow]
+  exact h
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.diophantine_approximation_main_2

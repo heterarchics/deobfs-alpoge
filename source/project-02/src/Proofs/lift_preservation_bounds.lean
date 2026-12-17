@@ -1,0 +1,89 @@
+module
+public import Proofs.commuting_derivations_height
+public import Proofs.derivation_degree_monotone
+public import Proofs.derivation_span_stability
+public import Proofs.iterated_derivation_divisibility
+public import Proofs.iterated_derivation_vanishing
+public import Proofs.polynomial_coefficient_norm_3
+public import Proofs.diophantine_vanishing_height_lift
+public import Proofs.height_bound_determinant
+public import Proofs.derivation_lift_monotonicity
+public import Proofs.derivation_subring_filtration
+public import Proofs.derivation_lift_properties
+public import Proofs.degree_bound_monotonicity_2
+public import Proofs.approximation_bounded_dependence
+public import Proofs.det_approx_lift
+public import Proofs.alg_independence_valuation
+public import Proofs.iterated_height_bound_2
+public import Proofs.degree_monotone_lift
+
+@[expose] public section
+
+namespace bounded_height_framework.V.height_bound_framework_2.commuting_basis_and_diophantine_invariance.lift_preservation_proofs
+
+theorem derivation_span_implies_commuting_basis : lift_preserves_property_derivation_lift_properties := commuting_basis_from_transcendence
+
+theorem jacobian_nonsingular_implies_nonvanishing_minor_lift_preservation_instances : jacobian_nonsingular_implies_nonvanishing_minor_derivation_lift_properties := main_result_instance_derivation_lift_properties
+
+theorem level_one_lift_preserves_derivation_valuation_bound_lift_preservation_instances : level_one_lift_preserves := level_one_lift_preserves_derivation_valuation_bound_derivation_lift_properties
+
+theorem lift_preserves_derivation_valuation_bound : lift_preserves_derivation_lift_properties_2 := main_result_64
+
+theorem lift_preserves_polynomial_bound_monomials : lift_preserves_derivation_lift_properties_3 := lift_preserves_polynomial_bound_derivation_lift_properties
+
+theorem diophantine_vanishing_main_result : implication_transfer_to_number_field := diophantine_vanishing_from_dual_and_height
+
+theorem lift_preserves_height_optimality : lift_preserves_derivation_lift_properties_5 := lift_preserves_height_bound_derivation_lift_properties
+
+theorem auxiliary_condition_chain_holds : auxiliary_condition_implication := main_result_274
+
+theorem derivation_product_expansion_identity_lift_preservation_instances : derivation_product_expansion_identity_derivation_lift_properties := derivation_product_expansion_identity_result
+
+theorem lift_preserves_dual_uniqueness_galois : lift_preserves_derivation_lift_properties_7 := main_result_derivation_lift_properties
+
+theorem wronskian_dependence_condition_lift_preservation_instances : wronskian_dependence_condition_proposition := wronskian_dependence_condition_main
+
+theorem lift_preserves_property_a_instance : transcendence_implication := lift_preserves_derivation_existence
+
+theorem lift_preserves_property_b_instance : expansion_implication := lift_preserves_property_b_derivation_lift_properties_3
+
+theorem lift_preserves_property_c_instance : sub_implication := lift_preserves_finite_support_height_bound_derivation_lift_properties
+
+theorem main_result_main_assembly_and_implication_chain : localization_implication := lift_preserves_property_d_derivation_lift_properties_3
+
+theorem lift_preserves_property_e_instance : valuation_weight_and_derivation_bounds := main_result_174
+
+theorem all : lift_preserves_property_derivation_lift_properties ∧
+    jacobian_nonsingular_implies_nonvanishing_minor_derivation_lift_properties ∧
+    level_one_lift_preserves ∧
+    lift_preserves_derivation_lift_properties_2 ∧
+    lift_preserves_derivation_lift_properties_3 ∧
+    implication_transfer_to_number_field ∧
+    lift_preserves_derivation_lift_properties_5 ∧
+    auxiliary_condition_implication ∧
+    derivation_product_expansion_identity_derivation_lift_properties ∧
+    lift_preserves_derivation_lift_properties_7 ∧
+    wronskian_dependence_condition_proposition ∧
+    transcendence_implication ∧
+    expansion_implication ∧
+    sub_implication ∧
+    localization_implication ∧
+    valuation_weight_and_derivation_bounds :=
+  ⟨commuting_basis_from_transcendence,
+    main_result_instance_derivation_lift_properties,
+    level_one_lift_preserves_derivation_valuation_bound_derivation_lift_properties,
+    main_result_64,
+    lift_preserves_polynomial_bound_derivation_lift_properties,
+    diophantine_vanishing_from_dual_and_height,
+    lift_preserves_height_bound_derivation_lift_properties,
+    main_result_274,
+    derivation_product_expansion_identity_result,
+    main_result_derivation_lift_properties,
+    wronskian_dependence_condition_main,
+    lift_preserves_derivation_existence,
+    lift_preserves_property_b_derivation_lift_properties_3,
+    lift_preserves_finite_support_height_bound_derivation_lift_properties,
+    lift_preserves_property_d_derivation_lift_properties_3,
+    main_result_174⟩
+
+end bounded_height_framework.V.height_bound_framework_2.commuting_basis_and_diophantine_invariance.lift_preservation_proofs

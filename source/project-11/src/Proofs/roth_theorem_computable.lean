@@ -1,0 +1,45 @@
+import Proofs.diophantine_bound_transfer
+import Proofs.resultant_squarefree_preservation
+import Proofs.witt_vector_factorization
+import Proofs.witt_vector_ideal_membership
+import Proofs.witt_vector_unit_ball
+import Proofs.homogeneous_poly_extraction
+import Proofs.bezout_decomposition_bivariate
+import Proofs.liouville_approximation_property
+import Proofs.teichmuller_coeff_nonvanishing
+import Proofs.witt_vector_main
+import Proofs.special_element_embedding
+import Proofs.exponential_parameter_inequality
+import Proofs.liouville_witt_restatement
+import Proofs.diophantine_measure_bounds
+import Proofs.computable_iterated_operations
+import Proofs.liouville_approximation_bound
+import Proofs.tower_bound_growth
+
+namespace multivariate_polynomial_homogeneous.liouville_witt_cardinality
+open bounded_height_framework bounded_height_framework.diophantine_approximation_bounds_2
+
+theorem opaque_theorem_8 : admissible_bound_existence compute_index_n_d_t height_condition_kappa_alt :=
+  final_theorem_lambda_version parameter_existence_via_lambda_conclusion witt_vector_existence_via_lambda_bound
+      main_assembly_witt_vector_instance bounded_discriminant_conjecture_proved
+    witt_vector_factorization_property_holds product_ideal_membership_for_witt_vectors derivative_ideal_shift_main homogeneous_polynomial_extraction_main
+    main_polynomial_divisibility_result approximation_property_holds_liouville_witt_cardinality evaluation_nonvanishing_instance
+
+theorem computable_transform_property {B : ℕ → ℕ} (hB : finite_type_bound_property B) : effective_roth_bound (aux_bound_C (apply_B_to_index
+    B)) :=
+  main_result_variant_two_liouville_witt_cardinality hB opaque_theorem_8 restatement_of_liouville_witt_cardinality bound_propagation_instance
+    main_result_22
+
+theorem computable_B_implies_opaque {B : ℕ → ℕ} (hB : finite_type_bound_property B) (tower_height_base : Computable B) : computable_roth_constants :=
+  main_result_with_computability_liouville_witt_cardinality hB tower_height_base computability_of_iterated_ops_main opaque_theorem_8 restatement_of_liouville_witt_cardinality
+    bound_propagation_instance main_result_22
+
+theorem specific_computable_transform : effective_roth_bound (aux_bound_C (apply_B_to_index tower_bound_multivariate_polynomial_homogeneous)) :=
+  computable_transform_property tower_bound_satisfies_finite_type_property_multivariate_polynomial_homogeneous
+
+theorem specific_opaque : computable_roth_constants :=
+  computable_B_implies_opaque tower_bound_satisfies_finite_type_property_multivariate_polynomial_homogeneous tower_bound_primrec_multivariate_polynomial_homogeneous.to_comp
+
+theorem roth_theorem_statement_instance : roth_theorem_statement := binary_operation_property_transfer specific_computable_transform
+
+end multivariate_polynomial_homogeneous.liouville_witt_cardinality

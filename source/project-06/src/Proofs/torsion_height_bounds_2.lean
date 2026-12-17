@@ -1,0 +1,38 @@
+module
+public import Proofs.valuation_height_symmetry
+public import Proofs.nonarchimedean_val_bounds
+public import Proofs.weierstrass_valuation_bounds
+public import Proofs.nonarchimedean_valuation_props
+public import Proofs.amgm_pair_valuation_property
+public import Proofs.nonarchimedean_curve_valuation
+public import Proofs.neg_log_max_min_bounds
+public import Proofs.add_circle_norm_bound
+public import Proofs.trivial_abs_value_height
+public import Proofs.adic_spectral_norm_closure
+public import Proofs.nonarch_val_weierstrass_curve
+public import Proofs.weierstrass_valuation_bound
+public import Proofs.weierstrass_variable_change
+public import Proofs.quadratic_cubic_transform
+public import Proofs.valuation_height_instance
+public import Proofs.weierstrass_point_commutes
+
+@[expose] public section
+
+namespace valuation_height_bounds_3
+
+
+
+theorem local_height_addition_formula_result : local_height_addition_formula :=
+  main_result_valuation_height_bounds_5_3 (general_valuation_implies_large_small_case valuation_addition_general_property_valuation_height_bounds_5_3)
+    (general_implies_small_bounded_identity valuation_addition_general_property_valuation_height_bounds_5_3) (nonarchimedean_valuation_properties_bundle valuation_addition_general_property_valuation_height_bounds_5_3)
+
+theorem torsion_local_height_bound_proof : torsion_local_height_bound :=
+  local_height_to_torsion_bound local_height_addition_formula_result (additive_implies_multiplicative_unconditional additive_sequence_bound_conclusion)
+
+theorem global_torsion_height_bound_proof : global_torsion_height_bound_valuation_height_bounds_5_3 :=
+  instance_valuation_height_bounds_5_3 weierstrass_point_map_commutes_valuation_height_bounds_5_3
+    (instance_valuation_height_bounds_5_4 height_one_spectrum_abc_instance discriminant_torsion_bound_main
+      (chain_to_valuation_bound_main (variable_change_invariance_from_opaque_hypothesis scaled_affine_isomorphism)
+        torsion_local_height_bound_proof discriminant_torsion_bound_main))
+
+end valuation_height_bounds_3

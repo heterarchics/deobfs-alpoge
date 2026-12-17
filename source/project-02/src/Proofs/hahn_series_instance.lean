@@ -1,0 +1,50 @@
+import Proofs.psd_factorization_integral_basis
+import Proofs.analytic_norm_implication_chain
+import Proofs.diagonal_scaling_maps
+import Proofs.integral_differentiability_lifts
+import Proofs.coefficient_convolution_product
+import Proofs.chart_domain_implication_chain
+import Proofs.fiber_integral_analyticity
+import Proofs.valuation_norm_implication
+import Proofs.hahn_series_valuation
+import Proofs.hahn_series_vanishing
+import Proofs.annulus_integral_bounds
+import Proofs.laurent_leading_term
+import Proofs.hahn_series_main_result
+import Proofs.hahn_series_isomorphism
+import Proofs.discriminant_fiber_decomposition
+import Proofs.tale_covering_manifold
+import Proofs.separable_root_fibration
+import Proofs.bounded_function_approximation
+import Proofs.punctured_nhhd_boundedness
+import Proofs.analytic_subalgebra
+import Proofs.product_fiber_local_section
+import Proofs.hahn_series_derivative
+
+namespace bounded_height_framework.height_bound_conjectures_2.diophantine_approximation_main_3
+
+theorem seq_elem : valuation_subring_axioms where
+  cone_bound_implication_2 := main_theorem_18
+  corollary_statement_2 := main_theorem_56
+  dual_height_monotonicity_statement := coefficient_convolution
+  function_growth_bounds := laurent_leading_term
+  hahn_series_implication := valuation_norm_equivalence_chain_holds
+  galois_point_extension := main_result_placeholder_hahn_series_approximation
+  main_implication_13 := hahn_vanishing_order
+  determinant_lower_bound := annulus_integral_bounds
+  h_main_bound_6 := implication_chain_e_holds
+  threshold_bound_power_series_coeff_bounds := analytic_norm_bounds
+  slice_extension_impl := diagonal_scaling_integral
+  box_twist_implication := implication_chain_h_holds
+  tensor := product_fiber_local_sections
+  box_twist_det_nonvanish := prop_implication_chain_j_main
+  weighted_det_integrability := integral_differentiability_lifts
+  positive := covering_fiber_decomposition
+  def_basis_construction := fiber_integral_analyticity
+  box_twist_implies_separable := box_twist_len_implies_separable_root_fibration
+  existence_of_etale_quotient_with_derivations := implication_chain_o_hahn_series_approximation
+  defect_at_b := prop_implication_chain_p_holds_main_theorem_bundle
+  box_twist_main_approx := main_implication_a_to_c
+  box_twist_const_coeff := main_theorem_holds_4
+
+end bounded_height_framework.height_bound_conjectures_2.diophantine_approximation_main_3

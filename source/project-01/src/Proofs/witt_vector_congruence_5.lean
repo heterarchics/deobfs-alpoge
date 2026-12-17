@@ -1,0 +1,421 @@
+import Proofs.witt_vector_frobenius_7
+
+open Filter
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller
+open entropy_decomposition_determinant.probabilistic_independence_bounds (alg_closure localization_at_prime_derivation_existence_localization transfer_structure_congruence single_finsupp_probabilistic_independence_bounds)
+
+namespace witt_vector_ghost_map_congruence
+variable {p : ℕ} [Fact p.Prime] {m : ℕ}
+
+theorem zmod_divisibility_from_congruence {N : ℕ} {x : ZMod (p ^ (m + 1))} (h : (N : ZMod (p ^ (m + 1))) = x) :
+    (p : witt_vector_over_Zp p) ^ (m + 1) ∣ (x.val : witt_vector_over_Zp p) - N := by
+  have e : x.val ≡ N [MOD p ^ (m + 1)] := by
+    rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val, h]
+  have d := map_dvd (Int.castRingHom (witt_vector_over_Zp p)) e.symm.dvd
+  simpa using d
+
+theorem p_divides_zero_coeff_witt_vector (z : witt_vector_over_Zp p) (h : z.coeff 0 = 0) : (p : witt_vector_over_Zp p) ∣ z := by
+  by_cases hz : z = 0
+  · exact hz ▸ dvd_zero _
+  obtain ⟨n, b, hb, rfl⟩ := WittVector.exists_eq_pow_p_mul z hz
+  cases n with
+  | zero => exact absurd (by simpa using h) hb
+  | succ n => exact ⟨(p : witt_vector_over_Zp p) ^ n * b, by ring⟩
+
+theorem exp_tower_bound (x : witt_vector_over_Zp p) (n : ℕ) : ∃ L : List (ℕ × alg_closure p),
+    (p : witt_vector_over_Zp p) ^ n ∣ x - (L.map fun d => (p : witt_vector_over_Zp p) ^ d.1 * WittVector.teichmuller p d.2).sum := by
+  induction n with
+  | zero => exact ⟨[], by simp⟩
+  | succ n ih =>
+    obtain ⟨L, z, hz⟩ := ih
+    obtain ⟨y, hy⟩ := p_divides_zero_coeff_witt_vector (z - WittVector.teichmuller p (z.coeff 0)) (by
+      rw [← WittVector.constantCoeff_apply, map_sub, WittVector.constantCoeff_apply, WittVector.constantCoeff_apply,
+        WittVector.teichmuller_coeff_zero, sub_self])
+    refine ⟨L ++ [(n, z.coeff 0)], y, ?_⟩
+    rw [List.map_append, List.sum_append, List.map_singleton, List.sum_singleton]
+    linear_combination hz + (p : witt_vector_over_Zp p) ^ n * hy
+
+theorem congruence_reflexive (v : witt_vector_finsupp p) : v.sub_module_monotone_structure (m + 1) v := fun l => by simp
+
+theorem congruence_symmetric {v v' : witt_vector_finsupp p} (h : v.sub_module_monotone_structure (m + 1) v') : v'.sub_module_monotone_structure (m + 1) v := fun l => by
+  rw [← neg_sub]
+  exact dvd_neg.2 (h l)
+
+theorem congruence_transitive {v v' v'' : witt_vector_finsupp p} (h : v.sub_module_monotone_structure (m + 1) v') (h' : v'.sub_module_monotone_structure (m + 1) v'') :
+    v.sub_module_monotone_structure (m + 1) v'' := fun l => by
+  rw [← sub_add_sub_cancel _ (v' l)]
+  exact dvd_add (h l) (h' l)
+
+theorem congruence_additive {v v' w w' : witt_vector_finsupp p} (h : v.sub_module_monotone_structure (m + 1) v') (h' : w.sub_module_monotone_structure (m + 1) w') :
+    (v + w).sub_module_monotone_structure (m + 1) (v' + w') := fun l => by
+  rw [Finsupp.add_apply, Finsupp.add_apply, add_sub_add_comm]
+  exact dvd_add (h l) (h' l)
+
+theorem congruence_smul_compatible (c : witt_vector_over_Zp p) {v v' : witt_vector_finsupp p} (h : v.sub_module_monotone_structure (m + 1) v') : (c • v).sub_module_monotone_structure (m + 1) (c • v') :=
+  fun l => by
+    rw [Finsupp.smul_apply, Finsupp.smul_apply, smul_eq_mul, smul_eq_mul, ← mul_sub]
+    exact dvd_mul_of_dvd_right (h l) c
+
+theorem ghost_component_eq_val (a : localization_at_prime_derivation_existence_localization p m) (l : ℕ) : witt_vector_of_poly a l = ((a l).val : witt_vector_over_Zp p) := rfl
+
+theorem ghost_map_nil_zero : witt_vector_word_sum ([] : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) = 0 := rfl
+
+theorem ghost_map_cons (x : localization_at_prime_derivation_existence_localization p m × alg_closure p) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) :
+    witt_vector_word_sum (x :: u) = WittVector.teichmuller p x.2 • witt_vector_of_poly x.1 + witt_vector_word_sum u := by
+  simp [witt_vector_word_sum]
+
+theorem ghost_map_append (u u' : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) : witt_vector_word_sum (u ++ u') = witt_vector_word_sum u + witt_vector_word_sum u' := by
+  simp [witt_vector_word_sum]
+
+
+def witt_digit_list (l : ℕ) (L : List (ℕ × alg_closure p)) : List (localization_at_prime_derivation_existence_localization p m × alg_closure p) :=
+  L.map fun d => ((p : ZMod (p ^ (m + 1))) ^ d.1 • single_finsupp_probabilistic_independence_bounds l, d.2)
+
+theorem witt_sum_of_digit_list (l : ℕ) (L : List (ℕ × alg_closure p)) : witt_vector_word_sum (witt_digit_list (m := m) l L) =
+    Finsupp.single l (L.map fun d =>
+      WittVector.teichmuller p d.2 * (((p : ZMod (p ^ (m + 1))) ^ d.1).val : witt_vector_over_Zp p)).sum := by
+  induction L with
+  | nil => simp [witt_digit_list, ghost_map_nil_zero]
+  | cons d L ih =>
+    rw [witt_digit_list, List.map_cons, ghost_map_cons, ← witt_digit_list, ih, List.map_cons, List.sum_cons, Finsupp.single_add]
+    congr 1
+    simp only [witt_vector_of_poly, Finsupp.mapRange_single, Finsupp.smul_single, smul_eq_mul, mul_one]
+
+theorem build_witt_list_zeroth_component_zero {l : ℕ} (hl : l ≠ 0) (L : List (ℕ × alg_closure p)) : ∀ y ∈ witt_digit_list (m := m) l L, y.1 0 = 0 := by
+  intro y hy
+  obtain ⟨d, -, rfl⟩ := List.mem_map.1 hy
+  simp [hl]
+
+theorem teichmuller_power_val_congruence (L : List (ℕ × alg_closure p)) : (p : witt_vector_over_Zp p) ^ (m + 1) ∣
+    (L.map fun d => WittVector.teichmuller p d.2 * (((p : ZMod (p ^ (m + 1))) ^ d.1).val : witt_vector_over_Zp p)).sum -
+      (L.map fun d => (p : witt_vector_over_Zp p) ^ d.1 * WittVector.teichmuller p d.2).sum := by
+  induction L with
+  | nil => simp
+  | cons d L ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have h := zmod_divisibility_from_congruence (m := m) (N := p ^ d.1) (x := (p : ZMod (p ^ (m + 1))) ^ d.1) (by push_cast; rfl)
+    push_cast at h
+    have e : ∀ a b c e : witt_vector_over_Zp p, a + b - (c + e) = (a - c) + (b - e) := fun _ _ _ _ => by ring
+    rw [e]
+    refine dvd_add ?_ ih
+    have e' : WittVector.teichmuller p d.2 * (((p : ZMod (p ^ (m + 1))) ^ d.1).val : witt_vector_over_Zp p) -
+        (p : witt_vector_over_Zp p) ^ d.1 * WittVector.teichmuller p d.2 =
+        WittVector.teichmuller p d.2 * ((((p : ZMod (p ^ (m + 1))) ^ d.1).val : witt_vector_over_Zp p) - (p : witt_vector_over_Zp p) ^ d.1) := by
+      ring
+    rw [e']
+    exact dvd_mul_of_dvd_right h _
+
+theorem ghost_map_surjective_at_level (l : ℕ) (x : witt_vector_over_Zp p) : ∃ L : List (ℕ × alg_closure p),
+    (witt_vector_word_sum (witt_digit_list (m := m) l L)).sub_module_monotone_structure (m + 1) (Finsupp.single l x) := by
+  obtain ⟨L, hL⟩ := exp_tower_bound x (m + 1)
+  refine ⟨L, fun l' => ?_⟩
+  rw [witt_sum_of_digit_list]
+  by_cases e : l' = l
+  · subst e
+    rw [Finsupp.single_eq_same, Finsupp.single_eq_same]
+    have h := dvd_sub (teichmuller_power_val_congruence (m := m) L) hL
+    rwa [sub_sub_sub_cancel_right] at h
+  · simp [Ne.symm e]
+
+theorem preimage_of_generated_element (w : witt_vector_finsupp p) (hw : w 0 = 0) : ∃ u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p), (∀ y ∈ u, y.1 0 = 0) ∧
+    (witt_vector_word_sum u).sub_module_monotone_structure (m + 1) w := by
+  revert hw
+  refine Finsupp.induction w (fun _ => ⟨[], by simp, by rw [ghost_map_nil_zero]; exact congruence_reflexive _⟩) ?_
+  intro l x f hl hx ih hw
+  have rational_in_zmultiples_implies_zero : f 0 = 0 ∨ l = 0 := by
+    by_cases h : l = 0
+    · exact .inr h
+    · left
+      simpa [Finsupp.single_apply, Ne.symm h] using hw
+  have h_last_bound_2 : l ≠ 0 := by
+    rintro rfl
+    apply hx
+    simpa [Finsupp.notMem_support_iff.1 hl] using hw
+  obtain ⟨u, hu, hc⟩ := ih (rational_in_zmultiples_implies_zero.resolve_right h_last_bound_2)
+  obtain ⟨L, hL⟩ := ghost_map_surjective_at_level (m := m) l x
+  refine ⟨witt_digit_list l L ++ u, fun y hy => ?_, ?_⟩
+  · rcases List.mem_append.1 hy with h | h
+    · exact build_witt_list_zeroth_component_zero h_last_bound_2 L y h
+    · exact hu y h
+  · rw [ghost_map_append]
+    exact congruence_additive hL hc
+
+theorem frobenius_map_additive (g : transfer_structure_congruence p m) (v v' : witt_vector_finsupp p) : witt_vector_group_action g (v + v') = witt_vector_group_action g v + witt_vector_group_action g v' :=
+  Finsupp.sum_add_index' (fun _ => zero_smul _ _) fun _ _ _ => add_smul _ _ _
+
+theorem frobenius_map_smul (g : transfer_structure_congruence p m) (c : witt_vector_over_Zp p) (v : witt_vector_finsupp p) : witt_vector_group_action g (c • v) = c • witt_vector_group_action g v := by
+  rw [witt_vector_group_action, Finsupp.sum_smul_index' fun k => zero_smul (witt_vector_over_Zp p) (witt_vector_of_poly (g.1 (single_finsupp_probabilistic_independence_bounds k))), witt_vector_group_action, Finsupp.smul_sum]
+  simp only [smul_eq_mul, mul_smul]
+
+theorem frobenius_map_sub_witt_vector_ghost_map_congruence (g : transfer_structure_congruence p m) (v v' : witt_vector_finsupp p) : witt_vector_group_action g (v - v') = witt_vector_group_action g v - witt_vector_group_action g v' :=
+  Finsupp.sum_sub_index fun _ _ _ => sub_smul _ _ _
+
+theorem frobenius_map_component_formula (g : transfer_structure_congruence p m) (v : witt_vector_finsupp p) (l : ℕ) :
+    witt_vector_group_action g v l = v.sum fun k x => x * witt_vector_of_poly (g.1 (single_finsupp_probabilistic_independence_bounds k)) l := by
+  rw [witt_vector_group_action, Finsupp.sum_apply]
+  simp only [Finsupp.smul_apply, smul_eq_mul]
+
+theorem frobenius_map_respects_congruence (g : transfer_structure_congruence p m) {v v' : witt_vector_finsupp p} (h : v.sub_module_monotone_structure (m + 1) v') :
+    (witt_vector_group_action g v).sub_module_monotone_structure (m + 1) (witt_vector_group_action g v') := fun l => by
+  rw [← Finsupp.sub_apply, ← frobenius_map_sub_witt_vector_ghost_map_congruence, frobenius_map_component_formula, Finsupp.sum]
+  exact Finset.dvd_sum fun k _ => dvd_mul_of_dvd_left (by rw [Finsupp.sub_apply]; exact h k) _
+
+theorem frobenius_map_ghost_compatible (g : transfer_structure_congruence p m) (a : localization_at_prime_derivation_existence_localization p m) : (witt_vector_group_action g (witt_vector_of_poly a)).sub_module_monotone_structure (m + 1) (witt_vector_of_poly (g.1 a)) :=
+  fun l => by
+    have hs : (witt_vector_of_poly a).support ⊆ a.support := Finsupp.support_mapRange
+    rw [frobenius_map_component_formula, Finsupp.sum_of_support_subset _ hs _ fun k _ => zero_mul (witt_vector_of_poly (g.1 (single_finsupp_probabilistic_independence_bounds k)) l), ghost_component_eq_val]
+    simp only [ghost_component_eq_val]
+    have key : ((∑ k ∈ a.support, (a k).val * (g.1 (single_finsupp_probabilistic_independence_bounds k) l).val : ℕ) : ZMod (p ^ (m + 1))) = g.1 a l := by
+      conv_rhs => rw [← Finsupp.sum_single a]
+      rw [map_finsuppSum, Finsupp.sum_apply, Finsupp.sum]
+      push_cast [ZMod.natCast_zmod_val]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Finsupp.smul_single_one, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    have h := zmod_divisibility_from_congruence key
+    push_cast at h
+    rw [← dvd_neg, neg_sub]
+    exact h
+
+theorem ghost_map_commutes_with_trunc_witt_vector_ghost_map_congruence (g : transfer_structure_congruence p m) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) :
+    (witt_vector_group_action g (witt_vector_word_sum u)).sub_module_monotone_structure (m + 1) (witt_vector_word_sum (u.map fun x => (g.1 x.1, x.2))) := by
+  induction u with
+  | nil =>
+    rw [ghost_map_nil_zero, List.map_nil, ghost_map_nil_zero, witt_vector_group_action, Finsupp.sum_zero_index]
+    exact congruence_reflexive _
+  | cons x u ih =>
+    rw [ghost_map_cons, frobenius_map_additive, frobenius_map_smul, List.map_cons, ghost_map_cons]
+    exact congruence_additive (congruence_smul_compatible _ (frobenius_map_ghost_compatible g x.1)) ih
+
+omit [Fact p.Prime] in
+theorem fixes_zero_component_implies_zero_action {g : transfer_structure_congruence p m} (hH : sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0) {v : localization_at_prime_derivation_existence_localization p m} (ratio_le_sum_cross : v 0 = 0) : g.1 v 0 = 0 :=
+  hyperbolic_fixed_point.1 (hH.le (Submodule.mem_map_of_mem (hyperbolic_fixed_point.2 ratio_le_sum_cross)))
+
+omit [Fact p.Prime] in
+theorem decompose_witt_vector_at_zero {g : transfer_structure_congruence p m} (hg : g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0) (v : localization_at_prime_derivation_existence_localization p m) : g.1 v = v 0 • single_finsupp_probabilistic_independence_bounds 0 + g.1 (v.erase 0) := by
+  conv_lhs => rw [← Finsupp.single_add_erase 0 v]
+  rw [map_add, ← Finsupp.smul_single_one, map_smul, hg]
+
+omit [Fact p.Prime] in
+theorem commutation_relation_at_zero {g : transfer_structure_congruence p m} (hg : g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0) (hH : sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0) (u : localization_at_prime_derivation_existence_localization p m) :
+    g * elementary_row_equiv 0 u = elementary_row_equiv 0 (g.1 u) * g := by
+  have off : ∀ v : localization_at_prime_derivation_existence_localization p m, g.1 (v.erase 0) 0 = 0 := fun v => fixes_zero_component_implies_zero_action hH Finsupp.erase_same
+  have zero : ∀ v : localization_at_prime_derivation_existence_localization p m, g.1 v 0 = v 0 := fun v => by
+    rw [decompose_witt_vector_at_zero hg v, Finsupp.add_apply, off, add_zero, Finsupp.smul_apply, smul_eq_mul]
+    simp
+  have erase : (g.1 u).erase 0 = g.1 (u.erase 0) := by
+    rw [decompose_witt_vector_at_zero hg u, Finsupp.erase_add, Finsupp.erase_of_notMem_support (f := g.1 (u.erase 0)) (by simpa using off u)]
+    simp
+  refine Subtype.ext (LinearEquiv.ext fun v => ?_)
+  change g.1 ((elementary_row_equiv 0 u).1 v) = (elementary_row_equiv 0 (g.1 u)).1 (g.1 v)
+  rw [elementary_row_equiv_apply, elementary_row_equiv_apply, map_add, map_smul, zero, erase]
+
+section Action
+variable {Ω : finite_strict_complete_distance.{0} (alg_closure p)} {κ : ℝ} (X : equivariant_zeta_structure m Ω κ) {g : transfer_structure_congruence p m}
+
+theorem commutation_X_a_single (hg : g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0) (hH : sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0) (u : localization_at_prime_derivation_existence_localization p m) (D : ℕ) (t : alg_closure p) :
+    X.a g * X.norm_tuple 0 u D t = X.norm_tuple 0 (g.1 u) D t * X.a g := by
+  have fix : X.busemann_linf_action g (X.coordinate_cell 0) = X.coordinate_cell 0 := by
+    rw [← X.zero_eq_single_index_zero, X.action_on_shift hH (u := 0) (by simpa using hg) 0]
+    simp
+  have comm : ∀ s : (alg_closure p)ˣ, X.a g * units_to_order_iso ((X.coordinate_cell 0).tor p D s) = units_to_order_iso ((X.coordinate_cell 0).tor p D s) * X.a g :=
+    fun s => by rw [X.tor_action_commute, fix]
+  rcases GroupWithZero.eq_zero_or_unit t with rfl | ⟨s, rfl⟩
+  · rw [X.conjugation_element_zero_t, X.conjugation_element_zero_t, mul_one, one_mul]
+  · simp only [equivariant_zeta_structure.norm_tuple, s.ne_zero, dite_false, Units.mk0_val]
+    rw [← map_inv]
+    simp only [mul_assoc]
+    rw [← mul_assoc (X.a g), comm, mul_assoc, ← mul_assoc (X.a g) (X.a (elementary_row_equiv 0 u)), ← map_mul, commutation_relation_at_zero hg hH,
+      map_mul, mul_assoc, comm]
+
+theorem commutation_X_a_list (hg : g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0) (hH : sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) (D : ℕ) :
+    X.a g * X.prod_X_over_list D u = X.prod_X_over_list D (u.map fun x => (g.1 x.1, x.2)) * X.a g := by
+  induction u with
+  | nil => simp [equivariant_zeta_structure.prod_X_over_list]
+  | cons x u ih =>
+    simp only [equivariant_zeta_structure.prod_X_over_list, List.map_cons, List.prod_cons] at ih ⊢
+    rw [← mul_assoc, commutation_X_a_single X hg hH, mul_assoc, ih, mul_assoc]
+
+theorem smul_X_list_commutes (hg : g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0) (hH : sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) (D : ℕ) :
+    X.a g • X.power_sum_product_bound D u = X.power_sum_product_bound D (u.map fun x => (g.1 x.1, x.2)) := by
+  rw [equivariant_zeta_structure.power_sum_product_bound, equivariant_zeta_structure.power_sum_product_bound, ← mul_smul, commutation_X_a_list X hg hH, mul_smul, X.action_on_zeta_equiv g (.inl (Submodule.fg_span_singleton _))]
+  congr 2
+  rw [sigma_fst_is_type_fn, Submodule.map_span, Set.image_singleton]
+  simp [hg]
+
+end Action
+
+def split_at_index (a : ℕ) (t : alg_closure p) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) : List (localization_at_prime_derivation_existence_localization p m × alg_closure p) :=
+  u.flatMap fun x => [(x.1 - x.1 a • single_finsupp_probabilistic_independence_bounds a, x.2), (x.1 a • single_finsupp_probabilistic_independence_bounds a, t * x.2)]
+
+theorem split_preserves_zero_component {a : ℕ} (ha : a ≠ 0) (t : alg_closure p) {u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)} (hu : ∀ x ∈ u, x.1 0 = 0) :
+    ∀ x ∈ split_at_index a t u, x.1 0 = 0 := by
+  intro x hx
+  obtain ⟨y, hy, hx⟩ := List.mem_flatMap.1 hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl <;> simp [hu y hy, Ne.symm ha]
+
+theorem ghost_map_split_at_index (a : ℕ) (t : alg_closure p) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) (l : ℕ) :
+    witt_vector_word_sum (split_at_index a t u) l = if l = a then WittVector.teichmuller p t * witt_vector_word_sum u l else witt_vector_word_sum u l := by
+  induction u with
+  | nil => simp [split_at_index, ghost_map_nil_zero]
+  | cons x u ih =>
+    rw [split_at_index, List.flatMap_cons, ← split_at_index, ghost_map_append, ghost_map_cons, ghost_map_cons, ghost_map_nil_zero,
+      ghost_map_cons]
+    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, ghost_component_eq_val, ih, map_mul, add_zero]
+    by_cases e : l = a
+    · subst e
+      simp only [↓reduceIte, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul]
+      simp
+      ring
+    · simp [e]
+
+theorem trunc_split_at_index_update {a : ℕ} (t : alg_closure p) {u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)} {w : witt_vector_finsupp p}
+    (h : (witt_vector_word_sum u).sub_module_monotone_structure (m + 1) w) :
+    (witt_vector_word_sum (split_at_index a t u)).sub_module_monotone_structure (m + 1) (w.update a (WittVector.teichmuller p t * w a)) := fun l => by
+  rw [ghost_map_split_at_index, Finsupp.update_apply]
+  split_ifs with e
+  · subst e
+    rw [← mul_sub]
+    exact dvd_mul_of_dvd_right (h l) _
+  · exact h l
+
+def to_nat_indexed_pairs (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) : indexed_weighted_list_type p m ℕ := u.map fun x => (x.1, fun i => inverse_iterate_frobenius i x.2)
+
+def scalar_sum_at_index (a : ℕ) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) : integer_monoid_algebra (ℕ → alg_closure p) :=
+  (u.map fun x => ((x.1 a).val : ℤ) • single_element fun i => inverse_iterate_frobenius i x.2).sum
+
+def filter_not_k_part (a : ℕ) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) : adjoin_degree_subfield p m ℕ :=
+  to_finsupp_monomial_lemmas (u.map fun x => (x.1 - x.1 a • single_finsupp_probabilistic_independence_bounds a, fun i => inverse_iterate_frobenius i x.2))
+
+theorem int_smul_eq_zmod_smul (c : ZMod (p ^ (m + 1))) (v : localization_at_prime_derivation_existence_localization p m) : ((c.val : ℤ)) • v = c • v := by
+  rw [← Int.cast_smul_eq_zsmul (ZMod (p ^ (m + 1))), Int.cast_natCast, ZMod.natCast_zmod_val]
+
+theorem decomposition_formula_witt_vector_ghost_map_congruence (a : ℕ) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) :
+    to_finsupp_monomial_lemmas (to_nat_indexed_pairs u) = sum_is_type_fn (scalar_sum_at_index a u) (single_finsupp_probabilistic_independence_bounds a) + filter_not_k_part a u := by
+  induction u with
+  | nil => simp [to_nat_indexed_pairs, scalar_sum_at_index, filter_not_k_part, to_finsupp_monomial_lemmas, zero_is_algebraic_bounded]
+  | cons x u ih =>
+    simp only [to_nat_indexed_pairs, scalar_sum_at_index, filter_not_k_part, List.map_cons, List.sum_cons, to_finsupp_cons] at ih ⊢
+    rw [ih, eval_add_module_map_teichmuller, eval_smul_single_module_map_teichmuller_2, int_smul_eq_zmod_smul]
+    have e : (Finsupp.single (fun i => inverse_iterate_frobenius i x.2) x.1 : adjoin_degree_subfield p m ℕ) =
+        Finsupp.single (fun i => inverse_iterate_frobenius i x.2) (x.1 a • single_finsupp_probabilistic_independence_bounds a) +
+          Finsupp.single (fun i => inverse_iterate_frobenius i x.2) (x.1 - x.1 a • single_finsupp_probabilistic_independence_bounds a) := by
+      rw [← Finsupp.single_add, add_sub_cancel]
+    rw [e]
+    abel
+
+theorem ghost_component_zero_at_index_a (a : ℕ) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) (s : ℕ → alg_closure p) : filter_not_k_part a u s a = 0 := by
+  classical
+  induction u with
+  | nil => simp [filter_not_k_part, to_finsupp_monomial_lemmas]
+  | cons x u ih =>
+    simp only [filter_not_k_part, List.map_cons, to_finsupp_cons] at ih ⊢
+    rw [Finsupp.add_apply, Finsupp.add_apply, ih, Finsupp.single_apply]
+    split_ifs <;> simp
+
+theorem ghost_map_mul_witt_vector_ghost_map_congruence (D : ℕ) (t s : alg_closure p) : inverse_iterate_frobenius D (t * s) = inverse_iterate_frobenius D t * inverse_iterate_frobenius D s :=
+  map_mul _ t s
+
+theorem ghost_map_smul_mul (r s : ℕ → alg_closure p) (z : ℤ) : single_element r * (z • single_element s) = z • single_element (r * s) := by
+  rw [mul_smul_comm, single_element, single_element, single_element, MonoidAlgebra.single_mul_single, one_mul]
+
+theorem teichmuller_shift_decomposition (a : ℕ) (t : (alg_closure p)ˣ) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) :
+    to_finsupp_monomial_lemmas (to_nat_indexed_pairs (split_at_index a (t : alg_closure p) u)) =
+      sum_is_type_fn ((single_element fun i => ((inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 i t : (alg_closure p)ˣ) : alg_closure p)) * scalar_sum_at_index a u) (single_finsupp_probabilistic_independence_bounds a) + filter_not_k_part a u := by
+  induction u with
+  | nil => simp [to_nat_indexed_pairs, split_at_index, scalar_sum_at_index, filter_not_k_part, to_finsupp_monomial_lemmas, zero_is_algebraic_bounded]
+  | cons x u ih =>
+    have e : (fun i => inverse_iterate_frobenius i ((t : alg_closure p) * x.2)) =
+        (fun i => ((inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 i t : (alg_closure p)ˣ) : alg_closure p)) * fun i => inverse_iterate_frobenius i x.2 :=
+      funext fun i => ghost_map_mul_witt_vector_ghost_map_congruence i _ _
+    simp only [to_nat_indexed_pairs, split_at_index, scalar_sum_at_index, filter_not_k_part, List.flatMap_cons, List.map_append, List.map_cons,
+      List.map_nil, List.sum_cons, to_finsupp_add, to_finsupp_cons] at ih ⊢
+    rw [ih, mul_add, eval_add_module_map_teichmuller, ghost_map_smul_mul, eval_smul_single_module_map_teichmuller_2, int_smul_eq_zmod_smul, ← e, show to_finsupp_monomial_lemmas ([] : indexed_weighted_list_type p m ℕ) = 0 from rfl]
+    abel
+
+section Points
+variable {Ω : finite_strict_complete_distance.{0} (alg_closure p)} {κ : ℝ} (X : equivariant_zeta_structure m Ω κ)
+
+def support_of_assignment (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) (D : ℕ) : Ω.F := X.power_sum_product_bound D (witt_vector_word_truncate D u)
+
+def wittpoly_representable (w : witt_vector_finsupp p) (y : Ω.F) : Prop := ∃ u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p), (∀ x ∈ u, x.1 0 = 0) ∧
+  (witt_vector_word_sum u).sub_module_monotone_structure (m + 1) w ∧ cauchy_seq_witt_vector p (support_of_assignment X u) y
+
+def wittpoly_choice (w : witt_vector_finsupp p) : Ω.F := @Classical.epsilon _ ⟨X.ζ ⊥⟩ (wittpoly_representable X w)
+
+omit [Fact p.Prime] in
+theorem convergence_transfer_witt_vector_ghost_map_congruence {L : Type} [valued_complete_lattice L] {x x' : ℕ → step_function_structure_entropy_decomposition_determinant L} {y : step_function_structure_entropy_decomposition_determinant L}
+    (h : ∃ c : ℝ, ∀ᶠ D in atTop, witt_congruence_pair (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : cauchy_seq_witt_vector p x' y) : cauchy_seq_witt_vector p x y := by
+  obtain ⟨c, hc⟩ := h
+  obtain ⟨c', hc'⟩ := h'
+  exact ⟨c + c', (hc.and hc').mono fun D hD => add_div c c' ((p : ℝ) ^ D) ▸ hD.1.trans hD.2⟩
+
+theorem wittpoly_seq_converges_to_choice (lim : p_adic_separation_and_convergence) (hcg : witt_vector_word_convergence X) (hca : witt_vector_word_cauchy X)
+    (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) (w : witt_vector_finsupp p) (hu : ∀ x ∈ u, x.1 0 = 0) (hw : (witt_vector_word_sum u).sub_module_monotone_structure (m + 1) w) :
+    cauchy_seq_witt_vector p (support_of_assignment X u) (wittpoly_choice X w) := by
+  obtain ⟨y, hy⟩ := (lim p Ω (support_of_assignment X u)).1 (hca u)
+  obtain ⟨u', hu', hw', hl⟩ := Classical.epsilon_spec (p := wittpoly_representable X w) ⟨y, u, hu, hw, hy⟩
+  exact convergence_transfer_witt_vector_ghost_map_congruence (hcg u u' hu hu' (congruence_transitive hw (congruence_symmetric hw'))) hl
+
+theorem choice_equivariance (lim : p_adic_separation_and_convergence) (hcg : witt_vector_word_convergence X) (hca : witt_vector_word_cauchy X) (g : transfer_structure_congruence p m) (w : witt_vector_finsupp p)
+    (hw : w 0 = 0) (hg : g.1 (single_finsupp_probabilistic_independence_bounds 0) = single_finsupp_probabilistic_independence_bounds 0) (hH : sigma_fst_is_type_fn g (hyp 1 0) = hyp 1 0) :
+    X.a g • wittpoly_choice X w = wittpoly_choice X (witt_vector_group_action g w) := by
+  obtain ⟨u, hu, hc⟩ := preimage_of_generated_element (m := m) w hw
+  have hu' : ∀ x ∈ u.map (fun x => (g.1 x.1, x.2)), x.1 0 = 0 := by
+    intro x hx
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
+    exact fixes_zero_component_implies_zero_action hH (hu y hy)
+  have indicator_weighted_sum_circuit_complexity_encoding : cauchy_seq_witt_vector p (support_of_assignment X (u.map fun x => (g.1 x.1, x.2))) (X.a g • wittpoly_choice X w) := by
+    obtain ⟨c, hc'⟩ := wittpoly_seq_converges_to_choice X lim hcg hca u w hu hc
+    refine ⟨c, hc'.mono fun D hD => ?_⟩
+    have e : support_of_assignment X (u.map fun x => (g.1 x.1, x.2)) D = X.a g • support_of_assignment X u D := by
+      rw [support_of_assignment, support_of_assignment, smul_X_list_commutes X hg hH]
+      simp [witt_vector_word_truncate, List.map_map, Function.comp_def]
+    rw [e]
+    exact hD.smul _
+  exact (lim p Ω _).2.1 _ _ indicator_weighted_sum_circuit_complexity_encoding (wittpoly_seq_converges_to_choice X lim hcg hca _ _ hu'
+    (congruence_transitive (congruence_symmetric (ghost_map_commutes_with_trunc_witt_vector_ghost_map_congruence g u)) (frobenius_map_respects_congruence g hc)))
+
+theorem teichmuller_tor_asymptotic {a : ℕ} (ha : a ≠ 0) (t : (alg_closure p)ˣ) (u : List (localization_at_prime_derivation_existence_localization p m × alg_closure p)) :
+    ∃ c : ℝ, ∀ᶠ D in atTop, witt_congruence_pair (units_to_order_iso ((X.coordinate_cell a).tor p D (inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 D t)) • support_of_assignment X u D)
+      (support_of_assignment X (split_at_index a (t : alg_closure p) u) D) (c / (p : ℝ) ^ D) := by
+  have s₁ := (X.coeff_equiv_coeff_map (to_nat_indexed_pairs u)).smul fun D i => units_to_order_iso ((X.coordinate_cell a).tor p D (inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 i t))
+  rw [decomposition_formula_witt_vector_ghost_map_congruence a u] at s₁
+  have s₂ := X.coeff_map_unit_scaling ha (scalar_sum_at_index a u) (ghost_component_zero_at_index_a a u) fun i => inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 i t
+  have s₃ := X.coeff_equiv_coeff_map (to_nat_indexed_pairs (split_at_index a (t : alg_closure p) u))
+  rw [teichmuller_shift_decomposition a t u] at s₃
+  obtain ⟨c, hc⟩ := s₁.trans (s₂.trans s₃.symm)
+  have e : ∀ v : List (localization_at_prime_derivation_existence_localization p m × alg_closure p), ∀ D, X.bounded_degree_evaluation_transfer (to_nat_indexed_pairs v) D D = support_of_assignment X v D := fun v D => by
+    simp [equivariant_zeta_structure.bounded_degree_evaluation_transfer, indexed_weighted_list_type.at, to_nat_indexed_pairs, support_of_assignment, witt_vector_word_truncate, List.map_map, Function.comp_def]
+  refine ⟨c, hc.mono fun D hD => ?_⟩
+  have h := hD D
+  simp only at h
+  rwa [e, e] at h
+
+theorem teichmuller_update_convergence (lim : p_adic_separation_and_convergence) (hcg : witt_vector_word_convergence X) (hca : witt_vector_word_cauchy X) {a : ℕ} (t : (alg_closure p)ˣ)
+    (w : witt_vector_finsupp p) (ha : a ≠ 0) (hw : w 0 = 0) :
+    cauchy_seq_witt_vector p (fun D => units_to_order_iso ((X.coordinate_cell a).tor p D (inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 D t)) • wittpoly_choice X w)
+      (wittpoly_choice X (w.update a (WittVector.teichmuller p (t : alg_closure p) * w a))) := by
+  obtain ⟨u, hu, hc⟩ := preimage_of_generated_element (m := m) w hw
+  obtain ⟨c₁, h₁⟩ := wittpoly_seq_converges_to_choice X lim hcg hca u w hu hc
+  obtain ⟨c₂, h₂⟩ := teichmuller_tor_asymptotic X ha t u
+  obtain ⟨c₃, h₃⟩ := wittpoly_seq_converges_to_choice X lim hcg hca _ _ (split_preserves_zero_component ha _ hu) (trunc_split_at_index_update (t : alg_closure p) hc)
+  refine ⟨c₁ + c₂ + c₃, (h₁.and (h₂.and h₃)).mono fun D hD => ?_⟩
+  have h := ((hD.1.smul (units_to_order_iso ((X.coordinate_cell a).tor p D (inverse_iterate_frobenius_units_algebraic_number_theory_minkowski_2 D t)))).symm.trans hD.2.1).trans hD.2.2
+  rwa [← add_div, ← add_div] at h
+
+end Points
+
+end witt_vector_ghost_map_congruence
+
+open witt_vector_ghost_map_congruence in
+theorem main_result_algebraic_number_theory_minkowski_2 : witt_vector_ghost_map_congruence := by
+  intro lim p _ m Ω κ X _ hcg hca
+  exact ⟨{ pt := wittpoly_choice X
+           word := fun u w hu hw => wittpoly_seq_converges_to_choice X lim hcg hca u w hu hw
+           move := fun g w hw hg hH => choice_equivariance X lim hcg hca g w hw hg hH
+           normalized_weyl_element := fun a t w ha hw => teichmuller_update_convergence X lim hcg hca t w ha hw }⟩
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski

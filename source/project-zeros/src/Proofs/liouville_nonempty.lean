@@ -1,0 +1,16 @@
+module
+
+public import Proofs.flat_approximation_transfer
+public import Proofs.exponential_density_approximation
+public import Proofs.convex_function_properties
+
+@[expose] public section
+
+open Finset Filter Topology
+
+namespace entropy_decomposition_determinant
+
+theorem no_small_accuracy_approximation_entropy_decomposition_determinant.nonempty_under_h (h : no_small_accuracy_approximation_entropy_decomposition_determinant) : Nonempty minimal_flat_with_liouville_property :=
+  exists_flat_satisfying.nonempty_under_h h.specific_instance_satisfies_property.span_abbrev
+
+end entropy_decomposition_determinant

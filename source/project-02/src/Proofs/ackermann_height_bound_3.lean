@@ -1,0 +1,11 @@
+import Proofs.bounded_height_approximation_2
+import Proofs.ackermann_height_bound
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+
+theorem ackermann_19_shifted_bounded_height_approximation : bounded_height_approximation_property fun s => ack 19 (s + 5) := property_implies_bounded_approximation ack_bound_field_extension_valuation_2
+
+theorem ackermann_19_shifted_height_bound_with_error : height_bound_with_error_function_field_extension_valuation fun s => ack 19 (s + 5) :=
+  growth_bound_yields_error_function_height_bound is_adic_complete_span_p additive_error_bound_main ack_bound_field_extension_valuation_2
+
+end bounded_height_framework.smooth_proper_integral_curve

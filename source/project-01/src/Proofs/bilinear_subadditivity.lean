@@ -1,0 +1,9 @@
+import Proofs.convolution_index_submodularity
+import Proofs.lipschitz_variance_bounds
+
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.entropy_admissibility
+
+theorem bilinear_subadditivity_holds : bilinear_subadditivity_bilinear_form_box_bounds := fun A q x Θ T => bounded_height_framework_2.E.compatible_shift_sequences.triangle_inequality_translation (A.prime_subgroup q) x Θ T
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.entropy_admissibility

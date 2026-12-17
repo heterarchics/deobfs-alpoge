@@ -31,7 +31,7 @@
       var r = rows[i];
       if (pf && r.project !== pf) continue;
       if (q) {
-        var hay = (r.old + ' ' + r.new + ' ' + (r.primary || '') + ' ' + (r.old_module || '') + ' ' + (r.module || '')).toLowerCase();
+        var hay = (r.old + ' ' + r.new + ' ' + r.applied + ' ' + (r.primary || '') + ' ' + (r.old_module || '') + ' ' + (r.module || '') + ' ' + (r.applied_module || '')).toLowerCase();
         if (hay.indexOf(q) === -1) continue;
       }
       total++;
@@ -39,7 +39,7 @@
     }
     statusEl.textContent = total.toLocaleString() + ' matching file' + (total === 1 ? '' : 's') +
       (total > 200 ? ' (showing first 200)' : '') + ' of ' + rows.length.toLocaleString();
-    var html = '<div class="table-wrap"><table><thead><tr><th>Project</th><th>Old path (obfuscated)</th><th>Proposed path</th><th>Primary declaration</th><th>Method</th></tr></thead><tbody>';
+    var html = '<div class="table-wrap"><table><thead><tr><th>Project</th><th>Old path (obfuscated)</th><th>Final path (applied)</th><th>Reader path (Stage 2b)</th><th>Primary declaration</th><th>Method</th></tr></thead><tbody>';
     hits.forEach(function (r) {
       var src = '';
       var newNoExt = (r.new || '').replace(/\.lean$/, '');
@@ -47,6 +47,7 @@
             ' · <a class="small" href="' + ROOT + 'docs/' + encodeURIComponent(r.project) + '/' + newNoExt.split('/').map(encodeURIComponent).join('/') + '.html">docs</a>';
       html += '<tr><td>' + esc(r.project) + '</td>' +
         '<td><code>' + esc(r.old) + '</code>' + src + '</td>' +
+        '<td><code>' + esc(r.applied) + '</code><div class="small muted">source/' + esc(r.project) + '/src/' + esc(r.applied) + '</div></td>' +
         '<td><code>' + esc(r.new) + '</code></td>' +
         '<td class="small">' + (r.primary ? esc(r.primary) + ' <span class="pill">' + esc(r.kind || '') + '</span>' : '<span class="muted">—</span>') + '</td>' +
         '<td class="small muted">' + esc(r.method) + '</td></tr>';
@@ -55,7 +56,7 @@
     resultsEl.innerHTML = html;
   }
   function load() {
-    statusEl.textContent = 'Loading proposed filename map (100,481 files)…';
+    statusEl.textContent = 'Loading file and module map (100,481 files)…';
     return gzText(ROOT + 'data/filenames.jsonl.gz').then(function (text) {
       var lines = text.split('\n');
       var arr = [];
@@ -63,7 +64,7 @@
       for (var i = 0; i < lines.length; i++) {
         if (!lines[i]) continue;
         var r = JSON.parse(lines[i]);
-        arr.push({ project: r.p, old: r.o, new: r.n, module: r.m, old_module: r.om, primary: r.d, kind: r.k, method: r.t });
+        arr.push({ project: r.p, old: r.o, new: r.n, module: r.m, old_module: r.om, primary: r.d, kind: r.k, method: r.t, applied: r.a, applied_module: r.am });
         projects.add(r.p);
       }
       arr.sort(function (a, b) { return a.project.localeCompare(b.project) || a.old.localeCompare(b.old); });

@@ -1,0 +1,68 @@
+import Proofs.nonvanishing_eval_point
+import Proofs.covering_growth_bound
+import Proofs.pullback_covering_bounds
+import Proofs.chart_compatibility
+import Proofs.disjointed_indicator_covering
+import Proofs.covering_pullback_measure
+import Proofs.optimal_approximation_chain
+import Proofs.covering_vanishing_implication
+import Proofs.covering_chart_implication
+import Proofs.covering_prop_integral_chart
+import Proofs.root_separation_branched_cover
+import Proofs.chart_growth_finiteness
+import Proofs.liouville_chart_bound
+import Proofs.lipschitz_height_bound
+import Proofs.covering_map_hypotheses
+import Proofs.filter_event_properties
+import Proofs.analytic_growth_bounds
+import Proofs.liouville_condition_assertion
+import Proofs.integral_norm_separable_bound
+import Proofs.covering_algebraic_closure
+import Proofs.liouville_chart_property
+import Proofs.linear_projection_bounds
+import Proofs.log_norm_estimate
+import Proofs.covering_map_axioms
+import Proofs.modular_form_hypotheses
+import Proofs.covering_lift_strip
+import Proofs.holomorphic_extension_dense
+import Proofs.independent_family_transfer
+import Proofs.liouville_zero_set_covering
+import Proofs.liouville_covering
+import Proofs.modular_form_liouville_zero
+
+namespace bounded_height_framework.height_bound_conjectures_2.submodule_generation_predicate
+
+theorem seq_elem : valuation_subring_axioms where
+  distance_p1X_2L := main_result_124
+  analytic_growth_bound := analytic_growth_bound_main_result
+  factor_subvariety := main_result_local_branched_cover_decomposition
+  main_result_180 := modular_form_axioms_imply_liouville_zero_set
+  covering_analytic_ext := hahn_series_modular_form_implies_covering_extension
+  covering_basic_props := liouville_zero_set_covering_properties
+  covering_implies_bound := complex_polynomial_norm_separable_bound
+  dual_algebra_extension_and_product_statement := covering_d_implies_f_proof
+  liouville := liouville_condition_assertion
+  liouville_implies_2 := liouville_implies_chart_function_algebra_property
+  implies_covering_map_analytic_foundations_2_2 := chart_weighted_bound_from_basic_properties
+  covering_map := trivial_identity_assertion
+  covering_slice := liouville_covering_implication_theorem
+  h_covering_linear_sub := main_result_141
+  bernstein := prop_implies_ef_implies_g
+  oscillation := main_result_placeholder_covering_map_analytic_foundations
+  pointwise := modular_form_hypotheses_implication
+  three_implies_bound := prop_implies_three_hypotheses_covering_map_analytic_foundations_3
+  chart_growth_finiteness := prop_implies_seven_hypotheses_main
+  integral_over_F_implies_algebraic_over_O := prop_alias_a_theorem
+  derivations_from_coordinate_map := prop_implies_three_hypotheses_covering_map_analytic_foundations_2
+  modular_implies_refinement := instance_covering_map_analytic_foundations
+  covering_integral_change := term_gtbeof
+  jacobian_groupoid_props := six_hypotheses_imply_chart_compatibility
+  local_chart_refinement_2 := prop_implies_five_hypotheses
+  exact_transcendence_degree_integrality := four_hypotheses_implies_quadratic_recurrence
+  cover_implies_param := branched_cover_chart_parametrizable
+  implies_finite_chart := prop_implies_two_hypotheses_result
+  covering_implies_vanishing := covering_implication_prop_a
+  one_dim_chart_analytic := covering_chart_analytic_properties_implication
+  chain_implies_height_structure := implication_prop_c_chain
+
+end bounded_height_framework.height_bound_conjectures_2.submodule_generation_predicate

@@ -1,0 +1,31 @@
+module
+public import Proofs.valuation_height_bounds_2
+public import Proofs.elliptic_addition_poly
+public import Proofs.scaled_valuation_properties
+public import Proofs.inertia_valuation_preserving
+public import Proofs.scaled_curve_invariants
+public import Proofs.weierstrass_lattice_discriminant
+public import Proofs.weierstrass_p_bounds
+public import Proofs.weierstrass_group_law
+public import Proofs.torsion_height_bounds_2
+public import Proofs.j_height_lattice_bound
+public import Proofs.weierstrass_p_differential
+public import Proofs.zeta_eisenstein_identities
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem galois_conjugation_torsion_instance : galois_conjugation_torsion :=
+  main_implication_galois_conjugation_torsion_valuation_height_bounds_5_2 main_result_torsion_point_valuation_bound torsion_point_injectivity_unconditional
+    galois_approximation_property_main_result
+
+theorem modified_c4_height_bound_instance : modified_c4_height_bound :=
+  main_implication_combined_result
+    (finite_places_discriminant_implication existence_of_period_pair_valuation_height_bounds_5_3 (uniformization_from_finiteness_valuation_height_bounds_5_2 weierstrass_p_main_result)
+      (lattice_discriminant_from_finiteness_unconditional weierstrass_p_main_result))
+    (main_implication_infinite_places_valuation_height_bounds_5_2 existence_of_period_pair_valuation_height_bounds_5_3
+      (uniformization_from_finiteness_valuation_height_bounds_5_2 weierstrass_p_main_result) diophantine_approximation_and_torsion.lattice_norm_lower_bound_by_height_valuation_height_bounds_5_3)
+    finite_place_bound_for_torsion_points_main
+
+end valuation_height_bounds_4

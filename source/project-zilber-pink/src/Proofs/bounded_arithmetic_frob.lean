@@ -1,0 +1,8 @@
+import Proofs.zeta_frobenius_hypotheses_2
+import Proofs.adelic_cover_integral_basis
+import Proofs.frobenius_height_conjectures
+
+namespace cohomological_bound_hypotheses
+theorem vector_x (h : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2) : almost_complex_lattice_automorphic.dedekind_zeta_nonvanishing := h.vector_x
+theorem prod_pow_units (h : zeta_frobenius_hypotheses_2.combined_hypotheses_zeta_frobenius_hypotheses_2) : almost_complex_lattice_automorphic.E.arc_relation_property := h.ch
+end cohomological_bound_hypotheses

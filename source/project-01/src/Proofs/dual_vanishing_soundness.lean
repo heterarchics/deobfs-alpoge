@@ -1,0 +1,24 @@
+import Proofs.lattice_decomposition_property
+import Proofs.bilinear_form_lattice_transfer
+import Proofs.period_matrix_kernel
+import Proofs.galois_fixed_subalgebra
+import Proofs.torsion_action_triviality
+import Proofs.theta_function_lattice_subgroup
+import Proofs.house_bound_denominators
+import Proofs.independent_map_decomposition
+import Proofs.homogenization_via_extra_var
+import Proofs.generic_point_divisibility
+import Proofs.integral_scaling_height
+import Proofs.polynomial_homogenization_3
+import Proofs.automorphism_specialization_bounds
+
+namespace matrix_quadratic_forms_2.field_jacobian_criterion_main
+
+theorem coprime_decomposition_bound_proved : main_result_bundle :=
+  ⟨admits_eight_fold_decomposition_property, main_result_83, trivial_proposition_holds_eight_fold_decomposition_main, field_extension_realization_consequence, holds_eight_fold_decomposition_main, period_matrix_algebraicity_bound_instance, clear, existence_of_independent_map_eight_fold_decomposition_main_3,
+    polynomial_construction_with_height_bound_instance, generic_point_implies_leading_coefficient_divisibility, mk_n_pair, alg_indep_generators, choose_subfamily⟩
+
+theorem formal_system_implies : triviality_implies_triviality :=
+  coprime_decomposition_bound_proved.formal_system_implies
+
+end matrix_quadratic_forms_2.field_jacobian_criterion_main

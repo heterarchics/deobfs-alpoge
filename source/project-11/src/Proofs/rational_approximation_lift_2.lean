@@ -1,0 +1,27 @@
+import Proofs.probabilistic_independence_bounds_5
+import Proofs.schanuel_growth_parameters
+import Proofs.rational_point_approximation
+import Proofs.rational_approximation_shadow
+
+section
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds
+variable [bounded_height_framework.schanuel_constants_2.growth_parameters]
+open normed_smul_metric_space
+variable {A : adelic_structure} (d : entropy_structure A) (n C₀ : ℕ)
+def _root_.bounded_height_framework.schanuel_constants_2.eventually_rational_approximation_property_probabilistic_independence_bounds_2 (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.sc_filter, ∀ (𝒮 : bounded_height_framework.schanuel_constants_2.good_tuple_structure_truncated_gauge_approximation A n C₀ s) (V : product_finite_type → ℤ), parameter_size_constraints_complexity_degree_bounds s n C₀ V →
+  (∀ ω, |(V ω : ℝ)| ≤ s.S_bound n C₀ (ex n j)) →
+  ∃ y, IsRat d y ((bounded_height_framework.schanuel_constants_2.scale_param s) + 1) (s.lam ^ c) ∧ bounded_height_framework.schanuel_constants_2.good_element_condition_growth_sequence_moments 𝒮 ((bounded_height_framework.schanuel_constants_2.sc_inv_t_pow_a s) a) ((bounded_height_framework.schanuel_constants_2.sc_inv_t_pow_a s) a) y (fun p => (𝒮 p).T.G j) V
+variable {n C₀}
+variable (n C₀)
+variable {n C₀}
+def _root_.bounded_height_framework.schanuel_constants_2.rat_approx_at_scale {s : Sc} (𝒮 : bounded_height_framework.schanuel_constants_2.good_tuple_structure_truncated_gauge_approximation A n C₀ s) (x : ∀ p : divisibility_constraints_full C₀ s.J, (product_finite_type → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F)
+    (z ε D : ℝ) : Prop :=
+  ∀ L, distribution_approximation s.J z L → ∃ y, IsRat d y ((bounded_height_framework.schanuel_constants_2.scale_param s) + 1) D ∧ bounded_height_framework.schanuel_constants_2.good_element_condition_growth_sequence_moments 𝒮 ε ε y x L
+def _root_.bounded_height_framework.schanuel_constants_2.ratio_mod_p (s : Sc) : ℝ := (1 + 3 / √(bounded_height_framework.schanuel_constants_2.scale_param s)) * lo (bounded_height_framework.schanuel_constants_2.inv_sq s) s.lam * eval_option_pl_u (bounded_height_framework.schanuel_constants_2.inv_sq s)
+variable (n C₀)
+def _root_.bounded_height_framework.schanuel_constants_2.eventually_approx_in_range (C₁ : ℝ) (j a c : ℕ) : Prop := ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants_2.sc_filter, ∀ (𝒮 : bounded_height_framework.schanuel_constants_2.good_tuple_structure_truncated_gauge_approximation A n C₀ s) (z : ℝ), 10 * s.sc_log_nat_ceil_bound n C₀ ≤ z →
+  z ≤ C₁ * s.J → bounded_height_framework.schanuel_constants_2.rat_approx_at_scale d 𝒮 (fun p => (𝒮 p).T.G j) z ((bounded_height_framework.schanuel_constants_2.sc_inv_t_pow_a s) a) ((bounded_height_framework.schanuel_constants_2.ratio_mod_p s) * j * z + s.lam ^ c)
+end entropy_decomposition_determinant.probabilistic_independence_bounds

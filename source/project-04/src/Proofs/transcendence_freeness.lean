@@ -1,0 +1,10 @@
+import Proofs.valuation_kernel_growth
+import Proofs.derivation_valuation_dichotomy_3
+set_option autoImplicit false
+
+namespace transcendence_main_conjectures.product_span_main_results.P
+
+theorem opaque_theorem_instance_2 (lifted_char_poly_eval : derivation_approximation_framework.implies_full_data) (derivation_valuation_dichotomy : derivation_approximation_framework.derivation_valuation_dichotomy_derivation_approximation_framework) (valuation_extension_property_instance : derivation_approximation_framework.valuation_extension_property_derivation_approximation_framework) (shift_deriv : derivation_approximation_framework.derivation_vanishing_on_adjoin_derivation_approximation_framework) (height_function_diameter_properties_from_analyticity : derivation_approximation_framework.height_function_diameter_properties_derivation_approximation_framework) : transcendence_main_conjectures.P.valuation_membership_criterion_derivation_kernel_properties := by
+  intro k K _ _ _ _ _ σ _ _ z D f μ O h D' m g e o f' hh e0
+  exact valuation_divisibility_dichotomy lifted_char_poly_eval derivation_valuation_dichotomy valuation_extension_property_instance shift_deriv height_function_diameter_properties_from_analyticity f (transcendence_main_conjectures.P.valuation_int_part O) (fun _ _ _ u q => valuation_discrete_sup_equals_exponent u q) (ceiling_division_le_self m (μ O)) g o f' hh e0
+end transcendence_main_conjectures.product_span_main_results.P

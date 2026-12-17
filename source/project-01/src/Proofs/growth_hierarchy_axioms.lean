@@ -1,0 +1,20 @@
+module
+public import Proofs.fast_growing_dependence_bounds
+
+@[expose] public section
+
+namespace bounded_height_framework_2.V.four_distinct_indices
+
+def tower_growth_function_number_field_approximation_and_witt_vectors (a b : ℕ) : ℕ := (a + b + 2) ^ (a + 10) ^ 2
+
+def dominates_tower (a : ℕ) (G : ℕ → ℕ) : Prop := Monotone G ∧ ∀ b, tower_growth_function_number_field_approximation_and_witt_vectors a b ≤ G b
+
+def matrix_reduction_relation (a : ℕ) (G G' : ℕ → ℕ) : Prop := dominates_tower a G ∧ ∀ b, G^[9] b ≤ G' b
+
+def growth_hierarchy_axioms_number_field_approximation_and_witt_vectors : Prop := ∀ a : ℕ, dominates_tower a (tower_growth_function_number_field_approximation_and_witt_vectors a) ∧ (∀ i b, (tower_growth_function_number_field_approximation_and_witt_vectors a)^[i] b ≤ (a + b + 2) ^ (a + 11) ^ (2 * i)) ∧
+  ∀ G, dominates_tower a G → (∀ i j b b', i ≤ j → b ≤ b' → G^[i] b ≤ G^[j] b') ∧
+    (∀ i b x e, x ≤ G^[i] b + a + 2 → e ≤ (a + 10) ^ 2 → x ^ e ≤ G^[i + 1] b) ∧
+    (∀ i b x y, x ≤ G^[i] b → y ≤ G^[i] b → 1000 * (x + y + x * y + 1) ≤ G^[i + 1] b ∧ G x ≤ G^[i + 1] b) ∧
+    ∀ i G', (∀ b, G^[9 ^ (i + 1)] b ≤ G' b) → matrix_reduction_relation a G^[9 ^ i] G'
+
+end bounded_height_framework_2.V.four_distinct_indices

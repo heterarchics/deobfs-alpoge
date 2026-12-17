@@ -1,0 +1,15 @@
+module
+public import Proofs.residue_field_derivations_2
+public import Proofs.valuation_residue_map_2
+public import Proofs.residue_subalgebra
+public import Proofs.derivation_kernel_subfield
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.gaussian_theta_transformations.Dual
+
+public theorem dual_implication_a_public : dual_implication_a :=
+  residue_field_derivations.main_result_dual_derivations_frobenius residue_field_derivations.dual_pth_power_condition_holds residue_field_derivations.residue_field_generated_by_pth_powers_and_frame_residue_field_derivations_3 residue_field_derivations.dual_derivations_exist_on_residue_field_residue_field_derivations_3
+
+end bounded_height_framework.gaussian_theta_transformations.Dual

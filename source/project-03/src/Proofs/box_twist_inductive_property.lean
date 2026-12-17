@@ -1,0 +1,13 @@
+module
+public import Proofs.cone_ideal_conditions
+public import Proofs.residue_det_identity
+public import Proofs.symplectic_pairing_ring_hom
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations.single_map_equivalence_data
+
+public theorem inductive_box_twist_len_property : commutativity_under_representation_2 :=
+  commutativity_under_representation_2.main_result_internal commutativity_under_representation_2.cone_ideal_conditions_holds commutativity_under_representation_2.commutativity_under_representation commutativity_under_representation_2.transfer_commutativity_instance
+
+end bounded_height_framework.gaussian_theta_transformations.single_map_equivalence_data

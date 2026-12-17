@@ -1,0 +1,12 @@
+import Proofs.analytic_interpolation_path
+import Proofs.matrix_norm_lower_bound
+import Proofs.outer_product_cone
+import Proofs.analytic_power_series
+
+set_option autoImplicit false
+
+namespace matrix_quadratic_form_bounds.noetherian_fiberwise_analysis
+
+theorem e_independence_and_growth_bounds : matrix_quadratic_form_bounds.countable_fields := main_theorem_37 instance_analytic_germ_subspace weight_distribution_existence_main main_result_module
+
+end matrix_quadratic_form_bounds.noetherian_fiberwise_analysis

@@ -1,0 +1,1370 @@
+import Proofs.transfer_height_conjunction
+import Proofs.poly_eval_continuous
+import Proofs.analytic_power_series
+import Proofs.outer_product_cone
+import Proofs.matrix_norm_lower_bound
+import Proofs.automorphism_symplectic_axioms
+import Proofs.poly_reindex_composite
+import Proofs.valuation_subring_iso
+import Proofs.transcendence_automorphism_valuation
+import Proofs.polynomial_endo_projection
+import Proofs.annihilator_ratio_existence
+import Proofs.poly_system_norm_bounds
+import Proofs.cardinality_valuation_bounds
+import Proofs.analytic_upper_half_plane
+import Proofs.height_bound_thue_siegel
+import Proofs.torus_integral_bound
+import Proofs.poly_integer_point_transfer
+import Proofs.gram_det_bound
+import Proofs.conic_imaginary_inequality
+import Proofs.analytic_equiv_prop
+import Proofs.power_iterate_vanishing
+import Proofs.bilinear_form_symmetry
+import Proofs.dual_vector_transfer
+import Proofs.nilpotent_growth_bound
+import Proofs.matrix_bound_properties
+import Proofs.holomorphic_mean_bound
+import Proofs.nonvanishing_near_integer
+import Proofs.transcendence_density
+import Proofs.matrix_quadratic_form_bounds
+import Proofs.injective_map_coordinate
+import Proofs.variety_local_parametrization
+import Proofs.smooth_point_locus
+import Proofs.lie_algebra_carrier_properties
+import Proofs.complex_matrix_idempotent
+import Proofs.lie_trace_vanishing_lemma
+import Proofs.commuting_centralizer
+import Proofs.local_shrink_implication
+import Proofs.matrix_determinant_multiplicative
+import Proofs.symplectic_lie_extension
+import Proofs.poly_height_bounds
+import Proofs.homogeneous_poly_vanishing
+import Proofs.quadratic_form_bounds_3
+import Proofs.matrix_mod2_fixed_points
+import Proofs.derivation_aeval_jacobian
+import Proofs.arithmetic_filter_implication
+import Proofs.matrix_differentiability_group_action
+import Proofs.group_action_height_bounds
+import Proofs.homogeneous_zero_locus
+import Proofs.group_action_transfer_3
+import Proofs.orbit_action_height_bounds
+import Proofs.ex_algebraic_closure_lemmas
+import Proofs.orbit_norm_group_action
+import Proofs.deformation_bilinear_map
+import Proofs.analytic_jacobian_algebraicity
+import Proofs.holomorphic_poly_evaluation
+import Proofs.cayley_transform_identities
+import Proofs.holomorphic_disk_scaling
+import Proofs.matrix_quadratic_forms_action
+import Proofs.group_action_height_bounds_3
+import Proofs.gaussian_summability_bounds_3
+import Proofs.group_action_orbits
+import Proofs.complex_automorphism_extension
+import Proofs.countable_field_automorphism
+import Proofs.transcendence_degree_embedding
+import Proofs.transcendence_degree
+import Proofs.homogenization_ideal_membership
+import Proofs.subfield_density_approximation
+import Proofs.vanishing_ideal_topology
+import Proofs.filter_dimension_noetherian
+import Proofs.rank_bound_minimal_extension
+import Proofs.coordinate_projection
+import Proofs.homogeneous_vanish_transfer
+import Proofs.galois_relation_zero_set
+import Proofs.subfield_poly_invariance
+import Proofs.fraction_ring_galois_chain
+import Proofs.countable_alg_closed_subfield
+import Proofs.group_action_orbit_finiteness
+import Proofs.ring_hom_extension
+import Proofs.algebraic_independence_bounds_2
+import Proofs.equicontinuity_ideal_chain
+import Proofs.neighborhood_image_preserved
+import Proofs.analytic_path_lifting_transfer
+import Proofs.number_theoretic_transfer_2
+import Proofs.poly_function_degree
+import Proofs.uniform_covering_bound_2
+import Proofs.analytic_section_bilinear
+import Proofs.submodule_invariance_bound
+import Proofs.compatible_pair_action
+import Proofs.asymptotic_main_assembly
+import Proofs.polynomial_vanishing_invariance
+import Proofs.ultrapower_ring_homomorphism
+import Proofs.valuation_height_approximation_2
+import Proofs.theta_alpha_integrality
+import Proofs.polynomial_height_approximation
+import Proofs.log_height_field_extension
+import Proofs.schmidt_bogomolny_grid
+import Proofs.height_bound_estimates_2
+import Proofs.lie_algebra_rational_span
+import Proofs.span_divisibility_bounded_coeff
+import Proofs.tensor_curry_identities
+import Proofs.uniform_height_decomposition
+import Proofs.derivation_root_of_unity
+import Proofs.exponential_norm_bounds
+import Proofs.height_theta_approximation
+import Proofs.uniformization_chain
+import Proofs.valuation_uniformization
+import Proofs.block_embed_bilinear_form
+import Proofs.norm_split_lower_bound
+import Proofs.norm_comparison_galois_invariance
+import Proofs.nine_property_conjunction
+import Proofs.theta_function_properties
+import Proofs.tower_height_bounds
+import Proofs.height_transfer_galois
+import Proofs.ext_property_conclusion
+import Proofs.group_field_property_bundle
+import Proofs.valuation_asymptotics
+import Proofs.coefficient_action_bound
+import Proofs.gaussian_bilinear_form_identities
+import Proofs.valuation_approximation_asymptotics
+import Proofs.valuation_subring_cover
+import Proofs.connected_vanishing_transcendence
+import Proofs.bounded_integer_matrices
+import Proofs.integer_matrix_cast_bounds
+import Proofs.rank_factorization_dichotomy
+import Proofs.congruent_subgroup_conjecture
+import Proofs.analytic_image_null_covering
+import Proofs.analytic_vanishing_identity
+import Proofs.admissible_map_filter_dim
+import Proofs.transcendence_degree_fiber
+import Proofs.derivative_bilinear_matrix
+import Proofs.theta_series_block_matrix
+import Proofs.lie_algebra_bilinear_form
+import Proofs.tangential_ideal_conjugation
+import Proofs.analytic_range_containment
+import Proofs.block_matrix_construction_2
+import Proofs.rational_matrix_mapping
+import Proofs.stack_matrix_action
+import Proofs.lie_complexification_criterion
+import Proofs.matrix_block_decomposition_2
+import Proofs.shimura_torus_split_polynomial
+import Proofs.lie_commutator_submodule
+import Proofs.theta_function_lattice_transfer
+import Proofs.gauss_sum_symplectic_decomp
+import Proofs.ext_lie_algebra_property
+import Proofs.matrix_height_bounds
+import Proofs.sigma_determinant_height
+import Proofs.log_height_bounds_3
+import Proofs.orthogonal_complement_main
+import Proofs.matrix_approximation_conclusion
+import Proofs.valuation_exponential_lemmas
+import Proofs.subfield_polynomial_liftable
+import Proofs.stabilizer_rank_formula
+import Proofs.witt_vector_boundedness
+import Proofs.analytic_perturbation_properties
+import Proofs.group_lattice_conclusion
+import Proofs.polar_form_parallelogram
+import Proofs.theta_vanishing_decay
+import Proofs.nonarchimedean_det_bound_2
+import Proofs.dyadic_vanishing_lattice
+import Proofs.integer_norm_bounds
+import Proofs.number_field_place_product
+import Proofs.transcendence_approximation_2
+import Proofs.rank_exchange_orbit_limit
+import Proofs.siegel_parabolic_covering_3
+import Proofs.opaque_zero_set_result
+import Proofs.subfield_bounded_degree
+
+set_option autoImplicit false
+namespace period_domain_axioms
+
+structure axiom_bundle : Prop where
+
+theorem axiom_bundle_derives_period_domain_axiom (_o : axiom_bundle) : matrix_quadratic_form_bounds.inverse_sq_list :=
+  matrix_quadratic_form_bounds.period_domain_axiom_holds_matrix_quadratic_form_bounds
+theorem seminorm_axioms_instance (_o : axiom_bundle) : theta_series_lie_algebra.seminorm_axioms :=
+  theta_series_lie_algebra.main_result_instance_theta_series_lie_algebra
+theorem derive_symplectic_action_axiom (_o : axiom_bundle) : matrix_quadratic_form_bounds.symplectic_action_axiom :=
+  matrix_quadratic_form_bounds.helper_lemma
+theorem symplectic_embedding_axioms_instance (_o : axiom_bundle) : theta_series_lie_algebra.symplectic_embedding_axioms :=
+  theta_series_lie_algebra.pade_approximation_main.statement_bounded_integer_lifts_and_rational_submodules
+theorem orbit_decomposition_axioms_hold (o : axiom_bundle) : theta_series_lie_algebra.orbit_decomposition_axioms :=
+  theta_series_lie_algebra.block_matrix_decomposition_2.holds_block_matrix_decomposition_3 (derive_symplectic_action_axiom o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o)
+theorem prop_a_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.complex_conjugation_axioms :=
+  theta_series_lie_algebra.analytic_coordinate_subalgebra.main_existence_result_stack_matrix_and_group_action (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o)
+theorem prop_b_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.orbit_stabilizer_axioms :=
+  theta_series_lie_algebra.gram_matrix_determinant.main_result_with_hypotheses_implies_orbit_stabilizer (axiom_bundle_derives_period_domain_axiom o) (seminorm_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o)
+theorem prop_5_2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.pade_approximation_main :=
+  matrix_quadratic_form_bounds.real_lie_algebra_axiom_main
+theorem prop_6_2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.analytic_coordinate_subalgebra :=
+  matrix_quadratic_form_bounds.gl_secondary_theorem
+theorem prop_12_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.field_descent_valuation :=
+  matrix_quadratic_form_bounds.lie_algebra_normalizer_main
+theorem prop_c_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.symplectic_action_axioms_theta_series_lie_algebra :=
+  theta_series_lie_algebra.block_matrix_decomposition_2.T.main_result_assembly_conjugation_sandwich_identities (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o)
+theorem prop_9_2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.transfer_data_structure_lie_adjugation_intertwining :=
+  matrix_quadratic_form_bounds.slice_lie_algebra_structure_instance
+theorem prop_d_holds (o : axiom_bundle) : theta_series_lie_algebra.stabilizer_classification_axioms :=
+  theta_series_lie_algebra.galois_finite_fiber_bound.main_result_stabilizer_classification (axiom_bundle_derives_period_domain_axiom o) (seminorm_axioms_instance o) (prop_a_holds_period_domain_axioms o) (prop_6_2 o) (prop_9_2 o) (symplectic_embedding_axioms_instance o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o)
+theorem prop_e_holds (o : axiom_bundle) : theta_series_lie_algebra.rational_pullback_bounds_axioms :=
+  theta_series_lie_algebra.pade_approximation_main.main_result_bounded_integer_lifts_and_rational_submodules_2 (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_5_2 o) (prop_6_2 o) (prop_12_axiom_bundle_derivations o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o)
+theorem prop_7_2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.gram_matrix_determinant :=
+  matrix_quadratic_form_bounds.lie_algebra_invariant_properties_main
+theorem prop_8_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.block_matrix_decomposition_2 :=
+  matrix_quadratic_form_bounds.cayley_transform_continuity_main
+theorem prop_10_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.saturation_subalgebra :=
+  matrix_quadratic_form_bounds.slice_membership_via_cayley_transform
+theorem prop_11_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.galois_gl_finite_fiber :=
+  matrix_quadratic_form_bounds.slice_set_lattice_properties_result
+theorem prop_f_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.spec_condition_a :=
+  theta_series_lie_algebra.pade_approximation_main.diag_self (axiom_bundle_derives_period_domain_axiom o) (prop_5_2 o) (prop_7_2 o) (prop_8_axiom_bundle_derivations o) (prop_9_2 o) (prop_10_axiom_bundle_derivations o) (prop_11_axiom_bundle_derivations o)
+theorem prop_g_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.chart_existence_theta_series_lie_algebra :=
+  theta_series_lie_algebra.saturation_subalgebra.opaque_chart_existence_from_hypotheses (prop_8_axiom_bundle_derivations o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o)
+theorem prop_h_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.orbit_topology_axioms :=
+  theta_series_lie_algebra.galois_gl_finite_fiber.orbit_topology_from_conjugation_stabilizer_chart (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_g_holds_period_domain_axioms o)
+theorem sl_property_holds (o : axiom_bundle) : theta_series_lie_algebra.SL :=
+  theta_series_lie_algebra.pade_approximation_main.fiber_set_bounded_dependence_structure (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_6_2 o) (prop_f_holds_period_domain_axioms o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_h_holds_period_domain_axioms o)
+theorem prop_i_holds_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.galois_orbit_coverage :=
+  theta_series_lie_algebra.opaque_combinatorial_reduction (axiom_bundle_derives_period_domain_axiom o) (seminorm_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_b_holds_period_domain_axioms o) (prop_e_holds o) (sl_property_holds o)
+theorem prop_j_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.polynomial_representation_cayley :=
+  matrix_quadratic_form_bounds.polynomial_representation_cayley_holds
+theorem prop_13_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.axiom_dimension_formula :=
+  matrix_quadratic_form_bounds.maximal_lie_algebra_slice_properties_hold
+theorem prop_14_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.axiom_equivariance :=
+  matrix_quadratic_form_bounds.symplectic_group_preserves_slices
+theorem integrality_implies_lie_condition_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.integrality_implies_lie_condition_matrix_quadratic_form_bounds_2 :=
+  matrix_quadratic_form_bounds.integrality_implies_lie_condition_matrix_quadratic_form_bounds_3
+theorem prop_k_holds_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.complex_direction_in_slice :=
+  matrix_quadratic_form_bounds.main_result_complex_direction_in_slice
+theorem special_element_in_closure_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.special_element_in_closure :=
+  matrix_quadratic_form_bounds.main_theorem_5
+theorem special_elements_countable_zero_rank_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.special_elements_countable_zero_rank :=
+  matrix_quadratic_form_bounds.main_result_26
+theorem prop_15_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.zero_block_matrix :=
+  matrix_quadratic_form_bounds.tau_plus_U_at_least_one_assertion
+theorem external_object_property_instance (_o : axiom_bundle) : matrix_quadratic_form_bounds.extended_structure_polynomial_ring_hom_triangulation :=
+  matrix_quadratic_form_bounds.weighted_sum_identity_matrix_quadratic_form_bounds
+theorem prop_16_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.sl2_triple_structure_matrix_determinant_diophantine_approximation :=
+  matrix_quadratic_form_bounds.condition_implies_tau_property_matrix_quadratic_form_bounds
+theorem root_counting_bound_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.group_element_matrix_bound :=
+  matrix_quadratic_form_bounds.root_counting_bound_unconditional
+theorem span_surjectivity_from_axiom_bundle_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.ring_hom_row_transfer :=
+  matrix_quadratic_form_bounds.span_surjectivity_main_result
+theorem main_theorem_hypotheses_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.main_theorem_hypotheses_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.main_theorem_hypotheses_conclusion
+theorem bounded_lie_approximation_from_axiom_bundle (o : axiom_bundle) : matrix_quadratic_form_bounds.def_integral_approximation_bound :=
+  main_theorem_hypotheses_from_axiom_bundle o (axiom_bundle_derives_period_domain_axiom o) (prop_5_2 o) (prop_7_2 o) (prop_15_axiom_bundle_derivations o) (prop_16_axiom_bundle_derivations o) (root_counting_bound_from_axiom_bundle o) (span_surjectivity_from_axiom_bundle_axiom_bundle_derivations o)
+theorem prop_l_holds_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.ackermann_dominating_class :=
+  matrix_quadratic_form_bounds.opaque_bracket_submodule_result
+theorem prop_holds_axiom_bundle_derivations_3 (_o : axiom_bundle) : matrix_quadratic_form_bounds.integral_closure_valuation_2 :=
+  matrix_quadratic_form_bounds.main_finiteness_implies_coordinate_dependence_bound
+theorem axiom_finite_centers_finite_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.axiom_finite_centers_finite :=
+  matrix_quadratic_form_bounds.finite_centers_finite_main_result
+theorem central_element_conjugation_invariance_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.valuation_subring_integrality_5 :=
+  matrix_quadratic_form_bounds.central_element_conjugation_invariance_holds
+theorem prop_m_holds_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.axiom_finite_level_set :=
+  matrix_quadratic_form_bounds.main_result_finite_level_set
+theorem compact_finiteness_and_closure_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.axiom_compact_finiteness :=
+  matrix_quadratic_form_bounds.center_loci_compact_finiteness_and_factorization
+theorem prop_36 (_o : axiom_bundle) : matrix_quadratic_form_bounds.local_orbit_stability :=
+  matrix_quadratic_form_bounds.axiom_open_intersection_smooth_matrix_quadratic_form_bounds
+theorem bilinear_form_vanishing_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.bilinear_form_vanishing :=
+  matrix_quadratic_form_bounds.bilinear_form_vanishing_result
+theorem implication_prop_a_from_axiom_bundle_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.implication_prop_a_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.extended_scheme_height_properties.opaque_prop_a_implication_instance
+theorem analytic_zariski_dense_extension_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.analytic_zariski_dense_extension :=
+  implication_prop_a_from_axiom_bundle_axiom_bundle_derivations o (bilinear_form_vanishing_from_axiom_bundle o)
+theorem axiom_bundle_derives_local_shrink_existence (_o : axiom_bundle) : matrix_quadratic_form_bounds.tree_edge :=
+  matrix_quadratic_form_bounds.index_type_main_holds
+theorem axiom_bundle_derives_chained_implication_b (_o : axiom_bundle) : matrix_quadratic_form_bounds.chained_implication_b :=
+  matrix_quadratic_form_bounds.chained_implication_via_local_shrink
+theorem axiom_bundle_derives_base_exists_for_all_c (_o : axiom_bundle) : matrix_quadratic_form_bounds.divisibility_base_property :=
+  matrix_quadratic_form_bounds.extended_scheme_height_properties.base_exists_for_all_c_holds
+theorem axiom_bundle_derives_torus_shift_covering (_o : axiom_bundle) : matrix_quadratic_form_bounds.self_referential_property :=
+  matrix_quadratic_form_bounds.extended_scheme_height_properties.valuation_basis_expansion_main
+theorem axiom_bundle_derives_forall_g_exists_base (o : axiom_bundle) : matrix_quadratic_form_bounds.self_referential_minimal_divisor_alt :=
+  axiom_bundle_derives_chained_implication_b o (axiom_bundle_derives_base_exists_for_all_c o) (axiom_bundle_derives_torus_shift_covering o) (axiom_bundle_derives_local_shrink_existence o)
+theorem analytic_closure_implies_arithmetic_group_properties (_o : axiom_bundle) : matrix_quadratic_form_bounds.differential_order :=
+  matrix_quadratic_form_bounds.index_type_option_holds
+theorem lie_algebra_chart_existence_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.coeff_map_ideal_image :=
+  matrix_quadratic_form_bounds.main_result_10
+theorem holomorphic_identity_and_zero_product_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.prime_coprime_property :=
+  matrix_quadratic_form_bounds.main_module_assembly
+theorem prop_n_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.etale_subring_valuation :=
+  matrix_quadratic_form_bounds.approximation_transfer_to_covering_holds
+theorem prop_o_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.small_ball_polynomial_bound :=
+  matrix_quadratic_form_bounds.small_ball_polynomial_bound_holds
+theorem weighted_zero_counting_bound_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.height_bound_thue_siegel :=
+  matrix_quadratic_form_bounds.uniform_covering_bound_finite_family_holds
+theorem prop_9_non_splitting_chain_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.chart_smoothness_and_injectivity :=
+  matrix_quadratic_form_bounds.non_splitting_chain_holds
+theorem linear_independence_bound_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.rank_transfer_property :=
+  matrix_quadratic_form_bounds.dimension_properties_unconditional
+theorem analytic_closure_implies_prime_ideal_elimination (_o : axiom_bundle) : matrix_quadratic_form_bounds.holomorphic_approximation :=
+  matrix_quadratic_form_bounds.linear_independent_existence_from_card_bound_matrix_quadratic_form_bounds
+theorem compact_nonvanishing_control_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.jet_extension_local :=
+  matrix_quadratic_form_bounds.opaque_proposition_trivial_proof
+theorem prop_11_master_hypothesis_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.image_density_property :=
+  matrix_quadratic_form_bounds.variety_local_parametrization.main_result_variety_local_parametrization (analytic_zariski_dense_extension_from_axioms o)
+theorem prop_10_injective_derivative_coordinate_extraction_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.formal_implicit_function :=
+  matrix_quadratic_form_bounds.injective_derivative_coordinate_extraction_instance
+theorem field_prop_1_galois_characterization_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.sl2_decomposition_existence :=
+  matrix_quadratic_form_bounds.F.field_instance_declaration
+theorem field_prop_2_threshold_at_least_one_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.F.adjoin_range_T :=
+  matrix_quadratic_form_bounds.F.main_result_transcendence (field_prop_1_galois_characterization_from_axioms o)
+theorem vanishing_ideal_properties_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.poly_q :=
+  matrix_quadratic_form_bounds.F.polynomial_q_identity
+theorem prop_f1_implies_eventual_algebraicity (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.structural_axioms :=
+  matrix_quadratic_form_bounds.F.countable_subfield_automorphism_extension_main
+theorem countable_subfield_galois_property_axiom_bundle_derivations (o : axiom_bundle) : matrix_quadratic_form_bounds.F.countable_subfield_galois_property_irreducible_component_dimension_3 :=
+  matrix_quadratic_form_bounds.F.main_implication_4_2 (prop_f1_implies_eventual_algebraicity o)
+theorem prop_F_holds_axiom_bundle_derivations_2 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.nullstellensatz_over_countable_field :=
+  matrix_quadratic_form_bounds.F.implies_from (prop_f1_implies_eventual_algebraicity o)
+theorem prop_F_holds_axiom_bundle_derivations_5 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.bounded_degree_nonvanishing_point :=
+  matrix_quadratic_form_bounds.F.main_implication_2 (field_prop_1_galois_characterization_from_axioms o)
+theorem height_submodule_existence_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.height_bound_implications :=
+  matrix_quadratic_form_bounds.F.filter_dim_main_theorem
+theorem prop_F_holds_axiom_bundle_derivations_10 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.range_el_three_inr :=
+  matrix_quadratic_form_bounds.F.height_submodule_implies_matrix_2x2_invariant (height_submodule_existence_from_axioms o)
+theorem prop_F (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.lie_algebra_padic_definitions :=
+  matrix_quadratic_form_bounds.F.complex_combinatorial_property_main_result
+theorem prop_F_holds_axiom_bundle_derivations_11 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.group_action_dimension_transfer_irreducible_component_dimension_3 :=
+  matrix_quadratic_form_bounds.F.dimension_axiom_system_implies_main_conclusion (height_submodule_existence_from_axioms o)
+theorem field_prop_3_main_conclusion_with_hypotheses_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.subharmonic_constancy :=
+  matrix_quadratic_form_bounds.F.z_component_vanishes
+theorem field_prop_4_dimension_equals_height_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.F.domain_regular_axiom :=
+  matrix_quadratic_form_bounds.F.main_theorem_implication (field_prop_2_threshold_at_least_one_from_axioms o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o)
+theorem main_implication_statement_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.F.base_case_prop :=
+  matrix_quadratic_form_bounds.F.main_result_f
+theorem prop_F_holds_axiom_bundle_derivations_3 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.lie_adjoint_and_bilinear_forms :=
+  matrix_quadratic_form_bounds.F.main_theorem_implication_chain_2 (field_prop_2_threshold_at_least_one_from_axioms o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (field_prop_4_dimension_equals_height_from_axioms o) (vanishing_ideal_properties_from_axioms o) (prop_F_holds_axiom_bundle_derivations_2 o)
+theorem prop_F_holds_axiom_bundle_derivations_4 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.gaussian_sum_period_domain :=
+  matrix_quadratic_form_bounds.F.main_composite_dimension_axiom_theorem (height_submodule_existence_from_axioms o) (prop_F o) (field_prop_4_dimension_equals_height_from_axioms o) (main_implication_statement_from_axioms o) (prop_F_holds_axiom_bundle_derivations_3 o)
+theorem prop_F_holds_axiom_bundle_derivations_6 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.least_value_vanishing :=
+  matrix_quadratic_form_bounds.F.main_implication_chain_6 (prop_F_holds_axiom_bundle_derivations_5 o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (main_implication_statement_from_axioms o) (vanishing_ideal_properties_from_axioms o) (prop_F_holds_axiom_bundle_derivations_3 o) (prop_F_holds_axiom_bundle_derivations_4 o)
+theorem prop_F_holds_axiom_bundle_derivations_7 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.almost_finite_zeros :=
+  matrix_quadratic_form_bounds.F.main_implication_chain_galois (countable_subfield_galois_property_axiom_bundle_derivations o) (prop_F_holds_axiom_bundle_derivations_4 o)
+theorem prop_F_holds_axiom_bundle_derivations_8 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.main_quantitative_result :=
+  matrix_quadratic_form_bounds.F.dimension_prime_correspondence_main (height_submodule_existence_from_axioms o) (field_prop_2_threshold_at_least_one_from_axioms o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (field_prop_4_dimension_equals_height_from_axioms o) (prop_F_holds_axiom_bundle_derivations_3 o) (prop_F_holds_axiom_bundle_derivations_4 o)
+theorem prop_F_holds_axiom_bundle_derivations_9 (o : axiom_bundle) : matrix_quadratic_form_bounds.F.axiom_main_conclusion :=
+  matrix_quadratic_form_bounds.F.main_implication_chain_for_dimension_and_prime_ideals (prop_f1_implies_eventual_algebraicity o) (countable_subfield_galois_property_axiom_bundle_derivations o) (height_submodule_existence_from_axioms o) (field_prop_2_threshold_at_least_one_from_axioms o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (field_prop_4_dimension_equals_height_from_axioms o) (main_implication_statement_from_axioms o) (prop_F_holds_axiom_bundle_derivations_3 o) (prop_F_holds_axiom_bundle_derivations_4 o) (prop_F_holds_axiom_bundle_derivations_6 o) (prop_F_holds_axiom_bundle_derivations_7 o) (prop_F_holds_axiom_bundle_derivations_8 o)
+theorem prop_37 (o : axiom_bundle) : matrix_quadratic_form_bounds.cocycle_and_monotonicity :=
+  matrix_quadratic_form_bounds.poly_q.symplectic_action_implies_cocycle_monotonicity (derive_symplectic_action_axiom o)
+theorem prop_12_adjoin_divisibility_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.m_property :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.implies_to_2 (analytic_closure_implies_arithmetic_group_properties o)
+theorem prop_8 (o : axiom_bundle) : matrix_quadratic_form_bounds.primality_on_support :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_result_2_2 (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (analytic_closure_implies_arithmetic_group_properties o) (lie_algebra_chart_existence_holds o) (holomorphic_identity_and_zero_product_holds o) (analytic_closure_implies_prime_ideal_elimination o) (prop_9_non_splitting_chain_from_axioms o) (prop_10_injective_derivative_coordinate_extraction_from_axioms o) (prop_11_master_hypothesis_from_axioms o) (prop_12_adjoin_divisibility_from_axioms o) (field_prop_2_threshold_at_least_one_from_axioms o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (field_prop_4_dimension_equals_height_from_axioms o)
+theorem automorphism_symplectic_coherence_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.automorphism_symplectic_coherence_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.torus_fourier_theta_series.automorphism_symplectic_coherence_torus_fourier_theta_series (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o)
+theorem automorphism_inverse_symplectic_from_axiom_bundle (o : axiom_bundle) : matrix_quadratic_form_bounds.automorphism_inverse_symplectic_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.torus_fourier_theta_series.automorphism_inverse_symplectic_torus_fourier_theta_series (axiom_bundle_derives_period_domain_axiom o)
+theorem inverse_approximation_compatibility_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.eigenvalue_bound_set :=
+  matrix_quadratic_form_bounds.poly_q.prop_3677 (derive_symplectic_action_axiom o) (automorphism_symplectic_coherence_holds o) (automorphism_inverse_symplectic_from_axiom_bundle o)
+theorem derive_galois_action_property (_o : axiom_bundle) : matrix_quadratic_form_bounds.galois_action_property_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.extended_scheme_height_properties.galois_action_preserves_algebraic_structure
+theorem derive_field_automorphism_compatibility (o : axiom_bundle) : matrix_quadratic_form_bounds.self_referential_minimal_divisor :=
+  matrix_quadratic_form_bounds.torus_fourier_theta_series.field_automorphism_compatibility_from_axioms (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (axiom_bundle_derives_base_exists_for_all_c o) (derive_galois_action_property o)
+theorem prop_25 (o : axiom_bundle) : matrix_quadratic_form_bounds.global_approximation_property :=
+  matrix_quadratic_form_bounds.torus_fourier_theta_series.global_approximation_property_from_three_axioms (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (derive_field_automorphism_compatibility o)
+theorem prop_7 (o : axiom_bundle) : matrix_quadratic_form_bounds.zero_sum_existence :=
+  matrix_quadratic_form_bounds.poly_q.prop_3678 (prop_37 o) (prop_25 o) (inverse_approximation_compatibility_holds o)
+theorem prop_33 (_o : axiom_bundle) : matrix_quadratic_form_bounds.connected_component_subgroup :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_result_84
+theorem prop_30 (o : axiom_bundle) : matrix_quadratic_form_bounds.main_rank_bound :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.period_domain_main_implication_chain (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_5_2 o) (prop_11_axiom_bundle_derivations o) (prop_12_axiom_bundle_derivations o) (prop_14_axiom_bundle_derivations o) (central_element_conjugation_invariance_from_axiom_bundle o) (prop_33 o)
+theorem matrix_divisibility_scaling_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.matrix_divisibility_scaling_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.poly_q.matrix_divisibility_scaling_lie_ideal_classification_and_cocycle
+theorem coherent_sequence_submodule_properties_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.ring_hom_commutes :=
+  matrix_quadratic_form_bounds.poly_q.subspace_relation_preservation_lie_ideal_classification_and_cocycle (prop_5_2 o) (matrix_divisibility_scaling_holds o)
+theorem analytic_closure_implies_automorphism_transitivity (o : axiom_bundle) : matrix_quadratic_form_bounds.automorphism_transitivity_and_group_action_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.torus_fourier_theta_series.automorphism_transitivity_and_group_action_torus_fourier_theta_series (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o)
+theorem prop_28 (o : axiom_bundle) : matrix_quadratic_form_bounds.m_def_11 :=
+  matrix_quadratic_form_bounds.poly_q.main_result_step_three (derive_symplectic_action_axiom o) (prop_14_axiom_bundle_derivations o) (compact_finiteness_and_closure_holds o) (analytic_closure_implies_arithmetic_group_properties o) (analytic_closure_implies_automorphism_transitivity o) (prop_37 o) (prop_8 o) (prop_7 o) (prop_F o)
+theorem prop_4 (o : axiom_bundle) : matrix_quadratic_form_bounds.functor_preserves_fn :=
+  matrix_quadratic_form_bounds.poly_q.linear_bound_coefficient (prop_7_2 o) (prop_12_axiom_bundle_derivations o) (inverse_approximation_compatibility_holds o) (prop_30 o) (matrix_divisibility_scaling_holds o) (coherent_sequence_submodule_properties_holds o)
+theorem prop_29 (o : axiom_bundle) : matrix_quadratic_form_bounds.functor_preserves_tg :=
+  matrix_quadratic_form_bounds.poly_q.main_result_final (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (prop_12_axiom_bundle_derivations o) (prop_36 o) (analytic_closure_implies_arithmetic_group_properties o) (analytic_closure_implies_automorphism_transitivity o) (prop_8 o) (prop_7 o) (prop_28 o) (prop_4 o) (prop_F o)
+theorem prop_34 (o : axiom_bundle) : matrix_quadratic_form_bounds.monomial_decomposition :=
+  matrix_quadratic_form_bounds.poly_q.main_classification_result (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (prop_12_axiom_bundle_derivations o) (prop_14_axiom_bundle_derivations o) (compact_finiteness_and_closure_holds o) (prop_8 o) (inverse_approximation_compatibility_holds o) (prop_7 o) (coherent_sequence_submodule_properties_holds o) (prop_28 o) (prop_29 o) (prop_F o)
+theorem prop_11 (o : axiom_bundle) : matrix_quadratic_form_bounds.mv_poly_subst_adjoin :=
+  matrix_quadratic_form_bounds.poly_q.secondary_classification_result (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (prop_12_axiom_bundle_derivations o) (prop_14_axiom_bundle_derivations o) (compact_finiteness_and_closure_holds o) (inverse_approximation_compatibility_holds o) (prop_30 o) (coherent_sequence_submodule_properties_holds o) (prop_29 o)
+theorem prop_9 (o : axiom_bundle) : matrix_quadratic_form_bounds.product_ideal_membership_ideal_membership_bounds :=
+  matrix_quadratic_form_bounds.poly_q.specialization_preserves_fixed_space_relation_lie_ideal_classification_and_cocycle (prop_5_2 o) (prop_6_2 o) (automorphism_inverse_symplectic_from_axiom_bundle o) (inverse_approximation_compatibility_holds o) (matrix_divisibility_scaling_holds o)
+theorem spec_condition_a_ring_automorphism_preservation (o : axiom_bundle) : matrix_quadratic_form_bounds.spec_condition_a :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_implication (special_elements_countable_zero_rank_holds o) (prop_37 o) (prop_9 o) (countable_subfield_galois_property_axiom_bundle_derivations o)
+theorem minimal_set_characterization_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.spec_condition_b :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_theorem_implication_chain_3 (derive_symplectic_action_axiom o) (prop_6_2 o) (prop_11_axiom_bundle_derivations o) (prop_13_axiom_bundle_derivations o) (prop_14_axiom_bundle_derivations o) (analytic_closure_implies_arithmetic_group_properties o) (prop_8 o)
+theorem algebraic_closure_transcendence_decomposition_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.transfer_data_property :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.holds_derivations_valuations_frobenius
+theorem transcendence_degree_bound_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.transcendence_degree_bound_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_result_53
+theorem transcendence_degree_submodule_bound_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.transcendence_degree_submodule_bound :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.nonsingular_jacobian_implies_transcendence_degree_bound (algebraic_closure_transcendence_decomposition_from_axioms o) (transcendence_degree_bound_from_axioms o)
+theorem lie_element_eigenvalue_condition_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.real_part_adjoint_identity :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_implication_chain_matrix_quadratic_form_bounds (axiom_bundle_derives_period_domain_axiom o) (prop_5_2 o) (prop_7_2 o) (prop_8_axiom_bundle_derivations o) (prop_9_2 o) (prop_13_axiom_bundle_derivations o)
+theorem slice_intersection_rank_bound_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.analytic_diophantine_approximation :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.hypotheses_for_monodromy (prop_8_axiom_bundle_derivations o) (prop_9_2 o) (prop_10_axiom_bundle_derivations o) (transcendence_degree_submodule_bound_from_axioms o) (transcendence_degree_bound_from_axioms o) (lie_element_eigenvalue_condition_from_axioms o)
+theorem analytic_cohomological_bound_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.iterated_tower_bounds :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_composition_chain_theorem (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (prop_13_axiom_bundle_derivations o) (analytic_closure_implies_arithmetic_group_properties o) (prop_12_adjoin_divisibility_from_axioms o) (prop_8 o) (field_prop_2_threshold_at_least_one_from_axioms o) (field_prop_3_main_conclusion_with_hypotheses_from_axioms o) (field_prop_4_dimension_equals_height_from_axioms o) (height_submodule_existence_from_axioms o) (minimal_set_characterization_from_axioms o) (slice_intersection_rank_bound_from_axioms o)
+theorem coefficient_vanishing_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.irreducible_triple_structure :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_composition_theorem_chain (derive_symplectic_action_axiom o) (prop_14_axiom_bundle_derivations o) (analytic_closure_implies_arithmetic_group_properties o) (prop_F o) (minimal_set_characterization_from_axioms o)
+theorem prop_holds_axiom_bundle_derivations_2 (o : axiom_bundle) : matrix_quadratic_form_bounds.diophantine_approximation_and_covering :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_composite_hypothesis_bundle (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (prop_13_axiom_bundle_derivations o) (prop_14_axiom_bundle_derivations o) (integrality_implies_lie_condition_from_axioms o) (bounded_lie_approximation_from_axiom_bundle o) (analytic_closure_implies_arithmetic_group_properties o) (minimal_set_characterization_from_axioms o) (analytic_cohomological_bound_from_axioms o) (coefficient_vanishing_from_axioms o)
+theorem prop_holds_axiom_bundle_derivations_4 (_o : axiom_bundle) : matrix_quadratic_form_bounds.quadratic_form_norm_bound_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.quadratic_form_norm_bound
+theorem prop_holds_axiom_bundle_derivations_5 (o : axiom_bundle) : matrix_quadratic_form_bounds.power_existence_for_subgroups :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_theorem_15 (derive_symplectic_action_axiom o) (prop_holds_axiom_bundle_derivations_3 o) (analytic_closure_implies_arithmetic_group_properties o) (prop_holds_axiom_bundle_derivations_4 o)
+theorem prop_holds_axiom_bundle_derivations_6 (o : axiom_bundle) : matrix_quadratic_form_bounds.zero_locus_analyticity :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.zero_locus_analyticity_implication_chain (axiom_bundle_derives_period_domain_axiom o) (prop_13_axiom_bundle_derivations o) (analytic_closure_implies_arithmetic_group_properties o) (prop_11_master_hypothesis_from_axioms o)
+theorem prop_holds_axiom_bundle_derivations_7 (o : axiom_bundle) : matrix_quadratic_form_bounds.finite_index_zero_locus_transfer :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.symplectic_action_implies_finite_index_transfer (derive_symplectic_action_axiom o)
+theorem theorem_a_axiom_bundle_derivations (o : axiom_bundle) : matrix_quadratic_form_bounds.analytic_class_characterization :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_composite_theorem (derive_symplectic_action_axiom o) (analytic_closure_implies_arithmetic_group_properties o) (main_implication_statement_from_axioms o) (prop_holds_axiom_bundle_derivations_5 o) (prop_holds_axiom_bundle_derivations_6 o) (prop_holds_axiom_bundle_derivations_7 o)
+theorem theorem_b_axiom_bundle_derivations (o : axiom_bundle) : matrix_quadratic_form_bounds.main_conclusion_prop_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_composition_theorem_2 (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_13_axiom_bundle_derivations o) (analytic_closure_implies_arithmetic_group_properties o) (prop_12_adjoin_divisibility_from_axioms o) (prop_8 o) (field_prop_4_dimension_equals_height_from_axioms o) (height_submodule_existence_from_axioms o) (prop_F_holds_axiom_bundle_derivations_10 o) (prop_F_holds_axiom_bundle_derivations_11 o) (minimal_set_characterization_from_axioms o) (theorem_a_axiom_bundle_derivations o)
+theorem height_machine_bundle_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.height_machine_full_bundle :=
+  ⟨(axiom_bundle_derives_period_domain_axiom o), (derive_symplectic_action_axiom o), (prop_5_2 o), (prop_6_2 o), (prop_7_2 o), (prop_8_axiom_bundle_derivations o), (prop_9_2 o), (prop_j_holds o), (prop_10_axiom_bundle_derivations o), (prop_11_axiom_bundle_derivations o), (prop_12_axiom_bundle_derivations o), (prop_13_axiom_bundle_derivations o), (prop_14_axiom_bundle_derivations o), (integrality_implies_lie_condition_from_axioms o), (prop_k_holds_period_domain_axioms o), (special_element_in_closure_holds o), (special_elements_countable_zero_rank_holds o), (prop_15_axiom_bundle_derivations o), (external_object_property_instance o), (prop_16_axiom_bundle_derivations o), (root_counting_bound_from_axiom_bundle o), (span_surjectivity_from_axiom_bundle_axiom_bundle_derivations o), (bounded_lie_approximation_from_axiom_bundle o), (prop_l_holds_period_domain_axioms o), (prop_holds_axiom_bundle_derivations_3 o), (axiom_finite_centers_finite_from_axioms o), (central_element_conjugation_invariance_from_axiom_bundle o), (prop_m_holds_period_domain_axioms o), (compact_finiteness_and_closure_holds o), (prop_36 o), (bilinear_form_vanishing_from_axiom_bundle o), (analytic_zariski_dense_extension_from_axioms o), (axiom_bundle_derives_local_shrink_existence o), (axiom_bundle_derives_forall_g_exists_base o), (analytic_closure_implies_arithmetic_group_properties o), (lie_algebra_chart_existence_holds o), (holomorphic_identity_and_zero_product_holds o), (prop_n_holds o), (prop_o_holds o), (weighted_zero_counting_bound_from_structure o), (prop_9_non_splitting_chain_from_axioms o), (linear_independence_bound_holds o), (analytic_closure_implies_prime_ideal_elimination o), (compact_nonvanishing_control_from_axioms o), (prop_11_master_hypothesis_from_axioms o), (prop_10_injective_derivative_coordinate_extraction_from_axioms o), (field_prop_1_galois_characterization_from_axioms o), (field_prop_2_threshold_at_least_one_from_axioms o), (vanishing_ideal_properties_from_axioms o), (prop_f1_implies_eventual_algebraicity o), (countable_subfield_galois_property_axiom_bundle_derivations o), (prop_F_holds_axiom_bundle_derivations_2 o), (prop_F_holds_axiom_bundle_derivations_5 o), (height_submodule_existence_from_axioms o), (prop_F_holds_axiom_bundle_derivations_10 o), (prop_F o), (prop_F_holds_axiom_bundle_derivations_11 o), (field_prop_3_main_conclusion_with_hypotheses_from_axioms o), (field_prop_4_dimension_equals_height_from_axioms o), (main_implication_statement_from_axioms o), (prop_F_holds_axiom_bundle_derivations_3 o), (prop_F_holds_axiom_bundle_derivations_4 o), (prop_F_holds_axiom_bundle_derivations_6 o), (prop_F_holds_axiom_bundle_derivations_7 o), (prop_F_holds_axiom_bundle_derivations_8 o), (prop_F_holds_axiom_bundle_derivations_9 o), (prop_37 o), (prop_12_adjoin_divisibility_from_axioms o), (prop_8 o), (inverse_approximation_compatibility_holds o), (prop_7 o), (prop_33 o), (prop_30 o), (matrix_divisibility_scaling_holds o), (coherent_sequence_submodule_properties_holds o), (prop_28 o), (prop_4 o), (prop_29 o), (prop_34 o), (prop_11 o), (prop_9 o), (spec_condition_a_ring_automorphism_preservation o), (minimal_set_characterization_from_axioms o), (algebraic_closure_transcendence_decomposition_from_axioms o), (transcendence_degree_bound_from_axioms o), (transcendence_degree_submodule_bound_from_axioms o), (lie_element_eigenvalue_condition_from_axioms o), (slice_intersection_rank_bound_from_axioms o), (analytic_cohomological_bound_from_axioms o), (coefficient_vanishing_from_axioms o), (prop_holds_axiom_bundle_derivations_2 o), (prop_holds_axiom_bundle_derivations_4 o), (prop_holds_axiom_bundle_derivations_5 o), (prop_holds_axiom_bundle_derivations_6 o), (prop_holds_axiom_bundle_derivations_7 o), (theorem_a_axiom_bundle_derivations o), (theorem_b_axiom_bundle_derivations o)⟩
+theorem derive_sym_action_and_group_cocycle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.s_unit_equation_bound :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.j_hecke_relation_j_invariant_3
+theorem analytic_implies_group_action_cocycle_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_implies_group_action_cocycle :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_implies_group_action_cocycle_proof
+theorem analytic_closure_implies_matrix_properties (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.beta_representation_prop :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.subfield_containment_holds
+theorem group_action_analytic_cocycle_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.group_action_analytic_cocycle :=
+  analytic_implies_group_action_cocycle_from_axioms o (analytic_closure_implies_matrix_properties o)
+theorem derive_tau_positivity_and_injectivity (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.galois_sum_bound :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.bad_event_condition_holds
+theorem analytic_closure_implies_full_chain (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_lift_frame_transfer_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_conclusion_symmetric_matrix_foundation
+theorem analytic_closure_implies_domain_analytic_action (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.strip_domain_existence :=
+  analytic_closure_implies_full_chain o (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o)
+theorem rational_span_characterization_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.uniform_nonvanishing_bound_abc_approximation_bounds_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.uniform_nonvanishing_bound_abc_approximation_bounds_3
+theorem linear_map_preserves_structures_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.linear_map_preserves_structures :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.linear_independent_coefficient_bound_corollary
+theorem dim_bound_implication_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.dim_bound_implication :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.instance_symmetric_matrix_foundation_3
+theorem real_submodule_complex_dim_bound_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.real_submodule_complex_dim_bound :=
+  dim_bound_implication_from_axioms o (derive_tau_positivity_and_injectivity o)
+theorem algebraic_independence_axioms_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.triangular_action_conditions :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.R.test_function_index_holds
+theorem analytic_sum_exp_series_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_sum_exp_series :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_sum_exp_series_placeholder
+theorem theta_analyticity_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.implies_theta_analyticity :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_symmetric_matrix_foundation_2
+theorem rational_modular_growth_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.implies_rational_modular_growth :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.rational_modular_growth_main_theorem
+theorem analytic_rational_vanishing_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_rational_vanishing :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_rational_vanishing_theorem
+theorem modular_growth_subalgebra_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.implies_modular_growth_subalgebra :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.modular_growth_subalgebra_existence
+theorem growth_height_bound_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.growth_height_from_hypotheses :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.growth_height_from_hypotheses_wrapper
+theorem periodicity_of_lattice_functions_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.commutator_relation_e_d :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.periodicity_of_lattice_functions_instance
+theorem proportional_forms_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.proportional_forms_from_hypotheses :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.proportional_forms_from_hypotheses_result
+theorem nondegenerate_matrix_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nondegenerate_matrix_from_hypotheses_symmetric_matrix_foundation_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.nondegenerate_matrix_from_hypotheses_symmetric_matrix_foundation_3
+theorem equivariant_matrix_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.equivariant_matrix_from_hypotheses :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.equivariant_matrix_construction_holds
+theorem determinant_identity_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.determinant_identity_from_hypothesis_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.determinant_identity_from_hypothesis_symmetric_matrix_foundation_2
+theorem injective_fderiv_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.injective_fderiv_from_hypotheses_symmetric_matrix_foundation_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.injective_fderiv_from_hypotheses_symmetric_matrix_foundation_3
+theorem lifting_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lifting_from_hypotheses_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lifting_from_hypotheses_symmetric_matrix_foundation_2
+theorem main_hypotheses_a_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_hypotheses_a_implies_conclusion_a :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_hypotheses_conjunction_holds_symmetric_matrix_foundation
+theorem hypotheses_b_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_b_implies_divisibility_condition :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_b_holds
+theorem hypotheses_c_from_axiom_bundle (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_c_implies_eigenvalue_scaling :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_c_holds
+theorem lie_algebra_local_bound_hypotheses_d (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_d_implies_function_class_existence :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_d_holds
+theorem lie_algebra_local_bound_hypotheses_e (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_e_implies_fderiv_identity :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_e_instance
+theorem lie_algebra_local_bound_hypotheses_f (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_f_implies_existence_of_X_G :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_f_conjunction
+theorem lie_algebra_local_bound_hypotheses_g (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_g_implies_uniqueness_of_chart :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_g_conjunction
+theorem lie_algebra_local_bound_hypotheses_h (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_h_implies_local_chart_const :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_statement
+theorem rational_point_modular_growth_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.rational_point_modular_growth :=
+  ((matrix_quadratic_form_bounds.good_uniformization_hypotheses.large_conjunction_conclusion (analytic_closure_implies_automorphism_transitivity o) (axiom_bundle_derives_forall_g_exists_base o) (analytic_closure_implies_arithmetic_group_properties o) (analytic_closure_implies_prime_ideal_elimination o) (compact_nonvanishing_control_from_axioms o) (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o) (group_action_analytic_cocycle_from_axioms o) (analytic_closure_implies_domain_analytic_action o) (rational_span_characterization_from_axioms o) (linear_map_preserves_structures_from_axioms o) (real_submodule_complex_dim_bound_from_axioms o) (algebraic_independence_axioms_from_axioms o) (analytic_sum_exp_series_from_axioms o) (theta_analyticity_from_axioms o) (rational_modular_growth_from_axioms o) (analytic_rational_vanishing_from_axioms o) (modular_growth_subalgebra_from_axioms o) (growth_height_bound_from_axioms o) (periodicity_of_lattice_functions_from_axioms o) (proportional_forms_from_axioms o) (nondegenerate_matrix_from_axiom_bundle o) (equivariant_matrix_from_axiom_bundle o) (determinant_identity_from_axiom_bundle o) (injective_fderiv_from_axiom_bundle o) (lifting_from_axiom_bundle o) (main_hypotheses_a_from_axiom_bundle o) (hypotheses_b_from_axiom_bundle o) (hypotheses_c_from_axiom_bundle o) (lie_algebra_local_bound_hypotheses_d o) (lie_algebra_local_bound_hypotheses_e o) (lie_algebra_local_bound_hypotheses_f o) (lie_algebra_local_bound_hypotheses_g o) (lie_algebra_local_bound_hypotheses_h o)).2).2
+theorem int_2x2_matrix_property_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.int_2x2_matrix :=
+  ((matrix_quadratic_form_bounds.good_uniformization_hypotheses.large_conjunction_conclusion (analytic_closure_implies_automorphism_transitivity o) (axiom_bundle_derives_forall_g_exists_base o) (analytic_closure_implies_arithmetic_group_properties o) (analytic_closure_implies_prime_ideal_elimination o) (compact_nonvanishing_control_from_axioms o) (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o) (group_action_analytic_cocycle_from_axioms o) (analytic_closure_implies_domain_analytic_action o) (rational_span_characterization_from_axioms o) (linear_map_preserves_structures_from_axioms o) (real_submodule_complex_dim_bound_from_axioms o) (algebraic_independence_axioms_from_axioms o) (analytic_sum_exp_series_from_axioms o) (theta_analyticity_from_axioms o) (rational_modular_growth_from_axioms o) (analytic_rational_vanishing_from_axioms o) (modular_growth_subalgebra_from_axioms o) (growth_height_bound_from_axioms o) (periodicity_of_lattice_functions_from_axioms o) (proportional_forms_from_axioms o) (nondegenerate_matrix_from_axiom_bundle o) (equivariant_matrix_from_axiom_bundle o) (determinant_identity_from_axiom_bundle o) (injective_fderiv_from_axiom_bundle o) (lifting_from_axiom_bundle o) (main_hypotheses_a_from_axiom_bundle o) (hypotheses_b_from_axiom_bundle o) (hypotheses_c_from_axiom_bundle o) (lie_algebra_local_bound_hypotheses_d o) (lie_algebra_local_bound_hypotheses_e o) (lie_algebra_local_bound_hypotheses_f o) (lie_algebra_local_bound_hypotheses_g o) (lie_algebra_local_bound_hypotheses_h o)).2).1
+theorem lie_algebra_local_bound_analytic_inverse_det_formula (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_implies_inverse_det_formula :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_closure_implies_inverse_det_formula
+theorem lie_algebra_local_bound_commutator_implication (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.commutator_prop_implication :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.commutator_positive_cone_implication
+theorem product_representation_implication_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.product_representation_implication :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_symmetric_matrix_foundation_3
+theorem block_diagonal_representation_extension_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.block_diagonal_representation_extension :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.block_diagonal_representation_extension_instance
+theorem trace_nonneg_commutator_condition_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.trace_nonneg_with_commutator_condition_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.trace_nonneg_with_commutator_condition_symmetric_matrix_foundation_2
+theorem main_result_transcendence_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_transcendence :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_transcendence_symmetric_matrix_foundation
+theorem laplacian_properties_holds_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.zero_bound_transfer :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.laplacian_properties_instance_lift_frame_transfer
+theorem laplacian_implies_constancy_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.laplacian_implies_constancy :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.laplacian_implies_constancy_instance
+theorem analytic_image_bound_holds_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_image_bound :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_image_bound_holds_symmetric_matrix_foundation
+theorem main_result_coefficient_bound_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.image_bound_implies_coefficient_bound :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_of_file
+theorem prop_1_nonvanishing_set_connected (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonvanishing_set_connected_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonvanishing_set_of_polynomial_is_connected
+theorem prop_2_fiber_nonempty_from_hypothesis (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.fiber_nonempty_from_hypothesis_group_action_analytic_solution :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.H.fiber_nonempty_from_hypothesis_analytic_sections
+theorem prop_3_main_hypothesis_implies_covering (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_hypothesis_implies_covering_group_action_analytic_solution :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.H.main_hypothesis_implies_covering_analytic_sections
+theorem prop_4_hypothesis_implies_covering_map (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypothesis_implies_covering_group_action_analytic_solution :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.H.analyticity_implies_covering_map
+theorem prop_5_hypotheses_implies_analytic_extension (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_implies_analytic_extension :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.H.hypotheses_imply_analytic_extension
+theorem prop_6_lattice_basis_property (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.local_diffeomorphism_consequences :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lattice_basis_property_as_public_theorem
+theorem prop_7_lift_implies_path_lift (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lift_implies_path_lift :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lattice_basis_implies_path_lift_symmetric_matrix_foundation_2
+theorem prop_8_analyticity_to_main_implication (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_section_implies_log_bound :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_36
+theorem prop_9_main_implication_chain_one (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_one_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_one_symmetric_matrix_foundation_2
+theorem prop_10_analytic_extension_of_constant (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_extension_of_constant :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_extension_of_constant_function
+theorem prop_11_main_implication_chain_two (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_two_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.submodule_containment_implication_chain_two
+theorem prop_12_main_implication_chain_three (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.inductive_dimension_bound_fraction_ring_meromorphic :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.opaque_main_theorem_instance_symmetric_matrix_foundation
+theorem prop_13_lift_main_composition (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lift_main_composition :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lift_main_composition_instance
+theorem prop_14_lie_subalgebra_existence_and_scalar_extension (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_existence_and_scalar_extension_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_existence_and_scalar_extension_symmetric_matrix_foundation_2
+theorem prop_15_analytic_continuation_implies_height_additivity (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_continuation_implies_height_additivity :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_continuation_implies_property_trivial
+theorem prop_16_main_existence_statement (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_selection_on_convex_set :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_application (analytic_closure_implies_matrix_properties o) (lie_algebra_local_bound_analytic_inverse_det_formula o) (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o) (analytic_implies_group_action_cocycle_from_axioms o) (analytic_closure_implies_full_chain o) (lie_algebra_local_bound_commutator_implication o) (product_representation_implication_holds o) (block_diagonal_representation_extension_holds o) (trace_nonneg_commutator_condition_holds o) (main_result_transcendence_holds o) (laplacian_properties_holds_axiom_bundle_derivations o) (laplacian_implies_constancy_holds o) (analytic_image_bound_holds_axiom_bundle_derivations o) (main_result_coefficient_bound_holds o) (prop_1_nonvanishing_set_connected o) (prop_2_fiber_nonempty_from_hypothesis o) (prop_3_main_hypothesis_implies_covering o) (prop_4_hypothesis_implies_covering_map o) (prop_5_hypotheses_implies_analytic_extension o) (prop_6_lattice_basis_property o) (prop_7_lift_implies_path_lift o) (prop_8_analyticity_to_main_implication o) (prop_9_main_implication_chain_one o) (prop_10_analytic_extension_of_constant o) (prop_11_main_implication_chain_two o) (prop_12_main_implication_chain_three o) (prop_13_lift_main_composition o) (rational_span_characterization_from_axioms o) (linear_map_preserves_structures_from_axioms o) (prop_14_lie_subalgebra_existence_and_scalar_extension o) (prop_15_analytic_continuation_implies_height_additivity o)
+theorem main_implication_chain_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_prime_chain_result
+theorem commutator_in_positive_cone_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.conjecture_main :=
+  lie_algebra_local_bound_commutator_implication o (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (analytic_closure_implies_domain_analytic_action o)
+theorem identity_principle_on_solution_set_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lattice_fundamental_domain_bound :=
+  prop_3_main_hypothesis_implies_covering o (group_action_analytic_cocycle_from_axioms o)
+theorem submodule_containment_on_connected_set_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.submodule_containment_on_connected_set :=
+  prop_11_main_implication_chain_two o (analytic_closure_implies_domain_analytic_action o) (identity_principle_on_solution_set_from_axioms o)
+theorem derive_lie_subalgebra_closure_and_nilpotency_transfer (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_closure_and_nilpotency_transfer_symmetric_matrix_foundation_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_closure_and_nilpotency_transfer_symmetric_matrix_foundation_3
+theorem analytic_closure_implies_constant_prime_factor_dim (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.constant_prime_factor_dim_on_preconnected_set :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.constant_prime_factor_dimension_on_preconnected_set
+theorem approximation_transfer_to_covering_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.etale_subring_valuation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.approximation_transfer_to_covering_holds
+theorem lie_subalgebra_prime_chain_prop (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lie_subalgebra_prime_chain :=
+  main_implication_chain_from_axioms o (derive_tau_positivity_and_injectivity o) (analytic_closure_implies_domain_analytic_action o) (commutator_in_positive_cone_from_axioms o) (submodule_containment_on_connected_set_from_axioms o) (derive_lie_subalgebra_closure_and_nilpotency_transfer o) (analytic_closure_implies_constant_prime_factor_dim o) (approximation_transfer_to_covering_from_axioms o)
+theorem prop_12_finite_algebraic_independence_extraction (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.finite_algebraic_independence_extraction_symmetric_matrix_foundation_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.finite_algebraic_independence_extraction_symmetric_matrix_foundation_3
+theorem prop_13_common_multiple_existence (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.common_multiple_existence_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.common_multiple_existence_symmetric_matrix_foundation_2
+theorem lie_algebra_local_bound_prop6 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.irreducibility_from_hypotheses_group_action_analytic_solution_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_52
+theorem lie_algebra_local_bound_prop3 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.local_solution_from_hypotheses :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.local_analytic_solution_from_hypotheses
+theorem lie_algebra_local_bound_prop1 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.eigenvalue_bound_set :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.axiom_approximation_compatibility_holds
+theorem lie_algebra_local_bound_prop2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_inverse_function_theorem_symmetric_matrix_foundation_3 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_inverse_function_theorem_symmetric_matrix_foundation_2
+theorem local_analytic_solution_existence_prop (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.field_ring_hom_injective_nonsingular_lift :=
+  lie_algebra_local_bound_prop3 o (lie_algebra_local_bound_prop1 o) (lie_algebra_local_bound_prop2 o)
+theorem lie_algebra_local_bound_prop5 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.branch_covering_from_local_solution :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_symmetric_matrix_foundation_5
+theorem lie_algebra_local_bound_prop4 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.compact_solution_covering :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.alias_roots_bounded_nearby
+theorem finite_analytic_branch_covering_prop (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.finite_analytic_covering :=
+  lie_algebra_local_bound_prop5 o (local_analytic_solution_existence_prop o) (lie_algebra_local_bound_prop4 o)
+theorem mod3_specialization_property_prop (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.zero_sum_existence :=
+  lie_algebra_local_bound_prop6 o (group_action_analytic_cocycle_from_axioms o) (local_analytic_solution_existence_prop o) (finite_analytic_branch_covering_prop o)
+theorem lie_algebra_local_bound_prop7 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.connected_component_from_hypothesis_group_action_analytic_solution :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.connected_component_from_group_action_analyticity
+theorem connected_component_subgroup_prop (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.connected_component_subgroup :=
+  lie_algebra_local_bound_prop7 o (group_action_analytic_cocycle_from_axioms o)
+theorem main_implication_prop_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.identity_principle_implies_analytic_zero_product
+theorem lifting_property_prop (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.solve_linear_system :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.zero_locus_lifting_property
+theorem prime_ideal_projection_property_prop (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.zmod_two :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.R.F_property_holds
+theorem analytic_section_implication_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_section_implication :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_instance
+theorem combined_geometric_implication_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_implies_prime_surjection :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.combined_geometric_implication_symmetric_matrix_foundation_2
+theorem main_chain_implication_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_chain_implication_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.trivial_theorem_symmetric_matrix_foundation
+theorem polynomial_separation_property_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.compactness_and_coefficient_bounds :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.polynomial_separation_main_result
+theorem open_set_ideal_implication_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.open_set_ideal_implication :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_51
+theorem main_theorem_implication_chain_2_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.alternative_conclusion :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_implication_chain_trivially_holds
+theorem proper_valuation_subring_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.bounded_lattice_approximation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_symmetric_matrix_foundation_6 (axiom_bundle_derives_forall_g_exists_base o) (analytic_zariski_dense_extension_from_axioms o) (derive_sym_action_and_group_cocycle o) (group_action_analytic_cocycle_from_axioms o) (rational_point_modular_growth_from_axioms o) (int_2x2_matrix_property_from_axioms o) (prop_16_main_existence_statement o) (lie_subalgebra_prime_chain_prop o) (prop_12_finite_algebraic_independence_extraction o) (prop_13_common_multiple_existence o) (mod3_specialization_property_prop o) (finite_analytic_branch_covering_prop o) (prop_1_nonvanishing_set_connected o) (connected_component_subgroup_prop o) (identity_principle_on_solution_set_from_axioms o) (main_implication_prop_axiom_bundle_derivations o) (lifting_property_prop o) (prime_ideal_projection_property_prop o) (analytic_section_implication_holds o) (combined_geometric_implication_holds o) (main_chain_implication_holds o) (polynomial_separation_property_holds o) (open_set_ideal_implication_holds o) (main_theorem_implication_chain_2_holds o)
+theorem prop_24 (o : axiom_bundle) : matrix_quadratic_form_bounds.lie_lattice_transfer_property_matrix_quadratic_form_bounds :=
+  matrix_quadratic_form_bounds.poly_q.lie_lattice_transfer_property_lie_ideal_classification_and_cocycle (axiom_bundle_derives_forall_g_exists_base o) (proper_valuation_subring_holds o) (prop_6_2 o) (prop_11_axiom_bundle_derivations o) (prop_12_axiom_bundle_derivations o) (prop_13_axiom_bundle_derivations o) (special_element_in_closure_holds o) (special_elements_countable_zero_rank_holds o) (inverse_approximation_compatibility_holds o) (coherent_sequence_submodule_properties_holds o) (prop_34 o) (prop_11 o) (prop_9 o)
+theorem index_finset_sigma_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.hypotheses_structure_linearization_hypotheses :=
+  matrix_quadratic_form_bounds.group_action_height_bounds.main_result_from_hypotheses (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_11_axiom_bundle_derivations o) (prop_13_axiom_bundle_derivations o) (prop_14_axiom_bundle_derivations o) (special_element_in_closure_holds o) (axiom_finite_centers_finite_from_axioms o) (analytic_closure_implies_arithmetic_group_properties o) (prop_8 o) (main_implication_statement_from_axioms o) (prop_24 o) (spec_condition_a_ring_automorphism_preservation o) (minimal_set_characterization_from_axioms o)
+theorem main_subspace_theorem_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.noetherian_fiberwise_analysis.main_subspace_theorem_statement :=
+  matrix_quadratic_form_bounds.noetherian_fiberwise_analysis.instance_analytic_germ_subspace
+theorem weight_distribution_existence_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.noetherian_fiberwise_analysis.weight_distribution_existence :=
+  matrix_quadratic_form_bounds.noetherian_fiberwise_analysis.weight_distribution_existence_main
+theorem analytic_multivariate_series_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.noetherian_fiberwise_analysis.covering_map_height_bound :=
+  matrix_quadratic_form_bounds.noetherian_fiberwise_analysis.main_result_module
+theorem composite_prop_bundle_1_holds (o : axiom_bundle) : theta_series_lie_algebra.composite_prop_bundle :=
+  ⟨(height_machine_bundle_holds o), (axiom_bundle_derives_base_exists_for_all_c o), (axiom_bundle_derives_torus_shift_covering o), (derive_field_automorphism_compatibility o), (automorphism_symplectic_coherence_holds o), (automorphism_inverse_symplectic_from_axiom_bundle o), (analytic_closure_implies_automorphism_transitivity o), (prop_25 o), (prop_24 o), (index_finset_sigma_from_axioms o), (lie_algebra_local_bound_prop1 o), (lie_algebra_local_bound_prop2 o), (main_subspace_theorem_from_structure o), (weight_distribution_existence_holds o), (analytic_multivariate_series_holds o)⟩
+theorem analytic_range_containment_holds (o : axiom_bundle) : theta_series_lie_algebra.analytic_range_containment :=
+  theta_series_lie_algebra.analytic_range_containment_theorem (prop_a_holds_period_domain_axioms o) (prop_g_holds_period_domain_axioms o) (prop_h_holds_period_domain_axioms o)
+theorem pair_product_compatibility_axioms_hold (o : axiom_bundle) : theta_series_lie_algebra.pair_product_compatibility_axioms :=
+  theta_series_lie_algebra.axiom_dimension_formula.main_result_lie_algebra_decomposition (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o)
+theorem bounded_integer_linear_systems_holds_for_structured_element (_o : axiom_bundle) : theta_series_lie_algebra.bounded_integer_linear_systems :=
+  theta_series_lie_algebra.pade_approximation_main.bounded_integer_linear_systems_result
+theorem graded_component_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.special_set_def :=
+  theta_series_lie_algebra.pade_approximation_main.block_diag (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_7_2 o) (prop_15_axiom_bundle_derivations o) (prop_16_axiom_bundle_derivations o) (root_counting_bound_from_axiom_bundle o) (span_surjectivity_from_axiom_bundle_axiom_bundle_derivations o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o)
+theorem complex_matrix_G_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.complex_matrix_G :=
+  theta_series_lie_algebra.pade_approximation_main.auxiliary_complex_matrix_G_result (derive_symplectic_action_axiom o) (prop_holds_axiom_bundle_derivations_3 o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_h_holds_period_domain_axioms o) (graded_component_holds_for_structured_element o)
+theorem rank_exchange_identity_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.rank_exchange_identity :=
+  theta_series_lie_algebra.opaque_implication_2 (prop_b_holds_period_domain_axioms o) (prop_h_holds_period_domain_axioms o)
+theorem kernel_rank_uniqueness_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.kernel_rank_uniqueness :=
+  theta_series_lie_algebra.galois_descent_framework.kernel_rank_uniqueness_from_axioms (axiom_bundle_derives_period_domain_axiom o) (prop_5_2 o) (prop_13_axiom_bundle_derivations o) (seminorm_axioms_instance o) (prop_a_holds_period_domain_axioms o) (prop_h_holds_period_domain_axioms o)
+theorem tangential_ideal_statement_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.tangential_ideal_statement :=
+  theta_series_lie_algebra.tangential_ideal_from_conjugation_and_chart (prop_a_holds_period_domain_axioms o) (prop_g_holds_period_domain_axioms o)
+theorem integral_basis_statement_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.integral_basis_statement :=
+  theta_series_lie_algebra.pade_approximation_main.auxiliary_integral_basis_result (derive_symplectic_action_axiom o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (graded_component_holds_for_structured_element o)
+theorem span_of_characteristic_functions_holds_for_structured_element (o : axiom_bundle) : theta_series_lie_algebra.symplectic_orbit_axioms_bundle :=
+  ⟨(seminorm_axioms_instance o), (symplectic_embedding_axioms_instance o), (orbit_decomposition_axioms_hold o), (prop_a_holds_period_domain_axioms o), (prop_b_holds_period_domain_axioms o), (prop_c_holds_period_domain_axioms o), (prop_d_holds o), (prop_g_holds_period_domain_axioms o), (prop_h_holds_period_domain_axioms o), (analytic_range_containment_holds o), (pair_product_compatibility_axioms_hold o), (prop_e_holds o), (bounded_integer_linear_systems_holds_for_structured_element o), (graded_component_holds_for_structured_element o), (complex_matrix_G_holds_for_structured_element o), (prop_f_holds_period_domain_axioms o), (sl_property_holds o), (rank_exchange_identity_holds_for_structured_element o), (kernel_rank_uniqueness_holds_for_structured_element o), (tangential_ideal_statement_holds_for_structured_element o), (integral_basis_statement_holds_for_structured_element o), (prop_i_holds_period_domain_axioms o)⟩
+theorem lie_algebra_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.pushout_property :=
+  theta_series_lie_algebra.B.combine_hypotheses (analytic_zariski_dense_extension_from_axioms o)
+theorem theta_transformation_product_from_structure (o : axiom_bundle) : theta_series_lie_algebra.germ_valuation_axioms :=
+  theta_series_lie_algebra.B.bounded_power_submodule_result (derive_symplectic_action_axiom o) (analytic_sum_exp_series_from_axioms o) (seminorm_axioms_instance o) (orbit_decomposition_axioms_hold o)
+theorem uniform_growth_bound_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.lub_bound_property :=
+  theta_series_lie_algebra.B.product_sd_lower_bound_base_case
+theorem base_data_existence_from_structure (o : axiom_bundle) : theta_series_lie_algebra.base_data_existence_prop :=
+  theta_series_lie_algebra.B.period_domain_main_conjecture (axiom_bundle_derives_base_exists_for_all_c o) (axiom_bundle_derives_torus_shift_covering o) (axiom_bundle_derives_local_shrink_existence o) (prop_holds_axiom_bundle_derivations_3 o) (derive_field_automorphism_compatibility o) (uniform_growth_bound_from_structure o)
+theorem character_eigenvalue_from_structure (o : axiom_bundle) : theta_series_lie_algebra.character_eigenvalue_prop :=
+  theta_series_lie_algebra.G.measure_m_equals_opaque_constant (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o)
+theorem base_implies_main_from_structure (o : axiom_bundle) : theta_series_lie_algebra.measurable_bounded_measurable_bounded_integrability :=
+  theta_series_lie_algebra.B.main_result_with_hypotheses_theta_series_quadratic_forms (derive_symplectic_action_axiom o) (analytic_closure_implies_arithmetic_group_properties o) (prop_holds_axiom_bundle_derivations_3 o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (lie_algebra_bound_from_structure o) (theta_transformation_product_from_structure o) (character_eigenvalue_from_structure o)
+theorem approximation_extension_from_structure (o : axiom_bundle) : theta_series_lie_algebra.approximation_extension_property_theta_series_lie_algebra :=
+  theta_series_lie_algebra.G.from_conditions_matrix_block_congruence_3 (axiom_bundle_derives_period_domain_axiom o) (orbit_decomposition_axioms_hold o) (lie_algebra_bound_from_structure o) (theta_transformation_product_from_structure o)
+theorem relation_algebraic_properties_from_structure (o : axiom_bundle) : theta_series_lie_algebra.relation_algebraic_properties_prop :=
+  theta_series_lie_algebra.G.structured_object_existence_with_symplectic (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (pair_product_compatibility_axioms_hold o) (theta_transformation_product_from_structure o)
+theorem composition_compatibility_from_structure (o : axiom_bundle) : theta_series_lie_algebra.composition_compatibility_prop_theta_series_lie_algebra :=
+  theta_series_lie_algebra.G.main_composition_compatibility_result (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (lie_algebra_bound_from_structure o) (theta_transformation_product_from_structure o)
+theorem invariant_preservation_from_structure (o : axiom_bundle) : theta_series_lie_algebra.invariant_preservation_under_sigma :=
+  theta_series_lie_algebra.G.group_field_property_matrix_block_congruence_5 (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (lie_algebra_bound_from_structure o) (theta_transformation_product_from_structure o)
+theorem galois_equivariance_from_structure (o : axiom_bundle) : theta_series_lie_algebra.galois_equivariance_prop :=
+  theta_series_lie_algebra.G.from_matrix_block_congruence (axiom_bundle_derives_period_domain_axiom o) (theta_transformation_product_from_structure o) (approximation_extension_from_structure o)
+theorem identity_theorem_analytic_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.existence_of_descent_subspace :=
+  theta_series_lie_algebra.K.finite_type_embedding_into_complex
+theorem transcendence_degree_bound_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.transcendence_degree_bound_theta_series_lie_algebra :=
+  theta_series_lie_algebra.K.analytic_countable_covering
+theorem transcendence_rank_axioms_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.vanishing_limit_property :=
+  theta_series_lie_algebra.galois_finite_fiber_bound.jet_homogeneity_and_invariance_holds
+theorem ultrafilter_limit_extension_from_structure (o : axiom_bundle) : theta_series_lie_algebra.parametric_extension_lemma :=
+  theta_series_lie_algebra.galois_finite_fiber_bound.generator_specification_implies_property (prop_F_holds_axiom_bundle_derivations_2 o) (field_prop_1_galois_characterization_from_axioms o)
+theorem derivation_extension_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.frame_orthogonality_property :=
+  theta_series_lie_algebra.K.cons_vector
+theorem rank_variety_polynomial_from_struct (_o : axiom_bundle) : theta_series_lie_algebra.rank_variety_polynomial_statement :=
+  theta_series_lie_algebra.centralizer_submonoid.next_lead_determinant
+theorem algebraic_finiteness_from_struct (o : axiom_bundle) : theta_series_lie_algebra.algebraic_finiteness_statement :=
+  theta_series_lie_algebra.transcendence_and_degree_bounds.main_theorem_transcendence (countable_subfield_galois_property_axiom_bundle_derivations o) (prop_F_holds_axiom_bundle_derivations_4 o)
+theorem transfer_principle_from_struct (_o : axiom_bundle) : theta_series_lie_algebra.transfer_principle_theta_series_lie_algebra :=
+  theta_series_lie_algebra.K.admissible_map_filter.hensel_lemma_holds
+theorem composite_bundle_three_from_struct (o : axiom_bundle) : theta_series_lie_algebra.transcendence_rank_axioms_bundle :=
+  ⟨(identity_theorem_analytic_from_structure o), (transcendence_degree_bound_from_structure o), (transcendence_rank_axioms_from_structure o), (ultrafilter_limit_extension_from_structure o), (derivation_extension_from_structure o), (rank_variety_polynomial_from_struct o), (algebraic_finiteness_from_struct o), (transfer_principle_from_struct o)⟩
+theorem rank_bound_inequality_from_struct (o : axiom_bundle) : theta_series_lie_algebra.rank_bound_inequality :=
+  (theta_series_lie_algebra.C.extract_fin_option (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (invariant_preservation_from_structure o) (galois_equivariance_from_structure o)).1
+theorem density_of_good_elements_from_struct (o : axiom_bundle) : theta_series_lie_algebra.refinement_existence :=
+  ((theta_series_lie_algebra.C.extract_fin_option (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (invariant_preservation_from_structure o) (galois_equivariance_from_structure o)).2).1
+theorem transcendence_rank_equality_and_separation_from_struct (o : axiom_bundle) : theta_series_lie_algebra.prop_canonical_bound :=
+  theta_series_lie_algebra.C.tendsto_pow_zero_of_eps (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o) (rank_bound_inequality_from_struct o) (density_of_good_elements_from_struct o)
+theorem algebraic_closure_and_transcendence_from_struct (o : axiom_bundle) : theta_series_lie_algebra.m_property :=
+  theta_series_lie_algebra.C.bounded_composition_growth (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (base_implies_main_from_structure o) (transcendence_rank_equality_and_separation_from_struct o)
+theorem symmetric_sub_algebra_nonempty_from_struct (o : axiom_bundle) : theta_series_lie_algebra.symmetric_sub_algebra_nonempty :=
+  theta_series_lie_algebra.C.main_result_placeholder_symmetric_algebra_coefficients (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (transcendence_rank_equality_and_separation_from_struct o)
+theorem local_analytic_stratification_from_struct (o : axiom_bundle) : theta_series_lie_algebra.def_covering_existence :=
+  theta_series_lie_algebra.C.decomposition_via_projection_section (span_of_characteristic_functions_holds_for_structured_element o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o)
+theorem transcendence_rank_stratification_from_struct (o : axiom_bundle) : theta_series_lie_algebra.transcendence_rank_stratification_properties :=
+  theta_series_lie_algebra.C.main_result_from_hypotheses_symmetric_algebra_coefficients (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o) (density_of_good_elements_from_struct o)
+theorem spectral_dimension_formula_from_struct (o : axiom_bundle) : theta_series_lie_algebra.spectral_dimension_formula :=
+  theta_series_lie_algebra.C.main_result_with_class (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (invariant_preservation_from_structure o) (galois_equivariance_from_structure o) (density_of_good_elements_from_struct o) (transcendence_rank_equality_and_separation_from_struct o) (transcendence_rank_stratification_from_struct o)
+theorem pair_correlation_polynomial_from_struct (o : axiom_bundle) : theta_series_lie_algebra.subgroup_lift_for_polynomials :=
+  theta_series_lie_algebra.C.main_result_simplified (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (galois_equivariance_from_structure o) (transcendence_rank_equality_and_separation_from_struct o)
+theorem hilbert_nullstellensatz_type_from_struct (o : axiom_bundle) : theta_series_lie_algebra.hilbert_nullstellensatz_type :=
+  theta_series_lie_algebra.galois_descent_framework.hilbert_nullstellensatz_conclusion (main_subspace_theorem_from_structure o) (weight_distribution_existence_holds o) (analytic_multivariate_series_holds o)
+theorem composite_bundle_4_from_struct (o : axiom_bundle) : theta_series_lie_algebra.frobenius_lift_theta_axioms_bundle :=
+  ⟨(lie_algebra_bound_from_structure o), (theta_transformation_product_from_structure o), (uniform_growth_bound_from_structure o), (base_data_existence_from_structure o), (character_eigenvalue_from_structure o), (base_implies_main_from_structure o), (approximation_extension_from_structure o), (relation_algebraic_properties_from_structure o), (composition_compatibility_from_structure o), (invariant_preservation_from_structure o), (galois_equivariance_from_structure o), (rank_bound_inequality_from_struct o), (density_of_good_elements_from_struct o), (transcendence_rank_equality_and_separation_from_struct o), (algebraic_closure_and_transcendence_from_struct o), (symmetric_sub_algebra_nonempty_from_struct o), (local_analytic_stratification_from_struct o), (transcendence_rank_stratification_from_struct o), (spectral_dimension_formula_from_struct o), (pair_correlation_polynomial_from_struct o), (hilbert_nullstellensatz_type_from_struct o)⟩
+theorem chart_compatibility_from_struct (o : axiom_bundle) : theta_series_lie_algebra.chart_compatibility_condition_theta_series_lie_algebra :=
+  theta_series_lie_algebra.opaque_property_theta_series_lie_algebra_2 (composite_prop_bundle_1_holds o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o)
+theorem extension_rank_from_structured_element (o : axiom_bundle) : theta_series_lie_algebra.extension_rank_statement :=
+  theta_series_lie_algebra.spanning_implies_rank_bound_from_parameters (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o)
+theorem group_like_element_main_transfer (o : axiom_bundle) : theta_series_lie_algebra.main_transfer :=
+  theta_series_lie_algebra.opaque_property_theta_series_lie_algebra_3 (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_4_from_struct o) (chart_compatibility_from_struct o) (extension_rank_from_structured_element o)
+theorem group_like_element_composite_bundle (o : axiom_bundle) : theta_series_lie_algebra.lie_ideal_chart_cover_axioms_bundle :=
+  (theta_series_lie_algebra.good_uniformization_hypotheses.lemma_conjunction_of_four_properties (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o)).1
+theorem group_like_element_analytic_parametrization (o : axiom_bundle) : theta_series_lie_algebra.analytic_parametrization_property_theta_series_lie_algebra :=
+  theta_series_lie_algebra.analytic_independent_extension.chain_of_six_hypotheses_implies_conclusion (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o) (group_like_element_composite_bundle o) (chart_compatibility_from_struct o)
+theorem group_like_element_ultrafilter_limit_step (o : axiom_bundle) : theta_series_lie_algebra.separation_implies_finiteness :=
+  theta_series_lie_algebra.ultrafilter_limit_induction_step_theta_series_lie_algebra_3 (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o) (group_like_element_composite_bundle o) (chart_compatibility_from_struct o) (group_like_element_analytic_parametrization o)
+theorem group_like_element_analytic_continuation (o : axiom_bundle) : theta_series_lie_algebra.analytic_continuation_statement :=
+  theta_series_lie_algebra.opaque_combinatorial_result (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o) (group_like_element_composite_bundle o)
+theorem group_like_element_boundedness_of_ratios (o : axiom_bundle) : theta_series_lie_algebra.equivalence_invariance_statement :=
+  theta_series_lie_algebra.boundedness_of_ratios_implies_composite_bundle (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_4_from_struct o)
+theorem group_like_element_cardinality_bound (o : axiom_bundle) : theta_series_lie_algebra.cardinality_bound_from_separation :=
+  theta_series_lie_algebra.property_from_lb (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o) (group_like_element_analytic_continuation o) (group_like_element_boundedness_of_ratios o)
+theorem factorization_bound_for_order_element (o : axiom_bundle) : theta_series_lie_algebra.spectral_data_statement :=
+  theta_series_lie_algebra.witt_vector_filter_congruence (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (group_like_element_cardinality_bound o)
+theorem interpolation_property_for_order_element (o : axiom_bundle) : theta_series_lie_algebra.interpolation_property :=
+  theta_series_lie_algebra.alg_indep_from_vanishing (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_three_from_struct o) (composite_bundle_4_from_struct o) (chart_compatibility_from_struct o) (group_like_element_ultrafilter_limit_step o) (factorization_bound_for_order_element o)
+theorem nested_sigma_type_property_for_order_element (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.branch_cover_hypotheses_bundle :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.row_at_label
+theorem covering_map_on_nonzero_locus_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.projection_is_covering_map :=
+  prop_4_hypothesis_implies_covering_map o (group_action_analytic_cocycle_from_axioms o)
+theorem analytic_section_extension_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_lift_along_path :=
+  prop_5_hypotheses_implies_analytic_extension o (group_action_analytic_cocycle_from_axioms o) (covering_map_on_nonzero_locus_from_axioms o)
+theorem fiber_nonempty_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.galois_module_decomposition :=
+  prop_2_fiber_nonempty_from_hypothesis o (prop_1_nonvanishing_set_connected o)
+theorem lie_algebra_local_bound_main_conclusion (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.subharmonic_constancy :=
+  laplacian_implies_constancy_holds o (laplacian_properties_holds_axiom_bundle_derivations o)
+theorem matrix_inverse_and_det_derivative_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.derivation_integrality :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.matrix_inverse_and_det_derivative_formula_holds
+theorem threshold_at_least_one_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.adjoin_range_T :=
+  main_result_transcendence_holds o (analytic_closure_implies_matrix_properties o) (matrix_inverse_and_det_derivative_from_axioms o) (trace_nonneg_commutator_condition_holds o)
+theorem analytic_growth_and_factorization_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.lift_extension_with_barrier :=
+  prop_7_lift_implies_path_lift o (analytic_closure_implies_matrix_properties o) (analytic_closure_implies_domain_analytic_action o) (threshold_at_least_one_from_axioms o)
+theorem lie_algebra_local_bound_main_implication (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.base_case_prop :=
+  main_result_coefficient_bound_holds o (analytic_image_bound_holds_axiom_bundle_derivations o)
+theorem lie_algebra_local_bound_property_b10 (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.logarithmic_bound_property :=
+  prop_8_analyticity_to_main_implication o (group_action_analytic_cocycle_from_axioms o) (analytic_section_extension_from_axioms o) (lie_algebra_local_bound_main_implication o)
+theorem lie_algebra_local_bound_constant_on_invariant_set (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.constant_function_on_invariant_set :=
+  prop_9_main_implication_chain_one o (fiber_nonempty_from_axioms o) (lie_algebra_local_bound_main_conclusion o) (lie_algebra_local_bound_property_b10 o)
+theorem lie_algebra_local_bound_inductive_dimension_bound (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.residue_ring_homomorphism :=
+  prop_12_main_implication_chain_three o (analytic_closure_implies_domain_analytic_action o) (prop_6_lattice_basis_property o) (analytic_growth_and_factorization_from_axioms o) (lie_algebra_local_bound_constant_on_invariant_set o) (prop_10_analytic_extension_of_constant o) (submodule_containment_on_connected_set_from_axioms o)
+theorem exists_representations_on_product_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.exists_representations_on_product :=
+  product_representation_implication_holds o (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (commutator_in_positive_cone_from_axioms o)
+theorem lie_algebra_local_bound_prop8 (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.coeff_map_ideal_image :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_10
+theorem analytic_section_property_for_order_element (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.uniform_scaling_bound :=
+  analytic_section_implication_holds o (prop_1_nonvanishing_set_connected o) (finite_analytic_branch_covering_prop o)
+theorem theta_analyticity_and_derivative_for_order_element (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.theta_analyticity_and_derivative :=
+  theta_analyticity_from_axioms o (analytic_sum_exp_series_from_axioms o)
+theorem proportional_forms_under_galois_action_for_order_element (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.commutator_relation_h_d :=
+  proportional_forms_from_axioms o (analytic_closure_implies_automorphism_transitivity o) (derive_sym_action_and_group_cocycle o) (group_action_analytic_cocycle_from_axioms o) (theta_analyticity_and_derivative_for_order_element o) (analytic_rational_vanishing_from_axioms o)
+theorem fderiv_denominator_identity_for_order_element (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.fderiv_denominator_identity :=
+  lie_algebra_local_bound_hypotheses_e o (analytic_closure_implies_matrix_properties o) (group_action_analytic_cocycle_from_axioms o)
+theorem matrix_lie_algebra_extended_prop_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.matrix_lie_algebra_extended_prop :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.matrix_lie_algebra_extended_result
+theorem lie_algebra_local_bound_base_sequence_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.e_base_sequence :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.e_base_sequence_well_defined
+theorem lie_algebra_local_bound_main_theorem_hypotheses_a_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_hypotheses_a_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_alias_3
+theorem norm_is_seminorm_for_order_element (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.norm_is_seminorm :=
+  lie_algebra_local_bound_main_theorem_hypotheses_a_holds o (analytic_closure_implies_matrix_properties o) (matrix_inverse_and_det_derivative_from_axioms o)
+theorem nested_submodule_property_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.etale_lifting :=
+  matrix_lie_algebra_extended_prop_holds o (analytic_closure_implies_matrix_properties o) (matrix_inverse_and_det_derivative_from_axioms o) (lie_algebra_local_bound_base_sequence_holds o) (norm_is_seminorm_for_order_element o)
+theorem hypotheses_for_monodromy_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_for_monodromy :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.monodromy_hypotheses_hold
+theorem group_action_lie_algebra_invariance_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_diophantine_approximation :=
+  hypotheses_for_monodromy_holds o (analytic_closure_implies_matrix_properties o) (identity_principle_on_solution_set_from_axioms o)
+theorem prop_9_height_submodule_existence (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.height_bound_implications :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.filter_dim_main_theorem
+theorem prop_15_hypotheses_implies_blowup (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_implies_blowup_group_action_analytic_solution :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_implies_blowup_symmetric_matrix_foundation
+theorem prop_10_poincare_implication (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.poincare_implication :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.poincare_implication_alias
+theorem poincare_function_statement_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.poincare_function_statement :=
+  prop_10_poincare_implication o (lie_algebra_local_bound_prop2 o)
+theorem prop_11_dependence_from_independence_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.dependence_from_independence_axioms_symmetric_matrix_foundation_2 :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.dependence_from_independence_axioms_symmetric_matrix_foundation_3
+theorem algebraic_dependence_criterion_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.algebraic_dependence_criterion_symmetric_matrix_foundation :=
+  prop_11_dependence_from_independence_axioms o (algebraic_independence_axioms_from_axioms o)
+theorem local_parametrization_existence_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.prime_ideal_divisibility_tools :=
+  prop_15_hypotheses_implies_blowup o (prop_9_height_submodule_existence o) (poincare_function_statement_from_structure o) (algebraic_dependence_criterion_from_structure o) (prop_12_finite_algebraic_independence_extraction o)
+theorem prop_16_hypotheses_implies_blowup_nonempty (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypotheses_implies_blowup_nonempty :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_71
+theorem nonempty_extension_existence_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonempty_extension_existence_symmetric_matrix_foundation :=
+  prop_16_hypotheses_implies_blowup_nonempty o (lie_algebra_local_bound_prop1 o) (prop_9_height_submodule_existence o) (prop_13_common_multiple_existence o)
+theorem lie_algebra_local_bound_base_hypotheses_a_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.base_hypotheses_a :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.base_hypotheses_a_holds
+theorem nonempty_second_extension_existence_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.nonempty_second_extension_existence :=
+  lie_algebra_local_bound_base_hypotheses_a_holds o (analytic_closure_implies_matrix_properties o) (lie_algebra_local_bound_prop2 o)
+theorem lie_algebra_local_bound_main_hypotheses_a_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_hypotheses_a :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_symmetric_matrix_foundation_2
+theorem prop_14_derivative_from_independence_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.derivative_from_independence_axioms :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.derivative_independence_main_placeholder
+theorem derivative_independence_axioms_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.bilinear_trace_bound :=
+  prop_14_derivative_from_independence_axioms o (algebraic_independence_axioms_from_axioms o) (prop_13_common_multiple_existence o)
+theorem block_decomposition_fderiv_vanishing_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.solution_properties :=
+  lie_algebra_local_bound_main_hypotheses_a_holds o (algebraic_independence_axioms_from_axioms o) (prop_9_height_submodule_existence o) (poincare_function_statement_from_structure o) (algebraic_dependence_criterion_from_structure o) (derivative_independence_axioms_from_structure o)
+theorem lie_algebra_local_bound_main_hypotheses_b_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_hypotheses_chain_one :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_result_symmetric_matrix_foundation_3
+theorem nonsingular_block_inverse_characterization_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.field_extension_ideal_transfer :=
+  lie_algebra_local_bound_main_hypotheses_b_holds o (analytic_closure_implies_matrix_properties o) (matrix_inverse_and_det_derivative_from_axioms o) (algebraic_independence_axioms_from_axioms o) (poincare_function_statement_from_structure o) (algebraic_dependence_criterion_from_structure o) (derivative_independence_axioms_from_structure o)
+theorem lie_algebra_local_bound_matrix_det_nonvanishing_convex_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.matrix_det_nonvanishing_convex_prop :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.matrix_det_nonvanishing_convexity_properties
+theorem lie_algebra_local_bound_main_theorem_hypotheses_b_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_hypotheses_b_symmetric_matrix_foundation :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_hypotheses_b_result
+theorem local_frame_decomposition_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.norm_is_submultiplicative :=
+  lie_algebra_local_bound_main_theorem_hypotheses_b_holds o (analytic_closure_implies_matrix_properties o) (algebraic_independence_axioms_from_axioms o) (prop_9_height_submodule_existence o)
+theorem lie_algebra_local_bound_main_theorem_hypotheses_c_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.main_theorem_hypotheses_c :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.ode_uniqueness_implies_weighted_norm_monotonicity
+theorem span_membership_from_ode_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.span_membership_from_ode :=
+  lie_algebra_local_bound_main_theorem_hypotheses_c_holds o (lie_algebra_local_bound_base_sequence_holds o)
+theorem invertible_matrix_span_decomposition_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.germ_valuation_axioms :=
+  lie_algebra_local_bound_matrix_det_nonvanishing_convex_holds o (algebraic_independence_axioms_from_axioms o) (prop_9_height_submodule_existence o) (norm_is_seminorm_for_order_element o) (local_frame_decomposition_holds o) (span_membership_from_ode_holds o)
+theorem hypothesis_for_derivative_vanishing_holds (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.hypothesis_for_derivative_vanishing :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.derivative_vanishing_hypothesis_bundle
+theorem block_matrix_derivative_vanishing_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.analytic_derivative_vanishing :=
+  hypothesis_for_derivative_vanishing_holds o (analytic_closure_implies_matrix_properties o)
+theorem eigenspace_dimension_bound_holds_axiom_bundle_derivations (_o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.norm_slice_decomposition :=
+  matrix_quadratic_form_bounds.good_uniformization_hypotheses.instance_symmetric_matrix_foundation_4
+theorem surjectivity_from_section_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.good_uniformization_hypotheses.surjectivity_from_section :=
+  combined_geometric_implication_holds o (analytic_zariski_dense_extension_from_axioms o) (prime_ideal_projection_property_prop o)
+theorem ext_property_holds (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.Ext :=
+  ⟨(group_action_analytic_cocycle_from_axioms o), (analytic_section_extension_from_axioms o), (fiber_nonempty_from_axioms o), (identity_principle_on_solution_set_from_axioms o), (lie_algebra_local_bound_main_conclusion o), (prop_1_nonvanishing_set_connected o), (analytic_image_bound_holds_axiom_bundle_derivations o), (derive_tau_positivity_and_injectivity o), (derive_sym_action_and_group_cocycle o), (analytic_closure_implies_domain_analytic_action o), (analytic_closure_implies_matrix_properties o), (commutator_in_positive_cone_from_axioms o), (matrix_inverse_and_det_derivative_from_axioms o), (prop_6_lattice_basis_property o), (lie_algebra_local_bound_inductive_dimension_bound o), (exists_representations_on_product_from_axioms o), (rational_span_characterization_from_axioms o), (derive_lie_subalgebra_closure_and_nilpotency_transfer o), (lie_algebra_local_bound_prop8 o), (lie_subalgebra_prime_chain_prop o), (seminorm_axioms_instance o), (symplectic_embedding_axioms_instance o), (derive_symplectic_action_axiom o), (orbit_decomposition_axioms_hold o), (prop_14_axiom_bundle_derivations o), (prop_a_holds_period_domain_axioms o), (prop_c_holds_period_domain_axioms o), (prop_d_holds o), (prop_16_main_existence_statement o), (prop_5_2 o), (prop_11_axiom_bundle_derivations o), (prop_30 o), (algebraic_independence_axioms_from_axioms o), (prop_7_2 o), (axiom_bundle_derives_period_domain_axiom o), (theta_transformation_product_from_structure o), (prop_b_holds_period_domain_axioms o), (base_implies_main_from_structure o), (transcendence_rank_equality_and_separation_from_struct o), (analytic_closure_implies_arithmetic_group_properties o), (prop_12_finite_algebraic_independence_extraction o), (prop_13_common_multiple_existence o), (lie_algebra_local_bound_prop2 o), (mod3_specialization_property_prop o), (lifting_property_prop o), (prime_ideal_projection_property_prop o), (analytic_section_property_for_order_element o), (lie_algebra_bound_from_structure o), (theta_analyticity_and_derivative_for_order_element o), (periodicity_of_lattice_functions_from_axioms o), (proportional_forms_under_galois_action_for_order_element o), (fderiv_denominator_identity_for_order_element o), (analytic_zariski_dense_extension_from_axioms o), (base_data_existence_from_structure o), (rational_point_modular_growth_from_axioms o), (connected_component_subgroup_prop o), (nested_submodule_property_from_structure o), (group_action_lie_algebra_invariance_from_structure o), (prop_9_height_submodule_existence o), (local_parametrization_existence_from_structure o), (nonempty_extension_existence_from_structure o), (nonempty_second_extension_existence_from_structure o), (block_decomposition_fderiv_vanishing_holds o), (nonsingular_block_inverse_characterization_holds o), (invertible_matrix_span_decomposition_holds o), (block_matrix_derivative_vanishing_holds o), (eigenspace_dimension_bound_holds_axiom_bundle_derivations o), (prop_h_holds_period_domain_axioms o), (surjectivity_from_section_holds o), (norm_is_seminorm_for_order_element o), (lie_algebra_local_bound_prop1 o), (derivative_independence_axioms_from_structure o), (analytic_range_containment_holds o), (derivation_extension_from_structure o)⟩
+theorem main_conjecture_unfolded_from_structure (o : axiom_bundle) : theta_series_lie_algebra.main_conjecture_unfolded :=
+  ((theta_series_lie_algebra.good_uniformization_hypotheses.ext_implies_conjunction (nested_sigma_type_property_for_order_element o) (ext_property_holds o)).1).1
+theorem implication_from_morphism_pair_to_congruent_subgroup (o : axiom_bundle) : theta_series_lie_algebra.implication_to_theta_series_lie_algebra_2 :=
+  theta_series_lie_algebra.siegel_parabolic_covering.main_result_siegel_parabolic_covering_2 (height_machine_bundle_holds o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_e_holds o) (transfer_principle_from_struct o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (algebraic_closure_and_transcendence_from_struct o) (symmetric_sub_algebra_nonempty_from_struct o) (transcendence_rank_stratification_from_struct o) (spectral_dimension_formula_from_struct o) (main_conjecture_unfolded_from_structure o)
+theorem conditional_main_theorem_from_four_properties (o : axiom_bundle) : theta_series_lie_algebra.siegel_parabolic_covering.conditional_proposition :=
+  theta_series_lie_algebra.siegel_parabolic_covering.opaque_main_result_conditional (height_machine_bundle_holds o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_g_holds_period_domain_axioms o) (analytic_range_containment_holds o) (transfer_principle_from_struct o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (symmetric_sub_algebra_nonempty_from_struct o) (transcendence_rank_stratification_from_struct o) (spectral_dimension_formula_from_struct o) (main_conjecture_unfolded_from_structure o)
+theorem vanishing_on_subvariety_from_structure (o : axiom_bundle) : theta_series_lie_algebra.vanishing_on_subvariety :=
+  theta_series_lie_algebra.property_theta_series_lie_algebra_2 (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_4_from_struct o) (group_like_element_analytic_continuation o) (group_like_element_boundedness_of_ratios o)
+theorem height_properties_axiom_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.flat_instance_indexed_norm_entropy_fiber :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.theta_power_determinant_property_holds
+theorem analytic_section_property_holds_axiom_bundle_derivations (_o : axiom_bundle) : bilinear_form_shift_operator.uniform_scaling_bound :=
+  bilinear_form_shift_operator.main_result_50
+theorem bounded_linear_independence_extension_holds (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.solution_set_linear_encoding :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.height_bound_thue_siegel.from_height_bound_thue_siegel (analytic_section_property_holds_axiom_bundle_derivations o)
+theorem main_height_axiom_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.quotient_ker_one_minus_sigma_mod_range :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.h_nonzero (bounded_linear_independence_extension_holds o)
+theorem main_analytic_approximation_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.ultrametric_germ_davenport.auxiliary_system_transfer :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.ultrametric_germ_davenport.theta_proportionality (prop_b_holds_period_domain_axioms o)
+theorem bijective_exponent_construction_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.ultrametric_germ_davenport.bijective_exponent_construction :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.ultrametric_germ_davenport.Z_F_family
+theorem full_main_implication_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.full_main_implication :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.ultrametric_germ_davenport.main_result_assembled_ultrametric_germ_davenport (base_data_existence_from_structure o) (base_implies_main_from_structure o) (main_analytic_approximation_from_structure o) (bijective_exponent_construction_from_structure o)
+theorem subfield_containment_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.beta_representation_prop :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.subfield_containment_small_bounded
+theorem height_bound_main_proposition_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.adjoin_singleton_over_rat :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.adjoin_singleton_over_rat_holds
+theorem schanuel_type_inequality_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.schanuel_type_inequality_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.height_axioms_imply_schanuel_inequality (main_height_axiom_from_structure o) (height_bound_main_proposition_from_structure o)
+theorem bounded_height_property_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.bounded_height_property_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_theorem_height_bounds_and_theta_series_approximation_3 (main_height_axiom_from_structure o) (bounded_linear_independence_extension_holds o) (subfield_containment_from_structure o) (schanuel_type_inequality_from_structure o)
+theorem ratio_height_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.ratio_height_bound_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.has_poly_coeff_bound_one (main_height_axiom_from_structure o) (bounded_linear_independence_extension_holds o) (bounded_height_property_from_structure o)
+theorem analytic_ideal_preservation_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.analytic_ideal_preservation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.analytic_ideal_preservation_holds
+theorem theta_log_derivative_algebraicity_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.frame_orthogonality_property :=
+  ((theta_series_lie_algebra.compatible_complex_real_algebra_structure.theta_properties_conjunction).2).1
+theorem matrix_factorization_bound_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.matrix_factorization_bound_height_bounds_and_theta_series_approximation :=
+  (((theta_series_lie_algebra.compatible_complex_real_algebra_structure.theta_properties_conjunction).2).2).1
+theorem galois_descent_criterion_axiom_bundle_derivations (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.galois_descent_criterion_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.compatible_complex_real_algebra_structure.diophantine_condition_holds (countable_subfield_galois_property_axiom_bundle_derivations o)
+theorem charpoly_equality_under_relation_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.auxiliary_condition_b :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.charpoly_equality_under_symplectic_relation (derive_symplectic_action_axiom o) (derive_sym_action_and_group_cocycle o) (group_action_analytic_cocycle_from_axioms o) (analytic_closure_implies_domain_analytic_action o) (lie_algebra_local_bound_prop1 o) (lie_algebra_local_bound_prop2 o) (galois_descent_criterion_axiom_bundle_derivations o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_b_holds_period_domain_axioms o) (theta_transformation_product_from_structure o) (base_data_existence_from_structure o) (base_implies_main_from_structure o) (galois_equivariance_from_structure o) (transcendence_rank_equality_and_separation_from_struct o)
+theorem theta_alpha_integrality_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.theta_alpha_integrality_condition :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.theta_alpha_integrality_main_result
+theorem rank_factorization_dichotomy_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.rank_factorization_dichotomy :=
+  theta_series_lie_algebra.matrix_rank_factorization.rank_factorization_dichotomy_trivial
+theorem height_upper_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.height_upper_bound_in_open_set :=
+  full_main_implication_from_structure o (main_height_axiom_from_structure o) (ratio_height_bound_from_structure o) (subfield_containment_from_structure o) (schanuel_type_inequality_from_structure o) (analytic_ideal_preservation_from_structure o) (theta_log_derivative_algebraicity_from_structure o) (matrix_factorization_bound_from_structure o) (charpoly_equality_under_relation_from_structure o) (theta_alpha_integrality_from_structure o) (rank_factorization_dichotomy_from_structure o) (prop_b_holds_period_domain_axioms o)
+theorem conjecture_variant_b_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.conjecture_variant_b_nine_hypotheses :=
+  theta_series_lie_algebra.derivation_eval_structure.threshold_property_for_large_k (main_height_axiom_from_structure o)
+theorem prop_a2_implies_general_field_parametric_zariski_bound (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.covering_set_existence_property :=
+  matrix_quadratic_form_bounds.extended_scheme_height_properties.existence_of_tower_family (axiom_bundle_derives_local_shrink_existence o)
+theorem prop_frame (o : axiom_bundle) : matrix_quadratic_form_bounds.gaussian_sum_period_domain.Frame :=
+  ⟨(axiom_bundle_derives_period_domain_axiom o), (derive_symplectic_action_axiom o), (prop_5_2 o), (prop_6_2 o), (prop_7_2 o), (prop_8_axiom_bundle_derivations o), (prop_9_2 o), (prop_10_axiom_bundle_derivations o), (prop_11_axiom_bundle_derivations o), (prop_12_axiom_bundle_derivations o), (prop_13_axiom_bundle_derivations o), (prop_14_axiom_bundle_derivations o), (prop_15_axiom_bundle_derivations o), (prop_16_axiom_bundle_derivations o), (root_counting_bound_from_axiom_bundle o), (span_surjectivity_from_axiom_bundle_axiom_bundle_derivations o), (central_element_conjugation_invariance_from_axiom_bundle o), (bounded_lie_approximation_from_axiom_bundle o), (axiom_bundle_derives_base_exists_for_all_c o), (axiom_bundle_derives_torus_shift_covering o), (derive_field_automorphism_compatibility o), (automorphism_inverse_symplectic_from_axiom_bundle o), (analytic_closure_implies_automorphism_transitivity o), (prop_24 o)⟩
+theorem uniform_covering_bound_from_structure (_o : axiom_bundle) : bilinear_form_shift_operator.height_bound_thue_siegel :=
+  bilinear_form_shift_operator.uniform_covering_bound_finite_family_holds
+theorem ext_field_of_complex_span_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.Ext :=
+  ⟨(prop_frame o), (analytic_section_property_holds_axiom_bundle_derivations o), (uniform_covering_bound_from_structure o), ⟨(seminorm_axioms_instance o), ⟨(symplectic_embedding_axioms_instance o), ⟨(orbit_decomposition_axioms_hold o), ⟨(prop_a_holds_period_domain_axioms o), ⟨(prop_b_holds_period_domain_axioms o), ⟨(prop_c_holds_period_domain_axioms o), (prop_d_holds o)⟩⟩⟩⟩⟩⟩, (bounded_integer_linear_systems_holds_for_structured_element o), ⟨(lie_algebra_bound_from_structure o), ⟨(theta_transformation_product_from_structure o), ⟨(uniform_growth_bound_from_structure o), ⟨(base_data_existence_from_structure o), ⟨(base_implies_main_from_structure o), (galois_equivariance_from_structure o)⟩⟩⟩⟩⟩, ⟨(approximation_extension_from_structure o), ⟨(relation_algebraic_properties_from_structure o), (invariant_preservation_from_structure o)⟩⟩⟩
+theorem galois_extension_existence_from_axioms (_o : axiom_bundle) : bilinear_form_shift_operator.zero_sum_existence :=
+  bilinear_form_shift_operator.hypothesis_implication_opaque
+theorem prop_c1_exists_bounded_monic_defining_polynomial (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.main_conjugation_result :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.I.one_plus_re_sq_inv (galois_extension_existence_from_axioms o) (main_height_axiom_from_structure o)
+theorem prop_c2_final_implication (_o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.final_implication_lie_algebra_height_and_submodule :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.I.trivial_property_holds_unconditionally
+theorem prop_a6_main_computational_property (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.lie_algebra_padic_definitions :=
+  theta_series_lie_algebra.valuation_gauss_sum_transcendence.transpose_2
+theorem prop_c3_integral_symplectic_decomposition (_o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.reduced_theta_data :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.I.witt_trunc_lift
+theorem prop_b2_A_one_equals_ack_six (_o : axiom_bundle) : bilinear_form_shift_operator.tree_edge :=
+  bilinear_form_shift_operator.index_type_main_holds
+theorem prop_c4_hypothesis_bundle (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.hypothesis_bundle_lie_algebra_height_and_submodule :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.I.trivial_property_of_type_with_witness (prop_b2_A_one_equals_ack_six o) (uniform_covering_bound_from_structure o)
+theorem prop_a7_height_submodule_existence (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.height_bound_implications :=
+  prop_c2_final_implication o (main_height_axiom_from_structure o) (prop_c1_exists_bounded_monic_defining_polynomial o) (prop_a6_main_computational_property o) (prop_c3_integral_symplectic_decomposition o) (prop_c4_hypothesis_bundle o)
+theorem prop_a8_matrix_2x2_from_j_invariants (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.range_el_three_inr :=
+  theta_series_lie_algebra.approximation_height_bounds.quadratic_approximation_by_bilinear_form
+theorem poly_q_property_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.poly_q :=
+  theta_series_lie_algebra.approximation_height_bounds.polynomial_q_identity
+theorem least_value_vanishing_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.least_value_vanishing :=
+  theta_series_lie_algebra.m_def_7.main_result_ref
+theorem norm_small_vector_lattice_from_structure_period_domain_axioms (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.definable_lattice_transfer :=
+  theta_series_lie_algebra.m_def_7.norm_small_vector_lattice_dyadic_lattice_vanishing
+theorem filtration_existence_from_structure (_o : axiom_bundle) : bilinear_form_shift_operator.germ_valuation_axioms :=
+  bilinear_form_shift_operator.kernel_symmetry_from_vanishing_derivatives
+theorem graded_basis_extraction_from_structure (_o : axiom_bundle) : bilinear_form_shift_operator.etale_lifting :=
+  bilinear_form_shift_operator.nonvanishing_and_symmetry_condition
+theorem determinant_bound_from_structure (_o : axiom_bundle) : bilinear_form_shift_operator.general_block_matrix :=
+  bilinear_form_shift_operator.homogeneous_degree_condition_instance
+theorem galois_height_sum_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.lie_adjoint_and_bilinear_forms :=
+  theta_series_lie_algebra.approximation_height_bounds.galois_height_sum_bound_main (main_height_axiom_from_structure o)
+theorem galois_auxiliary_linear_independence_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.bad_prime_condition :=
+  theta_series_lie_algebra.height_axioms_and_bounds.from_hypotheses_height_axioms_and_bounds (filtration_existence_from_structure o) (graded_basis_extraction_from_structure o) (determinant_bound_from_structure o) (galois_height_sum_bound_from_structure o)
+theorem matrix_structural_closure_properties_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.bounded_rational_combination :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.form_preservation_diophantine.ev_negation_identity
+theorem torsion_bound_number_field_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.torsion_bound_number_field :=
+  theta_series_lie_algebra.number_field_height_bounds_2.torsion_bound_number_field_consequence
+theorem replicate_row_bounded_scaling_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.replicate_row_bounded_scaling :=
+  theta_series_lie_algebra.height_axioms_and_bounds.height_axioms_implication_chain (main_height_axiom_from_structure o) (norm_small_vector_lattice_from_structure_period_domain_axioms o) (torsion_bound_number_field_from_structure o)
+theorem universal_product_expansion_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.universal_product_expansion_holds :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.I.period_domain_implies_product_expansion (axiom_bundle_derives_period_domain_axiom o)
+theorem spanning_set_via_scaled_conjugations_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.product_structure_property :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.main_compositeness_conjecture_holds
+theorem height_and_rationality_transfer_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.embedding_existence_property :=
+  theta_series_lie_algebra.valuation_exponential_lemmas.bounded_monic_polynomial_implies_embedding_existence (prop_c1_exists_bounded_monic_defining_polynomial o)
+theorem implies_axiom_bundle_field_properties_3 (_o : axiom_bundle) : bilinear_form_shift_operator.solve_linear_system :=
+  theta_series_lie_algebra.derivation_eval_structure.factorial_le_f
+theorem field_extension_for_rationality_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.height_transfer_under_map :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.semisimple_implies_diagonalizable (implies_axiom_bundle_field_properties_3 o)
+theorem matrix_lattice_approximation_existence_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.matrix_lattice_approximation_existence :=
+  theta_series_lie_algebra.orthogonal_complement_main.main_theorem_implication_orthogonal_complement_main (bounded_integer_linear_systems_holds_for_structured_element o)
+theorem approximation_with_stability_from_structure (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.zero_sum_existence :=
+  theta_series_lie_algebra.orthogonal_approximation_stability.hypothesis_implication_opaque (prop_6_2 o) (matrix_lattice_approximation_existence_from_structure o)
+theorem prop_a1_of (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.main_rank_bound :=
+  theta_series_lie_algebra.matrix_entry_bounds_2.hypothesis_implies_conclusion_matrix_entry_bounds (matrix_lattice_approximation_existence_from_structure o)
+theorem prop_a2_of (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.lie_submodule_bound :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.lie_submodule_bound_from_main_result (bounded_integer_linear_systems_holds_for_structured_element o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o)
+theorem prop_a3_of (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.character_exponential_field_bound :=
+  theta_series_lie_algebra.derivation_eval_structure.ext_property_a_conclusion (ext_field_of_complex_span_from_structure o) (main_height_axiom_from_structure o) (prop_c1_exists_bounded_monic_defining_polynomial o) (universal_product_expansion_from_structure o) (prop_a6_main_computational_property o) (prop_c3_integral_symplectic_decomposition o) (prop_c4_hypothesis_bundle o)
+theorem prop_a4_of (o : axiom_bundle) : theta_series_lie_algebra.lie_algebra_height_and_submodule.composite_structure :=
+  ⟨(main_height_axiom_from_structure o), (prop_c1_exists_bounded_monic_defining_polynomial o), (prop_a7_height_submodule_existence o), (prop_a8_matrix_2x2_from_j_invariants o), (prop_c4_hypothesis_bundle o), (poly_q_property_from_structure o), (least_value_vanishing_from_structure o), (norm_small_vector_lattice_from_structure_period_domain_axioms o), (galois_auxiliary_linear_independence_from_structure o), (matrix_structural_closure_properties_from_structure o), (replicate_row_bounded_scaling_from_structure o), (universal_product_expansion_from_structure o), (spanning_set_via_scaled_conjugations_from_structure o), (height_and_rationality_transfer_from_structure o), (field_extension_for_rationality_from_structure o), (approximation_with_stability_from_structure o), (prop_a1_of o), (prop_a2_of o), (prop_a3_of o)⟩
+theorem prop_b1_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.bounded_degree_universal_property :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.ext_structure_implies_property (ext_field_of_complex_span_from_structure o) (prop_a4_of o)
+theorem prop_b2_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.filtration_structure_module_map_teichmuller_2 :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.lw_from_8 (prop_a2_implies_general_field_parametric_zariski_bound o) (base_data_existence_from_structure o) (prop_b1_of o)
+theorem prop_b3_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.floor_power_bound_existence :=
+  ((((((theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.recursive_finset (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_5_2 o) (prop_6_2 o) (prop_7_2 o) (prop_11_axiom_bundle_derivations o) (axiom_bundle_derives_torus_shift_covering o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_h_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (bounded_integer_linear_systems_holds_for_structured_element o) (graded_component_holds_for_structured_element o) (integral_basis_statement_holds_for_structured_element o) (complex_matrix_G_holds_for_structured_element o)).2).2).2).2).2).1
+theorem prop_b4_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.descent_with_degree_bound_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.derivation_eval_structure.ext_property_b_conclusion (ext_field_of_complex_span_from_structure o) (prop_h_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (composition_compatibility_from_structure o) (main_height_axiom_from_structure o) (prop_c1_exists_bounded_monic_defining_polynomial o) (universal_product_expansion_from_structure o) (prop_a6_main_computational_property o) (prop_c3_integral_symplectic_decomposition o) (prop_a3_of o)
+theorem prop_b5_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.conjecture_variant_a_twelve_hypotheses :=
+  theta_series_lie_algebra.derivation_eval_structure.ext_implies_property (ext_field_of_complex_span_from_structure o) (main_height_axiom_from_structure o)
+theorem prop_b6_of (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.theta_function_existence_statement :=
+  ((((theta_series_lie_algebra.compatible_complex_real_algebra_structure.theta_properties_conjunction).2).2).2).1
+theorem prop_b7_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.galois_equivariance_statement_height_bounds_and_theta_series_approximation :=
+  ((((((theta_series_lie_algebra.compatible_complex_real_algebra_structure.theta_properties_conjunction).2).2).2).2).2).1 (base_implies_main_from_structure o) (approximation_extension_from_structure o) (relation_algebraic_properties_from_structure o)
+theorem prop_b8_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.equal_rank_and_conjugation :=
+  theta_series_lie_algebra.lie_algebra_height_and_submodule.ext_has_property (ext_field_of_complex_span_from_structure o)
+theorem prop_b9_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.prime_valuation_divisibility_statement :=
+  theta_series_lie_algebra.valuation_gauss_sum_transcendence.prime_valuation_divisibility_under_automorphism (prop_b6_of o) (prop_b7_of o) (prop_b8_of o) (prop_f1_implies_eventual_algebraicity o)
+theorem prop_b10_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.bilinear_evaluation_property :=
+  theta_series_lie_algebra.valuation_gauss_sum_transcendence.entropy_bound_function (prop_b6_of o) (prop_b9_of o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o)
+theorem prop_b11_of (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_implication_chain_3_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.form_preservation_diophantine.main_implication_chain_three_valuation_equivalence_asymptotics (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (main_height_axiom_from_structure o)
+theorem prop_b12_of (_o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_implication_chain_2_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.main_result_unconditional_valuation_height_approximation
+theorem nonvanishing_or_specialization_dichotomy_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.nonvanishing_or_specialization_dichotomy :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.holds_free_lattice_evaluation.nonvanishing_or_specialization_dichotomy_result
+theorem nonvanishing_polynomial_valuation_bound_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.transcendence_degree_lower_bound_roth_type_height_bounds :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.holds_free_lattice_evaluation.embed_single_coord
+theorem independent_elements_vanishing_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.equivariance_valuation_approximation :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.holds_free_lattice_evaluation.star
+theorem bounded_coeff_degree_bound_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.poly_q :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.form_preservation_diophantine.poly_q_is
+theorem norm_small_vector_lattice_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.definable_lattice_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.I.rel (bounded_coeff_degree_bound_from_axioms o) (independent_elements_vanishing_from_axioms o)
+theorem main_implication_chain_1_from_structure_period_domain_axioms_2 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_implication_chain_1_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.form_preservation_diophantine.main_implication_chain_under_opaque_hypotheses (group_action_analytic_cocycle_from_axioms o) (pair_product_compatibility_axioms_hold o) (fiber_nonempty_from_axioms o)
+theorem main_conjecture_statement_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_conjecture_nine_hypotheses :=
+  (((((theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.recursive_finset (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_5_2 o) (prop_6_2 o) (prop_7_2 o) (prop_11_axiom_bundle_derivations o) (axiom_bundle_derives_torus_shift_covering o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_h_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (bounded_integer_linear_systems_holds_for_structured_element o) (graded_component_holds_for_structured_element o) (integral_basis_statement_holds_for_structured_element o) (complex_matrix_G_holds_for_structured_element o)).2).2).2).2).1
+theorem ring_homomorphism_properties_from_structure_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.ring_homomorphism_properties :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.G.ring_homomorphism_properties_holds
+theorem main_implication_conjugation_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.ring_homomorphism_properties_imply_lattice_extension :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.scaled_sum_in_span
+theorem vector_orthogonality_condition_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.subvariety_rank_equivalence :=
+  main_implication_conjugation_from_structure o (ring_homomorphism_properties_from_structure_period_domain_axioms o)
+theorem main_implication_chain_b4_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_group :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.to_nat_primrec
+theorem nonvanishing_eval_bound_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.nonvanishing_eval_bound :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.one_point_determinant_nonzero
+theorem existence_of_approximating_projection_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.existence_of_approximating_projection :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.divisor_x_is_variable
+theorem pos_def_from_approximation_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.antitone_cone_extension :=
+  main_implication_chain_b4_from_structure o (nonvanishing_eval_bound_from_structure o) (existence_of_approximating_projection_from_structure o)
+theorem bounded_linear_independence_and_determinant_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.bounded_linear_independence_and_determinant :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.inner_product_of_Z_up
+theorem bounded_coefficient_proposition_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.bounded_coefficient_proposition :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.bounded_coefficient_from_positivity_and_gram (pos_def_from_approximation_from_structure o) (bounded_linear_independence_and_determinant_from_structure o)
+theorem uniform_bound_proposition_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.uniform_bound_proposition :=
+  (((theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.recursive_finset (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_5_2 o) (prop_6_2 o) (prop_7_2 o) (prop_11_axiom_bundle_derivations o) (axiom_bundle_derives_torus_shift_covering o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_h_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (bounded_integer_linear_systems_holds_for_structured_element o) (graded_component_holds_for_structured_element o) (integral_basis_statement_holds_for_structured_element o) (complex_matrix_G_holds_for_structured_element o)).2).2).1
+theorem nonzero_common_vanishing_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.period_domain_seminorm_axiom_bundle :=
+  ⟨(axiom_bundle_derives_period_domain_axiom o), (derive_symplectic_action_axiom o), (seminorm_axioms_instance o), (symplectic_embedding_axioms_instance o), (orbit_decomposition_axioms_hold o), (prop_a_holds_period_domain_axioms o), (prop_b_holds_period_domain_axioms o), (prop_c_holds_period_domain_axioms o), (prop_h_holds_period_domain_axioms o), (pair_product_compatibility_axioms_hold o)⟩
+theorem unipotent_element_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.unipotent_element_bound_proposition :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.main_reduction_theorem_lie_subalgebra_constructions_and_rational_maps (nonzero_common_vanishing_from_structure o) (prop_6_2 o) (prop_7_2 o) (prop_11_axiom_bundle_derivations o) (axiom_bundle_derives_torus_shift_covering o) (prop_d_holds o) (graded_component_holds_for_structured_element o) (integral_basis_statement_holds_for_structured_element o) (bounded_integer_linear_systems_holds_for_structured_element o)
+theorem pairing_from_hypotheses_implies_pairing_axiom (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.pairing_from_hypotheses :=
+  matrix_quadratic_form_bounds.compatible_complex_real_algebra_structure.pairing_axiom_from_symplectic_hypotheses
+theorem auxiliary_main_bound_group_double_covering_embedding (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.group_double_covering_embedding :=
+  matrix_quadratic_form_bounds.compatible_complex_real_algebra_structure.symplectic_group_double_covering_embedding
+theorem pairing_axiom_implies_pairing_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.pairing_axiom :=
+  pairing_from_hypotheses_implies_pairing_axiom o (axiom_bundle_derives_period_domain_axiom o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (auxiliary_main_bound_group_double_covering_embedding o)
+theorem kronecker_product_existence_from_hypotheses (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.kronecker_from_hypotheses :=
+  matrix_quadratic_form_bounds.compatible_complex_real_algebra_structure.kronecker_from_hypotheses_main
+theorem kronecker_product_existence_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.kronecker_product_existence :=
+  kronecker_product_existence_from_hypotheses o (analytic_closure_implies_matrix_properties o) (analytic_closure_implies_domain_analytic_action o)
+theorem main_implication_2_from_structure_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_2_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.equiv_preserves_unit_coordinate
+theorem group_action_bounds_from_structure_period_domain_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.group_action_bounds :=
+  main_implication_2_from_structure_period_domain_axioms o (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o)
+theorem main_implication_4_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.arc_relation_implication :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.prod_pow_units
+theorem relation_power_axioms_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.additive_combinatorics_sieve :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.relation_power_axioms_holds
+theorem main_implication_1_from_structure_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_1_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_one_holds_number_theoretic_transfer
+theorem imaginary_part_inequality_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.imaginary_part_inequality_2 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.imaginary_part_inequality
+theorem equiv_ratio_beta_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.equiv_ratio_beta :=
+  main_implication_1_from_structure_period_domain_axioms o (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (imaginary_part_inequality_from_structure o)
+theorem arc_relation_property_holds_for_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.arc_relation_property :=
+  main_implication_4_from_structure o (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (relation_power_axioms_from_structure o) (equiv_ratio_beta_from_structure o) (group_action_bounds_from_structure_period_domain_axioms o)
+theorem combined_theorem_implication_holds_for_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.combined_theorem_implication :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.combined_theorem_implication_instance
+theorem main_implication_3_holds_for_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_3_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_equiv_property_implication
+theorem analytic_equiv_property_holds_for_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_equiv_property :=
+  main_implication_3_holds_for_structure o (equiv_ratio_beta_from_structure o) (group_action_bounds_from_structure_period_domain_axioms o)
+theorem matrix_nilpotent_two_implies_periodic_holds_for_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.jet_uniqueness_up_to_twist :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.teichm_ller_lift
+theorem analytic_periodic_implication_holds_for_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_periodic_implication :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.affine_transform
+theorem analytic_periodic_equivalence_holds_for_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.klz_full_conditions :=
+  analytic_periodic_implication_holds_for_structure o (equiv_ratio_beta_from_structure o) (group_action_bounds_from_structure_period_domain_axioms o)
+theorem matrix_analytic_periodic_combined_holds_for_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.nilpotent_periodic_statement :=
+  combined_theorem_implication_holds_for_structure o (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (group_action_bounds_from_structure_period_domain_axioms o) (analytic_equiv_property_holds_for_structure o) (matrix_nilpotent_two_implies_periodic_holds_for_structure o) (analytic_periodic_equivalence_holds_for_structure o)
+theorem analytic_continuation_uniqueness_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_continuation_uniqueness_number_theoretic_transfer_3 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_continuation_uniqueness_number_theoretic_transfer_2
+theorem global_section_from_local_analytic_lift (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.global_from_local_section_number_theoretic_transfer_3 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.global_from_local_section_number_theoretic_transfer_2
+theorem local_analytic_section_existence_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.jet_patch_extension :=
+  global_section_from_local_analytic_lift o (analytic_section_extension_from_axioms o)
+theorem path_lifting_implies_joined_transfer_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.combined_induction_conclusion :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.path_lifting_implies_joined_transfer_number_theoretic_transfer_2
+theorem path_lifting_property_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.bounded_at_level :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.path_lifting_property_number_theoretic_transfer_2
+theorem complement_retraction_property_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.complement_retraction_property :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.holds_number_theoretic_transfer_2
+theorem joined_in_transfer_from_structure_period_domain_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.conjugate_symmetry_step :=
+  path_lifting_implies_joined_transfer_from_structure o (path_lifting_property_from_structure o) (complement_retraction_property_from_structure o)
+theorem complex_traversal_chain_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.complex_traversal_chain :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.complex_traversal_chain_holds
+theorem finite_set_linear_traversal_from_structure_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.finite_set_linear_traversal :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.finite_set_linear_traversal_holds
+theorem polynomial_step_bound_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.polynomial_step_bound :=
+  complex_traversal_chain_from_structure o (relation_power_axioms_from_structure o) (finite_set_linear_traversal_from_structure_period_domain_axioms o)
+theorem group_generation_from_axioms_derived (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.group_generation_from_axioms :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.main_result_95
+theorem group_action_submonoid_generation_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.Ab_condition_def :=
+  group_generation_from_axioms_derived o (relation_power_axioms_from_structure o)
+theorem main_implication_chain_from_structure_period_domain_axioms_2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_chain_number_theoretic_transfer_3 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_chain_number_theoretic_transfer_2
+theorem discriminant_bound_property_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.extension_existence_property :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.discriminant_bound_property_holds_number_theoretic_transfer
+theorem zero_set_stability_from_structure_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.lift_decomposition_property :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.holds_number_theoretic_transfer_3
+theorem discriminant_joined_transfer_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.discriminant_joined_transfer :=
+  main_implication_chain_from_structure_period_domain_axioms_2 o (prop_1_nonvanishing_set_connected o) (discriminant_bound_property_from_structure o) (zero_set_stability_from_structure_period_domain_axioms o) (joined_in_transfer_from_structure_period_domain_axioms o)
+theorem nonvanishing_set_preconnected_dense_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.nonvanishing_set_preconnected_dense :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.nonvanishing_set_preconnected_dense_holds
+theorem joining_from_preconditions_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.joining_from_preconditions_number_theoretic_transfer_3 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.joining_from_preconditions_number_theoretic_transfer_2
+theorem analytic_section_joining_period_domain_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_section_joining_number_theoretic_transfer :=
+  joining_from_preconditions_period_domain_axioms o (path_lifting_property_from_structure o) (discriminant_bound_property_from_structure o)
+theorem algebraic_independence_density_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.interpolation_property :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.density_and_independence.lift_equiv
+theorem fiber_structure_implication_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.fiber_structure_implication_number_theoretic_transfer_2 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.uniform_algebraic_conditions_hold
+theorem polynomial_root_separation_bound_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.uniqueness_via_bilinear_form :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.dvr_uniformizer_order.inst_mem_setOf
+theorem multivariate_to_univariate_approximation_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.lift_property_through_extension :=
+  matrix_quadratic_form_bounds.symplectic_congruence_valuation.valuation_ring_approximation_property_holds
+theorem nonvanishing_near_point_period_domain_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.nonvanishing_near_point_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.main_nonvanishing_result
+theorem bounded_finite_fiber_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.bounded_finite_fiber_structure :=
+  fiber_structure_implication_period_domain_axioms o (discriminant_bound_property_from_structure o) (polynomial_root_separation_bound_period_domain_axioms o) (multivariate_to_univariate_approximation_period_domain_axioms o) (nonvanishing_near_point_period_domain_axioms o)
+theorem main_existence_from_structure_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_existence_statement_height_bounds_and_theta_series_approximation_4 :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_existence_under_covering_and_analytic_lift (group_action_analytic_cocycle_from_axioms o) (fiber_nonempty_from_axioms o) (covering_map_on_nonzero_locus_from_axioms o) (analytic_section_extension_from_axioms o) (analytic_continuation_uniqueness_from_structure o) (local_analytic_section_existence_from_structure o) (joined_in_transfer_from_structure_period_domain_axioms o) (polynomial_step_bound_from_structure o) (group_action_submonoid_generation_from_structure o) (discriminant_joined_transfer_from_structure o) (nonvanishing_set_preconnected_dense_from_structure o) (analytic_section_joining_period_domain_axioms o) (equiv_ratio_beta_from_structure o) (group_action_bounds_from_structure_period_domain_axioms o) (arc_relation_property_holds_for_structure o) (algebraic_independence_density_period_domain_axioms o) (bounded_finite_fiber_from_structure o)
+theorem main_theorem_chain_two_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_theorem_chain_two_good_uniformization_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_result_chain_two
+theorem main_implication_chain_three_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.false_case_hypothesis_bundle :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.hypothesis_set_for_false_case
+theorem special_representations_implication_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.special_representations_implication :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.congruence_sequence_property.special_representations_implication_holds
+theorem existence_of_special_representations_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.existence_of_special_representations :=
+  special_representations_implication_from_structure o (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (analytic_closure_implies_domain_analytic_action o) (commutator_in_positive_cone_from_axioms o)
+theorem closure_properties_implication_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_conjecture_chain_4 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.galois_descent_final_combination
+theorem representation_closure_properties_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.number_theoretic_transfer :=
+  closure_properties_implication_from_structure o (analytic_closure_implies_domain_analytic_action o)
+theorem implies_main_implication_chain_2 (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_2_good_uniformization_hypotheses_3 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_two_good_uniformization_hypotheses
+theorem implies_submodule_span_condition (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.submodule_span_condition_good_uniformization_hypotheses :=
+  implies_main_implication_chain_2 o (existence_of_special_representations_from_structure o) (representation_closure_properties_from_structure o) (lie_algebra_local_bound_inductive_dimension_bound o)
+theorem implies_rational_and_real_valuation_conditions (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.rational_and_real_valuation_conditions :=
+  main_implication_chain_three_from_structure o (exists_representations_on_product_from_axioms o) (existence_of_special_representations_from_structure o) (representation_closure_properties_from_structure o) (rational_span_characterization_from_axioms o) (implies_submodule_span_condition o)
+theorem implies_main_implication_chain_4_3 (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_4_good_uniformization_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_four_good_uniformization_hypotheses
+theorem implies_ideal_membership_and_gamma_invariance (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.ideal_membership_and_gamma_invariance :=
+  implies_main_implication_chain_4_3 o (derive_tau_positivity_and_injectivity o) (analytic_closure_implies_domain_analytic_action o) (derive_lie_subalgebra_closure_and_nilpotency_transfer o) (lie_algebra_local_bound_prop8 o) (lie_subalgebra_prime_chain_prop o)
+theorem implies_main_theorem_chain_one (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_theorem_chain_one_good_uniformization_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.compatible_embedding_structure.main_theorem_chain_one_result
+theorem implies_main_implication_matrix_bound (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_matrix_bound :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.conjunction_implies_matrix_entry_growth_bound
+theorem implies_matrix_entry_growth_bound (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.matrix_entry_growth_bound :=
+  implies_main_implication_matrix_bound o (derive_tau_positivity_and_injectivity o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (analytic_image_bound_holds_axiom_bundle_derivations o)
+theorem period_map_main_implication_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.period_map_main_implication :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.compatible_embedding_structure.period_map_main_implication_result
+theorem specialized_hypothesis_bundle_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.period_map_analyticity :=
+  period_map_main_implication_from_structure o (analytic_closure_implies_matrix_properties o) (matrix_inverse_and_det_derivative_from_axioms o)
+theorem divisibility_implies_separation_and_covering_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.trace_inequality_bound_good_uniformization_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.compatible_embedding_structure.divisibility_implies_separation_and_covering_matrix_analyticity_and_symmetric_bounds
+theorem existence_of_special_element_from_structure_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.existence_of_special_element_good_uniformization_hypotheses :=
+  implies_main_theorem_chain_one o (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (group_action_analytic_cocycle_from_axioms o) (implies_matrix_entry_growth_bound o) (specialized_hypothesis_bundle_from_structure o) (divisibility_implies_separation_and_covering_from_structure o)
+theorem decomposition_main_hypotheses_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.decomposition_main_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.decomposition_main_result
+theorem main_implication_chain_1_from_structure_period_domain_axioms_3 (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_1_good_uniformization_hypotheses_3 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_instance_good_uniformization_hypotheses
+theorem decomposition_implication_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.decomposition_implication_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.decomposition_implication_good_uniformization_hypotheses_3
+theorem eigenspace_refinement_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.existence_axiom :=
+  decomposition_implication_from_structure o (existence_of_special_representations_from_structure o) (representation_closure_properties_from_structure o)
+theorem main_implication_chain_from_structured_object (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_holds_good_uniformization_hypotheses
+theorem analytic_constant_implication_from_structured_object (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.analytic_constant_implication :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.analytic_constant_implication_holds
+theorem constant_on_preconnected_set_from_structured_object (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.combined_property_def :=
+  analytic_constant_implication_from_structured_object o (identity_principle_on_solution_set_from_axioms o)
+theorem invariant_projection_existence_from_structured_object (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.separable_element :=
+  main_implication_chain_from_structured_object o (analytic_closure_implies_matrix_properties o) (matrix_inverse_and_det_derivative_from_axioms o) (analytic_closure_implies_domain_analytic_action o) (prop_6_lattice_basis_property o) (lie_algebra_local_bound_inductive_dimension_bound o) (constant_on_preconnected_set_from_structured_object o)
+theorem connected_periodicity_pi_condition_from_structured_object (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.connected_periodicity_implies_pi_condition :=
+  main_implication_chain_1_from_structure_period_domain_axioms_3 o (representation_closure_properties_from_structure o) (eigenspace_refinement_from_structure o) (invariant_projection_existence_from_structured_object o)
+theorem rational_submodule_extension_from_structured_object (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.pair_to_lie_eval :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.auxiliary_integrality_conditions
+theorem coboundary_representative_existence_from_structured_object (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.coboundary_representative_existence :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.symmetric_maps_and_von_mangoldt_structure.coboundary_representative_existence_thm
+theorem main_implication_chain_1_from_structured_object (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_1_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_bad_event_to_coboundary
+theorem coboundary_shift_existence_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.coboundary_shift_existence :=
+  main_implication_chain_1_from_structured_object o (derive_tau_positivity_and_injectivity o) (implies_matrix_entry_growth_bound o)
+theorem main_implication_chain_3_from_structure_period_domain_axioms (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_3_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_three_good_uniformization_hypotheses
+theorem hypotheses_for_constancy_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.hypotheses_for_constancy :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.P.hypotheses_for_constancy_holds
+theorem hypotheses_for_branch_cover_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.hypotheses_for_branch_cover :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.P.finite_level_cover_result
+theorem finite_basis_property_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.finite_basis_property :=
+  hypotheses_for_branch_cover_from_structure o (group_action_analytic_cocycle_from_axioms o) (analytic_section_extension_from_axioms o)
+theorem invariant_function_constancy_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.invariant_function_constancy_good_uniformization_hypotheses :=
+  hypotheses_for_constancy_from_structure o (fiber_nonempty_from_axioms o) (identity_principle_on_solution_set_from_axioms o) (lie_algebra_local_bound_main_conclusion o) (finite_basis_property_from_structure o)
+theorem main_implication_subharmonic_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_subharmonic_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_subharmonic_good_uniformization_hypotheses_3
+theorem sqrt_trace_subharmonic_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.sqrt_trace_subharmonic :=
+  main_implication_subharmonic_from_structure o (analytic_closure_implies_matrix_properties o)
+theorem main_implication_chain_from_structure_period_domain_axioms_3 (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_chain_2_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.second_main_implication_chain_holds
+theorem equivariant_projection_existence_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.equivariant_projection_existence :=
+  main_implication_chain_from_structure_period_domain_axioms_3 o (existence_of_special_representations_from_structure o) (representation_closure_properties_from_structure o) (invariant_projection_existence_from_structured_object o)
+theorem fixed_point_in_stable_submodule_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.fixed_point_in_stable_submodule :=
+  main_implication_chain_3_from_structure_period_domain_axioms o (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (analytic_closure_implies_domain_analytic_action o) (commutator_in_positive_cone_from_axioms o) (invariant_function_constancy_from_structure o) (sqrt_trace_subharmonic_from_structure o) (constant_on_preconnected_set_from_structured_object o) (equivariant_projection_existence_from_structure o)
+theorem trace_orthogonality_hypotheses_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.trace_orthogonality_main_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.trace_orthogonality_main_result
+theorem representation_in_smoothness_section_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.complex_torus_lattice :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.symmetric_maps_and_von_mangoldt_structure.co
+theorem trace_orthogonality_and_rational_lift_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.zero_pos_def :=
+  trace_orthogonality_hypotheses_from_structure o (representation_in_smoothness_section_from_structure o) (connected_periodicity_pi_condition_from_structured_object o) (coboundary_representative_existence_from_structured_object o) (coboundary_shift_existence_from_structure o) (fixed_point_in_stable_submodule_from_structure o)
+theorem difference_span_invariance_hypotheses_from_structure (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.difference_span_invariance_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.difference_span_invariance_main_result
+theorem difference_span_invariance_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.difference_span_invariance :=
+  difference_span_invariance_hypotheses_from_structure o (constant_on_preconnected_set_from_structured_object o) (implies_rational_and_real_valuation_conditions o)
+theorem decomposition_exists_from_structure (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.ax_schining_main :=
+  decomposition_main_hypotheses_from_structure o (connected_periodicity_pi_condition_from_structured_object o) (rational_submodule_extension_from_structured_object o) (coboundary_representative_existence_from_structured_object o) (coboundary_shift_existence_from_structure o) (fixed_point_in_stable_submodule_from_structure o) (trace_orthogonality_and_rational_lift_from_structure o) (difference_span_invariance_from_structure o)
+theorem invariant_decomposition_hypotheses_hold_period_domain_axioms (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.invariant_decomposition_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.invariant_decomposition_hypotheses_hold_good_uniformization_hypotheses
+theorem bilinear_vanishing_hypotheses_hold (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.bilinear_vanishing_main_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.bilinear_vanishing_hypotheses_conclusion
+theorem main_implication_negligible_holds (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.main_implication_negligible :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.analytic_image_bound_implies_negligible_real
+theorem imaginary_growth_implies_negligible_real (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.imaginary_linear_growth_implies_negligible_real :=
+  main_implication_negligible_holds o (analytic_image_bound_holds_axiom_bundle_derivations o)
+theorem stabilizer_bound_hypotheses_hold (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.stabilizer_bound_hypotheses_good_uniformization_hypotheses_2 :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.stabilizer_bound_hypotheses_good_uniformization_hypotheses_3
+theorem stabilizer_quadratic_bound_holds (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.stabilizer_quadratic_bound :=
+  stabilizer_bound_hypotheses_hold o (derive_tau_positivity_and_injectivity o) (implies_rational_and_real_valuation_conditions o) (equivariant_projection_existence_from_structure o)
+theorem bilinear_form_vanishing_holds (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.bilinear_form_vanishing :=
+  bilinear_vanishing_hypotheses_hold o (analytic_closure_implies_matrix_properties o) (derive_tau_positivity_and_injectivity o) (analytic_closure_implies_domain_analytic_action o) (implies_matrix_entry_growth_bound o) (invariant_function_constancy_from_structure o) (imaginary_growth_implies_negligible_real o) (constant_on_preconnected_set_from_structured_object o) (implies_rational_and_real_valuation_conditions o) (stabilizer_quadratic_bound_holds o)
+theorem invariant_decomposition_with_norm_holds (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.matrix_determinant_diophantine_approximation :=
+  invariant_decomposition_hypotheses_hold_period_domain_axioms o (connected_periodicity_pi_condition_from_structured_object o) (implies_rational_and_real_valuation_conditions o) (rational_submodule_extension_from_structured_object o) (coboundary_shift_existence_from_structure o) (bilinear_form_vanishing_holds o)
+theorem commutator_decomposition_hypotheses_property (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.commutator_decomposition_hypotheses :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.symmetric_maps_and_von_mangoldt_structure.commutator_decomposition_hypotheses_hold
+theorem cocycle_vanishing_property (_o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.cocycle_vanishing :=
+  theta_series_lie_algebra.good_uniformization_hypotheses.symmetric_maps_and_von_mangoldt_structure.degree_2
+theorem commutator_decomposition_property (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.hypothesis_pairwise :=
+  commutator_decomposition_hypotheses_property o (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (representation_in_smoothness_section_from_structure o) (cocycle_vanishing_property o)
+theorem existence_of_good_structure_property (o : axiom_bundle) : theta_series_lie_algebra.good_uniformization_hypotheses.existence_of_good_structure :=
+  main_theorem_chain_two_from_structure o (derive_symplectic_action_axiom o) (prop_14_axiom_bundle_derivations o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (group_action_analytic_cocycle_from_axioms o) (prop_16_main_existence_statement o) (lie_subalgebra_prime_chain_prop o) (implies_rational_and_real_valuation_conditions o) (implies_ideal_membership_and_gamma_invariance o) (existence_of_special_element_from_structure_period_domain_axioms o) (decomposition_exists_from_structure o) (invariant_decomposition_with_norm_holds o) (commutator_decomposition_property o)
+theorem lie_algebra_rational_span_property (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.lie_algebra_rational_span_condition :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.lie_algebra_rational_span_from_monoid_structure (existence_of_good_structure_property o)
+theorem main_hypothesis_set_1_property (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_hypothesis_set_1 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.trace_vanishing_condition
+theorem carlson_prop_property (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.carlson_prop :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.complex_analytic_bound
+theorem transfer_carlson_bound_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.transfer_carlson_bound :=
+  main_hypothesis_set_1_property o (equiv_ratio_beta_from_structure o) (group_action_bounds_from_structure_period_domain_axioms o) (arc_relation_property_holds_for_structure o) (carlson_prop_property o)
+theorem torus_properties_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.torus_properties :=
+  (((((((theta_series_lie_algebra.height_bounds_and_theta_series_approximation.G.recursive_finset (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_5_2 o) (prop_6_2 o) (prop_7_2 o) (prop_11_axiom_bundle_derivations o) (axiom_bundle_derives_torus_shift_covering o) (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (prop_h_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (bounded_integer_linear_systems_holds_for_structured_element o) (graded_component_holds_for_structured_element o) (integral_basis_statement_holds_for_structured_element o) (complex_matrix_G_holds_for_structured_element o)).2).2).2).2).2).2).2
+theorem twist_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.twist_bound_statement :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.property_C_monotone (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (derive_sym_action_and_group_cocycle o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o)
+theorem involution_fixed_point_from_axioms (_o : axiom_bundle) : bilinear_form_shift_operator.ackermann_13 :=
+  bilinear_form_shift_operator.f_i_nonzero
+theorem centralizer_commutation_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.unique_fixed_point_nearby :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.centralizer_commutation_under_hypotheses (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (involution_fixed_point_from_axioms o)
+theorem membership_characterization_from_structure_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.membership_characterization_diophantine_bounded_span :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.good_filter (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o)
+theorem bounded_height_and_index_from_structure (_o : axiom_bundle) : bilinear_form_shift_operator.bounded_height_and_index :=
+  bilinear_form_shift_operator.Z.integer_matrix_one
+theorem polynomial_bound_lie_element_from_structure (o : axiom_bundle) : matrix_quadratic_form_bounds.gaussian_sum_period_domain.polynomial_bound_lie_element :=
+  matrix_quadratic_form_bounds.gaussian_sum_period_domain.existence_bound_lie_auxiliary (prop_7_2 o) (bounded_lie_approximation_from_axiom_bundle o) (bounded_height_and_index_from_structure o)
+theorem bounded_communicator_implication_from_structure (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.bounded_communicator_implication_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.G.bounded_communicator_implication_group_action_estimates
+theorem prop_a_positive_definite_trace_identity (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_implication_positive_definite_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.G.main_implication_positive_definite_group_action_estimates
+theorem prop_b_positive_definite_trace_identity (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.positive_definite_trace_identity :=
+  prop_a_positive_definite_trace_identity o (axiom_bundle_derives_period_domain_axiom o) (ring_homomorphism_properties_from_structure_period_domain_axioms o)
+theorem prop_c_bounded_communicator_existence (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.bounded_communicator_existence :=
+  bounded_communicator_implication_from_structure o (axiom_bundle_derives_period_domain_axiom o) (prop_5_2 o) (prop_6_2 o) (prop_7_2 o) (ring_homomorphism_properties_from_structure_period_domain_axioms o) (prop_b_positive_definite_trace_identity o)
+theorem prop_d_main_hypothesis_set_2 (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_hypothesis_set_2 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.dvr_uniformizer_order.main_hypothesis_set_2_holds
+theorem prop_e_annihilator_ratio_property (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.annihilator_ratio_prop :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.dvr_uniformizer_order.operator_selector
+theorem prop_f_smooth_function_bound (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.smooth_function_bound_prop :=
+  prop_d_main_hypothesis_set_2 o (axiom_bundle_derives_period_domain_axiom o) (group_action_bounds_from_structure_period_domain_axioms o) (ring_homomorphism_properties_from_structure_period_domain_axioms o) (prop_e_annihilator_ratio_property o)
+theorem prop_g_main_hypothesis_set_4 (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_hypothesis_set_4 :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.dvr_uniformizer_order.fourth_main_theorem_result
+theorem prop_h_injective_indexing_implication (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.injective_indexing_implication :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.G.group_property_b_holds
+theorem injective_indexing_centralizer_stability_for_object (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.injective_indexing_and_centralizer_stability :=
+  prop_h_injective_indexing_implication o (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (ring_homomorphism_properties_from_structure_period_domain_axioms o)
+theorem vanishing_propagation_for_object (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.vanishing_propagation_prop :=
+  prop_g_main_hypothesis_set_4 o (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (bounded_linear_independence_and_determinant_from_structure o) (ring_homomorphism_properties_from_structure_period_domain_axioms o) (vector_orthogonality_condition_from_structure o) (injective_indexing_centralizer_stability_for_object o)
+theorem orbit_closure_bound_for_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.zero_sum_existence :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.main_result_step_two (derive_sym_action_and_group_cocycle o) (prop_6_2 o) (prop_7_2 o) (prop_13_axiom_bundle_derivations o) (polynomial_bound_lie_element_from_structure o) (prop_c_bounded_communicator_existence o) (prop_f_smooth_function_bound o) (vanishing_propagation_for_object o)
+theorem finite_order_covering_bound_for_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.property_with_bound :=
+  theta_series_lie_algebra.nonsingular_submonoid.conditional_result_bounded_integer_matrix (bounded_integer_linear_systems_holds_for_structured_element o)
+theorem rational_projection_existence_for_object (_o : axiom_bundle) : bilinear_form_shift_operator.A_succ2_E1 :=
+  bilinear_form_shift_operator.single_index
+theorem projection_bound_statement_for_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.projection_bound_statement_diophantine_bounded_span :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.projection_bound_statement_height_bounds_and_theta_series_approximation (axiom_bundle_derives_period_domain_axiom o) (rational_projection_existence_for_object o)
+theorem eigenvalue_invariance_of_set_for_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.main_rank_bound :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.embed_inr_to_complex (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (membership_characterization_from_structure_period_domain_axioms o) (finite_order_covering_bound_for_object o) (projection_bound_statement_for_object o)
+theorem conjugation_bound_statement_for_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.existence_of_bounded_extension :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_result_height_bounds_and_theta_series_approximation_4 (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (root_counting_bound_from_axiom_bundle o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o)
+theorem submodule_bound_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.commutation_axiom :=
+  theta_series_lie_algebra.nonsingular_submonoid.main_composition_result_bounded_integer_matrix (seminorm_axioms_instance o) (symplectic_embedding_axioms_instance o)
+theorem exponential_covering_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.exponential_covering_existence :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.main_conclusion_diophantine_bounded_span (axiom_bundle_derives_torus_shift_covering o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (equiv_ratio_beta_from_structure o) (group_action_bounds_from_structure_period_domain_axioms o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (prop_d_holds o) (graded_component_holds_for_structured_element o) (torus_properties_from_structure o) (twist_bound_from_structure o) (conjugation_bound_statement_for_object o) (submodule_bound_from_object o) (finite_order_covering_bound_for_object o)
+theorem transitive_lie_membership_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.h_apply_property_8 :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.opaque_transitive_lie_membership_conclusion (derive_symplectic_action_axiom o) (symplectic_embedding_axioms_instance o) (prop_b_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (torus_properties_from_structure o)
+theorem main_theorem_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.main_theorem_statement_diophantine_bounded_span :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.growth_bound_def.main_theorem_under_opaque_hypotheses (derive_symplectic_action_axiom o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (group_action_bounds_from_structure_period_domain_axioms o) (arc_relation_property_holds_for_structure o) (transfer_carlson_bound_from_structure o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_c_holds_period_domain_axioms o) (torus_properties_from_structure o) (twist_bound_from_structure o) (centralizer_commutation_from_structure o) (membership_characterization_from_structure_period_domain_axioms o) (orbit_closure_bound_for_object o) (eigenvalue_invariance_of_set_for_object o) (exponential_covering_from_object o) (transitive_lie_membership_from_object o)
+theorem main_decomposition_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_decomposition_proposition :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_theorem_many_hypotheses_height_bounds_and_theta_series_approximation (axiom_bundle_derives_period_domain_axiom o) (derive_symplectic_action_axiom o) (prop_7_2 o) (derive_sym_action_and_group_cocycle o) (analytic_closure_implies_domain_analytic_action o) (group_action_analytic_cocycle_from_axioms o) (pairing_axiom_implies_pairing_structure o) (exists_representations_on_product_from_axioms o) (kronecker_product_existence_from_structure o) (lie_algebra_local_bound_inductive_dimension_bound o) (prop_16_main_existence_statement o) (prop_14_lie_subalgebra_existence_and_scalar_extension o) (group_action_bounds_from_structure_period_domain_axioms o) (arc_relation_property_holds_for_structure o) (matrix_analytic_periodic_combined_holds_for_structure o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (main_existence_from_structure_period_domain_axioms o) (lie_algebra_rational_span_property o) (main_theorem_from_object o)
+theorem main_existence_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_existence_statement_height_bounds_and_theta_series_approximation_5 :=
+  main_conjecture_statement_from_structure o (ring_homomorphism_properties_from_structure_period_domain_axioms o) (vector_orthogonality_condition_from_structure o) (prop_c_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (bounded_coefficient_proposition_from_structure o) (uniform_bound_proposition_from_structure o) (unipotent_element_bound_from_structure o) (main_decomposition_from_object o)
+theorem admissible_valuation_almost_finite_zeros (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.algebra_extension_step :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.algebraic_extension_properties.ext
+theorem minimal_polynomial_coefficient_height_consequence (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.ideal_generation_bounds :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.holds_free_lattice_evaluation.p_gt_three
+theorem partial_derivative_height_factorization_consequence (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.gaussian_sum_period_domain :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.form_preservation_diophantine.two_pow_le_ack_three
+theorem derivative_coprime_height_bound_consequence (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.extension_existence_property :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.holds_free_lattice_evaluation.p_adic_norm_bound
+theorem transcendence_basis_polynomial_construction_consequence (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.definable_set_for_groups :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.solve_linear_system.lt_def_2 (partial_derivative_height_factorization_consequence o) (minimal_polynomial_coefficient_height_consequence o) (derivative_coprime_height_bound_consequence o)
+theorem transcendence_basis_algebraic_closure_consequence (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.quotient_ker_one_minus_sigma_mod_range :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.algebraic_extension_properties.h_nonzero
+theorem embedding_continuity_consequence (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.embedding_continuity :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.solve_linear_system.cocycle_ray_open (transcendence_basis_algebraic_closure_consequence o)
+theorem galois_action_preserves_conditions_consequence (o : axiom_bundle) : matrix_quadratic_form_bounds.gaussian_sum_period_domain.form_preservation_diophantine :=
+  matrix_quadratic_form_bounds.gaussian_sum_period_domain.analytic_zeta_polynomial_dependence_result (derive_symplectic_action_axiom o) (prop_14_axiom_bundle_derivations o)
+theorem algebraic_integer_norm_lower_bound_from_axioms_axiom_bundle_derivations (o : axiom_bundle) : bilinear_form_shift_operator.zmod_two :=
+  bilinear_form_shift_operator.factorial_R_le_F_R (galois_extension_existence_from_axioms o)
+theorem coefficient_linear_bound_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.gaussian_sum_period_domain.dvr_uniformizer_order :=
+  matrix_quadratic_form_bounds.gaussian_sum_period_domain.integer_null_vector_existence_result (root_counting_bound_from_axiom_bundle o) (algebraic_integer_norm_lower_bound_from_axioms_axiom_bundle_derivations o)
+theorem solution_bundle_existence_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_existence_statement_height_bounds_and_theta_series_approximation_3 :=
+  theta_series_lie_algebra.height_bound_and_fiber_analysis.finite_cover_implies_main (derive_symplectic_action_axiom o) (derive_sym_action_and_group_cocycle o) (group_action_analytic_cocycle_from_axioms o) (analytic_closure_implies_domain_analytic_action o) (lie_algebra_local_bound_prop1 o) (lie_algebra_local_bound_prop2 o) (connected_component_subgroup_prop o) (bounded_coeff_degree_bound_from_axioms o) (admissible_valuation_almost_finite_zeros o) (minimal_polynomial_coefficient_height_consequence o) (galois_descent_criterion_axiom_bundle_derivations o) (norm_small_vector_lattice_from_axioms o) (transcendence_basis_polynomial_construction_consequence o) (embedding_continuity_consequence o) (galois_action_preserves_conditions_consequence o) (coefficient_linear_bound_from_axioms o) (algebraic_integer_norm_lower_bound_from_axioms_axiom_bundle_derivations o) (galois_extension_existence_from_axioms o) (symplectic_embedding_axioms_instance o) (orbit_decomposition_axioms_hold o) (prop_a_holds_period_domain_axioms o) (prop_b_holds_period_domain_axioms o) (pair_product_compatibility_axioms_hold o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o) (galois_equivariance_from_structure o) (transcendence_rank_equality_and_separation_from_struct o)
+theorem field_extension_bound_from_object (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.field_extension_bound_statement :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.field_extension_bound_via_transfer (prop_b6_of o) (prop_a6_main_computational_property o) (prop_b7_of o) (prop_f1_implies_eventual_algebraicity o)
+theorem property_holds_for_period_domain_axioms_2 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_approximation_statement_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.valuation_gauss_sum_transcendence.main_theorem_23 (prop_b6_of o)
+theorem property_holds_for_period_domain_axioms_3 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.kernel_evaluation_property :=
+  ((((((theta_series_lie_algebra.compatible_complex_real_algebra_structure.theta_properties_conjunction).2).2).2).2).2).2 (prop_b7_of o) (property_holds_for_period_domain_axioms_2 o) (field_extension_bound_from_object o) (prop_f1_implies_eventual_algebraicity o)
+theorem property_holds_for_period_domain_axioms_4 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.special_element_action_statement :=
+  (((((theta_series_lie_algebra.compatible_complex_real_algebra_structure.theta_properties_conjunction).2).2).2).2).1 (base_implies_main_from_structure o) (relation_algebraic_properties_from_structure o)
+theorem property_holds_for_period_domain_axioms_5 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.exists_uniform_exponent_bound_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.main_result_placeholder_valuation_height_approximation (prop_b6_of o) (prop_a6_main_computational_property o)
+theorem property_holds_for_period_domain_axioms_6 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.existence_of_special_galois_object :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.form_preservation_diophantine.main_result_90 (identity_principle_on_solution_set_from_axioms o) (group_action_analytic_cocycle_from_axioms o) (admissible_valuation_almost_finite_zeros o) (analytic_zariski_dense_extension_from_axioms o) (vanishing_ideal_properties_from_axioms o) (pair_product_compatibility_axioms_hold o) (theta_transformation_product_from_structure o) (property_holds_for_period_domain_axioms_4 o) (property_holds_for_period_domain_axioms_5 o)
+theorem analytic_growth_rate_existence_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.analytic_growth_rate_existence :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.I.analytic_growth_rate_exists
+theorem property_holds_for_period_domain_axioms_7 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.index_and_valuation_conditions :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.form_preservation_diophantine.composite_prop_bundle_main_asymptotic_result (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o) (analytic_growth_rate_existence_from_axioms o)
+theorem property_holds_for_period_domain_axioms_8 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.valuation_equivalence_under_group_action_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.form_preservation_diophantine.valuation_equivalence_under_group_action_valuation_equivalence_asymptotics (group_action_analytic_cocycle_from_axioms o) (span_of_characteristic_functions_holds_for_structured_element o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o) (analytic_growth_rate_existence_from_axioms o) (property_holds_for_period_domain_axioms_4 o) (prop_b6_of o) (property_holds_for_period_domain_axioms_2 o) (property_holds_for_period_domain_axioms_5 o)
+theorem valuation_embedding_counting_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.valuation_embedding_counting :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.solve_linear_system.uniform_ratio_holds
+theorem valuation_growth_ordering_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.valuation_growth_ordering :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.I.valuation_growth_ordering_holds
+theorem cardinality_bound_surjective_hom_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.cardinality_bound_surjective :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.torus_integral
+theorem cardinality_bound_normal_subgroup_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.cardinality_bound_via_normal_subgroup :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.I.weight_nnratio (cardinality_bound_surjective_hom_from_axioms o)
+theorem cardinality_bound_union_of_parts_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.cardinality_bound_union_of_parts_number_theoretic_transfer :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.I.cardinality_bound_union_of_parts_analytic_combinatorics
+theorem property_holds_for_period_domain_axioms_9 (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_existence_with_finite_set_bound :=
+  main_implication_chain_1_from_structure_period_domain_axioms_2 o (main_existence_from_object o) (solution_bundle_existence_from_object o) (field_extension_bound_from_object o) (property_holds_for_period_domain_axioms_3 o) (property_holds_for_period_domain_axioms_6 o) (property_holds_for_period_domain_axioms_7 o) (property_holds_for_period_domain_axioms_8 o) (property_holds_for_period_domain_axioms_4 o) (valuation_embedding_counting_from_axioms o) (analytic_growth_rate_existence_from_axioms o) (valuation_growth_ordering_from_axioms o) (cardinality_bound_normal_subgroup_from_axioms o) (cardinality_bound_union_of_parts_from_axioms o)
+theorem prime_ideal_avoidance_with_integral_multiple_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.base_case_congruence_lift :=
+  matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds.prime_ideal_avoidance_with_integral_multiple_assertion
+theorem valuation_transfer_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.valuation_transfer_property_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.valuation_gauss_sum_transcendence.system_action_property (prop_b6_of o) (property_holds_for_period_domain_axioms_4 o) (field_extension_bound_from_object o) (prime_ideal_avoidance_with_integral_multiple_from_axioms o)
+theorem valuation_subring_existence_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.valuation_bound_under_galois :=
+  matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.main_result_integral_closure (prime_ideal_avoidance_with_integral_multiple_from_axioms o)
+theorem algebraicity_and_valuation_bound_from_axioms (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.main_axiom_system :=
+  ((((((matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.all).2).2).2).2).2).1 (minimal_polynomial_coefficient_height_consequence o) (bounded_coeff_degree_bound_from_axioms o)
+theorem schmidt_subspace_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.schmidt_subspace_bound_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.K.auxiliary_result_from_field_and_height_data (prop_f1_implies_eventual_algebraicity o) (bounded_linear_independence_extension_holds o)
+theorem prime_nondivisor_existence_from_axioms (_o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.prime_nondivisor_existence :=
+  matrix_quadratic_form_bounds.number_theoretic_transfer.height_bound_thue_siegel.p_prime_in_ring
+theorem main_theorem_from_structure_period_domain_axioms (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_theorem_statement_height_bounds_and_theta_series_approximation :=
+  prop_b12_of o (nonvanishing_or_specialization_dichotomy_from_axioms o) (nonvanishing_polynomial_valuation_bound_from_axioms o) (independent_elements_vanishing_from_axioms o) (norm_small_vector_lattice_from_axioms o) (property_holds_for_period_domain_axioms_9 o) (field_extension_bound_from_object o) (valuation_transfer_from_structure o) (valuation_subring_existence_from_axioms o) (algebraicity_and_valuation_bound_from_axioms o) (schmidt_subspace_bound_from_structure o) (height_properties_axiom_from_structure o) (prime_nondivisor_existence_from_axioms o)
+theorem algebraic_specialization_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.algebraic_specialization_statement :=
+  theta_series_lie_algebra.valuation_gauss_sum_transcendence.main_result_assembly_trace_identities_and_valuation_bounds (prop_b6_of o) (prop_b7_of o) (property_holds_for_period_domain_axioms_4 o) (prop_b8_of o)
+theorem existence_of_theta_decomposition_holds_axiom_bundle_derivations (o : axiom_bundle) : matrix_quadratic_form_bounds.number_theoretic_transfer.rational_point_approximation_bound :=
+  matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence.galois_image_membership (prop_f1_implies_eventual_algebraicity o)
+theorem pairwise_divisibility_no_nonunit_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.apply_h_to_D_from_S2 :=
+  prop_b11_of o (prop_b2_of o) (main_theorem_from_structure_period_domain_axioms o) (algebraic_specialization_from_structure o) (prop_b7_of o) (prop_b8_of o) (existence_of_theta_decomposition_holds_axiom_bundle_derivations o) (height_properties_axiom_from_structure o) (base_implies_main_from_structure o) (pair_product_compatibility_axioms_hold o)
+theorem pairwise_divisibility_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.pairwise_with_divisibility :=
+  prop_b5_of o (prop_b2_of o) (height_properties_axiom_from_structure o) (prop_b10_of o) (theta_transformation_product_from_structure o) (base_implies_main_from_structure o) (orbit_decomposition_axioms_hold o) (prop_b_holds_period_domain_axioms o) (prop_d_holds o) (pair_product_compatibility_axioms_hold o) (bounded_integer_linear_systems_holds_for_structured_element o) (pairwise_divisibility_no_nonunit_from_structure o)
+theorem main_implication_chain_four_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_implication_chain_4_height_bounds_and_theta_series_approximation :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.form_preservation_diophantine.composite_bundle_implies_main_implication_chain_4 (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (base_implies_main_from_structure o)
+theorem main_density_or_bound_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.main_density_or_bound :=
+  main_implication_chain_four_from_structure o (main_theorem_from_structure_period_domain_axioms o) (prop_b9_of o) (height_properties_axiom_from_structure o) (theta_transformation_product_from_structure o) (orbit_decomposition_axioms_hold o)
+theorem trivial_pairwise_comparison_from_structure (o : axiom_bundle) : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.trivial_condition_all_g :=
+  conjecture_variant_b_from_structure o (prop_b2_of o) (height_properties_axiom_from_structure o) (galois_equivariance_from_structure o) (base_data_existence_from_structure o) (prop_b3_of o) (prop_b4_of o) (pairwise_divisibility_from_structure o) (main_density_or_bound_from_structure o)
+theorem main_conjecture_from_structure (o : axiom_bundle) : conjecture_subgroup_implication.main_conjecture_counting_statement :=
+  theta_series_lie_algebra.height_bounds_and_theta_series_approximation.stabilizer_is_valid (composite_prop_bundle_1_holds o) (span_of_characteristic_functions_holds_for_structured_element o) (composite_bundle_4_from_struct o) (group_like_element_cardinality_bound o) (vanishing_on_subvariety_from_structure o) (height_properties_axiom_from_structure o) (main_height_axiom_from_structure o) (height_upper_bound_from_structure o) (trivial_pairwise_comparison_from_structure o) (prop_b1_of o)
+theorem common_orthogonal_from_structure_period_domain_axioms (o : axiom_bundle) : conjecture_subgroup_implication.combined_hypotheses_zeta_frobenius_hypotheses_2 :=
+  conjecture_subgroup_implication.main_theorem_27 (prop_i_holds_period_domain_axioms o) (group_like_element_main_transfer o) (interpolation_property_for_order_element o) (implication_from_morphism_pair_to_congruent_subgroup o) (conditional_main_theorem_from_four_properties o) (main_conjecture_from_structure o)
+
+theorem main_theorem_statement_alias : theta_series_lie_algebra.main_congruent_subgroup_property ∧ theta_series_lie_algebra.main_theorem_statement_theta_series_lie_algebra := common_orthogonal_from_structure_period_domain_axioms ⟨⟩
+
+end period_domain_axioms

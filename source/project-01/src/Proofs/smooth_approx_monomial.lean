@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.carleson_approximation_monomial
+import Proofs.base_b_representation
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.H
+
+theorem smooth_approximation_existence_holds_schwarz_lemma_height_resultants : abc_analytic_foundation.H.minimal_prime_bounds :=
+  abc_analytic_foundation.H.omega_injectivity_implies_bivariate_height_bound abc_analytic_foundation.H.omega_injectivity_instance
+
+end abc_analytic_foundation.H

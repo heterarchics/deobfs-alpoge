@@ -1,0 +1,25 @@
+import Proofs.witt_filtration_implication
+import Proofs.coeffs_in_subgroup
+import Proofs.witt_vector_filtration_7
+import Proofs.witt_vector_coeff_truncation
+import Proofs.witt_vector_bounded_coefficients
+import Proofs.witt_ideal_weight
+import Proofs.witt_vector_valuation
+import Proofs.growth_submodule_polynomials
+import Proofs.valuation_filtration_reindex
+import Proofs.witt_vector_filtration_19
+import Proofs.witt_vector_truncation_3
+import Proofs.p_adic_sum_bound
+import Proofs.witt_vector_vanishing
+
+namespace bounded_height_framework_2.witt_vector_valuation_filtration
+
+theorem theorem_final_result : main_theorem_chain_four := fun span sub _ inverse =>
+  five_hypotheses_implication_chain_witt_vector_valuation_filtration_3 (main_theorem_witt_vector_valuation_filtration_3_4 span inverse) (main_module_assembly_witt_vector_valuation_filtration_3 span sub)
+    (main_result_assembly_witt_vector_valuation_filtration_3 witt_vector_module_main_implication witt_vector_ring_instance main_implication_2_instance
+      main_implication_three_result span sub)
+    (main_result_combined_witt_vector_valuation_filtration_3_3 span (main_result_71 span sub) (witt_vector_divisibility_main_witt_vector_valuation_filtration_3_2 span sub)
+      (main_result_part_three_holds span sub))
+    witt_vector_vanishing_under_unit_condition
+
+end bounded_height_framework_2.witt_vector_valuation_filtration

@@ -1,0 +1,10 @@
+import Proofs.diophantine_complexity_bounds_3
+import Proofs.pair_correlation_complexity
+
+namespace bounded_height_framework_2.E.weak_weight_structure
+open bounded_height_framework_2.E
+
+abbrev diagonal_complexity_computability : Prop := pair_correlation_complexity.computability_of_diagonal_complexity
+abbrev combined_function_computability : Prop := computability_of_combined_function
+
+end bounded_height_framework_2.E.weak_weight_structure

@@ -1,0 +1,181 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.ideal_radical_properties
+import Proofs.ideal_homogeneous_components
+import Proofs.field_extension_ideal_axioms
+import Proofs.matrix_substitution_endomorphism
+import Proofs.gl_substitution_transfer
+import Proofs.jacobian_submatrix_determinant
+import Proofs.linear_system_result
+import Proofs.opaque_hypothesis_link
+import Proofs.lattice_prime_ideal_existence
+import Proofs.ideal_membership_zeros
+import Proofs.saturation_implication
+import Proofs.graded_system_determinant
+import Proofs.graded_ideal_saturation
+import Proofs.graded_system_flatness
+import Proofs.graded_ideal_saturation_2
+import Proofs.graded_system_saturation
+import Proofs.graded_ring_saturation
+import Proofs.hilbert_function_linear_forms
+import Proofs.jacobian_determinant_vanishing
+import Proofs.nullstellensatz_effective
+import Proofs.homogeneous_ideal_lifting
+import Proofs.ideal_saturation_implication_7
+import Proofs.saturation_descent
+import Proofs.alg_closed_specialization
+import Proofs.bilinear_form_homogeneous
+import Proofs.implication_chain_five
+import Proofs.mv_poly_fderiv_local
+import Proofs.implies_prop_chain
+import Proofs.ideal_generated_local_division
+import Proofs.homogeneous_scaling_euler
+import Proofs.universal_polynomial_resultant
+import Proofs.polynomial_action_properties
+import Proofs.ideal_saturation_3
+import Proofs.alternating_map_axioms
+import Proofs.degree_matrix_coefficients
+import Proofs.polynomial_matrix_invariance
+import Proofs.ideal_saturation_main
+import Proofs.diophantine_valuation_invariance
+import Proofs.ideal_saturation_implication_2
+import Proofs.matrix_lift_jacobian
+import Proofs.pderiv_coefficient_control
+import Proofs.opaque_chain_implication
+import Proofs.valuation_derivation_finiteness
+import Proofs.opaque_transcendence_implication
+import Proofs.analytic_resultant_continuity
+import Proofs.subharmonic_norm_bound
+import Proofs.ideal_saturation_implication_5
+import Proofs.opaque_implication_chain_2
+import Proofs.opaque_implication_chain_7
+import Proofs.transcendence_implication_chain
+import Proofs.diophantine_ideal_saturation
+import Proofs.valuation_derivations_bound
+import Proofs.field_descent_valuation
+import Proofs.field_invertibility_criterion
+import Proofs.integral_matrix_factorization
+import Proofs.uniform_boundedness
+import Proofs.valuation_diophantine_transfer
+import Proofs.composite_implication_chain
+import Proofs.valuation_axiom_system
+import Proofs.diophantine_good_prime_chain
+import Proofs.flat_localization_prime
+import Proofs.derivation_jacobian_extension
+import Proofs.diophantine_prime_ideal
+import Proofs.proportional_mod_ideal
+import Proofs.valuation_shift_ratio
+import Proofs.valuation_axiom_witness_basis
+import Proofs.valuation_tangent_det_nonzero
+import Proofs.ideals_implies_separated
+import Proofs.integral_span_from_ideal_axioms
+import Proofs.gl_lifting_valuation_ring
+import Proofs.valuation_ring_unit_decomp
+import Proofs.nilpotent_annihilation
+import Proofs.polynomial_diagonal_action
+import Proofs.ideal_saturation
+import Proofs.stability_chain_property
+import Proofs.ideal_saturation_implication_8
+import Proofs.stability_implication
+import Proofs.linear_indep_diophantine
+import Proofs.derivation_height_bounds_2
+import Proofs.ring_hom_map_commute
+import Proofs.valuation_homogeneous_poly
+import Proofs.height_reduction_main
+import Proofs.global_stability_implication
+import Proofs.exponential_growth_height_bound
+import Proofs.ideal_saturation_finiteness
+
+namespace ideal_saturation_main_theorems
+
+theorem diophantine_framework_witness : diophantine_framework where
+  saturation_axioms_2 := saturation_axioms_follow_from_opaque
+  graded_system_axioms_2 := graded_system_axioms_hold
+  field_ext_axioms := field_extension_ideal_axioms_hold
+  gl_action_axioms_2 := gl_action_main_implication
+  gl_action_preserves_val := implication_chain_7
+  implies_derivation_frame := main_result_89
+  cramer := main_result_8
+  construct_jacket_instance := k_namespace_opaque_implication
+  prime_ideal_existence := lattice_implies_prime_ideal_existence
+  radical := hypotheses_imply_ideal_saturation_main_theorems
+  unit_ratio_nonvanishing := five_hypothesis_implication_to_saturation_result
+  ideal_char_result := graded_system_linear_solve_implication
+  factorial_from_nonvanishing := saturation_graded_system_specialization_lifting
+  solutions := graded_system_flatness_lift_implication
+  free := implies_to_ideal_saturation_main_theorems_2
+  uniform_torsion_fixed_property_approximation_spec_factorization := graded_system_axioms_implies_saturation
+  linear_form_implies_saturation := linear_form_saturation_implies_uniform_ideal_saturation_main_theorems_2
+  reg := chain_of_implications_quadratic_bound
+  graded_implies_smooth := opaque_implication_chain_2
+  base_change_property := main_implication_chain_base_change
+  h_base_change_prop := saturation_graded_system_main_theorem
+  h_field_invariance := main_implication_chain_ideal_saturation_main_theorems_4
+  prop_finite_descent := saturation_axioms_implication_chain
+  finite_descent_prop := graded_system_axioms_imply_finite_descent
+  dioph_approx_params := graded_system_lift_implication_chain
+  ideal_char := main_implication_chain_5_2
+  fin2_decompose := refined_local_solution_exists
+  divides := implies_prop_chain
+  local_division := graded_system_local_division_implication
+  homogeneous_euler_vector_field_2 := chain_implies_homogeneous_euler_vector_field
+
+theorem instance_of_structure : main_axiom_structure where
+  poly_action_props := polynomial_action_properties_theorem
+  d_operator_axioms_2 := implies_ideal_saturation_main_theorems_6
+  alt_map_axioms := alternating_map_axioms_holds
+  nullstellensatz_exists := auxiliary_system_exists_instance
+  nonvanishing_det := diophantine_full_implies_decomposition_existence
+  valuation_gl_invariance := diophantine_implies_valuation_gl_invariance
+  fraction_ring_transfer_2 := implies_main_statement_ideal_saturation_main_theorems
+  h_invariance_props := main_theorem_type_signature_ideal_saturation_main_theorems
+  tangent := ideal_image_rank_one_proportionality
+  implies_unimodular_subst := lift_implies_derivation_frame_existence
+  covering_slice := polynomial_action_implies_derivation_control
+  base := opaque_base_theorem
+  consistent_selection_sum := finite_family_valuation_decomposition_implication
+  analytic_extension_4 := implies_opaque
+  extract_coefficient := implies_ideal_saturation_main_theorems_4
+  differentiable_function_lipschitz_bound := subharmonic_bound_implies_norm_bound
+  positive := covering_fiber_decomposition
+  gl_invariance := opaque_implication_chain_4
+  derivation_coeff_bound := opaque_implication_chain_step
+  log_product_decomposition_log_height_infinite_place_bound := main_implication_chain_10
+  valuation_bound_main_statement_holds := valuation_chain_implies_fraction_ring_integral
+  core := main_theorem_assembly_derivation_frame_existence
+  variant_with_algebraic_independence_2 := diophantine_full_statement_type_alias
+  transcendence_degree_valuation_existence_holds := finite_set_valuation_frame_implication_chain
+  eval_poly_ring_hom := valuation_subring_germ_compat
+  finite_prime_ideal_witness := uniform_boundedness_principle_holds
+  holds_commutation_under_algebra_map := implies_main_result_derivation_frame_existence_2
+  int_to_zmod_map := main_composite_theorem_implication_chain
+
+theorem stability_axiom_structure_witness : stability_axiom_structure where
+  valuation_axiom_6 := flat_implies_valuation_axiom_system
+  flat_implies_chain := diophantine_implies_good_prime_chain
+  good_prime_chain := diophantine_hypotheses_imply_good_prime_chain
+  derive := derivation_extension_fraction_ring
+  fromSpecStalk_generic_is_dominant := diophantine_hypotheses_implies_prime_ideal_determination
+  constant := punctured_neighborhood_boundedness
+  ratio := valuation_implication_chain_ideal_saturation_main_theorems
+  witness_basis := valuation_axiom_system_implies_witness_basis
+  valuation_scalar_bound_3 := valuation_scalar_bound_main_theorem
+  sep := product_of_ideals_implies_separated
+  closure := field_extension_ideal_axioms_imply_integral_span
+  stable_form_prop := main_theorem_implication_chain_ideal_saturation_main_theorems
+  unit_gl_preservation := chained_implication_ideal_saturation_main_theorems_3
+  upper_unipotent_element := polynomial_action_implies_nilpotent_annihilation
+  normalized_weyl_element := polynomial_action_implies_diagonal_nilpotent_annihilation
+  multiplicative_jordan_chevalley := implies_ideal_saturation_main_theorems_2
+  stab_u := stability_from_chain
+  span_ideal_saturation := implication_chain_ideal_saturation_main_theorems_6
+  stable_form_bound_2 := stab_implies
+  ideal_saturation := diophantine_ideal_decomposition_result
+  h_gl_entry_bound := main_result_chain
+  quotient_property := witt_vector_implication_chain
+  growth_implies_bound := polynomial_valuation_homogeneous_implication
+  polynomial_bound_implies_main := main_theorem_implication_ideal_saturation_main_theorems_2
+  global := main_implication_chain_global_stability
+  explicit_height_bound_theorem := diophantine_height_bound_chain
+  finite_set_covers_transformed_polynomials := main_finiteness_chain
+
+end ideal_saturation_main_theorems

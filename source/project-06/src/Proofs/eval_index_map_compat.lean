@@ -1,0 +1,11 @@
+import Proofs.filtration_null_space
+
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski.diophantine_approximation_main_4.filtration_height_bounds
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial
+
+theorem evaluation_index_map_compatibility_filtration_height_bounds_2 : evaluation_index_map_compatibility_filtration_height_bounds_3 := by
+  intro p _ K _ S _ _ ι ι' n f z G
+  exact (aeval_rename _ _ G).trans rfl
+
+end bounded_height_framework.algebraic_number_theory_minkowski.diophantine_approximation_main_4.filtration_height_bounds

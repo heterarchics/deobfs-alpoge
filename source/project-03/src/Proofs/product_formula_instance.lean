@@ -1,0 +1,21 @@
+module
+public import Proofs.subspace_theorem_height
+public import Proofs.val_norm_properties
+public import Proofs.place_bound_valuation
+public import Proofs.place_norm_sum
+public import Proofs.log_height_sup_places
+
+@[expose] public section
+
+namespace bounded_height_framework.distance_completeness
+
+theorem product_formula_axioms_instance_valuation_wronskian_derivation_main : is_valuation_ring := by
+  intro F _ _
+  exact ⟨fun w x y => ⟨is_valuation_ring.val_norm_mul w x y, is_valuation_ring.val_norm_inv w x, is_valuation_ring.norm_nonneg_schneider_lakserman_estimate w x,
+      is_valuation_ring.val_norm_eq_zero_iff w x, is_valuation_ring.val_norm_add_le_max w x y⟩,
+    fun w N N' => ⟨is_valuation_ring.bound_ge_one w N, is_valuation_ring.bound_mul_height_and_place_bounds_2 w N N', is_valuation_ring.mean_log_abs_norm_nonneg w,
+      is_valuation_ring.valuation_le_log_bound w N⟩,
+    fun _ hx => ⟨is_valuation_ring.norm_ne_one_finite hx, is_valuation_ring.sum_log_norm_zero hx⟩, is_valuation_ring.sum_log_bound_all_places,
+    fun _ _ _ hx => is_valuation_ring.log_height_as_sum_sup_places hx⟩
+
+end bounded_height_framework.distance_completeness

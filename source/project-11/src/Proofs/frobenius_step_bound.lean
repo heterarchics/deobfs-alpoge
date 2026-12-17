@@ -1,0 +1,25 @@
+import Proofs.witt_vector_approximation_3
+import Proofs.hensel_tower_growth
+import Proofs.hensel_lift_cancel
+import Proofs.padic_norm_log_estimate
+import Proofs.hensel_lift_witness_transfer
+import Proofs.tower_exponential_height
+import Proofs.bounded_growth_embeddings
+import Proofs.root_of_unity_coefficient_bound
+import Proofs.minpoly_conjugate_roots
+import Proofs.integral_closure_root_lift
+
+namespace multivariate_polynomial_homogeneous.witt_vector_height_assembly.hensel_lift_transcendence
+open witt_vector_height_assembly.step_finite_decomposition
+
+theorem model_implies_property (model : degree_bound_transfer_hensel_lift_transcendence) : one_structure :=
+  ⟨matrix_column_reordering_with_nonzero_leading_entries, coefficient_expansion_of_next_lead_hensel_lift_main_2_3, implication_chain_to_main_height_bound, main_3, model, witness_transfer_proof⟩
+
+theorem step_down_composition_yields_large_bound : number_field_height_closure.step_down_property number_field_height_closure.step_down_property.large_bound_expr :=
+    fun _ _ _ _ _ _ S hd hX hdb hrel =>
+  number_field_height_closure.step_down_property.extend_solution_bound number_field_height_closure.polynomial_height_closure_props_instance number_field_height_closure.integral_element_height_axioms_algebraic_height_bounds_5_3
+      number_field_height_closure.algebraic_closure_surjectivity_main number_field_height_closure.root_height_bound_main number_field_height_closure.root_existence_lift_main
+    (number_field_height_closure.trivial_instance number_field_height_closure.integral_element_height_axioms_algebraic_height_bounds_5_3 (number_field_height_closure.height_bound_from_surjectivity_number_field_height_closure
+        number_field_height_closure.algebraic_closure_surjectivity_main)) (fun _ => le_rfl) S hd hX hdb hrel
+
+end multivariate_polynomial_homogeneous.witt_vector_height_assembly.hensel_lift_transcendence

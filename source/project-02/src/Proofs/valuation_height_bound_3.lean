@@ -1,0 +1,113 @@
+module
+public import Proofs.derivation_transcendence_basis_6
+public import Proofs.multiplicative_height_bounds
+public import Proofs.valuation_ring_hom_properties_3
+
+@[expose] public section
+
+noncomputable section
+namespace valuation_height_bounds_3.derivation_height_main.valuation_height_bounds_4
+open NumberField Height MvPolynomial diophantine_approximation_height_bounds bounded_height_framework.V AdmissibleAbsValues
+
+theorem val_inverse {K F : Type} [Field K] [Field F] (z : pointed_stalk_hom K F) {y : K} (hy : y ∈ z.A) (hi : y⁻¹ ∈ z.A)
+    (h0 : y ≠ 0) : z.val y ≠ 0 ∧ z.val y⁻¹ = (z.val y)⁻¹ := by
+  have h := z.valuation_val_mul hy hi
+  rw [mul_inv_cancel₀ h0, z.ring_hom_preserves_one_discriminant_height_main] at h
+  exact ⟨left_ne_zero_of_mul_eq_one h.symm, eq_inv_of_mul_eq_one_right h.symm⟩
+
+theorem val_rat {K F : Type} [Field K] [CharZero K] [Field F] [CharZero F] (z : pointed_stalk_hom K F) (a : ℚ)
+    (ha : (a : K) ∈ z.A) : z.val (a : K) = a := by
+  have h1 : (a.den : K) * (a : K) = (a.num : K) := by exact_mod_cast Rat.den_mul_eq_num a
+  have h2 := z.valuation_val_mul (natCast_mem z.A a.den) ha
+  rw [h1, z.val_int, z.val_nat] at h2
+  have hd : (a.den : F) ≠ 0 := Nat.cast_ne_zero.2 a.den_nz
+  rw [show (a : F) = a.num / a.den from Rat.cast_def a, h2, mul_div_cancel_left₀ _ hd]
+
+theorem valuation_ring_hom_commutes_with_aeval {K F σ : Type} [Field K] [CharZero K] [Field F] [CharZero F] (z : pointed_stalk_hom K F)
+    (hq : ∀ a : ℚ, (a : K) ∈ z.A) (x : σ → K) (hx : ∀ i, x i ∈ z.A) (Q : MvPolynomial σ ℚ) :
+    aeval x Q ∈ z.A ∧ z.val (aeval x Q) = aeval (fun i => z.val (x i)) Q := by
+  induction Q using MvPolynomial.induction_on with
+  | C a =>
+    rw [aeval_C, aeval_C, eq_ratCast (algebraMap ℚ K) a, eq_ratCast (algebraMap ℚ F) a]
+    exact ⟨hq a, val_rat z a (hq a)⟩
+  | add p p' hp hp' =>
+    rw [map_add, map_add]
+    exact ⟨add_mem hp.1 hp'.1, by rw [z.val_add_height_bound_valuation_framework hp.1 hp'.1, hp.2, hp'.2]⟩
+  | mul_X p i hp =>
+    rw [map_mul, map_mul, aeval_X, aeval_X]
+    exact ⟨mul_mem hp.1 (hx i), by rw [z.valuation_val_mul hp.1 (hx i), hp.2]⟩
+
+theorem algebraic_independent_implies_algebraic_valuation_height_bounds_6 (P : Pair) {ρ : Fin P.n → P.K} (hρ : AlgebraicIndependent ℚ ρ)
+    (y : P.K) : IsAlgebraic (Algebra.adjoin ℚ (Set.range ρ)) y := by
+  by_contra h
+  have h' : AlgebraicIndependent ℚ (fun o : Option (Fin P.n) => o.elim y ρ) :=
+    AlgebraicIndependent.option_iff.2 ⟨hρ, h⟩
+  exact homogeneous_aeval_and_localization.derivations_bound_algebraic_independence P.shift_deriv _
+    (h'.comp (finSuccEquiv P.n) (finSuccEquiv P.n).injective)
+
+theorem derivation_monic_polynomial_exists {K : Type} [Field K] [CharZero K] {n : ℕ} (ρ : Fin n → K) {y : K}
+    (hy : IsAlgebraic (Algebra.adjoin ℚ (Set.range ρ)) y) :
+    ∃ (L : ℕ) (Q : Fin (L + 1) → MvPolynomial (Fin n) ℚ), aeval ρ (Q (Fin.last L)) ≠ 0 ∧
+      ∑ l, aeval ρ (Q l) * y ^ (l : ℕ) = 0 := by
+  obtain ⟨p, hp0, hp⟩ := hy
+  have hQ : ∀ l, ∃ Q : MvPolynomial (Fin n) ℚ, aeval ρ Q = (p.coeff l : K) := fun l => by
+    have h : (p.coeff l : K) ∈ (aeval (R := ℚ) ρ).range := by
+      rw [← Algebra.adjoin_range_eq_range_aeval]
+      exact (p.coeff l).2
+    exact (AlgHom.mem_range _).1 h
+  choose Q hQ using hQ
+  refine ⟨p.natDegree, fun l => Q l, ?_, ?_⟩
+  · rw [hQ, Fin.val_last, Polynomial.coeff_natDegree]
+    exact fun h => Polynomial.leadingCoeff_ne_zero.2 hp0 (Subtype.ext h)
+  · simp only [hQ]
+    rw [Polynomial.aeval_eq_sum_range] at hp
+    rw [Fin.sum_univ_eq_sum_range (fun l => (p.coeff l : K) * y ^ l)]
+    simpa [Algebra.smul_def] using hp
+
+theorem log_height_bound_via_algebraic_independence (P : Pair) {ρ : Fin P.n → P.K} (hρ : AlgebraicIndependent ℚ ρ)
+    (F : Type) [Field F] [NumberField F] :
+    ∃ (G : Finset P.K) (E C : ℝ), 0 ≤ E ∧ ∀ z : pointed_stalk_hom P.K F, (∀ g ∈ G, g ∈ z.A) →
+      (∀ a : ℚ, (a : P.K) ∈ z.A) → (∀ i, ρ i ∈ z.A) →
+        logHeight (fun b => z.val (P.x b)) ≤
+          E * logHeight (Fin.cons 1 (fun i => z.val (ρ i)) : Fin (P.n + 1) → F) + C := by
+  classical
+  have hrel := fun b => derivation_monic_polynomial_exists ρ (algebraic_independent_implies_algebraic_valuation_height_bounds_6 P hρ (P.x b))
+  choose L Q hlead hsum using hrel
+  have h_approx_bound_16 := fun b => homogeneous_aeval_and_localization.multivar_poly_eval_logHeight_bound (K := F) (Q b)
+  choose e C hC using h_approx_bound_16
+  refine ⟨Finset.univ.image (fun b => P.x b) ∪
+      Finset.univ.image (fun b => (aeval ρ (Q b (Fin.last (L b))))⁻¹), ∑ b, (e b : ℝ),
+    ∑ b, (Multiset.card (archAbsVal (K := F)) * Real.log (L b + 1) + C b),
+    Finset.sum_nonneg fun b _ => Nat.cast_nonneg _, fun z hG hq norm_lt_rho => ?_⟩
+  set w : Fin P.n → F := fun i => z.val (ρ i)
+  have hx : ∀ b, P.x b ∈ z.A := fun b => hG _ (by simp)
+  have h_q_exists_8 := fun b l => valuation_ring_hom_commutes_with_aeval z hq ρ norm_lt_rho (Q b l)
+  have bounded_integral_power_and_root : ∀ b, logHeight₁ (z.val (P.x b)) ≤
+      Multiset.card (archAbsVal (K := F)) * Real.log (L b + 1) +
+        (e b * logHeight (Fin.cons 1 w : Fin (P.n + 1) → F) + C b) := fun b => by
+    have hinv := hG (aeval ρ (Q b (Fin.last (L b))))⁻¹ (by simp)
+    have hlv : aeval w (Q b (Fin.last (L b))) ≠ 0 := by
+      rw [← (h_q_exists_8 b _).2]
+      exact (val_inverse z (h_q_exists_8 b _).1 hinv (hlead b)).1
+    have hrel : ∑ l, aeval w (Q b l) * z.val (P.x b) ^ (l : ℕ) = 0 := by
+      have h := congrArg z.val (hsum b)
+      have hs := valuation_height_bounds_3.derivations_and_power_series_independence.algebraic_independence_bounding.main_bad_set_prop_height_bound_main_4.val_sum_on_A z Finset.univ (fun l => aeval ρ (Q b l) * P.x b ^ (l : ℕ))
+        fun l => mul_mem (h_q_exists_8 b l).1 (pow_mem (hx b) _)
+      rw [z.valuation_zero_at_zero_valuation_residue_field_approximation, hs.2] at h
+      rw [← h]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [z.valuation_val_mul (h_q_exists_8 b l).1 (pow_mem (hx b) _), z.ring_hom_preserves_pow_discriminant_height_main (hx b), (h_q_exists_8 b l).2]
+    have h1 := homogeneous_aeval_and_localization.logHeight_one_root_bound (fun l => aeval w (Q b l)) hlv _ hrel
+    have h2 := hC b w
+    linarith
+  calc logHeight (fun b => z.val (P.x b)) ≤ ∑ b, logHeight₁ (z.val (P.x b)) :=
+        homogeneous_aeval_and_localization.log_height_le_sum_log_height_one_height_bounds_valuations _
+    _ ≤ ∑ b, (Multiset.card (archAbsVal (K := F)) * Real.log (L b + 1) +
+          (e b * logHeight (Fin.cons 1 w : Fin (P.n + 1) → F) + C b)) :=
+        Finset.sum_le_sum fun b _ => bounded_integral_power_and_root b
+    _ = (∑ b, (e b : ℝ)) * logHeight (Fin.cons 1 w : Fin (P.n + 1) → F) +
+          ∑ b, (Multiset.card (archAbsVal (K := F)) * Real.log (L b + 1) + C b) := by
+        rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun b _ => by ring
+
+end valuation_height_bounds_3.derivation_height_main.valuation_height_bounds_4

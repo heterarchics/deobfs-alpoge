@@ -1,0 +1,40 @@
+module
+public import Proofs.alg_indep_transfer
+
+@[expose] public section
+
+namespace bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.algebraic_independence_transfer_2
+open MvPolynomial bounded_height_framework.V bounded_height_framework.V.algebraic_independence_bounding
+
+namespace finite_set_domain_bound_properties
+
+theorem rename_preserved {σ σ' : Type} {f : σ → σ'} (hf : Function.Injective f) {g : ℕ} {H : MvPolynomial σ ℤ}
+    (hH : main_estimates_and_descent g H) : main_estimates_and_descent g (rename f H) := by
+  classical
+  refine ⟨(totalDegree_rename_le f H).trans hH.1, ?_⟩
+  rw [support_rename_of_injective hf, Finset.sum_image fun a _ b _ h => Finsupp.mapDomain_injective hf h]
+  simpa only [coeff_rename_mapDomain f hf] using hH.2
+
+theorem poly_degree_monotone_algebraic_independence_bounding {g g' : ℕ} {σ : Type} {H : MvPolynomial σ ℤ} (h : g ≤ g') (hH : main_estimates_and_descent g H) :
+    main_estimates_and_descent g' H :=
+  ⟨hH.1.trans h, hH.2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩
+
+end finite_set_domain_bound_properties
+
+open finite_set_domain_bound_properties in
+theorem bounded_dependence_monotonicity_main : finite_set_domain_bound_properties := by
+  intro g g' τ τ' K K' _ _ φ e y y' x he hy hg hx
+  obtain ⟨H, h_alg_indep_apply, h_second_component_13, h_remaining_9⟩ := hx
+  refine ⟨rename (Option.map e) H, ?_, poly_degree_monotone_algebraic_independence_bounding hg (rename_preserved (Option.map_injective he) h_second_component_13), ?_⟩
+  · exact fun h => h_alg_indep_apply (rename_injective _ (Option.map_injective he) (h.trans (map_zero _).symm))
+  · have h_sum_elim_eq : ((fun o : Option τ' => o.elim (φ x) y') ∘ Option.map e) = φ ∘ fun o : Option τ => o.elim x y := by
+      funext o
+      cases o with
+      | none => rfl
+      | some t => exact hy t
+    rw [aeval_rename, h_sum_elim_eq]
+    have h := AlgHom.congr_fun (MvPolynomial.comp_aeval (R := ℤ) (fun o : Option τ => o.elim x y) φ.toIntAlgHom) H
+    simp only [AlgHom.comp_apply, h_remaining_9, map_zero] at h
+    exact h.symm
+
+end bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.algebraic_independence_transfer_2

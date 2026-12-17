@@ -1,0 +1,5 @@
+import Proofs.theta_abelian_heights_2
+import Proofs.ackermann_growth_bounds_2
+set_option autoImplicit false
+
+theorem theta_abelian_variety_heights.P.implies_3_2 (growack_function_properties_holds : theta_abelian_variety_heights.growack_function_properties) : theta_abelian_variety_heights.growth_rate_inequalities_theta_abelian_variety_heights := theta_abelian_variety_heights.P.h_ceil_p_ratio.le_of_le_default growack_function_properties_holds.2.1 growack_function_properties_holds.2.2.1 growack_function_properties_holds.2.2.2.2.1

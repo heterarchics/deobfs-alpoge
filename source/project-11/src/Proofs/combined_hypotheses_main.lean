@@ -1,0 +1,15 @@
+import Proofs.truncated_log_sum_bounds
+import Proofs.reduction_eval_triangle
+import Proofs.gaussian_cdf_lipschitz
+
+noncomputable section
+
+namespace multivariate_polynomial_homogeneous.gaussian_prime_sum_bounds
+
+theorem combined_hypotheses_conjunction_implies_main : all_hypotheses_conjunction_gaussian_prime_sum_bounds :=
+  ⟨truncated_sum_bound_main, truncated_sum_subadditivity_main, full_series_bound_conclusion, tree_degree_bound_conclusion,
+    prime_sum_small_tail_equivalence, prime_subset_bound_equivalence, reduction_exceptional_primes_equivalence, main_result_8, reduction_eval_triangle_ineq_main,
+    reduction_eval_exceptional_primes_main, gaussian_cdf_is_lipschitz, gaussian_step_value_equals_cdf, gaussian_step_distance_bound_instance,
+    reduced_gaussian_step_distance_bound_instance⟩
+
+end multivariate_polynomial_homogeneous.gaussian_prime_sum_bounds

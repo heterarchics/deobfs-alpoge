@@ -1,0 +1,19 @@
+module
+public import Proofs.elliptic_curve_discriminant_height
+public import Proofs.elliptic_curve_height_bound_2
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework.elliptic_curve_height_bounds_2
+
+open diophantine_approximation_height_bounds bounded_height_framework.height_conjectures_and_cross_ratio IsDedekindDomain NumberField Real Module Height
+
+def conjunction_of_six_height_bounds : Prop :=
+  height_bound_conjecture_elliptic_curve_height_bounds_4 → weighted_homogeneous_descent_elliptic_curve_height_bounds_4 → elliptic_curve_field_existence → discriminant_height_bound_elliptic_curve_height_bounds_4 → elliptic_curve_height_bound_elliptic_curve_height_bounds_4 → logarithmic_height_upper_bound_elliptic_curve_height_bounds_4 →
+    elliptic_discriminant_bound
+
+def elliptic_discriminant_implies_x_coordinate_bound : Prop := elliptic_discriminant_bound → elliptic_x_coordinate_bound
+
+end bounded_height_framework.elliptic_curve_height_bounds_2

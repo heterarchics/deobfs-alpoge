@@ -1,0 +1,11 @@
+import Mathlib
+import Proofs.hecke_character_lseries
+import Proofs.hecke_artin_reciprocity
+import Proofs.hecke_functional_eq
+
+namespace invariant_function_structure
+
+theorem artin_from_hecke_proposition : Artin_from_Hecke :=
+  artin_l_frobenius.hecke_implies_artin_reciprocity hecke_functional_equation_main_result
+
+end invariant_function_structure

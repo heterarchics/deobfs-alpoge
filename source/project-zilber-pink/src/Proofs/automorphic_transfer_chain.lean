@@ -1,0 +1,7 @@
+import Proofs.symplectic_gamma_intertwining
+import Proofs.complex_lift_transform_identities
+
+set_option autoImplicit false
+namespace automorphic_transfer_framework.analytic_matrix_symplectic
+theorem opaque_triple_implication (a : main_hypotheses_bundle_automorphic_transfer_framework_3) : theta_functoriality → hodge_locus_property → real_periodicity_property := structure_morphism_data.surjectivity_implies_main_result a.G.f.complexification_tensor_lift a.l.seminorm_axioms_2 a.l.symplectic_embedding_axioms_2 a.l.orbit_decomposition_axioms_2 a.l.complex_conjugation_axioms_2 fun _ _ => S.square_neg_one_in_torus
+end automorphic_transfer_framework.analytic_matrix_symplectic

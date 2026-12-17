@@ -1,0 +1,31 @@
+name = "projectzilberpink"
+defaultTargets = ["Main", "Statements", "Proofs", "Auxiliary"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Main"
+srcDir = "src"
+globs = ["Main"]
+
+
+[[lean_lib]]
+name = "Statements"
+srcDir = "src"
+globs = ["Statements.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Proofs"
+srcDir = "src"
+globs = ["Proofs.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Auxiliary"
+srcDir = "src"
+globs = ["Auxiliary.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }

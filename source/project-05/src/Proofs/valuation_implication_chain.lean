@@ -1,0 +1,15 @@
+module
+public import Proofs.elliptic_curve_height
+public import Proofs.squarefree_value_density_5
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+open diophantine_approximation_height_bounds squarefree_value_density
+
+def implication_chain_one_valuation_height_bounds_5 : Prop := squarefree_value_upper_bound_statement → canonical_height_lower_bound_log_max_valuation_height_bounds_5_3 → unique_prime_divisor_beyond_bound
+
+def implication_chain_two_valuation_height_bounds_5 : Prop := denominator_is_perfect_square → squarefree_value_upper_bound_statement → height_log_denominator_bound
+
+end valuation_height_bounds_4

@@ -1,0 +1,9 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.derivation_lift_norm
+
+set_option autoImplicit false
+namespace ideal_saturation_main_theorems
+
+theorem main_implication_chain_10 : derivation_frame_existence.local_extension_map → analytic_family_derivative_compatibility → norm_bound_on_ball → derivation_localization_bound := field_extension_approximation.bound
+
+end ideal_saturation_main_theorems

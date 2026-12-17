@@ -1,0 +1,24 @@
+module
+
+public import Proofs.character_decomposition
+public import Proofs.trace_conjugate_identities
+public import Proofs.character_orthogonality_2
+public import Proofs.induced_character_sum
+public import Proofs.induced_character_orthogonality
+public import Proofs.character_average_invariant
+public import Proofs.spectral_character_bound
+public import Proofs.equivariant_averaging_trace
+
+@[expose] public section
+
+namespace spectral_character_approximation
+
+open scoped Classical
+
+open Module
+
+
+theorem holds_spectral_character_approximation_2 : eight_conditions_conjunction :=
+  ⟨character_decomposition_holds, restatement_of_prior_result, column_orthogonality_relation, induced_character_power_sum_holds, induced_character_orthogonality_holds, character_average_equals_invariant_dimension, instance_spectral_character_approximation, induction_preserves_invariant_subspace_dimensions⟩
+
+end spectral_character_approximation

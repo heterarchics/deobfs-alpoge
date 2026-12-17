@@ -1,0 +1,28 @@
+module
+public import Proofs.torsion_height_bounds
+public import Proofs.zeta_eisenstein_identities
+public import Proofs.weierstrass_p_differential
+public import Proofs.weierstrass_norm_bounds
+public import Proofs.weierstrass_p_derivatives_3
+
+@[expose] public section
+
+namespace valuation_height_bounds_3
+
+theorem lattice_norm_lower_bound_by_height_valuation_height_bounds_5_3 : lattice_norm_lower_bound_by_height_valuation_height_bounds_5_2 :=
+  convolution_implies_lattice_norm_bound_valuation_height_bounds_5_3 convolution_identity_eisenstein_series
+
+theorem p_torsion_product_number_field_valuation_height_bounds_5_2 : p_torsion_product_number_field_valuation_height_bounds_5_3 :=
+  have hu := existence_of_period_pair_valuation_height_bounds_5_3
+  have hf := weierstrass_p_main_result
+  have hg := uniformization_from_finiteness_valuation_height_bounds_5_2 hf
+  have hn := lattice_discriminant_from_finiteness_unconditional hf
+  have hb := main_theorem_implication_d hu
+    (main_theorem_implication_c_placeholder hg hn lattice_quotient_by_torsion_point_unconditional) main_result_instance_valuation_height_bounds_5
+    lattice_norm_lower_bound_by_height_valuation_height_bounds_5_3
+  have hc := main_theorem_implication_f_instance hb
+    (trivial_main_theorem_implication hu hg hn main_namespace_instance_3)
+  torsion_descent_via_structure weierstrass_point_map_commutes_valuation_height_bounds_5_3
+    (algebraicity_implies_torsion_descent_result finite_galois_stable_set_is_algebraic_result) torsion_structure_theorem hc
+
+end valuation_height_bounds_3

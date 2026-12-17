@@ -1,0 +1,26 @@
+module
+public import Proofs.eval2_localization_map
+public import Proofs.polynomial_weight_reindex
+public import Proofs.beta_polynomial_construction
+public import Proofs.config_finiteness
+public import Proofs.pos_log_height_bound
+public import Proofs.finite_place_valuation_5
+public import Proofs.residue_characteristic_finite_place
+public import Proofs.finite_place_height
+public import Proofs.local_height_estimate
+public import Proofs.log_height_nat_bound
+public import Proofs.height_bound_assembly_2
+public import Proofs.height_bound_assembly_3
+public import Proofs.height_log_values
+public import Proofs.gate_condition_prop
+
+@[expose] public section
+
+namespace bounded_height_framework_2.V.height_bound_assembly
+
+theorem prime_family_implication (prime_opaque_property_holds : ∀ (p : ℕ) [Fact p.Prime], bounded_height_framework_2.height_bound_implications.subalgebra_extension_existence.main_wit_existence_statement p (entropy_decomposition_determinant.probabilistic_independence_bounds.alg_closure p))
+    (family : graded_valuation_witt_vectors.combined_decomposition_perturbation_property) : combined_implication_3 :=
+  main_assembly_theorem_height_bound_assembly prime_opaque_property_holds family existence_of_specializing_family_height_bound_assembly_3 witt_vector_congruence_transfer_main existence_of_unified_family_height_bound_assembly_3 finiteness_of_valid_configurations_instance height_bound_by_places_height_bound_assembly_3 main_result_80
+    finite_place_under local_height_estimate_exists height_of_integer_bound_height_bound_assembly_3 main_module_instance_assembly combined_implication_1_height_bound_assembly main_result_placeholder_height_bound_assembly formula_condition_prop_holds gate_condition_prop_holds
+
+end bounded_height_framework_2.V.height_bound_assembly

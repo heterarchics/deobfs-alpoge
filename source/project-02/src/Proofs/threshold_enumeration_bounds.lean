@@ -1,0 +1,245 @@
+import Proofs.bounded_set_implication_chain
+import Proofs.q_power_monotonicity_2
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.E.scale_params
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space bounded_height_framework.E.homogeneous_eval_membership_relation bounded_height_framework.E.global_zeta_properties
+open bounded_height_framework.G (partition_block is_norm_on_R2)
+
+namespace dependency_structure
+
+variable {A : adelic_structure} {d : entropy_structure A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
+  {K : valuation_system_axioms d n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
+
+theorem tau_length_upper_bound {l : ι} (hτ : τ l ≤ 1) : threshold_count K τ l ≤ K.Q ^ 13 + 1 := by
+  have h1 : (τ l : ℝ) * (K.Q : ℝ) ^ 13 ≤ ((K.Q ^ 13 : ℕ) : ℝ) := by
+    push_cast
+    exact mul_le_of_le_one_left (by positivity) (by exact_mod_cast hτ)
+  exact Nat.succ_le_succ (Nat.ceil_le.2 h1)
+
+theorem tau_length_two_sided_bound {l : ι} (hτ : τ l ≤ 1) :
+    1 ≤ threshold_count K τ l ∧ threshold_count K τ l ≤ K.Q ^ 13 + 1 ∧ τ l * (K.Q : ℝ) ^ 13 + 1 ≤ threshold_count K τ l ∧
+      threshold_count K τ l ≤ τ l * (K.Q : ℝ) ^ 13 + 2 := by
+  have hx : 0 ≤ (τ l : ℝ) * (K.Q : ℝ) ^ 13 := by positivity
+  refine ⟨Nat.succ_pos _, tau_length_upper_bound hτ, ?_, ?_⟩
+  · show (τ l : ℝ) * (K.Q : ℝ) ^ 13 + 1 ≤ ((⌈(τ l : ℝ) * (K.Q : ℝ) ^ 13⌉₊ + 1 : ℕ) : ℝ)
+    push_cast
+    linarith [Nat.le_ceil ((τ l : ℝ) * (K.Q : ℝ) ^ 13)]
+  · show ((⌈(τ l : ℝ) * (K.Q : ℝ) ^ 13⌉₊ + 1 : ℕ) : ℝ) ≤ (τ l : ℝ) * (K.Q : ℝ) ^ 13 + 2
+    push_cast
+    linarith [Nat.ceil_lt_add_one hx]
+
+theorem tau_length_is_succ (l : ι) : ∃ c, threshold_count K τ l = c + 1 := ⟨_, rfl⟩
+
+theorem succ_case (β : partition_block dep) {i : ℕ} (hi : i ≤ K.Q ^ 13) :
+    index_split_def K dep β (i + 1) = .inl (β, ⟨i, Nat.lt_succ_of_le hi⟩) := by
+  show Sum.inl (β, Fin.ofNat _ i) = _
+  congr
+  exact Fin.ext (by simp [Nat.mod_eq_of_lt (Nat.lt_succ_of_le hi)])
+
+theorem index_pair_injective_threshold_count_coefficient_bounds {β β' : partition_block dep} : ∀ {i i' : ℕ}, i ≤ K.Q ^ 13 + 1 → i' ≤ K.Q ^ 13 + 1 →
+    index_split_def K dep β i = index_split_def K dep β' i' → β = β' ∧ i = i'
+  | 0, 0, _, _, h => by
+    simp only [index_split_def, Sum.inr.injEq, Prod.mk.injEq] at h
+    exact ⟨h.1, rfl⟩
+  | 0, _ + 1, _, _, h => by simp [index_split_def] at h
+  | _ + 1, 0, _, _, h => by simp [index_split_def] at h
+  | i + 1, i' + 1, hi, hi', h => by
+    rw [succ_case β (Nat.le_of_succ_le_succ hi), succ_case β' (Nat.le_of_succ_le_succ hi')] at h
+    simp only [Sum.inl.injEq, Prod.mk.injEq, Fin.mk.injEq] at h
+    exact ⟨h.1, by rw [h.2]⟩
+
+theorem ne_inr (β β' : partition_block dep) : ∀ i, index_split_def K dep β i ≠ .inr (β', true)
+  | 0 => by simp [index_split_def]
+  | _ + 1 => by simp [index_split_def]
+
+theorem valuation_of_enumeration (β : partition_block dep) : ∀ i, i ≤ K.Q ^ 13 + 1 → weight_function_sieve_bilinear_intersection_axioms K dep (index_split_def K dep β i) = K.bound_value + i * K.L
+  | 0, _ => by simp [index_split_def, weight_function_sieve_bilinear_intersection_axioms]
+  | i + 1, hi => by
+    rw [succ_case β (Nat.le_of_succ_le_succ hi)]
+    rfl
+
+theorem enumeration_matches (hτ : ∀ l, τ l ≤ 1) (β : partition_block dep) :
+    ∀ (i : ℕ) (j : Fin n), i ≤ threshold_count K τ (G.partition_block.fst_2 β) → coefficient_with_base K dep τ (index_split_def K dep β i, j) = indicator_nonneg_real (G.partition_block.snd_2 β) i j
+  | 0, _, _ => rfl
+  | i + 1, j, hi => by
+    rw [succ_case β (Nat.le_of_succ_le_succ (hi.trans (tau_length_upper_bound (hτ _))))]
+    exact if_pos hi
+
+theorem coefficient_at_top_index (hτ : ∀ l, τ l ≤ 1) (β : partition_block dep) (j : Fin n) :
+    coefficient_zero_on_inr K dep τ (lift_to_extended_index K dep τ (β, false), j) = indicator_nonneg_real (G.partition_block.snd_2 β) (threshold_count K τ (G.partition_block.fst_2 β)) j := by
+  obtain ⟨c, hc⟩ := tau_length_is_succ (K := K) (τ := τ) (G.partition_block.fst_2 β)
+  have mat_vec_eq_delta : c ≤ K.Q ^ 13 := by
+    have := tau_length_upper_bound (K := K) (hτ (G.partition_block.fst_2 β))
+    rw [hc] at this
+    exact Nat.le_of_succ_le_succ this
+  show coefficient_zero_on_inr K dep τ (index_split_def K dep β (threshold_count K τ (G.partition_block.fst_2 β)), j) = _
+  rw [hc, succ_case β mat_vec_eq_delta]
+  exact if_pos hc.ge
+
+theorem cast_to_fin {o : ℕ} (ho : o < n) (i : ℕ) : (indicator_nonneg_real (n := n) o i : Fin n → ℝ≥0) = staircase_indicator ⟨o, ho⟩ i := by
+  funext j
+  unfold indicator_nonneg_real staircase_indicator
+  by_cases h1 : (j : ℕ) = o <;> by_cases h2 : (j : ℕ) < o <;> simp [h1, h2, Fin.ext_iff, Fin.lt_def]
+
+theorem consecutive_relation (hS : hyperbolic_graph_data K dep τ) (β : partition_block dep) (i : ℕ) :
+    interleave_condition (indicator_nonneg_real (n := n) (G.partition_block.snd_2 β) (i + 1)) (indicator_nonneg_real (G.partition_block.snd_2 β) i) := by
+  have ho : G.partition_block.snd_2 β < n := lt_of_lt_of_le β.2 (hS.dep_pos_and_le_n (G.partition_block.fst_2 β)).2
+  rw [cast_to_fin ho, cast_to_fin ho]
+  exact staircase_interleave_condition _ i
+
+theorem injective_threshold_count_coefficient_bounds (hτ : ∀ l, τ l ≤ 1) : Function.Injective (lift_to_extended_index K dep τ) := by
+  rintro ⟨β, _ | _⟩ ⟨β', _ | _⟩ h
+  · change index_split_def K dep β (threshold_count K τ (G.partition_block.fst_2 β)) = index_split_def K dep β' (threshold_count K τ (G.partition_block.fst_2 β')) at h
+    rw [(index_pair_injective_threshold_count_coefficient_bounds (tau_length_upper_bound (hτ _)) (tau_length_upper_bound (hτ _)) h).1]
+  · exact absurd h (ne_inr (K := K) β β' (threshold_count K τ (G.partition_block.fst_2 β)))
+  · exact absurd h.symm (ne_inr (K := K) β' β (threshold_count K τ (G.partition_block.fst_2 β')))
+  · change (Sum.inr (β, true) : extended_index_type_sieve_bilinear_intersection_axioms K dep) = .inr (β', true) at h
+    simp only [Sum.inr.injEq, Prod.mk.injEq] at h
+    rw [h.1]
+
+theorem weight_function_support (ω : ι → ℝ≥0) :
+    (∀ α j, coefficient_extended_true K dep τ ω (lift_to_extended_index K dep τ α, j) = coefficient_true_branch K dep τ ω (α, j)) ∧
+      ∀ x, x.1 ∉ Set.range (lift_to_extended_index K dep τ) → coefficient_extended_true K dep τ ω x = 0 := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨β, _ | _⟩ j
+    · obtain ⟨c, hc⟩ := tau_length_is_succ (K := K) (τ := τ) (G.partition_block.fst_2 β)
+      show coefficient_extended_true K dep τ ω (index_split_def K dep β (threshold_count K τ (G.partition_block.fst_2 β)), j) = coefficient_true_branch K dep τ ω ((β, false), j)
+      rw [hc]
+      rfl
+    · rfl
+  · rintro ⟨x | ⟨β, _ | _⟩, j⟩ hx
+    · rfl
+    · rfl
+    · exact (hx (Set.mem_range_self (f := lift_to_extended_index K dep τ) (β, true))).elim
+
+theorem card_sets_bounded_by_two_Q_pow_fourteen (hN : K.arithmetic_intersection_structure) (hS : hyperbolic_graph_data K dep τ) :
+    Fintype.card (extended_index_type_sieve_bilinear_intersection_axioms K dep) ≤ 2 * K.Q ^ 14 ∧ Fintype.card (index_pair_type_sieve_bilinear_intersection_axioms K dep) ≤ 2 * K.Q ^ 14 ∧
+      Fintype.card (is_norm_on_R2 dep) ≤ 2 * K.Q ^ 14 := by
+  have hc := hS.card
+  have hP : 100 ≤ K.Q ^ 13 := by simpa using hN.hundred_q_pow_i_le_q_pow_j_nat (i := 0) (j := 13) (by norm_num)
+  have key : Fintype.card (partition_block dep) * (K.Q ^ 13 + 3) ≤ 2 * K.Q ^ 14 :=
+    calc Fintype.card (partition_block dep) * (K.Q ^ 13 + 3) ≤ K.Q * (K.Q ^ 13 + 3) := Nat.mul_le_mul_right _ hc
+      _ ≤ K.Q * (2 * K.Q ^ 13) := Nat.mul_le_mul_left _ (by omega)
+      _ = 2 * K.Q ^ 14 := by ring
+  have h1 : Fintype.card (partition_block dep) * (K.Q ^ 13 + 1) ≤ Fintype.card (partition_block dep) * (K.Q ^ 13 + 3) :=
+    Nat.mul_le_mul_left _ (by omega)
+  have h2 : Fintype.card (partition_block dep) * 2 ≤ Fintype.card (partition_block dep) * (K.Q ^ 13 + 3) :=
+    Nat.mul_le_mul_left _ (by omega)
+  have e : Fintype.card (partition_block dep) * (K.Q ^ 13 + 1) + Fintype.card (partition_block dep) * 2 =
+      Fintype.card (partition_block dep) * (K.Q ^ 13 + 3) := by ring
+  simp only [extended_index_type_sieve_bilinear_intersection_axioms, index_pair_type_sieve_bilinear_intersection_axioms, is_norm_on_R2, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
+  exact ⟨e ▸ key, h1.trans key, h2.trans key⟩
+
+theorem coefficient_pointwise_bound (o i : ℕ) (j : Fin n) : (indicator_nonneg_real o i j : ℝ) ≤ (if (j : ℕ) = o then (i : ℝ) else 0) + 1 := by
+  unfold indicator_nonneg_real
+  split_ifs <;> simp
+
+theorem coefficient_sum_bound_by_i_plus_n (o i : ℕ) : ∑ j : Fin n, (indicator_nonneg_real o i j : ℝ) ≤ i + n := by
+  have hr : ∑ j : Fin n, (if (j : ℕ) = o then (i : ℝ) else 0) =
+      ∑ k ∈ Finset.range n, (if k = o then (i : ℝ) else 0) :=
+    Fin.sum_univ_eq_sum_range (fun k => if k = o then (i : ℝ) else 0) n
+  calc ∑ j : Fin n, (indicator_nonneg_real o i j : ℝ) ≤ ∑ j : Fin n, ((if (j : ℕ) = o then (i : ℝ) else 0) + 1) :=
+        Finset.sum_le_sum fun j _ => coefficient_pointwise_bound o i j
+    _ = (if o ∈ Finset.range n then (i : ℝ) else 0) + n := by
+        rw [Finset.sum_add_distrib, hr, Finset.sum_ite_eq']
+        simp
+    _ ≤ i + n := by split_ifs <;> simp
+
+theorem coefficient_sum_bound_three_Q_pow_thirteen (hN : K.arithmetic_intersection_structure) {o i : ℕ} (hi : i ≤ K.Q ^ 13 + 1) :
+    ∑ j : Fin n, (indicator_nonneg_real o i j : ℝ) ≤ 3 * (K.Q : ℝ) ^ 13 := by
+  have h1 := coefficient_sum_bound_by_i_plus_n (n := n) o i
+  have h2 : (i : ℝ) ≤ (K.Q : ℝ) ^ 13 + 1 := by exact_mod_cast hi
+  have h3 := hN.n_le_q
+  have h4 : (K.Q : ℝ) ≤ (K.Q : ℝ) ^ 13 := by simpa using hN.q_pow_monotone (i := 1) (j := 13) (by norm_num)
+  have h5 := hN.q_pow_ge_one 13
+  linarith
+
+theorem double_sum_bound_by_card_times_M {σ : Type} [Fintype σ] (f : σ × Fin n → ℝ≥0) (M : ℝ)
+    (h : ∀ y, ∑ j, (f (y, j) : ℝ) ≤ M) : ∑ x, (f x : ℝ) ≤ Fintype.card σ * M := by
+  rw [Fintype.sum_prod_type]
+  calc ∑ y, ∑ j, (f (y, j) : ℝ) ≤ ∑ _y : σ, M := Finset.sum_le_sum fun y _ => h y
+    _ = Fintype.card σ * M := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+
+theorem sum_coefficients_bound (hN : K.arithmetic_intersection_structure) (y : index_pair_type_sieve_bilinear_intersection_axioms K dep) : ∑ j, (coefficient_inl K dep τ (y, j) : ℝ) ≤ 3 * (K.Q : ℝ) ^ 13 := by
+  by_cases hc : (y.2 : ℕ) + 1 ≤ threshold_count K τ (G.partition_block.fst_2 y.1)
+  · simp only [coefficient_inl, if_pos hc]
+    exact coefficient_sum_bound_three_Q_pow_thirteen hN (Nat.succ_le_of_lt y.2.2)
+  · simp only [coefficient_inl, if_neg hc, NNReal.coe_zero, Finset.sum_const_zero]
+    positivity
+
+theorem sum_coefficients_bound_extended (hN : K.arithmetic_intersection_structure) : ∀ x : extended_index_type_sieve_bilinear_intersection_axioms K dep, ∑ j, (coefficient_with_base K dep τ (x, j) : ℝ) ≤ 3 * (K.Q : ℝ) ^ 13
+  | .inl y => sum_coefficients_bound hN y
+  | .inr (β, false) => coefficient_sum_bound_three_Q_pow_thirteen hN (Nat.zero_le _)
+  | .inr (_, true) => by
+    show ∑ _j : Fin n, ((0 : ℝ≥0) : ℝ) ≤ _
+    simp only [NNReal.coe_zero, Finset.sum_const_zero]
+    positivity
+
+theorem sum_bound_for_elements_threshold_count_coefficient_bounds_4 (hN : K.arithmetic_intersection_structure) (hτ : ∀ l, τ l ≤ 1) (ω : ι → ℝ≥0) :
+    ∀ x : is_norm_on_R2 dep, ∑ j, (coefficient_true_branch K dep τ ω (x, j) : ℝ) ≤ 3 * (K.Q : ℝ) ^ 13
+  | (β, true) => by
+    by_cases hc : ω (G.partition_block.fst_2 β) = τ (G.partition_block.fst_2 β)
+    · simp only [coefficient_true_branch, if_pos hc]
+      exact coefficient_sum_bound_three_Q_pow_thirteen hN (tau_length_upper_bound (hτ _))
+    · simp only [coefficient_true_branch, if_neg hc, NNReal.coe_zero, Finset.sum_const_zero]
+      positivity
+  | (_, false) => by
+    show ∑ _j : Fin n, ((0 : ℝ≥0) : ℝ) ≤ _
+    simp only [NNReal.coe_zero, Finset.sum_const_zero]
+    positivity
+
+theorem product_bound_c_times_three_Q_pow_thirteen (hN : K.arithmetic_intersection_structure) {c : ℕ} (hc : c ≤ 2 * K.Q ^ 14) : (c : ℝ) * (3 * (K.Q : ℝ) ^ 13) ≤ (K.Q : ℝ) ^ 28 :=
+  have hc' : (c : ℝ) ≤ 2 * (K.Q : ℝ) ^ 14 := by exact_mod_cast hc
+  calc (c : ℝ) * (3 * (K.Q : ℝ) ^ 13) ≤ 2 * (K.Q : ℝ) ^ 14 * (3 * (K.Q : ℝ) ^ 13) :=
+        mul_le_mul_of_nonneg_right hc' (by positivity)
+    _ = 6 * (K.Q : ℝ) ^ 27 := by ring
+    _ ≤ K.Q * (K.Q : ℝ) ^ 27 := mul_le_mul_of_nonneg_right (by linarith [hN.q_at_least_100]) (by positivity)
+    _ = (K.Q : ℝ) ^ 28 := by ring
+
+theorem construct_instance_from_conditions (hN : K.arithmetic_intersection_structure) (hS : hyperbolic_graph_data K dep τ) : dependency_structure K dep τ where
+  ideal_span_implies_ker_membership _ := tau_length_two_sided_bound (hS.tau _)
+  successor_map_injective _ _ _ _ hi hi' h := index_pair_injective_threshold_count_coefficient_bounds hi hi' h
+  h_no_split_inr β β' i := ne_inr β β' i
+  h_index_split_inl x := succ_case x.1 (Nat.le_of_lt_succ x.2.2)
+  weight_formula β i hi := valuation_of_enumeration β i hi
+  coeff_weight_eq β i j hi := enumeration_matches hS.tau β i j hi
+  opaque_zero_le β j := coefficient_at_top_index hS.tau β j
+  false_true_indicator_interleave β i := consecutive_relation hS β i
+  fin3_embedding_injective := injective_threshold_count_coefficient_bounds hS.tau
+  coeff_extended_eq_true ω := weight_function_support ω
+  card := by
+    obtain ⟨h1, h2, h3⟩ := card_sets_bounded_by_two_Q_pow_fourteen hN hS
+    have h_pow_le_3 : 2 * K.Q ^ 14 ≤ K.Q ^ 15 := by
+      calc 2 * K.Q ^ 14 ≤ K.Q * K.Q ^ 14 := Nat.mul_le_mul_right _ (by linarith [hN.q_lower_bound])
+        _ = K.Q ^ 15 := by ring
+    exact ⟨h1.trans h_pow_le_3, h2.trans h_pow_le_3, h3.trans h_pow_le_3⟩
+  size x := by
+    have hzs := hN.root_in_subfield
+    have left_kernel_of_one_minus_eps : 0 ≤ K.J / (K.Q : ℝ) ^ 12 := div_nonneg hN.j_positive.le (hN.q_pow_pos 12).le
+    have hW : K.growth_rate_param ≤ K.bound_value := by linarith [hzs.1, hzs.2.2.2.1]
+    match x with
+    | .inl y =>
+      have hy : (y.2 : ℕ) + 1 ≤ K.Q ^ 13 + 1 := Nat.succ_le_of_lt y.2.2
+      refine ⟨hN.sizes.2 _ hy, ?_⟩
+      show K.growth_rate_param ≤ K.bound_value + (((y.2 : ℕ) + 1 : ℕ) : ℝ) * K.L
+      have : 0 ≤ (((y.2 : ℕ) + 1 : ℕ) : ℝ) * K.L := mul_nonneg (Nat.cast_nonneg _) hN.L_pos.le
+      linarith
+    | .inr (_, false) =>
+      exact ⟨(by simpa using hN.sizes.2 0 (Nat.zero_le _) : K.bound_value ∈ K.S.sizes), hW⟩
+    | .inr (_, true) => exact ⟨hN.sizes.1, le_refl _⟩
+  sum := by
+    obtain ⟨hI, hY, mem_adjoin_inverse_eval⟩ := card_sets_bounded_by_two_Q_pow_fourteen hN hS
+    refine ⟨?_, ?_, fun ω => ?_⟩
+    · exact (double_sum_bound_by_card_times_M _ _ (sum_coefficients_bound hN)).trans (product_bound_c_times_three_Q_pow_thirteen hN hY)
+    · exact (double_sum_bound_by_card_times_M _ _ (sum_coefficients_bound_extended hN)).trans (product_bound_c_times_three_Q_pow_thirteen hN hI)
+    · exact (double_sum_bound_by_card_times_M _ _ (sum_bound_for_elements_threshold_count_coefficient_bounds_4 hN hS.tau ω)).trans (product_bound_c_times_three_Q_pow_thirteen hN mem_adjoin_inverse_eval)
+
+end dependency_structure
+
+theorem filtration_step_properties_holds : prop_alias_filtration_step_properties := by
+  intro _ _ _ _ _ _ _ _ _ _ hN hS
+  exact dependency_structure.construct_instance_from_conditions hN hS
+
+end bounded_height_framework.E.scale_params

@@ -23,14 +23,15 @@
 <main id="main"><div class="wrap">
 
 <h1>Files</h1>
-<p class="lead">The Stage 2b group de-obfuscated <strong>declarations, namespaces, statements and meanings</strong>. This page maps the file and module paths to readable names: <strong>100,345</strong> of 100,481 files map to <code>Modules/&lt;readable&gt;.lean</code> (named after the first non-private declaration), while <strong>136</strong> readable paths (<code>Statements/**</code>, <code>Main*.lean</code>) are kept. 494 import-only shim files map to <code>imports_&lt;sha8&gt;.lean</code>.</p>
+<p class="lead">Every one of the 100,481 files has a <strong>final applied path</strong> under the renamed <code>Proofs/</code>, <code>Auxiliary/</code>, <code>Background/</code>, <code>Statements/</code> and root modules, used by the clean deobfuscated source in the repository's <code>source/</code> directory. <strong>100,345</strong> files were renamed and <strong>136</strong> readable paths (<code>Statements/**</code>, <code>Main*.lean</code>) were kept; imports and lakefiles were rewritten with 0 unmapped imports. The earlier Stage 2b reader-path proposal (<code>Modules/&lt;readable&gt;.lean</code>) is retained in the last columns for links into the docstringed reader.</p>
 <div class="controls">
-  <label>Search <input type="search" id="fq" placeholder="old path, proposed name, declaration…" aria-label="Search files"></label>
+  <label>Search <input type="search" id="fq" placeholder="old path, final path, reader path, declaration…" aria-label="Search files"></label>
   <label>Project <select id="fproj"><option value="">All projects</option></select></label>
 </div>
 <div id="fstatus" class="small muted">Loading…</div>
 <div id="fresults" class="mt"></div>
-<p class="small muted mt">Full map: <a href="assets/files/filenames/file_map.jsonl.gz">file_map.jsonl.gz</a> (100,481 rows) · <a href="assets/files/filenames/module_map.jsonl.gz">module_map.jsonl.gz</a> · <a href="assets/files/filenames/stats.json">stats</a>.</p>
+<p class="small muted mt">Full maps: <a href="assets/files/filenames/file_map.jsonl.gz">file_map.jsonl.gz</a> (100,481 rows; reader and final paths) · <a href="assets/files/filenames/module_map.jsonl.gz">module_map.jsonl.gz</a> (final 100,481) · <a href="assets/files/filenames/token_map_final.jsonl.gz">token_map_final.jsonl.gz</a> (1,208,029 entries) · <a href="assets/files/filenames/glossary_full_deobf.jsonl.gz">glossary_full_deobf.jsonl.gz</a> (358,842 rows) · <a href="assets/files/filenames/namespace_map_by_project.jsonl.gz">namespace_map_by_project.jsonl.gz</a> · <a href="assets/files/filenames/stats.json">stats.json</a>.</p>
+<p class="small muted">Clean source tree in the repository: <code>source/&lt;project&gt;/src/&lt;final path&gt;</code>. Crosswalk maps also in <code>deobfuscation/</code>.</p>
 
 </div></main>
 <footer class="site"><div class="row">

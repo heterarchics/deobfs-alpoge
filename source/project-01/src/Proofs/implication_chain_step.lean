@@ -1,0 +1,8 @@
+import Proofs.definable_vanishing_property
+set_option autoImplicit false
+namespace derivation_frame_existence.primcodable_structure
+open arithmetical_definability.construction_data_bounded_families_cusp_forms
+
+theorem implication_chain : full_closure_structure → uniform_bound_properties → rational_function_closure := fun k _ => parametric_vanishing_property.field_extension_rational_function_closure k
+
+end derivation_frame_existence.primcodable_structure

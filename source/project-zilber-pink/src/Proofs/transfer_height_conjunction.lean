@@ -1,0 +1,12 @@
+import Proofs.integral_closure_valuation
+import Proofs.character_approximation_invariance
+import Proofs.discriminant_bound_number_field
+
+set_option autoImplicit false
+
+namespace matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence
+open matrix_quadratic_form_bounds.number_theoretic_transfer
+theorem all : (uniform_growth_bound → odd_prime_quadratic_form_condition) ∧ (F.structural_axioms → rational_point_approximation_bound) ∧ (F.structural_axioms → existence_of_c_n) ∧ prime_field_extension ∧ (F.structural_axioms → height_inequality_with_valuation_constraints) ∧ (linear_recurrence_and_polynomial_bounds.ideal_generation_bounds → linear_recurrence_and_polynomial_bounds.poly_q → main_axiom_system) ∧
+    (linear_recurrence_and_polynomial_bounds.base_case_congruence_lift → valuation_bound_under_galois) ∧ (intermediate_field_generation → cocycle_vanishing → linear_recurrence_and_polynomial_bounds.base_case_congruence_lift → uniform_growth_bound → valuation_transfer_algebraically_closed) ∧ subfield_integral_element :=
+  ⟨fderiv_re_eq_mul_re, galois_image_membership, sc_implies, tower_one_lower_bound, eventual_algebraicity_implies_height_inequality, for_all_F_S, main_result_integral_closure, secondary_main_result_valuation_gauss_sum_transcendence, gcd_in_span_bound⟩
+end matrix_quadratic_form_bounds.valuation_gauss_sum_transcendence

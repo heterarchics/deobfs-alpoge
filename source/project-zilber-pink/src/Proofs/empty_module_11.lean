@@ -1,0 +1,7 @@
+module
+
+public import Proofs.spectral_lift_constructions_2
+
+namespace entropy_decomposition_determinant.structure_equiv_lift
+end entropy_decomposition_determinant.structure_equiv_lift
+open entropy_decomposition_determinant.structure_equiv_lift

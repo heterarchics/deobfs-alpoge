@@ -1,0 +1,13 @@
+import Proofs.herbrand_dimension_formula
+import Proofs.hahn_series_valuation_5
+import Proofs.herbrand_dimension_field
+import Proofs.transcendental_independence_bound
+
+namespace bounded_height_framework.height_bound_conjectures_2.Field.herbrand_dimension_formula_2
+
+theorem seq_elem : valuation_subring_axioms where
+  slope := axioms_step_implies_global_bound
+  dimension_formula_conjecture_2 := main_hypothesis_implies_dimension_formula
+  degree_plus_one_le_val_plus_bound := field_props_implies_prop_g
+
+end bounded_height_framework.height_bound_conjectures_2.Field.herbrand_dimension_formula_2

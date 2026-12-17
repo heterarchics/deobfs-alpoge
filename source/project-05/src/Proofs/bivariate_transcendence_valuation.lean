@@ -1,0 +1,44 @@
+import Proofs.bivariate_eval
+import Proofs.derivation_valuation_implication
+import Proofs.vector_space_properties
+import Proofs.derivation_valuation_propagation
+import Proofs.derivation_valuation_root
+import Proofs.poly_coeff_valuation_bound
+import Proofs.root_valuation_existence
+import Proofs.valuation_integral_power_basis
+import Proofs.prime_factor_component_bound
+import Proofs.kaehler_differential_trace
+import Proofs.integral_over_adjoin_inverse
+import Proofs.transcendental_adjoin_integrality
+import Proofs.dual_basis_integrality
+import Proofs.schwarz_lemma_gap_principle
+
+namespace bounded_height_framework.valid_construction.bivariate_transcendence_valuation
+
+theorem main_transcendence_statement_bivariate_transcendence_valuation_3 : main_transcendence_statement_bivariate_transcendence_valuation_2 :=
+  universal_implication_prop _ (bounded_height_framework.vector_space_valuation_properties.v_space_satisfies_two_properties.2 bounded_height_framework.vector_space_valuation_properties.v_space_satisfies_two_properties.1).2.2
+
+theorem derivation_valuation_preservation_bivariate_transcendence_valuation_3 : derivation_valuation_preservation_bivariate_transcendence_valuation_2 :=
+  main_result_76 (bounded_height_framework.V.main_implication_framework.main_implication_chain_4 bounded_height_framework.V.main_implication_framework.root_valuation_transfer_holds bounded_height_framework.V.main_implication_framework.polynomial_coefficient_valuation_bound_holds
+    bounded_height_framework.V.main_implication_framework.critical_point_valuation_existence_derivation_valuation_extension_3)
+
+theorem transcendental_integral_basis_or_valuation_bivariate_transcendence_valuation_3 : transcendental_integral_basis_or_valuation_bivariate_transcendence_valuation_2 :=
+  multi_hypothesis_implies_transcendental_integral_basis_or_valuation derivation_valuation_preservation_bivariate_transcendence_valuation_3
+    (valuation_height_bounds_4.heights_valuations_kahler.integral_basis_to_valuation_existence valuation_height_bounds_4.heights_valuations_kahler.integral_basis_existence_holds_heights_valuations_kahler
+      valuation_height_bounds_4.heights_valuations_kahler.kaehler_trace_equivalence_holds)
+    valuation_height_bounds_4.heights_valuations_kahler.kaehler_trace_equivalence_holds (valuation_height_bounds_4.heights_valuations_kahler.main_result_heights_valuations_kahler_3 valuation_height_bounds_4.heights_valuations_kahler.kaehler_trace_equivalence_holds)
+
+open bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions in
+def subspace_constant_eq_reference : ℕ → ℕ → ℕ → ℕ :=
+  bound_A_shifted (kappa39_eq_reference kappa41_eq_reference kappa34_eq_reference (kappa33_eq_reference kappa32_eq_reference) (cubic_exp_bound kappa34_eq_reference) two_d_plus_two)
+
+def sum_two_evals (A : ℕ → ℕ → ℕ → ℕ) : ℕ := A 2 1 0 + A 3 1 0
+
+theorem sum_two_evals_unfold (A : ℕ → ℕ → ℕ → ℕ) : sum_two_evals A = A 2 1 0 + A 3 1 0 := rfl
+
+def natural_number_from_triple_eval : ℕ := sum_two_evals subspace_constant_eq_reference
+
+theorem pseudo_rank_sum : sum_zero_integer_bound natural_number_from_triple_eval :=
+  Eq.mpr (congrArg sum_zero_integer_bound (sum_two_evals_unfold subspace_constant_eq_reference)) (main_result_98 subspace_constant_eq_reference bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions.computable_bound_family_applied_to_shifted_bound)
+
+end bounded_height_framework.valid_construction.bivariate_transcendence_valuation

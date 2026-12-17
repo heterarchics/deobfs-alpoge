@@ -1,0 +1,5 @@
+import Proofs.effective_torsion_bounds
+import Proofs.isogeny_prime_bounds
+
+theorem weierstrass_curve_isomorphism_conjecture_holds : weierstrass_curve_isomorphism_conjecture :=
+  bounded_height_framework.prime_sum_bounded_measurable.effective_torsion_bounds.main_implication_effective_torsion_bounds valuation_height_bounds_4.cm_isogeny_class_condition_holds

@@ -1,0 +1,25 @@
+import Proofs.continuous_lub_selection_2
+import Proofs.prime_ideal_embedding
+import Proofs.uniform_measure_box_twist
+import Proofs.sieve_decomposition
+import Proofs.sieve_structured_set_2
+import Proofs.good_bound_existence
+import Proofs.prime_ideal_decomposition
+import Proofs.birational_bundle_instance
+import Proofs.tower_exponent_height_bounds
+import Proofs.polynomial_height_bounds_2
+
+namespace bounded_height_framework.field_jacobian_criterion_main
+open entropy_decomposition_determinant bounded_height_framework.algebraic_number_theory_minkowski
+
+theorem inductive_framework_parametric_implication : prop_inductive_framework_statement_field_jacobian_criterion_main_2 :=
+  fun _ _ hn hb => paired_orthogonality.property_holds_tower_exponent_height_bounds (fun F _ _ T s m J hyp one left_kernel_of_one_minus_eps =>
+  sieve_bilinear_intersection_axioms.main_estimates_and_descent.adelic_structure_main_theorem (frobenius_rank_preservation_exists (G.base_case_theorem_holds.elim opaque_nonempty_from_m))
+      sieve_bilinear_intersection_axioms.main_estimates_and_descent.existence_of_good_bound_result
+    entropy_admissibility.box_twist_condition_at_2000
+    (prime_lift_factorization_implies_embedding unramified_embedding_separation_algebraic_number_theory_minkowski_3 main_result_28) good_basis_exists_instance main_existence_statement_instance
+        (sieve_implies_structured_set_unconditional full_conditions_bundle.implies_sieve_decomposition_statement)
+    sieve_bilinear_intersection_axioms.main_estimates_and_descent.full_closure_structure_instance_construction sieve_bilinear_intersection_axioms.main_estimates_and_descent.seq_elem F T s m J hyp one
+        (by rwa [sieve_bilinear_intersection_axioms.main_estimates_and_descent.complexity_bound_formula_main_estimates_and_descent, add_comm])) hn hb
+
+end bounded_height_framework.field_jacobian_criterion_main

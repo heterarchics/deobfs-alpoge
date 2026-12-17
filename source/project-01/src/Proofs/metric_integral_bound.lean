@@ -1,0 +1,8 @@
+import Proofs.definable_vanishing_property
+set_option autoImplicit false
+namespace derivation_frame_existence.primcodable_structure
+open arithmetical_definability.construction_data_bounded_families_cusp_forms
+
+theorem main_implication_chain_spectral_sl2_analytic_18 : full_closure_structure → uniform_bound_properties → subst_operational_identities → valuation_closure_property → power_series_closure → multivariate_polynomial_closure := fun k _ _ _ f => parametric_vanishing_property.pointwise_has_witness k f
+
+end derivation_frame_existence.primcodable_structure

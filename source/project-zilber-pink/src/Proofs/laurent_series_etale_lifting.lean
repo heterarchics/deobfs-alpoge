@@ -1,0 +1,6 @@
+import Proofs.pade_approx_presentation
+import Proofs.adic_completeness_iso
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.pade_approximation_main.slice_height_bound
+theorem factorization_through_laurent_series_pade_approximation_main : alg_closed_laurent_series_integral_property := fun _ K _ _ _ _ _ _ => laurent_series_separable_iso K
+end almost_complex_lattice_automorphic.pade_approximation_main.slice_height_bound

@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.j_invariant_elliptic_curve
+import Proofs.elliptic_curve_j_invariant
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.G
+
+theorem non_cm_implies_integer_lattice : abc_analytic_foundation.G.non_cm_implies_lattice_integer :=
+  abc_analytic_foundation.G.implies_global abc_analytic_foundation.G.bounded_separating_polynomial_bound
+
+end abc_analytic_foundation.G

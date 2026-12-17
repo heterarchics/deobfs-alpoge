@@ -1,0 +1,24 @@
+import Proofs.weight_function_modular_axioms
+import Proofs.complexify_bilinear_form
+import Proofs.polar_integral_fubini
+import Proofs.analytic_on_open_set
+import Proofs.second_derivative_equivalence
+import Proofs.mollifier_construction
+import Proofs.directional_derivative_smooth
+import Proofs.mollification_l2_convergence
+import Proofs.mollifier_convergence
+
+namespace bounded_height_framework.height_bound_conjectures_2
+open main_multivariable_approximation
+
+theorem pole_instance : verification_structure_A where
+  complex_hessian_quadratic_form_main_multivariable_approximation := second_derivative_axioms_holds
+  green := circle_average_identities_restated
+  complex_analytic_subalgebra_discriminant_fiber_algebra := complex_analytic_domain_main_result
+  equiv_solution_concepts := hypothesis_implies_conclusion_a second_derivative_axioms_holds
+  mollified_function_value := main_theorem_mollification (hypothesis_implies_conclusion_a second_derivative_axioms_holds)
+  basic := bochner_inequality_main_multivariable_approximation_3
+  weak := main_theorem_triple_implication_b second_derivative_axioms_holds bochner_inequality_main_multivariable_approximation_3
+  weyl_element := main_prop_implication_chain_a complex_analytic_domain_main_result (main_theorem_mollification (hypothesis_implies_conclusion_a second_derivative_axioms_holds))
+
+end bounded_height_framework.height_bound_conjectures_2

@@ -1,0 +1,16 @@
+import Proofs.height_bound_nullstellensatz
+import Proofs.group_presentation_elements
+import Proofs.independence_valuation_transfer
+import Proofs.property_transfer_bounds
+import Proofs.multivariate_poly_aeval
+import Proofs.approximation_valuation_bounds_2
+set_option autoImplicit false
+
+namespace parametrization_bound_main_framework.P
+end parametrization_bound_main_framework.P
+namespace effective_nullstellensatz_2.P
+open parametrization_bound_main_framework parametrization_bound_main_framework.P
+variable [height_bound_class]
+theorem main_composite_result_height_bounds (matrix_determinant_bound_corollary : main_theorem_transcendence_bounded_freeness_2) (alg : master_axioms) (reg : auxiliary_adjoin_property) (ker : subgroup_is_special) (ht : number_theoretic_transfer) : matrix_bound_from_data :=
+  chain_to_matrix_bound_holds_height_bounds (main_result_137 matrix_determinant_bound_corollary alg reg) (gen alg reg ker) holds_height_bounds (helper_prop_in_P ht)
+end effective_nullstellensatz_2.P

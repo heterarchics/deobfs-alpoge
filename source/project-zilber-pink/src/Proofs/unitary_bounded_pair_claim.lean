@@ -1,0 +1,7 @@
+import Proofs.vanishing_bound_witnesses
+import Proofs.bounded_approximation_existence
+
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.transfer_structure_congruence.integral_lift_result
+theorem unitary_bounded_pair_main_claim : fast_growing_bounds_algebraic.galois_descent_iterated_bounds.bounded_kernel_degree_bound := fun _ _ b l => fast_growing_bounds_algebraic.gl_scaling_invariance.p_lifts_to_ring (centralizer_span_property b l)
+end almost_complex_lattice_automorphic.transfer_structure_congruence.integral_lift_result

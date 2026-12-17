@@ -1,0 +1,14 @@
+import Proofs.core_tendsto_lemma
+import Proofs.common_root_finite_bound
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace height_chain_conjectures.germ_extension_valuation
+open MvPolynomial reduction_valuation_roth E291425 height_chain_conjectures.approximation_germ_main
+open Filter hiding map map_map map_id map_one map_mul map_add map_zero map_injective map_neg map_inv map_div map_smul
+noncomputable section
+
+theorem implication_to_uniform_property_germ_extension_valuation : implication_to_uniform_property_approximation_germ_main := fun hV rational_point_extension => core_implies_main_result fun _ _ _ hp hm => index_type_constructor hV rational_point_extension hp hm
+
+end
+end height_chain_conjectures.germ_extension_valuation

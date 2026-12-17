@@ -1,0 +1,13 @@
+module
+public import Proofs.weierstrass_height_bound_2
+public import Proofs.diophantine_approx_bounds
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+def height_bound_implication_via_property_c : Prop := diophantine_approximation_and_torsion.height_bound_property_at_eighty → height_bound_for_weierstrass_curves
+
+def reduction_height_bound_implication_via_property_c : Prop := diophantine_approximation_and_torsion.height_bound_property_at_eighty → reduction_height_bound
+
+end valuation_height_bounds_4

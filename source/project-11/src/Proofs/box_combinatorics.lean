@@ -1,0 +1,179 @@
+module
+
+public import Proofs.circuit_complexity_encoding_2
+public import Proofs.poly_circuit_encoding
+import Proofs.pushforward_norm_bounds
+
+@[expose] public section
+
+namespace entropy_decomposition_determinant.circuit_complexity_encoding
+open Finset sorting_network_permutation_bounds Classical
+open cone_color_count (bool_vec)
+open W (F)
+open Comp (depends_on_single_coord fin_function_fin_equiv_combinatorics inv_fun_decode encode_decode_roundtrip_combinatorics encode_lt_two_pow encode_injective_combinatorics encode_eq_sum)
+open Fintype (card)
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+noncomputable section
+
+variable {ι κ κ' : Type} {T : ℕ}
+
+def bounded_seq_space [Val] (dual_pair_separation : Frame) (i c : ℕ) (p : box_parameter) [Fintype ι] (f : (bool_vec T → ι → F) → nnreal_weighted_index)
+    (g : (bool_vec T → κ → F) → nnreal_weighted_index) : Prop :=
+  ∃ (A : Type) (_ : Fintype A) (L : (bool_vec T → ι ⊕ A → F) → nnreal_weighted_index) (r : (ι ⊕ A → F) → κ → F), card A ≤ p.S ∧
+    expressible_by_small_shifted_circuit_single p.s p.α L ∧ (∀ x, norm_from_origin dual_pair_separation.D (L x) ≤ 2 ^ (p.cm * 2 ^ T) ∧ support_in_range 0 (i + p.case_2) (L x)) ∧ (∀ k, depends_on_single_coord (r · k)) ∧
+    ∀ h, rank_approximation_property dual_pair_separation h i p.case_2 c (fun z (_ _ : Unit) => f z) fun z _ _ => ∑ u : bool_vec T → A → F,
+      L (fun g => Sum.elim (z g) (u g)) * g fun h => r (Sum.elim (z h) (u h))
+
+private lemma linear_map_composition_preserves_property {φ : (κ → F) → F} {r : (ι → F) → κ → F} (hφ : depends_on_single_coord φ) (hr : ∀ k, depends_on_single_coord (r · k)) :
+    depends_on_single_coord fun x => φ (r x) := by
+  obtain ⟨k, ψ, e⟩ := hφ
+  simpa only [e] using (hr k).map ψ
+
+private lemma function_space_cardinality_bound {A : Type} [Fintype A] {a : ℕ} (h : card A ≤ a) :
+    card (bool_vec T → A → F) ≤ 2 ^ (a * 2 ^ T) := by
+  have : card (bool_vec T → A → F) = 2 ^ (card A * 2 ^ T) := by
+    simp only [Fintype.card_fun, ZMod.card, Fintype.card_fin, pow_mul]
+  rw [this]
+  exact Nat.pow_le_pow_right two_pos (Nat.mul_le_mul_right _ h)
+
+private lemma sum_weight_bound_circuit_complexity_encoding_2 {A : Type} [Fintype A] {D a m : ℕ} (h : card A ≤ a) {w : (bool_vec T → A → F) → nnreal_weighted_index}
+    (hw : ∀ u, norm_from_origin D (w u) ≤ 2 ^ (m * 2 ^ T)) : ∑ u, norm_from_origin D (w u) ≤ 2 ^ ((a + m) * 2 ^ T) := by
+  rw [add_mul]
+  exact card_weighted_sum_bound (function_space_cardinality_bound h) hw
+
+private lemma power_two_monotone {m m' : ℕ} (h : m ≤ m') : (2 : ℝ) ^ (m * 2 ^ T) ≤ 2 ^ (m' * 2 ^ T) :=
+  pow_le_pow_right₀ one_le_two (Nat.mul_le_mul_right _ h)
+
+private lemma rank_approximation_property.box_sum_combination_lemma {dual_pair_separation : Frame} {h i k c m : ℕ} {Z Z' A : Type} [Fintype Z] [Fintype Z'] [Fintype A]
+    {Φ Φ' : Z → nnreal_weighted_index} (H : rank_approximation_property dual_pair_separation h i k (c + m) (fun z (_ _ : Unit) => Φ z) fun z _ _ => Φ' z) (M : Z' → A → nnreal_weighted_index)
+    (r : Z' → A → Z) (he : ∀ z y, support_in_range 0 i (M z y)) (hn : ∀ z, ∑ y, norm_from_origin dual_pair_separation.D (M z y) ≤ 2 ^ m) :
+    rank_approximation_property dual_pair_separation h i k c (fun z (_ _ : Unit) => ∑ y, M z y * Φ (r z y)) fun z _ _ => ∑ y, M z y * Φ' (r z y) :=
+  (H.derivative_region (T' := Unit) (fun z _ _ => M z) (fun z _ _ => r z) (fun z _ _ => he z) fun z _ _ => hn z).approx_eq_equiv
+    (Equiv.punitProd Unit).symm
+
+private lemma Box.box_monotone_in_parameter [Val] [Fintype ι] {dual_pair_separation : Frame} {h i : ℕ} {p q : box_parameter} {f : (bool_vec T → ι → F) → nnreal_weighted_index}
+    (H : Box dual_pair_separation h i p f) (h0 : p.case_2 = q.case_2) (e : p.Le q) : Box dual_pair_separation h i q f := by
+  obtain ⟨S, _, B, hS, hB, hn, hR⟩ := H
+  obtain ⟨-, e1, e2, eval_rename_sum_inr_eq_aeval_map, bounded_rational_projection_from_linear_map⟩ := e
+  refine ⟨S, _, B, hS.trans bounded_rational_projection_from_linear_map, hB.mono e2 eval_rename_sum_inr_eq_aeval_map fun _ _ => rfl,
+    fun x => ⟨(hn x).1.trans (power_two_monotone e1), h0 ▸ (hn x).2⟩, fun c hc => h0 ▸ hR c ?_⟩
+  have := Nat.mul_le_mul_right (2 ^ T) e1
+  omega
+
+section
+variable [V : Val] [Fintype ι] [Fintype κ] [Fintype κ'] {dual_pair_separation : Frame} {i c c' s α a : ℕ} {p q : box_parameter}
+  {f : (bool_vec T → ι → F) → nnreal_weighted_index} {g : (bool_vec T → κ → F) → nnreal_weighted_index} {k : (bool_vec T → κ' → F) → nnreal_weighted_index}
+lemma bounded_seq_space.mono (H : bounded_seq_space dual_pair_separation i c p f g) (hc : c' ≤ c) (h0 : p.case_2 = q.case_2) (h : p.Le q) : bounded_seq_space dual_pair_separation i c' q f g := by
+  obtain ⟨A, _, L, r, hA, hL, hn, hr, hR⟩ := H
+  obtain ⟨-, e1, e2, eval_rename_sum_inr_eq_aeval_map, bounded_rational_projection_from_linear_map⟩ := h
+  exact ⟨A, _, L, r, hA.trans bounded_rational_projection_from_linear_map, hL.mono e2 eval_rename_sum_inr_eq_aeval_map fun _ _ => rfl,
+    fun x => ⟨(hn x).1.trans (power_two_monotone e1), h0 ▸ (hn x).2⟩, hr, fun h => h0 ▸ (hR h).mono hc⟩
+
+lemma bounded_seq_space.of_fintype_sum (H : factorization_property_circuit_complexity_encoding s α a f g) : bounded_seq_space dual_pair_separation i c ⟨0, 0, s, α, a⟩ f g := by
+  obtain ⟨A, _, L, r, hA, hL, hs, hr, e⟩ := H
+  exact ⟨A, _, L, r, hA, uniformly_expressible_family.lift' (V := Val.valuation_trivial) (fun t => Empty.elim t) hL,
+    fun x => ⟨by simpa using (hs x).bounded_z_le_R, (hs x).case_2⟩, hr,
+    fun h => (rank_approximation_property.Le_refl _).congr (fun z _ _ => e z) fun _ _ _ => rfl⟩
+
+lemma bounded_seq_space.trans (H : bounded_seq_space dual_pair_separation i c p f g) (H' : bounded_seq_space dual_pair_separation (i + p.case_2) (c + (p.S + p.cm) * 2 ^ T) q g k) :
+    bounded_seq_space dual_pair_separation i c (p + q) f k := by
+  obtain ⟨A, _, L, r, hA, hL, hn, hr, hR⟩ := H
+  obtain ⟨A', _, L', r', hA', hL', hn', hr', hR'⟩ := H'
+  let fst (x : ι ⊕ A ⊕ A' → F) (j : ι ⊕ A) : F := x (j.map id .inl)
+  let snd (x : ι ⊕ A ⊕ A' → F) : κ ⊕ A' → F := Sum.elim (r (fst x)) fun j => x (.inr (.inr j))
+  have sum_elim_fst z u v : fst (Sum.elim z (Sum.elim u v)) = Sum.elim z u := by ext (j | j) <;> rfl
+  have snd_sum_elim z u v : snd (Sum.elim z (Sum.elim u v)) = Sum.elim (r (Sum.elim z u)) v := by
+    simp only [snd, sum_elim_fst, Sum.elim_inr]
+  have h_depends_on_coord : ∀ j, depends_on_single_coord (snd · j) := by
+    rintro (j | j)
+    exacts [(hr j).multi_poly_index_map _, .block_to_move _]
+  refine ⟨A ⊕ A', inferInstance, fun x => L (fun g => fst (x g)) * L' fun g => snd (x g), fun x => r' (snd x), ?_,
+    (hL.multi_poly_index_map _).mul (hL'.comp snd h_depends_on_coord), fun x => ⟨?_, ?_⟩, fun j => linear_map_composition_preserves_property (hr' j) h_depends_on_coord, fun h => ?_⟩
+  · rw [Fintype.card_sum]
+    exact Nat.add_le_add hA hA'
+  · exact (height_mul_le_pow (hn _).1 (hn' _).1).trans (le_of_eq (by rw [← add_mul]; rfl))
+  · show support_in_range 0 (i + (p.case_2 + q.case_2)) _
+    rw [← add_assoc]
+    exact ((hn _).2.mono le_rfl (Nat.le_add_right ..)).mul (hn' _).2
+  · have second := (hR' h).box_sum_combination_lemma
+      (fun (z : bool_vec T → ι → F) (u : bool_vec T → A → F) => L fun g => Sum.elim (z g) (u g))
+      (fun z u g => r (Sum.elim (z g) (u g))) (fun z u => (hn _).2) fun z => sum_weight_bound_circuit_complexity_encoding_2 hA fun u => (hn _).1
+    refine ((hR h).trans second).congr (fun _ _ _ => rfl) fun z _ _ => ?_
+    simp only [sum_elim_decomposition_circuit_complexity_encoding, sum_elim_fst, snd_sum_elim, mul_sum, mul_assoc]
+
+lemma bounded_seq_space.both (H : bounded_seq_space dual_pair_separation i c p f g) (hk : ∀ x, is_sign_type_value (k x)) : bounded_seq_space dual_pair_separation i c p (both k f) (both k g) := by
+  obtain ⟨A, _, L, r, hA, hL, hn, hr, hR⟩ := H
+  let own (x : (κ' ⊕ ι) ⊕ A → F) (j : ι ⊕ A) : F := x (j.map .inr id)
+  have sum_elim_own z u : own (Sum.elim z u) = Sum.elim (fun j => z (.inr j)) u := by ext (j | j) <;> rfl
+  refine ⟨A, _, fun x => L fun g => own (x g), fun x => Sum.elim (fun j => x (.inl (.inl j))) (r (own x)), hA,
+    hL.multi_poly_index_map _, fun x => hn _, ?_, fun h => ?_⟩
+  · rintro (j | j)
+    exacts [.block_to_move _, (hr j).multi_poly_index_map _]
+  · have coproduct_filter_object := rank_approximation_property.box_sum_combination_lemma (c := c) (m := 0) (hR h)
+      (fun (z : bool_vec T → κ' ⊕ ι → F) (_ : Unit) => k fun g j => z g (.inl j)) (fun z _ g j => z g (.inr j))
+      (fun z _ => (hk _).case_2) fun z => by simpa using (hk _).bounded_z_le_R
+    refine coproduct_filter_object.congr (fun z _ _ => ?_) fun z _ _ => ?_
+    · simp only [circuit_complexity_encoding.both, Fintype.sum_unique]
+    · simp only [circuit_complexity_encoding.both, Fintype.sum_unique, sum_elim_own, Sum.elim_inl, Sum.elim_inr, mul_sum, mul_left_comm]
+end
+
+lemma card_bound_with_both (𝓛 : complex_structure_circuit_complexity_encoding) (Φ : (bool_vec 𝓛.T → 𝓛.W_x_T_l × 𝓛.index_type_third_coproduct → F) → nnreal_weighted_index) :
+    factorization_property_circuit_complexity_encoding (card 𝓛.W_x_T_l * card 𝓛.subexponential_growth * 2 ^ (𝓛.l + 1)) 0 (card 𝓛.W_x_T_l * card 𝓛.subexponential_growth * 2 ^ (𝓛.l + 1)) (𝓛.stab_sup_pi Φ)
+      (both (product_no_Q_index (J := 𝓛.pair_of_type) (coproduct_type := 𝓛.coproduct_type) (Kv := bool_vec (𝓛.l + 1))) Φ) := by
+  let A := (𝓛.W_x_T_l × 𝓛.subexponential_growth) × bool_vec (𝓛.l + 1)
+  have hA : card A = card 𝓛.W_x_T_l * card 𝓛.subexponential_growth * 2 ^ (𝓛.l + 1) := by
+    simp only [A, Fintype.card_prod, Fintype.card_fun, ZMod.card, Fintype.card_fin]
+  refine ⟨A, inferInstance,
+    fun x => ∏ g, ite_one_zero (∀ a : A, x g (.inl (.inl (.inr (.inl a.1, .inl true)))) = 0 → x g (.inr a) = 0),
+    fun x => Sum.elim
+      (fun p => p.2.elim (fun k => x (.inl (.inl (.inr (p.1, k)))))
+        (𝓛.case_split_fn (fun j => x (.inl j)) (fun a => x (.inr a)) p.1))
+      fun p => p.2.elim (fun k => x (.inl (.inl (.inl (p.1, k))))) fun s => x (.inr ((p.1, s.1), s.2)),
+    hA.le, ?_, fun x => is_sign_type_value.finset_prod_x fun g => is_sign_type_value.ite_one_zero _, ?_, fun x => ?_⟩
+  · let _ := Val.valuation_trivial
+    have v (j : 𝓛.type_c ⊕ A) : depends_on_single_coord fun x : 𝓛.type_c ⊕ A → F => x j := .block_to_move j
+    exact uniformly_expressible_family.implies_loc (degree_monotone_circuit_complexity_encoding (measurable_forall fun a : A => measurable_ternary_op (v (.inl (.inl (.inr (.inl a.1, .inl true))))) (v (.inr a))
+      (v (.inr a)) fun b w _ => b = 0 → w = 0) (by rw [hA, mul_one]))
+  · rintro (⟨s | q | u, k | j⟩ | ⟨w, k | s⟩) <;> exact .block_to_move _
+  · simp only [complex_structure_circuit_complexity_encoding.stab_sup_pi, both, product_no_Q_index, prod_ite_eq_ite_all, A, Prod.forall, Sum.elim_inl, Sum.elim_inr]
+
+def box_decomposition_property [Val] (dual_pair_separation : Frame) (𝓛 : complex_structure_circuit_complexity_encoding) (E : (𝓛.index_type_third_coproduct → F) → nnreal_weighted_index) (h i₁ k₁ c m i₂ r : ℕ) (p : box_parameter) : Prop :=
+  ∃ mid : (bool_vec 𝓛.T → 𝓛.type_c → F) → nnreal_weighted_index,
+    rank_approximation_property dual_pair_separation h i₁ k₁ c (fun z (_ _ : Unit) => 𝓛.stab_sup_pi (product_of_evaluations_circuit_complexity_encoding E) z) (fun z _ _ => mid z) ∧
+    (∀ x, norm_from_origin dual_pair_separation.D (mid x) ≤ 2 ^ (m * 2 ^ 𝓛.T) ∧ support_in_range 0 (i₁ + k₁) (mid x)) ∧
+    ∀ i, i₂ ≤ i → i + p.case_2 ≤ r → Box dual_pair_separation h i p mid
+
+theorem box_decomposition_from_relation [Val] {dual_pair_separation : Frame} {𝓛 : complex_structure_circuit_complexity_encoding} {E : (𝓛.index_type_third_coproduct → F) → nnreal_weighted_index} [Fintype κ] {g : (bool_vec 𝓛.T → κ → F) → nnreal_weighted_index}
+    {h i₁ c i₂ r : ℕ} {p q : box_parameter} (H : bounded_seq_space dual_pair_separation i₁ c p (𝓛.stab_sup_pi (product_of_evaluations_circuit_complexity_encoding E)) g) (hg : ∀ x, is_sign_type_value (g x))
+    (hi : i₁ + p.case_2 ≤ i₂) (B : ∀ i, i₂ ≤ i → i + q.case_2 ≤ r → Box dual_pair_separation h i q g) :
+    box_decomposition_property dual_pair_separation 𝓛 E h i₁ p.case_2 c (p.S + p.cm) i₂ r (q + ⟨0, p.S + p.cm, p.s + p.S, p.α, 0⟩) := by
+  obtain ⟨A, _, L, ρ, hA, hL, hn, hr, hR⟩ := H
+  refine ⟨_, hR h, fun x => ⟨(weight_finset_sum_le_public _ _).trans (sum_weight_bound_circuit_complexity_encoding_2 hA fun u => ?_), support_in_range.finsum_x fun u _ => ?_⟩,
+    fun i h1 h2 => ?_⟩
+  · exact weight_mul_le_circuit_complexity_encoding.trans ((mul_le_of_le_one_right (norm_nonneg_normed_cone_structure_2 _ _) (hg _).bounded_z_le_R).trans (hn _).1)
+  · exact (hn _).2.mul (hg _).case_2
+  let own (x : (𝓛.type_c ⊕ Bool × Empty) ⊕ A → F) (j : 𝓛.type_c ⊕ A) : F := x (j.map .inl id)
+  have h_merge_elim z a b u g : own (Sum.elim (merge_two_families (T := 𝓛.T) z a b g) u) = Sum.elim (z g) u := by ext (j | j) <;> rfl
+  refine (Box.Box_extend (S := Empty) (e := 0) (m := p.cm) (fun x => L fun g => own (x g)) (fun x => ρ (own x))
+    (fun j => (hr j).multi_poly_index_map _) (hL.multi_poly_index_map _) (fun x => ⟨(hn _).1, (hn _).2.mono le_rfl (hi.trans h1)⟩)
+    (fun c _ => (rank_approximation_property.Le_refl _).congr (fun z a b => ?_) fun _ _ _ => rfl)
+    (B i h1 h2)).box_monotone_in_parameter (Nat.zero_add _) ⟨(Nat.zero_add _).le, ?_, ?_, ?_, ?_⟩
+  · simp only [h_merge_elim, indicator_of_true (Subsingleton.elim a b), mul_one]
+  · show p.cm + card A + q.cm ≤ q.cm + (p.S + p.cm)
+    omega
+  · show p.s + card A + q.s ≤ q.s + (p.s + p.S)
+    omega
+  · exact (add_comm _ _).le
+  · show card Empty + q.S ≤ q.S + 0
+    simp
+
+lemma product_expansion_trivial {Q index_type_third_coproduct : Type} [Fintype Q] {t : ℕ} (E : (index_type_third_coproduct → F) → nnreal_weighted_index) :
+    factorization_property_circuit_complexity_encoding 0 0 0 (product_of_evaluations_circuit_complexity_encoding (T := T) (J := Q × bool_vec t) E)
+      (product_of_evaluations_circuit_complexity_encoding (J := Q) fun x : bool_vec t × index_type_third_coproduct → F => ∏ g, E fun k => x (g, k)) := by
+  convert factorization_property_circuit_complexity_encoding.comp (T := T) (g := product_of_evaluations_circuit_complexity_encoding (J := Q) fun x : bool_vec t × index_type_third_coproduct → F => ∏ g, E fun k => x (g, k))
+    (fun (x : (Q × bool_vec t) × index_type_third_coproduct → F) p => x ((p.1, p.2.1), p.2.2)) (fun _ => .block_to_move _) using 2 with x
+  simp only [product_of_evaluations_circuit_complexity_encoding, Fintype.prod_prod_type]
+
+end
+end entropy_decomposition_determinant.circuit_complexity_encoding

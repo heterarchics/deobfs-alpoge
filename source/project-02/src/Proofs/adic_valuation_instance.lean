@@ -1,0 +1,30 @@
+import Proofs.meromorphic_chart_bounded
+import Proofs.hahn_series_nonvanishing
+import Proofs.hahn_series_ring_hom
+import Proofs.power_series_equivalence_adic_valuation
+import Proofs.embedding_restriction_lemmas
+import Proofs.adic_approximation_bounds
+import Proofs.differential_module_coefficients
+import Proofs.ackermann_growth_bounds_3
+import Proofs.unit_equivalence_quadratic
+import Proofs.integral_closure_valuation_4
+import Proofs.cochain_valuation_units
+import Proofs.adic_norm_valuation_completion
+
+namespace bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting.zeta_function_structure
+
+theorem seq_elem : valuation_subring_axioms where
+  integral_covering_prop := integral_closure_valuation_main
+  val_ev_dominated_by_const := main_result_235
+  maximal := compound_implication_main_result
+  scale_power_two := main_result_34
+  theorem_power_of_two_bounds := prop_a_implies_c
+  chain_implies_def := main_result_276
+  quotient_formally_unramified_five_adic_dvr_construction := adjoin_root_integral_extension
+  h_chain_implies_val_ring := main_theorem_placeholder_adic_valuation_main_theorems
+  epsilon_bound_propagation_2 := prop_chain_to_holds_adic_valuation_main_theorems
+  coeff_bound_min := prop_triple_implication_holds
+  pairwise_sieve_transfer := main_pairwise_implication_result
+  prop_implication_10 := modular_form_main_implication
+
+end bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting.zeta_function_structure

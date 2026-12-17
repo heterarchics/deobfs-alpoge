@@ -1,0 +1,4 @@
+import Proofs.bounded_degree_family_2
+import Proofs.valuation_tower_height_transfer
+set_option autoImplicit false
+theorem transcendence_main_conjectures.delta_integrality_discriminant.V.divisibility_spanning_from_triviality (derivation_valuation_trivial_action_consequence : derivation_approximation_framework.derivation_trivial_action_derivation_approximation_framework) (sigma_tendsto_at_top : derivation_approximation_framework.height_reduction_statement) : transcendence_main_conjectures.V.divisibility_spanning_property := fun _ _ _ _ _ _ _ _ _ _ _ _ teichmuller_rep_eval _ _ z _ le_E_j _ degree_bound_s gt h => transcendence_main_conjectures.delta_integrality_discriminant.V.main_existence_tower_height_degree_transfer derivation_valuation_trivial_action_consequence sigma_tendsto_at_top teichmuller_rep_eval z le_E_j degree_bound_s gt h

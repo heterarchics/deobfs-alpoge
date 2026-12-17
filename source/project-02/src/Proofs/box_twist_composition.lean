@@ -1,0 +1,23 @@
+import Proofs.matrix_equivalence_lifting
+import Proofs.galois_cell_decomposition
+import Proofs.adic_valuation_instance
+import Proofs.finite_place_valuation_lemma
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system
+open integral_covering_and_lifting integral_covering_and_lifting.hahn_series_coefficient_bounds integral_covering_and_lifting.zeta_function_structure
+
+theorem main_hypothesis_bundle_assembled (f_is_additive : entropy_admissibility) (curve_decomposition_on_zero_set : admissible_axioms) : core_hypotheses_bundle :=
+  have c := coefficient_bundle.canonical_chain
+  have s := c.height_with_iff
+  have h_qexp_compat := main_result_196 seminorm_closure_properties_result
+  have pre := compound_implication_1_holds s seminorm_closure_properties_result h_qexp_compat (seminorm_closure_implies_inverse_element_property seminorm_closure_properties_result)
+  have def_X := main_implication_chain_2 s pre
+  have root := module_main_result s seminorm_closure_properties_result
+  ⟨f_is_additive, curve_decomposition_on_zero_set, adelic_structure.main_result_140, c, coefficient_bundle.main_result_conclusion_i s, main_representation_property_implies_main_theorem, seminorm_closure_properties_result, def_X, root,
+    compound_implication_6_hahn_series_coefficient_bounds_2 s main_representation_property_implies_main_theorem seminorm_closure_properties_result pre (size_bound_implies_iterated_bound_hahn_series_coefficient_bounds_2 order_bound_from_weighted_matrix_hahn_series_coefficient_bounds) identity_matrix_coefficients_imply_good_hypothesis,
+    compound_implication_7_unconditionally_holds s main_representation_property_implies_main_theorem seminorm_closure_properties_result h_qexp_compat def_X (compound_implication_five_holds c h_qexp_compat),
+    compound_implication_8_hahn_series_coefficient_bounds_3 c main_representation_property_implies_main_theorem seminorm_closure_properties_result def_X root (main_theorem_hahn_series_coefficient_bounds s seminorm_closure_properties_result),
+    compound_implication_main_result c integral_closure_valuation_main (main_result_235 c), main_result_34 c, adjoin_root_integral_extension,
+    prop_triple_implication_holds f_is_additive curve_decomposition_on_zero_set⟩
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system

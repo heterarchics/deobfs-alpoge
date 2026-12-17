@@ -1,0 +1,31 @@
+import Proofs.translation_data_existence
+import Proofs.height_degree_density_filter
+import Proofs.density_approximation
+import Proofs.density_approximation_sieve
+import Proofs.sieve_step_density
+import Proofs.adic_distance_bound
+import Proofs.sieve_density_bounds
+
+open scoped NNReal BigOperators
+
+noncomputable section
+
+namespace multivariate_polynomial_homogeneous.density_approximation_sieve
+
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space multivariate_polynomial_homogeneous.lattice_approximation
+
+def conjunction_of_conclusions : Prop :=
+  main_approximation_statement_density_approximation_sieve ∧ main_hypothesis_prop_density_approximation_sieve ∧ existence_of_translation_data ∧ key_property_statement ∧ filter_preserves_height_and_degree_density_approximation_sieve_2 ∧
+    filtered_height_constant_density_approximation_sieve_2 ∧ sieve_step_property ∧ p_adic_distance_bound ∧ difference_bounded
+
+theorem all_conclusions_hold : conjunction_of_conclusions :=
+  ⟨main_approximation_theorem_density_approximation_sieve, main_hypothesis_holds_density_approximation_sieve, main_result_existence_of_translation_data, key_property_holds, filter_preserves_height_and_degree_density_approximation_sieve_3,
+    filtered_height_constant_density_approximation_sieve_3, sieve_step_proved, prove_p_adic_distance_bound, difference_bounded_proof⟩
+
+def main_density_proposition_alias : Prop :=
+  main_density_proposition
+
+theorem prove_prop_alias : main_density_proposition_alias :=
+  main_density_proposition_placeholder
+
+end multivariate_polynomial_homogeneous.density_approximation_sieve

@@ -1,0 +1,23 @@
+import Proofs.auxiliary_height_bounds
+import Proofs.log_discriminant_bound
+import Proofs.error_bound_composition
+import Proofs.transfer_approximation_bounds
+
+namespace bounded_height_framework.transcendence_height_bound_framework
+open bounded_height_framework.V bounded_height_framework.transcendence_degree_height_bounds
+
+theorem transcendence_complexity_bound_prop_holds : transcendence_complexity_bound_prop := pair_of_transcendence_implications.2 error_bound_with_degree_bound_transcendence_degree_height_bounds_3
+
+theorem height_bound_instance_for_degree_six_power_holds : height_bound_instance_poly6 := by
+  have lang := error_bound_variant_result
+  unfold error_bound_variant at lang
+  have h := error_bound_composition lang
+  beta_reduce at h
+  exact h
+
+theorem multivariable_height_bound_instance_v2_holds : height_bound_multivariable_instance_v2 :=
+  number_field_section_main_result diophantine_height_bounds_3.le_diophantine_height_bounds_5 height_bound_roth_theorem.auxiliary_error_bound_theorem
+
+theorem multivariable_height_bound_instance_v3_holds : height_bound_multivariable_instance_v3 := holds_transcendence_height_bound_framework_2 construct_algebraic_independence_data.option_eval_helper _ _ multivariable_height_bound_instance_v2_holds
+
+end bounded_height_framework.transcendence_height_bound_framework

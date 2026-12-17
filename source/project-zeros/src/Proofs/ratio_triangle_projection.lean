@@ -1,0 +1,204 @@
+module
+public import Proofs.approx_homomorphism_bounds
+
+@[expose] public section
+
+open scoped NNReal BigOperators NumberField
+noncomputable section
+namespace spectral_character_approximation.sieve_data_structure_spectral_character_approximation.ratio_triangle_projection_bounds
+open entropy_decomposition_determinant entropy_decomposition_determinant.probabilistic_independence_bounds normed_smul_metric_space additive_combinatorics_sieve additive_combinatorics_sieve.Field additive_combinatorics_sieve.Field.field_galois_approximation
+
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : main_construction_data_additive_combinatorics_sieve L)
+
+private theorem ratio_bound_for_large_X {t c H K Λ : ℝ} (ht : 10 ^ 4 ≤ t) (hc : c ≤ 10 ^ 16) (hH : H ≤ c * t ^ 5)
+    (hK : 1 ≤ K * t ^ 4) (hΛ : t ^ 20 ≤ Λ) : H / (K * Λ) ≤ 1 / 10 := by
+  have height_of_finite_family_nonneg : 0 < t := lt_of_lt_of_le (by norm_num) ht
+  have hK0 : 0 < K := by
+    by_contra hk
+    push_neg at hk
+    have : K * t ^ 4 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hk (pow_nonneg height_of_finite_family_nonneg.le 4)
+    linarith
+  have pow_k_eq_16 : t ^ 16 ≤ K * Λ := by
+    calc t ^ 16 = 1 * t ^ 16 := by ring
+      _ ≤ (K * t ^ 4) * t ^ 16 := mul_le_mul_of_nonneg_right hK (pow_nonneg height_of_finite_family_nonneg.le 16)
+      _ = K * t ^ 20 := by ring
+      _ ≤ K * Λ := mul_le_mul_of_nonneg_left hΛ hK0.le
+  have hd_one_one : (10 : ℝ) ^ 17 ≤ t ^ 11 :=
+    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) ht 11)
+  have h_applied_6 : c * t ^ 5 ≤ 10 ^ 16 * t ^ 5 := mul_le_mul_of_nonneg_right hc (pow_nonneg height_of_finite_family_nonneg.le 5)
+  have h_compact : 0 < K * Λ := lt_of_lt_of_le (pow_pos height_of_finite_family_nonneg 16) pow_k_eq_16
+  rw [div_le_iff₀ h_compact]
+  have : 10 ^ 16 * t ^ 5 * 10 ≤ t ^ 16 := by
+    calc 10 ^ 16 * t ^ 5 * 10 = 10 ^ 17 * t ^ 5 := by ring
+      _ ≤ t ^ 11 * t ^ 5 := mul_le_mul_of_nonneg_right hd_one_one (pow_nonneg height_of_finite_family_nonneg.le 5)
+      _ = t ^ 16 := by ring
+  nlinarith
+
+private theorem triangle_inequality_variant_ratio_triangle_projection_bounds {d a δ : ℝ} (ha : 0 ≤ a) (hδ : 0 ≤ δ) (h : d ^ 2 ≤ a ^ 2 + δ ^ 2) :
+    d ≤ a + δ := by
+  by_contra hc
+  push_neg at hc
+  have h0 : 0 ≤ a + δ := by linarith
+  have : (a + δ) ^ 2 < d ^ 2 := by nlinarith
+  nlinarith [mul_nonneg ha hδ]
+
+theorem projection_addition_approximation (sc : additive_combinatorics_sieve.sieve_parameter_context) (hω : w.tendsto_to_zero_transverse_tendsto sc.ω) (hc : w.supported_by_K_only ≤ sc.T) {x x' f f' : w.W.M.F}
+    {elementary_transform_set cross_coefficient_bilinear_form eval_shifted : ℝ} (hx : w.approximation_sequence x sc.G sc.G sc.e) (hx' : w.approximation_sequence x' sc.G sc.G sc.e) (rational_in_zmultiples_implies_zero : f.step_mean = 0)
+    (h_equiv_eq : f'.step_mean = 0) (hf : w.approximation_sequence f elementary_transform_set cross_coefficient_bilinear_form eval_shifted) (hf' : w.approximation_sequence f' elementary_transform_set cross_coefficient_bilinear_form eval_shifted) (closeness_mono_2 : 1 ≤ elementary_transform_set)
+    (h_mem_span_4 : elementary_transform_set ≤ 10 * (sc.G / sc.e)) (h_class_nonneg : 0 ≤ cross_coefficient_bilinear_form) (hBf : cross_coefficient_bilinear_form ≤ 3000 * w.supported_by_K_only * sc.G) :
+    sc.ω.weight_exception_sum_bound (3 / 10) fun P =>
+      dist (w.residual_map P (x ⊞₂ f)) (w.residual_map P x ⊞₂ w.residual_map P f) ≤ 3 * sc.e + 2 * eval_shifted ∧
+      dist (w.residual_map P (x' ⊞₂ f')) (w.residual_map P x' ⊞₂ w.residual_map P f') ≤ 3 * sc.e + 2 * eval_shifted ∧
+      dist (x ⊞₂ f) (x' ⊞₂ f') ≤ dist (w.residual_map P (x ⊞₂ f)) (w.residual_map P (x' ⊞₂ f')) + 5 * sc.e + 4 * eval_shifted := by
+  have he : 0 < sc.e := sc.chain_edge_lengths_positive
+  have hT : 100 ≤ sc.T := sc.sc_T_lower_bound
+  have h_ideal_gen_prop : sc.T ≤ sc.G := sc.t_upper_bound
+  have h_ramification_tower : sc.e ≤ 1 / sc.T := sc.linear_log_cubic_bound
+  have he1 : sc.e ≤ 1 / 100 :=
+    le_trans h_ramification_tower (by rw [div_le_div_iff₀ (by linarith) (by norm_num)]; linarith)
+  have hG : 100 ≤ sc.G := le_trans hT h_ideal_gen_prop
+  have hΛ : (sc.G / sc.e) ^ 20 ≤ sc.ω.Λ := sc.scale_bound
+  obtain ⟨t, h_t_def_2⟩ : ∃ t, t = sc.G / sc.e := ⟨_, rfl⟩
+  rw [← h_t_def_2] at hΛ
+  have h_mono_projection : elementary_transform_set ≤ 10 * t := by rw [h_t_def_2]; exact h_mem_span_4
+  have g_le_t : t * sc.e = sc.G := by rw [h_t_def_2, div_mul_cancel₀ _ he.ne']
+  have ht : 10 ^ 4 ≤ t := by rw [h_t_def_2, le_div_iff₀ he]; nlinarith
+  have h_aeval_ne_zero : sc.G ≤ t := by rw [h_t_def_2, le_div_iff₀ he]; nlinarith
+  have height_eq_one_when_in_ring : 1 ≤ t * sc.e := by rw [g_le_t]; linarith
+  have height_of_finite_family_nonneg : 0 < t := lt_of_lt_of_le (by norm_num) ht
+  obtain ⟨D, h_disc_eq⟩ : ∃ D : ℝ, D = (Fintype.card w.D : ℝ) := ⟨_, rfl⟩
+  have hD0 : 0 ≤ D := by rw [h_disc_eq]; positivity
+  have hdc_2 : D ≤ w.supported_by_K_only := by rw [h_disc_eq]; exact w.card_D_le_bound
+  have hc0 : 0 ≤ w.supported_by_K_only := le_trans hD0 hdc_2
+  have hct : w.supported_by_K_only ≤ t := by linarith
+  have h_diff_det : D ≤ t := le_trans hdc_2 hct
+  have max_coefficient_norm : t ≤ t ^ 3 := by
+    have h1 : (1 : ℝ) ≤ t := by linarith
+    nlinarith [mul_nonneg (mul_nonneg height_of_finite_family_nonneg.le (sub_nonneg.2 h1)) (by linarith : (0 : ℝ) ≤ t + 1)]
+  have galois_descent_main_group_action_analytic_chart_data : t ≤ t ^ 4 := by
+    have h1 : (1 : ℝ) ≤ t ^ 3 := one_le_pow₀ (by linarith)
+    calc t = t * 1 := by ring
+      _ ≤ t * t ^ 3 := mul_le_mul_of_nonneg_left h1 height_of_finite_family_nonneg.le
+      _ = t ^ 4 := by ring
+  have h_square_lower_bound : t ^ 2 ≤ t ^ 4 := pow_le_pow_right₀ (by linarith) (by norm_num)
+  have h_aeval_transfer : cross_coefficient_bilinear_form ≤ 3000 * t ^ 2 := by
+    have : w.supported_by_K_only * sc.G ≤ t * t := mul_le_mul hct h_aeval_ne_zero (by linarith) height_of_finite_family_nonneg.le
+    nlinarith only [this, hBf]
+  obtain ⟨δ, h_delta_def⟩ : ∃ δ, δ = sc.e / 100 := ⟨_, rfl⟩
+  have hδ : 0 < δ := by rw [h_delta_def]; positivity
+  have hδ1 : δ ≤ 1 := by rw [h_delta_def]; linarith
+  have hS1 : sc.G + 2 * δ ≤ 11 * t := by rw [h_delta_def]; linarith
+  have h_kernel_nonzero_3 : elementary_transform_set + 2 * δ ≤ 11 * t := by rw [h_delta_def]; linarith [h_mono_projection]
+  obtain ⟨y₁, z₁, hy₁, hz₁, -, -, -, hm₁⟩ := w.sum_approximation_with_local_control hx hf hδ hS1 h_kernel_nonzero_3
+  obtain ⟨y₂, z₂, hy₂, hz₂, -, -, -, hm₂⟩ := w.sum_approximation_with_local_control hx' hf' hδ hS1 h_kernel_nonzero_3
+  obtain ⟨K₁, h_k_def_4⟩ : ∃ K, K = δ ^ 2 / (8 * (11 * t)) := ⟨_, rfl⟩
+  have hK₁ : 0 < K₁ := by rw [h_k_def_4]; exact div_pos (pow_pos hδ 2) (by linarith)
+  have h_coeff_eq : 8 * (11 * t) * K₁ = δ ^ 2 := by rw [h_k_def_4]; field_simp
+  have hq : 2 * (11 * t) / δ ≤ 2200 * t ^ 2 := by
+    rw [div_le_iff₀ hδ, h_delta_def]; nlinarith
+  have h_h1_nonneg : 0 ≤ sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (11 * t) * (2 * (11 * t) / δ) := by
+    have : 0 ≤ w.supported_by_K_only * (11 * t) * (2 * (11 * t) / δ) := by positivity
+    linarith
+  have hH₁ : D * (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (11 * t) * (2 * (11 * t) / δ)) ≤ 10 ^ 5 * t ^ 5 := by
+    have h1 : w.supported_by_K_only * (11 * t) * (2 * (11 * t) / δ) ≤ t * (11 * t) * (2200 * t ^ 2) :=
+      mul_le_mul (mul_le_mul_of_nonneg_right hct (by linarith)) hq (by positivity) (by positivity)
+    have h2 : sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (11 * t) * (2 * (11 * t) / δ) ≤ 10 ^ 5 * t ^ 4 := by
+      nlinarith only [h1, h_aeval_ne_zero, galois_descent_main_group_action_analytic_chart_data, h_aeval_transfer, h_square_lower_bound, height_of_finite_family_nonneg]
+    calc D * (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (11 * t) * (2 * (11 * t) / δ)) ≤ t * (10 ^ 5 * t ^ 4) :=
+          mul_le_mul h_diff_det h2 h_h1_nonneg height_of_finite_family_nonneg.le
+      _ = 10 ^ 5 * t ^ 5 := by ring
+  have one_le_k1_t_pow4 : 1 ≤ K₁ * t ^ 4 := by
+    have : K₁ * t ^ 4 = sc.G ^ 2 * t / 880000 := by
+      rw [h_k_def_4, h_delta_def, ← g_le_t]; field_simp; ring
+    rw [this, le_div_iff₀ (by norm_num)]
+    have g2_bound : (10 : ℝ) ^ 4 ≤ sc.G ^ 2 := by
+      have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 100) hG 2
+      norm_num at this ⊢; linarith
+    linarith only [mul_le_mul g2_bound ht (by norm_num) (by positivity)]
+  have hs₁ := ratio_bound_for_large_X ht (by norm_num) hH₁ one_le_k1_t_pow4 hΛ
+  obtain ⟨yx, h_yx_exists, hyx⟩ := id hx
+  obtain ⟨yx', h_first_4, hyx'⟩ := id hx'
+  have wronskian_valuation_bounds_2 : (1 : ℝ) ≤ sc.G := by linarith
+  obtain ⟨u, hu, hud, -⟩ := additive_combinatorics_sieve.Field.field_galois_approximation.rational_approximation_pair w h_yx_exists rational_in_zmultiples_implies_zero hf hδ hδ1 wronskian_valuation_bounds_2 closeness_mono_2 rfl rfl
+  obtain ⟨u', hu', h_exists_u, -⟩ := additive_combinatorics_sieve.Field.field_galois_approximation.rational_approximation_pair w h_first_4 h_equiv_eq hf' hδ hδ1 wronskian_valuation_bounds_2 closeness_mono_2 rfl rfl
+  have hA : w.approximation_sequence (x ⊞₂ f) (2 * (sc.G + elementary_transform_set + 4))
+      (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) (sc.e + eval_shifted + 8 * δ) := by
+    refine ⟨u, hu, ?_⟩
+    calc dist u (x ⊞₂ f) ≤ dist u (yx ⊞₂ f) + dist (yx ⊞₂ f) (x ⊞₂ f) := dist_triangle _ _ _
+      _ ≤ (eval_shifted + 8 * δ) + (dist yx x + dist f f) := add_le_add hud (op_lipschitz _ _ _ _)
+      _ ≤ sc.e + eval_shifted + 8 * δ := by rw [dist_self]; linarith
+  have hA' : w.approximation_sequence (x' ⊞₂ f') (2 * (sc.G + elementary_transform_set + 4))
+      (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) (sc.e + eval_shifted + 8 * δ) := by
+    refine ⟨u', hu', ?_⟩
+    calc dist u' (x' ⊞₂ f') ≤ dist u' (yx' ⊞₂ f') + dist (yx' ⊞₂ f') (x' ⊞₂ f') := dist_triangle _ _ _
+      _ ≤ (eval_shifted + 8 * δ) + (dist yx' x' + dist f' f') := add_le_add h_exists_u (op_lipschitz _ _ _ _)
+      _ ≤ sc.e + eval_shifted + 8 * δ := by rw [dist_self]; linarith
+  have hS₂ : sc.G + elementary_transform_set + 4 ≤ 12 * t := by linarith [h_mono_projection]
+  have h_norm_sq_nonneg : t * 1 ≤ t * (t * sc.e) := mul_le_mul_of_nonneg_left height_eq_one_when_in_ring height_of_finite_family_nonneg.le
+  have h_log_nonneg_59 : 0 ≤ Real.log (2 * (sc.G + elementary_transform_set + 4) / δ) :=
+    Real.log_nonneg (by rw [le_div_iff₀ hδ, h_delta_def]; linarith)
+  have nonvanishing_log_representation : Real.log (2 * (sc.G + elementary_transform_set + 4) / δ) ≤ 2400 * t ^ 2 :=
+    le_trans (Real.log_le_sub_one_of_pos (div_pos (by linarith) hδ))
+      (by rw [sub_le_iff_le_add, div_le_iff₀ hδ, h_delta_def]; nlinarith only [h_norm_sq_nonneg, hS₂, height_of_finite_family_nonneg, he])
+  have h_second_component_20 : sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ) ≤ 10 ^ 5 * t ^ 4 := by
+    have h1 : w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ) ≤ t * (12 * t) * (2400 * t ^ 2) :=
+      mul_le_mul (mul_le_mul hct hS₂ (by linarith) height_of_finite_family_nonneg.le) nonvanishing_log_representation h_log_nonneg_59 (by positivity)
+    nlinarith only [h1, h_aeval_ne_zero, galois_descent_main_group_action_analytic_chart_data, h_aeval_transfer, h_square_lower_bound, height_of_finite_family_nonneg]
+  have h_product_condition : 2 * (sc.G + elementary_transform_set + 4) + 2 * δ ≤ 25 * t := by rw [h_delta_def]; linarith
+  obtain ⟨y₃, z₃, common_multiple, h_z_power_eq, -, -, -, h_common_multiple⟩ := w.sum_approximation_with_local_control hA hA' hδ h_product_condition h_product_condition
+  obtain ⟨K₃, h_k_def_3⟩ : ∃ K, K = δ ^ 2 / (8 * (25 * t)) := ⟨_, rfl⟩
+  have hK₃ : 0 < K₃ := by rw [h_k_def_3]; exact div_pos (pow_pos hδ 2) (by linarith)
+  have eight_t_k_three_eq : 8 * (25 * t) * K₃ = δ ^ 2 := by rw [h_k_def_3]; field_simp
+  have hq3_2 : 2 * (25 * t) / δ ≤ 5000 * t ^ 2 := by
+    rw [div_le_iff₀ hδ, h_delta_def]; linarith only [h_norm_sq_nonneg]
+  have h_three_nonneg : 0 ≤ (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) +
+      (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) +
+      w.supported_by_K_only * (25 * t) * (2 * (25 * t) / δ) := by
+    have h1 : 0 ≤ w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ) :=
+      mul_nonneg (mul_nonneg hc0 (by linarith)) h_log_nonneg_59
+    have h2 : 0 ≤ w.supported_by_K_only * (25 * t) * (2 * (25 * t) / δ) := by positivity
+    linarith
+  have h_def_4 : D * ((sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) +
+      (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) +
+      w.supported_by_K_only * (25 * t) * (2 * (25 * t) / δ)) ≤ 10 ^ 6 * t ^ 5 := by
+    have h1 : w.supported_by_K_only * (25 * t) * (2 * (25 * t) / δ) ≤ t * (25 * t) * (5000 * t ^ 2) :=
+      mul_le_mul (mul_le_mul_of_nonneg_right hct (by linarith)) hq3_2 (by positivity) (by positivity)
+    have h2 : (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) +
+        (sc.G + cross_coefficient_bilinear_form + w.supported_by_K_only * (sc.G + elementary_transform_set + 4) * Real.log (2 * (sc.G + elementary_transform_set + 4) / δ)) +
+        w.supported_by_K_only * (25 * t) * (2 * (25 * t) / δ) ≤ 10 ^ 6 * t ^ 4 := by
+      nlinarith only [h1, h_second_component_20, height_of_finite_family_nonneg]
+    calc _ ≤ t * (10 ^ 6 * t ^ 4) := mul_le_mul h_diff_det h2 h_three_nonneg height_of_finite_family_nonneg.le
+      _ = 10 ^ 6 * t ^ 5 := by ring
+  have term_pfijol : (10 : ℝ) ^ 4 ≤ sc.G ^ 2 := by
+    have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 100) hG 2
+    norm_num at this ⊢; linarith
+  have h_one_le_k3_t_pow4 : 1 ≤ K₃ * t ^ 4 := by
+    have : K₃ * t ^ 4 = sc.G ^ 2 * t / 2000000 := by
+      rw [h_k_def_3, h_delta_def, ← g_le_t]; field_simp; ring
+    rw [this, le_div_iff₀ (by norm_num)]
+    linarith only [mul_le_mul term_pfijol ht (by norm_num) (by positivity)]
+  have hs₃ := ratio_bound_for_large_X ht (by norm_num) h_def_4 h_one_le_k3_t_pow4 hΛ
+  have m₁ := hm₁ sc.ω hω K₁ hK₁
+  have m₂ := hm₂ sc.ω hω K₁ hK₁
+  have m₃ := h_common_multiple sc.ω hω K₃ hK₃
+  rw [← h_disc_eq] at m₁ m₂ m₃
+  refine prime_weight_structure.weight_exception_sum_bound.mono sc.ω (prime_weight_structure.weight_exception_sum_bound.and_complexity sc.ω m₁ (prime_weight_structure.weight_exception_sum_bound.and_complexity sc.ω m₂ m₃))
+    (by linarith) ?_
+  rintro P - ⟨⟨hP₁, -⟩, ⟨hP₂, -⟩, ⟨-, hP₃⟩⟩
+  rw [h_coeff_eq] at hP₁ hP₂
+  rw [eight_t_k_three_eq] at hP₃
+  have d₁ := w.dist_reduction_approx_bound P hy₁ hz₁ (c := δ)
+    (by have := Real.sqrt_le_sqrt hP₁; rwa [Real.sqrt_sq dist_nonneg, Real.sqrt_sq hδ.le] at this)
+  have d₂ := w.dist_reduction_approx_bound P hy₂ hz₂ (c := δ)
+    (by have := Real.sqrt_le_sqrt hP₂; rwa [Real.sqrt_sq dist_nonneg, Real.sqrt_sq hδ.le] at this)
+  refine ⟨by linarith, by linarith, ?_⟩
+  have hyz : dist y₃ z₃ ≤ dist (w.residual_map P y₃) (w.residual_map P z₃) + δ := triangle_inequality_variant_ratio_triangle_projection_bounds dist_nonneg hδ.le hP₃
+  have r₁ := w.dist_bound_via_local_conditions P y₃ (x ⊞₂ f)
+  have r₂ := w.dist_bound_via_local_conditions P (x' ⊞₂ f') z₃
+  have t₁ := dist_triangle4 (w.residual_map P y₃) (w.residual_map P (x ⊞₂ f)) (w.residual_map P (x' ⊞₂ f')) (w.residual_map P z₃)
+  have t₂ := dist_triangle4 (x ⊞₂ f) y₃ z₃ (x' ⊞₂ f')
+  rw [dist_comm (x ⊞₂ f) y₃] at t₂
+  rw [dist_comm (x' ⊞₂ f') z₃] at r₂
+  linarith
+
+end spectral_character_approximation.sieve_data_structure_spectral_character_approximation.ratio_triangle_projection_bounds

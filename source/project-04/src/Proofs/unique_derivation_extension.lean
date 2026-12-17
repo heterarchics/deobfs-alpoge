@@ -1,0 +1,10 @@
+import Proofs.valuation_covering_conditions
+import Proofs.derivation_valuation_bound_3
+set_option autoImplicit false
+
+namespace transcendence_main_conjectures.derivation_valuation_weierstrass.W
+
+theorem unique_derivation_extension_composition (lifted_char_poly_eval : derivation_approximation_framework.implies_full_data) (valuation_extension_property_instance : derivation_approximation_framework.valuation_extension_property_derivation_approximation_framework) (shift_deriv : derivation_approximation_framework.derivation_vanishing_on_adjoin_derivation_approximation_framework) : transcendence_main_conjectures.W.godel_class_exists :=
+  fun _ _ _ _ _ _ _ _ _ _ _ _ f _ _ _ _ _ d u h => derivation_valuation_bound_or_decomposition lifted_char_poly_eval valuation_extension_property_instance shift_deriv f d u h
+
+end transcendence_main_conjectures.derivation_valuation_weierstrass.W

@@ -1,0 +1,11 @@
+import Proofs.lipschitz_encoding_bound
+import Proofs.witt_vector_approximation
+
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle.pair_nonvanishing_indexed_family
+open entropy_decomposition_determinant.measure_minkowski_constructions bounded_height_framework.algebraic_number_theory_minkowski
+
+def teichmuller_approximation_congruence : Prop := p_adic_separation_and_convergence → witt_vector_teichmuller_approximation → indicator_matrix_construction → sparse_matrix_entropy_witt_vector →
+  zeta_xi_predicate_quantifier fun ζ ξ κ => encoding_properties ζ ξ κ → ∀ κ₁ l, minkowski_functional_axioms ζ κ κ₁ l → continuity_bound_property ξ l
+
+end bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle.pair_nonvanishing_indexed_family

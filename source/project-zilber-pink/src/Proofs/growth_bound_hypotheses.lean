@@ -1,0 +1,50 @@
+import Proofs.field_structure_properties
+import Proofs.growth_bound_monotonicity
+import Proofs.spectral_idempotent_decomp
+import Proofs.bounded_fiber_membership
+import Proofs.jacobian_norm_property
+import Proofs.few_optimal_unfold
+import Proofs.bounded_pseudoinverse
+import Proofs.lie_lattice_integral_matrix
+import Proofs.homogeneous_vanishing_transfer
+import Proofs.spectral_gap_jacobian_bounds
+import Proofs.auxiliary_zero_set_result
+import Proofs.submodule_fiber_cardinality
+import Proofs.subgroup_finiteness_dimension
+import Proofs.lie_rank_bound_conditions
+import Proofs.centralizer_subgroup
+import Proofs.skew_adjoint_approximation
+import Proofs.analytic_invariance
+import Proofs.uniform_bound_instances
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.B
+open approximation_growth_bounds approximation_growth_bounds.combined_six_hypotheses_bundle axiom_bundle_derivations automorphic_forms_lie_algebra.transcendental_integrability
+
+theorem few_optimal_unfold : divisibility_covering_bound :=
+  have b := U.product_structure_property.fromBlocks_2 (derive_symplectic_action_axiom ⟨⟩)
+  have g := U.adjoin_closure_property.f_implies_property of_lb_and b
+  have l := U.subring_containment_property.of_exists_and_bound of_lb_and (prop_holds_axiom_bundle_derivations_3 ⟨⟩) (prop_holds_axiom_bundle_derivations_4 ⟨⟩) (prop_holds_axiom_bundle_derivations_6 ⟨⟩) (prop_holds_axiom_bundle_derivations_7 ⟨⟩) U.zilber_pink_proof.zilber_pink_proved
+  have c := U.dependence_transfer_lemma.separating_extension (field_prop_2_threshold_at_least_one_from_axioms ⟨⟩) (field_prop_3_main_conclusion_with_hypotheses_from_axioms ⟨⟩) (field_prop_4_dimension_equals_height_from_axioms ⟨⟩) (prop_12_adjoin_divisibility_from_axioms ⟨⟩)
+  U.few_optimal_unfold (U.degree_growth_transfer.main_result_homogeneous_polynomial_nonvanishing of_lb_and (prop_8 ⟨⟩) b (U.ultrafilter_limit_structure_probabilistic_independence_bounds_3.down_lemma (prop_6_2 ⟨⟩) (prop_9_2 ⟨⟩) (prop_11_axiom_bundle_derivations ⟨⟩) (prop_13_axiom_bundle_derivations ⟨⟩) b)
+      (U.fiber_subalgebra_lie.squared_preservation of_lb_and (prop_6_2 ⟨⟩) (prop_8 ⟨⟩) b) g c) l (U.auxiliary_system_transfer.rel_from_commuting_products of_lb_and b g U.algebraic_group_decomposition.to_onnf_abbrev U.zilber_pink_proof.zilber_pink_proved)
+    (U.approximation_descent.of_exists_and_bound of_lb_and (prop_holds_axiom_bundle_derivations_3 ⟨⟩) (prop_holds_axiom_bundle_derivations_4 ⟨⟩) (prop_holds_axiom_bundle_derivations_6 ⟨⟩) (prop_holds_axiom_bundle_derivations_7 ⟨⟩) U.algebraic_group_decomposition.to_onnf_abbrev U.zilber_pink_proof.zilber_pink_proved l) (U.iterate_covering_property.main_convergence_proved approximation_growth_bounds.J.finset_membership_characterization of_lb_and)
+    (U.main_conclusion_subvariety_transcendence_framework of_lb_and approximation_growth_bounds.J.finset_membership_characterization main_conjecture_statement_holds_approximation_growth_bounds matrix_quadratic_form_bounds.base_case_analytic_bound property_theta_series_analytic_framework implies_main_result def_complement_element.finsupp_of_tuple (matrix_quadratic_form_bounds.gaussian_sum_period_domain.frame_with_hypothesis_implies approximation_growth_bounds.J.frame_structure_instance lie_algebra_divisibility_approximation_growth_bounds_3)
+      (def_complement_element.eqn (finite_zero_set_completeness_axiom_bundle_derivations ⟨⟩) def_complement_element.cut) approximation_growth_bounds.J.alternative_bound_from_bundle_holds (matrix_quadratic_form_bounds.gaussian_sum_period_domain.frame_implies approximation_growth_bounds.J.frame_structure_instance)) c main_conjecture_statement_holds_approximation_growth_bounds property_theta_series_analytic_framework implies_main_result
+theorem conditional_result_3 (normal_subgroup_invariance_conclusion : normal_subgroup_invariance) : refined_iterate_covering := cardinality_growth_bound_instance J.implies_axiom_bundle_field_properties_4 J.object_implies_property_b2 (dependence_transfer.subgroup_finiteness_property_base (height_submodule_existence_from_axioms ⟨⟩) (prop_F_holds_axiom_bundle_derivations_10 ⟨⟩) (prop_F_holds_axiom_bundle_derivations_11 ⟨⟩) (field_prop_4_dimension_equals_height_from_axioms ⟨⟩)
+  (prop_F_holds_axiom_bundle_derivations_3 ⟨⟩) J.implies_axiom_bundle_field_properties_4 J.field_structure_lie_algebra_invariant_property J.field_property_five_instance_axiom_bundle_field_properties J.local_dimension_property_from_structure J.torsion_base_equivalence_from J.diophantine_group_condition_from_structure_axiom_bundle_field_properties J.automorphic_function_algebra_from_structure J.function_space_separation_from J.object_implies_property_b2
+  J.prop_e_subgroup_bound_via_pairing J.def_base_existence_from_structure) normal_subgroup_invariance_conclusion
+
+theorem main_growth_bound_from_hypotheses (alg : def_main_implication_chain) (h_search_param : implies_main_covering) (normal_subgroup_invariance_conclusion : normal_subgroup_invariance) : main_growth_bound_statement_fast_growing_bounds_algebraic :=
+  have s := bounded_pseudoinverse_matrix_approx.bounded_search_existence bounded_pseudoinverse_matrix_approx.linear_combination_of_evaluations
+  have d := approximation_preservation_maps.den (axiom_bundle_derives_period_domain_axiom ⟨⟩) (prop_6_2 ⟨⟩) (prop_13_axiom_bundle_derivations ⟨⟩) (matrix_quadratic_form_bounds.gaussian_sum_period_domain.lie_algebra_growth_bound_from_invariant_and_analytic (prop_7_2 ⟨⟩) matrix_quadratic_form_bounds.base_case_analytic_bound)
+  have i := from_a J.implies_axiom_bundle_field_properties_4 J.subobject_property_three_instance J.automorphic_function_algebra_from_structure
+  fast_growing_bounds_algebraic.B.top special_mu_set surj_onto_image s (on_implies surj_onto_image bounded_pseudoinverse_matrix_approx.linear_combination_of_evaluations s) (cocycle_image_convex bounded_pseudoinverse_matrix_approx.linear_combination_of_evaluations) d (approximation_preservation_maps.inst_mem_setOf (axiom_bundle_derives_period_domain_axiom ⟨⟩) (derive_symplectic_action_axiom ⟨⟩) (prop_5_2 ⟨⟩) (prop_6_2 ⟨⟩) (prop_7_2 ⟨⟩)
+      (prop_13_axiom_bundle_derivations ⟨⟩) (prop_14_axiom_bundle_derivations ⟨⟩) special_mu_set surj_onto_image bounded_pseudoinverse_matrix_approx.linear_combination_of_evaluations d matrix_quadratic_form_bounds.base_case_analytic_bound) (analytic_root_selection.witt_ideal matrix_quadratic_form_bounds.transform_inverse_bound_unconditional matrix_quadratic_form_bounds.matrix_entry_bound_instance_matrix_quadratic_form_bounds)
+    (almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.R.B_holds J.trivial_bilinear_identity_instance almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.bounded_skew_adjoint_approximation_holds) almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.T.bounded_fiber_membership_conclusion (subset_zero_set_bound J.implies_axiom_bundle_field_properties_4 i)
+    (zero_set_implies_polynomial_factorization_monotonicity_growth_bounds_3 J.implies_axiom_bundle_field_properties_4 J.subobject_property_three_instance special_mu_set (automorphic_forms_lie_algebra.complex_structure_analytic_matrices.lifted_char_poly_eval special_mu_set surj_onto_image) i)
+    (submodule_fiber_cardinality_bounds.combine_hypotheses (axiom_bundle_derives_period_domain_axiom ⟨⟩) (derive_symplectic_action_axiom ⟨⟩) (prop_5_2 ⟨⟩) (prop_7_2 ⟨⟩) (prop_14_axiom_bundle_derivations ⟨⟩) smooth_fiber_analysis.degree_bound_closure_properties_holds C.final_cardinality_bound_analytic_weierstrass)
+    (h_search_param (alg J.integral_dependence_bounded_ratio_from_structure_axiom_bundle_field_properties_2)) few_optimal_unfold (rational_polynomial_bounds.main_convergence_proved of_lb_and (prop_8 ⟨⟩)) (rational_polynomial_bounds.dim_implies_structural_property of_lb_and (axiom_bundle_derives_period_domain_axiom ⟨⟩) (prop_6_2 ⟨⟩) (compact_finiteness_and_closure_holds ⟨⟩) J.implies_axiom_bundle_field_properties_4 special_mu_set
+      (automorphic_forms_lie_algebra.lie_ideal_membership.opaque_main_conclusion (axiom_bundle_derives_period_domain_axiom ⟨⟩) (prop_5_2 ⟨⟩) (prop_6_2 ⟨⟩) (prop_13_axiom_bundle_derivations ⟨⟩) special_mu_set)) (conditional_result_3 normal_subgroup_invariance_conclusion) main_conjecture_statement_holds_approximation_growth_bounds matrix_quadratic_form_bounds.base_case_analytic_bound
+
+end fast_growing_bounds_algebraic.B

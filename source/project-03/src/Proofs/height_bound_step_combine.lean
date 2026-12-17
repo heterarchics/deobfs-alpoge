@@ -1,0 +1,11 @@
+module
+public import Proofs.adjoin_eval_representation
+public import Proofs.valuation_ring_homomorphism
+
+@[expose] public section
+
+namespace bounded_height_framework.valuation_transcendence_main
+
+theorem hensel_derivative_val_one_factorization : valuation_height_bounds_3.heights_valuations_kahler.matrix_reduction_relation := specialization_implies_main specialization_extension_property_valuation_transcendence_main_3
+
+end bounded_height_framework.valuation_transcendence_main

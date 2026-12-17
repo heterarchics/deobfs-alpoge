@@ -1,0 +1,6 @@
+import Proofs.derivation_frame_existence_2
+
+namespace homogenization_finiteness
+theorem cons_one_prefix : derivation_frame_existence.height_bounds_and_homogenization := derivation_frame_existence.cons_one_prefix
+theorem derive_from_bundle_fock_space_operator_algebra_3 : derivation_frame_existence.main_multivariable_approximation := derivation_frame_existence.derive_from_bundle_fock_space_operator_algebra_3
+end homogenization_finiteness

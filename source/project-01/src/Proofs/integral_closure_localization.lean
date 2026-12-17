@@ -1,0 +1,90 @@
+module
+public import Proofs.integral_closure_localization_2
+public import Proofs.graded_integral_closure
+public import Proofs.regular_base_change
+public import Proofs.extended_vanishing_ideal
+public import Proofs.frame_integral_dependence
+public import Proofs.hypersurface_height_dimension
+public import Proofs.principal_ideal_localization
+public import Proofs.height_codimension_bound
+public import Proofs.infinite_field_subspace_avoidance
+public import Proofs.homogeneous_scaling_integral_closure
+public import Proofs.weighted_homogeneous_embedding
+public import Proofs.graded_unit_decomposition
+public import Proofs.integral_closure_finite
+public import Proofs.integral_closure_noetherian
+public import Proofs.graded_scaling_integrality
+public import Proofs.weighted_dilation_decomposition
+public import Proofs.krull_dim_integral_ext
+public import Proofs.local_maximal_ideal_principal
+public import Proofs.regular_localization_integral
+public import Proofs.krull_dim_hypersurface
+public import Proofs.integral_closure_proposition
+public import Proofs.finite_avoidance_regular
+public import Proofs.coprime_power_factorization
+public import Proofs.regular_tensor_spreading
+public import Proofs.mvpoly_unit_scaling
+public import Proofs.relation_ideal_integrality
+public import Proofs.localization_radical_surjectivity
+public import Proofs.weighted_vanishing
+
+@[expose] public section
+
+namespace bounded_height_framework_2.gaussian_theta_transformations.integral_closure_weighted_homogeneous
+
+theorem integral_closure_full_properties_integral_closure_weighted_homogeneous_2 : integral_closure_full_properties_integral_closure_weighted_homogeneous_3 :=
+  implication_integral_closure_weighted_homogeneous_2 integral_closure_is_finite_module_integral_closure_weighted_homogeneous
+    integral_closure_noetherian_integrally_closed_integral_closure_weighted_homogeneous_2
+
+theorem localization_surjectivity_from_integral_dep_integral_closure_weighted_homogeneous_2 : localization_surjectivity_from_integral_dep_integral_closure_weighted_homogeneous_3 :=
+  implication_integral_closure_weighted_homogeneous_3 is_integral_closure_weighted_homogeneous
+    localization_surjectivity_from_radical
+
+theorem associated_prime_height_one_integral_closure_weighted_homogeneous_3 : associated_prime_height_one_integral_closure_weighted_homogeneous_2 :=
+  implication_integral_closure_weighted_homogeneous_4 local_maximal_associated_principal_holds
+    principal_ideal_implies_height_one
+
+theorem span_avoidance_regular_quotient_thm : span_avoidance_regular_quotient :=
+  implication_integral_closure_weighted_homogeneous_5 associated_prime_height_one_integral_closure_weighted_homogeneous_3 finite_avoidance_regular_element_holds
+    infinite_field_nonzero_avoidance_integral_closure_weighted_homogeneous_3
+
+theorem away_localization_common_denominator_thm : away_localization_common_denominator :=
+  implication_integral_closure_weighted_homogeneous_6 coprime_power_factorization_holds away_localization_coprime_lift_integral_closure_weighted_homogeneous_3
+
+theorem height_bound_from_codimension_two_thm : height_bound_from_codimension_two :=
+  implication_integral_closure_weighted_homogeneous_7 krull_dim_hypersurface_proof krull_dim_preserved_under_integral_extension_integral_closure_weighted_homogeneous_2
+    hypersurface_integral_height_one_implies height_one_integral_bound_implies_codimension_bound
+
+theorem integrally_closed_and_components_integral_thm : integrally_closed_and_components_integral :=
+  combine_integral_closure_results integral_components_preserved_integral_closure_weighted_homogeneous_2
+    main_result_alias_integral_closure_weighted_homogeneous
+
+theorem flat_localization_away_exists_thm : flat_localization_away_exists :=
+  fun D R _ _ _ _ _ => derivation_lift_etale_smooth.exists_flat_localization_away D R
+
+theorem nonzero_divisor_spreading_thm : nonzero_divisor_spreading :=
+  fun D _ _ _ _ _ _ _ hg => derivation_lift_etale_smooth.nonZeroDivisors_base_change (A := D) hg
+
+theorem weakly_regular_spreading_thm : weakly_regular_spreading :=
+  fun D _ _ _ _ _ _ _ h => derivation_lift_etale_smooth.weakly_regular_base_change (A := D) h
+
+theorem smul_regular_spreading_thm : smul_regular_spreading :=
+  smul_regular_spreading_from_auxiliary_hypotheses flat_localization_away_exists_thm nonzero_divisor_spreading_thm weakly_regular_spreading_thm
+    combined_spreading_implication_integral_closure_weighted_homogeneous_2
+
+theorem integral_closure_localization_criterion_holds : integral_closure_localization_criterion_integral_closure_weighted_homogeneous_3 :=
+  integral_closure_localization_criterion_integral_closure_weighted_homogeneous_2 smul_regular_spreading_thm away_localization_common_denominator_thm
+
+theorem integrally_closed_extension_holds : integrally_closed_extension :=
+  integral_closure_implication_main integral_closure_full_properties_integral_closure_weighted_homogeneous_2
+    (main_implication_chain integral_closure_full_properties_integral_closure_weighted_homogeneous_2 placeholder_linear_independence_submodule)
+
+theorem gaussian_sum_bound_integral_closure_weighted_homogeneous (g M : ℕ) (ε : Type) [Finite ε] (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ)
+    (epsilon_fn : ε → ℕ) (hA : extended_ideal_properties g M E epsilon_fn) : prime_ideal_extension_exists g M :=
+  integral_extension_from_conditions opaque_theorem_16 main_result_52 integrally_closed_extension_holds g M ε
+    E epsilon_fn hA
+
+theorem of_gaussian_theta_transformations_4 (h : frame_integral_dependence) : bounded_height_framework_2.gaussian_theta_transformations.uniform_frame_lifting_existence :=
+  main_implication_result_integral_closure_weighted_homogeneous h
+
+end bounded_height_framework_2.gaussian_theta_transformations.integral_closure_weighted_homogeneous

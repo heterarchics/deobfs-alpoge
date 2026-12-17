@@ -1,0 +1,43 @@
+import Proofs.ideal_saturation_inst
+import Proofs.local_root_existence
+import Proofs.root_manifold_existence
+import Proofs.dual_algebra_extension
+import Proofs.local_root_jacobian
+import Proofs.chain_pullback_transfer
+import Proofs.spectral_sl2_implication_2
+import Proofs.determinant_linear_map
+import Proofs.chart_transition_maps
+import Proofs.trivial_implication_chain
+import Proofs.eigenvalue_pullback
+import Proofs.opaque_implication_chain
+import Proofs.operator_approximation_transfer
+import Proofs.continuous_analytic_root_fn
+import Proofs.extended_hypotheses_approximant
+import Proofs.local_isometry_decomp
+import Proofs.isometry_decomposition_const
+import Proofs.syzygy_lift_condition
+
+namespace ideal_saturation_main_theorems
+
+theorem spectral_sl2_analytic.main_implication_bundle_instance : spectral_sl2_analytic.main_implication_bundle where
+  trivial_type_class := spectral_sl2_analytic.extended_hypotheses_implies_local_root_existence
+  tau_le_W := spectral_sl2_analytic.main_implication_chain_spectral_sl2_analytic_15
+  matrix_determinant_diophantine_approximation := spectral_sl2_analytic.extended_hypotheses_imply_dual_algebra_extension
+  descent_approximation_framework := spectral_sl2_analytic.main_theorem_chain_spectral_sl2_analytic
+  smoothness_elimination_density := spectral_sl2_analytic.main_result_full_spectral_sl2_analytic
+  lie_algebra_analytic := spectral_sl2_analytic.main_implication_chain_spectral_sl2_analytic_6
+  polynomial_growth_bound := spectral_sl2_analytic.main_implication_spectral_sl2_analytic_2
+  chart_transition_maps := spectral_sl2_analytic.covering_functoriality_implication
+  ideal_theory_prime := spectral_sl2_analytic.trivial_chain_implies_operator_pullback
+  eigenvalue_condition_pullback := spectral_sl2_analytic.base_hypotheses_imply_root_function_construction
+  homogeneous_valuation_norm_bounds := spectral_sl2_analytic.implication_chain_9
+  algebra_tower_analytic_eval := spectral_sl2_analytic.base_hypotheses_imply_operator_approximation
+  second_derivative_analysis := spectral_sl2_analytic.root_function_covering_operator_main
+  polynomial_scalar_norm_bounds := spectral_sl2_analytic.extended_hypotheses_imply_approximant_existence
+  local_isometry_decomposition_2 := spectral_sl2_analytic.local_isometry_decomposition_implication
+  surjection_and_height_transfer := spectral_sl2_analytic.existence_of_constant_from_isometry_decomposition
+  valuation_subring_ratio_cover := spectral_sl2_analytic.extended_hypotheses_implies_syzygy_condition
+
+theorem base_case_ideal_saturation_main_theorems_2 (a : ℕ) (ha : 0 < a) : height_bounds_and_homogenization a 0 := spectral_sl2_analytic.main_implication_bundle_instance.cons_one_prefix (spectral_sl2_analytic.instance_construction_ideal_saturation_main_theorems.construct_base_hypotheses spectral_sl2_analytic.preimage_2) a ha
+
+end ideal_saturation_main_theorems

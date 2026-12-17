@@ -1,0 +1,24 @@
+import Proofs.independence_tower_height
+
+set_option autoImplicit false
+noncomputable section
+namespace fast_growing_bounds_algebraic.Z
+open almost_complex_lattice_automorphic almost_complex_lattice_automorphic.Z almost_complex_lattice_automorphic.H Matrix MvPolynomial
+open matrix_quadratic_form_bounds.linear_recurrence_and_polynomial_bounds (integer_matrix_properties Indep)
+open theta_series_lie_algebra.height_bounds_and_theta_series_approximation (normalized_log_discriminant_height_bounds_and_theta_series_approximation)
+open Module (finrank)
+open Height (logHeight logHeight₁)
+def neighborhood_property : Prop := ∀ (k : vector_field_and_frame_conditions) [NumberField k] (s R a m : ℕ) (ν β : Type) [Fintype ν] [Fintype β] (κ : β → Type) [∀ b, Fintype (κ b)]
+  (w : Fin s → k) (y : ν → k) (d : Fin s → ν → k) (Q : ν → MvPolynomial (Option (Fin s)) ℤ) (X : ∀ b, κ b → k) (e : β → ℤ),
+  growth_param_conditions R → s + Fintype.card ν + a + m ≤ R →
+  (∀ q, integer_matrix_properties (Q q) R (2 ^ R) ∧ aeval (fun o : Option _ => o.elim (y q) w) (Q q) = 0 ∧
+    aeval (fun o : Option _ => o.elim (y q) w) (pderiv none (Q q)) ≠ 0 ∧
+    ∀ c, d c q * aeval (fun o : Option _ => o.elim (y q) w) (pderiv none (Q q)) +
+      aeval (fun o : Option _ => o.elim (y q) w) (pderiv (some c) (Q q)) = 0) →
+  Indep w (A 4 R) → (∀ b, X b ≠ 0) →
+  (∀ (v : AbsoluteValue k ℝ) (t : ℝ), 0 ≤ t → (∀ p q, v (p + q) ≤ Real.exp t * max (v p) (v q)) → ∃ I : Fin s → ν,
+    (of fun i j => d i (I j)).det ≠ 0 ∧ ∑ b, e b * Real.log (⨆ i, v (X b i)) ≤
+      a * (Real.log (v (of fun i j => d i (I j)).det) - ∑ j, 2 * Real.posLog (v (y (I j)))) + m * t) →
+  ∑ b, e b * logHeight (X b) ≤ ∑ c, logHeight₁ (w c) + A 4 R * finrank ℚ k * (normalized_log_discriminant_height_bounds_and_theta_series_approximation k + finrank ℚ k)
+def main_theorem_implication_independence_tower : Prop := good_triples_height.H.number_field_height_bound_height_growth_bounds_2 (approximation_growth_bounds.iterated_power_tower_bounded_height_finiteness 20) → large_radius_conclusion → neighborhood_property
+end fast_growing_bounds_algebraic.Z

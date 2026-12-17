@@ -1,0 +1,14 @@
+import Proofs.bounded_approximation
+import Proofs.additive_error_approximation
+import Proofs.growth_function_transfer
+
+namespace bounded_height_framework.smooth_proper_integral_curve
+open height_bound_conjectures_2
+
+theorem height_upper_bound_at_iterated_ackermann_24 : height_upper_bound_with_growth (iterated_ackermann_composite_height_bound_conjectures_3 24) :=
+  growth_function_property_transfer finite_bad_locus_property_field_extension_valuation_2 conclusion_bundle_theorem.separable_polynomial_pair_statement_theorem (monotone_in_first_arg_field_extension_valuation 23) (fun s => (filtration_shift_parameters s).1)
+    fun s g n pos le => (((filtration_shift_parameters s).2 g pos).2 n le).1
+
+theorem height_approximation_with_error_at_iterated_ackermann_24 : height_approximation_with_error (iterated_ackermann_composite_height_bound_conjectures_3 24) := disc_mordell_implies_height_approximation additive_error_bound_main height_upper_bound_at_iterated_ackermann_24
+
+end bounded_height_framework.smooth_proper_integral_curve

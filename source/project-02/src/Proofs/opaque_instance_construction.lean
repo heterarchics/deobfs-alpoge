@@ -1,0 +1,74 @@
+import Proofs.box_twist_dimension_bound
+import Proofs.polynomial_growth_bound
+import Proofs.covering_map_fiber_product
+import Proofs.bounded_set_closure
+import Proofs.factorial_ratio_pullback
+import Proofs.pullback_linear_independence
+import Proofs.forward_difference_bounds
+import Proofs.embedding_norm_bound
+import Proofs.transcendence_basis_prop
+import Proofs.weighted_seminorm_bounds
+import Proofs.analytic_approximation_covering
+import Proofs.dimension_covering_bounds
+import Proofs.psh_integral_properties
+import Proofs.forward_diff_asymptotic
+import Proofs.monotone_along_ray
+import Proofs.preconnected_neighborhood
+import Proofs.diophantine_approximation_3
+import Proofs.exponential_weight_bounds
+import Proofs.mv_poly_vanishing_ball
+import Proofs.module_shift_dimension_bounds
+import Proofs.partition_unity_order
+import Proofs.good_sequence_valuation
+import Proofs.weight_perturbation_basis
+import Proofs.quadratic_form_energy_bounds
+import Proofs.polynomial_scaling_independence
+import Proofs.valuation_covering_bound
+import Proofs.volume_derivative_bounds
+import Proofs.lipschitz_gradient_closure
+import Proofs.valuation_covering_transfer
+import Proofs.covering_dimension_bounds
+import Proofs.valuation_dimension_covering
+import Proofs.sublevel_set_dimension
+import Proofs.degree_limsup_jacobian
+import Proofs.lipschitz_volume_monotonicity
+
+namespace bounded_height_framework.height_bound_conjectures_2.valuation_dimension_and_covering_bounds
+
+theorem seq_elem : valuation_subring_axioms where
+  finite_diff_ineq := finite_difference_inequality_main
+  iterated_divided_difference := lipschitz_gradient_closure_proof
+  monotone_along_ray_2 := monotone_along_ray_theorem
+  bound_x_minus_y := main_theorem_box_twist_to_dimension_bound
+  dim_bound_pullback := main_result_255
+  valuation_dim_covering_bounds := box_twist_dimension_bounds_imply_multiplicity
+  valuation_dim_implication := main_theorem_box_twist_dimension_holds
+  mult_chart_invariance := conjunction_implies_multiplicity_chart_invariance
+  common := reduced_basis_triple_implication
+  pullback_multiplicity_2 := main_result_prop_b_valuation_dimension_and_covering_bounds
+  h_weight_limit := box_twist_len_weight_asymptotic
+  chord_slope_val_bound := volume_derivative_inequality_main
+  scaled_volume_lower_bound := is_valuation_dimension_and_covering_bounds_3
+  evaluation := wronskian_linear_map_proof
+  orbit_eventually_not_proportional := opaque_main_result_step
+  spec_injective_is_dominant := main_result_133
+  volume_approx_scaling := box_twist_to_volume_approximation_by_scaling
+  volume_monotonicity_lipschitz_2 := box_twist_len_condition_implies_volume_monotonicity_lipschitz
+  dual := dual_derivations_existence_2
+  diamond := main_result_prop_l
+  lowerBound := cone_circle_average_bound_valuation_dimension_and_covering_bounds
+  analytic_approx_vanishing_2 := main_result_placeholder
+  analytic_approximation_vanishing := main_theorem_prop_o
+  prop_interp_bound := main_result_70
+  base_setup_properties_2 := main_result_valuation_dimension_and_covering_bounds
+  star := main_result_77
+  exists_automorphism_scaling_root := main_result_71
+  dim_bound_implication := prop_c_holds_valuation_dimension_and_covering_bounds
+  deep := opaque_main_theorem_unconditional
+  main_theorem_assembly_valuation_transcendence_main := prop_d_main_implication
+  core := main_theorem_implication_instance
+  prop_e_hypothesis_chain_2 := core_main_result_analytic_approximation_and_vanishing
+  limit := main_theorem_34
+  positivity := weight_function_perturbation_positivity
+
+end bounded_height_framework.height_bound_conjectures_2.valuation_dimension_and_covering_bounds

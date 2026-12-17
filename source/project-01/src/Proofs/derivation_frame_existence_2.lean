@@ -1,0 +1,127 @@
+import Proofs.matrix_gramian_commutator
+import Proofs.commuting_aeval_hom
+import Proofs.fock_space_realization
+import Proofs.weighted_summability_lift
+import Proofs.fock_ccr_relations
+import Proofs.projection_convergence
+import Proofs.fock_operator_convergence
+import Proofs.summable_inner_product_limit
+import Proofs.clifford_algebra_representation
+import Proofs.fock_ccr_approximation
+import Proofs.bounded_operator_commutators
+import Proofs.kahler_symmetric_decomposition
+import Proofs.power_series_well_defined
+import Proofs.perturbation_solvability
+import Proofs.fock_space_operator
+import Proofs.seminorm_triangle_bounds
+import Proofs.poly_coefficients_and_size
+import Proofs.analytic_linear_bound
+import Proofs.isolated_zero_ideal
+import Proofs.homogeneous_spectral_approximation
+import Proofs.local_to_global_invariant
+import Proofs.poly_substitution_properties
+import Proofs.subst_analytic_limit
+import Proofs.eval_degree_spectral_bound
+import Proofs.approx_eq_algebra_laws
+import Proofs.clifford_anticommutator
+import Proofs.approx_fock_operator
+import Proofs.anticommutator_nilpotent
+import Proofs.computable_determinant_height
+import Proofs.monomial_inner_product
+import Proofs.fock_space_operator_algebra
+import Proofs.fock_space_implication_chain
+import Proofs.energy_quadratic_bounds
+import Proofs.uniform_fock_space_bound
+import Proofs.kahler_decomposition_bounded
+import Proofs.multi_factorial_interpolation
+import Proofs.opaque_implication_chain_10
+import Proofs.kernel_decomposition_orthogonality
+import Proofs.orthonormal_projection_norms
+import Proofs.commutator_bilinear_expansion
+import Proofs.frobenius_norm_bounds
+import Proofs.fock_space_gramian
+import Proofs.operator_norm_commutation
+import Proofs.nilpotent_commutator_norm_bounds
+import Proofs.triple_hypothesis_chain
+import Proofs.log_determinant_lipschitz
+import Proofs.fock_space_operator_norm
+import Proofs.composition_chain_implication
+import Proofs.transcendence_main_implication_2
+import Proofs.subharmonic_analytic_bounds
+import Proofs.subharmonic_global_bound_2
+import Proofs.maximum_principle_liouville
+import Proofs.subharmonic_norm_bound_2
+import Proofs.liouville_main_result
+import Proofs.inner_product_norm_agreement
+import Proofs.jacobian_inverse_bound
+import Proofs.twisted_derivation_module
+import Proofs.log_function_polynomial_conv
+import Proofs.analytic_continuation_chain
+
+namespace derivation_frame_existence
+
+theorem spectral_sl2_analytic.row_at_label : spectral_sl2_analytic.parameterized_hypothesis_scheme where
+  ackermann_13 := spectral_sl2_analytic.commuting_family_aeval_existence
+  weighted_summable_submodule := spectral_sl2_analytic.fock_space_realization_exists
+  zmod_two := spectral_sl2_analytic.fock_realization_uniqueness_holds
+  uniform_scaling_bound := spectral_sl2_analytic.fock_implies_ccr_main
+  surjectivity_from_section := spectral_sl2_analytic.fock_implies_projection_approximation_proof
+  compactness_and_coefficient_bounds := spectral_sl2_analytic.fock_implies_bounded_orbit_convergence_fock_space_operator_algebra_3
+  prime_ideal_from_open_set := spectral_sl2_analytic.rename_option_to_sum
+  clifford_algebra_representations := spectral_sl2_analytic.exists_orthogonal_nilpotent_pair_proved
+  isderm_structure_2 := spectral_sl2_analytic.fock_space_implies_ccr_and_approximation_chain
+  ideal_dimension_formula := spectral_sl2_analytic.alias_of_prior_result
+  G2 := spectral_sl2_analytic.kahler_decomposition_alias
+  poly_q := spectral_sl2_analytic.system_power_series
+  lie_adjoint_and_bilinear_forms := spectral_sl2_analytic.iteration_term_properties_implies_perturbation_solvability
+  matrix_bound_from_data := spectral_sl2_analytic.implies_to_fock_space_operator_algebra
+  least_value_vanishing := spectral_sl2_analytic.main_result_fock_space_operator_algebra_2
+  e_two_arg_function := spectral_sl2_analytic.smooth_implies_analytic_alias
+  A1 := spectral_sl2_analytic.spectral_decomposition_axioms_hold
+  A2 := spectral_sl2_analytic.alias_main_result
+  coeff_map_ideal_image := spectral_sl2_analytic.spectral_axioms_imply_differentiable_approximation
+  rational_or_closure_prop := spectral_sl2_analytic.theorem_composition
+  etale_subring_valuation := spectral_sl2_analytic.substitution_properties_hold
+  height_bound_thue_siegel := spectral_sl2_analytic.main_implication_chain_spectral_sl2_analytic_2
+  holomorphic_approximation := spectral_sl2_analytic.spectral_triple_row_corollary
+  K1 := spectral_sl2_analytic.box_twist_len_condition_holds
+  K2 := spectral_sl2_analytic.box_twist_len_implies_leibniz_rule
+  base_case_prop := spectral_sl2_analytic.implication_chain_fock_space_operator_algebra_3
+  residue_ring_homomorphism := spectral_sl2_analytic.box_twist_len_implies_additive_decomposition
+  weighted_finsupp_sum_def := spectral_sl2_analytic.main_implication_chain_spectral_sl2_analytic_14
+  E2 := spectral_sl2_analytic.implies_opaque_to_opaque
+  lie_adjugation_intertwining := spectral_sl2_analytic.integration_by_parts_base_case
+  weight_decomposition_proximity := spectral_sl2_analytic.mollification_axioms_hold
+  valuation_integrality_spectral := spectral_sl2_analytic.opaque_five_hypothesis_implication
+  E6 := spectral_sl2_analytic.main_implication_spectral_sl2_analytic_3
+  E7 := spectral_sl2_analytic.kahler_decomposition_via_implication_chain
+  height_bound_implications := spectral_sl2_analytic.commuting_family_algebraic_separation_implication
+  N2 := spectral_sl2_analytic.opaque_implication_chain_of_four_propositions
+  T1 := spectral_sl2_analytic.main_implication_from_models_and_conditions
+  iterated_tower_bounds := spectral_sl2_analytic.composition_theorem_ax_cost_function
+  approximation_hypotheses_valuation_definitions := spectral_sl2_analytic.main_composite_theorem_opaque_chain
+  M0 := spectral_sl2_analytic.matrix_embedding_properties_fock_space_operator_algebra_2
+  exp_half_product := spectral_sl2_analytic.main_result_fock_space_operator_algebra_3
+  M2 := spectral_sl2_analytic.matrix_embedding_implies_nearby_commutator_inequality
+  limit_height_properties := spectral_sl2_analytic.matrix_embedding_implies_nilpotent_commutator_bound
+  valuation_integral_closure_convergence := spectral_sl2_analytic.triple_hypothesis_implies_opaque_conclusion
+  transfer_structure_and_integral_closure := spectral_sl2_analytic.analytic_log_concavity_instance
+  teichmuller_lifting_and_ramification := spectral_sl2_analytic.main_implication_chain_fock_space_operator_algebra_2
+  function_class_existence := spectral_sl2_analytic.theorem_composition_chain
+  galois_pullback_actions := spectral_sl2_analytic.main_implication_14
+  S0 := spectral_sl2_analytic.subharmonic_axioms_hold
+  S1 := spectral_sl2_analytic.subharmonic_axioms_imply_global_bound
+  kth_power_subalgebra_galois_action := spectral_sl2_analytic.subharmonic_axioms_imply_liouville
+  monotone_and_tensor := spectral_sl2_analytic.norm_bound_on_ball_from_subharmonic
+  root_counting_bound := spectral_sl2_analytic.main_result_170
+  ring_hom_row_transfer := spectral_sl2_analytic.substitution_norm_implies_equivariance
+  finite_orbit_finiteness := spectral_sl2_analytic.main_result_implication_chain_variant
+  pair_data_approximation_germ_main := spectral_sl2_analytic.lift_composition_from_homogeneous_poly_properties
+  valuation_subring_integrality_5 := spectral_sl2_analytic.main_theorem_assembly_fock_space_operator_algebra
+  main_approximation := spectral_sl2_analytic.theorem_main
+
+theorem cons_one_prefix : height_bounds_and_homogenization := spectral_sl2_analytic.row_at_label.cons_one_prefix
+
+theorem derive_from_bundle_fock_space_operator_algebra_3 : main_multivariable_approximation := spectral_sl2_analytic.row_at_label.derive_from_bundle_fock_space_operator_algebra_3
+
+end derivation_frame_existence

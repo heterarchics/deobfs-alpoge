@@ -1,0 +1,2 @@
+module
+public import Proofs.polynomial_coefficient_norm

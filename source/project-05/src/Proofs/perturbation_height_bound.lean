@@ -1,0 +1,67 @@
+module
+public import Proofs.height_coefficient_bounds
+public import Proofs.root_adjoining_growth_bounds
+public import Proofs.height_growth_bounds_2
+public import Proofs.poly_growth_bounds
+public import Proofs.valuation_growth_bounds_2
+public import Proofs.minpoly_divisibility_trace
+public import Proofs.difference_polynomial_adjoin
+public import Proofs.charpoly_embedding_factorization
+public import Proofs.root_height_bound
+public import Proofs.monic_splitting_lift
+public import Proofs.valuation_galois_stability
+public import Proofs.galois_valuation_fixed
+public import Proofs.galois_valuation_preservation
+public import Proofs.root_of_unity_sum
+public import Proofs.galois_resolvent_valuation
+public import Proofs.valuation_determinant_selection
+public import Proofs.valuation_height_decomposition
+public import Proofs.valuation_galois_properties
+public import Proofs.absval_log_bound
+public import Proofs.galois_valuation_height
+public import Proofs.valuation_ideal_ramification_degree
+public import Proofs.valuation_ramification_index
+public import Proofs.prime_valuation_ideal
+public import Proofs.galois_height_bound
+public import Proofs.inertia_ramification_index
+
+@[expose] public section
+
+namespace bounded_height_framework.height_bound_implications.bounded_model_framework
+open bounded_height_framework.height_bound_implications.Core bounded_height_framework.height_bound_implications.algebraic_height_bounds_4
+
+def composed_growth_bound_function : ℕ → ℕ :=
+  tower_growth_bound_algebraic_height_bounds_5 (total_cost_function (root_adjoining_and_growth_bounds.composed_bound_function_root_adjoining_and_growth_bounds bound_function_b_algebraic_height_bounds_5) partial_derivatives_and_valuation_bounds.def_b_total_sq
+    minpoly_divisibility_and_trace_expansion.aux_total_bound_b)
+
+def parametric_nat_function_with_doubled_step (sum_lo_sq_times : ℕ → ℕ) (geometric_bound_sequence : ℕ → ℕ → ℕ) (d n : ℕ) : ℕ :=
+  iterated_triple_composition_b (cumulative_sum_with_penalty dual_extension_main_theorem.large_bound_expr logheight_one_bound.quadratic_growth_bound_height_bounds_and_growth_estimates composed_growth_bound_function fun b => sum_lo_sq_times (cardinality_upper_bound_formula b))
+    (fun b m => 2 * scaled_bound_bounded_model_framework_2 cardinality_upper_bound_formula geometric_bound_sequence b m) d n
+
+theorem opaque_main_theorem_instance_bounded_model_framework : finite_place_bounds :=
+  opaque_main_theorem_hypotheses main_result_9_2 subalgebra_extension_existence.galois_invariant_element_is_integer_main main_result_80 (main_theorem_implication_proof galois_invariant_valuation_instance main_result_placeholder_algebraic_height_bounds_5 eigenvalue_valuation_bound_result valuation_determinant_selection_proof unit_decomposition_theorem)
+    absolute_value_height_bound_algebraic_height_bounds_5_3 averaged_height_vanishes_algebraic_height_bounds_5_3 valuation_degree_formula_algebraic_height_bounds_5_3 height_upper_bound_via_embedding_algebraic_height_bounds_5_3 height_bound_with_discriminant_applied
+
+theorem perturbation_bound_large_bound_to_step_down : imaginary_form_dominates dual_extension_main_theorem.large_bound_expr step_down_property := fun _ hG _ _ _ _ _ _ S hd hX hdb hrel =>
+  dual_extension_main_theorem.nonempty_extension_of_bound multivariate_polynomial_height_axioms_hold integral_element_height_axioms_hold algebraic_closure_surjectivity_holds root_height_bound_algebraic_height_bounds_5_3 root_existence_lift_proposition number_field_height_bounds_main hG S hd hX
+    hdb hrel
+
+theorem perturbation_bound_composed_to_height_lower : imaginary_form_dominates (root_adjoining_and_growth_bounds.composed_bound_function_root_adjoining_and_growth_bounds bound_function_b_algebraic_height_bounds_5) number_field_generator_property := fun _ hG =>
+  root_adjoining_and_growth_bounds.growth_rate_transfer charpoly_factors_over_embeddings_main algebraic_closure_surjectivity_holds integral_element_height_axioms_hold root_height_bound_algebraic_height_bounds_5_3 p_main
+    (fun G _ h => dominates_bound_function G h) hG
+
+theorem perturbation_bound_total_sq_to_implicit_height : imaginary_form_dominates partial_derivatives_and_valuation_bounds.def_b_total_sq implicit_function_height_bound := by
+  intro G hG X b s Θ 𝒟 v j hX quadratic_form_bound_by_rank hΘ total_coeff_degree boolean_component_weight h₁ h₂
+  obtain ⟨P₀, hP₀, hs, h_matrix_identity⟩ :=
+    partial_derivatives_and_valuation_bounds.auxiliary_polynomial_existence_partial_derivatives_and_valuation_bounds integral_element_height_axioms_hold height_coefficient_bound_main number_field_height_bounds_main v hX quadratic_form_bound_by_rank hΘ total_coeff_degree boolean_component_weight
+  obtain ⟨P, hPs, poly_nonvanishing, hn, hj⟩ := partial_derivatives_and_valuation_bounds.exists_polynomial_nonvanishing_partial_derivatives_at_root derivation_chain_rule_algebraic_height_bounds_5_3 𝒟.D v j h₁ h₂ hX P₀ hP₀ hs h_matrix_identity
+  exact ⟨P, partial_derivatives_and_valuation_bounds.val_at_mono_bound hX hPs (hG b), poly_nonvanishing, hn, hj⟩
+
+theorem height_bound_via_parametric_nat_function {sum_lo_sq_times : ℕ → ℕ} {geometric_bound_sequence : ℕ → ℕ → ℕ} (hV : minimal_structure_bound_holds sum_lo_sq_times geometric_bound_sequence) (d n : ℕ) :
+    diophantine_approximation_height_bounds.height_bound_property_diophantine_approximation_height_bounds d (1 / (n + 1)) (parametric_nat_function_with_doubled_step sum_lo_sq_times geometric_bound_sequence d n) :=
+  diophantine_approximation_bound_bounded_model_framework hV perturbation_bound_large_bound_to_step_down (fun _ hG => logheight_one_bound.growth_bound_implies_main_height_bounds_and_growth_estimates charpoly_factors_over_embeddings_main hG)
+    (field_exchange_coords_composed_perturbation_bound perturbation_bound_composed_to_height_lower perturbation_bound_total_sq_to_implicit_height
+      (minpoly_divisibility_and_trace_expansion.growth_bound_from_aux integral_element_height_axioms_hold height_coefficient_bound_main number_field_height_bounds_main fun _ => le_rfl))
+    opaque_main_theorem_instance_bounded_model_framework d n
+
+end bounded_height_framework.height_bound_implications.bounded_model_framework

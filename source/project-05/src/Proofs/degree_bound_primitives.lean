@@ -1,0 +1,29 @@
+module
+public import Proofs.height_bound_properties
+public import Proofs.degree_bound_formula
+public import Proofs.height_scaling_subfield
+public import Proofs.spectrum_conjecture_chain
+public import Proofs.discriminant_height_bound_2
+
+@[expose] public section
+
+noncomputable section
+
+namespace bounded_height_framework.height_conjectures_and_cross_ratio.equal_sums_powers_main
+
+open bounded_height_framework.height_conjectures_and_cross_ratio
+
+def explicit_bound_formula_properties : Prop :=
+  equiv_preserves_height_conjectures_and_cross_ratio_3 → reduction_to_good_form_conjecture → coefficient_integrality_property_height_conjectures_and_cross_ratio → polynomial_subfield_lifting → boundedness_transfer_under_scalar_extension_height_conjectures_and_cross_ratio_2 → adjoin_root_descent_property →
+    bound_bootstrap_property_height_bound_framework_5_2
+
+def periodic_point_monotone_3 : Prop := equiv_preserves_height_conjectures_and_cross_ratio_3 → reduction_to_good_form_conjecture → bound_increment_property_height_bound_framework_5_2
+
+def polynomial_inequality_d_J : Prop :=
+  finite_basis_extraction_height_conjectures_and_cross_ratio → single_generator_combination → discriminant_lower_bound_height_conjectures_and_cross_ratio → log_height_estimates → discriminant_log_bound_height_bound_framework_5 degree_bound_formula_height_bound_framework_5
+
+def primrec_polynomials : Prop := Primrec degree_bound_formula_height_bound_framework_5
+
+def primrec2_sum_range : Prop := ∀ B : ℕ → ℕ → ℕ, Primrec₂ B → Primrec₂ (explicit_bound_formula_height_bound_framework_5 B)
+
+end bounded_height_framework.height_conjectures_and_cross_ratio.equal_sums_powers_main

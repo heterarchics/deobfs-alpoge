@@ -1,0 +1,39 @@
+import Proofs.meromorphic_germ_field
+import Proofs.valuation_ring_uniformizer
+import Proofs.germ_power_surjectivity
+import Proofs.root_scaling_separability
+import Proofs.analytic_continuation
+import Proofs.polynomial_map_injectivity
+import Proofs.ring_hom_complex_map_preservation
+import Proofs.local_analytic_independence
+import Proofs.hahn_series_map_2
+import Proofs.curve_matrix_map_identities
+import Proofs.valuation_divisibility_bounds
+import Proofs.poly_map_coefficients
+import Proofs.valuation_divided_power
+import Proofs.valuation_power_properties
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.cell_complex_analytic_continuation
+
+theorem seq_elem : valuation_subring_axioms where
+  cell_implies_prop := local_analytic_independence
+  implies_prop_a := opaque_implies_opaque_prop_2
+  implies_prop_c := curve_matrix_map_identities
+  prop_c_implies_prop_d := exponent_divisibility_bounds
+  implies_opaque_e := polynomial_map_coefficients
+  cell_hypotheses_imply_prop := main_result_210
+  analytic_continuation_from_axioms := valuation_power_properties
+
+theorem analytic_continuation_from_axioms (admissible_axioms_2 : admissible_axioms) (cells : integral_covering_and_lifting.coefficient_bundle.pair_with_step_bound) (embedding_structure_valuation_independence_properties : embedding_structure_sieve_bilinear_intersection_axioms) (implication_chain_3 : integral_schmidt_main)
+    (root_continuity_axiom_2 : root_continuation_monodromy.root_continuity_axiom) (puiseux_root_resolution_theorem : root_continuation_monodromy.puiseux_root_resolution) : height_bound_via_log_differences := by
+  have over_valuation_subring := integral_covering_and_lifting.germ_structure_main_theorem.meromorphic_germ_field
+  have manifold_implies := integral_covering_and_lifting.germ_structure_main_theorem.chart_section_properties
+  have nonvanishing_implies_approx := integral_covering_and_lifting.germ_structure_main_theorem.germ_power_surjectivity manifold_implies
+  have imp_chain_to_main := integral_covering_and_lifting.germ_structure_main_theorem.polynomial_root_scaling root_continuity_axiom_2 puiseux_root_resolution_theorem manifold_implies
+  have lattice_approximation_2 := integral_covering_and_lifting.germ_structure_main_theorem.analytic_continuation_punctured
+  have hahn_liftability := integral_covering_and_lifting.germ_structure_main_theorem.polynomial_map_injectivity cells
+  have field_prop := integral_covering_and_lifting.germ_structure_main_theorem.ring_hom_map_preservation cells imp_chain_to_main
+  exact seq_elem.top ⟨admissible_axioms_2, cells, embedding_structure_valuation_independence_properties, implication_chain_3, over_valuation_subring, manifold_implies, nonvanishing_implies_approx, lattice_approximation_2,
+    hahn_liftability, field_prop⟩
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.cell_complex_analytic_continuation

@@ -1,0 +1,238 @@
+module
+public import Proofs.additive_combinatorics_sieve_11
+public import Proofs.digit_approximation
+public import Proofs.decay_rate_existence
+public import Proofs.exponential_eta_defs
+public import Proofs.prime_detection_prop
+public import Proofs.compression_existence
+public import Proofs.sieve_cone_bounds
+public import Proofs.sieve_weight_bounds
+public import Proofs.sieve_parameter_bounds_3
+public import Proofs.rational_approximation_projection
+
+@[expose] public section
+
+open MeasureTheory
+open scoped NNReal BigOperators
+noncomputable section
+namespace additive_combinatorics_sieve
+
+set_option maxHeartbeats 800000 in
+theorem field_properties_combine (hL : prime_detection_prop) (hP : galois_field_major_prop) (hR : main_prop_existence) : galois_field_decomposition_property := by
+  obtain ⟨h_main_bound_7, h_kappa, shift_span_pair_third⟩ := galois_number_field_main_bound hP
+  obtain ⟨h_sieve_result, h_constants, theta_in_nonunits⟩ := main_sieve_result hL hP hR
+  have hκ : 10 ≤ max h_main_bound_7 h_sieve_result := le_trans h_kappa (le_max_left _ _)
+  obtain ⟨c, c', hc, sieve_card_bound⟩ := main_compression_existence_additive_combinatorics_sieve (max h_main_bound_7 h_sieve_result) hκ
+  refine ⟨c, c', by omega, ?_⟩
+  intro w m ℓ sc sc₁ g L preservation hℓ hn hn₁ hω₁ hT₁ he₁ hτ₁ hG₁ h_inv_n_pos pos_def_preserved of_target_result parameter_constraints_main h_log_y_eq h_p_adic_exp h_continuous hη
+    vr j₀ wd M a coord_i_le_k_sq htop hT
+  obtain ⟨h, k, S, G, cone_element_from_finset, det_diophantine, hτ, he, h_cone_property, cone_membership⟩ :=
+    sieve_card_bound m ℓ sc g L preservation hℓ hn of_target_result parameter_constraints_main h_log_y_eq h_p_adic_exp h_continuous hη coord_i_le_k_sq htop hT
+  change parameter_constraints_structure_additive_combinatorics_sieve (max h_main_bound_7 h_sieve_result) sc.ω g L m h k ⌊sc.lo⌋₊ ℓ S G wd at cone_element_from_finset
+  have bounded_integer_systems := cone_element_from_finset.mono h_kappa (le_max_left _ _)
+  have mono_bound_3 := cone_element_from_finset.mono h_constants (le_max_right _ _)
+  have hlo : sc.lo = (⌊sc.lo⌋₊ : ℝ) := parameter_constraints_main.2.2.2.2.2.2.1
+  have h_le_y_prime : sc.Y ≤ 4 * (⌊sc.lo⌋₊ : ℝ) := of_target_result.trans_eq (congrArg (fun t => 4 * t) hlo)
+  have h_one_le_pow_30 := cone_element_from_finset.m_lower_bound
+  have exponential_inverse_for_level_two : 2 ≤ m := by
+    have : (2 : ℝ) ≤ m := le_trans (by norm_num) h_one_le_pow_30
+    exact_mod_cast this
+  have h_wd_eq := cone_element_from_finset.wd_pos
+  have floor_log_pos : (0 : ℝ) < m := lt_of_lt_of_le (by norm_num) h_one_le_pow_30
+  have h_a_pos : 0 < (m : ℝ) ^ 2 * wd := by positivity
+  have m_pos_2 : 0 < (m : ℝ) * wd := by positivity
+  have hj := parameter_constraints_structure_additive_combinatorics_sieve.g_pos g L
+  have cone_element := cone_element_from_finset.ell_lower_bound
+  have norm_inv_two_complex_le_one : 2 ≤ c := by omega
+  have h_special_point : bump_function_properties_additive_combinatorics_sieve (1 / 20) (def_additive_combinatorics_sieve_2 (200 * ℓ) (1 / 20)) :=
+    property_of_composition (by norm_num) (by norm_num) (by linarith)
+  have hK : 2 * ((m : ℝ) ^ 2 * wd) ≤ g.β * Real.exp (g.K * g.η) := by
+    have := cone_element_from_finset.top_le; linarith
+  obtain ⟨iA, exponential_map_definition, hE⟩ := exponential_sum_estimate (A := 2 ^ h) (m := m) (j₀ := g.beta_times_exponential L)
+    (M := (m : ℝ) * wd) (a := (m : ℝ) ^ 2 * wd) h_special_point g Nat.one_le_two_pow exponential_inverse_for_level_two hj cone_element_from_finset.wd_times_m_bound
+    cone_element_from_finset.eight_m_wd_le_m_sq_wd cone_element_from_finset.beta_le_div_three hK cone_element_from_finset.eta_bound_7
+  have h_one_le_pow_7 : good_configuration_additive_combinatorics_sieve g L m h ℓ wd iA exponential_map_definition := hE
+  have h_intro_var_7 := cone_element_from_finset.m_ge_condition h_one_le_pow_7.1
+  set A := 2 ^ h with ha_def_2
+  set rr : ℕ → ℝ := fun α => g.β * Real.exp (exponential_map_definition α * g.η) / ((m : ℝ) ^ 2 * wd) with h_r_le_r_prime
+  simp only [M, a]
+  have h_poly_coeff_nonneg : (0 : ℝ) ≤ A := Nat.cast_nonneg _
+  have hpc : (200 : ℝ) ≤ ℓ ^ c := le_trans cone_element (le_self_pow₀ (by linarith) (by omega))
+  have hsr : ∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1 = ∑ α : Fin A, (A : ℝ) * rr α :=
+    (fin_prod_sum_reindex (fun p => rr p.1)).trans (by simp)
+  have hcard : ((A * A : ℕ) : ℝ) = ∑ _α : Fin A, (A : ℝ) := by simp
+  refine ⟨A * A, fun x => rr (finProdFinEquiv.symm x).1, fun x => (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt), fun x => iA (finProdFinEquiv.symm x).1, fun x => exponential_map_definition (finProdFinEquiv.symm x).1,
+    fun x => depth_ratio m A wd (rr (finProdFinEquiv.symm x).1) (finProdFinEquiv.symm x).2, sieve_weight_ratio m,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [ha_def_2]; positivity
+  · exact cone_element_from_finset.two_pow_h_sq_le_S_cubed.trans det_diophantine
+  · have hk := (sieve_bound_two_sided h_intro_var_7).1
+    have nonvanishing_log_representation := cone_element_from_finset.log_m_le_ell_pow_c norm_inv_two_complex_le_one
+    have hlm : 0 < Real.log m := Real.log_pos (by linarith)
+    calc (m : ℝ) / ℓ ^ c ≤ m / (2000 * Real.log m) :=
+          div_le_div_of_nonneg_left floor_log_pos.le (by positivity) nonvanishing_log_representation
+      _ ≤ sieve_weight_ratio m := hk
+  · exact (sieve_bound_two_sided h_intro_var_7).2
+  · intro x
+    obtain ⟨hr1, norm_inv_two_real_le_one⟩ := h_intro_var_7.mem_projective_bounded_iff _ (finProdFinEquiv.symm x).1.isLt
+    refine ⟨by linarith, norm_inv_two_real_le_one, ?_, h_intro_var_7.tiles _ (finProdFinEquiv.symm x).1.isLt⟩
+    rw [construction_n_equals_target h_intro_var_7 (finProdFinEquiv.symm x).1.isLt]
+    exact bounded_by_2m h_intro_var_7 _ (finProdFinEquiv.symm x).2.isLt
+  · intro x
+    exact h_intro_var_7.top_eq _ (finProdFinEquiv.symm x).1.isLt
+  · intro x i h1 h2
+    exact counting_function_equals_one h_intro_var_7 (finProdFinEquiv.symm x).1.isLt _ h1 h2
+  · intro x i hi
+    beta_reduce at hi
+    obtain ⟨h1, h2, -⟩ := h_intro_var_7.tiles _ (finProdFinEquiv.symm x).1.isLt
+    show tile_count_sequence g L m A k wd (rr (finProdFinEquiv.symm x).1) (exponential_map_definition (finProdFinEquiv.symm x).1) (finProdFinEquiv.symm x).2 i = 0
+    unfold tile_count_sequence
+    rw [if_neg (by omega), if_neg (by omega)]
+  · intro x
+    obtain ⟨-, -, h1, h2, -, -⟩ := h_one_le_pow_7.1 _ (finProdFinEquiv.symm x).1.isLt
+    have hee := exp_eta_le_50_49 g
+    have c_ge_thirty : (30 : ℝ) ≤ c := by exact_mod_cast (by omega : 30 ≤ c)
+    constructor
+    · rw [div_le_iff₀ (by linarith)]
+      have h3 := mul_le_mul_of_nonneg_right h1 (by linarith : (0 : ℝ) ≤ c)
+      have h4 := mul_le_mul_of_nonneg_left c_ge_thirty m_pos_2.le
+      linarith
+    · have h3 := mul_le_mul_of_nonneg_left hee (by linarith : (0 : ℝ) ≤ 1.3 * ((m : ℝ) * wd))
+      have h4 := mul_le_mul_of_nonneg_right c_ge_thirty m_pos_2.le
+      linarith
+  · intro x
+    exact measurable_additive_combinatorics_sieve_2 h_intro_var_7 _ _
+  · intro x μ hμ
+    have hμ' : g.beta_times_exponential L ≤ μ := hμ
+    obtain ⟨h1, h2⟩ := bounds_additive_combinatorics_sieve_2 h_intro_var_7 (finProdFinEquiv.symm x).1.isLt (finProdFinEquiv.symm x).2.isLt hμ'
+    refine ⟨h1, h2.trans (min_le_min le_rfl ?_)⟩
+    have hμp : 0 < μ := lt_of_lt_of_le hj hμ'
+    have hc1 : (1 : ℝ) ≤ c := by exact_mod_cast (by omega : 1 ≤ c)
+    exact div_le_div_of_nonneg_right (le_mul_of_one_le_left m_pos_2.le hc1) hμp.le
+  · intro x μ μ' hμ hμμ'
+    exact monotone_approx_x h_intro_var_7 (finProdFinEquiv.symm x).1.isLt (finProdFinEquiv.symm x).2.isLt hμ hμμ'
+  · intro x μ μ' hμ hμμ'
+    exact mu_times_monotone h_intro_var_7 (finProdFinEquiv.symm x).1.isLt (finProdFinEquiv.symm x).2.isLt hμ hμμ'
+  · intro x μ hμ hμ'
+    exact upper_bound_by_construction h_intro_var_7 (finProdFinEquiv.symm x).1.isLt (finProdFinEquiv.symm x).2.isLt hμ hμ'
+  · intro μ hμ
+    have hμ' : 2 * g.beta_times_exponential L ≤ μ := hμ
+    constructor
+    · have key : ∀ α : Fin A, (A : ℝ) * rr α * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) - 200 * A ≤
+          ∑ a : Fin A, rr α * depth_ratio m A wd (rr α) a (rr α * μ) := by
+        intro α
+        rw [← Finset.mul_sum, Fin.sum_univ_eq_sum_range (fun a => depth_ratio m A wd (rr α) a (rr α * μ))]
+        have h1 := lower_bound_on_sum_additive_combinatorics_sieve h_intro_var_7 α.isLt hμ'
+        obtain ⟨hr1, norm_inv_two_real_le_one⟩ := h_intro_var_7.mem_projective_bounded_iff _ α.isLt
+        have h2 := mul_le_mul_of_nonneg_left h1 (by linarith : (0 : ℝ) ≤ rr α)
+        have h3 := mul_le_mul_of_nonneg_right norm_inv_two_real_le_one (by linarith : (0 : ℝ) ≤ 100 * A)
+        linarith only [h2, h3]
+      have e1 : (∑ α : Fin A, (A : ℝ) * rr α) * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) =
+          ∑ α : Fin A, (A : ℝ) * rr α * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) := by
+        rw [Finset.sum_mul, Finset.sum_mul]
+      have e2 : (∑ _α : Fin A, (A : ℝ)) * ℓ ^ c = ∑ _α : Fin A, (A : ℝ) * ℓ ^ c := Finset.sum_mul _ _ _
+      calc (∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1) * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) - ((A * A : ℕ) : ℝ) * ℓ ^ c
+          ≤ ∑ α : Fin A, ((A : ℝ) * rr α * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) - 200 * A) := by
+            rw [hsr, hcard, e1, e2, Finset.sum_sub_distrib]
+            exact sub_le_sub le_rfl (Finset.sum_le_sum fun α _ => by linarith only [mul_le_mul_of_nonneg_left hpc h_poly_coeff_nonneg])
+        _ ≤ ∑ α : Fin A, ∑ a : Fin A, rr α * depth_ratio m A wd (rr α) a (rr α * μ) :=
+            Finset.sum_le_sum fun α _ => key α
+        _ = ∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1 * depth_ratio m A wd (rr (finProdFinEquiv.symm x).1) (finProdFinEquiv.symm x).2 (rr (finProdFinEquiv.symm x).1 * μ) :=
+            (fin_prod_sum_reindex (fun p => rr p.1 * depth_ratio m A wd (rr p.1) p.2 (rr p.1 * μ))).symm
+    · have key : ∀ α : Fin A, ∑ a : Fin A, rr α * (make_tile h_intro_var_7 α a α.isLt).flat_sequence_weight (rr α * μ) ≤
+          (A : ℝ) * rr α * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) + 200 * A := by
+        intro α
+        rw [← Finset.mul_sum,
+          Fin.sum_univ_eq_sum_range (fun a => (make_tile h_intro_var_7 α a α.isLt).flat_sequence_weight (rr α * μ))]
+        have h1 := upper_bound_on_sieve_weighted_sum h_intro_var_7 α.isLt hμ'
+        obtain ⟨hr1, norm_inv_two_real_le_one⟩ := h_intro_var_7.mem_projective_bounded_iff _ α.isLt
+        have h2 := mul_le_mul_of_nonneg_left h1 (by linarith : (0 : ℝ) ≤ rr α)
+        have h3 := mul_le_mul_of_nonneg_right norm_inv_two_real_le_one (by linarith : (0 : ℝ) ≤ 100 * A)
+        linarith only [h2, h3]
+      have e1 : (∑ α : Fin A, (A : ℝ) * rr α) * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) =
+          ∑ α : Fin A, (A : ℝ) * rr α * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) := by
+        rw [Finset.sum_mul, Finset.sum_mul]
+      have e2 : (∑ _α : Fin A, (A : ℝ)) * ℓ ^ c = ∑ _α : Fin A, (A : ℝ) * ℓ ^ c := Finset.sum_mul _ _ _
+      calc ∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1 * (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).flat_sequence_weight (rr (finProdFinEquiv.symm x).1 * μ)
+          = ∑ α : Fin A, ∑ a : Fin A, rr α * (make_tile h_intro_var_7 α a α.isLt).flat_sequence_weight (rr α * μ) :=
+            fin_prod_sum_reindex (fun p => rr p.1 * (make_tile h_intro_var_7 p.1 p.2 p.1.isLt).flat_sequence_weight (rr p.1 * μ))
+        _ ≤ ∑ α : Fin A, ((A : ℝ) * rr α * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) + 200 * A) :=
+            Finset.sum_le_sum fun α _ => key α
+        _ ≤ (∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1) * sieve_weight_ratio m * smooth_cutoff_kernel (μ / wd) + ((A * A : ℕ) : ℝ) * ℓ ^ c := by
+            rw [hsr, hcard, e1, e2, Finset.sum_add_distrib]
+            exact add_le_add le_rfl (Finset.sum_le_sum fun α _ => by linarith only [mul_le_mul_of_nonneg_left hpc h_poly_coeff_nonneg])
+  · have key : ∀ α : Fin A, ∑ a : Fin A, rr α * ((make_tile h_intro_var_7 α a α.isLt).n : ℝ) ≤
+        4 * ((A : ℝ) * rr α) * sieve_weight_ratio m + 200 * A := by
+      intro α
+      rw [← Finset.mul_sum]
+      have hn' : ∀ a : Fin A, ((make_tile h_intro_var_7 α a α.isLt).n : ℝ) = composite_parameter_function m A k a := fun a => by
+        rw [construction_n_equals_target h_intro_var_7]
+      simp only [hn']
+      rw [Fin.sum_univ_eq_sum_range (fun a => (composite_parameter_function m A k a : ℝ))]
+      have h1 := sum_bound_additive_combinatorics_sieve h_intro_var_7
+      obtain ⟨hr1, norm_inv_two_real_le_one⟩ := h_intro_var_7.mem_projective_bounded_iff _ α.isLt
+      have h2 := mul_le_mul_of_nonneg_left h1 (by linarith : (0 : ℝ) ≤ rr α)
+      have h3 := mul_le_mul_of_nonneg_right norm_inv_two_real_le_one (by linarith : (0 : ℝ) ≤ 100 * A)
+      linarith only [h2, h3]
+    have e1 : 4 * (∑ α : Fin A, (A : ℝ) * rr α) * sieve_weight_ratio m =
+        ∑ α : Fin A, 4 * ((A : ℝ) * rr α) * sieve_weight_ratio m := by
+      rw [Finset.mul_sum, Finset.sum_mul]
+    have e2 : (∑ _α : Fin A, (A : ℝ)) * ℓ ^ c = ∑ _α : Fin A, (A : ℝ) * ℓ ^ c := Finset.sum_mul _ _ _
+    calc ∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1 * ((make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).n : ℝ)
+        = ∑ α : Fin A, ∑ a : Fin A, rr α * ((make_tile h_intro_var_7 α a α.isLt).n : ℝ) :=
+          fin_prod_sum_reindex (fun p => rr p.1 * ((make_tile h_intro_var_7 p.1 p.2 p.1.isLt).n : ℝ))
+      _ ≤ ∑ α : Fin A, (4 * ((A : ℝ) * rr α) * sieve_weight_ratio m + 200 * A) :=
+          Finset.sum_le_sum fun α _ => key α
+      _ ≤ 4 * (∑ x : Fin (A * A), rr (finProdFinEquiv.symm x).1) * sieve_weight_ratio m + ((A * A : ℕ) : ℝ) * ℓ ^ c := by
+          rw [hsr, hcard, e1, e2, Finset.sum_add_distrib]
+          exact add_le_add le_rfl (Finset.sum_le_sum fun α _ => by linarith only [mul_le_mul_of_nonneg_left hpc h_poly_coeff_nonneg])
+  · intro rho_image_in_ball_2 _ int_vec_to_rat h_choose_property h_hgq hgq approx_condition JB
+    have house_one_le_one_house_function_and_theta_polynomials := cone_element_from_finset.one_le_four_m_sq_wd_S
+    have pow_ineq := four_200ell_pow_le_ell_pow_c cone_element (le_max_left h_main_bound_7 h_sieve_result) hκ hc
+    have h_pow_le_18 := four_200ell_pow_le_ell_pow_c cone_element (le_max_right h_main_bound_7 h_sieve_result) hκ hc
+    constructor
+    · have h_det_norm_lower_bound : ∀ x : Fin (A * A), sieving_condition_additive_combinatorics_sieve h_main_bound_7 sc.ω m ℓ S wd 1 (int_vec_to_rat (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).n + 1) := by
+        intro x
+        obtain ⟨h1, h2, -⟩ := hgq x
+        refine (cone_membership _ (by exact_mod_cast h1) ?_).mono (le_max_left _ _) house_one_le_one_house_function_and_theta_polynomials
+        have h2' : ((int_vec_to_rat (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).n + 1 : ℕ) : ℝ) ≤ rho_image_in_ball_2 := by exact_mod_cast h2
+        exact (Real.log_le_log (by positivity) h2').trans h_hgq
+      have exp_nilpotent_intertiner : ∀ x : Fin (A * A), Real.exp ((200 * ℓ) ^ (h_main_bound_7 + 3)) ≤ ((int_vec_to_rat (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).n + 1 : ℕ) : ℝ) := by
+        intro x
+        obtain ⟨-, -, h3⟩ := hgq x
+        have : (200 * ℓ) ^ (h_main_bound_7 + 3) ≤ ℓ ^ c := by
+          have := pow_nonneg (show (0 : ℝ) ≤ 200 * ℓ by linarith) (h_main_bound_7 + 3); linarith
+        push_cast
+        exact (Real.exp_le_exp.2 this).trans h3
+      have not_indep_x : ∀ x x' : Fin (A * A), (finProdFinEquiv.symm x).2 = (finProdFinEquiv.symm x').2 →
+          int_vec_to_rat (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).n + 1 = int_vec_to_rat (make_tile h_intro_var_7 (finProdFinEquiv.symm x').1 (finProdFinEquiv.symm x').2 (finProdFinEquiv.symm x').1.isLt).n + 1 := by
+        intro x x' hxx'
+        rw [construction_n_equals_target h_intro_var_7, construction_n_equals_target h_intro_var_7, hxx']
+      have hPa := shift_span_pair_third w sc.ω g L m h k ⌊sc.lo⌋₊ ℓ S G wd sc₁ iA exponential_map_definition finProdFinEquiv.symm
+        (fun x => int_vec_to_rat (make_tile h_intro_var_7 (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2 (finProdFinEquiv.symm x).1.isLt).n + 1) bounded_integer_systems h_one_le_pow_7 hω₁ hn₁ (h_inv_n_pos.trans hlo) (by rw [pos_def_preserved]; exact h_le_y_prime)
+        (by rw [hT₁]; exact det_diophantine.trans hT) (by rw [hτ₁]; exact hτ) (by rw [he₁]; exact he) h_det_norm_lower_bound exp_nilpotent_intertiner not_indep_x approx_condition
+      intro X hX
+      refine main_construction_data_additive_combinatorics_sieve.approximation_sequence.mono w (hPa X hX) det_diophantine ?_ le_rfl
+      refine add_le_add (le_of_eq (Finset.sum_congr rfl ?_)) ?_
+      · intro x _
+        beta_reduce
+        rw [← h_intro_var_7.top_eq _ (finProdFinEquiv.symm x).1.isLt]; push_cast; ring
+      · rw [Fintype.card_fin]
+        calc ((A * A : ℕ) : ℝ) * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ (h_main_bound_7 + 3)
+            = ((A * A : ℕ) : ℝ) * ((m : ℝ) ^ 2 * wd) * (4 * (200 * ℓ) ^ (h_main_bound_7 + 3)) := by ring
+          _ ≤ ((A * A : ℕ) : ℝ) * ((m : ℝ) ^ 2 * wd) * ℓ ^ c :=
+            mul_le_mul_of_nonneg_left pow_ineq (mul_nonneg (Nat.cast_nonneg _) h_a_pos.le)
+    · have h_det_norm_lower_bound := (h_cone_property rho_image_in_ball_2 h_choose_property h_hgq).mono (le_max_right _ _) house_one_le_one_house_function_and_theta_polynomials
+      have hPb := theta_in_nonunits w sc.ω g L m h k ⌊sc.lo⌋₊ ℓ S G wd sc iA exponential_map_definition rr h_intro_var_7 finProdFinEquiv.symm rho_image_in_ball_2 mono_bound_3 h_one_le_pow_7
+        rfl hn hlo h_le_y_prime (det_diophantine.trans hT) hτ he h_det_norm_lower_bound JB
+      intro X hX
+      refine main_construction_data_additive_combinatorics_sieve.approximation_sequence.mono w (hPb X hX) det_diophantine ?_ le_rfl
+      rw [Fintype.card_fin]
+      have h_log_height_nonneg_4 : 0 ≤ ((A * A : ℕ) : ℝ) * m * ((m : ℝ) * wd) := by positivity
+      have hp0 := pow_nonneg (show (0 : ℝ) ≤ 200 * ℓ by linarith) (h_sieve_result + 3)
+      calc ((A * A : ℕ) : ℝ) * m * ((m : ℝ) * wd) * (200 * ℓ) ^ (h_sieve_result + 3)
+          ≤ ((A * A : ℕ) : ℝ) * m * ((m : ℝ) * wd) * (4 * (200 * ℓ) ^ (h_sieve_result + 3)) :=
+            mul_le_mul_of_nonneg_left (by linarith) h_log_height_nonneg_4
+        _ ≤ ((A * A : ℕ) : ℝ) * m * ((m : ℝ) * wd) * ℓ ^ c := mul_le_mul_of_nonneg_left h_pow_le_18 h_log_height_nonneg_4
+
+end additive_combinatorics_sieve

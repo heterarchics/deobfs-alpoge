@@ -1,0 +1,24 @@
+module
+public import Proofs.power_shift_cancellation
+public import Proofs.teichmuller_filtration_bound
+public import Proofs.hasse_deriv_coeff_formula
+public import Proofs.witt_vector_ring_hom_2
+public import Proofs.witt_vector_truncation_3
+public import Proofs.place_value_bounds_2
+public import Proofs.filtration_submodule_properties
+public import Proofs.witt_vector_verschiebung_frobenius
+public import Proofs.witt_valuation_filtration
+public import Proofs.witt_vector_filtration_5
+public import Proofs.symmetric_poly_identity
+public import Proofs.hensel_lift_witt_vectors
+
+@[expose] public section
+
+namespace bounded_height_framework.V.abelian_data
+
+theorem choose_subfamily : splitting_field_implication :=
+  main_theorem_witt_vector_valuation_filtration_2 symmetric_polynomial_identity_exists ax_existence_lifted_data_witt_vector_valuation_filtration_2
+    (main_implication_chain_two_witt_vector_valuation_filtration_2 witt_vector_ideal_instance (main_implication_chain_one_holds witt_vector_ideal_instance teichmuller_lift_bound_unconditional teichmuller_lift_filtration_bound splitting_field_filtration_membership) minpoly_degree_and_trace_expansion witt_vector_root_existence_witt_vector_valuation_filtration_2_3 alg_indep_generators)
+    holds_witt_vector_valuation_filtration_2
+
+end bounded_height_framework.V.abelian_data

@@ -1,0 +1,29 @@
+module
+public import Proofs.height_spectrum_bound
+public import Proofs.diophantine_approx_contra
+public import Proofs.prime_sum_determinant_bound
+public import Proofs.valuation_log_index_bounds
+public import Proofs.eisenstein_series_bounds
+public import Proofs.fourier_coefficients_existence
+public import Proofs.scalar_unit_modular
+public import Proofs.teichmuller_ring_orbit_bijection
+public import Proofs.period_pair_c4_c6_invariants
+public import Proofs.elliptic_curve_galois_embedding
+public import Proofs.automorphism_half_plane
+public import Proofs.different_ideal_multiplicity
+public import Proofs.ideal_norm_valuation
+public import Proofs.modular_polynomial_auxiliary
+public import Proofs.galois_j_invariant_compat
+
+@[expose] public section
+
+namespace modular_forms_core
+
+theorem power_param : witt_vector_bound := modular_forms_core.B.main_result_assembly_p_integrality_derivatives C.ext F.scale_factor (modular_forms_core.E.implies_main_property_eisenstein_series_modular_forms weighted_finsupp_sum_def.existence_of_fourier_coefficients_result) A.implies_loc
+
+theorem main_conjecture_result : elliptic_curve_torsion_height.lifted_basis_structure :=
+  J.main_result_under_hypotheses_diophantine_approximation_contradiction F.scale_factor C.ext A.algebra_eval_extension C.conj C.sup_exponential_weight (D.sequence_term C.conj C.pair_compatibility_modular_property C.ext) (D.global_map C.conj C.pair_compatibility_modular_property)
+    (G.mixed_weight_vanishing F.scale_factor C.ext C.conj C.pair_compatibility_modular_property) (H.main_height_bound_result_sl2z_counting_bounds F.scale_factor C.ext A.algebra_eval_extension C.conj C.pair_compatibility_modular_property D.sum_inverse_fourth_power_bound_instance F.relation_sum_backward power_param)
+    (I.determinant_weight_bound_under_modular_conditions F.scale_factor C.ext C.conj C.pair_compatibility_modular_property G.jac_times_prod F.height_bound_nontrivial_galois_main power_param)
+
+end modular_forms_core

@@ -1,0 +1,31 @@
+import Proofs.lattice_solution_frames
+import Proofs.proposition_implication_main
+import Proofs.universal_implication_base
+import Proofs.universal_power_conclusion
+import Proofs.bounded_poly_construction
+import Proofs.symplectic_substitution_lift
+import Proofs.height_bound_rename
+import Proofs.lattice_degree_height_bound
+import Proofs.degree_tower_monotone_bounds
+import Proofs.scaled_vandermonde_determinant
+import Proofs.polynomial_eval_chain_rule
+import Proofs.exponential_height_bound
+import Proofs.conjecture_a_height_bound
+import Proofs.weighted_homogeneous_system
+import Proofs.tower_growth_polynomial_bounds
+import Proofs.poly_degree_valuation_bounds
+import Proofs.conjecture_complexity_bound
+import Proofs.height_complexity_bound
+
+namespace bounded_height_framework_2.additive_point_functor
+
+theorem is_height_bound_conjectures_and_lattice_reduction_2 : height_bound_conjunction_for_g :=
+  full_implies_frames
+    ⟨proposition_implication_main_result, base_result_placeholder, universal_conclusion_with_power_holds_number_field_approximation_and_witt_vectors, main_result_universal_implication, main_result_height_bound_conjectures_and_lattice_reduction, existence_of_lattice_and_matrix_instance, universal_power_conclusion_instance,
+      main_result_171, main_theorem_51, polynomial_system_normalization_result, opaque_implication_chain_3⟩
+
+theorem is_height_bound_conjectures_and_lattice_reduction_3 : hilbert_iris_conjunction :=
+  quotient_with_frames_implies
+    ⟨conjecture_A_instance, conjecture_B_height_bound, conjecture_C_holds, conjecture_D_height_bound, conjecture_E_complexity_bound, conjecture_f_complexity_bound⟩ is_height_bound_conjectures_and_lattice_reduction_2
+
+end bounded_height_framework_2.additive_point_functor

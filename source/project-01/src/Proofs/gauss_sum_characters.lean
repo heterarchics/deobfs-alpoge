@@ -1,0 +1,167 @@
+import Proofs.smooth_implies_analytic
+import Proofs.spectral_decomposition_axioms
+import Proofs.no_intermediate_weight
+import Proofs.spectral_approximation
+import Proofs.local_global_invariant
+import Proofs.star_analytic_gauge_orth
+import Proofs.spectral_analytic_implication
+import Proofs.spectral_quadratic_forms
+import Proofs.spectral_sl2_orthogonal
+import Proofs.near_isometry_continuity
+import Proofs.gramian_log_concavity_implication
+import Proofs.opaque_implication_chain_14
+import Proofs.subharmonic_global_bound
+import Proofs.sl2_triple_conversion
+import Proofs.approximation_convergence_2
+import Proofs.almost_commutes_complex_structure
+import Proofs.domain_invariance_approximation
+import Proofs.completion_graph_closure
+import Proofs.spectral_sl2_analytic
+import Proofs.completion_composition_identities
+import Proofs.eigenvalue_bound_completion
+import Proofs.basis_transfer_continuity
+import Proofs.conjugate_operator_identities
+import Proofs.quaternion_linear_map
+import Proofs.clifford_module_structure
+import Proofs.clifford_algebra_operators
+import Proofs.cyclic_intertwiner_uniqueness
+import Proofs.bilinear_form_anticommutation
+import Proofs.clifford_algebra_relations
+import Proofs.anticommutator_quadratic_bounds
+import Proofs.anticommuting_elements
+import Proofs.complex_directional_deriv
+import Proofs.equivariant_derivative
+import Proofs.integration_by_parts
+import Proofs.mollification_axioms
+import Proofs.mollification_extension
+import Proofs.compact_support_integrability
+import Proofs.mollification_differentiability
+import Proofs.spectral_sl2_analytic_implication_2
+import Proofs.mixed_partial_derivative
+import Proofs.base_lift_main_result
+import Proofs.cont_diff_local_congruence
+import Proofs.cont_diff_matrix_smoothness
+import Proofs.chart_transition_consistency
+import Proofs.spectral_measure_chain
+import Proofs.smooth_bump_partition
+import Proofs.manifold_norm_equiv
+import Proofs.gauge_derivative_properties
+import Proofs.smooth_invariant_estimates
+import Proofs.seven_hypotheses_chain
+import Proofs.skew_adjoint_pairing
+import Proofs.implication_chain_result
+import Proofs.chart_homeomorphism
+import Proofs.compact_operator_bound
+import Proofs.quadratic_form_pairing_sym
+import Proofs.derivation_boundedness
+import Proofs.derivation_commutation
+import Proofs.levi_division_property
+import Proofs.lipschitz_section_existence
+import Proofs.top_form_integrality
+import Proofs.box_twist_condition
+import Proofs.chart_pullback_section
+import Proofs.chart_cocycle_sections
+import Proofs.local_invariant_change_of_vars
+import Proofs.spectral_sl2_analytic_3
+import Proofs.continuous_sigma_section_2
+import Proofs.operator_conjugation_identities
+import Proofs.gram_differentiability
+import Proofs.partial_deriv_smoothness
+import Proofs.continuous_endo_completion
+import Proofs.linear_map_norm_bound
+import Proofs.operator_transfer_equality
+import Proofs.holomorphic_linear_extension
+import Proofs.smooth_expansion
+import Proofs.frobenius_norm_bounds
+import Proofs.fock_space_gramian
+import Proofs.operator_norm_commutation
+import Proofs.triple_hypothesis_chain
+import Proofs.log_determinant_lipschitz
+import Proofs.subharmonic_analytic_bounds
+import Proofs.subharmonic_global_bound_2
+
+namespace ideal_saturation_main_theorems.spectral_sl2_analytic
+
+theorem row_at_label : parameterized_hypothesis_scheme where
+  e_two_arg_function := smooth_implies_analytic_alias
+  A1 := spectral_decomposition_axioms_hold
+  A2 := alias_main_result
+  coeff_map_ideal_image := spectral_axioms_imply_differentiable_approximation
+  rational_or_closure_prop := theorem_composition
+  etale_subring_valuation := substitution_properties_hold
+  height_bound_thue_siegel := main_implication_chain_spectral_sl2_analytic_2
+  holomorphic_approximation := spectral_triple_row_corollary
+  C0 := implies_spectral_sl2_analytic_3
+  C1 := base_case_finite_dimensional
+  main_rank_bound := implication_to
+  ring_hom_commutes := transcendence_transfer_holds
+  small_height_null_vector := subharmonic_global_bound_chain
+  symmetry_condition := implication_chain_spectral_sl2_analytic_5
+  etale_lifting := approximation_convergence_property_holds
+  uniform_bounded_choice := structural_identities_approximation_domain_invariance
+  galois_sum_bound_prop := structural_identities_domain_invariance_finite_dim_approximation
+  completion_graph_closure := structural_identities_chain_to_orthogonal_complement_solvability
+  polynomial_structure_invariance := theorem_implication_chain_spectral_sl2_analytic_4
+  p_adic_quotient_completion := main_implication_chain_instance_spectral_sl2_analytic
+  gl_valuation_lift := spectral_chain_of_six_hypotheses_implies_conclusion
+  completion_lipschitz_norm_bounds := structural_identities_to_basis_transfer_continuity
+  matrix_lift_to_mv_polynomial := main_implication_chain_spectral_sl2_analytic_10
+  germ_at_zero := complex_structure_axioms_hold
+  ideal_dimension_formula := clifford_module_structure_existence
+  G2 := complex_structure_implies_gamma_properties
+  field_torsion_bound := main_implication_chain_spectral_sl2_analytic_7
+  form_preservation_diophantine := main_implication_chain_spectral_sl2_analytic_16
+  dvr_uniformizer_order := main_implication_chain_spectral_sl2_analytic_11
+  polynomial_bound_lie_element := main_implication_chain_spectral_sl2_analytic_3
+  derivation_commutator_bounds := implication_chain_from_axioms
+  weighted_finsupp_sum_def := main_implication_chain_spectral_sl2_analytic_14
+  E2 := implies_opaque_to_opaque
+  lie_adjugation_intertwining := integration_by_parts_base_case
+  weight_decomposition_proximity := mollification_axioms_hold
+  valuation_integrality_spectral := opaque_five_hypothesis_implication
+  E6 := main_implication_spectral_sl2_analytic_3
+  E7 := kahler_decomposition_via_implication_chain
+  E8 := triple_hypothesis_implies_conclusion_spectral_sl2_analytic
+  kernel_vanishes_on_range_complement := mixed_partial_derivative_exchange_proof
+  D1 := base_hypotheses_imply_main_result
+  D2 := theorem_implication
+  ring_hom_valuation_descend := main_composition_theorem_3
+  complex_smooth_fderiv_properties := chart_transition_consistency_from_base_and_compatibility
+  ultraproduct_germs_and_hyperfilter := triple_implication_chain_spectral_sl2_analytic
+  symmetric_maps_and_von_mangoldt_structure := main_implication_chain_step_spectral_sl2_analytic
+  compact_form_uniform_bounds := manifold_bundle_hypotheses_imply_norm_equivalence
+  gauge_derivative_and_inner_product := main_implication_chain_spectral_sl2_analytic_4
+  quadratic_form_bounds_and_norm_estimates := main_theorem_as_type
+  operator_lift_algebra := chain_of_seven_hypotheses_implies_conclusion
+  derivative_pairing_integral := extended_hypotheses_imply_skew_adjointness
+  approximation_relation_algebraic_closure := implication_chain_6
+  poly_q := manifold_chart_implies_homeomorphism_preservation
+  eisenstein_lambert_series := chain_of_hypotheses_implies
+  galois_sum_bound := implies_to_spectral_sl2_analytic
+  s_unit_equation_bound := extended_hypotheses_imply_derivation_boundedness
+  strip_domain_existence := extended_hypotheses_implies_derivation_commutation
+  conjecture_main := extended_hypotheses_imply_levi_division
+  j_extended_combined_conditions := extended_hypotheses_to_approximate_finite_rank
+  complex_real_smoothness_bridge := extended_hypotheses_imply_top_form_integral
+  K1 := box_twist_len_condition_holds
+  lie_adjoint_and_bilinear_forms := main_implication_spectral_sl2_analytic_6
+  matrix_bound_from_data := cocycle_condition_under_homeomorphism
+  least_value_vanishing := hypothesis_chain_implication_spectral_sl2_analytic
+  eval_subst_valuation := subst_identities_imply_compatible_shifts
+  gl_lift_valuation_cover := full_hypotheses_continuous_sigma_section
+  fourier_series_properties := implies_main_result_spectral_sl2_analytic_2
+  zero_counting_strip := full_hypotheses_implies_differentiability_on_top_section
+  T1 := main_implication_from_models_and_conditions
+  iterated_tower_bounds := composition_theorem_ax_cost_function
+  linear_map_algebraic_identities := linear_map_norm_bound_main
+  operator_trace_invariance := implies_homeomorphism_invariance
+  holomorphic_family_and_linear_extension := main_implication_chain_spectral_sl2_analytic_13
+  smooth_coefficients_and_intertwining := main_implication_6
+
+theorem sum_map_inl_x : auxiliary_data_spectral_sl2_analytic :=
+  ⟨derivation_frame_existence.spectral_sl2_analytic.matrix_embedding_properties_fock_space_operator_algebra_2, derivation_frame_existence.spectral_sl2_analytic.main_result_fock_space_operator_algebra_3, derivation_frame_existence.spectral_sl2_analytic.triple_hypothesis_implies_opaque_conclusion derivation_frame_existence.spectral_sl2_analytic.matrix_embedding_properties_fock_space_operator_algebra_2 derivation_frame_existence.spectral_sl2_analytic.main_result_fock_space_operator_algebra_3 (derivation_frame_existence.spectral_sl2_analytic.matrix_embedding_implies_nearby_commutator_inequality derivation_frame_existence.spectral_sl2_analytic.matrix_embedding_properties_fock_space_operator_algebra_2), derivation_frame_existence.spectral_sl2_analytic.analytic_log_concavity_instance,
+    derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_imply_global_bound derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_hold⟩
+
+theorem preimage_2 : conclusion_hypotheses := row_at_label.preimage_2 sum_map_inl_x
+
+end ideal_saturation_main_theorems.spectral_sl2_analytic

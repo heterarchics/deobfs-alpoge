@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.torsion_point_descent
+import Proofs.elliptic_curve_tangent_ratio
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.weierstrass_period_bounds
+
+theorem division_polynomial_height_bound : elliptic_torsion_conjecture.weierstrass_period_bounds.division_algebra_main_chain.height_bound_division_points := nested_height_bound_division_points sub_result_instance
+
+end elliptic_torsion_conjecture.weierstrass_period_bounds

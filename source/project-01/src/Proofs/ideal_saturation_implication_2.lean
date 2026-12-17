@@ -1,0 +1,6 @@
+import Proofs.diophantine_axiom_framework
+import Proofs.resultant_substitution_estimates
+
+namespace ideal_saturation_main_theorems
+theorem ideal_image_rank_one_proportionality : diophantine_full_statement_extends_hypotheses → nonvanishing_det_condition → trivial_square_zero_spec := fun K => completion_lipschitz_norm_bounds.index_type_constructor K.subst K.sat K.matrix_substitution_polynomial K.logHeight_sum_bound K.matrix_determinant_polynomial_ideal_saturation_main_theorems
+end ideal_saturation_main_theorems

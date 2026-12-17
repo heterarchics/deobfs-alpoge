@@ -1,0 +1,70 @@
+import Proofs.chart_compatibility_2
+import Proofs.curve_equivalence_integral_model
+import Proofs.valuation_bound_coefficients
+import Proofs.hahn_series_correction
+import Proofs.laurent_coeff_vanishing
+import Proofs.integrally_closed_transfer
+import Proofs.hahn_series_order_filtration
+import Proofs.hahn_series_field_map
+import Proofs.subalgebra_aeval_compatibility
+import Proofs.graded_ring_coefficient_map
+import Proofs.cech_complex_rank_bound
+import Proofs.dvr_completion_embedding
+import Proofs.laurent_coeff_lifting
+import Proofs.curve_map_coefficients
+import Proofs.hahn_series_order_3
+import Proofs.dual_number_separation_2
+import Proofs.opaque_field_instance
+import Proofs.laurent_vanishing_coefficients
+import Proofs.hahn_series_ideal_extension
+import Proofs.curve_vanishing_reduction
+import Proofs.laurent_series_order
+import Proofs.hahn_series_finite_place
+import Proofs.hahn_series_coefficients_6
+import Proofs.power_series_coefficient
+import Proofs.interpolation_hahn_series
+import Proofs.hahn_series_map_lifting
+import Proofs.nilpotent_ideal_basis_coord
+import Proofs.laurent_series_decomposition
+import Proofs.minimal_poly_vanishing
+import Proofs.chain_lift_conditions
+import Proofs.automorphism_uniqueness_lift
+
+namespace bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting.coefficient_bundle
+
+theorem seq_elem : valuation_subring_axioms where
+  unique_aut_unit_jacobian := laurent_series_jacobian_automorphism_existence
+  jacobian_groupoid_props := six_hypotheses_imply_chart_compatibility
+  root := tensor_decomposition_valuation_bound
+  ring_span_char := chart_compatibility_implies_opaque_conclusion
+  move := two_conditions_main_implication
+  h_order_valuation := opaque_implication_theorem
+  relation := main_result_142
+  pair := pair_property_holds_jacobian_chart_compatibility_lifting
+  coeff_growth_bound_2 := coefficient_growth_bound_jacobian_chart_compatibility_lifting
+  generate := local_kahler_spanning_instance
+  coeff_abs_value_bound := interpolation_coefficient_bound_implication
+  unique_lift_x := main_to_unique_lift_implication
+  poly_char_lifting := main_result_placeholder_proof_jacobian_chart_compatibility_lifting_2
+  power_sum_newton_identity := main_result_63
+  pullback_uniqueness := transcendental_fiber_finiteness
+  normalForm := vanishing_power_ideal_membership_result
+  automorphism_ext_field := cond_a_f_g_jacobian_chart_compatibility_lifting_2
+  conjugation_mod_ideal_lift := cond_a_b_c_d_f_h_jacobian_chart_compatibility_lifting_3
+  poly_sub_lift_rel := valuation_nonmembership_condition_holds
+  finite_covering_descent_2 := cond_a_b_c_e_i_j_implies_main
+  extensions := dvr_completion_embedding_main
+  model := opaque_prop_chain_one_holds
+  valuation_subring_contains_local_ring := main_result_integral_structure_chain
+  derivation_existence_weierstrass := main_result_conclusion_i
+  uniform_valuation_bound_valuation_bound_construction := opaque_prop_m_implication
+  integrally_closed_curve := cond_a_implies_o_main
+  root_valuation_transfer_holds := cond_a_implies_p_jacobian_chart_compatibility_lifting_2
+  ideal_integral_closure_2 := cond_a_implies_q
+  h_good_reduction_data := is_jacobian_chart_compatibility_lifting
+  subalgebra_normalization := main_conditional_result
+  integral_point := opaque_implication_prop_instance
+
+theorem canonical_chain : pair_with_step_bound := seq_elem.top
+
+end bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting.coefficient_bundle

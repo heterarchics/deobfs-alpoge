@@ -1,0 +1,76 @@
+import Proofs.splitting_filtration_bounds
+
+namespace matrix_quadratic_forms_2.solution_search_encoding
+
+open galois_stabilizer_spec rational_grid_height_bounds Finset Polynomial
+
+variable {n : ℕ} {K : field_structure_def} [NumberField K] {β : Module.Basis (Fin n) ℚ K} {T : Fin n → Matrix (Fin n) (Fin n) ℤ}
+  (table : ∀ i j, β i * β j = ∑ k, T i k j • β k)
+include table
+
+theorem galois_power_basis_coefficient_bound_solution_search_encoding_2 {L : field_structure_def} [NumberField L] [IsGalois ℚ L] (pb : PowerBasis ℚ L) (int : IsIntegral ℤ pb.gen)
+    (hK : K ≤ L) {H B : ℕ} (short : ∀ z, is_algebraic_bounded_solution_search_encoding H z → z ∈ L) (dim : pb.dim ≤ B)
+    (coeff : ∀ i, ((minpoly ℤ pb.gen).coeff i).natAbs ≤ B)
+    (coord : ∀ x : L, (∃ σ : L ≃ₐ[ℚ] L, x = σ pb.gen) ∨ (∃ i, (x : algebraic_closure_Q_galois_stabilizer_arithmetic) = β i) ∨ is_algebraic_bounded_solution_search_encoding H x →
+      ∀ i, pb.basis.repr x i ∈ rational_grid B) :
+    ∃ s ∈ range B, ∃ f ∈ Fintype.piFinset fun _ : Fin (s + 1) => Icc (-B : ℤ) B,
+      ∃ κ ∈ Fintype.piFinset fun _ => polynomial_eval_set f (rational_grid B), bounded_orbit_point T H B κ := by
+  classical
+  have deg := pb.natDegree_minpoly
+  have top := pb.adjoin_gen_eq_top
+  have rank := pb.finrank
+  obtain ⟨s, hs⟩ := Nat.exists_eq_succ_of_ne_zero pb.dim_pos.ne'
+  obtain ⟨θ, _, c, hc⟩ := pb
+  subst hs
+  dsimp only at *
+  have eq := minpoly.isIntegrallyClosed_eq_field_fractions' ℚ int
+  have zero (r : L) : r ^ (s + 1) = ∑ i : Fin (s + 1), -(minpoly ℤ θ).coeff i • r ^ i.1 ↔ aeval r (minpoly ℚ θ) = 0 := by
+    rw [eq, (minpoly.monic int).natDegree_map] at deg
+    rw [eq, aeval_map_algebraMap, aeval_eq_sum_range, sum_range_succ, (minpoly.monic int).coeff_natDegree, deg,
+      one_smul, Finset.sum_range, add_comm (∑ _, _), add_eq_zero_iff_eq_neg, ← sum_neg_distrib]
+    simp only [neg_smul]
+  have size : (fun i : Fin (s + 1) => -(minpoly ℤ θ).coeff i) ∈ Fintype.piFinset fun _ => Icc (-B : ℤ) B :=
+    Fintype.mem_piFinset.2 fun i => mem_Icc.2 (by have := coeff i; omega)
+  obtain ⟨f, hf⟩ : ∃ f : Fin (s + 1) → ℤ, ∀ i, -(minpoly ℤ θ).coeff i.1 = f i := ⟨_, fun _ => rfl⟩
+  simp only [hf] at zero size
+  obtain ⟨φ, hφ⟩ : ∃ φ : short_element_data f ≃ₐ[ℚ] L, φ (exists_root_extending_independent_tuple f) = θ := by
+    obtain ⟨ψ, hψ, -⟩ := algebra_adjoin_extension ((zero θ).2 (minpoly.aeval ℚ θ))
+    obtain ⟨b, -⟩ := alg_indep_extend_to_maximal (f := f)
+    exact ⟨.ofBijective ψ (surjective_embedding_is_bijective b ((AlgHom.range_eq_top ψ).1 (top_unique (top.ge.trans
+      (Algebra.adjoin_le (Set.singleton_subset_iff.2 ⟨_, hψ⟩))))) rank.symm), hψ⟩
+  have small (x : L) (h) : φ.symm x ∈ polynomial_eval_set f (rational_grid B) := mem_image.2 ⟨c.repr x, Fintype.mem_piFinset.2 (coord x h),
+    φ.injective (by simpa only [map_sum, map_smul, map_pow, hφ, ← hc, φ.apply_symm_apply] using c.sum_repr x)⟩
+  let ι := φ.symm.toAlgHom.comp (IntermediateField.inclusion hK)
+  have := φ.toEquiv.nontrivial
+  refine ⟨s, mem_range.2 dim, f, size, fun i => ι (β i), Fintype.mem_piFinset.2 fun i => small _ (.inr (.inl ⟨i, rfl⟩)),
+    fun x _ => or_iff_not_imp_left.2 fun x₀ => ?_, ?_,
+    ⟨β.index_nonempty.elim fun i => ⟨i, (map_ne_zero ι).2 (β.ne_zero i)⟩, fun i j => by
+      rw [← map_mul, table, map_sum]
+      simp only [map_zsmul]⟩, fun d hd P hP P₀ => ?_⟩
+  · have : x * φ.symm (φ x)⁻¹ = 1 := φ.injective (by simp [x₀])
+    exact Matrix.det_ne_zero_of_right_inverse (congrArg Subtype.val this)
+  · refine Eq.trans ?_ ((card_rootSet_eq_natDegree (Algebra.IsSeparable.isSeparable ℚ θ)
+      (Normal.splits inferInstance θ)).trans deg)
+    rw [← Set.toFinset_card]
+    refine card_equiv φ.toEquiv fun x => mem_filter.trans ?_
+    rw [Set.mem_toFinset, (minpoly.monic int.tower_top).mem_rootSet, ← φ.injective.eq_iff]
+    simp only [map_pow, map_sum, map_zsmul, zero]
+    exact and_iff_right_of_imp fun k => by
+      simpa using small (φ x) (.inl ((minpoly.exists_algEquiv_of_root' (Algebra.IsAlgebraic.isAlgebraic θ) k).imp
+        fun _ => Eq.symm))
+  · obtain ⟨r, hr⟩ := splits_implies_linear_factorization_solution_search_encoding (L := algebraic_closure_Q_galois_stabilizer_arithmetic) P₀ (IsAlgClosed.splits _)
+    have h_measure_small (i) : is_algebraic_bounded_solution_search_encoding H (r i) := by
+      refine ⟨ofFn (d + 1) P, fun e => P₀ (congrFun (injective_ofFn _ (e.trans (map_zero _).symm)) _),
+        Nat.lt_succ_iff.1 ((ofFn_natDegree_lt le_add_self _).trans_le (mem_range.1 hd)), fun k => ?_, ?_⟩
+      · obtain lt | ge := lt_or_ge k (d + 1)
+        · have := mem_Icc.1 (Fintype.mem_piFinset.1 hP ⟨k, lt⟩)
+          rw [ofFn_coeff_eq_val_of_lt _ lt]
+          omega
+        · simp [ofFn_coeff_eq_zero_of_ge _ ge]
+      · simpa [ofFn_eq_sum_monomial, aeval_monomial] using
+          (hr (r i)).trans (mul_eq_zero_of_right _ (prod_eq_zero (mem_univ i) (sub_self _)))
+    refine ⟨fun i => φ.symm ⟨r i, short _ (h_measure_small i)⟩, Fintype.mem_piFinset.2 fun i =>
+      small _ (.inr (.inr (h_measure_small i))), fun j _ => φ.injective (Subtype.ext ?_)⟩
+    simpa [map_intCast φ] using hr j
+
+end matrix_quadratic_forms_2.solution_search_encoding

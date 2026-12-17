@@ -1,0 +1,123 @@
+import Proofs.sieve_data_framework
+import Proofs.independent_approximation
+import Proofs.weighted_potential_energy
+import Proofs.indexed_element_weight_transfer
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework.E.ultrafilter_limit_structure_reduction_valuation_roth
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space bounded_height_framework.E.homogeneous_eval_membership_relation bounded_height_framework.E.compatible_shift_sequences
+
+structure growth_data_sorting_network_permutation_bounds {A : adelic_structure} (d : entropy_structure A) (n : ℕ) where
+  S : chain_threshold_structure d n
+  J : ℝ
+  Q : ℕ
+  π : ℝ
+  μ : ℝ
+  D₀ : ℝ
+  D₁ : ℝ
+  growth_rate_param : ℝ
+  bound_value : ℝ
+  ρ : ℕ
+  ρ₀ : ℕ
+  k : ℕ
+
+def ack_le_add_iter {σ τ : Type} (φ : (σ → ℤ) → τ → ℤ) (Z : σ → integer_valued_function) : τ → integer_valued_function := fun β ω => φ (fun α => Z α ω) β
+def flow_update {B σ : Type} [Fintype B] [DecidableEq σ] (top bot : B → σ) (c : B → ℤ) (v : σ → ℤ) : σ → ℤ :=
+  fun α => v α + ∑ β, if top β = α then c β * v (bot β) else 0
+def separates_points_by_algebra_maps {B σ : Type} (top bot : B → σ) : Prop := Function.Injective top ∧ ∀ β β', top β ≠ bot β'
+def inductive_step_bounded_approximation_arrays {A : adelic_structure} {q : Nat.Primes} {σ : Type} [Fintype σ] (Z : σ → integer_valued_function) (pt : A.X q) (φ : (σ → ℤ) → σ → ℤ) (p δ : ℝ) : Prop :=
+  ∃ g : exists_renaming_subgroup, exists_nonvanishing_homogeneous (transformed_process g Z) (ack_le_add_iter φ Z) p ∧ dist (g • pt) pt ≤ δ
+
+namespace growth_data_sorting_network_permutation_bounds
+variable {A : adelic_structure} {d : entropy_structure A} {n : ℕ} (K : growth_data_sorting_network_permutation_bounds d n)
+def lam : ℝ := K.S.lam
+def scaled_lambda (i : ℕ) : ℝ := K.S.lam / (K.Q : ℝ) ^ i
+def L : ℝ := K.J / (K.Q : ℝ) ^ 13
+def sig : ℝ := √K.S.κ'
+def good_sequence_condition_witness_weighted_valuation (c : ℕ) (y : A.M.F) : Prop := A.finite_step_range_condition y ∧ matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y (c * K.ρ) ∧ d.D y ≤ c * K.D₀
+def cubic_dominated (y : A.M.F) : Prop := matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y K.ρ₀ ∧ d.D y ≤ K.D₁
+def approx_condition_D (y : A.M.F) : Prop := A.finite_step_range_condition y ∧ matrix_step_filtration_foundations.is_step_function_matrix_step_filtration_foundations y (K.Q ^ 10 * K.ρ) ∧ d.D y ≤ (K.Q : ℝ) ^ 10 * K.ρ * K.D₀
+def compatible_valuation_pair {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → integer_valued_function) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (e : ℝ) (i c : ℕ) : Prop :=
+  K.good_sequence_condition_witness_weighted_valuation c y ∧ multiplicative_homomorphism_structure K.S Z a y e (i * K.π) (c * K.μ)
+def abs_log_height {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) : ℝ := ∑ α, measure_minkowski_constructions.top_val n K.S.κ (fun j => a (α, j)) * z α
+
+structure parameter_constraints_scaled_element_existence : Prop where
+  q_lower_bound : 100 ≤ K.Q
+  n_positive : 0 < n
+  pair_n_le_g : n ≤ K.Q
+  U36_one_plus_U_bound : (K.Q : ℝ) ^ 60 ≤ K.J
+  group_order_times_T_power_bound : (K.Q : ℝ) ^ 60 ≤ K.lam
+  sum_lo_sq_times : K.lam ^ 2 / 3 ≤ K.S.κ ∧ K.S.κ ≤ K.S.κ' ∧ K.S.κ' ≤ 2 / 5 * K.lam ^ 2
+  teichmuller_lift_zero_teichmuller_lift_aggregation : 0 ≤ K.S.teichmuller_lift_zero_teichmuller_lift_aggregation ∧ K.S.teichmuller_lift_zero_teichmuller_lift_aggregation * (K.Q : ℝ) ^ 2 ≤ K.scaled_lambda 60
+  tr : K.S.trace_and_rank_formula ≤ 1 / (K.Q : ℝ) ^ 60 ∧ K.S.η ≤ 1 / (K.Q : ℝ) ^ 60
+  entropy_bound_m : 2 * K.S.c₀ * (K.S.cubic_rational_function_identity : ℝ) ^ 2 ≤ K.J / (K.Q : ℝ) ^ 60
+  low : K.Q ^ 60 * K.ρ ≤ K.S.cubic_rational_function_identity ∧ (K.Q : ℝ) ^ 60 * K.ρ * K.D₀ ≤ K.S.hensel_lift_main ∧ K.J ≤ K.D₀ ∧ K.lam ≤ K.ρ
+  sieve_constant : 0 ≤ K.S.sieve_constant ∧ K.S.sieve_constant ≤ K.μ ∧ (K.Q : ℝ) ^ 20 * K.D₀ ≤ K.S.η * K.μ
+  lemma_nat_inequality : (K.Q : ℝ) ^ 60 * K.μ < K.S.W.card
+  normalized_squared_norm : 0 < K.π ∧ (K.Q : ℝ) ^ 60 * Real.exp (-K.growth_rate_param) ≤ K.π ∧ (K.Q : ℝ) ^ 60 * Real.exp (n * K.S.linear_poly_t - K.growth_rate_param) ≤ K.π
+  root_in_subfield : 0 ≤ K.growth_rate_param ∧ 0 ≤ K.S.linear_poly_t ∧ K.growth_rate_param + K.S.linear_poly_t ≤ K.J / (K.Q : ℝ) ^ 60 ∧
+    K.J / (K.Q : ℝ) ^ 12 + 2 * K.growth_rate_param ≤ K.bound_value ∧ K.bound_value ≤ 2 * (K.J / (K.Q : ℝ) ^ 12)
+  sizes : K.growth_rate_param ∈ K.S.sizes ∧ ∀ i : ℕ, i ≤ K.Q ^ 13 + 1 → K.bound_value + i * K.L ∈ K.S.sizes
+  shift_join : ∀ P ∈ K.S.W, K.lam ^ 3 ≤ (P : ℕ) ∧ ((P : ℕ) : ℝ) ≤ 2 * K.J ^ 10
+  nodes : 2 ≤ K.k ∧ K.k * K.ρ₀ ≤ K.ρ ∧ K.k * K.D₁ ≤ K.D₀
+
+def main_existence_statement_scaled_element_existence : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → integer_valued_function) (z : σ → ℝ) (a : σ × Fin n → ℝ≥0),
+  (∀ α, z α ∈ K.S.sizes ∧ field_extension_data (Z α) (z α) 0) → Fintype.card σ ≤ K.Q ^ 15 → ∑ x, (a x : ℝ) ≤ (K.Q : ℝ) ^ 28 →
+  ∃ y, K.cubic_dominated y ∧ K.compatible_valuation_pair Z a y (K.scaled_lambda 60) 100 1 ∧ d.D y ≤ K.abs_log_height z a + K.scaled_lambda 60 * K.lam * K.J
+structure separation_data {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → integer_valued_function) (z : σ → ℝ) (α γ : σ) (a : σ × Fin n → ℝ≥0)
+    (y : A.M.F) : Prop where
+  indexed_family_indep : transcendence_basis_structure Z z 0
+  sigma_tendsto_at_top : ∀ δ, K.growth_rate_param ≤ z δ
+  card : Fintype.card σ ≤ K.Q ^ 15
+  ne : α ≠ γ
+  distance_p1X_2L : z γ + K.growth_rate_param ≤ z α
+  card_is_finite : K.cubic_dominated y
+  valuation_subalgebra_mul_closed : K.compatible_valuation_pair Z a y (K.scaled_lambda 60) 100 1
+  interleave_sequences_arithmetical_definability : interleave_condition (fun j => a (α, j)) fun j => a (γ, j)
+  sum : ∑ x, (a x : ℝ) ≤ (K.Q : ℝ) ^ 28
+def step_forward_construction : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → integer_valued_function) (z : σ → ℝ) (α γ : σ) (a : σ × Fin n → ℝ≥0)
+  (y : A.M.F), K.separation_data Z z α γ a y → ∃ h : ℕ → A.M.F,
+    (∀ u : ℕ, (u : ℝ) ≤ Real.exp K.J → K.compatible_valuation_pair (elementary_row_equiv Z α γ 1 u) ((K.k : ℝ≥0) • a) (h u) (K.k * (2 * K.scaled_lambda 60)) 98 2) ∧
+    K.S.almost_every_def K.μ fun q => ∀ m : ℕ, dist ((A.pl q).scale_selection ((m : ℝ≥0) • (K.k : ℝ≥0)⁻¹ • h 0))
+      ((A.pl q).scale_selection ((m : ℝ≥0) • (K.k : ℝ≥0)⁻¹ • h ((q : ℕ) ^ m))) ≤ m * K.scaled_lambda 60
+def step_backward_construction : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → integer_valued_function) (z : σ → ℝ) (α γ : σ) (a : σ × Fin n → ℝ≥0)
+  (y : A.M.F), K.separation_data Z z α γ a y → ∃ h : ℕ → A.M.F,
+    (∀ s : ℕ, (s : ℝ) ≤ Real.exp (3 * K.J) →
+      K.compatible_valuation_pair (elementary_row_equiv Z α γ 1 (-(s : ℤ))) ((K.k : ℝ≥0) • a) (h s) (K.k * (2 * K.scaled_lambda 60)) 98 2) ∧
+    ∀ (s u G L : ℕ) (a₀ : ℤ), 0 < s → u ∣ s → 0 < L → ∃ c : ℤ, a₀ < c ∧ c ≤ a₀ + L ∧
+      L * polynomial_conditions_structure.truncated_log_weighted_sum A u G ((h 0).step c) ((h s).step ((c : ℝ) - G * K.k)) ≤ K.k * d.D y - d.D (h 0) + K.J
+structure Std : Prop where
+  num : K.parameter_constraints_scaled_element_existence
+  conjugation_and_level_bound : K.main_existence_statement_scaled_element_existence
+  step : K.step_forward_construction
+  con : K.step_backward_construction
+end growth_data_sorting_network_permutation_bounds
+
+def size_offset_main_implication_chain_2 (J t : ℝ) (Q : ℕ) : ℝ := J / (Q : ℝ) ^ 12 + 2 * t ^ 2
+open Classical in
+def size_set_main_implication_chain_2 (J t : ℝ) (Q : ℕ) : Finset ℝ :=
+  insert (t ^ 2) ((Finset.range (Q ^ 13 + 2)).image fun i : ℕ => size_offset_main_implication_chain_2 J t Q + i * (J / (Q : ℝ) ^ 13))
+def default_parameters {A : adelic_structure} {d : entropy_structure A} {n : ℕ} (S : chain_threshold_structure d n) (b : ℕ) (J t : ℝ) (Q : ℕ) : growth_data_sorting_network_permutation_bounds d n where
+  S := S
+  J := J
+  Q := Q
+  π := J ^ (-1 / 2 : ℝ)
+  μ := J ^ 6
+  D₀ := J ^ 2
+  D₁ := J ^ (5 / 4 : ℝ)
+  growth_rate_param := t ^ 2
+  bound_value := size_offset_main_implication_chain_2 J t Q
+  ρ := ⌊J ^ (1 / 10 : ℝ)⌋₊
+  ρ₀ := ⌊t ^ (b + 16)⌋₊
+  k := Q ^ 122
+structure extended_structure_with_deg_bound {A : adelic_structure} {d : entropy_structure A} {n : ℕ} (S : chain_threshold_structure d n) (b C : ℕ) (J t : ℝ) (Q : ℕ) : Prop where
+  num : large_params_struct S b J t
+  sigma_tendsto_at_top : growth_param_conditions n b C S.c₀ J t
+  q_lower_bound : 100 ≤ Q
+  n_positive : 0 < n
+  pair_n_le_g : n ≤ Q
+  t_lower_bound : (Q : ℝ) ^ 200 ≤ t
+  sizes : S.sizes = size_set_main_implication_chain_2 J t Q
+
+end bounded_height_framework.E.ultrafilter_limit_structure_reduction_valuation_roth

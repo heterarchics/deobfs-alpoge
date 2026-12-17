@@ -1,0 +1,23 @@
+import Proofs.growth_structure_lift
+import Proofs.discriminant_bound_constants
+import Proofs.root_pair_separation
+import Proofs.binary_form_lift_bound
+import Proofs.growing_function_iterates
+import Proofs.transfinite_diameter_lift
+import Proofs.diameter_lift_bound
+import Proofs.root_separation_lift_bound
+import Proofs.iterate_discriminant_bounds
+import Proofs.iterate_growth_dominance
+import Proofs.lift_growth_bound
+import Proofs.growing_func_bounds
+import Proofs.iterate_growth_bounds_3
+import Proofs.iterate_growth_bounds_11
+
+namespace bounded_height_framework.height_bound_conjectures_2.reduction_axioms
+
+theorem step_family : polynomial_conditions_structure :=
+  ⟨main_theorem_15, product_norm_pairwise_bounds, squarefree_binary_form_decomposition_lift_preservation_main_theorems_3, growing_function_iterate_bounds_2, exp_iterate_growth_bound,
+    lift_bound_exponential_estimates, root_separation_lift, iterate_and_discriminant_bounds, main_theorem_63, lift_factorial_bound,
+    main_result_44, main_result_233, iterate_growth_coprime_bounds⟩
+
+end bounded_height_framework.height_bound_conjectures_2.reduction_axioms

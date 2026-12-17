@@ -1,0 +1,14 @@
+import Proofs.empty_module_15
+import Proofs.iterated_tower_growth
+import Proofs.auxiliary_height_bound
+import Proofs.poly_height_bound_transfer
+import Proofs.diophantine_tower_bounds
+import Proofs.torsion_height_bounds_4
+set_option autoImplicit false
+
+namespace hilbert_function_degree_bounds
+open bounded_polynomial_systems.algebraic_independence_bounding
+theorem interleaved_element_construction : bounded_poly_closure_properties := bounded_poly_closure_properties_holds
+open bounded_polynomial_systems.option_elimination_reduction in
+theorem objective_function : uniform_fiber_transfer := nullstellensatz_implies_uniform_fiber_transfer (main_result_100 noether_lemma_main_result coeff_eval_linear_map_prop)
+end hilbert_function_degree_bounds

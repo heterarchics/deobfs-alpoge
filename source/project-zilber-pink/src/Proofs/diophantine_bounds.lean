@@ -1,0 +1,156 @@
+import Proofs.matrix_rank_quadratic_forms
+import Proofs.posdef_matrix_bounds
+
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.E
+open Matrix Complex almost_complex_lattice_automorphic.L Metric Finset
+open W (irreducibility_and_nonzero commutant_of_lie_element over_morphism_component_properties section_data isomorphism_intertwining symplectic_structure p_adic_norm_formula)
+open matrix_entrywise_analytic_complex_structure_analytic_matrices (uniformly_expressible_family inner_product_of_Z_up proj_second_component)
+theorem diophantine_approximation_main_matrix_norm_diophantine_bounds (tr : lie_algebra_padic_definitions) (norm_le_of_product_norm_le : domain_regular_axiom) (gp : gl_n_over_l) (entropy_bound_m : matrix_structured_properties) (is_rat_of : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.spectral_gap_inequality) (D₁ D : data_bundle_almost_complex_lattice_automorphic) {t P : sq_matrix D₁.n ℝ} {R c c₃ X Z k : ℕ} {μ : ℝ} {g f}
+    (hI : structure_involution_properties D₁ t D₁.y₀) (hP : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.structure_idempotent_commutation D₁ P) (ir : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.eigenspace_approximation_bound R D₁ D₁.y₀ t P) (implies_E : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.is_constructible_curve R D₁.n) (right_mul_end : μ ≤ R)
+    (hμ : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.has_real_valuation_class μ D.n) (m_divisible_by_three : c₃ ≤ R) (cast_vec_int_to_rat : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.main_hypothesis_structure_hypothesis_chains_and_bounded_existence c₃ D X) (witt_index_inr_inr_inr_inl : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.X 4 R ≤ c) (h_remaining_16 : irreducibility_and_nonzero D) (reflection_fixes_v : isomorphism_intertwining D₁ D g)
+    (w : ∀ ω : sq_matrix D.n ℝ, ω * g = g * P → ω ∈ Submodule.span ℝ (over_morphism_component_properties '' commutant_of_lie_element D)) (kappa_injective : 0 < k) (hf : D₁.smooth_decay_condition f)
+    (b : ∀ y ∈ symplectic_structure D₁ t, p_adic_norm_formula D₁ k f y ≤ 1) {x} (h_d'_prop : x ∈ symplectic_structure D₁ t) (coefficient_true_branch : section_data D Z (g *ᵥ x)) :
+    ∃ y ∈ symplectic_structure D₁ t, section_data D ((X + 2) ^ c) (g *ᵥ y) ∧ p_adic_norm_formula D₁ k f x ≤ (X + Z + 2) ^ (c * k) * p_adic_norm_formula D₁ k f y := by
+  obtain ⟨pair_relation_def, nR, c₁, l1, c₂, choice_q_H_pi_bound, -, relative_valuation⟩ := id implies_E
+  obtain ⟨d, indicator_vec, -, β, χ, ch⟩ := (relative_valuation D₁ le_rfl).2 t _ hI
+  obtain ⟨r, s, η, height_zero_real, r1, s1, s2, h_eta_ne_one, choose_property_2, matrix_entry_bound_conjTranspose⟩ := is_rat_of D₁ t P R c₂ d β χ implies_E hI hP ir choice_q_H_pi_bound
+    (indicator_vec.trans (((Nat.div_le_self _ _).trans (rank_le_width _)).trans nR)) ch
+  obtain ⟨P0, -, pc⟩ := hP
+  have nu := fun D l x u y v => (relative_valuation D l).1 x u y v
+  have T1 : (1 : ℝ) ≤ 2 ^ c₁ := one_le_pow₀ one_le_two
+  obtain ⟨s0, eta_pos, a, C, ⟨u1, double_submodule_via_product, triple_product_of_t_minus_one_is_zero, u4⟩, hC, hc⟩ := existence_bound_A32 pair_relation_def (reflection_fixes_v.2.1.ge.trans nR) l1 m_divisible_by_three s1 s2 h_eta_ne_one witt_index_inr_inr_inr_inl
+  obtain ⟨K, K1, ha, lt⟩ := ramification_property_of_sequence entropy_bound_m hμ s0 eta_pos choose_property_2 T1 u1 (right_mul_end.trans double_submodule_via_product) triple_product_of_t_minus_one_is_zero u4
+  have hm := bound_on_matrix_norm_diophantine_bounds entropy_bound_m hμ (a := R) (right_mul_end.trans_lt (by exact_mod_cast Nat.lt_two_pow_self)) s0
+  rw [← pow_mul] at ha
+  generalize D.n + (R + (R + 1) * D.n) * ⌈s⌉₊ = m at hm hc
+  clear u1 double_submodule_via_product triple_product_of_t_minus_one_is_zero u4 relative_valuation implies_E ir is_rat_of s1 h_eta_ne_one witt_index_inr_inr_inr_inl hμ right_mul_end
+  generalize a * 13 = a at ha hc
+  obtain ⟨-, S, hS, submatrix_2⟩ := cast_vec_int_to_rat
+  have span_of_pair : (2 : ℝ) ≤ X + 2 := le_add_of_nonneg_left X.cast_nonneg
+  have H1 : (1 : ℝ) ≤ (X + 2) ^ c₃ := one_le_pow₀ (by linarith)
+  have h_main_conjunction := one_le_mul_of_one_le_of_one_le (K1) H1
+  have variable_inl := (tr D₁ D g reflection_fixes_v).1.1
+  have pd := fun y (u : y ∈ symplectic_structure D₁ t) => matrix_pos_def_on_domain D (variable_inl u.1)
+  let α := fun y => property_z_monotone_in_R s (K * (X + 2) ^ c₃) (D.real_quadratic_operator (g *ᵥ y))
+  have h_alpha_le_one : ∀ y ∈ symplectic_structure D₁ t, 1 ≤ α y := fun y u => zeta_sum_lower_bound entropy_bound_m (pd y u) h_main_conjunction
+  have embed_to_r_vector : ∀ x ∈ D.X, ∀ y ∈ D.X, coercion_difference D y x ≤ 1 → ((2 ^ c₁ : ℝ) • D.real_quadratic_operator y - D.real_quadratic_operator x).PosSemidef := fun x u y v l =>
+    .of_dotProduct_mulVec_nonneg (((matrix_pos_def_on_domain D v).smul (by positivity : (0 : ℝ) < 2 ^ c₁)).1.sub (matrix_pos_def_on_domain D u).1)
+      fun z => by
+        rw [sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, sub_nonneg]
+        exact ((nu D reflection_fixes_v.2.1.ge x u y v).2.2.2.1 z).trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity)
+          (by linarith [Real.sqrt_le_one.2 l]) _) (quadratic_form_nonneg_matrix_determinant_diophantine_approximation_3 D v z))
+  have ms : ∀ (p : Fin d × Fin 4) (ζ : ℂ), ‖ζ‖ = r → Pi.single p.1 (I ^ p.2.1 * ζ) ∈ ball (0 : Fin d → ℂ) 1 := fun p ζ e => by
+    rwa [mem_ball_zero_iff, Pi.norm_single, norm_mul, norm_pow, norm_I, e, one_pow, one_mul]
+  have theta_ratio_deriv_bound : ∀ D' g, isomorphism_intertwining D₁ D' g → ∀ a ∈ ball 0 1, coercion_difference D' (g *ᵥ D₁.y₀) (g *ᵥ χ a) ≤ 1 ∧ coercion_difference D' (g *ᵥ χ a) (g *ᵥ D₁.y₀) ≤ 1 :=
+    fun D' g reflection_fixes_v a u => by
+      have l : ‖a‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) (mem_ball_zero_iff.1 u).le
+      rw [coercion_difference, coercion_difference, ← mulVec_sub, ← mulVec_sub, (tr _ _ g reflection_fixes_v).2.1, (tr _ _ g reflection_fixes_v).2.1, ← ch.surj_onto_image.1]
+      exact ⟨((ch.pt 0 (mem_ball_self one_pos)).2.2 a u).2.trans (by rwa [zero_sub, norm_neg]),
+        ((ch.pt a u).2.2 0 (mem_ball_self one_pos)).2.trans (by rwa [sub_zero])⟩
+  have core : ∀ k f, D₁.smooth_decay_condition f → (∀ y ∈ symplectic_structure D₁ t, p_adic_norm_formula D₁ k f y ≤ 1) → 0 < p_adic_norm_formula D₁ k f x → ∃ y ∈ symplectic_structure D₁ t, section_data D ((X + 2) ^ c) (g *ᵥ y) ∧
+      p_adic_norm_formula D₁ k f x / α x ^ (C * (k + 1)) ≤ p_adic_norm_formula D₁ k f y / α y ^ (C * (k + 1)) := fun k f hf b p => by
+    have n0 : ∀ y, 0 ≤ p_adic_norm_formula D₁ k f y := fun y => mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _)
+    refine iterate_i_steps (Φ := fun y => p_adic_norm_formula D₁ k f y / α y ^ (C * (k + 1))) (fun y u => (div_le_self (n0 y) (one_le_pow₀ (h_alpha_le_one y u))).trans
+      (b y u)) (fun y u twisted_coeval_term => ?_) h_d'_prop (div_pos p (pow_pos (one_pos.trans_le (h_alpha_le_one x h_d'_prop)) _))
+    rcases (n0 y).eq_or_lt with z | z
+    · exact ⟨y, u, by simp [← z]⟩
+    obtain ⟨h, basis_matrices, h_gaussian_family, rfl, real_to_complex, paired_weight_bracket_h_e_op_o⟩ := co_exp_ad_eq_xi gp hI pc u
+    have single_dot_prod : isomorphism_intertwining D₁ D (g * h) := ⟨(rank_mul_eq_left_of_isUnit_det h g ((isUnit_iff_isUnit_det _).1 h_gaussian_family)).trans reflection_fixes_v.1, reflection_fixes_v.2.1, fun x => by
+      rw [Matrix.mul_assoc, basis_matrices.2.2.1, ← Matrix.mul_assoc, reflection_fixes_v.2.2.1, mulVec_mulVec, Matrix.mul_assoc], mulVec_mulVec _ g h ▸ variable_inl u.1⟩
+    obtain ⟨g', i, i'⟩ := full_rank_matrix_invertible reflection_fixes_v.2.1 single_dot_prod.1
+    have w' := w (g * h * P * g') (by
+      obtain ⟨h', e⟩ := h_gaussian_family.exists_right_inv
+      rw [← Matrix.mul_one (_ * g), ← e, ← Matrix.mul_assoc, Matrix.mul_assoc _ g, Matrix.mul_assoc _ g', i', Matrix.mul_one,
+        Matrix.mul_assoc g, ← real_to_complex, Matrix.mul_assoc, mul_assoc, e, mul_one])
+    have fx := fun a v => paired_weight_bracket_h_e_op_o _ (ch.pt a v).1
+    have satisfies_rationality_condition : ∀ x j (B : Matrix (Fin D.n) (Fin j) ℝ), h_mu_property (D₁.real_quadratic_operator x) (g' * B) = h_mu_property (D.real_quadratic_operator (g *ᵥ h *ᵥ x)) B := fun x j B => by
+      rw [h_mu_property, ← bilinear_form_transform single_dot_prod i i', quadratic_form_change_of_basis_matrix_norm_diophantine_bounds i, mulVec_mulVec, h_mu_property]
+    have key := fun (ι : Type) [Fintype ι] Q' q l => (lt _ _ ι Q' H1 (pd _ u) q l).resolve_left fun o => twisted_coeval_term ⟨variable_inl u.1, fun v v0 =>
+      (o v v0).trans (mul_le_mul_of_nonneg_right (by
+        push_cast
+        exact (pow_le_pow_left₀ (by linarith) (mul_le_mul_of_nonneg_right (ha.trans (pow_le_pow_left₀ two_pos.le span_of_pair a))
+          (by linarith)) _).trans (by rw [← pow_add, ← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by omega)))
+        (quadratic_form_nonneg_matrix_determinant_diophantine_approximation_3 D (variable_inl u.1) _))⟩
+    have c' := fun ζ e j B r l =>
+      have o := good_filter (j := j) (B := B) single_dot_prod i i' h_remaining_16 P0 pc w' hS (variable_inl u.1) (fun ω o => submatrix_2 ω o _ (variable_inl u.1))
+        (fun v w => ((nu D reflection_fixes_v.2.1.ge _ (variable_inl u.1) _ (variable_inl u.1)).2.2.2.2.2.2.2 v w).2) r l
+      matrix_entry_bound_conjTranspose ζ e _ _ o.1 o.2.1 o.2.2.1 o.2.2.2
+    have a0 := fun y u => one_pos.trans_le (h_alpha_le_one y u)
+    have d0 : 0 < d := by_contra fun o => by
+      have q := embed_to_r_vector _ (variable_inl u.1) _ (variable_inl u.1) (by simp [coercion_difference, evaluation_norm_bound])
+      have := key Unit _ (fun _ => ⟨pd _ u, q, q⟩) fun j B r' l => absurd (c' r (by simp [height_zero_real.le]) j B r' l).1 o
+      simp only [univ_unique, sum_singleton, Fintype.card_unique, Nat.cast_one] at this
+      nlinarith [mul_pos eta_pos (a0 _ u)]
+    have : Nonempty (Fin d) := ⟨⟨0, d0⟩⟩
+    have jet_implies : ∀ F, D₁.smooth_decay_condition F → DifferentiableOn ℂ (fun a => F (h *ᵥ χ a)) (ball 0 1) := fun F o => by
+      obtain ⟨φ, one_le_I_one, one_le_two_pow_nat⟩ := ((norm_le_of_product_norm_le D₁ _ hI.2.2.2).1 _).1 (((tr _ _ h basis_matrices).2.2.2.1 F).1 o)
+      exact (one_le_I_one.comp β.differentiableOn fun a v => ⟨_, (ch.pt a v).1.1, (ch.pt a v).2.1⟩).congr fun a v =>
+        (one_le_two_pow_nat _ (ch.pt a v).1.1).trans (congrArg φ (ch.pt a v).2.1)
+    have ring_int_embedding := fun x v => ((norm_le_of_product_norm_le D₁ _ u.1).2.2.1 x v).2.1
+    have ne := fun x v => kernel_power_identity D₁ k f x _ (ring_int_embedding x v) (norm_pos_iff.2 (ring_int_embedding _ u.1))
+    simp only [div_eq_mul_inv] at ne
+    obtain ⟨ζ, e, l⟩ := max_bound_bounded_arithmetic_instances_3_2 (((jet_implies f hf).fun_mul ((jet_implies _ (of_map_2 D₁ (proj_second_component D₁ (h *ᵥ D₁.y₀)))).fun_pow k)).mul_const
+      ((√(inner_product_of_Z_up D₁ (h *ᵥ D₁.y₀) ^ k) : ℝ) : ℂ)⁻¹) height_zero_real r1
+    obtain ⟨p, l'⟩ := construct_submodule_family (w := (2⁻¹ ^ c₁) ^ k) (E := C * (k + 1)) (fun p => a0 _ (fx _ (ms p ζ e)))
+      (fun p => n0 (h *ᵥ χ (Pi.single p.1 (I ^ p.2.1 * ζ)))) (a0 _ u) z (key _ _ (fun p =>
+        have o := theta_ratio_deriv_bound D _ single_dot_prod _ (ms p ζ e)
+        ⟨pd _ (fx _ (ms p ζ e)), embed_to_r_vector _ (variable_inl (fx _ (ms p ζ e)).1) _ (variable_inl u.1) (by simpa only [mulVec_mulVec] using o.1),
+          embed_to_r_vector _ (variable_inl u.1) _ (variable_inl (fx _ (ms p ζ e)).1) (by simpa only [mulVec_mulVec] using o.2)⟩) fun j B r' l => by
+            have := (c' ζ e j B r' l).2
+            simp only [satisfies_rationality_condition] at this
+            refine this.trans (mul_le_mul_of_nonneg_right ?_ (Real.rpow_nonneg (pos_def_congruence_full_rank (pd _ u) r').det_pos.le _))
+            rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Nat.cast_mul, mul_comm (d : ℝ)]
+            exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (by
+        rw [ne _ u.1, show t_pow_r_eq D₁ _ _ = 1 from (div_eq_one_iff_eq (pow_ne_zero 2 (norm_ne_zero_iff.2 (ring_int_embedding _ u.1)))).2 (sq _).symm, one_pow,
+          Real.sqrt_one, mul_one, mul_pow]
+        rw [ch.surj_onto_image.1] at l
+        refine (mul_le_mul_of_nonneg_left l (by positivity)).trans ?_
+        rw [← card_univ, ← prod_const, ← prod_mul_distrib]
+        refine prod_le_prod₀ (fun _ _ => by positivity) fun p _ => ?_
+        have v := (fx _ (ms p ζ e)).1
+        obtain ⟨one_le_I_one, -, one_le_two_pow_nat, -⟩ := nu D₁ le_rfl _ v _ u.1
+        have positive_definite_preserved_by := (inv_pow (2 : ℝ) c₁).trans_le ((inv_le_iff_one_le_mul₀ (by positivity)).2 (one_le_two_pow_nat.trans (mul_le_mul_of_nonneg_left
+          (pow_le_pow_left₀ (add_nonneg zero_le_one (quadratic_form_nonneg_matrix_determinant_diophantine_approximation_3 D₁ u.1 _)) ((add_le_add le_rfl
+            (theta_ratio_deriv_bound _ h basis_matrices _ (ms p ζ e)).1).trans_eq one_add_one_eq_two) _) one_le_I_one.le)))
+        rw [ne _ v, mul_comm]
+        refine mul_le_mul_of_nonneg_left (Real.le_sqrt_of_sq_le (le_trans ?_ (pow_le_pow_left₀ (by positivity) positive_definite_preserved_by k))) (norm_nonneg _)
+        exact pow_le_of_le_one (by positivity) (pow_le_one₀ (by positivity) (pow_le_one₀ (by norm_num) (by norm_num))) two_ne_zero) (by
+        rw [pow_mul, pow_succ, ← mul_assoc, ← mul_pow]
+        refine lt_of_lt_of_le (by linarith) (le_mul_of_one_le_left (by positivity) (one_le_pow₀ ?_))
+        rw [inv_pow, one_le_inv_mul₀ (by positivity)]
+        linarith)
+    exact ⟨_, fx _ (ms p ζ e), l'⟩
+  have n0 : ∀ y, 0 ≤ p_adic_norm_formula D₁ k f y := fun y => mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _)
+  rcases (n0 x).eq_or_lt with z | z
+  · obtain ⟨y, u, v, -⟩ := core 0 1 (((norm_le_of_product_norm_le D₁ _ hI.2.2.2).1 _).2 ⟨1, differentiableOn_const 1, fun _ _ => rfl⟩) (by simp [p_adic_norm_formula])
+      (by simp [p_adic_norm_formula])
+    exact ⟨y, u, v, z ▸ mul_nonneg (by positivity) (n0 y)⟩
+  obtain ⟨y, u, v, l⟩ := core k f hf b z
+  have edge_valuation_dichotomy := Z.cast_nonneg (α := ℝ)
+  refine ⟨y, u, v, ((div_le_iff₀' (pow_pos (one_pos.trans_le (h_alpha_le_one x h_d'_prop)) _)).1 (l.trans (div_le_self (n0 y)
+    (one_le_pow₀ (h_alpha_le_one y u))))).trans (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (zero_le_one.trans (h_alpha_le_one x h_d'_prop))
+      (hm _ Z (X + Z + 2) _ (pd x h_d'_prop) h_main_conjunction (by linarith) edge_valuation_dichotomy (by linarith) coefficient_true_branch.2) _).trans ?_) (n0 y))⟩
+  rw [← pow_mul, ← mul_assoc]
+  exact pow_le_pow_right₀ (by linarith) ((Nat.mul_le_mul_left _ (by omega : k + 1 ≤ 2 * k)).trans
+    ((mul_assoc _ _ _).ge.trans (Nat.mul_le_mul_right _ (by omega))))
+theorem _root_.fast_growing_bounds_algebraic.growth_bounds_and_global_properties.substitution.Q_to_B : fast_growing_bounds_algebraic.growth_bounds_and_global_properties.main_theorem_hypotheses_growth_bounds_and_global_properties := fun tr norm_le_of_product_norm_le gp entropy_bound_m is_rat_of D y l P R c c' Y Z k m f implies_E right_mul_end hm m_divisible_by_three cast_vec_int_to_rat h_remaining_16 _ hI hP ir witt_index_inr_inr_inr_inl kappa_injective hf b x max_bound_bounded_arithmetic_instances_3_2 coefficient_true_branch => by
+  have hy := hI.2.2.2
+  have e := matrix_entrywise_analytic_complex_structure_analytic_matrices.P.localized_domain_carrier_is_X hy
+  have reflection_fixes_v : isomorphism_intertwining (matrix_entrywise_analytic_complex_structure_analytic_matrices.P.bool_flag_fin4 hy) D 1 := ⟨rank_one.trans (Fintype.card_fin _), rfl, fun x => by rw [one_mulVec, Matrix.one_mul, Matrix.mul_one],
+    (one_mulVec y).symm ▸ hy⟩
+  have fx : ∀ x, x ∈ symplectic_structure (matrix_entrywise_analytic_complex_structure_analytic_matrices.P.bool_flag_fin4 hy) l ↔ x ∈ symplectic_structure D l := fun x => and_congr_left' (Set.ext_iff.1 e x)
+  obtain ⟨-, -, -, irreducible_triple_structure, j, -, delta_eq_difference, h_main_implication, -⟩ := tr _ D 1 reflection_fixes_v
+  simp only [one_mulVec] at irreducible_triple_structure h_main_implication
+  have fiber_norm_scaling : ∀ x ∈ (matrix_entrywise_analytic_complex_structure_analytic_matrices.P.bool_flag_fin4 hy).X, p_adic_norm_formula (matrix_entrywise_analytic_complex_structure_analytic_matrices.P.bool_flag_fin4 hy) k (fun x => f x * (j x)⁻¹ ^ k) x = p_adic_norm_formula D k f x := fun x m => by
+    have z : ‖j x‖ ≠ 0 := fun z => ((norm_le_of_product_norm_le _ x m).2.2.1 x m).2.1 ((norm_le_of_product_norm_le _ x m).2.1.trans (by rw [← (h_main_implication x m).1, z]; simp))
+    rw [p_adic_norm_formula, p_adic_norm_formula, ← (h_main_implication x m).1, mul_pow, pow_right_comm, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), norm_mul,
+      norm_pow, norm_inv, mul_assoc, ← mul_assoc (_ ^ k), ← mul_pow, inv_mul_cancel₀ z, one_pow, one_mul]
+  obtain ⟨x', u, v, l⟩ := diophantine_approximation_main_matrix_norm_diophantine_bounds tr norm_le_of_product_norm_le gp entropy_bound_m is_rat_of (matrix_entrywise_analytic_complex_structure_analytic_matrices.P.bool_flag_fin4 hy) D (Z := Z) ⟨⟨hI.1.1, fun x m => e.ge (hI.1.2 x (e.le m))⟩, hI.2.1, hI.2.2.1,
+    e.ge hy⟩ hP ir implies_E right_mul_end hm m_divisible_by_three cast_vec_int_to_rat witt_index_inr_inr_inr_inl h_remaining_16 reflection_fixes_v (fun ω o => A.D_in_span_of_generators fun x => by
+      rw [(Matrix.mul_one ω).symm.trans (o.trans (Matrix.one_mul P)), hP.2.2 x]) kappa_injective (descent_approximation_framework.Std.multiplicative_property_preserved ((irreducible_triple_structure f).1 hf) delta_eq_difference.1 k)
+    (fun x m => (fiber_norm_scaling x m.1).trans_le (b x ((fx x).1 m))) ((fx x).2 max_bound_bounded_arithmetic_instances_3_2) ((one_mulVec x).symm ▸ coefficient_true_branch)
+  exact ⟨x', (fx _).1 u, one_mulVec x' ▸ v, by rwa [fiber_norm_scaling _ u.1, fiber_norm_scaling _ (e.ge max_bound_bounded_arithmetic_instances_3_2.1)] at l⟩
+
+end almost_complex_lattice_automorphic.matrix_determinant_diophantine_approximation.E

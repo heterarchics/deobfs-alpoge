@@ -1,0 +1,10 @@
+import Proofs.height_growth_induction
+import Proofs.spectral_valuation_transfer
+
+namespace ideal_saturation_main_theorems.E
+open derivation_frame_existence.primcodable_structure
+
+theorem chained_implication_main_implication_chain_5_2 : auxiliary_data_spectral_sl2_analytic → environment_bundle → complex_equivalence_condition → integral_solution_existence_computable_height_bounds_4 → embedding_height_bound_main_implication_chain_5 → primitive_recursive_height_discriminant → representable_via case_a_positive_b_zero_interpolation → base_change_height_bound :=
+  fun o e => height_bounds_and_monotonicity.base_case_implies_step o e (main_result_E_main_implication_chain_5 o e)
+
+end ideal_saturation_main_theorems.E

@@ -1,0 +1,288 @@
+module
+public import Proofs.height_bound_conjecture
+public import Proofs.log_height_sum_bound
+public import Proofs.polynomial_l1_norm_height
+public import Proofs.derivation_chain_rule
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.algebraic_independence_bounding.height_bound_implication_chain
+open elimination_height_bounds NumberField Height MvPolynomial Module bounded_height_framework.V.algebraic_independence_bounding bounded_height_framework.V.height_bound_system System
+open Fintype (card)
+
+namespace filtered_polynomial_evaluation
+
+variable {S : System} (lead : S.B → S.σ)
+
+def option_elim_to_sum : S.independent_pair_structure lead ⊕ S.ν → S.σ ⊕ S.ν := Sum.map Subtype.val id
+
+def specialized_aeval : S.σ ⊕ S.ν → MvPolynomial (S.independent_pair_structure lead ⊕ S.ν) ℤ
+  | .inl s => if h : lead (S.β (.inl s)) ≠ s then X (.inl ⟨s, h⟩) else 1
+  | .inr j => X (.inr j)
+
+theorem filtered_variable_derivative_identity (m : S.independent_pair_structure lead ⊕ S.ν) (o : S.σ ⊕ S.ν) :
+    pderiv m (specialized_aeval lead o) = if o = option_elim_to_sum lead m then 1 else 0 := by
+  rcases o with s | j
+  · by_cases h : lead (S.β (.inl s)) ≠ s
+    · simp only [specialized_aeval, dite_eq_left_of_eq_true (eq_true h), pderiv_X, Pi.single_apply]
+      rcases m with t | j <;> simp [option_elim_to_sum, eq_comm, Subtype.ext_iff]
+    · simp only [specialized_aeval, dite_eq_right_of_eq_false (eq_false h), pderiv_one]
+      rcases m with t | j
+      · have : s ≠ t.1 := fun e => t.2 (e ▸ not_not.mp h)
+        simp [option_elim_to_sum, this]
+      · simp [option_elim_to_sum]
+  · simp only [specialized_aeval, pderiv_X, Pi.single_apply]
+    rcases m with t | j' <;> simp [option_elim_to_sum, eq_comm]
+
+variable {lead}
+
+theorem aeval_dehomogenize {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} (hn : S.is_normalized_x lead x) (o : S.σ ⊕ S.ν) :
+    aeval (x ∘ option_elim_to_sum lead) (specialized_aeval lead o) = x o := by
+  rcases o with s | j
+  · by_cases h : lead (S.β (.inl s)) ≠ s
+    · simp [specialized_aeval, h, option_elim_to_sum]
+    · have h1 := hn.2 s
+      rw [not_not.mp h] at h1
+      simp [specialized_aeval, h, h1]
+  · simp [specialized_aeval, option_elim_to_sum]
+
+theorem aeval_composition_with_filtered_map {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} (hn : S.is_normalized_x lead x)
+    (P : MvPolynomial (S.σ ⊕ S.ν) ℤ) : aeval (x ∘ option_elim_to_sum lead) (aeval (specialized_aeval lead) P) = aeval x P := by
+  rw [← AlgHom.comp_apply, comp_aeval]
+  rw [show (fun o => aeval (x ∘ option_elim_to_sum lead) (specialized_aeval lead o)) = x from funext (aeval_dehomogenize hn)]
+
+theorem derivative_aeval_compatibility {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} (hn : S.is_normalized_x lead x)
+    (P : MvPolynomial (S.σ ⊕ S.ν) ℤ) (m : S.independent_pair_structure lead ⊕ S.ν) :
+    aeval (x ∘ option_elim_to_sum lead) (pderiv m (aeval (specialized_aeval lead) P)) = aeval x (pderiv (option_elim_to_sum lead m) P) := by
+  have h : pderiv m (aeval (specialized_aeval lead) P) =
+      ∑ o, aeval (specialized_aeval lead) (pderiv o P) * pderiv m (specialized_aeval lead o) := by
+    convert bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.derivation_chain_rule_algebraic_height_bounds_5_3 _ _ (pderiv m) (specialized_aeval lead) P <;> congr
+  rw [h]
+  simp only [filtered_variable_derivative_identity, mul_ite, mul_one, mul_zero]
+  rw [Finset.sum_ite_eq' Finset.univ (option_elim_to_sum lead m)]
+  simp only [Finset.mem_univ, ↓reduceIte]
+  exact aeval_composition_with_filtered_map hn _
+
+theorem vanishing_on_excluded_indices {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F} (hyp : S.valid_induction_hypothesis x v)
+    (s : S.independent_pair_structure lead) {t : S.σ} (ht : lead (S.β (.inl t)) = t) : v s.1 (.inl t) = 0 := by
+  rw [hyp.2.2.1 s.1 t, ite_eq_right_iff]
+  rintro rfl
+  exact absurd ht s.2
+
+variable (lead) in
+theorem sum_invariance_under_inclusion {M : Type} [AddCommMonoid M] (f : S.σ ⊕ S.ν → M)
+    (hf : ∀ t, lead (S.β (.inl t)) = t → f (.inl t) = 0) : ∑ m, f (option_elim_to_sum lead m) = ∑ o, f o := by
+  simp only [Fintype.sum_sum_type, option_elim_to_sum, Sum.map_inl, Sum.map_inr, id]
+  congr 1
+  have h := Fintype.sum_subtype_add_sum_subtype (fun t => lead (S.β (.inl t)) ≠ t) (fun t => f (.inl t))
+  rw [Finset.sum_eq_zero (s := Finset.univ)
+    (fun (t : {t // ¬lead (S.β (.inl t)) ≠ t}) _ => hf t.1 (not_not.mp t.2)), add_zero] at h
+  exact h
+
+theorem weighted_sum_derivative_identity {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F} (hyp : S.valid_induction_hypothesis x v)
+    (s : S.independent_pair_structure lead) (o : S.σ ⊕ S.ν) :
+    ∑ m, v s.1 (option_elim_to_sum lead m) * aeval (x ∘ option_elim_to_sum lead) (pderiv m (specialized_aeval lead o)) = v s.1 o := by
+  simp only [filtered_variable_derivative_identity, apply_ite (aeval _), map_one, map_zero, mul_ite, mul_one, mul_zero]
+  rw [sum_invariance_under_inclusion lead (fun o' => if o = o' then v s.1 o' else 0) fun t ht => by
+    split_ifs <;> simp [vanishing_on_excluded_indices hyp s ht]]
+  simp
+
+variable (lead) in
+def rho_polynomial_image (i : S.ν) : MvPolynomial (S.independent_pair_structure lead ⊕ S.ν) ℤ := aeval (specialized_aeval lead) (S.ρ i)
+
+theorem rho_polynomial_vanishing_property {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F} (hyp : S.valid_induction_hypothesis x v)
+    (hn : S.is_normalized_x lead x) :
+    trivial_square_zero_spec (rho_polynomial_image lead) (x ∘ option_elim_to_sum lead) fun s m => v s.1 (option_elim_to_sum lead m) := by
+  refine ⟨fun i => ?_, ?_, fun s t => ?_, fun s i => ?_⟩
+  · rw [rho_polynomial_image, aeval_composition_with_filtered_map hn]
+    exact hyp.1 i
+  · have h : (Matrix.of fun i j => aeval (x ∘ option_elim_to_sum lead) (pderiv (.inr j) (rho_polynomial_image lead i))) =
+        Matrix.of fun i j => aeval x (pderiv (.inr j) (S.ρ i)) := by
+      ext i j
+      simp only [Matrix.of_apply, rho_polynomial_image, derivative_aeval_compatibility hn]
+      rfl
+    rw [h]
+    exact hyp.2.1
+  · simp only [option_elim_to_sum, Sum.map_inl]
+    rw [hyp.2.2.1]
+    simp [Subtype.ext_iff]
+  · simp only [rho_polynomial_image, derivative_aeval_compatibility hn]
+    rw [sum_invariance_under_inclusion lead (fun o => v s.1 o * aeval x (pderiv o (S.ρ i))) fun t ht => by
+      simp [vanishing_on_excluded_indices hyp s ht]]
+    exact hyp.2.2.2 s.1 i
+
+variable (S) in
+abbrev error_correction_log_power_decay_bounds : Type := (S.σ ⊕ S.ν) × (S.σ ⊕ S.ν) × Fin 3
+
+def rational_function_evaluation_filtered_polynomial_evaluation {F : Type} [Field F] (x : S.σ ⊕ S.ν → F) (k : error_correction_log_power_decay_bounds S) : F :=
+  x k.1 / x k.2.1 + ((k.2.2 : ℕ) : F)
+
+variable (lead) in
+open Classical in
+def rational_function_polynomial {F : Type} [Field F] (x : S.σ ⊕ S.ν → F) (k : error_correction_log_power_decay_bounds S) : MvPolynomial (S.independent_pair_structure lead ⊕ S.ν) ℤ :=
+  if x k.2.1 = 0 then C ((k.2.2 : ℕ) : ℤ) else specialized_aeval lead k.1 + C ((k.2.2 : ℕ) : ℤ) * specialized_aeval lead k.2.1
+
+variable (lead) in
+open Classical in
+def denominator_poly_filtered_polynomial_evaluation {F : Type} [Field F] (x : S.σ ⊕ S.ν → F) (k : error_correction_log_power_decay_bounds S) : MvPolynomial (S.independent_pair_structure lead ⊕ S.ν) ℤ :=
+  if x k.2.1 = 0 then 1 else specialized_aeval lead k.2.1
+
+def derivative_quotient_term {F : Type} [Field F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F) (s : S.independent_pair_structure lead)
+    (k : error_correction_log_power_decay_bounds S) : F :=
+  (v s.1 k.1 * x k.2.1 - x k.1 * v s.1 k.2.1) / x k.2.1 ^ 2
+
+theorem denominator_nonzero_and_product {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} (hn : S.is_normalized_x lead x) (k : error_correction_log_power_decay_bounds S) :
+    aeval (x ∘ option_elim_to_sum lead) (denominator_poly_filtered_polynomial_evaluation lead x k) ≠ 0 ∧
+      aeval (x ∘ option_elim_to_sum lead) (denominator_poly_filtered_polynomial_evaluation lead x k) * rational_function_evaluation_filtered_polynomial_evaluation x k = aeval (x ∘ option_elim_to_sum lead) (rational_function_polynomial lead x k) := by
+  by_cases h : x k.2.1 = 0
+  · simp [denominator_poly_filtered_polynomial_evaluation, rational_function_polynomial, rational_function_evaluation_filtered_polynomial_evaluation, h]
+  · simp only [denominator_poly_filtered_polynomial_evaluation, rational_function_polynomial, rational_function_evaluation_filtered_polynomial_evaluation, h, ↓reduceIte, map_add, map_mul, aeval_C, aeval_dehomogenize hn]
+    refine ⟨h, ?_⟩
+    simp only [algebraMap_int_eq, eq_intCast, Int.cast_natCast]
+    field_simp
+
+theorem derivative_sum_identity_filtered_polynomial_evaluation {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F} (hyp : S.valid_induction_hypothesis x v)
+    (hn : S.is_normalized_x lead x) (s : S.independent_pair_structure lead) (k : error_correction_log_power_decay_bounds S) :
+    aeval (x ∘ option_elim_to_sum lead) (denominator_poly_filtered_polynomial_evaluation lead x k) * derivative_quotient_term x v s k =
+      ∑ m, v s.1 (option_elim_to_sum lead m) * (aeval (x ∘ option_elim_to_sum lead) (pderiv m (rational_function_polynomial lead x k)) -
+        aeval (x ∘ option_elim_to_sum lead) (pderiv m (denominator_poly_filtered_polynomial_evaluation lead x k)) * rational_function_evaluation_filtered_polynomial_evaluation x k) := by
+  by_cases h : x k.2.1 = 0
+  · simp [denominator_poly_filtered_polynomial_evaluation, rational_function_polynomial, derivative_quotient_term, h]
+  · have hA := weighted_sum_derivative_identity hyp s k.1
+    have hB := weighted_sum_derivative_identity hyp s k.2.1
+    simp only [denominator_poly_filtered_polynomial_evaluation, rational_function_polynomial, h, ↓reduceIte, map_add, Derivation.leibniz, pderiv_C, smul_eq_mul, map_mul, aeval_C, aeval_dehomogenize hn]
+    simp only [algebraMap_int_eq, eq_intCast, Int.cast_natCast, mul_sub, mul_add, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib]
+    have e2 : ∑ m, v s.1 (option_elim_to_sum lead m) * (((k.2.2 : ℕ) : F) *
+        aeval (x ∘ option_elim_to_sum lead) (pderiv m (specialized_aeval lead k.2.1))) = ((k.2.2 : ℕ) : F) * v s.1 k.2.1 := by
+      rw [← hB, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    have eval_rename_sum_inr_eq_aeval_map : ∑ m, v s.1 (option_elim_to_sum lead m) * (aeval (x ∘ option_elim_to_sum lead) (pderiv m (specialized_aeval lead k.2.1)) *
+        rational_function_evaluation_filtered_polynomial_evaluation x k) = v s.1 k.2.1 * rational_function_evaluation_filtered_polynomial_evaluation x k := by
+      rw [← hB, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    simp only [map_zero, mul_zero, Finset.sum_const_zero, add_zero]
+    rw [hA, e2, eval_rename_sum_inr_eq_aeval_map]
+    simp only [derivative_quotient_term, rational_function_evaluation_filtered_polynomial_evaluation]
+    field_simp
+    ring
+
+variable (lead) in
+def frame_to_index_map (k : S.Frame) (t : S.independent_pair_structure lead) : error_correction_log_power_decay_bounds S := (k.2.1 t, k.1 (S.β (.inl t.1)), k.2.2 t)
+
+theorem sum_inl_inl_embedding_injective : Function.Injective (option_elim_to_sum lead) :=
+  Sum.map_injective.2 ⟨Subtype.val_injective, Function.injective_id⟩
+
+theorem poly_degree_monotone_algebraic_independence_bounding {ι : Type} {a b : ℕ} {P : MvPolynomial ι ℤ} (h : bounded_height_number_field_structure a P) (hab : a ≤ b) :
+    bounded_height_number_field_structure b P :=
+  (bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.multivariate_polynomial_height_axioms_hold ι 2 a b P 0 le_rfl).1 h hab
+
+theorem size_bound_constant {ι : Type} {c : ℤ} (hc : c.natAbs ≤ 2) : bounded_height_number_field_structure 1 (C c : MvPolynomial ι ℤ) := by
+  refine ⟨(totalDegree_C c).trans_le (Nat.zero_le 1), ?_⟩
+  change bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.mv_polynomial_l1_norm_polynomial_l1_norm_height (monomial 0 c) ≤ 2 ^ 1
+  rw [bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.mv_polynomial_l1_norm_monomial]
+  omega
+
+theorem poly_variable_degree_bound {ι : Type} (i : ι) : bounded_height_number_field_structure 1 (X i : MvPolynomial ι ℤ) := by
+  refine ⟨by simp, ?_⟩
+  change bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.mv_polynomial_l1_norm_polynomial_l1_norm_height (monomial _ 1) ≤ 2 ^ 1
+  rw [bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.mv_polynomial_l1_norm_monomial]
+  omega
+
+variable (lead) in
+theorem degree_bound_filtered_polynomial_evaluation (o : S.σ ⊕ S.ν) : bounded_height_number_field_structure 1 (specialized_aeval lead o) := by
+  rcases o with s | j
+  · by_cases h : lead (S.β (.inl s)) ≠ s
+    · simp only [specialized_aeval, dite_eq_left_of_eq_true (eq_true h)]
+      exact poly_variable_degree_bound _
+    · simp only [specialized_aeval, dite_eq_right_of_eq_false (eq_false h)]
+      exact size_bound_constant (c := 1) (by norm_num)
+  · exact poly_variable_degree_bound _
+
+theorem general_degree_bound {ι B : Type} [Fintype ι] [DecidableEq B] {β : ι → B} {n : ℕ} {P : MvPolynomial ι ℤ}
+    (hP : elimination_height_bounds.choice_admissibility β n P) (hι : card ι ≤ n) : bounded_height_number_field_structure ((n + 1) ^ 2) P := by
+  classical
+  refine ⟨hP.2.1.trans (by nlinarith), ?_⟩
+  have hle : ∀ m ∈ P.support, ∀ i, m i ≤ n := fun m hm i =>
+    (bounded_height_framework.height_bound_implications.algebraic_height_bounds_4.finsupp_apply_le_sum m i).trans ((le_totalDegree hm).trans hP.2.1)
+  have hcard : P.support.card ≤ (n + 1) ^ n := by
+    calc P.support.card ≤ (Finset.univ : Finset (ι → Fin (n + 1))).card := by
+          refine Finset.card_le_card_of_injOn (fun a i => ⟨min (a i) n, by omega⟩) ?_ ?_
+          · intro a _
+            exact Finset.mem_univ _
+          · intro a ha b hb hab
+            ext i
+            have h := congrFun hab i
+            simp only [Fin.mk.injEq] at h
+            rwa [min_eq_left (hle a ha i), min_eq_left (hle b hb i)] at h
+      _ = (n + 1) ^ card ι := by simp
+      _ ≤ (n + 1) ^ n := Nat.pow_le_pow_right (by omega) hι
+  calc ∑ a ∈ P.support, (P.coeff a).natAbs ≤ ∑ _a ∈ P.support, n := Finset.sum_le_sum fun a _ => hP.2.2 a
+    _ = P.support.card * n := by simp
+    _ ≤ (n + 1) ^ n * (n + 1) := Nat.mul_le_mul hcard (by omega)
+    _ = (n + 1) ^ (n + 1) := (pow_succ _ _).symm
+    _ ≤ (2 ^ (n + 1)) ^ (n + 1) := Nat.pow_le_pow_left Nat.lt_two_pow_self.le _
+    _ = 2 ^ ((n + 1) ^ 2) := by rw [← pow_mul, sq]
+
+theorem log_height_bound_filtered_polynomial_evaluation {F : Type} [Field F] [NumberField F] (euler : vanishing_on_nonbranch) (hl : S.lead_is_section lead)
+    {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F} (hyp : S.valid_induction_hypothesis x v) (hn : S.is_normalized_x lead x)
+    (o : S.σ ⊕ S.ν) : logHeight₁ (x o) ≤ ∑ b, log_height_by_label S.β x b := by
+  rw [logHeight₁_eq_logHeight, logHeight_swap]
+  refine main_result_11 (S.σ ⊕ S.ν) S.B F S.β x 1 ![1, x o] rfl ?_ ?_
+  · intro j
+    fin_cases j
+    · exact Or.inl rfl
+    · exact Or.inr ⟨o, rfl⟩
+  · intro l hxl
+    by_cases hs : ∃ s, S.β (.inl s) = S.β l
+    · obtain ⟨s, hs⟩ := hs
+      exact ⟨.inl (lead (S.β (.inl s))), (hl s).trans hs, hn.2 s⟩
+    · push Not at hs
+      exact absurd (euler S F x v hyp l hs) hxl
+
+theorem monotone_growth_bound {G : ℕ → ℕ} (hG : good_function_structure_probabilistic_independence_bounds G) (b : ℕ) : b ≤ G b :=
+  (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
+
+theorem sum_le_lift {G : ℕ → ℕ} (hG : good_function_structure_probabilistic_independence_bounds G) (b : ℕ) : b + b ≤ G b ∧ b * b ≤ G b := by
+  have h : (b + 2) ^ 2 ≤ G b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
+  constructor <;> nlinarith
+
+theorem quadratic_le_self_power (m : ℕ) : 4 * (m + 1) ^ 2 ≤ (m + 2) ^ (m + 2) := by
+  rcases m with _ | _ | m
+  · norm_num
+  · norm_num
+  · have h : (m + 4) ^ 4 ≤ (m + 4) ^ (m + 4) := Nat.pow_le_pow_right (by omega) (by omega)
+    have h2 : 4 * (m + 3) ^ 2 ≤ (m + 4) ^ 4 := by
+      have a : 4 ^ 2 ≤ (m + 4) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+      have b : (m + 3) ^ 2 ≤ (m + 4) ^ 2 := Nat.pow_le_pow_left (by omega) 2
+      have e : (m + 4) ^ 4 = (m + 4) ^ 2 * (m + 4) ^ 2 := by ring
+      rw [e]
+      calc 4 * (m + 3) ^ 2 ≤ 4 ^ 2 * (m + 4) ^ 2 := Nat.mul_le_mul (by norm_num) b
+        _ ≤ (m + 4) ^ 2 * (m + 4) ^ 2 := Nat.mul_le_mul_right _ a
+    simpa [add_assoc] using h2.trans h
+
+theorem lift_triple_iterate_bound {G G' : ℕ → ℕ} (hG : Lift G G') (b : ℕ) : G (G (G b)) ≤ G' b := by
+  refine le_trans ?_ (hG.2 b)
+  rw [show 99 = 96 + 3 from rfl, Function.iterate_add_apply]
+  exact Function.id_le_iterate_of_id_le (monotone_growth_bound hG.1) 96 (G^[3] b)
+
+theorem sum_of_evaluations_bounded {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : G (G (4 * (n + 1) ^ 2)) ≤ G' n := by
+  have h : 4 * (n + 1) ^ 2 ≤ G n := (quadratic_le_self_power n).trans (hG.1.2 n)
+  exact (hG.1.1 (hG.1.1 h)).trans (lift_triple_iterate_bound hG n)
+
+theorem lift_linear_offset_bound {G G' : ℕ → ℕ} (hG : Lift G G') {N n : ℕ} (hN : N ≤ n) (d : ℕ) :
+    G (4 * (n + 1) ^ 2 + d) + G N * d ≤ G' (n + d) := by
+  have hm : 4 * (n + 1) ^ 2 + d ≤ G (n + d) :=
+    (by nlinarith : 4 * (n + 1) ^ 2 + d ≤ 4 * (n + d + 1) ^ 2).trans
+      ((quadratic_le_self_power (n + d)).trans (hG.1.2 (n + d)))
+  have h1 : G (4 * (n + 1) ^ 2 + d) ≤ G (G (n + d)) := hG.1.1 hm
+  have h2 : G N * d ≤ G (n + d) * G (n + d) :=
+    Nat.mul_le_mul (hG.1.1 (by omega)) ((by omega : d ≤ n + d).trans (monotone_growth_bound hG.1 _))
+  have h3 := (sum_le_lift hG.1 (G (n + d))).2
+  have h4 := (sum_le_lift hG.1 (G (G (n + d)))).1
+  exact (Nat.add_le_add h1 (h2.trans h3)).trans (h4.trans (lift_triple_iterate_bound hG _))
+
+end filtered_polynomial_evaluation
+
+end bounded_height_framework.V.algebraic_independence_bounding.height_bound_implication_chain

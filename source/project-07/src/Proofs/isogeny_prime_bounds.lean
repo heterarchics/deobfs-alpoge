@@ -1,0 +1,44 @@
+module
+public import Proofs.torsion_isogeny_bounds
+public import Proofs.opaque_main_result
+public import Proofs.langlands_t_sequence_bounds
+public import Proofs.height_bound_cm_isogeny
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+open diophantine_approximation_height_bounds
+
+theorem non_cm_and_isogeny_prime_bounds_conjunction : non_cm_prime_bound ∧ isogeny_pair_prime_bound :=
+  opaque_main_result_2 equivariance_and_coefficient_property_holds valuation_root_bound_main_theorem lattice_approximation_conjecture_instance
+    trace_zero_conjugation_property_instance pocklington_condition_proved symmetric_function_factorization_holds
+    two_variable_q_expansion_conjecture_valuation_height_bounds_5_2 vector_q_expansion_conjecture_valuation_height_bounds_5_2 seven_theta_modular_properties_conjunction.2.2.2.2.2.1
+    matrix_factorization_finite_set_holds j_invariant_six_properties_conjunction.1 j_invariant_six_properties_conjunction.2.1 j_invariant_six_properties_conjunction.2.2.2.1 seven_theta_modular_properties_conjunction.2.1
+    seven_theta_modular_properties_conjunction.2.2.1 seven_theta_modular_properties_conjunction.2.2.2.1 seven_theta_modular_properties_conjunction.2.2.2.2.1 main_construction_statement_holds
+    height_bound_from_local_conditions_result instance_valuation_height_bounds_5_5 dichotomy_gl2_subgroup_holds p_torsion_product_number_field_valuation_height_bounds_5_2
+    kohnen_existence_holds_valuation_height_bounds_5_3
+
+theorem kohnen_existence_holds_valuation_height_bounds_5_2 : kohnen_existence :=
+  kohnen_existence_holds_valuation_height_bounds_5_3
+
+theorem non_cm_prime_bound_holds : non_cm_prime_bound :=
+  non_cm_and_isogeny_prime_bounds_conjunction.1
+
+theorem isogeny_pair_prime_bound_holds : isogeny_pair_prime_bound :=
+  non_cm_and_isogeny_prime_bounds_conjunction.2
+
+theorem cm_prime_isogeny_condition_holds : cm_prime_isogeny_condition :=
+  chain_to_final_result_valuation_height_bounds_5_2 (height_bound_from_small_prime_sums_implies_lower_bound height_bound_from_small_prime_sums_instance)
+    height_bound_under_conditions_valuation_height_bounds_5_2 non_cm_prime_bound_holds
+
+theorem cm_isogeny_class_condition_holds : cm_isogeny_class_condition :=
+  prop_chain_cm_isogeny_class_condition cm_prime_isogeny_condition_holds isogeny_pair_prime_bound_holds
+    two_curve_height_bound_valuation_height_bounds_5_2 (height_bound_main_proposition_valuation_height_bounds_5_2 height_bound_conjecture_instance)
+    isogeny_from_large_prime_conditions analytic_to_algebraic_isogeny_conjecture_valuation_height_bounds_5_3
+
+theorem conditional_diophantine_approximation_result : large_prime_surjectivity_implies_full → ∀ A : ℕ → ℕ, (∀ d, extended_graph_type d (1 / 100) (A d)) →
+    effective_bound_property (bound_threshold A) ∧ rational_effective_bound_property (bound_threshold A 1 1) :=
+  conjecture_proved_result cm_prime_isogeny_condition_holds
+
+end valuation_height_bounds_4

@@ -1,0 +1,21 @@
+module
+public import Proofs.riemann_hypothesis_asserted
+public import Proofs.field_arithmetic_degree_rh
+public import Proofs.riemann_hypothesis_bound
+
+@[expose] public section
+
+noncomputable section
+namespace additive_combinatorics_sieve
+
+theorem galois_chebotarev_hypothesis_stated : dirichlet_l_function_rh.galois_chebotarev_hypothesis := fun L _ _ _ δ h_delta_nonneg_3 hδ =>
+  sieve_density_implication (galois_sum_multiplicative L) h_delta_nonneg_3 hδ.le
+    (Field.field_galois_approximation.galois_field_density_bound L (Field.field_galois_approximation.field_condition_implies_unbounded_heights Field.field_galois_approximation.field_arithmetic_degree_condition_holds L) δ h_delta_nonneg_3 hδ)
+
+theorem generalized_riemann_hypothesis_stated : generalized_riemann_hypothesis :=
+  dirichlet_l_function_rh.riemann_hypothesis_implies_result galois_chebotarev_hypothesis_stated upper_bound_on_S
+
+theorem dirichlet_generalized_rh_stated : dirichlet_generalized_rh :=
+  dirichlet_l_function_rh.riemann_hypothesis_implies_bound galois_chebotarev_hypothesis_stated upper_bound_on_S
+
+end additive_combinatorics_sieve

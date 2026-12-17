@@ -1,0 +1,14 @@
+import Proofs.exponential_height_transfer
+import Proofs.univariate_slice_roots
+import Proofs.galois_extension_bounds
+import Proofs.differentiability_determinant
+import Proofs.approximation_bound_expressions
+
+set_option autoImplicit false
+namespace almost_complex_lattice_automorphic.smoothness_elimination_density.H.X
+
+theorem valuation_embedding_implication (fr : valuation_embedding_counting) (scaling_factor_existence : main_implies_auxiliary) (vec_concat : main_implication_chain_polynomial_coefficient_bounds_approximation) : goal_f := fun bs lie_main_result pr bounded_of_succ standard_derivative_on_ratfunc sc b_jacobi_identity iterated_power_tower_bounded_height_finiteness tb matrix_int_to_zmod ld ch =>
+  vec_concat lie_main_result b_jacobi_identity (unit_factor_two lie_main_result standard_derivative_on_ratfunc (W.homogeneous_polynomial_dehomogenization.loc_product_form_transfer matrix_quadratic_form_bounds.F.countable_subfield_automorphism_extension_main matrix_int_to_zmod tb) (scaling_factor_existence lie_main_result) (Y.theorem_combining_ld_tb ld tb)
+    (etale_lifting.approximation_existence_under_many_hypotheses bs lie_main_result pr bounded_of_succ iterated_power_tower_bounded_height_finiteness ch (scaling_factor_existence lie_main_result) (differentiability_determinant.analytic_at_coefficient lie_main_result pr sc) (Y.theta_log_map fr)))
+
+end almost_complex_lattice_automorphic.smoothness_elimination_density.H.X

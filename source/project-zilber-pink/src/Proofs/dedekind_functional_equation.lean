@@ -1,0 +1,11 @@
+import Mathlib
+import Proofs.hecke_character_lseries
+import Proofs.ep_zeta_functional_eq
+import Proofs.zeta_functional_equation_2
+import Proofs.zeta_functional_equation
+
+namespace invariant_function_structure
+
+theorem dedekind_functional_equation_from_hecke : dedekind_functional_equation := fun K _ _ ↦ mellin_transform_zeta.completed_zeta_functional_equation K
+
+end invariant_function_structure

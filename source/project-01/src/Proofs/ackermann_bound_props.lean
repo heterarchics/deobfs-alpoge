@@ -1,0 +1,13 @@
+import Proofs.strong_growth_ackermann_bound
+import Proofs.iterated_ackermann_bound
+
+namespace bounded_height_framework_2.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds
+open bounded_height_framework_2.E bounded_height_framework_2.V.primcodable_structure bounded_height_framework_2.V.height_bound_framework_2
+
+def derivation_bound_via_ackermann : Prop := good_basis_data ackermann_based_bound
+
+def ackermann_bound_computability : Prop := Computable ackermann_based_bound
+
+def iterate_bound_prop_iterated_operator_height_bounds : Prop := ∀ b, iterated_99_composition^[8] (tower_base_function e_base_sequence combined_degree_bound_bounded_height_framework) b ≤ ackermann_based_bound b
+
+end bounded_height_framework_2.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds

@@ -1,0 +1,9 @@
+import Proofs.iterate_height_bound_convergence
+import Proofs.sharp_mordell_height
+
+namespace bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds
+open bounded_height_framework.V.algebraic_independence_bounding
+
+theorem iterate_reaches_property_at_three : iterate3_reaches_all_properties_conjunction := fun G hG _ G' h => bounded_height_framework.sharp_mordell_instances.triple_lift_preserves_property_holds G G' ⟨hG, h⟩
+
+end bounded_height_framework.diophantine_approximation_bounds.reduction_axioms.iterated_operator_height_bounds

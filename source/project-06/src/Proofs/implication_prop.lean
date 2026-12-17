@@ -1,0 +1,9 @@
+import Proofs.witt_teichmuller_approx
+import Proofs.witt_vector_point_relation
+
+noncomputable section
+namespace bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle.main_theorems_and_valuation_conditions
+
+def implication_prop_def : Prop := witt_vector_teichmuller_approximation → witt_vector_decomposition_witt_vector_advanced_properties
+
+end bounded_height_framework.algebraic_number_theory_minkowski.full_conditions_bundle.main_theorems_and_valuation_conditions

@@ -1,0 +1,16 @@
+import Mathlib
+import Proofs.interpolation_complexity
+import Proofs.derivation_nonvanishing_2
+import Proofs.homogeneous_substitution_inverse
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace elliptic_torsion_conjecture.X
+
+theorem triple_type_holds_unconditionally : almost_complex_lattice_automorphic := main_theorem_valuation_height_main_3 elliptic_torsion_conjecture.E.main_result_field_extension_existence_3_2
+
+theorem theorem_X (cayley_cont_result : elliptic_torsion_conjecture.E.unique_derivation_existence_field_extension_existence_3_2) : derivation_nonvanishing_valuation_height_main_2 :=
+  derivation_nonvanishing_main elliptic_torsion_conjecture.E.nonvanishing_linear_combination_exists_field_extension_existence_3 elliptic_torsion_conjecture.E.main_result_field_extension_existence_3_2 cayley_cont_result
+
+end elliptic_torsion_conjecture.X

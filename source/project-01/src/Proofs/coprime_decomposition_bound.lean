@@ -1,0 +1,59 @@
+import Proofs.height_proportionality_relation
+
+namespace matrix_quadratic_forms_2.height_approximation_main
+
+structure main_result_bundle : Prop where
+  main_result_74 : has_finite_rank_span_condition
+  main_implication_height_approximation_main : has_finite_rank_span_condition → action_total_on_pairs
+  implies_main_property_height_approximation_main : has_finite_rank_span_condition → lattice_action_equivariance
+  implication_chain_10 : has_finite_rank_span_condition → action_total_on_pairs → lattice_action_equivariance → theta_product_factorization_2
+  adjoined_subfield : lattice_torsion_normal_core
+  main_theorem_25 : field_range_compositum
+  compare : has_finite_rank_span_condition → dual_height_comparison
+  main_theorem_composition_height_approximation_main_3 : lattice_action_equivariance → field_range_compositum → dual_height_comparison → lattice_scaling_hermitian_bounds
+  morphism_preserves_height_properties_via_composition : action_total_on_pairs → lattice_action_equivariance → lattice_torsion_normal_core → lattice_scaling_hermitian_bounds → log_integral_estimates
+  main_result_181 : lattice_quotient_lifting
+  main_implication_3 : action_total_on_pairs → lattice_action_equivariance → theta_product_factorization_2 → cyclic_subgroup_proportionality
+  dimension_reduction_via_polynomial_height_approximation_main_3 : basis_extension_real_linear
+  main_height_growth_bound : height_growth_bound_for_sequences
+  main_composite_theorem_height_approximation_main : lattice_action_equivariance → lattice_torsion_normal_core → lattice_scaling_hermitian_bounds → galois_action_on_theta_functions
+  abelian_main_congruence_holds : abelian_main_congruence_statement
+  main_result_154 : padic_norm_height_bounds
+  opaque_main_implication_height_approximation_main : lattice_action_equivariance → lattice_torsion_normal_core → lattice_scaling_hermitian_bounds → height_growth_bound_for_sequences → galois_action_on_theta_functions → abelian_main_congruence_statement → padic_norm_height_bounds →
+    period_domain_height_bound
+  main_result_chain_2 : lattice_scaling_hermitian_bounds → log_integral_estimates → cyclic_subgroup_proportionality → basis_extension_real_linear → period_domain_height_bound → period_domain_height_bound_variant
+  even_power_modular_form_vanishing_height_approximation_main_2 : symplectic_form_nondegeneracy
+  lift_to_QD : symplectic_form_nondegeneracy → ultraproduct_transfer_framework
+  inside : symplectic_form_nondegeneracy → theta_map_rational_linear
+  namespace_composition_height_approximation_main : hermitian_kernel_lattice_decomposition
+  witness_map_surjectivity : surjectivity_of_witness_map
+  main_theorem_implication_height_approximation_main : has_finite_rank_span_condition → action_total_on_pairs → lattice_action_equivariance → witness_structure_properties
+  factor_through_quotient : witness_structure_properties → polynomial_evaluation_injectivity
+  witness_structure_implies_covering_determining_set : witness_structure_properties → periodic_function_vanishing
+  existence_of_compatible_cover_homomorphism_height_approximation_main_2 : monoid_hom_additive_extension
+  ramification_avoidance_property_height_approximation_main_2 : spectral_map_injectivity
+  height_bound_from_algebraic_independence_height_approximation_main_2 : root_of_unity_height_bounds
+  main_result_152 : scaled_weighted_decomposition
+  feasible_set_def : lattice_action_equivariance → lattice_torsion_normal_core → field_range_compositum → dual_height_comparison → lattice_scaling_hermitian_bounds → hermitian_kernel_lattice_decomposition → surjectivity_of_witness_map → witness_structure_properties →
+    polynomial_evaluation_injectivity → scaled_weighted_decomposition → abelian_variety_computability.local_solutions_and_height_equality
+  named : abelian_variety_computability.local_solutions_and_height_equality → field_range_compositum → lattice_scaling_hermitian_bounds → log_integral_estimates → lattice_quotient_lifting → padic_norm_height_bounds → period_domain_height_bound_variant →
+    ultraproduct_transfer_framework → theta_map_rational_linear → hermitian_kernel_lattice_decomposition → surjectivity_of_witness_map → witness_structure_properties → polynomial_evaluation_injectivity → periodic_function_vanishing → monoid_hom_additive_extension → spectral_map_injectivity →
+    root_of_unity_height_bounds → uniform_filtration_lift_structure
+  sizes : approximation_condition_weighted_triple_approximation
+  monotone : monotonicity_of_properties
+
+theorem main_result_bundle.formal_system_implies (h : main_result_bundle) : main_conjunction_statement :=
+  have ex := h.main_implication_height_approximation_main h.main_result_74
+  have un := h.implies_main_property_height_approximation_main h.main_result_74
+  have co := h.compare h.main_result_74
+  have uniform_exponent_for_power_equality_in_number_fields := h.main_theorem_composition_height_approximation_main_3 un h.main_theorem_25 co
+  have pa := h.morphism_preserves_height_properties_via_composition ex un h.adjoined_subfield uniform_exponent_for_power_equality_in_number_fields
+  have pointwise_eq_of_set_family := h.main_theorem_implication_height_approximation_main h.main_result_74 ex un
+  have wo := h.feasible_set_def un h.adjoined_subfield h.main_theorem_25 co uniform_exponent_for_power_equality_in_number_fields h.namespace_composition_height_approximation_main h.witness_map_surjectivity pointwise_eq_of_set_family (h.factor_through_quotient pointwise_eq_of_set_family) h.main_result_152
+  ⟨wo, h.named wo h.main_theorem_25 uniform_exponent_for_power_equality_in_number_fields pa h.main_result_181 h.main_result_154
+    (h.main_result_chain_2 uniform_exponent_for_power_equality_in_number_fields pa (h.main_implication_3 ex un (h.implication_chain_10 h.main_result_74 ex un)) h.dimension_reduction_via_polynomial_height_approximation_main_3
+      (h.opaque_main_implication_height_approximation_main un h.adjoined_subfield uniform_exponent_for_power_equality_in_number_fields h.main_height_growth_bound (h.main_composite_theorem_height_approximation_main un h.adjoined_subfield uniform_exponent_for_power_equality_in_number_fields) h.abelian_main_congruence_holds h.main_result_154))
+    (h.lift_to_QD h.even_power_modular_form_vanishing_height_approximation_main_2) (h.inside h.even_power_modular_form_vanishing_height_approximation_main_2) h.namespace_composition_height_approximation_main h.witness_map_surjectivity pointwise_eq_of_set_family (h.factor_through_quotient pointwise_eq_of_set_family) (h.witness_structure_implies_covering_determining_set pointwise_eq_of_set_family)
+    h.existence_of_compatible_cover_homomorphism_height_approximation_main_2 h.ramification_avoidance_property_height_approximation_main_2 h.height_bound_from_algebraic_independence_height_approximation_main_2, h.sizes, h.monotone⟩
+
+end matrix_quadratic_forms_2.height_approximation_main

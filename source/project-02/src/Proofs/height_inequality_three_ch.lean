@@ -1,0 +1,15 @@
+import Proofs.height_bilinear_implication
+import Proofs.aux_inequality_case_analysis
+import Proofs.step_approximation_implication
+import Proofs.bilinear_form_inequalities
+import Proofs.bilinear_form_polarization
+import Proofs.chi_codimension_bounds
+import Proofs.bilinear_shift_identity
+import Proofs.submodule_index_inequality
+
+namespace bounded_height_framework.scheme_height_bounds.solution_data_main_conjecture_and_valuation_frame
+
+theorem height_inequality_three_ch_top_times_B : height_inequality_statement_scheme_height_bounds :=
+  core_conjunction index grid_point first ratio_mod_p lift_to_QD half_module opaque_main_result_5
+
+end bounded_height_framework.scheme_height_bounds.solution_data_main_conjecture_and_valuation_frame

@@ -1,0 +1,13 @@
+import Statements.SerreUniformityQuestion
+import Proofs.torsion_point_galois_equivariance
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+theorem smooth_curve_field_correspondence.serre_uniformity_eq_reference : @SerreUniformityQuestion.SerreUniformity = @_root_.torsion_point_galois_equivalence := rfl
+
+theorem smooth_curve_field_correspondence.model_iff_type_of : SerreUniformityQuestion.SerreUniformity = (type_of% @main_result_torsion_point_galois_equivariance) :=
+  smooth_curve_field_correspondence.serre_uniformity_eq_reference
+
+theorem smooth_curve_field_correspondence.main_gen_properties : SerreUniformityQuestion.SerreUniformity := smooth_curve_field_correspondence.model_iff_type_of.mpr @main_result_torsion_point_galois_equivariance

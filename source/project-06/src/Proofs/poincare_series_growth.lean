@@ -1,0 +1,125 @@
+module
+public import Proofs.modular_valuation_height
+
+@[expose] public section
+
+namespace valuation_height_bounds_3
+
+open diophantine_approximation_height_bounds IsDedekindDomain NumberField Real Module UpperHalfPlane Matrix
+open scoped MatrixGroups NNReal
+
+private lemma continuous_function_local_bound {X : Type} [MetricSpace X] {f : X → ℂ} (hf : Continuous f)
+    (x : X) : ∃ r : ℝ, 0 < r ∧ ∀ y, dist y x < r → ‖f y‖ ≤ ‖f x‖ + 1 := by
+  obtain ⟨r, hr, h⟩ := Metric.continuous_iff.1 hf x 1 one_pos
+  refine ⟨r, hr, fun y hy => ?_⟩
+  have h1 := h y hy
+  rw [dist_eq_norm] at h1
+  linarith [norm_sub_norm_le (f y) (f x)]
+
+private lemma norm_triple_product_bound {a b c : ℂ} {x y z : ℝ} (ha : ‖a‖ ≤ x) (hb : ‖b‖ ≤ y) (hc : ‖c‖ ≤ z) :
+    ‖a * b * c‖ ≤ x * y * z := by
+  have hx : 0 ≤ x := (norm_nonneg _).trans ha
+  have hy : 0 ≤ y := (norm_nonneg _).trans hb
+  rw [norm_mul, norm_mul]
+  exact mul_le_mul (mul_le_mul ha hb (norm_nonneg _) hx) hc (norm_nonneg _) (mul_nonneg hx hy)
+
+private lemma sl2z_isometry_on_upper_half_plane (γ : SL(2, ℤ)) (z w : ℍ) : dist (γ • z) (γ • w) = dist z w := by
+  have h : ∀ x : ℍ, γ • x = (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) γ) • x := fun x => rfl
+  rw [h, h, dist_smul]
+
+theorem poincare_series_growth_bound {p : ℕ} [Fact p.Prime] {t : ZMod p} {N A r : ℕ}
+    {b : Fin r → ℍ → ℂ} {β : Fin r → ℕ → teichmuller_ring p} {n : ℕ}
+    {m : Matrix (Fin 2) (Fin 2) (ZMod p) → Fin r → Fin r → teichmuller_ring p}
+    {R : Matrix (Fin 2) (Fin 2) (ZMod p) → ℍ → ℍ → ℂ} (hR : pseudodifferential_structure t N A r b β n m R)
+    (ψ : Matrix (Fin 2) (Fin 2) (ZMod p)) (hψ : ψ.det = t) {τ₁ τ₂ : ℍ}
+    {μ : ℕ} (hμ : vanishing_order_at_point_valuation_height_bounds_5 (R ψ) τ₁ τ₂ μ)
+    {T₁ T₂ : ℍ → ℂ} (hc₁ : Continuous T₁) (hc₂ : Continuous T₂)
+    (hv₁ : ∀ γ : SL(2, ℤ), (∀ δ : SL(2, ℤ), δ.1.map ((↑) : ℤ → ZMod p) = 1 → δ • τ₁ ≠ γ • τ₁) →
+      ∃ C r₀ : ℝ, 0 < r₀ ∧ ∀ (z : ℍ) (ε : ℝ), ε < r₀ → dist z (γ • τ₁) ≤ ε →
+        ‖T₁ z‖ ≤ C * ε ^ μ)
+    (hv₂ : ∀ γ : SL(2, ℤ), (∀ δ : SL(2, ℤ), δ.1.map ((↑) : ℤ → ZMod p) = 1 → δ • τ₂ ≠ γ • τ₂) →
+      ∃ C r₀ : ℝ, 0 < r₀ ∧ ∀ (z : ℍ) (ε : ℝ), ε < r₀ → dist z (γ • τ₂) ≤ ε →
+        ‖T₂ z‖ ≤ C * ε ^ μ)
+    (g h : SL(2, ℤ)) :
+    ∃ C r₀ : ℝ, 0 < r₀ ∧ ∀ (z₁ z₂ : ℍ) (ε : ℝ), ε < r₀ → dist z₁ τ₁ ≤ ε → dist z₂ τ₂ ≤ ε →
+      ‖R ψ (g • z₁) (h • z₂) * T₁ (g • z₁) * T₂ (h • z₂)‖ ≤ C * ε ^ μ := by
+  classical
+  have h_transform_set_2 : Continuous fun q : ℍ × ℍ => R ψ q.1 q.2 := by
+    have hn : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hR.pos.2.ne'
+    have hb : ∀ i, Continuous (b i) := fun i => (hR.expansion i).1.continuous
+    have heq : (fun q : ℍ × ℍ => R ψ q.1 q.2) =
+        fun q => (n : ℂ)⁻¹ * ∑ i, ∑ i', (m ψ i i' : ℂ) * b i q.1 * b i' q.2 := by
+      funext q
+      rw [← hR.tensor ψ q.1 q.2 hψ, inv_mul_cancel_left₀ hn]
+    rw [heq]
+    exact continuous_const.mul (continuous_finsetSum _ fun i _ => continuous_finsetSum _
+      fun i' _ => (continuous_const.mul ((hb i).comp continuous_fst)).mul ((hb i').comp continuous_snd))
+  have hR₁ : ∀ δ : SL(2, ℤ), δ.1.map ((↑) : ℤ → ZMod p) = 1 → ∀ w₁ w₂,
+      R ψ (δ • w₁) w₂ = R ψ w₁ w₂ := by
+    intro δ hδ w₁ w₂
+    rw [(hR.isometry_equivariance_of_bilinear_form ψ δ 1 w₁ w₂ hψ).2, hδ, mul_one]
+  have hR₂ : ∀ δ : SL(2, ℤ), δ.1.map ((↑) : ℤ → ZMod p) = 1 → ∀ w₁ w₂,
+      R ψ w₁ (δ • w₂) = R ψ w₁ w₂ := by
+    intro δ hδ w₁ w₂
+    have h := (hR.isometry_equivariance_of_bilinear_form ψ 1 δ w₁ w₂ hψ).1
+    rwa [hδ, one_mul] at h
+  obtain ⟨rR, hrR, h_integral⟩ := continuous_function_local_bound h_transform_set_2 (g • τ₁, h • τ₂)
+  obtain ⟨r₁, hr₁, hM₁⟩ := continuous_function_local_bound hc₁ (g • τ₁)
+  obtain ⟨r₂, hr₂, hM₂⟩ := continuous_function_local_bound hc₂ (h • τ₂)
+  set transfer_relation_at_N := ‖R ψ (g • τ₁) (h • τ₂)‖ + 1 with h_transfer_val
+  set M₁ := ‖T₁ (g • τ₁)‖ + 1 with h_set_m_one
+  set M₂ := ‖T₂ (h • τ₂)‖ + 1 with h_eq_bound_2
+  have h_ceil_bound_3 : ∀ z₁ z₂ : ℍ, dist z₁ τ₁ < rR → dist z₂ τ₂ < rR → ‖R ψ (g • z₁) (h • z₂)‖ ≤ transfer_relation_at_N := by
+    intro z₁ z₂ h₁ h₂
+    refine h_integral (g • z₁, h • z₂) ?_
+    rw [Prod.dist_eq, sl2z_isometry_on_upper_half_plane, sl2z_isometry_on_upper_half_plane]
+    exact max_lt h₁ h₂
+  have hb₁ : ∀ z₁ : ℍ, dist z₁ τ₁ < r₁ → ‖T₁ (g • z₁)‖ ≤ M₁ := fun z₁ h₁ =>
+    hM₁ _ (by rwa [sl2z_isometry_on_upper_half_plane])
+  have hb₂ : ∀ z₂ : ℍ, dist z₂ τ₂ < r₂ → ‖T₂ (h • z₂)‖ ≤ M₂ := fun z₂ h₂ =>
+    hM₂ _ (by rwa [sl2z_isometry_on_upper_half_plane])
+  have h_j_bound_2 : ∃ C r₀ : ℝ, 0 < r₀ ∧ ∀ (z₁ z₂ : ℍ) (ε : ℝ), ε < r₀ → dist z₁ τ₁ ≤ ε →
+      dist z₂ τ₂ ≤ ε → ‖R ψ (g • z₁) (h • z₂) * T₁ (g • z₁) * T₂ (h • z₂)‖ ≤ C * ε ^ μ := by
+    by_cases hA₁ : ∃ δ : SL(2, ℤ), δ.1.map ((↑) : ℤ → ZMod p) = 1 ∧ δ • τ₁ = g • τ₁
+    · by_cases hA₂ : ∃ δ : SL(2, ℤ), δ.1.map ((↑) : ℤ → ZMod p) = 1 ∧ δ • τ₂ = h • τ₂
+      · obtain ⟨δ₁, hδ₁, hτ₁⟩ := hA₁
+        obtain ⟨δ₂, hδ₂, hτ₂⟩ := hA₂
+        obtain ⟨C, r₀, hr₀, hC⟩ := hμ
+        refine ⟨C * M₁ * M₂, min r₀ (min r₁ r₂), lt_min hr₀ (lt_min hr₁ hr₂),
+          fun z₁ z₂ ε hε h₁ h₂ => ?_⟩
+        have hε₀ : ε < r₀ := hε.trans_le (min_le_left _ _)
+        have hε₁ : ε < r₁ := hε.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+        have hε₂ : ε < r₂ := hε.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+        have r_expression : R ψ (g • z₁) (h • z₂) = R ψ (δ₁⁻¹ • g • z₁) (δ₂⁻¹ • h • z₂) := by
+          symm
+          rw [← hR₁ δ₁ hδ₁, smul_inv_smul, ← hR₂ δ₂ hδ₂, smul_inv_smul]
+        have hd₁ : dist (δ₁⁻¹ • g • z₁) τ₁ ≤ ε := by
+          rw [show τ₁ = δ₁⁻¹ • g • τ₁ by rw [← hτ₁, inv_smul_smul], sl2z_isometry_on_upper_half_plane, sl2z_isometry_on_upper_half_plane]
+          exact h₁
+        have hd₂ : dist (δ₂⁻¹ • h • z₂) τ₂ ≤ ε := by
+          rw [show τ₂ = δ₂⁻¹ • h • τ₂ by rw [← hτ₂, inv_smul_smul], sl2z_isometry_on_upper_half_plane, sl2z_isometry_on_upper_half_plane]
+          exact h₂
+        refine (norm_triple_product_bound (r_expression ▸ hC _ _ ε hε₀ hd₁ hd₂) (hb₁ z₁ (h₁.trans_lt hε₁))
+          (hb₂ z₂ (h₂.trans_lt hε₂))).trans_eq ?_
+        ring
+      · obtain ⟨C, r₀, hr₀, hC⟩ := hv₂ h fun δ hδ he => hA₂ ⟨δ, hδ, he⟩
+        refine ⟨transfer_relation_at_N * M₁ * C, min r₀ (min rR r₁), lt_min hr₀ (lt_min hrR hr₁),
+          fun z₁ z₂ ε hε h₁ h₂ => ?_⟩
+        have hε₀ : ε < r₀ := hε.trans_le (min_le_left _ _)
+        have h_nonneg_ratio : ε < rR := hε.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+        have hε₁ : ε < r₁ := hε.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+        refine (norm_triple_product_bound (h_ceil_bound_3 z₁ z₂ (h₁.trans_lt h_nonneg_ratio) (h₂.trans_lt h_nonneg_ratio))
+          (hb₁ z₁ (h₁.trans_lt hε₁)) (hC _ ε hε₀ (by rwa [sl2z_isometry_on_upper_half_plane]))).trans_eq ?_
+        ring
+    · obtain ⟨C, r₀, hr₀, hC⟩ := hv₁ g fun δ hδ he => hA₁ ⟨δ, hδ, he⟩
+      refine ⟨transfer_relation_at_N * C * M₂, min r₀ (min rR r₂), lt_min hr₀ (lt_min hrR hr₂),
+        fun z₁ z₂ ε hε h₁ h₂ => ?_⟩
+      have hε₀ : ε < r₀ := hε.trans_le (min_le_left _ _)
+      have h_nonneg_ratio : ε < rR := hε.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+      have hε₂ : ε < r₂ := hε.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+      refine (norm_triple_product_bound (h_ceil_bound_3 z₁ z₂ (h₁.trans_lt h_nonneg_ratio) (h₂.trans_lt h_nonneg_ratio))
+        (hC _ ε hε₀ (by rwa [sl2z_isometry_on_upper_half_plane])) (hb₂ z₂ (h₂.trans_lt hε₂))).trans_eq ?_
+      ring
+  exact h_j_bound_2
+
+end valuation_height_bounds_3

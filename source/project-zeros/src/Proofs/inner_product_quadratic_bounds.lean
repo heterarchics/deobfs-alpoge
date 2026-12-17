@@ -1,0 +1,118 @@
+module
+public import Proofs.field_sieve_construction
+public import Proofs.repr_coefficient_house_bound
+public import Proofs.weighted_integral_sum_bounds
+public import Proofs.rational_approx_covering
+public import Proofs.modular_lift_bound
+public import Proofs.omega_v_split
+public import Proofs.decoding_error_bound
+public import Proofs.char_sum_approximation
+public import Proofs.cone_jacobian_bound
+public import Proofs.fractional_bound_lt_one
+public import Proofs.quadratic_form_sieve_bound
+public import Proofs.cone_lower_bounds
+
+@[expose] public section
+
+open MeasureTheory
+open scoped NNReal BigOperators NumberField
+noncomputable section
+namespace additive_combinatorics_sieve.Field.field_galois_approximation
+open entropy_decomposition_determinant entropy_decomposition_determinant.probabilistic_independence_bounds entropy_decomposition_determinant.normed_smul_metric_space additive_combinatorics_sieve.Field entropy_decomposition_determinant.probabilistic_independence_bounds.independent_family_measure entropy_decomposition_determinant.probabilistic_independence_bounds.modular_update_probability
+
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : main_construction_data_additive_combinatorics_sieve L) {sc : sieve_parameter_context}
+
+theorem main_construction_data_additive_combinatorics_sieve.field_sieve_data.cone_value_approximation {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0}
+    (J : w.field_sieve_data sc β q a) (hc : w.supported_by_K_only ≤ sc.T) {X : product_finite_type → vec_mod_q w.D q} (hX : uniform_random_variable X) :
+    |inner_product_form (J.Y X) (kernel_quotient_path_construction w.W X) - single_weight_integral_sum sc.n a| ≤ 100 * sc.e * sc.T := by
+  exact J.single_char_sum_approximation w hc hX
+
+theorem main_construction_data_additive_combinatorics_sieve.field_sieve_data.lower_bound_y_x_z {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0}
+    (J : w.field_sieve_data sc β q a) (hc : w.supported_by_K_only ≤ sc.T) {X : product_finite_type → vec_mod_q w.D q} (hX : uniform_random_variable X) {Δ : Type} {Z : product_finite_type → Δ} (one_point_weighted_sum_probabilistic_independence_bounds : Loc Z)
+    (hH : H Z ≤ sc.T) :
+    -(100 * sc.e * sc.T) ≤ inner_product_form (J.Y X) (kernel_quotient_path_construction w.W Z) := by
+  have hT := sc.sc_T_lower_bound
+  have h_ideal_gen_prop := sc.t_upper_bound
+  have he := sc.chain_edge_lengths_positive
+  have he1 := sc.linear_log_cubic_bound
+  have valuation_subring_integral : 0 < sc.T := by linarith
+  have h_ramification_tower : sc.e * sc.T ≤ 1 := by rwa [le_div_iff₀ valuation_subring_integral] at he1
+  have h_sc_le : sc.e ≤ 1 / 100 := le_trans he1 (by rw [div_le_div_iff₀ valuation_subring_integral (by norm_num)]; linarith)
+  have one_lt_e : sc.e ≤ 1 := by linarith
+  have hsq : √sc.T ^ 2 = sc.T := Real.sq_sqrt valuation_subring_integral.le
+  have h_nonzero_action : 10 ≤ √sc.T := by
+    rw [show (10 : ℝ) = √100 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    exact Real.sqrt_le_sqrt hT
+  have h_mul_le_26 : 1 ≤ √sc.T := by linarith
+  have sqrt_bound_8 : √sc.T ≤ sc.T / 10 := by nlinarith
+  have hN2 : H Z ≤ √sc.T ^ 2 := by rw [hsq]; exact hH
+  have hFa := local_field_predicate_bound w one_point_weighted_sum_probabilistic_independence_bounds h_mul_le_26 he one_lt_e hN2
+  rw [hsq] at hFa
+  have a_sq_le_j := J.approx X hX
+  have hM := J.distance_bound_under_section w hX one_point_weighted_sum_probabilistic_independence_bounds
+  have h_r_ne_zero : 0 ≤ 10 * sc.T / sc.e := by positivity
+  have h_r_le_four_n : 10 * sc.T / sc.e ≤ 10 * sc.T ^ 2 / sc.e := by
+    apply div_le_div_of_nonneg_right _ he.le; nlinarith
+  have h_case : w.supported_by_K_only ≤ sc.T := hc
+  have hd : (Fintype.card w.D : ℝ) ≤ sc.T := le_trans w.card_D_le_bound h_case
+  have h_boundary_result : √sc.T ≤ sc.T := by nlinarith
+  have h_log_cubed_eq_2 := fractional_and_quadratic_lower_bounds.fractional_bound_lt_one (S := sc.G + 10 * sc.T / sc.e + 2)
+    (K := sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2))) hT h_ideal_gen_prop he he1 sc.scale_bound h_r_ne_zero h_r_le_four_n
+    (Real.sqrt_nonneg _) h_boundary_result (by linarith [w.card_D_pos.le, w.card_D_le_bound]) h_case (by positivity) hd rfl rfl
+  have hS1 : sc.G + 2 * sc.e ≤ sc.G + 10 * sc.T / sc.e + 2 := by linarith
+  have hS2 : 10 * sc.T / sc.e + 2 * sc.e ≤ sc.G + 10 * sc.T / sc.e + 2 := by linarith
+  have h_u_pos : 0 < sc.G + 10 * sc.T / sc.e + 2 := by linarith
+  have hK0 : 0 < sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2)) := by positivity
+  have h_bound_ineq := (by linarith : sc.e + (Fintype.card w.D : ℝ) * (sc.G + w.supported_by_K_only * (√sc.T + 1) +
+      w.supported_by_K_only * (sc.G + 10 * sc.T / sc.e + 2) * (2 * (sc.G + 10 * sc.T / sc.e + 2) / sc.e)) /
+        (sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2)) * sc.ω.Λ) < 1)
+  have key := w.pairing_lower_bound_via_distance a_sq_le_j hFa he hS1 hS2 hK0 sc.ω J.omega_is_valid hM h_bound_ineq
+  have z_sub_x_ne_zero : √(8 * (sc.G + 10 * sc.T / sc.e + 2) * (sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2)))) = sc.e := by
+    have valuation_subring_integrality_6 : 8 * (sc.G + 10 * sc.T / sc.e + 2) ≠ 0 := by positivity
+    rw [show 8 * (sc.G + 10 * sc.T / sc.e + 2) * (sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2))) = sc.e ^ 2 by
+      rw [← mul_div_assoc, mul_div_cancel_left₀ _ valuation_subring_integrality_6]]
+    exact Real.sqrt_sq he.le
+  have zmod_two_2 : norm_from_origin (kernel_quotient_path_construction w.W Z) ^ 2 = H Z := norm_sq_W_eq_H one_point_weighted_sum_probabilistic_independence_bounds
+  rw [z_sub_x_ne_zero, zmod_two_2] at key
+  have h_poly_coeff_nonneg : 0 ≤ norm_from_origin (J.Y X) := norm_nonneg_normed_cone_structure_3 _
+  have hA : norm_from_origin (J.Y X) ≤ 2 * √sc.T := J.ball_bounds w hX
+  have h_alg_indep_apply : 0 ≤ H Z := by rw [← zmod_two_2]; positivity
+  have pfaffian_as_determinant_of_submatrix : √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) ^ 2 = (norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z :=
+    Real.sq_sqrt (by positivity)
+  have hs0 : 0 ≤ √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) := Real.sqrt_nonneg _
+  have norm_sq_bound_4 : (norm_from_origin (J.Y X) + sc.e) ^ 2 ≤ (2 * √sc.T + 1) ^ 2 :=
+    pow_le_pow_left₀ (by positivity) (by linarith only [hA, one_lt_e]) 2
+  have h_exp_bound_9 : (2 * √sc.T + 1) ^ 2 = 4 * sc.T + 4 * √sc.T + 1 := by
+    have : (2 * √sc.T + 1) ^ 2 = 4 * √sc.T ^ 2 + 4 * √sc.T + 1 := by ring
+    rw [this, hsq]
+  have h_unit_valuation : √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) ≤ 3 * √sc.T := by
+    have h_sub_ne_zero : (norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z ≤ (3 * √sc.T) ^ 2 := by
+      have sq_expand : (3 * √sc.T) ^ 2 = 9 * sc.T := by
+        have : (3 * √sc.T) ^ 2 = 9 * √sc.T ^ 2 := by ring
+        rw [this, hsq]
+      rw [sq_expand]
+      linarith only [norm_sq_bound_4, h_exp_bound_9, hH, sqrt_bound_8, hT]
+    rw [show 3 * √sc.T = √((3 * √sc.T) ^ 2) from (Real.sqrt_sq (by positivity)).symm]
+    exact Real.sqrt_le_sqrt h_sub_ne_zero
+  have exp_nilpotent_intertiner : (sc.e + √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) + 2 * (sc.e + sc.e + 4 * sc.e) + sc.e) ^ 2 =
+      √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) ^ 2 + 28 * (√((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) * sc.e) +
+        196 * (sc.e * sc.e) := by ring
+  have h_respects_complexes : √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) ^ 2 =
+      norm_from_origin (J.Y X) ^ 2 + 2 * (norm_from_origin (J.Y X) * sc.e) + sc.e * sc.e + H Z := by rw [pfaffian_as_determinant_of_submatrix]; ring
+  have h1 : norm_from_origin (J.Y X) * sc.e ≤ 2 * √sc.T * sc.e := mul_le_mul_of_nonneg_right hA he.le
+  have h2 : √((norm_from_origin (J.Y X) + sc.e) ^ 2 + H Z) * sc.e ≤ 3 * √sc.T * sc.e := mul_le_mul_of_nonneg_right h_unit_valuation he.le
+  have h3 : sc.e * sc.e ≤ 1 / 100 * sc.e := mul_le_mul_of_nonneg_right h_sc_le he.le
+  have h4 : √sc.T * sc.e ≤ sc.T / 10 * sc.e := mul_le_mul_of_nonneg_right sqrt_bound_8 he.le
+  have h5 : sc.e ≤ sc.e * sc.T := by
+    have := mul_le_mul_of_nonneg_left (show (1 : ℝ) ≤ sc.T by linarith) he.le
+    linarith
+  have h_ratio_nonneg_3 : 0 ≤ sc.e * sc.T := by positivity
+  linarith only [key, exp_nilpotent_intertiner, h_respects_complexes, h1, h2, h3, h4, h5, h_ratio_nonneg_3]
+
+theorem main_construction_data_additive_combinatorics_sieve.field_sieve_data.lower_bound_y_x_b {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0}
+    (J : w.field_sieve_data sc β q a) (hc : w.supported_by_K_only ≤ sc.T) {X : product_finite_type → vec_mod_q w.D q} (hX : uniform_random_variable X) (B : partition_block)
+    (hB : norm_from_origin (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
+    -single_weight_integral_sum sc.n a - 100 * sc.e * sc.T ^ 2 ≤ inner_product_form (J.Y X) (B.tag_negate w.W) := by
+  exact fractional_and_quadratic_lower_bounds.lower_bound_on_quadratic_form w J hc hX B hB
+
+end additive_combinatorics_sieve.Field.field_galois_approximation

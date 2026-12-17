@@ -1,0 +1,4 @@
+import Proofs.torsion_galois_equivalence
+import Proofs.tower_height_effective_bound
+
+theorem main_result_torsion_point_galois_equivariance : torsion_point_galois_equivalence := bounded_height_framework.prime_sum_bounded_measurable.weierstrass_torsion_effective_bounds.tower_height_bound_satisfies_effective_property

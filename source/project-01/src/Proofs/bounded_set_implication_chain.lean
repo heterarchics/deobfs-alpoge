@@ -1,0 +1,149 @@
+import Proofs.approximation_step_property
+import Proofs.approximation_framework
+import Proofs.valuation_approximation_4
+import Proofs.exponential_sum_approximation
+import Proofs.solution_transfer_bound
+import Proofs.rational_projection_conjunction
+import Proofs.orbit_displacement_reduction
+import Proofs.bilinear_form_invariance
+import Proofs.bound_growth_evaluation
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.E.ultrafilter_limit_structure_reduction_valuation_roth
+open entropy_decomposition_determinant entropy_decomposition_determinant.measure_minkowski_constructions normed_smul_metric_space bounded_height_framework_2.E.homogeneous_eval_membership_relation bounded_height_framework_2.E.compatible_shift_sequences
+open bounded_height_framework_2.G (partition_block dimension_parameters)
+
+structure bundled_ten_property_structure : Prop where
+  var : all_axioms_conjunction_approximation_framework
+  construct_triple_from_structure : all_hypotheses_conjunction_approximation_framework
+  rep : homogeneous_eval_membership_relation.master_conjunction_of_all_properties_sieve_approximation_implications
+  combined_approximation_property_holds : homogeneous_eval_membership_relation.combined_approximation_property_sieve_approximation_implications
+  fib : implication_chain_framework.prop_reduced_hypothesis_set
+  main_result_e : implication_chain_framework.prop_alias_polynomial_growth
+  steps : relation_path_of_length.main_conjunction_prop_rational_projection_lattice_bounds
+  lift_to_QD : ultraproduct_transfer_framework.all_approximation_properties_conjunction_axioms_hypotheses_approximation_properties
+  exact : compatible_shift_sequences.conclusion_hypotheses
+  feasible_set_def : local_field_graph_evaluation.up_set_bounded_and_closed
+
+def grid_bound_statement : Prop := ∀ (n b C Q : ℕ) (c₀ J t : ℝ), growth_param_conditions n b C c₀ J t → 100 ≤ Q → n ≤ Q → (Q : ℝ) ^ 200 ≤ t →
+  (∀ z ∈ size_set_main_implication_chain_2 J t Q, t ^ 2 ≤ z ∧ z ≤ 2 * J) ∧ 100 * (n : ℝ) * (size_set_main_implication_chain_2 J t Q).card ≤ t ^ 3
+def growth_bound_property_main_implication_chain_2 : Prop := ∀ (n m : ℕ) (J : ℝ), n ≤ m → (tower_double_exp_approximation_framework m : ℝ) ≤ J →
+  (SubmoduleExpression 2000 n : ℝ) ≤ J ∧ ((100 * m ^ 3 : ℕ) : ℝ) ^ 200 ≤ Real.log J ∧ (100 * m ^ 3) ^ 12 ≤ tower_double_exp_approximation_framework m
+
+def condition_j_as_parameter_bounds : Prop := bundled_ten_property_structure → parameter_bounds_statement
+def prop_a_implies_b_c : Prop := bundled_ten_property_structure → parameter_bounds_statement → conclusion_first_component
+def prop_a_implies_b_c_d : Prop := bundled_ten_property_structure → parameter_bounds_statement → conclusion_first_component → conclusion_second_component
+def prop_a_implies_b_c_e : Prop := bundled_ten_property_structure → parameter_bounds_statement → conclusion_first_component → conclusion_third_component
+def prop_a_implies_b_c_f_main_implication_chain_2_3 : Prop := bundled_ten_property_structure → parameter_bounds_statement → conclusion_first_component → conclusion_fourth_component
+def transcendence_to_key_structure_implication : Prop := bundled_ten_property_structure → all_kernels_are_good
+def prop_d_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_kernels_are_good → all_carry_structures_hold
+def prop_a_implies_approximation_with_transfer : Prop := bundled_ten_property_structure → existence_of_approximation_with_transfer
+def prop_i_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_kernels_are_good → approximation_distance_and_norm_bounds
+def prop_a_implies_transfer_map_top_bot : Prop := bundled_ten_property_structure → existence_of_transfer_map_for_top_bot
+def prop_a_implies_approximation_invariance : Prop := bundled_ten_property_structure → approximation_invariance_under_transform
+def prop_g_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → approximation_invariance_under_transform → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms
+def prop_j_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → approximation_relation_basic_properties
+def prop_m_standard_approximation_step_bound_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → separation_implies_approximation_existence
+def prop_p_height_pair_bound : Prop := bundled_ten_property_structure → height_bound_with_logarithmic_terms
+def prop_alias_subvariety_intersection_bound : Prop := bundled_ten_property_structure → bilinear_form_bound_with_group_action
+def prop_alias_filtration_step_properties : Prop := bundled_ten_property_structure → implies_filtration_step_properties
+def implication_a_weight_compatibility : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms
+def implication_b : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms
+def implication_c : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → main_existence_of_approximation_sieve_bilinear_intersection_axioms
+def implication_d : Prop := bundled_ten_property_structure → implies_filtration_step_properties → all_carry_structures_hold → implies_nonempty_filtration_data_sieve_bilinear_intersection_axioms
+def implication_e : Prop := bundled_ten_property_structure → implies_filtration_step_properties → all_kernels_are_good → separation_implies_approximation_existence → existence_of_good_prime
+def implication_f : Prop := bundled_ten_property_structure → implies_filtration_step_properties → approximation_relation_basic_properties → local_bound_propagation
+def implication_g : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → approximation_relation_basic_properties → local_bound_propagation → group_action_distance_bound_sieve_bilinear_intersection_axioms_2
+def implication_h_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms → existence_of_approximation_with_transfer → near_identity_condition_sieve_bilinear_intersection_axioms
+def implication_j : Prop := bundled_ten_property_structure → group_action_distance_bound_sieve_bilinear_intersection_axioms_2 → main_filtration_bound_sieve_bilinear_intersection_axioms
+def implication_k_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_kernels_are_good → group_action_distance_bound_sieve_bilinear_intersection_axioms_2 → near_identity_condition_sieve_bilinear_intersection_axioms → main_filtration_bound_sieve_bilinear_intersection_axioms → filtration_bound_F
+def implication_l_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → main_existence_of_approximation_sieve_bilinear_intersection_axioms → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → filtration_bound_composed
+def implication_m_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms → existence_of_transfer_map_for_top_bot → group_action_distance_bound_sieve_bilinear_intersection_axioms_2 → filtration_scaled_bound
+def implication_n : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → filtration_weighted_bound_sieve_bilinear_intersection_axioms
+def prop_implication_chain_a_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → approximation_invariance_under_transform → filtration_distance_bound_sieve_bilinear_intersection_axioms
+def prop_implication_chain_b_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_compatibility_properties_sieve_bilinear_intersection_axioms → existence_of_transfer_map_for_top_bot → filtration_multiplicative_existence_sieve_bilinear_intersection_axioms
+def implication_single_hypothesis_a : Prop := bundled_ten_property_structure → localization_shift_property
+def condition_f_frame_to_modular_transform : Prop := bundled_ten_property_structure → matrix_unit_factorization
+def prop_implication_chain_c_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → matrix_unit_factorization → basic_evaluation_property
+def implication_chain_a_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_kernels_are_good → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → main_inequality_bound_sieve_bilinear_intersection_axioms
+def implication_chain_b_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_kernels_are_good → all_carry_structures_hold → integer_step_existence_sieve_bilinear_intersection_axioms
+def implication_chain_c_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → all_kernels_are_good → integer_step_existence_sieve_bilinear_intersection_axioms → nonempty_solution_set_sieve_bilinear_intersection_axioms
+def implication_chain_d_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_kernels_are_good → matrix_unit_factorization → approximation_step_property_sieve_bilinear_intersection_axioms
+def implication_chain_e_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → lattice_operations_closure
+def implication_chain_f_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → existence_of_approximation_with_transfer → lattice_operations_closure → finite_evaluation_and_pair_bound
+def implication_chain_g_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_carry_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms → approximation_step_property_sieve_bilinear_intersection_axioms → lattice_operations_closure → witness_construction_property_sieve_bilinear_intersection_axioms
+def implication_chain_h_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → basic_evaluation_property → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → evaluated_witness_bound
+def implication_chain_l_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_kernels_are_good → all_carry_structures_hold → evaluated_witness_bound → height_bound_with_logarithmic_terms → vanishing_coefficient_bound
+def implication_chain_m_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → all_carry_structures_hold → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → step_approximation_property_sieve_bilinear_intersection_axioms
+def implication_chain_n_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → all_kernels_are_good → localization_shift_property → evaluated_witness_bound → evaluation_bound_holds
+def implication_chain_o_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → evaluation_lower_bound_holds
+def implication_chain_p_main_implication_chain_2 : Prop := bundled_ten_property_structure → implies_filtration_step_properties → implies_weight_bound_properties_sieve_bilinear_intersection_axioms → all_kernels_are_good → all_carry_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms → main_inequality_bound_sieve_bilinear_intersection_axioms → approximation_step_property_sieve_bilinear_intersection_axioms → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → bilinear_bound_holds
+def liouville_implication_chain : Prop := bundled_ten_property_structure → implies_filtration_step_properties → all_carry_structures_hold → weight_substitution_preserves_approximation_sieve_bilinear_intersection_axioms → existence_of_approximation_with_transfer → approximation_distance_and_norm_bounds → bilinear_form_bound_with_group_action → evaluated_witness_bound → vanishing_coefficient_bound → step_approximation_property_sieve_bilinear_intersection_axioms → Liouville
+def main_implication_chain_three_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → implies_filtration_step_properties → existence_of_approximation_with_transfer → finite_evaluation_and_pair_bound → witness_construction_property_sieve_bilinear_intersection_axioms → reduction_map_structure
+def condition_c_sieve_bilinear_intersection_axioms : Prop := bundled_ten_property_structure → bounded_coefficient_list_exists
+def condition_d_as_auxiliary_vanishing : Prop := bundled_ten_property_structure → factorization_exists
+def condition_e_heights_to_interpolation : Prop := bundled_ten_property_structure → bounded_coefficient_list_exists → factorization_exists → evaluation_preservation
+def long_implication_condition : Prop := bundled_ten_property_structure → bounded_coefficient_list_exists → factorization_exists → matrix_unit_factorization → filtration_lattice_element_existence_sieve_bilinear_intersection_axioms → nonempty_solution_set_sieve_bilinear_intersection_axioms → evaluation_bound_holds → evaluation_lower_bound_holds → bilinear_bound_holds → Liouville → reduction_map_structure → evaluation_preservation → cubic_bound_implication
+def condition_h_dyadic_partition_to_configuration_bound : Prop := bundled_ten_property_structure → grid_bound_statement
+def simple_implication_d : Prop := bundled_ten_property_structure → growth_bound_property_main_implication_chain_2
+
+structure birational_geometry_bundle_valuation_extension_main_theorems : Prop where
+  prop_a_implies_b_chain : condition_j_as_parameter_bounds
+  prop_a_implies_bc : prop_a_implies_b_c
+  h_impl_chain_2 : prop_a_implies_b_c_d
+  prop_a_implies_b_c_e_2 : prop_a_implies_b_c_e
+  prop_a_implies_b_c_f_chain_2_3 : prop_a_implies_b_c_f_main_implication_chain_2_3
+  key_implies_structure_holds : transcendence_to_key_structure_implication
+  prop_d_main_chain : prop_d_sieve_bilinear_intersection_axioms
+  prop_a_implies_approximation : prop_a_implies_approximation_with_transfer
+  prop_i_approx_dist : prop_i_sieve_bilinear_intersection_axioms
+  prop_a_transfer_map : prop_a_implies_transfer_map_top_bot
+  prop_a_implies_approximation_invariance_2 : prop_a_implies_approximation_invariance
+  implies_approximation : prop_g_sieve_bilinear_intersection_axioms
+  prop_j_implies_local_approx : prop_j_sieve_bilinear_intersection_axioms
+  prop_implies_approx_bound : prop_m_standard_approximation_step_bound_sieve_bilinear_intersection_axioms
+  upperBound : prop_p_height_pair_bound
+  two_t_t2_pow_t : prop_alias_subvariety_intersection_bound
+  filtration_from_base : prop_alias_filtration_step_properties
+  weight_compat_step : implication_a_weight_compatibility
+  weight_bound_from_filtration : implication_b
+  existence_from_bounds : implication_c
+  nonempty_filtration : implication_d
+  opaque_main_result_4 : implication_e
+  local_bound_propagation_2 : implication_f
+  implication_g_prop : implication_g
+  implication_h : implication_h_sieve_bilinear_intersection_axioms
+  j_prop : implication_j
+  implication_k_prop : implication_k_sieve_bilinear_intersection_axioms
+  implication_l : implication_l_sieve_bilinear_intersection_axioms
+  h_implication_m : implication_m_sieve_bilinear_intersection_axioms
+  implication_n_prop : implication_n
+  chain_a_prop : prop_implication_chain_a_sieve_bilinear_intersection_axioms
+  chain_two_2 : prop_implication_chain_b_sieve_bilinear_intersection_axioms
+  hypothesis_a_2 : implication_single_hypothesis_a
+  implication_hyp_b : condition_f_frame_to_modular_transform
+  abc_implies_d : prop_implication_chain_c_sieve_bilinear_intersection_axioms
+  implication_chain_d : implication_chain_a_sieve_bilinear_intersection_axioms
+  chain_2_field : implication_chain_b_sieve_bilinear_intersection_axioms
+  implication_chain_f_main_implication_chain_2 : implication_chain_c_sieve_bilinear_intersection_axioms
+  implication_chain_g_main_implication_chain_2 : implication_chain_d_sieve_bilinear_intersection_axioms
+  hypothesis_c : implication_chain_e_sieve_bilinear_intersection_axioms
+  chain_2 : implication_chain_f_sieve_bilinear_intersection_axioms
+  implication_chain_j : implication_chain_g_sieve_bilinear_intersection_axioms
+  chain_k : implication_chain_h_sieve_bilinear_intersection_axioms
+  chain_two : implication_chain_l_sieve_bilinear_intersection_axioms
+  corner : implication_chain_m_sieve_bilinear_intersection_axioms
+  implication_chain_n : implication_chain_n_sieve_bilinear_intersection_axioms
+  chain_implication : implication_chain_o_sieve_bilinear_intersection_axioms
+  congruence : implication_chain_p_main_implication_chain_2
+  liouville : liouville_implication_chain
+  reduction : main_implication_chain_three_sieve_bilinear_intersection_axioms
+  simple_implication : condition_c_sieve_bilinear_intersection_axioms
+  simple_implication_b : condition_d_as_auxiliary_vanishing
+  triple_impl_cond : condition_e_heights_to_interpolation
+  long_implication : long_implication_condition
+  simple_imp_c : condition_h_dyadic_partition_to_configuration_bound
+  opaque_growth_bound_property : simple_implication_d
+
+end bounded_height_framework_2.E.ultrafilter_limit_structure_reduction_valuation_roth

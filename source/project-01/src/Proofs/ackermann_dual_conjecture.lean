@@ -1,0 +1,39 @@
+import Proofs.valuation_extension_wronskian
+import Proofs.elliptic_curve_torsion
+import Proofs.projective_curve_scalar_multiple
+import Proofs.scheme_gluing_spec
+import Proofs.nonsingular_weierstrass_curve
+import Proofs.galois_weierstrass_curve
+import Proofs.dual_main_theorem
+import Proofs.dual_tensor_product
+import Proofs.admissible_base_change
+import Proofs.cube_root_28_field
+import Proofs.height_one_spectrum_kahler
+
+namespace bounded_height_framework_2.recursive_bound_theorems.dual_height_bound_instances
+open bounded_height_framework_2.gaussian_theta_transformations bounded_height_framework_2.gaussian_theta_transformations.smooth_frame_approximation_height_bounds bounded_height_framework_2.gaussian_theta_transformations.Dual bounded_height_framework_2.recursive_bound_theorems.ackermann_iterate_bounds
+
+theorem ackermann_bound_theorem_instance : dual_bound_via_lattice fun g n d => ack 28 (g + n + d + 5) :=
+  dual_prop_main_public dual_prop_11 dual_module_height_product_formula_statement dual_ring_homomorphism_compatibility_statement dual_number_field_splitting_statement dual_algebra_extension_and_product_statement dual_height_comparison_instance dual_vanishing_implies_minimality_instance dual_property_6 dual_property_10 small _ _ _ _ _ _
+    ackermann_dual_height_bound (fun g n => ⟨pos_zero_two_g g n, (((by decide : Even 8).mul_right _).mul_right _), dvd_mul_left _ _⟩)
+    multiplicative_bound_property_dual_height_bound_instances height_bound_via_transfer_ackermann fun g n d => ⟨ackermann_bounded_sum_expression g n d, le_rfl⟩
+
+theorem height_to_conductor_bound_instance : height_to_conductor_bound :=
+  public_main_result_smooth_frame_approximation_height_bounds main_result_instance_smooth_frame_approximation_height_bounds height_compatibility_under_extension_gaussian_theta_transformations_3 base_result
+
+theorem ackermann_bound_via_extension_instance : dual_bound_via_extension fun g n d => ack 28 (g + n + d + 5) :=
+  (dual_prop_j_holds polarization_data_result height_to_conductor_bound_instance _ ackermann_bound_theorem_instance).1
+
+theorem ackermann_bound_linear_in_height_instance : dual_bound_linear_in_height fun g n d => ack 28 (g + n + d + 5) :=
+  (dual_prop_j_holds polarization_data_result height_to_conductor_bound_instance _ ackermann_bound_theorem_instance).2
+
+theorem rank_one_lattice_existence_instance : rank_one_lattice_existence := main_dual_theorem_instance dual_module_height_product_formula_statement dual_property_9 dual_property_10 small _ _ ackermann_dual_height_bound
+
+theorem dual_conjecture_statement_holds : dual_existence_vanishing :=
+  dual_main_theorem_extended_conclusion dual_module_height_product_formula_statement dual_ring_homomorphism_compatibility_statement dual_algebra_extension_and_product_statement dual_property_10 small (dual_ring_homomorphism_property_holds dual_frame_determinant_characterization_dual_height_bound_instances dual_wronskian_transfer_dual_height_bound_instances dual_module_height_product_formula_statement dual_number_field_splitting_statement error_term_basic_properties)
+    height_to_conductor_bound_instance _ _ _ ackermann_dual_height_bound ackermann_bound_linear_in_height_instance
+
+theorem dual_galois_property_holds : dual_galois_property :=
+  dual_invariant_property_holds dual_assembly dual_instance_dual_space_heights_3 dual_construction_isomorphism dual_namespace_instance dual_module_statement smoothness_from_kernel_condition_holds main_result_dual_space_heights_3
+
+end bounded_height_framework_2.recursive_bound_theorems.dual_height_bound_instances

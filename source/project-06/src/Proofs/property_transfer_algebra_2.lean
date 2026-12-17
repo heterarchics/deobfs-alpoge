@@ -1,0 +1,115 @@
+module
+public import Proofs.teichmuller_lift_construction
+import Proofs.place_value_bounds
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.algebraic_independence_bounding.matrix_word_data
+open entropy_decomposition_determinant bounded_height_framework.V bounded_height_framework.V.auxiliary_decomposition_data_height_bound_specialization Polynomial NumberField
+
+theorem property_transfer_to_algebra_parametrized_height_bounds_3 : transfer_of_height_bound := by
+  intro γ σ ν ζ φ 𝒜 I M E τ ℬ d e δ C r ρ hE cylinder_indicator hτ hℬ hB F _ _ hd J c t ϑ a b hD hc h_extra_5 htJ h_threshold_pos
+    h_d_nonempty hW hβ hzf hzi hδ
+  let t' : σ ⊕ Option ν → F := Sum.elim (fun l => t (.inl l)) fun o => o.elim ϑ fun l => t (.inr l)
+  have ht't : t' ∘ Sum.map id some = t := by
+    funext l
+    cases l <;> rfl
+  have eval_nonzero_2 : (𝒜.W.map (ring_hom_from_pq c t)).eval ϑ = 0 := by
+    rw [eval_map]
+    exact hW
+  have hW' : (derivative (𝒜.W.map (ring_hom_from_pq c t))).eval ϑ ≠ 0 := by
+    rw [derivative_map, eval_map]
+    exact cylinder_indicator F c t ϑ hc h_d_nonempty hW
+  have hN : 0 < 𝒜.W.natDegree := by
+    rcases Nat.eq_zero_or_pos 𝒜.W.natDegree with h | h
+    · have h1 := (Polynomial.Monic.natDegree_eq_zero 𝒜.monic).1 h
+      rw [poly_eval_via_split_hom, h1, eval₂_one] at hW
+      exact absurd hW one_ne_zero
+    · exact h
+  have hτ1 := aeval_shifted_eval_one hN hE hτ F
+  have hBD : ring_hom_from_pq c t' ℬ.D ≠ 0 := by
+    have h := hℬ.ne_zero F c t'
+    dsimp only at h
+    rw [ht't] at h
+    refine h h_d_nonempty eval_nonzero_2 hW' (fun f => ?_) (by rw [hτ1]; exact one_ne_zero)
+    rw [eval_map]
+    exact hβ f
+  have boolean_component_weight := hℬ.values F c t' (isUnit_iff_ne_zero.2 hBD)
+  dsimp only at boolean_component_weight
+  rw [ht't] at boolean_component_weight
+  simp only [show t' (.inr none) = ϑ from rfl] at boolean_component_weight
+  obtain ⟨u, hu, -, boolean_component_weight⟩ := boolean_component_weight
+  have hη : (𝒜.W.map (ring_hom_from_pq c t)).eval ϑ * u = 0 := by rw [eval_nonzero_2, zero_mul]
+  have hAD : ring_hom_from_pq c t 𝒜.D ≠ 0 := h_d_nonempty
+  have beta_eq_sum : ∀ f, poly_eval_via_split_hom c t' 0 (ℬ.β f) / ring_hom_from_pq c t' ℬ.D =
+      poly_eval_via_split_hom c t ϑ (𝒜.β f) / ring_hom_from_pq c t 𝒜.D := by
+    intro f
+    obtain ⟨-, h_unit_def, -⟩ := boolean_component_weight f
+    have h := h_unit_def (poly_eval_via_split_hom c t' 0 (ℬ.β f) / ring_hom_from_pq c t' ℬ.D) (mul_div_cancel₀ _ hBD)
+    rw [eq_div_iff hAD, mul_comm, h, eval_map]
+    rfl
+  have key : ∀ f (Z : Base 𝒜.W.natDegree M ζ → F),
+      (∀ w, ring_hom_from_pq c t' ℬ.D * Z w = poly_eval_via_split_hom c t' 0 (ℬ.z f w)) →
+      ∀ w, Z w = 0 ∨ Z w = 1 ∨ Z w = -1 ∨ ∃ i, Z w = poly_eval_via_split_hom c t ϑ (𝒜.z f i) / ring_hom_from_pq c t 𝒜.D := by
+    intro f Z morphism_evaluation_at_points
+    obtain ⟨h_lattice_mem, -, weight_component⟩ := boolean_component_weight f
+    obtain ⟨h1, h2, h3, h4⟩ := weight_component Z morphism_evaluation_at_points
+    simp only [hη, neg_zero] at h1 h2 h3
+    have h_eval_ne_zero_5 : ((𝒜.β f).map (ring_hom_from_pq c t)).eval ϑ ≠ 0 := h_lattice_mem.ne_zero
+    have hinl : ∀ j : Fin 𝒜.W.natDegree,
+        Z (.inl j) = if (j : ℕ) + 1 = 𝒜.W.natDegree then -1 else 0 := by
+      intro j
+      have hj := j.isLt
+      rw [h1 j]
+      split_ifs with h
+      · have e1 : 𝒜.W.natDegree - (j : ℕ) = 1 := by omega
+        have e0 : 𝒜.W.natDegree - (j : ℕ) - 1 = 0 := by omega
+        rw [e0, e1, hasseDeriv_one, pow_zero, pow_one, mul_one]
+        linear_combination -hu
+      · rw [zero_pow (by omega), mul_zero, zero_mul]
+    intro w
+    rcases w with j | ⟨_ | i, j⟩ | ⟨⟩
+    · rw [hinl]
+      split_ifs
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inl rfl
+    · have h := h3 j
+      by_cases hj : (j : ℕ) = 0
+      · rw [hj, hasseDeriv_zero, LinearMap.id_apply, pow_zero, mul_one] at h
+        exact Or.inr (Or.inl (mul_left_cancel₀ h_eval_ne_zero_5 (h.trans (mul_one _).symm)))
+      · rw [zero_pow hj, mul_zero] at h
+        exact Or.inl ((mul_eq_zero.1 h).resolve_left h_eval_ne_zero_5)
+    · have h := h2 i j
+      by_cases hj : (j : ℕ) = 0
+      · rw [hj, hasseDeriv_zero, LinearMap.id_apply, pow_zero, mul_one] at h
+        refine Or.inr (Or.inr (Or.inr ⟨i, ?_⟩))
+        rw [eq_div_iff hAD, mul_comm, h, eval_map]
+        rfl
+      · rw [zero_pow hj, mul_zero] at h
+        exact Or.inl ((mul_eq_zero.1 h).resolve_left hAD)
+    · rw [show (fun j => Z (.inl j)) = _ from funext hinl, hτ1, one_mul] at h4
+      exact Or.inr (Or.inl h4)
+  have morphism_evaluation_at_points : ∀ f w, ring_hom_from_pq c t' ℬ.D * (poly_eval_via_split_hom c t' 0 (ℬ.z f w) / ring_hom_from_pq c t' ℬ.D) =
+      poly_eval_via_split_hom c t' 0 (ℬ.z f w) := fun f w => by field_simp
+  have h_approx_bound_12 : diophantine_approximation_height_bounds.ht (0 : F) ≤ C * J := by
+    have h0 : diophantine_approximation_height_bounds.ht (0 : F) = 0 := by simp [diophantine_approximation_height_bounds.ht, Height.logHeight₁_zero]
+    have hn : 0 ≤ diophantine_approximation_height_bounds.ht ϑ := div_nonneg (Height.zero_le_logHeight₁ ϑ) (Nat.cast_nonneg _)
+    rw [h0]
+    exact hn.trans h_threshold_pos
+  refine hB F hd J c t' 0 a b hD hc h_extra_5 ?_ h_approx_bound_12 hBD ?_ ?_ ?_ ?_ ?_
+  · rintro (l | _ | l)
+    exacts [htJ _, h_threshold_pos, htJ _]
+  · rw [poly_eval_via_split_hom, hℬ.trivial, eval₂_X]
+  · intro f h0
+    have h := beta_eq_sum f
+    rw [h0, zero_div] at h
+    exact div_ne_zero (hβ f) hAD h.symm
+  · intro w i
+    exact finite_place_bound_on_special_elements w (hzf w) (key (b w) _ (morphism_evaluation_at_points (b w)) i)
+  · intro v i
+    exact infinite_place_bound_on_special_elements v (hzi v) (key (a v) _ (morphism_evaluation_at_points (a v)) i)
+  · rw [show (fun f => poly_eval_via_split_hom c t' 0 (ℬ.β f) / ring_hom_from_pq c t' ℬ.D) = _ from funext beta_eq_sum]
+    exact hδ
+
+end bounded_height_framework.V.algebraic_independence_bounding.matrix_word_data

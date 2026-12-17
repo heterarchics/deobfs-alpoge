@@ -1,0 +1,9 @@
+module
+
+public import Proofs.admissible_group_action
+public import Proofs.independent_uniform_measure
+public import Proofs.reindex_depends_on
+public import Proofs.automorphic_independence
+public import Proofs.congruence_renaming
+public import Proofs.dependent_family_surjectivity
+public import Proofs.entropy_subadditivity

@@ -1,0 +1,15 @@
+import Mathlib
+import Proofs.variety_coordinate_decomposition
+import Proofs.prime_ideal_transcendence
+import Proofs.independence_special_coords
+import Proofs.subpolynomial_growth_bound
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.E
+
+theorem e_independence_and_growth_bounds : abc_analytic_foundation.countable_fields :=
+  abc_analytic_foundation.E.main_implication_chain_holds_independence_and_growth_bounds abc_analytic_foundation.E.rational_projection_existence_public abc_analytic_foundation.E.main_result_58 abc_analytic_foundation.E.subpolynomial_growth_bound_holds
+
+end abc_analytic_foundation.E

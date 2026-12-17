@@ -1,0 +1,13 @@
+module
+public import Proofs.power_series_iterative_limit
+public import Proofs.j_invariant_approximation
+public import Proofs.j_invariant_coefficient_bound
+
+@[expose] public section
+
+namespace valuation_height_bounds_4
+
+theorem main_result_integer_polynomial_approximation : integer_polynomial_approximation_valuation_height_bounds_5 :=
+  j_invariant_main_consequence_valuation_height_bounds_5_2 main_result_valuation_height_bounds_5_6 j_invariant_integer_coefficient_bound_valuation_height_bounds_5_2
+
+end valuation_height_bounds_4

@@ -1,0 +1,298 @@
+import Proofs.parametrization_transfer
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.hilbert_nullstellensatz_core.transcendence_size_parameter
+
+variable [size_bound_class]
+
+
+theorem cubic_lower_bound_on_tower_height (k : ℕ) : 100 * k ^ 3 ≤ size_bound_class.sz k := by have := size_bound_class.sigma_tendsto_at_top k; omega
+
+theorem positivity_and_ratio_bounds (k s j : ℕ) (hk : 1 ≤ k) (hj1 : 1 ≤ j) (hjs : j ≤ s) :
+    0 < constant_map_preserves_degree_bound k s j ∧ 0 ≤ constant_map_preserves_degree_bound k s (j - 1) ∧ constant_map_preserves_degree_bound k s (j - 1) ≤ constant_map_preserves_degree_bound k s j * (1 / (12 * (k : ℝ) ^ 4)) ∧
+      0 ≤ base_scale_factor k s ∧ base_scale_factor k s ≤ constant_map_preserves_degree_bound k s j * (1 / (12 * (k : ℝ) ^ 4)) / 20 := by
+  have hK : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hK0 : (0 : ℝ) < k := by linarith
+  have hq : 0 < 1 / (4 * constant_polynomial_is_bounded k) := by
+    unfold constant_polynomial_is_bounded; apply one_div_pos.mpr; nlinarith
+  have hr : inverse_twelve_k_sq k / (k : ℝ) ^ 2 = 1 / (12 * (k : ℝ) ^ 4) := by unfold inverse_twelve_k_sq; ring
+  have h12 : (0 : ℝ) < 12 * (k : ℝ) ^ 4 := mul_pos (by norm_num) (pow_pos hK0 4)
+  have hr0 : 0 < 1 / (12 * (k : ℝ) ^ 4) := one_div_pos.mpr h12
+  have hr1 : 1 / (12 * (k : ℝ) ^ 4) ≤ 1 := by
+    rw [div_le_one h12]
+    have : (1 : ℝ) ≤ (k : ℝ) ^ 4 := one_le_pow₀ hK
+    linarith
+  have hcj : constant_map_preserves_degree_bound k s j = 1 / (4 * constant_polynomial_is_bounded k) * (1 / (12 * (k : ℝ) ^ 4)) ^ (s - j) := by
+    unfold constant_map_preserves_degree_bound; rw [if_neg (by omega), hr]
+  have hc1 : constant_map_preserves_degree_bound k s 1 = 1 / (4 * constant_polynomial_is_bounded k) * (1 / (12 * (k : ℝ) ^ 4)) ^ (s - 1) := by
+    unfold constant_map_preserves_degree_bound; rw [if_neg (by omega), hr]
+  have hcpos : 0 < constant_map_preserves_degree_bound k s j := by rw [hcj]; exact mul_pos hq (pow_pos hr0 _)
+  have h_decay_positive : 0 < constant_map_preserves_degree_bound k s 1 := by rw [hc1]; exact mul_pos hq (pow_pos hr0 _)
+  have decay_bounds : 0 ≤ constant_map_preserves_degree_bound k s (j - 1) ∧ constant_map_preserves_degree_bound k s (j - 1) ≤ constant_map_preserves_degree_bound k s j * (1 / (12 * (k : ℝ) ^ 4)) := by
+    rcases Nat.lt_or_ge 1 j with h | h
+    · have hc' : constant_map_preserves_degree_bound k s (j - 1) = 1 / (4 * constant_polynomial_is_bounded k) * (1 / (12 * (k : ℝ) ^ 4)) ^ (s - (j - 1)) := by
+        unfold constant_map_preserves_degree_bound; rw [if_neg (by omega), hr]
+      have hsj : s - (j - 1) = s - j + 1 := by omega
+      rw [hc', hsj, pow_succ, hcj]
+      exact ⟨mul_nonneg hq.le (mul_nonneg (pow_nonneg hr0.le _) hr0.le), le_of_eq (by ring)⟩
+    · have h0 : constant_map_preserves_degree_bound k s (j - 1) = 0 := by
+        have : j - 1 = 0 := by omega
+        rw [this]; unfold constant_map_preserves_degree_bound; simp
+      rw [h0]
+      exact ⟨le_refl 0, mul_nonneg hcpos.le hr0.le⟩
+  have h_log_height_bound_5 : base_scale_factor k s = constant_map_preserves_degree_bound k s 1 * (1 / (12 * (k : ℝ) ^ 4)) / 20 := by
+    unfold base_scale_factor; rw [← hr]; ring
+  have h_decay_le : constant_map_preserves_degree_bound k s 1 ≤ constant_map_preserves_degree_bound k s j := by
+    rw [hc1, hcj]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hr0.le hr1 (by omega)) hq.le
+  refine ⟨hcpos, decay_bounds.1, decay_bounds.2, ?_, ?_⟩
+  · rw [h_log_height_bound_5]; exact div_nonneg (mul_nonneg h_decay_positive.le hr0.le) (by norm_num)
+  · rw [h_log_height_bound_5]
+    have := mul_le_mul_of_nonneg_right h_decay_le hr0.le
+    linarith
+
+theorem algebraic_inequality_chain_transcendence_size_parameter (K R w c e c1 coefficient_true_branch mu ga a_i_in_sphere_radius_one S : ℝ) (hK : 1 ≤ K) (hR : 100 * K ^ 3 ≤ R) (hw : 0 ≤ w)
+    (hc : c = 12 * K ^ 4 * w) (he : e = 1 / (12 * K ^ 2)) (c1_nonneg : 0 ≤ c1) (hc1 : c1 ≤ w)
+    (h_coefficient_nonneg : 0 ≤ coefficient_true_branch) (h_log_height_bound_5 : coefficient_true_branch ≤ w / 20) (h_mu_bound_2 : mu ≤ (1 + 2 * K) * coefficient_true_branch) (h_ga_nonneg : 0 ≤ ga)
+    (hga : ga ≤ K ^ 2 / 4) (h_bound_in_sphere : a_i_in_sphere_radius_one ≤ ga + 2 * e + 1 / R)
+    (hS : (c - 2 * c1 - 4 * coefficient_true_branch) * (ga + 1 / K - K ^ 2 * (1 / R)) - K * coefficient_true_branch ≤ S) :
+    c * a_i_in_sphere_radius_one + mu + coefficient_true_branch + c * e ≤ S := by
+  subst hc he
+  have hK0 : 0 < K := by linarith
+  have h_one_le_pow : 1 ≤ K ^ 3 := one_le_pow₀ hK
+  have r_nonneg : 0 < R := by linarith
+  have cons_le_sum_pairs : 0 ≤ 1 / R := one_div_nonneg.mpr r_nonneg.le
+  have hu1 : 1 / K ≤ 1 := by rw [div_le_one hK0]; exact hK
+  have hKu : K * (1 / K) = 1 := mul_one_div_cancel hK0.ne'
+  have h12 : 12 * K ^ 2 * (1 / (12 * K ^ 2)) = 1 :=
+    mul_one_div_cancel (mul_pos (by norm_num) (pow_pos hK0 2)).ne'
+  have hF : 100 * K ^ 3 * (1 / R) ≤ 1 := by
+    have := mul_le_mul_of_nonneg_right hR cons_le_sum_pairs
+    have mul_inv_cancel_3 : R * (1 / R) = 1 := mul_one_div_cancel r_nonneg.ne'
+    linarith
+  have h_kw_nonneg : 0 ≤ K * w := mul_nonneg hK0.le hw
+  have cubic_power_nonneg : 0 ≤ K ^ 3 * w := mul_nonneg (pow_nonneg hK0.le 3) hw
+  have weighted_summable_submodule := mul_le_mul_of_nonneg_left hF h_kw_nonneg
+  have zmod_two := mul_le_mul_of_nonneg_left hF cubic_power_nonneg
+  have weighted_finsupp_sum_def : K ^ 4 * w * (1 / K) = K ^ 3 * w := by linear_combination (K ^ 3 * w) * hKu
+  have E2 : K ^ 4 * w * (1 / (12 * K ^ 2)) = K ^ 2 * w / 12 := by
+    linear_combination (K ^ 2 * w / 12) * h12
+  have poly_q : c1 * (1 / K) ≤ c1 := mul_le_of_le_one_right c1_nonneg hu1
+  have lie_adjoint_and_bilinear_forms : coefficient_true_branch * (1 / K) ≤ coefficient_true_branch := mul_le_of_le_one_right h_coefficient_nonneg hu1
+  have matrix_bound_from_data : 0 ≤ c1 * (K ^ 2 * (1 / R)) := mul_nonneg c1_nonneg (mul_nonneg (by positivity) cons_le_sum_pairs)
+  have least_value_vanishing : 0 ≤ coefficient_true_branch * (K ^ 2 * (1 / R)) := mul_nonneg h_coefficient_nonneg (mul_nonneg (by positivity) cons_le_sum_pairs)
+  have almost_finite_zeros : c1 * ga ≤ w * (K ^ 2 / 4) := mul_le_mul hc1 hga h_ga_nonneg hw
+  have main_quantitative_result : coefficient_true_branch * ga ≤ w / 20 * (K ^ 2 / 4) := mul_le_mul h_log_height_bound_5 hga h_ga_nonneg (by linarith)
+  have discriminant_log_bound_local_ring_discriminant : K * coefficient_true_branch ≤ K * (w / 20) := mul_le_mul_of_nonneg_left h_log_height_bound_5 hK0.le
+  have discriminant_log_bound_with_theta : coefficient_true_branch ≤ K * coefficient_true_branch := le_mul_of_one_le_left h_coefficient_nonneg hK
+  have germ_transcendence_degree : 12 * K ^ 4 * w * a_i_in_sphere_radius_one ≤ 12 * K ^ 4 * w * (ga + 2 * (1 / (12 * K ^ 2)) + 1 / R) :=
+    mul_le_mul_of_nonneg_left h_bound_in_sphere (mul_nonneg (by positivity) hw)
+  have M0 : K ≤ K ^ 2 := by nlinarith
+  have exp_half_product : K ^ 2 ≤ K ^ 3 := by nlinarith
+  have M2 : K ^ 2 * w ≤ K ^ 3 * w := mul_le_mul_of_nonneg_right exp_half_product hw
+  have limit_height_properties : K * w ≤ K ^ 3 * w := mul_le_mul_of_nonneg_right (M0.trans exp_half_product) hw
+  have valuation_integral_closure_convergence : w ≤ K ^ 3 * w := le_mul_of_one_le_left hw h_one_le_pow
+  linarith
+
+theorem sum_bound_by_c_K_sq {φ : Type} [Fintype φ] (A : Finset φ) (K c b θ : ℝ) (G : φ → ℕ) (d : φ → ℝ)
+    (hK : 0 ≤ K) (hc : 0 ≤ c) (hb : b ≤ c) (hθ : 0 ≤ θ) (hcard : (Fintype.card φ : ℝ) ≤ K)
+    (hd : ∀ f, 0 ≤ d f ∧ d f ≤ 1 / 4) (hG : ∀ f, (G f : ℝ) ≤ K) :
+    ∑ f ∈ A, d f * max 0 ((G f : ℝ) * b - 4 * θ) ≤ c * K ^ 2 / 3 := by
+  have hKc : 0 ≤ K * c := mul_nonneg hK hc
+  have log_height_bound_2 : ∀ f, d f * max 0 ((G f : ℝ) * b - 4 * θ) ≤ 1 / 4 * (K * c) := by
+    intro f
+    have h_min_spec : (0 : ℝ) ≤ G f := Nat.cast_nonneg _
+    have hm : max 0 ((G f : ℝ) * b - 4 * θ) ≤ K * c := by
+      apply max_le hKc
+      have : (G f : ℝ) * b ≤ (G f : ℝ) * c := mul_le_mul_of_nonneg_left hb h_min_spec
+      have : (G f : ℝ) * c ≤ K * c := mul_le_mul_of_nonneg_right (hG f) hc
+      linarith
+    exact mul_le_mul (hd f).2 hm (le_max_left _ _) (by norm_num)
+  have h_mul_nonneg := mul_nonneg hK hKc
+  calc ∑ f ∈ A, d f * max 0 ((G f : ℝ) * b - 4 * θ) ≤ ∑ f, d f * max 0 ((G f : ℝ) * b - 4 * θ) :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ A)
+          (fun f _ _ => mul_nonneg (hd f).1 (le_max_left _ _))
+    _ ≤ ∑ _f : φ, 1 / 4 * (K * c) := Finset.sum_le_sum (fun f _ => log_height_bound_2 f)
+    _ = (Fintype.card φ : ℝ) * (1 / 4 * (K * c)) := by
+        rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    _ ≤ K * (1 / 4 * (K * c)) := mul_le_mul_of_nonneg_right hcard (by linarith)
+    _ ≤ c * K ^ 2 / 3 := by linarith
+
+theorem lower_bound_on_weighted_max_sum {φ : Type} [Fintype φ] (A : Finset φ) (K R a θ γ : ℝ) (G : φ → ℕ) (d : φ → ℝ)
+    (hK : 0 ≤ K) (r_nonneg : 0 < R) (ha : 0 ≤ a) (hθ : 0 ≤ θ) (hcard : (Fintype.card φ : ℝ) ≤ K)
+    (hd : ∀ f, 0 ≤ d f ∧ d f ≤ 1 / 4) (hG : ∀ f, (G f : ℝ) ≤ K)
+    (hA : ∀ f, f ∉ A → G f = 0 ∨ d f < 1 / R)
+    (hsum : γ + 1 / K ≤ ∑ f, (G f : ℝ) * d f) :
+    a * (γ + 1 / K - K ^ 2 * (1 / R)) - K * θ ≤ ∑ f ∈ A, d f * max 0 ((G f : ℝ) * a - 4 * θ) := by
+  classical
+  have k_div_r_nonneg : 0 ≤ K * (1 / R) := mul_nonneg hK (one_div_nonneg.mpr r_nonneg.le)
+  have h_val_nonneg : ∑ f ∈ A, d f ≤ K / 4 := by
+    calc ∑ f ∈ A, d f ≤ ∑ f, d f :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ A) (fun f _ _ => (hd f).1)
+      _ ≤ ∑ _f : φ, (1 / 4 : ℝ) := Finset.sum_le_sum (fun f _ => (hd f).2)
+      _ = (Fintype.card φ : ℝ) * (1 / 4) := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      _ ≤ K / 4 := by linarith
+  have hex : ∑ f ∈ Aᶜ, (G f : ℝ) * d f ≤ K ^ 2 * (1 / R) := by
+    have log_height_bound_2 : ∀ f ∈ Aᶜ, (G f : ℝ) * d f ≤ K * (1 / R) := by
+      intro f hf
+      rw [Finset.mem_compl] at hf
+      rcases hA f hf with h | h
+      · rw [h, Nat.cast_zero, zero_mul]; exact k_div_r_nonneg
+      · exact mul_le_mul (hG f) h.le (hd f).1 hK
+    calc ∑ f ∈ Aᶜ, (G f : ℝ) * d f ≤ ∑ _f ∈ Aᶜ, K * (1 / R) := Finset.sum_le_sum log_height_bound_2
+      _ ≤ ∑ _f : φ, K * (1 / R) :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => k_div_r_nonneg)
+      _ = (Fintype.card φ : ℝ) * (K * (1 / R)) := by
+          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      _ ≤ K * (K * (1 / R)) := mul_le_mul_of_nonneg_right hcard k_div_r_nonneg
+      _ = K ^ 2 * (1 / R) := by ring
+  have hsplit : ∑ f ∈ A, (G f : ℝ) * d f + ∑ f ∈ Aᶜ, (G f : ℝ) * d f = ∑ f, (G f : ℝ) * d f :=
+    Finset.sum_add_sum_compl A _
+  have opaque_X_property_from_group_data : γ + 1 / K - K ^ 2 * (1 / R) ≤ ∑ f ∈ A, (G f : ℝ) * d f := by linarith
+  have ideal_restriction_norm_bound : ∑ f ∈ A, d f * ((G f : ℝ) * a - 4 * θ) ≤ ∑ f ∈ A, d f * max 0 ((G f : ℝ) * a - 4 * θ) :=
+    Finset.sum_le_sum (fun f _ => mul_le_mul_of_nonneg_left (le_max_right _ _) (hd f).1)
+  have exp_nilpotent_intertiner : ∑ f ∈ A, d f * ((G f : ℝ) * a - 4 * θ) =
+      a * ∑ f ∈ A, (G f : ℝ) * d f - 4 * θ * ∑ f ∈ A, d f := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun f _ => by ring)
+  have h1 : a * (γ + 1 / K - K ^ 2 * (1 / R)) ≤ a * ∑ f ∈ A, (G f : ℝ) * d f :=
+    mul_le_mul_of_nonneg_left opaque_X_property_from_group_data ha
+  have h2 : 4 * θ * ∑ f ∈ A, d f ≤ 4 * θ * (K / 4) := mul_le_mul_of_nonneg_left h_val_nonneg (by linarith)
+  linarith
+
+theorem assignment_existence_result : assignment_existence := by
+  intro ι φ _ _ s k _hι hφ hk _hs g τ γ p_adic_solution_uniqueness_implies_norm_bound hτ hj
+  have hK : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hK0 : (0 : ℝ) < k := by linarith
+  have h_one_le_pow : (1 : ℝ) ≤ (k : ℝ) ^ 3 := one_le_pow₀ hK
+  have hK2 : (1 : ℝ) ≤ (k : ℝ) ^ 2 := one_le_pow₀ hK
+  have hR : 100 * (k : ℝ) ^ 3 ≤ (size_bound_class.sz k : ℝ) := by exact_mod_cast cubic_lower_bound_on_tower_height k
+  have r_nonneg : (0 : ℝ) < size_bound_class.sz k := by linarith
+  have card_le_k : (Fintype.card φ : ℝ) ≤ k := by exact_mod_cast hφ
+  have heC : inverse_twelve_k_sq k = 1 / (12 * (k : ℝ) ^ 2) := rfl
+  have he0 : 0 ≤ inverse_twelve_k_sq k := by rw [heC]; positivity
+  have h_inv_twelve_bound : inverse_twelve_k_sq k ≤ 1 / 12 := by
+    rw [heC]; apply one_div_le_one_div_of_le (by norm_num); nlinarith
+  have h_div_le : inverse_twelve_k_sq k / k ≤ 1 / 12 := le_trans (div_le_self he0 hK) h_inv_twelve_bound
+  have h_div_nonneg : 0 ≤ inverse_twelve_k_sq k / k := div_nonneg he0 hK0.le
+  have h_sum_bound_30 : ∀ j, j < s → ∑ f, (g j f : ℝ) * p_adic_solution_uniqueness_implies_norm_bound j f ≤ (k : ℝ) ^ 2 / 4 := by
+    intro j hj'
+    have h := hj j hj'
+    calc ∑ f, (g j f : ℝ) * p_adic_solution_uniqueness_implies_norm_bound j f ≤ ∑ _f : φ, (k : ℝ) * (1 / 4) :=
+          Finset.sum_le_sum (fun f _ => mul_le_mul (by exact_mod_cast (h.1 f).1) (h.1 f).2.2
+            (h.1 f).2.1 hK0.le)
+      _ = (Fintype.card φ : ℝ) * ((k : ℝ) * (1 / 4)) := by
+          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      _ ≤ (k : ℝ) * ((k : ℝ) * (1 / 4)) := mul_le_mul_of_nonneg_right card_le_k (by positivity)
+      _ = (k : ℝ) ^ 2 / 4 := by ring
+  have eval_denom_bound : ∀ j, j < s → γ j ≤ (k : ℝ) ^ 2 / 4 := by
+    intro j hj'
+    have h1 := (hj j hj').2.2
+    have h2 := h_sum_bound_30 j hj'
+    have h3 : 0 ≤ 1 / (k : ℝ) := by positivity
+    linarith
+  have helper_prop_in_P : ∀ l, ⌈(τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ)⌉₊ < size_bound_class.sz k := by
+    intro l
+    have hy0 : 0 ≤ (τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ) := mul_nonneg (by linarith [(hτ l).1]) r_nonneg.le
+    have h1 := Nat.ceil_lt_add_one hy0
+    have h2 : (τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ) ≤ (1 / 4 + 1 / 12) * (size_bound_class.sz k : ℝ) :=
+      mul_le_mul_of_nonneg_right (by linarith [(hτ l).2]) r_nonneg.le
+    have h3 : (⌈(τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ)⌉₊ : ℝ) < size_bound_class.sz k := by linarith
+    exact_mod_cast h3
+  have hgq : ∀ i : Fin s, ⌈(γ i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ)⌉₊ ≤ k * k * size_bound_class.sz k := by
+    intro i
+    have h_lt_self := eval_denom_bound i i.isLt
+    have h_diag_bound_2 := (hj i i.isLt).2.1
+    have hy0 : 0 ≤ (γ i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ) := mul_nonneg (by linarith) r_nonneg.le
+    have h1 := Nat.ceil_lt_add_one hy0
+    have h2 : (γ i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ) ≤ ((k : ℝ) ^ 2 / 4 + 1 / 6) * (size_bound_class.sz k : ℝ) :=
+      mul_le_mul_of_nonneg_right (by linarith) r_nonneg.le
+    have h4 : (size_bound_class.sz k : ℝ) ≤ (k : ℝ) ^ 2 * (size_bound_class.sz k : ℝ) := le_mul_of_one_le_left r_nonneg.le hK2
+    have h3 : (⌈(γ i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ)⌉₊ : ℝ) ≤ ((k * k * size_bound_class.sz k : ℕ) : ℝ) := by
+      push_cast; nlinarith
+    exact_mod_cast h3
+  refine ⟨(fun l => ⟨⌈(τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ)⌉₊, helper_prop_in_P l⟩,
+      fun i => ⟨⌈(γ i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ)⌉₊, Nat.lt_succ_of_le (hgq i)⟩,
+      fun i f => ⟨g i f, Nat.lt_succ_of_le ((hj i i.isLt).1 f).1⟩,
+      fun i f => decide (1 ≤ g i f ∧ 1 / (size_bound_class.sz k : ℝ) ≤ p_adic_solution_uniqueness_implies_norm_bound i f)), ?_, ?_, ?_⟩
+
+  · unfold valid_assignment_conditions
+    refine ⟨?_, ?_, ?_⟩
+    · intro i f h
+      dsimp only at h ⊢
+      simp only [decide_eq_true_eq] at h
+      exact ⟨rfl, h.1⟩
+    · intro l
+      have hy0 : 0 ≤ (τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ) := mul_nonneg (by linarith [(hτ l).1]) r_nonneg.le
+      have h1 := Nat.ceil_lt_add_one hy0
+      have h0 := Nat.le_ceil ((τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ))
+      have h3 : (τ l + inverse_twelve_k_sq k / k + 3 / (size_bound_class.sz k : ℝ)) * (size_bound_class.sz k : ℝ) = (τ l + inverse_twelve_k_sq k / k) * (size_bound_class.sz k : ℝ) + 3 := by
+        rw [add_mul, div_mul_cancel₀ (3 : ℝ) r_nonneg.ne']
+      unfold normalized_index_value
+      dsimp only
+      push_cast
+      constructor
+      · rw [le_div_iff₀ r_nonneg]
+        exact le_trans h0 (le_max_right _ _)
+      · rw [div_le_iff₀ r_nonneg, h3]
+        apply max_le <;> linarith
+    · intro i
+      unfold normalized_coordinate_transcendence_size_parameter
+      dsimp only
+      rw [le_div_iff₀ r_nonneg]
+      exact Nat.le_ceil _
+  · unfold exp_dominance_condition
+    refine ⟨?_, ?_, ?_⟩
+    · intro i f _
+      exact ((hj i i.isLt).1 f).2.1
+    · intro i
+      unfold affine_bound_expr nonneg_gap gap_expression normalized_coordinate_transcendence_size_parameter
+      dsimp only
+      have hi := hj i i.isLt
+      obtain ⟨hcpos, h_ratio_bound_5, h_ratio_bound, h_siegel_exists, ratio_bound_2⟩ := positivity_and_ratio_bounds k s (↑i + 1) hk (by omega) (by omega)
+      have h12 : 12 * (k : ℝ) ^ 4 * (1 / (12 * (k : ℝ) ^ 4)) = 1 :=
+        mul_one_div_cancel (mul_pos (by norm_num) (pow_pos hK0 4)).ne'
+      have hw : 0 ≤ constant_map_preserves_degree_bound k s (↑i + 1) * (1 / (12 * (k : ℝ) ^ 4)) :=
+        mul_nonneg hcpos.le (one_div_nonneg.mpr (by positivity))
+      have hwc : constant_map_preserves_degree_bound k s (↑i + 1) * (1 / (12 * (k : ℝ) ^ 4)) ≤ constant_map_preserves_degree_bound k s (↑i + 1) * (1 / 12) := by
+        apply mul_le_mul_of_nonneg_left _ hcpos.le
+        apply one_div_le_one_div_of_le (by norm_num)
+        have : (1 : ℝ) ≤ (k : ℝ) ^ 4 := one_le_pow₀ hK
+        linarith
+      have h_mu_bound_2 : linear_weighted_base k s (↑i + 1) ≤ (1 + 2 * (k : ℝ)) * base_scale_factor k s := by
+        unfold linear_weighted_base
+        have : ((s - (↑i + 1) : ℕ) : ℝ) ≤ k := by exact_mod_cast (by omega : s - (↑i + 1) ≤ k)
+        exact mul_le_mul_of_nonneg_right (by linarith) h_siegel_exists
+      have h_bound_in_sphere : (⌈(γ ↑i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ)⌉₊ : ℝ) / (size_bound_class.sz k : ℝ) ≤
+          γ ↑i + 2 * inverse_twelve_k_sq k + 1 / (size_bound_class.sz k : ℝ) := by
+        have h5 : (γ ↑i + 2 * inverse_twelve_k_sq k + 1 / (size_bound_class.sz k : ℝ)) * (size_bound_class.sz k : ℝ) =
+            (γ ↑i + 2 * inverse_twelve_k_sq k) * (size_bound_class.sz k : ℝ) + 1 := by
+          linear_combination one_div_mul_cancel r_nonneg.ne'
+        rw [div_le_iff₀ r_nonneg, h5]
+        exact (Nat.ceil_lt_add_one (mul_nonneg (by linarith [hi.2.1]) r_nonneg.le)).le
+      refine algebraic_inequality_chain_transcendence_size_parameter (k : ℝ) (size_bound_class.sz k : ℝ) (constant_map_preserves_degree_bound k s (↑i + 1) * (1 / (12 * (k : ℝ) ^ 4))) _ _
+        (constant_map_preserves_degree_bound k s (↑i + 1 - 1)) _ _ (γ ↑i) _ _ hK hR hw
+        (by linear_combination (-constant_map_preserves_degree_bound k s (↑i + 1)) * h12) heC h_ratio_bound_5 h_ratio_bound h_siegel_exists ratio_bound_2 h_mu_bound_2 hi.2.1
+        (eval_denom_bound i i.isLt) h_bound_in_sphere ?_
+      refine lower_bound_on_weighted_max_sum _ (k : ℝ) (size_bound_class.sz k : ℝ) _ (base_scale_factor k s) (γ ↑i) (fun f => g ↑i f)
+        (fun f => p_adic_solution_uniqueness_implies_norm_bound ↑i f) hK0.le r_nonneg (by linarith) h_siegel_exists card_le_k (fun f => ⟨(hi.1 f).2.1, (hi.1 f).2.2⟩)
+        (fun f => by exact_mod_cast (hi.1 f).1) (fun f hf => ?_) hi.2.2
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, decide_eq_true_eq, not_and,
+        not_le] at hf
+      by_cases hg : g ↑i f = 0
+      · exact Or.inl hg
+      · exact Or.inr (hf (by omega))
+    · intro i
+      unfold nonneg_gap gap_expression
+      dsimp only
+      have hi := hj i i.isLt
+      obtain ⟨hcpos, h_ratio_bound_5, -, h_siegel_exists, -⟩ := positivity_and_ratio_bounds k s (↑i + 1) hk (by omega) (by omega)
+      have hb : constant_map_preserves_degree_bound k s (↑i + 1) - 2 * constant_map_preserves_degree_bound k s (↑i + 1 - 1) - 4 * base_scale_factor k s ≤ constant_map_preserves_degree_bound k s (↑i + 1) := by linarith
+      exact sum_bound_by_c_K_sq _ (k : ℝ) (constant_map_preserves_degree_bound k s (↑i + 1)) _ (base_scale_factor k s) (fun f => g ↑i f)
+        (fun f => p_adic_solution_uniqueness_implies_norm_bound ↑i f) hK0.le hcpos.le hb h_siegel_exists card_le_k
+        (fun f => ⟨(hi.1 f).2.1, (hi.1 f).2.2⟩) (fun f => by exact_mod_cast (hi.1 f).1)
+  · intro i f
+    simp only [decide_eq_true_eq]
+
+end bounded_height_framework_2.hilbert_nullstellensatz_core.transcendence_size_parameter

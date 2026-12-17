@@ -1,0 +1,11 @@
+import Proofs.strong_genericity_bounds
+import Proofs.bounded_complex_properties_2
+import Proofs.cartan_criterion
+
+set_option autoImplicit false
+namespace fast_growing_bounds_algebraic.equivariant_pair_congruence
+
+theorem unit_avoidance_subset : bounded_degree_bound_property_equivariant_pair_congruence (A 100) := property_A_100 almost_complex_lattice_automorphic.lie_adjoint_and_bilinear_forms.Box_g6_eval.cartan_criterion_group_invariant_cartan_criterion_and_killing_form K.holds_free_lattice_evaluation.bounded_complex_number_implies_polynomial_evasion_bounds K.holds_free_lattice_evaluation.field_base_ranking_condition
+theorem property_of_transformed_f {F : ℕ → ℕ} (g : fast_growing_structure F) : bounded_degree_bound_property_equivariant_pair_congruence (iterate_99 F) := unit_avoidance_subset.mono (K.infl_bound_via_A g (n := 99) (by omega))
+
+end fast_growing_bounds_algebraic.equivariant_pair_congruence

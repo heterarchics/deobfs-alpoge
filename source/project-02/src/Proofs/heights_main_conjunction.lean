@@ -1,0 +1,33 @@
+import Proofs.hahn_series_extension
+import Proofs.hahn_series_unit_ball
+import Proofs.hahn_series_analytic
+import Proofs.power_series_continuity
+import Proofs.mean_value_inequality_2
+import Proofs.place_restriction_degree
+import Proofs.jacobian_chart_bundle
+import Proofs.inverse_integral_element
+import Proofs.hahn_series_generic_point
+import Proofs.poly_coeff_main_implication
+import Proofs.laurent_series_ring_hom_2
+import Proofs.hahn_series_order_lift
+import Proofs.height_auxiliary_bounds
+import Proofs.height_bound_monotone_2
+import Proofs.zero_dimension_reduction
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.divisor_chart_data
+
+theorem seq_elem : valuation_subring_axioms where
+  inverse_integral_elem := main_result_134
+  clear := bounded_exponent_polynomials
+  finite_place_implication := main_implication_chain_1_result
+  infinite_place_chain := main_implication_chain_2_hahn_series_main_theorems
+  alg_implication := main_result_50
+  height_bound_from_auxiliary_prop_2 := height_bound_from_auxiliary_hahn_series_main_theorems
+  param_bound_from_height := parameter_bound_from_height
+  h_zero_dim_reduction := zero_dimension_reduction_instance
+
+theorem full_implies_reduced : strengthened_parameter_bound ∧ zero_dimension_reduction :=
+  seq_elem.top integral_covering_and_lifting.coefficient_bundle.canonical_chain (differential_operator_structure.theorem_chain_1_holds integral_covering_and_lifting.coefficient_bundle.canonical_chain) differential_operator_structure.number_field_subalgebra_existence_subalgebra_extension_existence_3 differential_operator_structure.complex_analytic_subalgebra_exists
+    differential_operator_structure.evaluation_uniqueness_in_small_ball differential_operator_structure.log_valuation_sum_property_holds differential_operator_structure.valuation_ideal_quotient_finite
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.divisor_chart_data

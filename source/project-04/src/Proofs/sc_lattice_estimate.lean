@@ -1,0 +1,45 @@
+module
+public import Proofs.lattice_projection_estimate
+public import Proofs.valuation_sum_approximation
+public import Proofs.schanuel_constants_filter
+public import Proofs.sieve_lam_bound
+public import Proofs.isometric_displacement_control
+
+@[expose] public section
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace entropy_decomposition_determinant.probabilistic_independence_bounds.iterated_step
+variable [bounded_height_framework.schanuel_constants.growth_parameters]
+open normed_smul_metric_space
+section
+variable {K : Type} [Field K] [Infinite K] {W : admissible_structure_entropy_decomposition_determinant K} {ι Δ : Type} [Fintype ι]
+end
+theorem _root_.bounded_height_framework.schanuel_constants.eventually_bounds_on_sc : ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants.good_filter, 0 < s.sc_inv_lam_pow_c 16 ∧ 0 ≤ s.lam ∧ 2 * (2 * s.lam ^ 5) * s.J⁻¹ ≤ s.sc_inv_lam_pow_c 16 := by
+  filter_upwards [bounded_height_framework.schanuel_constants.eventually_c_le_lam 1 (bounded_height_framework.schanuel_constants.bound_by_million (by norm_num)),
+    bounded_height_framework.schanuel_constants.J_dominates_poly_in_lam 4 21 (bounded_height_framework.schanuel_constants.bound_by_million (by norm_num)) (bounded_height_framework.schanuel_constants.conditional_on_K_parameters (by intro _ _; omega))] with s hl left_kernel_of_one_minus_eps
+  have pos : 0 < s.lam := by linarith
+  refine ⟨by unfold Sc.sc_inv_lam_pow_c; positivity, pos.le, ?_⟩
+  calc _ ≤ 2 * (2 * s.lam ^ 5) * (4 * s.lam ^ 21)⁻¹ := by gcongr
+    _ = s.sc_inv_lam_pow_c 16 := by rw [Sc.sc_inv_lam_pow_c, inv_pow]; field_simp; ring
+theorem _root_.bounded_height_framework.schanuel_constants.eventually_main_estimate : ∀ᶠ s : Sc in bounded_height_framework.schanuel_constants.good_filter, ∀ {K : Type} [Field K] [Infinite K] (W : admissible_structure_entropy_decomposition_determinant K) [W.IsDense]
+    (L : valuation_extension_structure W.M W.mass) {ι Δ : Type} [Fintype ι] [Nonempty ι] (ν : ι → K) (m : ℝ) (Z : product_finite_type → Δ)
+    (z : ι → W.M.F) (poly_family : step_function_structure_entropy_decomposition_determinant L.S), ultraproduct_transfer_framework ν s.J⁻¹ → (∀ i, stabilizer_of_fixed_point Z (z i) ∧ step_function_bounded_support_probabilistic_independence_bounds (z i) (s.lam ^ 5) ∧ norm_from_origin (z i) ≤ m) →
+    L.quadratic_energy_minimizer ν (s.sc_inv_lam_pow_c 16) z poly_family → step_function_bounded_support_probabilistic_independence_bounds poly_family (s.lam ^ 5) →
+    is_local_section_tuple L ν (s.sc_inv_lam_pow_c 16) (s.lam ^ 5) (s.sc_inv_lam_pow_c 17) (20 * √(m + 1)) Z z (L.eventually_in_adjoin_finset 0 poly_family) := by
+  filter_upwards [bounded_height_framework.schanuel_constants.split 16 (bounded_height_framework.schanuel_constants.conditional_on_K_parameters (by intro _ _; omega)),
+    bounded_height_framework.schanuel_constants.eventually_bounds_on_sc,
+    bounded_height_framework.schanuel_constants.eventually_c_le_lam 1 (bounded_height_framework.schanuel_constants.bound_by_million (by norm_num))] with s hs ⟨h_threshold_pos, hl, hπ⟩ hl₁ K _ _ W _ L ι Δ _ _ ν m Z z poly_family hν hz h₀ r₀
+    Γ _ E x X_sub_C_ne_zero_2 x₀ χ g δ hE hi hx n₀ f₀ hχ fin dg of_target dist_bound_exact hg
+  have hm : 0 ≤ m := (norm_nonneg_normed_cone_structure_2 _).trans (hz (Classical.arbitrary ι)).2.2
+  have range : ∀ i, step_function_bounded_support_probabilistic_independence_bounds (X_sub_C_ne_zero_2 i ⊞₂ z i) (2 * s.lam ^ 5) := fun i => two_mul (s.lam ^ 5) ▸ (hx i).2.2.1.box (hz i).2.1
+  obtain ⟨ξ, h, r⟩ := L.existence_of_optimal_center hν h_threshold_pos (by positivity) hπ _ range
+  have close := hs W L ν _ _ m E Z x X_sub_C_ne_zero_2 z x₀ 0 χ poly_family ξ hν le_rfl (pow_le_pow_right₀ hl₁ (by norm_num)) hm hE hi hx n₀ f₀
+    hz hχ fin dg of_target dist_bound_exact h₀ r₀ h r
+  have close' : dist (L.eventually_in_adjoin_finset 0 ξ) (x₀ ⊞₂ L.eventually_in_adjoin_finset 0 poly_family) ≤ 10 * √(m + 1) := by
+    refine (abs_le_of_sq_le_sq' (close.trans_eq ?_) (by positivity)).2
+    rw [mul_pow, Real.sq_sqrt (by linarith)]
+    norm_num
+  have move := lattice_point_distance_bound_probabilistic_independence_bounds L h_threshold_pos.le g h h hg ⟨_, _, hν, h_threshold_pos, by positivity, hπ, range⟩ 0
+  linarith [isometric_smul_dist_bound g (x₀ ⊞₂ L.eventually_in_adjoin_finset 0 poly_family) (L.eventually_in_adjoin_finset 0 ξ), dist_comm (L.eventually_in_adjoin_finset 0 ξ) (x₀ ⊞₂ L.eventually_in_adjoin_finset 0 poly_family)]
+end entropy_decomposition_determinant.probabilistic_independence_bounds.iterated_step

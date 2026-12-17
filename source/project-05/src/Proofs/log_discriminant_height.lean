@@ -1,0 +1,63 @@
+module
+public import Proofs.system_height_dichotomy
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework.V.height_bound_system
+open elimination_height_bounds diophantine_approximation_height_bounds NumberField Height MvPolynomial Module System
+
+theorem discriminant_log_nonneg_valuation_height_bounds_5 (F : Type) [Field F] [NumberField F] : 0 ≤ Real.log |(discr F : ℝ)| := by
+  apply Real.log_nonneg
+  have h : (1 : ℤ) ≤ |discr F| := Int.one_le_abs (discr_ne_zero (K := F))
+  exact_mod_cast h
+
+theorem main_bound_proposal_holds : main_bound_proposal := by
+  intro block_to_move_alt option_eval_helper frames filtration_shift_parameters euler S lead hl ε hε
+  obtain ⟨k, M, hcov⟩ := block_to_move_alt S lead hl
+  choose G hG using fun j => frames S lead (M j) ε hε
+  choose galois_orbit_finiteness_2 hCf using hG
+  obtain ⟨e, H, hH, h_j_bound_5, existence_special_eigenvector⟩ := hcov G
+  obtain ⟨c, hc⟩ := option_eval_helper S lead hl
+  refine ⟨e, fun d => ∑ j, |galois_orbit_finiteness_2 j d| + |c| * d, ?_⟩
+  intro F _ _ x v hyp hn
+  by_cases hx : aeval (x ∘ Sum.inl) H = 0
+  · exact Or.inl ⟨H, hH, h_j_bound_5, hx⟩
+  right
+  obtain ⟨j, z, witness_exists_5, h_eventually_eq_2, hzx⟩ := existence_special_eigenvector F x v hyp hn hx
+  obtain ⟨a, b, ha, hb, intertwining_structured_decomposition_partition_3⟩ := hc F x v hyp hn
+  have hfr := hCf j (finrank ℚ F) F rfl x v z hyp hn witness_exists_5 h_eventually_eq_2 hzx a b ha hb
+  have complex_sign_to_zmod2 : ∀ (y : (M j).P.K) (h : y ∈ z.A), z.val y = z.φ ⟨y, h⟩ := fun y h => dif_pos h
+  have house_one_le_one_house_function_and_theta_polynomials : z.val 1 = 1 := by
+    rw [complex_sign_to_zmod2 1 z.A.one_mem]
+    exact map_one z.φ
+  have hy : logHeight (fun i => z.val ((M j).P.x i)) ≤ ∑ b, log_height_by_label S.β x b := by
+    refine filtration_shift_parameters (S.σ ⊕ S.ν) S.B F S.β x (M j).P.M _ ?_ ?_ ?_
+    · simp only [(M j).P.x_zero, house_one_le_one_house_function_and_theta_polynomials]
+    · intro i
+      rcases (M j).x_inl_formula i with h | ⟨l, h⟩
+      · left
+        simp only [h, house_one_le_one_house_function_and_theta_polynomials]
+      · right
+        obtain ⟨hl', hφ⟩ := hzx l
+        exact ⟨l, by simp only [h, complex_sign_to_zmod2 _ hl', hφ]⟩
+    · intro l hxl
+      by_cases hs : ∃ s, S.β (.inl s) = S.β l
+      · obtain ⟨s, hs⟩ := hs
+        exact ⟨.inl (lead (S.β (.inl s))), (hl s).trans hs, hn.2 s⟩
+      · push_neg at hs
+        exact absurd (euler S F x v hyp l hs) hxl
+  have hL := discriminant_log_nonneg_valuation_height_bounds_5 F
+  have h1 : galois_orbit_finiteness_2 j (finrank ℚ F) ≤ ∑ i, |galois_orbit_finiteness_2 i (finrank ℚ F)| :=
+    (le_abs_self _).trans (Finset.single_le_sum (fun i _ => abs_nonneg (galois_orbit_finiteness_2 i (finrank ℚ F)))
+      (Finset.mem_univ j))
+  have h2 : c * (finrank ℚ F : ℝ) ≤ |c| * (finrank ℚ F : ℝ) :=
+    mul_le_mul_of_nonneg_right (le_abs_self c) (Nat.cast_nonneg _)
+  have h3 : 0 ≤ |c| * (finrank ℚ F : ℝ) := mul_nonneg (abs_nonneg c) (Nat.cast_nonneg _)
+  have h4 := mul_le_mul_of_nonneg_right h1 (by linarith : (0 : ℝ) ≤ 1 + Real.log |(discr F : ℝ)|)
+  have h5 := mul_nonneg h3 hL
+  have reduction_coordinate_height_dichotomy := mul_le_mul_of_nonneg_left hy hε.le
+  simp only [rhs]
+  nlinarith
+
+end bounded_height_framework.V.height_bound_system

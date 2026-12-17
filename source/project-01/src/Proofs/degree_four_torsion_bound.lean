@@ -1,0 +1,93 @@
+import Proofs.denominator_clearing_lift
+import Proofs.galois_module_implication
+import Proofs.approximation_finite_fiber
+import Proofs.compactness_fiber_conclusion
+import Proofs.opaque_implication_90638
+import Proofs.prime_ideal_implication
+import Proofs.property_d_to_v
+import Proofs.nonvanishing_generating_set
+import Proofs.ideal_finite_generation
+import Proofs.radical_ideal_recovery
+import Proofs.bezout_certificate
+import Proofs.ideal_membership_transfer
+import Proofs.dyadic_vanishing_implication
+import Proofs.algebraic_element_witness
+import Proofs.valuation_embedding_chain
+import Proofs.coprime_divisibility_transfer
+import Proofs.polynomial_nonvanishing_classification
+import Proofs.opaque_implication_chain_8
+import Proofs.valuation_matrix_scalar
+import Proofs.valuation_scalar_chain
+import Proofs.stabilizer_finiteness_chain
+import Proofs.conditional_positive_vanishing
+import Proofs.wronskian_height_bound
+import Proofs.auxiliary_height_chain
+import Proofs.algebraic_height_bound
+import Proofs.implication_chain_four
+import Proofs.structural_implication_chain
+import Proofs.ideal_theory_implication
+import Proofs.spectral_ideal_implication_chain
+import Proofs.linear_independence_reduction
+import Proofs.auxiliary_main_implication
+import Proofs.homogeneous_nonvanishing
+import Proofs.analytic_environment_instances
+import Proofs.local_ring_unit_auxiliary
+import Proofs.primcodable_embedding_aux
+import Proofs.finite_place_height_2
+import Proofs.torsion_point_degree_bound
+import Proofs.field_extension_finite_dim
+
+open bounded_height_framework_2
+
+namespace ideal_saturation_main_theorems.D
+
+theorem d_instance_main_implication_chain_4_2 : main_implication_chain_main_implication_chain_4_4 where
+  main_implication_15 := chained_transcendence_implication
+  base_hyp_implies_vanishing := galois_module_implication
+  base_implies_finite_fiber := base_hypotheses_imply_approximation_finite_fiber
+  finite_image_prop := theorem_implies_conclusion
+  summand := opaque_implication
+  content := implication_chain_to_main_implication_chain_4
+  proper := property_d_implies_property_v
+  span_implies_generating := base_hypotheses_and_nonvanishing_imply_generating_set
+  h_main_implication_12 := ideal_generation_from_finite_set_main_implication_chain_4_3
+  radical_ideal_recovery_2 := radical_ideal_recovery_from_homogeneous_span
+  bezout_exists := bezout_certificate_from_four_hypotheses
+  uniform_degree_bound := seven_hypothesis_implication_chain_main_implication_chain_4
+  fiber_action_on_point := implication_chain_main_implication_chain_4_4
+  bounded_gl_orbit := base_hypotheses_imply_bounded_gl_orbit
+  vanishing_implication := conditional_implication_chain_main_implication_chain_4
+  vanishing_to_gl := coprime_divisibility_under_hypotheses
+  main_implication_17 := main_theorem_assembly_5
+  stab_finiteness := opaque_implication_D
+  main_implication_22 := D_implies
+  main_implication_19 := implication_chain_main_implication_chain_4_2
+  finite_classification_condition := implication_chain_main_implication_chain_4_3
+  linear := conditional_positive_result
+
+theorem d_instance_main_implication_chain_4_3 : base_hypotheses_bundle :=
+  have o := sum_map_inl_x
+  have e := E.environment_data_instance.closure_under_arithmetic_2
+  ⟨o, auxiliary_data_implies_local_ring_unit o, derivation_frame_existence.finitely_generated_over_q_implies_bounded_finite_dim, W.structural_implication_chain o e, W.algebraic_closure_nonvanishing_chain o e (W.structural_implication_chain o e)
+    (W.implication_chain_ideal_theory_main_2 o e) (W.implication_chain_ideal_theory_main_3 o e) (W.auxiliary_data_implies_linear_independence_gl_reduction o e (E.instance_C0.hilbert_nullstellensatz_2 o E.environment_data_instance))
+    (W.auxiliary_implies_main_implication o e)⟩
+
+theorem d_instance_main_implication_chain_4_4 : finite_set_height_bound_main_implication_chain_4 := implies_main_implication_chain_4_2 schneider_transcendence_height.algebraic_height_bound_instance
+
+theorem bounded_rationals_finite : transcendence_basis_height_finiteness := main_implication_main_implication_chain_4 sum_map_inl_x schneider_transcendence_height.valuation_extension_from_minimal_polynomial schneider_transcendence_height.finite_solution_set_schneider_transcendence_height_3
+
+theorem unit_vector_list : ∀ a b, 0 < a → vanishing_to_gl_transform a b → finite_bertini_kolmogorov_classification_2.theta_algebraicity_bound_property a b := combined_height_bound_existence_computable_enumeration_number_fields d_instance_main_implication_chain_4_3 d_instance_main_implication_chain_4_2 d_instance_main_implication_chain_4_4 bounded_rationals_finite
+
+end ideal_saturation_main_theorems.D
+
+namespace ideal_saturation_main_theorems.finite_bertini_kolmogorov_classification_2
+
+theorem main_result_degree_four : computable_ideal_bound_exists_computable_ideal_enumeration := fun a ha =>
+  have z := derivation_frame_existence.main_assumptions_bundle_conclusion
+  D.unit_vector_list a 0 ha (D.d_instance_main_implication_chain_4_2.vanishing_implication D.d_instance_main_implication_chain_4_3 base_case_ideal_saturation_main_theorems_2 (construct_tangent_result_from_axioms derivation_frame_existence.instance_of_structure (main_hypotheses_bundle_holds.prime_ideal_division z.analytic_solution_data
+    (main_multivariable_approximation.seq_elem.liouville_growth z.cauchy_integral_torus_2 z.analytic_solution_set)) diophantine_framework_witness instance_of_structure)
+    (main_result_derivation_frame_existence derivation_frame_existence.instance_of_structure ideal_saturation_main_theorems.conjunction_x.1 (derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_imply_global_bound derivation_frame_existence.spectral_sl2_analytic.subharmonic_axioms_hold) ideal_saturation_main_theorems.conjunction_x.2 diophantine_framework_witness instance_of_structure)
+    (D.auxiliary_data_implies_height_bound_chain sum_map_inl_x schneider_transcendence_height.ax_cost_function_theorem B.height_bound_finite_place_inequality_holds
+      (D.valuation_wronskian_height_bound_chain sum_map_inl_x z.compactness schneider_transcendence_height.valuation_wronskian_bound_main_schneider_transcendence_height (valuation_ideal_quotient_finite sum_map_inl_x))) a ha)
+
+end ideal_saturation_main_theorems.finite_bertini_kolmogorov_classification_2

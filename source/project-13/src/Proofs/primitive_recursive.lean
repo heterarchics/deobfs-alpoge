@@ -1,0 +1,11 @@
+import Proofs.primitive_recursive_arithmetic_2
+import Proofs.degree_bound_constants
+import Proofs.hilbert_nullstellensatz_core
+import Proofs.algebraic_height_properties
+
+namespace bounded_height_framework.E.weak_weight_structure
+open bounded_height_framework.height_bound_monomial_system
+
+def computability_of_primitive_recursive_computability_2 : Prop := primrec2_pow_primitive_recursive_computability_3 → computable_arithmetic_closure → Computable combined_degree_bound_bounded_height_framework
+
+end bounded_height_framework.E.weak_weight_structure

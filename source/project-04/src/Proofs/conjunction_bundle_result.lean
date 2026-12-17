@@ -1,0 +1,56 @@
+import Proofs.bounded_set_closure_2
+import Proofs.analytic_approximation_opaque
+import Proofs.transcendence_basis_criterion
+import Proofs.symplectic_embedding_quotient
+import Proofs.meromorphic_branch_asymptotics
+import Proofs.covering_map_properties
+import Proofs.analytic_approx_vanishing
+import Proofs.vanishing_order_submodule
+import Proofs.covering_map_fiber_transfer
+import Proofs.plurisubharmonic_class
+import Proofs.ideal_degree_approximation
+import Proofs.pullback_vanishing_order
+import Proofs.analytic_approximation_vanishing
+import Proofs.bounded_vanishing_ideal
+import Proofs.covering_map_sections
+import Proofs.sublevel_weighted_bounds
+import Proofs.vanishing_analytic_section
+import Proofs.separating_polynomial
+import Proofs.log_sum_norm_estimates
+import Proofs.connected_component_measure
+import Proofs.valuation_chart_transfer
+import Proofs.analytic_poly_approximation
+import Proofs.linear_combination_vanishing
+import Proofs.covering_map_fiber_degree
+import Proofs.analytic_approximation_vanishing_2
+
+namespace bounded_height_framework.height_bound_conjectures_2.Core
+
+theorem seq_elem : conjunction_bundle_main_implication_framework where
+  field_extension_property_implication_valuation_transcendence_main_3 := infinite_variety_implies_transcendental_point_analytic_approximation_and_vanishing_2
+  fiber_count_transfer := covering_map_fiber_count_transfer_main
+  ideal_power_span_degree_bound_2 := ideal_power_span_degree_bound_holds
+  h_main_implication_2 := core_main_implication_chain_holds
+  taylor := core_hypothesis_to_conclusion_analytic_approximation_and_vanishing_3
+  zero_set_finiteness_2 := fiber_card_bound_and_zero_set_decomposition_statement
+  core_hyp_to_intermediate := core_hypothesis_to_intermediate_2
+  core_alt_implication := core_alternative_implication_main
+  h_three_to_conclusion := main_result_core_three_hypotheses
+  uncovered := core_six_hypotheses_conclusion
+  poly_sub_lift_rel := valuation_nonmembership_condition_holds
+  primary := core_intermediate_to_conclusion_main
+  analytic_approx_vanishing := core_five_hypotheses_to_conclusion_analytic_approximation_and_vanishing_2
+  core_prop_5_premise := core_premise_chain_main_result
+  analytic_approx_vanishing_2 := main_result_placeholder
+  analytic_approximation_vanishing := main_theorem_prop_o
+  prop_interp_bound := main_result_22
+  star := main_result_25
+  components := opaque_theorem_analytic_approximation_and_vanishing
+  deep := opaque_main_theorem_unconditional
+  core_prop_2_premise_chain_alt_2 := core_prop_2_premise_chain_alt_holds
+  main_theorem_assembly_valuation_transcendence_main := prop_d_main_implication
+  between := core_prop_6_premise_chain
+  prop_e_hypothesis_chain_2 := core_main_result_analytic_approximation_and_vanishing
+  main_theorem_statement_height_bound_conjectures_3_3 := core_prop_4_premise_chain_alt_unconditionally_holds
+
+end bounded_height_framework.height_bound_conjectures_2.Core

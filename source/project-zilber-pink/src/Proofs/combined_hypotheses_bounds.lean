@@ -1,0 +1,10 @@
+import Proofs.axiom_bundle_consequences
+
+namespace combined_hypotheses_consequences_2
+theorem uniform_bound_implies_growth_holds : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.uniform_bounded_finiteness := fun h => (combined_hypotheses_consequences.top h).sufficient_hypotheses_imply_main_result
+theorem good_implies_target : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.reduction_axioms := fun h => (combined_hypotheses_consequences.top h).equivalence_implies_property_transfer
+theorem good_parameters_existence : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.separation_with_field_bound := fun h => (combined_hypotheses_consequences.top h).good_parameters_existence
+theorem fixed_complexity_existence : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.growth_bound_monotonicity := fun h => (combined_hypotheses_consequences.top h).fixed_complexity_existence
+theorem extension_is_galois : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.galois_automorphisms_alg_closure := fun h => (combined_hypotheses_consequences.top h).extension_is_galois
+theorem fiber_count_table : zeta_frobenius_hypotheses.combined_hypotheses_zeta_frobenius_hypotheses_2 → fast_growing_bounds_algebraic.graph_size_condition := fun h => (combined_hypotheses_consequences.top h).fiber_count_table
+end combined_hypotheses_consequences_2

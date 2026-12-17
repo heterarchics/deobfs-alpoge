@@ -1,0 +1,20 @@
+import Proofs.field_embedding_height
+import Proofs.house_height_bound
+import Proofs.finite_place_valuation_bound
+import Proofs.geometric_sum_root_bound
+import Proofs.trace_pairing_injectivity
+import Proofs.submodule_power_monotone
+import Proofs.linear_map_s_operation
+import Proofs.integral_dependence_existence
+import Proofs.inner_product_norm_bound
+import Proofs.trace_span_decomposition
+import Proofs.number_field_height_bound_3
+
+namespace bounded_height_framework.number_field_height
+open bounded_height_framework.diophantine_approximation_bounds.number_field_height.height_bound_main_2
+
+theorem proposition_implication_main_result : height_bound_main_2 := fun H =>
+  final_implication_to_main_result_holds (height_bound_main_implication_height_bound_main_3_2 H height_module_statement) height_module_statement spanned_submodule (main_result_secondary_hypothesis_chain dual_set_trace_integer)
+    (main_hypothesis_chain_as_theorem linear_map_compatibility_property_instance integral_dependence_existence_result finite_place_trace_bound_holds root_bound_bundle)
+
+end bounded_height_framework.number_field_height

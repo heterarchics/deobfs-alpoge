@@ -1,0 +1,17 @@
+import Proofs.smoothness_existence
+import Proofs.admissible_path_transfer
+import Proofs.no_small_accuracy_approx
+import Proofs.empty_module_10
+
+namespace bounded_height_framework.G
+open entropy_decomposition_determinant
+
+theorem base_case_theorem_holds : cone_ratio_lift :=
+  let ⟨c⟩ := decomposition_data_ball_containment_transcendence.no_small_accuracy_approximation_proof.nonempty_of_hypothesis
+  indexed_norm_entropy_fiber.make_instance c
+
+theorem main_result_65 (hD : G_property_transference_main_2 module_map_teichmuller.opaque_function_via_compatible_shift_sequences) (hW : G_property_transference_main_4 module_map_teichmuller.opaque_function_via_compatible_shift_sequences)
+    (hA : G_property_transference_main_6 module_map_teichmuller.opaque_function_via_compatible_shift_sequences) (hR : sieve_main_bounds module_map_teichmuller.opaque_function_via_compatible_shift_sequences) (hB : bad_point_implication_chain module_map_teichmuller.opaque_function_via_compatible_shift_sequences) : existence_of_smoothness_bounded_height_framework_3 :=
+  positivity_and_five_hypotheses_imply_smoothness_existence (fun R _ => nonempty_construction_transference_main base_case_theorem_holds R) hD hW hA hR hB
+
+end bounded_height_framework.G

@@ -1,0 +1,105 @@
+import Proofs.poly_degree_bound_derivative
+
+namespace schmidt_evertse_ferretti_toolkit
+
+open elimination_height_bounds MvPolynomial NumberField Height Module Function Set
+
+variable {ι B K : Type} [DecidableEq B] [Field K] {r : ℕ}
+
+private theorem finsupp_weight_single_eq_sum (β : ι → B) (d : ι →₀ ℕ) (b : B) :
+    Finsupp.weight (fun l => (Pi.single (β l) 1 : B → ℕ)) d b = ∑ l ∈ d.support, if b = β l then d l else 0 := by
+  rw [Finsupp.weight_apply, Finsupp.sum, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [Pi.smul_apply, Pi.single_apply, smul_eq_mul]
+  split_ifs <;> simp
+
+private theorem weighted_homogeneous_aeval_is_homogeneous {H : MvPolynomial (Fin r × ι) K} {k : Fin r → ℕ}
+    (h : H.IsWeightedHomogeneous (fun l => Pi.single l.1 1) k) (x : Fin r → ι → K) (j : Fin r) :
+    (aeval (fun v : Fin r × ι => if j = v.1 then X v.2 else C (x v.1 v.2)) H : MvPolynomial ι K).IsHomogeneous (k j) := by
+  rw [H.as_sum, map_sum]
+  refine IsHomogeneous.sum _ _ _ fun d hd => ?_
+  rw [aeval_monomial, ← h (mem_support_iff.1 hd), finsupp_weight_single_eq_sum, algebraMap_eq, Finsupp.prod]
+  refine IsHomogeneous.C_mul (IsHomogeneous.prod _ _ _ fun v _ => ?_) _
+  split_ifs
+  · exact isHomogeneous_X_pow _ _
+  · rw [← map_pow]
+    exact isHomogeneous_C _ _
+
+private theorem eval_aeval_substitution_commutes (H : MvPolynomial (Fin r × ι) K) (x : Fin r → ι → K) (j : Fin r) (y : ι → K) :
+    eval y (aeval (fun v : Fin r × ι => if j = v.1 then X v.2 else C (x v.1 v.2)) H : MvPolynomial ι K) =
+      eval (fun v => update x j y v.1 v.2) H := by
+  induction H using MvPolynomial.induction_on with
+  | C a => simp
+  | add p q hp hq => simp only [map_add, hp, hq]
+  | mul_X p v hp =>
+    simp only [map_mul, hp, aeval_X, eval_X]
+    congr 1
+    split_ifs with ratio_le_sum_cross
+    · subst ratio_le_sum_cross
+      simp
+    · simp [update_of_ne (Ne.symm ratio_le_sum_cross)]
+
+theorem weighted_homogeneous_schmidt_evertse_ferretti_toolkit.eval_scaled_polynomial_vanishes [Fintype B] {β : ι → B} {H : MvPolynomial ι K} (h : weighted_homogeneous_schmidt_evertse_ferretti_toolkit β H) {κ : B → K}
+    (hκ : ∀ b, κ b ≠ 0) (x : ι → K) : eval (fun l => κ (β l) * x l) H = 0 ↔ eval x H = 0 := by
+  obtain ⟨k, hk⟩ := h
+  have key : eval (fun l => κ (β l) * x l) H = (∏ b, κ b ^ k b) * eval x H := by
+    rw [eval_eq, eval_eq, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d hd => ?_
+    have h1 : ∏ b, κ b ^ k b = ∏ l ∈ d.support, κ (β l) ^ d l := by
+      rw [← hk (mem_support_iff.1 hd)]
+      simp only [finsupp_weight_single_eq_sum, ← Finset.prod_pow_eq_pow_sum]
+      rw [Finset.prod_comm]
+      refine Finset.prod_congr rfl fun l _ => ?_
+      simp [pow_ite]
+    simp only [mul_pow, Finset.prod_mul_distrib, h1]
+    ring
+  rw [key, mul_eq_zero, or_iff_right (Finset.prod_ne_zero_iff.2 fun b _ => pow_ne_zero _ (hκ b))]
+
+theorem weighted_homogeneous_schmidt_evertse_ferretti_toolkit.homogeneous_vanishing_transfer_schmidt_evertse_ferretti_toolkit_2 {S T : Set (ι → K)} {k : ℕ}
+    (hST : ∀ (Q : MvPolynomial ι K) (n : ℕ), n ≤ k → Q.IsHomogeneous n → (∀ x ∈ S, eval x Q = 0) → ∀ x ∈ T, eval x Q = 0)
+    {H : MvPolynomial (Fin r × ι) K} (h : weighted_homogeneous_schmidt_evertse_ferretti_toolkit Prod.fst H) (hk : H.totalDegree ≤ k)
+    (hS : ∀ x : Fin r → ι → K, (∀ j, x j ∈ S) → eval (fun v => x v.1 v.2) H = 0)
+    (x : Fin r → ι → K) (hx : ∀ j, x j ∈ T) : eval (fun v => x v.1 v.2) H = 0 := by
+  obtain ⟨m, hm⟩ := h
+  rcases eq_or_ne H 0 with rfl | h0
+  · simp
+  have hle : ∀ j, m j ≤ k := fun j => by
+    obtain ⟨d, hd⟩ := exists_coeff_ne_zero h0
+    rw [← hm hd, finsupp_weight_single_eq_sum]
+    refine le_trans ?_ ((le_totalDegree (mem_support_iff.2 hd)).trans hk)
+    refine Finset.sum_le_sum fun l _ => ?_
+    split_ifs <;> simp
+  have key : ∀ (s : Finset (Fin r)) (x : Fin r → ι → K), (∀ j ∈ s, x j ∈ T) → (∀ j ∉ s, x j ∈ S) →
+      eval (fun v => x v.1 v.2) H = 0 := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => exact fun x _ h2 => hS x fun j => h2 j (Finset.notMem_empty j)
+    | insert j s hj ih =>
+      intro x h1 h2
+      have := hST _ _ (hle j) (weighted_homogeneous_aeval_is_homogeneous hm x j) (fun y hy => ?_) (x j) (h1 j (Finset.mem_insert_self j s))
+      · rwa [eval_aeval_substitution_commutes, update_eq_self] at this
+      · rw [eval_aeval_substitution_commutes]
+        refine ih _ (fun i hi => ?_) fun i hi => ?_
+        · rw [update_of_ne (by rintro rfl; exact hj hi)]
+          exact h1 i (Finset.mem_insert_of_mem hi)
+        · rcases eq_or_ne i j with rfl | hij
+          · rwa [update_self]
+          · rw [update_of_ne hij]
+            exact h2 i (by simp [hij, hi])
+  exact key Finset.univ x (fun j _ => hx j) fun j hj => absurd (Finset.mem_univ j) hj
+
+theorem weighted_homogeneous_schmidt_evertse_ferretti_toolkit.exists_eval_ne_zero_charZero [Infinite K] {A : Type} {p : A → ι → K}
+    (hp : ∀ (Q : MvPolynomial ι K) (n : ℕ), Q.IsHomogeneous n → (∀ a, eval (p a) Q = 0) → Q = 0)
+    {H : MvPolynomial (Fin r × ι) K} (h : weighted_homogeneous_schmidt_evertse_ferretti_toolkit Prod.fst H) (h0 : H ≠ 0) :
+    ∃ a : Fin r → A, eval (fun v => p (a v.1) v.2) H ≠ 0 := by
+  by_contra kernel_nonzero
+  push Not at kernel_nonzero
+  refine h0 (MvPolynomial.funext fun y => ?_)
+  rw [map_zero]
+  refine h.homogeneous_vanishing_transfer_schmidt_evertse_ferretti_toolkit_2 (S := range p) (T := univ) (fun Q n _ hQ hz z _ => ?_) le_rfl (fun x hx => ?_)
+    (fun j l => y (j, l)) fun _ => mem_univ _
+  · rw [hp Q n hQ fun a => hz _ (mem_range_self a), map_zero]
+  · choose a ha using hx
+    simpa only [ha] using kernel_nonzero a
+
+end schmidt_evertse_ferretti_toolkit

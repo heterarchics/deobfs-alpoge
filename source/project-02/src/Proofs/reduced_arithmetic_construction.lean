@@ -1,0 +1,21 @@
+import Proofs.bogomolov_logarithmic_growth
+import Proofs.analytic_continuation_bound
+import Proofs.galois_cell_decomposition
+import Proofs.adic_valuation_instance
+import Proofs.cone_valuation_inequality_2
+import Proofs.finite_place_valuation_lemma
+
+namespace bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting
+open Cone
+
+theorem full_implies_reduced : reduced_arithmetic_data := zeta_function_structure.seq_elem.top f_is_additive (step_finite_decomposition.full_implies_reduced f_is_additive).restrict_analytic_to_real_segment adelic_structure.main_result_140 coefficient_bundle.canonical_chain
+
+theorem system_cone_property_holds : holds_for_all_encodings System.system_cone_property :=
+  full_implies_reduced.2.2.1 f_is_additive (step_finite_decomposition.full_implies_reduced f_is_additive).restrict_analytic_to_real_segment coefficient_bundle.canonical_chain full_implies_reduced.1 descent_to_finitely_generated_subalgebra_cone_fundamental_theory
+    (germ_structure_main_theorem.analytic_continuation_from_axioms (step_finite_decomposition.full_implies_reduced f_is_additive).restrict_analytic_to_real_segment coefficient_bundle.canonical_chain root_continuation_monodromy.seq_elem.root_continuity_axiom_2 root_continuation_monodromy.puiseux_root_resolution_theorem) bogomolov_main_from_period
+    logarithmic_growth_bound_instance
+
+theorem triple_from_pair : holds_for_all_encodings System.differential_operator_structure := fun g S Q co cell pos h =>
+  cone_implies_differential_operator_structure Q (full_implies_reduced.1 g S Q co cell pos h) (system_cone_property_holds g S Q co cell pos h)
+
+end bounded_height_framework.height_bound_conjectures_2.integral_covering_and_lifting

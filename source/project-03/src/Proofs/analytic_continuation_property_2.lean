@@ -1,0 +1,18 @@
+import Proofs.empty_module_placeholder
+import Proofs.alg_pullback_smul
+import Proofs.tensor_product_ring_hom
+import Proofs.algebraic_extension_countability
+import Proofs.alg_closed_extension_exists
+import Proofs.analytic_continuation_property
+import Proofs.tangent_space_surjectivity
+import Proofs.analytic_section_evaluation
+import Proofs.exponential_object_data
+
+namespace kz_exponential_property
+
+open galois_stabilizer_arithmetic Filter Topology CategoryTheory AlgebraicGeometry Limits approximation_spec_factorization etale_algebra_analytic_topology Matrix TensorProduct standard_etale_charts
+open Algebra.TensorProduct (productMap includeLeft includeRight)
+
+theorem analytic_continuation_property_holds_kz_exponential_property : analytic_continuation_property_kz_exponential_property := fun _ _ _ _ _ τ _ h => (standard_etale_charts.brumer_rattaj_main_estimate h).2.1 τ
+
+end kz_exponential_property

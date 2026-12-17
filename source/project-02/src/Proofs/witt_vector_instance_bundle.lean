@@ -1,0 +1,18 @@
+import Proofs.analytic_norm_asymptotics
+import Proofs.norm_growth_asymptotic_bounds
+import Proofs.bounded_holomorphic_constancy
+import Proofs.chart_domain_prop
+import Proofs.transition_coefficient_iso
+import Proofs.meromorphic_extensionality
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.has_nat_size
+
+theorem seq_elem : valuation_subring_axioms where
+  factorial_power_bound_matrix_quadratic_forms_3 := namespace_main_theorem
+  threshold_bound_power_series_coeff_bounds := analytic_norm_bounds
+  defect_at_b := prop_implication_chain_p_holds_main_theorem_bundle
+  sigma_tendsto_at_top := norm_growth_bounds
+  constant := punctured_neighborhood_boundedness
+  logarithmic_growth_bound_instance := meromorphic_extensionality
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system.has_nat_size

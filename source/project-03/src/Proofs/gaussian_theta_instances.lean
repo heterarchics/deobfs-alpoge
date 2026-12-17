@@ -1,0 +1,17 @@
+module
+public import Proofs.monomial_homogeneous_theta
+public import Proofs.residue_integral_transform
+public import Proofs.uniform_density_bound
+public import Proofs.gaussian_theta_bounds_2
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations
+
+theorem instance_gaussian_theta_transformations_3 : all_properties_hold_eventually := trivial_implication_gaussian_theta_transformations global_uniform_bound_consequence
+
+theorem uniform_height_bound_existence_proof : uniform_height_bound_existence_gaussian_theta_transformations_2 :=
+  main_result_under_hypotheses_gaussian_theta_transformations_3 (main_result_implication_gaussian_theta_transformations global_uniform_bound_consequence)
+    (main_result_placeholder_gaussian_theta_transformations_2 instance_gaussian_theta_transformations_3)
+
+end bounded_height_framework.gaussian_theta_transformations

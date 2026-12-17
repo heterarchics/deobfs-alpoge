@@ -1,0 +1,55 @@
+import Proofs.diophantine_approximation_bounds
+import Proofs.coolidge_height_bounds
+
+namespace bounded_height_framework.recursive_bound_theorems.derived_bound_compositions
+
+open valuation_height_bounds_4 valuation_height_bounds_4.algebraic_height_bounds NumberField Module diophantine_approximation_bounds_3
+
+def compose_DCA_with_A_derived_bound_compositions : ℕ → ℕ → ℕ → ℕ → ℕ := compose_DCA_with_A_valuation_height_bounds_5 def_a_iterate_max_bound def_b_iterate_max_with_increment_bound solution_encoding_type.helper_fn_d_n
+
+def four_arg_nat_fn_via_composition : ℕ → ℕ → ℕ → ℕ → ℕ := compose_DC_with_Cprime def_a_iterate_max_bound def_b_iterate_max_with_increment_bound solution_encoding_type.helper_fn_d_n_alt
+
+def sum_of_two_opaque_four_arg_functions (e H d n : ℕ) : ℕ := compose_DCA_with_A_derived_bound_compositions e H d n + exponential_bound_diophantine_approximation_bounds_6 e H n
+
+theorem global_uniform_bound_for_derived_bound : global_uniform_bound_algebraic_height_bounds_2 (derived_bound_function_at_nine compose_DCA_with_A_derived_bound_compositions) :=
+  implies_via_algebraic_height_bounds_2_4 span_single
+
+theorem integer_orbit_new_prime_divisor_for_lambda :
+    integer_orbit_new_prime_divisor (derived_bound_function_at_nine fun e H _ n => degree_discriminant_scaled_bound_function 1 1 e H n) :=
+  over_Q_implies_via (by simpa only [finrank_self, Rat.numberField_discr, Int.natAbs_one] using number_field_diophantine_bound_via_degree_discriminant ℚ)
+
+theorem second_difference_two_implies_shifted_squares_derived_bound_compositions : second_difference_two_implies_shifted_squares_algebraic_height_bounds_2 (defined_natural_function_composition four_arg_nat_fn_via_composition 2) :=
+  shifted_coolich_bound_at_2 approximation_property_alt
+
+theorem no_perfect_power_values_mod_M_derived_bound_compositions : no_perfect_power_values_mod_M_algebraic_height_bounds_2 (defined_natural_function_composition four_arg_nat_fn_via_composition) :=
+  coolich_function_satisfies_algebraic_height_bounds_2_2 approximation_property_alt
+
+theorem perfect_rth_power_implies_shifted_rth_power_derived_bound_compositions : perfect_rth_power_implies_shifted_rth_power_algebraic_height_bounds_2 (defined_natural_function_composition four_arg_nat_fn_via_composition) :=
+  coolich_function_satisfies_algebraic_height_bounds_2_3 approximation_property_alt
+
+theorem no_rational_square_values_mod_M_derived_bound_compositions : no_rational_square_values_mod_M_algebraic_height_bounds_2 (defined_natural_function_composition four_arg_nat_fn_via_composition) :=
+  coolich_function_satisfies_algebraic_height_bounds_2_4 approximation_property_alt
+
+theorem no_squares_on_ap_three : no_square_values_on_arithmetic_progression (defined_natural_function_composition four_arg_nat_fn_via_composition 3) :=
+  shifted_coolich_bound_at_3 approximation_property_alt
+
+theorem exponential_bound_satisfies_crossing_and_covering :
+    bounded_function_crossing_bound (iterated_bound_from_four_arg_function fun e H _ n => exponential_bound_diophantine_approximation_bounds_6 e H n) ∧
+      sphere_covering_property (iterated_bound_from_four_arg_function fun e H _ n => exponential_bound_diophantine_approximation_bounds_6 e H n) :=
+  kernel_implies_two_properties three_ideal_height_bound_as_theorem
+
+theorem grid_line_covering_exception_for_bound_function : grid_line_covering_with_exception (iterated_bound_from_four_arg_function compose_DCA_with_A_derived_bound_compositions) :=
+  four_arg_implies_property span_single
+
+theorem four_properties_hold_for_sum_bound_function :
+    grid_covering_finite_exception (iterated_bound_from_four_arg_function sum_of_two_opaque_four_arg_functions) ∧ grid_covering_or_cardinality_bound (iterated_bound_from_four_arg_function sum_of_two_opaque_four_arg_functions) ∧
+      vanishing_polynomial_degree_bound (iterated_bound_from_four_arg_function sum_of_two_opaque_four_arg_functions) ∧ dense_complement_property (iterated_bound_from_four_arg_function sum_of_two_opaque_four_arg_functions) :=
+  sum_of_A_and_K_four_properties span_single three_ideal_height_bound_as_theorem
+
+theorem no_nonsquare_rational_squares_mod_product_formula : no_nonsquare_rational_square_values_mod_M fun r => (r + 1) * (defined_natural_function_composition four_arg_nat_fn_via_composition r + 1) :=
+  shifted_product_satisfies approximation_property_alt
+
+theorem grid_covering_restricted_for_sum_bound_function : grid_covering_with_restricted_property (iterated_bound_from_four_arg_function sum_of_two_opaque_four_arg_functions) :=
+  sum_of_A_and_K_single_property span_single three_ideal_height_bound_as_theorem
+
+end bounded_height_framework.recursive_bound_theorems.derived_bound_compositions

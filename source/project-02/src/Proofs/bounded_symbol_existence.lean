@@ -1,0 +1,22 @@
+import Proofs.scheme_valuation_chain
+import Proofs.dvr_approximation_scheme
+import Proofs.derivation_order_wronskian
+import Proofs.scheme_implication_chain
+import Proofs.valuation_approximation_chain
+import Proofs.scheme_height_bound
+import Proofs.symbol_genus_slope_bounds
+
+noncomputable section
+
+namespace bounded_height_framework.scheme_height_bounds.Scheme
+
+open Module reduced_basis_valuation IntermediateField NumberField special_subvariety_dynamical_conjectures smooth_proper_integral_curve KaehlerDifferential AlgebraicGeometry IsLocalRing
+open scoped Classical TensorProduct
+
+theorem bounded_symbol_existence_scheme (k : scheme_data_bundle) (c : conjecture_bundle_reduced_basis_valuation) : diophantine_approximation_main_3.bounded_symbol_existence_property :=
+  scheme_valuation_approximation_implication_chain k valuation_subring_dvr (differential_form_properties k)
+    (scheme_data_implies_dvring_approximation k valuation_subring_dvr (scheme_valuation_derivation_chain k valuation_subring_dvr (scheme_main_implication_scheme_theoretic_main_3 k) (scheme_implication_theorem k) dvr_generic_point (scheme_section_main_result k)))
+    (scheme_implication_chain_scheme_theoretic_main_3 (scheme_implication_chain_scheme_theoretic_main_2 (scheme_property_prop_a1 valuation_subring_dvr (scheme_final_consequence k valuation_subring_dvr)) residue_map_fin_fun) (valuation_algebraic_dependence valuation_subring_dvr localization_dvr)
+      (closure_and_parts k c).frame_span_basis (scheme_main_result_scheme_theoretic_main_3 valuation_subring_dvr localization_dvr (scheme_prop_j_theorem k) scheme_main_theorem))
+
+end bounded_height_framework.scheme_height_bounds.Scheme

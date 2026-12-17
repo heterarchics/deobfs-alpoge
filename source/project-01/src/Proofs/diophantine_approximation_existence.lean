@@ -1,0 +1,216 @@
+import Proofs.isogeny_correspondence_curves
+import Proofs.covering_existence_nf
+import Proofs.digit_extraction_convolution
+
+namespace matrix_quadratic_forms_2
+
+open ring_automorphism_lifting.K Matrix Module NumberField Height galois_stabilizer_spec MvPolynomial
+
+variable {K : field_structure_def} [NumberField K] {A : proper_integral_group_object_galois_stabilizer_arithmetic K} {e : algebraic_closure_Q_galois_stabilizer_arithmetic →+* ℂ} {g k m n B : ℕ} {F : abelian_variety_multiplicative_structure A e g}
+  {X : abelian_variety_data g k (valuation_ring_structure A (e.comp (algebraMap K algebraic_closure_Q_galois_stabilizer_arithmetic))) (galois_stabilizer_spec.stabilizer_of_fixed_point (e '' K))} {ω c : ℂ}
+
+theorem diophantine_approximation_main_matrix_quadratic_forms_2 (frames : motive_exists_character_and_torsion_finiteness) (linear : motive_isomorphism_from_integral_matrix_matrix_quadratic_forms_2) (betweenness_triangle_inequality : period_relation_characterization)
+    (random_group_action_step : span_membership_from_condition_matrix_quadratic_forms_3) (cover : F.covering_structure X) {b D H : ℕ} (hg : g ≤ b) (hn : 2 ≤ n) (hK : finrank ℚ K ≤ n)
+    (galois_fixed_matrix_entries : ∀ z ∈ K, p_adic_galois_invariance n z) (good : bounded_rank_property g n A) (c₀ : c ≠ 0) (h : X.bounded_orbit_point (bound_b_k g k) B ω)
+    (low : ∀ b, X.algebraic_theta_values (bound_b_k g k) B (c • X.sigma_eval_def b) ∧ ∀ σ : RingAut ℂ, σ ω = ω →
+      ∀ x, X.map (bound_b_k g k • x) = 0 → σ (c * X.sigma_eval_def b x) = c * X.sigma_eval_def b x)
+    (hD : tower_function_8 b n k B + n * B * (2 * bound_b_k b k ^ 2) + B = D) (hH : 3 ^ (D * D) = H) :
+    ∃ m, ∃ C : auxiliary_data_structure_matrix_quadratic_forms g k m, C.good_hypotheses K n ∧ C.choice_admissibility ((H * H) ^ H * 2 ^ H * H ^ H + H + (k + D + D)) ∧
+      C.chamber_condition A ∧ (∀ a, X.map (lattice_span (approximation_hypotheses_valuation_definitions.up a)) = 0 → a ∈ C.classes) ∧
+        ∀ l a, evaluation_2 (16 * k) X.Ω (main_result_degree_four (scaled_tower_exponent_bound g k) (approximation_hypotheses_valuation_definitions.up l)) a = c⁻¹ * e (C.table l a) := by
+  have k₀ := X.ne_zero
+  have M₀ : bound_b_k g k ≠ 0 := by
+    unfold bound_b_k tower_exponent_bound_matrix_quadratic_forms
+    positivity
+  obtain ⟨m, hm, ψ, s, hψ⟩ := abelian_variety_data.bounded_family_existence M₀ (Nat.mul_dvd_mul_right (dvd_mul_right _ _) k) h c₀
+    (fun b => (low b).1) fun b σ => (low b).2 σ.1
+  obtain ⟨f, Λ, model⟩ := s.period_matrix_implies_approximation
+  obtain ⟨A', ch, iso, origin, points⟩ := exists_tate_curve_reduced frames linear cover s model fun i => (hψ i).instance_construction_discriminant_height_main
+  have zero : X.map (bound_b_k g k • 0) = 0 := by simp
+  choose o ho using fun i => fixed_by_all_embeddings_in_range (K := K) e ((hψ i).low 0 zero).extension_is_algebraic fun σ => by
+    simpa using s.self_conjugation_property σ i 1 0 0 one_ne_zero (by simp) (by simp)
+  replace hm : m ≤ (16 * k) ^ (2 * b) * B :=
+    hm.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by omega) (by omega)))
+  have hr := monotone_in_first_arg_matrix_quadratic_forms (N := 16 * k) (by omega) hg
+  have T₀ : scaled_tower_exponent_bound g k ≠ 0 := left_ne_zero_of_mul M₀
+  have tor (l) : X.map (bound_b_k g k • main_result_degree_four (scaled_tower_exponent_bound g k) l) = 0 := by
+    rw [main_result_degree_four, show bound_b_k g k = k * scaled_tower_exponent_bound g k from mul_comm _ _, mul_smul,
+      ← Nat.cast_smul_eq_nsmul ℝ (scaled_tower_exponent_bound g k), smul_inv_smul₀ (Nat.cast_ne_zero.2 T₀), X.exponent]
+  obtain ⟨L₀, _, -, neg_step_approximation_integrability, mem⟩ := exists_extension_field_for_orbit e h.low.extension_is_algebraic h.orbit
+  obtain ⟨L, _, le, deg, table⟩ := X.number_field_extension_existence (B := B) (c := c) T₀ (dvd_mul_right _ _) L₀ fun a x hx =>
+    (mem _ ((low a).1.low x hx).extension_is_algebraic fun σ q => (low a).2 σ.1 q x hx).imp fun y q =>
+      ⟨q.1, q.2, by rw [q.2]; exact (low a).1.low x hx⟩
+  choose w w₁ w₂ w₃ using table
+  choose v v₁ v₂ using fun i l => mem _ ((hψ i).low _ (tor l)).extension_is_algebraic fun σ q =>
+    ((s.self_conjugation_property σ i).equivariance_under_fixed_points M₀ (h.fixed σ q) (tor l)).symm
+  obtain ⟨S, len, rat, ker⟩ := s.dual_basis_of_independent M₀ dvd_rfl h hψ
+  have t0 : main_result_degree_four (ν := Fin g) (scaled_tower_exponent_bound g k) 0 = 0 := by ext <;> simp [main_result_degree_four, lattice_span]
+  have rational_theta_series (a : extended_index_type_sieve_bilinear_intersection_axioms (Fin g) 8) (a') (q : approximation_hypotheses_valuation_definitions.up a' = (2 * k) • approximation_hypotheses_valuation_definitions.up a) : e (w 0 a') = c * evaluate_quadratic_form 8 X.Ω a := by
+    have : scaled_y0 a' = scaled_y0 a := by
+      rw [approximation_hypotheses_valuation_definitions.eq_scaled_up, approximation_hypotheses_valuation_definitions.eq_scaled_up, q, ← natCast_zsmul, approximation_hypotheses_valuation_definitions.embed_int_smul, smul_smul]
+      congr 1
+      push_cast
+      field_simp
+      norm_num
+    simp [w₂, t0, theta_shift_identity_matrix_quadratic_forms_2 X.symm_implies, sqrt_eight_lambda_eta, sym, approximation_hypotheses_valuation_definitions.ex_zero, evaluate_quadratic_form, this]
+  have lt (a : Fin 8) : 2 * k * a < 16 * k := by nlinarith [a.2, k₀.bot_lt]
+  choose y hy using fun a : extended_index_type_sieve_bilinear_intersection_axioms (Fin g) 8 => (⟨_, rational_theta_series a (fun i => ⟨_, lt (a.1 i)⟩, fun i => ⟨_, lt (a.2 i)⟩)
+    (by ext <;> simp [approximation_hypotheses_valuation_definitions.up])⟩ : ∃ y, e y = c * evaluate_quadratic_form 8 X.Ω a)
+  let R := LinearMap.funLeft ℂ ℂ fun l : extended_index_type_sieve_bilinear_intersection_axioms (Fin g) (16 * k * scaled_tower_exponent_bound g k) => main_result_degree_four (scaled_tower_exponent_bound g k) (approximation_hypotheses_valuation_definitions.up l)
+  have col (a) (d : integer_symplectic_pairing X.map.ker ((16 : ℝ) • scaled_y0 a)) : (e ∘ fun l => w (approximation_hypotheses_valuation_definitions.up l) a) = c • R (X.sigma_eval_def a) :=
+    funext fun l => (w₂ _ _).trans (by rw [theta_shift_identity_matrix_quadratic_forms_2 X.symm_implies, abelian_variety_data.sigma_eval_def, ite_eq_left d]; rfl)
+  have val (i) : (e ∘ fun l => v i (approximation_hypotheses_valuation_definitions.up l)) = R (ψ i) := funext fun l => v₂ _ _
+  have form (u : (Fin (tower_exponent_bound_matrix_quadratic_forms g (16 * k)) → Fin m) → algebraic_closure_Q_galois_stabilizer_arithmetic) (z : Fin m → algebraic_closure_Q_galois_stabilizer_arithmetic) :
+      e (∑ μ, u μ * ∏ j, z (μ j)) = ∑ μ, e (u μ) * ∏ j, (e ∘ z) (μ j) := by simp
+  have := NeZero.mk k₀
+  have rep : residue_pair_def e y (evaluate_quadratic_form 8 X.Ω) := ⟨c⁻¹, inv_ne_zero c₀, funext fun a => by simp [hy, c₀]⟩
+  have fix (l : extended_index_type_sieve_bilinear_intersection_axioms (Fin g) (16 * k * scaled_tower_exponent_bound g k)) (a : extended_index_type_sieve_bilinear_intersection_axioms (Fin g) k) (ha : X.map (lattice_span (approximation_hypotheses_valuation_definitions.up a)) = 0) (t)
+      (q : approximation_hypotheses_valuation_definitions.up l = (4 * scaled_tower_exponent_bound g k) • (approximation_hypotheses_valuation_definitions.up a + k • t)) (i j) (γ : stabilizer_of_intermediate_field K)
+      (p : ∀ P : main_structure_unitary_approximation_setup A, 4 ^ 2 • P = 0 → γ • P = P) :
+      γ.1 (v i (approximation_hypotheses_valuation_definitions.up l) / v j (approximation_hypotheses_valuation_definitions.up l)) = v i (approximation_hypotheses_valuation_definitions.up l) / v j (approximation_hypotheses_valuation_definitions.up l) := by
+    have z (i) := cover.greedy_fix (s.self_conjugation_property · i) (x := lattice_span (approximation_hypotheses_valuation_definitions.up a + k • t)) (by
+      rw [approximation_hypotheses_valuation_definitions.isogeny_addition_formula, ← natCast_zsmul, approximation_hypotheses_valuation_definitions.embed_int_smul, Int.cast_natCast, Nat.cast_smul_eq_nsmul, map_add, X.exponent,
+        add_zero]
+      exact ha) ((v₂ i (approximation_hypotheses_valuation_definitions.up l)).trans (congrArg _ (by
+        rw [q, main_result_degree_four, ← natCast_zsmul, approximation_hypotheses_valuation_definitions.embed_int_smul, smul_smul, ← Nat.cast_smul_eq_nsmul ℝ 4]
+        congr 1
+        push_cast
+        field_simp))) γ p
+    rw [map_div₀, z, z]
+  refine ⟨m, ⟨{a | X.map (lattice_span (approximation_hypotheses_valuation_definitions.up a)) = 0}, fun l => w (approximation_hypotheses_valuation_definitions.up l), y, fun i l => v i (approximation_hypotheses_valuation_definitions.up l), fun i => o i, S⟩,
+    ⟨k₀, ⟨0, (congrArg _ (by ext <;> simp [lattice_span, approximation_hypotheses_valuation_definitions.up])).trans (map_zero _), rfl⟩,
+      ⟨e, _, c⁻¹, X.symm_implies, inv_ne_zero c₀, fun l a => by rw [w₂, inv_mul_cancel_left₀ c₀]⟩,
+      le_antisymm (Submodule.span_le.2 ?_) (Submodule.span_le.2 ?_), fun u => .trans ⟨fun z x => ?_, fun z l => ?_⟩ (ker u),
+      ⟨fun i => (o i).2, fun Q q μ => (rat Q q μ).elim fun x p => p.1 ▸ x.2⟩, fun l q => ?_,
+      ((betweenness_triangle_inequality K A e g F _ k n y hn k₀ cover.exponential_kernel_property rep).1 good).1, fun l a ha t q i j =>
+        property_transfer_via_fixed_points hn galois_fixed_matrix_entries good.2 (fix l a ha t q i j)⟩, ?_, ?_, fun _ ha => ha,
+      fun l a => by rw [w₂, inv_mul_cancel_left₀ c₀]⟩
+  · rintro _ ⟨i, rfl⟩
+    refine span_descent_along_embedding e (val i ▸ Submodule.mem_comap.1 (Submodule.span_le.2 ?_
+      (random_group_action_step _ _ _ _ X _ (s.isTheta i))))
+    rintro _ ⟨a, rfl⟩
+    by_cases d : integer_symplectic_pairing X.map.ker ((16 : ℝ) • scaled_y0 a)
+    · exact Submodule.mem_comap.2 ((Submodule.smul_mem_iff _ c₀).1
+        (Submodule.subset_span ⟨_, ⟨a, (X.kernel_membership_characterization_matrix_quadratic_forms a).1 d, rfl⟩, col a d⟩))
+    · rw [abelian_variety_data.sigma_eval_def, ite_eq_right d]
+      exact zero_mem _
+  · rintro _ ⟨a, d, rfl⟩
+    refine span_descent_along_embedding e (col a ((X.kernel_membership_characterization_matrix_quadratic_forms a).2 d) ▸ Submodule.smul_mem _ _
+      (Submodule.mem_comap.1 (Submodule.span_le.2 ?_ (s.finite_rank_spanning_set a))))
+    rintro _ ⟨i, rfl⟩
+    exact Submodule.subset_span ⟨_, ⟨i, rfl⟩, val i⟩
+  · have hom : (∑ μ, C (e (u μ)) * ∏ j, MvPolynomial.X (μ j) : MvPolynomial _ ℂ).IsHomogeneous _ :=
+      IsHomogeneous.sum _ _ _ fun μ _ => IsHomogeneous.C_mul
+        (IsHomogeneous.prod Finset.univ _ (fun _ => 1) fun j _ => isHomogeneous_X ℂ (μ j)) _
+    have sec := periodic_eigenform_structure.eval (w := 1) (x := fun x i => ψ i x) (fun i => (s.isTheta i).modular_form_even_weight) hom
+    simp only [map_sum, map_mul, eval_C, map_prod, eval_X] at sec
+    refine congrFun (sec.box_vanishing_implies_zero X.symm_implies (.mul_right (by decide) _) T₀ (by simp [scaled_tower_exponent_bound]) fun l => ?_) x
+    simpa [v₂] using congrArg e (z l)
+  · exact e.injective (by simpa [v₂] using z _)
+  · exact ⟨fun i => e.injective (by simpa [v₂, q, t0] using (ho i).symm),
+      fun a a' p => e.injective (((congrArg (e <| w · a') q).trans (rational_theta_series a a' p)).trans (hy a).symm)⟩
+  · have n₁ : 1 ≤ finrank ℚ K := finrank_pos
+    have sigma_tendsto_at_top : (m ^ tower_exponent_bound_matrix_quadratic_forms g (16 * k)) ^ 2 * (height_bound_formula_matrix_quadratic_forms_4 B (tower_exponent_bound_matrix_quadratic_forms g (16 * k) * height_bound_formula_matrix_quadratic_forms_4 B B) + 1) *
+        finrank ℚ K ≤ tower_function_8 b n k B := by
+      rw [tower_function_8, add_assoc, add_assoc, add_assoc]
+      refine le_trans (Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left ?_ 2) ?_) hK) le_self_add
+      · exact (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _) hr)
+      · unfold height_bound_formula_matrix_quadratic_forms_4
+        gcongr
+    have small : m ≤ tower_function_8 b n k B ∧ n ≤ tower_function_8 b n k B ∧ height_bound_formula_matrix_quadratic_forms_4 B B ≤ tower_function_8 b n k B := by
+      have := Nat.le_mul_of_pos_right (height_bound_formula_matrix_quadratic_forms_4 B B) (two_pos.trans_le hn)
+      unfold tower_function_8
+      omega
+    have tag_of : scaled_tower_exponent_bound g k ≤ bound_b_k b k :=
+      (Nat.mul_le_mul_left _ hr).trans (Nat.le_mul_of_pos_right _ k₀.bot_lt)
+    replace deg : finrank ℚ L ≤ D := (deg.trans (Nat.mul_le_mul (neg_step_approximation_integrability.trans (Nat.mul_le_mul_right _ hK))
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left tag_of _)))).trans (hD ▸ le_add_right le_add_self)
+    replace len := len.trans ((Nat.le_self_pow two_ne_zero _).trans ((Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans
+      ((Nat.le_mul_of_pos_right _ n₁).trans sigma_tendsto_at_top)))
+    have hB : tower_function_8 b n k B ≤ D ∧ B ≤ D := hD ▸ ⟨le_add_right le_self_add, le_add_self⟩
+    have short {z} (p : z ∈ L) (q : bounded_height_and_action_data D (e z)) := factor_matrix_trace_bound (algebraMap L algebraic_closure_Q_galois_stabilizer_arithmetic) ⟨z, p⟩ deg
+      ((bounded_height_and_action_data.log_height_solution_bound (i := e.comp (algebraMap L algebraic_closure_Q_galois_stabilizer_arithmetic)) q).trans (by push_cast; gcongr)) hH
+    refine ⟨le_add_left (add_le_add (add_le_add le_rfl (small.1.trans hB.1)) (len.trans hB.1)), fun z hz =>
+      Exists.imp (fun P q => ⟨q.1, le_add_right (le_add_left q.2.1), fun i => le_add_right (le_add_right (q.2.2.1 i)),
+        q.2.2.2⟩) (?_ : ∃ P : Polynomial ℤ, P ≠ 0 ∧ P.natDegree ≤ H ∧
+          (∀ i, (P.coeff i).natAbs ≤ (H * H) ^ H * 2 ^ H * H ^ H) ∧ Polynomial.aeval z P = 0)⟩
+    rcases hz with ⟨l, a, rfl⟩ | ⟨i, l, rfl⟩ | ⟨Q, q, μ, rfl⟩
+    · exact short (w₁ _ _) ((w₃ _ _).mono (Nat.cast_le.2 hB.2))
+    · exact short (le (v₁ _ _)) (v₂ _ _ ▸ ((hψ i).low _ (tor _)).mono (Nat.cast_le.2 (small.2.2.trans hB.1)))
+    · obtain ⟨x, p, r⟩ := rat Q q μ
+      exact p ▸ factor_matrix_trace_bound (algebraMap K algebraic_closure_Q_galois_stabilizer_arithmetic) x (hK.trans (small.2.1.trans hB.1))
+        (r.trans (Nat.cast_le.2 ((sigma_tendsto_at_top.trans hB.1).trans (Nat.le_mul_self D)))) hH
+  refine auxiliary_data_structure_matrix_quadratic_forms.chamber_condition.satisfaction_downward_closed ⟨ch, origin _ (funext ho), fun z => (points z).trans
+    (and_congr_right fun z₀ => ⟨?_, fun hz => by_contra fun off => ?_⟩)⟩ iso
+  · rintro ⟨x, a, hz⟩ u hu
+    obtain ⟨P, hP⟩ := X.symm_implies.lift_equiv_from_images
+    obtain ⟨x, rfl⟩ := P.surjective x
+    obtain ⟨d, -, hd⟩ := model.value x
+    rw [hP, hd, smul_smul] at hz
+    generalize a * d = t at hz
+    refine e.injective ((form u z).trans ?_)
+    simp only [hz, Pi.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, mul_left_comm _ (∏ _j, t), map_zero,
+      ← Finset.mul_sum, (ker u).2 (Submodule.subset_span hu), mul_zero]
+  · obtain ⟨Q, hQ, Q₀, Q₁⟩ := model.zmodq_module_extension s (y := e ∘ z)
+      (fun h0 => z₀ (funext fun i => e.injective ((congrFun h0 i).trans (map_zero e).symm))) fun x a q => off ⟨x, a, q⟩
+    obtain ⟨u, u₀, u₁, -⟩ := s.hilbert_nullstellensatz_auxiliary_matrix_quadratic_forms M₀ dvd_rfl h hψ (e.comp (algebraMap K algebraic_closure_Q_galois_stabilizer_arithmetic))
+      (fun _ => fixed_by_all_embeddings_in_range e) hQ Q₀ Q₁
+    exact u₁ ((form (fun μ => u μ) z).symm.trans ((map_eq_zero e).2 ((Submodule.span_le (p := LinearMap.ker
+      (Fintype.linearCombination algebraic_closure_Q_galois_stabilizer_arithmetic fun μ : Fin _ → Fin m => ∏ j, z (μ j)))).2 (fun Q q => hz Q q) ((ker _).1 u₀))))
+
+attribute [local irreducible] Computable in
+theorem computable_diophantine_existence {β : ℕ → ℕ} (hβ : Computable β) (frames : motive_exists_character_and_torsion_finiteness) (linear : motive_isomorphism_from_integral_matrix_matrix_quadratic_forms_2)
+    (covers : is_quasi_polarizable_by β) (automorphism_invariant_existence : computable_bounded_realization β) (betweenness_triangle_inequality : period_relation_characterization) (exists_prime_set_bounding_discriminant : p_adic_invariance_discriminant_criterion)
+    (random_group_action_step : span_membership_from_condition_matrix_quadratic_forms_3) : ∃ q H, Computable q ∧ Computable₂ H ∧ (∀ n, q n ≠ 0) ∧ curve_existence_statement β q H := by
+  obtain ⟨r, hr, covers⟩ := covers
+  obtain ⟨B, hB, automorphism_invariant_existence⟩ := automorphism_invariant_existence
+  have h₀ : Computable fun x : ℕ × ℕ => β x.1 := hβ.comp .fst
+  have h₁ : Computable fun x : ℕ × ℕ => bound_b_k (β x.1) x.2 := by
+    unfold bound_b_k tower_exponent_bound_matrix_quadratic_forms
+    fun_prop
+  have h₂ : Computable fun x : ℕ × ℕ => B x.1 (bound_b_k (β x.1) x.2) := hB.comp .fst h₁
+  have h₃ : Computable fun x : ℕ × ℕ => tower_function_8 (β x.1) x.1 x.2 (B x.1 (bound_b_k (β x.1) x.2)) := by
+    obtain ⟨s, hs, e⟩ : ∃ s : ℕ × ℕ → ℕ, Computable s ∧ ∀ x, s x = tower_exponent_bound_matrix_quadratic_forms (β x.1) (16 * x.2) :=
+      ⟨_, by unfold tower_exponent_bound_matrix_quadratic_forms; fun_prop, fun _ => rfl⟩
+    obtain ⟨u, hu, e'⟩ : ∃ u : ℕ × ℕ → ℕ, Computable u ∧ ∀ x, u x = B x.1 (bound_b_k (β x.1) x.2) :=
+      ⟨_, h₂, fun _ => rfl⟩
+    obtain ⟨t, ht, e''⟩ : ∃ t : ℕ × ℕ → ℕ, Computable t ∧ ∀ x, t x = height_bound_formula_matrix_quadratic_forms_4 (u x) (u x) :=
+      ⟨_, by unfold height_bound_formula_matrix_quadratic_forms_4; fun_prop, fun _ => rfl⟩
+    simp only [tower_function_8, ← e, ← e', ← e'']
+    unfold height_bound_formula_matrix_quadratic_forms_4
+    fun_prop
+  obtain ⟨D, hD, eq⟩ : ∃ D : ℕ × ℕ → ℕ, Computable D ∧ ∀ n k, tower_function_8 (β n) n k (B n (bound_b_k (β n) k)) +
+      n * B n (bound_b_k (β n) k) * (2 * bound_b_k (β n) k ^ 2) + B n (bound_b_k (β n) k) = D (n, k) :=
+    ⟨_, galois_stabilizer_arithmetic.prime_ideal_containment_set.add (galois_stabilizer_arithmetic.prime_ideal_containment_set.add h₃ (galois_stabilizer_arithmetic.prime_ideal_containment_set.mul (galois_stabilizer_arithmetic.prime_ideal_containment_set.mul .fst h₂)
+      (galois_stabilizer_arithmetic.prime_ideal_containment_set.mul (.const 2) (galois_stabilizer_arithmetic.prime_ideal_containment_set.pow h₁ (.const 2))))) h₂, fun _ _ => rfl⟩
+  obtain ⟨H, hH, eq'⟩ : ∃ H : ℕ × ℕ → ℕ, Computable H ∧ ∀ x, 3 ^ (D x * D x) = H x := ⟨_, by fun_prop, fun _ => rfl⟩
+  have h₄ : Computable fun x : ℕ × ℕ => (H x * H x) ^ H x * 2 ^ H x * H x ^ H x + H x + (x.2 + D x + D x) := by
+    fun_prop
+  refine ⟨fun n => (r n).factorial, fun n k => (H (n, k) * H (n, k)) ^ H (n, k) * 2 ^ H (n, k) *
+    H (n, k) ^ H (n, k) + H (n, k) + (k + D (n, k) + D (n, k)), by fun_prop, h₄, fun _ => Nat.factorial_ne_zero _,
+    fun K _ n A k R ζ hn hd field_sum_sq_bound ⟨d₂, good⟩ k₀ dvd root => ?_⟩
+  have d₁ := hd.trans (min_le_left _ _)
+  have hK := And.intro (hd.trans (min_le_right _ _)) field_sum_sq_bound
+  have : NeZero (scaled_tower_exponent_bound (dim A) k) := ⟨by unfold scaled_tower_exponent_bound tower_exponent_bound_matrix_quadratic_forms; positivity⟩
+  obtain ⟨e, he⟩ := primitive_root_characterization_matrix_quadratic_forms.1 root
+  obtain ⟨F⟩ := ((frames K).2 A e).1
+  obtain ⟨Y, cover⟩ := covers n K A e _ F d₁ d₂ hK good
+  obtain ⟨j, hj⟩ : (r n).factorial ∣ k := ((dvd_mul_right _ _).mul_right _).trans dvd
+  let X : abelian_variety_data (dim A) k (valuation_ring_structure A (e.comp (algebraMap K algebraic_closure_Q_galois_stabilizer_arithmetic))) (galois_stabilizer_spec.stabilizer_of_fixed_point (e '' K)) :=
+    { Y with
+      ne_zero := k₀
+      exponent := fun l => by rw [hj, mul_nsmul, map_nsmul, Y.exponent, nsmul_zero] }
+  obtain ⟨c, ω, c₀, h, low⟩ := automorphism_invariant_existence n (bound_b_k (β n) k) K A e _ F d₁ d₂ hK good _
+    (bound_b_k (dim A) k) X (by unfold bound_b_k tower_exponent_bound_matrix_quadratic_forms; positivity)
+    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (monotone_in_first_arg_matrix_quadratic_forms (by omega) d₂)))
+    ((dvd_mul_right _ _).mul_right _) cover
+  obtain ⟨m, C, valid, small, h_dim_3, classes, table⟩ := diophantine_approximation_main_matrix_quadratic_forms_2 (X := X) frames linear
+    betweenness_triangle_inequality random_group_action_step cover d₂ hn hK.1 ((exists_prime_set_bounding_discriminant K n).2 fun p _ lt q => lt.not_ge
+      ((Nat.le_of_dvd (Int.natAbs_pos.2 (discr_ne_zero K)) (Int.natCast_dvd.1 q)).trans field_sum_sq_bound))
+    ⟨le_rfl, good⟩ c₀ h low (eq n k) (eq' (n, k))
+  refine ⟨m, C, valid, small, h_dim_3, dvd, fun a ⟨t, ht⟩ => classes a ?_, e, X.Ω, c⁻¹, he, X.symm_implies,
+    inv_ne_zero c₀, table⟩
+  rw [ht, ← natCast_zsmul, approximation_hypotheses_valuation_definitions.embed_int_smul, Int.cast_natCast, Nat.cast_smul_eq_nsmul]
+  exact Y.exponent t
+
+end matrix_quadratic_forms_2

@@ -1,0 +1,101 @@
+import Proofs.ambient_bundle_valuation_bound
+import Proofs.derivation_valuation_lift
+import Proofs.valuation_transfer_implication_2
+import Proofs.homogeneous_system_descent
+import Proofs.bounded_valuation_descent
+import Proofs.ambient_bounded_valuation
+import Proofs.ambient_valuation_implication
+import Proofs.approximation_implication_chain_2
+import Proofs.ambient_axiom_structure
+import Proofs.ring_hom_invariant_bound
+import Proofs.valuation_transfer_implication_3
+import Proofs.mv_poly_ring_hom_commute
+import Proofs.nonvanishing_valuation_control
+import Proofs.spec_construction
+import Proofs.valuation_transfer_4
+import Proofs.subgroup_poly_avoidance
+import Proofs.opaque_implication_chain_5
+import Proofs.degree_bound_transfer
+import Proofs.valuation_bound_chain
+import Proofs.transcendence_basis_valuation
+import Proofs.valuation_retraction_property
+import Proofs.valuation_retraction_transfer
+import Proofs.valuation_hypotheses_transfer
+import Proofs.transcendence_basis_transfer_4
+import Proofs.derivation_log_divisor
+import Proofs.finite_place_height_2
+import Proofs.good_point_uniqueness
+import Proofs.prime_ideal_good_point
+import Proofs.generic_transfer_composition
+import Proofs.valuation_transfer_2
+import Proofs.implicit_function_existence
+import Proofs.valuation_transfer_implication_4
+import Proofs.height_bound_specialization
+import Proofs.valuation_transfer_implication
+import Proofs.ambient_ideal_generation
+import Proofs.homogeneous_generation
+import Proofs.valuation_implication_chain_3
+import Proofs.implication_chain_817209
+import Proofs.ambient_bundle_finiteness
+import Proofs.dual_frame_valuation_ext
+import Proofs.valuation_bound_opaque
+import Proofs.valuation_subring_uniqueness
+import Proofs.dvr_automorphism_triviality
+import Proofs.valuation_automorphism_transfer
+import Proofs.height_one_spectrum_finiteness
+import Proofs.valuation_transfer_chain
+import Proofs.ambient_hypotheses_bundle
+import Proofs.hypersurface_presentation
+
+namespace ideal_saturation_main_theorems.B
+
+theorem instance_of_structure : main_axiom_structure where
+  valuation_bound_adjoin := ambient_bundle_implies_valuation_bound
+  main_inductive_statement := valuation_bound_implication_chain
+  complex_reduction := implies_ambient_hypotheses_valuation_transfer_3
+  descent_conclusion_2 := ambient_hypotheses_imply_descent_conclusion
+  nonzero_condition_2 := ambient_hypotheses_imply_bounded_valuation
+  valuation_transfer_implies := ambient_hypotheses_imply_bounded_valuation_condition
+  dom := implication_to_ambient_hypotheses_valuation_transfer
+  main_axiom_transfer := implication_chain_2_2
+  axiom_structure_exists_2 := ambient_hypotheses_imply_axiom_structure
+  inductive_step_4 := ambient_bundle_implies_inductive_bound
+  main_axiom_field := implication_chain_b_ambient_hypotheses_valuation_transfer
+  axiom_chain := global_presentation_approximation_main_implication
+  valuation_transfer := theorem_assembly_B
+  spec := B_implies_spec
+  drop := implies_ambient_hypotheses_valuation_transfer_4
+  descend := ambient_hypotheses_imply_subgroup_polynomial_avoidance
+  fixed_field_of_equivariance := opaque_implication_chain_7
+  transfer_to_alg_closed := term_ginvnb
+  valuation_bound_derivations := chained_implication_to_valuation_bound
+  adapt := ambient_hypotheses_imply_transcendence_basis_valuation
+  core_K_indexed := ambient_hypotheses_and_valuation_basis_imply_retraction_property
+  separable_integral_fixed_by_galois := valuation_membership_via_retractions_ambient_hypotheses_valuation_transfer_3
+  dual_algebraic_independence_valuation_transfer := implies_ambient_hypotheses_valuation_transfer_2
+  valuation_transfer_5 := main_theorem_implication_chain_ambient_hypotheses_valuation_transfer
+  frame_ratio := derivation_log_divisor_main_implication
+  height_bound_inequality := ambient_hypotheses_imply_height_place_bound
+  valuation_divisibility_axioms := ambient_hypotheses_imply_good_point_uniqueness
+  good_point_exists := ambient_hypotheses_imply_good_point
+  generic_transfer := composition_theorem_implication_chain
+  spec_transfer := implication_chain_ambient_hypotheses_valuation_transfer
+  exists_derivation_on_quotient_by_principal_ideal := ambient_hypotheses_imply_implicit_function_existence
+  uniform_spec_transfer := implication_b_to_c_ambient_hypotheses_valuation_transfer
+  height_bound_prop := height_bound_from_four_hypotheses
+  height_bound_nf_transfer := main_implication_10
+  ideal_gen_bound := ambient_hypotheses_imply_ideal_generation_bound
+  ideal_generation_with_spectrum_2 := main_composite_theorem_ambient_hypotheses_valuation_transfer
+  explicit_height_bound_theorem := diophantine_height_bound_chain
+  galois_group_fixing_set := implication_chain_12
+  finiteness_statement_2 := ambient_bundle_implies_finiteness
+  dual_frame_valuation_extension_dual_height_bound_instances := ambient_hypotheses_imply_dual_frame_valuation_extension
+  derivation_bound_3 := ambient_hypotheses_imply_valuation_bound
+  uniqueness_x := good_valuation_uniqueness_from_ambient_hypotheses
+  valuation_transfer_implies_triviality := ambient_hypotheses_imply_automorphism_triviality
+  ring_hom_eq_ratios := implication_chain_to_ambient_hypotheses_valuation_transfer
+  finite_set_covers_transformed_polynomials := main_finiteness_chain
+
+theorem transcendence_degree_valuation_existence_holds : transcendence_degree_valuation_existence_ambient_hypotheses_valuation_transfer := main_result_derivation_frame_existence ambient_hypotheses_bundle_holds instance_of_structure global_presentation_existence_conjecture_trivial (main_implication_chain_ambient_hypotheses_valuation_transfer derivation_frame_existence.main_assumptions_bundle_conclusion.subalg_deriv_stability sum_map_inl_x.derivation_axioms_2)
+
+end ideal_saturation_main_theorems.B

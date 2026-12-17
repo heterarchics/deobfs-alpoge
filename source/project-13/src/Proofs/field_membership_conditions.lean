@@ -1,0 +1,33 @@
+import Proofs.witt_poly_reindex_coeff
+import Proofs.witt_filtration_bounds
+import Proofs.valuation_filtration_graded_ring
+import Proofs.ghost_component_valuation_bounds
+import Proofs.witt_vector_weighted_graded
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Algebra.Order.Round
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
+import Mathlib.LinearAlgebra.Matrix.Gershgorin
+import Proofs.witt_vector_expansion
+import Proofs.witt_vector_filtration_15
+import Proofs.witt_verschiebung_valuation
+import Proofs.weighted_counting_bounds
+import Proofs.witt_vector_filtration_10
+import Proofs.filtered_valuation_ring
+
+namespace bounded_height_framework.V
+
+open bounded_height_framework.height_bound_implications.derivation_on_polynomial_ring in
+theorem field_membership_all_conditions : bounded_height_framework.height_bound_implications.shift_invariance_bounds.derivation_height_bounds :=
+  final_conclusion_witt_vector_filtration_and_weighted_graded (main_result_from_hypotheses_witt_vector_filtration_and_weighted_graded teichmuller_power_congruence_result frobenius_coefficient_bound_witt_vector_filtration_and_weighted_graded_3 rational_function_norm_bound_result scalar_mult_coefficient_bound_main
+      combined_witt_filtration_bounds
+    is_3 main_theorem_10 operator_at_one_equals_denom_power_main combined_pullback_lemmas_main witt_vector_composite_corollary) witt_vector_main_theorem_witt_vector_filtration_and_weighted_graded
+        witt_vector_differential_divisibility_instance
+    main_theorem_statement_3 clear
+
+end bounded_height_framework.V

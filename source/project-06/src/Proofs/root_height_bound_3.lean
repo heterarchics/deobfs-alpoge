@@ -1,0 +1,8 @@
+import Proofs.height_descent_bounds_2
+import Proofs.tower_exponent_reduction
+
+namespace bounded_height_framework.irreducibility_height_bounds.number_field_height_descent
+
+theorem root_height_bound_number_field_height_descent : root_height_bound_statement := main_conclusion_number_field_height_descent reduction_mod_p_existence_instance
+
+end bounded_height_framework.irreducibility_height_bounds.number_field_height_descent

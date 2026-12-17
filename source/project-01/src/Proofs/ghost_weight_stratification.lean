@@ -1,0 +1,144 @@
+module
+public import Proofs.witt_weighted_homogeneous_ideal
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework_2.height_bound_framework.polynomial_data_structure
+open entropy_decomposition_determinant entropy_decomposition_determinant.module_map_teichmuller.graded_ideal_witt_constructions MvPolynomial bounded_height_framework_2.number_field_data bounded_height_framework_2.height_bound_framework
+
+namespace ghost_component_weight
+
+variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {m : ℕ}
+
+variable (p m) in
+private def ghost_component_weight_2 (v : tree_node_tree_pullback_submodule (const_fin_fun 3 (m + 1))) : ℤ := if v.1.1 = 1 then 0 else (p : ℤ) ^ v.1.2
+
+omit [Fact p.Prime] in
+private theorem ghost_component_verschiebung_property (σ : ℤ) (t : Fin 3) :
+    valuation_weight_filtration.coeff_in_filter_scaled (valuation_weight_filtration.weight_filtration_valuation_weight_filtration K fun v => σ * ghost_component_weight_2 p m v) (if t = 1 then 0 else σ) m (teichm_ller_lift p (const_fin_fun 3 (m + 1)) K t) := by
+  intro j hj
+  have hj' : j < const_fin_fun 3 (m + 1) t := Nat.lt_succ_of_le hj
+  let w : tree_node_tree_pullback_submodule (const_fin_fun 3 (m + 1)) := ⟨(t, j), hj'⟩
+  have hc : (teichm_ller_lift p (const_fin_fun 3 (m + 1)) K t).coeff j = X w := by
+    rw [teichm_ller_lift, WittVector.coeff_mk, dite_eq_left hj']
+  have hw : (if t = 1 then 0 else σ) * (p : ℤ) ^ j = σ * ghost_component_weight_2 p m w := by
+    by_cases ht : t = 1 <;> simp [ghost_component_weight_2, w, ht]
+  rw [hc, hw]
+  exact valuation_weight_filtration.variable_in_weight_filtration_valuation_weight_filtration (R := K) (fun v => σ * ghost_component_weight_2 p m v) w
+
+private theorem ghost_component_map_witt_vector (σ : ℤ) (θ : WittVector p K) :
+    valuation_weight_filtration.coeff_in_filter_scaled (valuation_weight_filtration.weight_filtration_valuation_weight_filtration K fun v => σ * ghost_component_weight_2 p m v) 0 m (WittVector.map (C : K →+* computable_with_exp_bound K (const_fin_fun 3 (m + 1))) θ) := by
+  intro j _
+  rw [WittVector.map_coeff, zero_mul]
+  exact valuation_weight_filtration.constant_in_weight_filtration_zero _ _
+
+private theorem ghost_component_frobenius_property (σ : ℤ) (θ : WittVector p K) (e : ℕ) (i : Fin 2) :
+    valuation_weight_filtration.coeff_in_filter_scaled (valuation_weight_filtration.weight_filtration_valuation_weight_filtration K fun v => σ * ghost_component_weight_2 p m v) σ m (weighted_object_construction p K m θ e i) := by
+  have h0 := ghost_component_verschiebung_property (p := p) (K := K) (m := m) σ 0
+  have h1 := ghost_component_verschiebung_property (p := p) (K := K) (m := m) σ 1
+  have h2 := ghost_component_verschiebung_property (p := p) (K := K) (m := m) σ 2
+  rw [ite_eq_right (by decide)] at h0 h2
+  rw [ite_eq_left rfl] at h1
+  have hθ := ((ghost_component_map_witt_vector σ θ).mul h0).computable_rep_preserved_under_eq (zero_add σ)
+  have hl := ((h1.pow e).mul h2).computable_rep_preserved_under_eq (δ := σ) (by ring)
+  fin_cases i
+  · exact h0
+  · exact hθ.add hl
+
+private theorem weight_of_evaluation_support {θ : WittVector p K} {e : ℕ} {a : spanning_communicator_condition (const_fin_fun 2 (m + 1))} {c : K}
+    {b : spanning_communicator_condition (const_fin_fun 3 (m + 1))} (hb : b ∈ (ev K _ (weighted_object_construction p K m θ e) (monomial a c)).support) :
+    Finsupp.weight (ghost_component_weight_2 p m) b = ∑ i, (iterated_power_tower_bounded_height_finiteness p a i : ℤ) := by
+  have key : ∀ σ : ℤ, σ * Finsupp.weight (ghost_component_weight_2 p m) b ≤ σ * ∑ i, (iterated_power_tower_bounded_height_finiteness p a i : ℤ) := by
+    intro σ
+    have aeval_homogeneous_scaling_independence_valuation : ev K _ (weighted_object_construction p K m θ e) (monomial a c) ∈
+        (valuation_weight_filtration.weight_filtration_valuation_weight_filtration K fun v => σ * ghost_component_weight_2 p m v).F (σ * ∑ i, (iterated_power_tower_bounded_height_finiteness p a i : ℤ)) := by
+      refine filtration_bound_from_coefficients (K := K) (dep := const_fin_fun 2 (m + 1)) (valuation_weight_filtration.weight_filtration_valuation_weight_filtration K fun v => σ * ghost_component_weight_2 p m v) (valuation_weight_filtration.weight_filtration_monotone _)
+        (fun c => ?_) (z := weighted_object_construction p K m θ e) (g := fun _ => σ) (fun i j hj => ?_) fun a' ha' => ?_
+      · rw [algebraMap_eq]; exact valuation_weight_filtration.constant_in_weight_filtration_zero _ c
+      · exact ghost_component_frobenius_property σ θ e i j (Nat.le_of_lt_succ hj)
+      · rw [Finset.mem_singleton.1 (support_monomial_subset ha'), Finset.mul_sum]
+    have hle := valuation_weight_filtration.weight_filtration_mem_iff.1 aeval_homogeneous_scaling_independence_valuation b hb
+    have hσ : Finsupp.weight (fun v => σ * ghost_component_weight_2 p m v) b = σ * Finsupp.weight (ghost_component_weight_2 p m) b := by
+      simp only [Finsupp.weight_apply, Finsupp.sum, Finset.mul_sum, mul_smul_comm]
+    rwa [hσ] at hle
+  have h1 := key 1
+  have h2 := key (-1)
+  linarith
+
+omit [Fact p.Prime] in
+private theorem weight_formula_ghost_weight (a : spanning_communicator_condition (const_fin_fun 2 (m + 1))) :
+    Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a = ∑ i, iterated_power_tower_bounded_height_finiteness p a i := by
+  induction a using Finsupp.induction_linear with
+  | zero => simp [iterated_power_tower_bounded_height_finiteness]
+  | add a b ha hb =>
+    rw [map_add, ha, hb, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by simp [iterated_power_tower_bounded_height_finiteness]
+  | single v k =>
+    rw [Finsupp.weight_single, Finset.sum_eq_single v.1.1]
+    · simp [iterated_power_tower_bounded_height_finiteness, witt_p_weight, Finsupp.weight_single]
+    · intro i _ hi
+      simp [iterated_power_tower_bounded_height_finiteness, Finsupp.weight_single, Ne.symm hi]
+    · simp
+
+private theorem weight_decomposition_in_support {θ : WittVector p K} {e : ℕ} {I : spanning_communicator_condition (const_fin_fun 2 (m + 1))}
+    {P : computable_with_exp_bound K (const_fin_fun 2 (m + 1))} {b : spanning_communicator_condition (const_fin_fun 3 (m + 1))}
+    (hb : b ∈ (ev K _ (weighted_object_construction p K m θ e) (D p K I P)).support) :
+    ∃ a ∈ P.support, (Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a : ℤ) =
+      Finsupp.weight (ghost_component_weight_2 p m) b + Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) I := by
+  classical
+  rw [(D p K I P).as_sum, map_sum] at hb
+  obtain ⟨a', ha', hb'⟩ := Finset.mem_biUnion.1 (support_sum hb)
+  obtain ⟨a, ha, h_const_apply⟩ := hasse_derivative_support_weight_bound ha'
+  refine ⟨a, ha, ?_⟩
+  rw [weight_of_evaluation_support hb', weight_formula_ghost_weight, weight_formula_ghost_weight, h_const_apply]
+  simp [Finset.sum_add_distrib]
+
+private theorem weight_stratum_membership {θ : WittVector p K} {e : ℕ} {g : ℝ} {P P' : computable_with_exp_bound K (const_fin_fun 2 (m + 1))} {N : ℕ}
+    (h : P + P' ∈ evaluation_submodule_height_bound_framework_4 p K m θ e g)
+    (hP : ∀ a ∈ P.support, Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a = N)
+    (hP' : ∀ a ∈ P'.support, Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a ≠ N) :
+    P ∈ evaluation_submodule_height_bound_framework_4 p K m θ e g := by
+  simp only [evaluation_submodule_height_bound_framework_4, Submodule.mem_iInf, Submodule.mem_comap, LinearMap.coe_comp, Function.comp_apply,
+    AlgHom.toLinearMap_apply] at h ⊢
+  intro I
+  have hI : ∀ b ∈ (ev K _ (weighted_object_construction p K m θ e) (D p K I (P + P'))).support,
+      g - ((e : ℝ) + m + 1) * degree_2 p 1 I ≤ (b (eval_unit_family m) : ℝ) / (p : ℝ) ^ m := h I
+  show ∀ b ∈ (ev K _ (weighted_object_construction p K m θ e) (D p K I P)).support,
+    g - ((e : ℝ) + m + 1) * degree_2 p 1 I ≤ (b (eval_unit_family m) : ℝ) / (p : ℝ) ^ m
+  intro b hb
+  refine hI b ?_
+  have hb' : b ∉ (ev K _ (weighted_object_construction p K m θ e) (D p K I P')).support := fun hb' => by
+    obtain ⟨a, ha, hd⟩ := weight_decomposition_in_support hb
+    obtain ⟨a', ha', hd'⟩ := weight_decomposition_in_support hb'
+    refine hP' a' ha' ?_
+    have := hP a ha
+    omega
+  rw [map_add, map_add, mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+    notMem_support_iff.1 hb', add_zero]
+  exact mem_support_iff.1 hb
+
+end ghost_component_weight
+
+open ghost_component_weight in
+theorem weighted_homogeneous_component_preservation_holds : ghost_component_weight := by
+  intro p _ K _ m q θ R l T s P N h
+  classical
+  set P₁ := weightedHomogeneousComponent (witt_p_weight p (const_fin_fun 2 (m + 1))) N P
+  have hc : ∀ a, P₁.coeff a =
+      if Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a = N then P.coeff a else 0 := fun a =>
+    coeff_weightedHomogeneousComponent _ _ _
+  have hsupp : ∀ a ∈ P₁.support, Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a = N ∧ a ∈ P.support :=
+    fun a ha => by
+      rw [mem_support_iff, hc] at ha
+      simpa using ha
+  have h_prod_bound : ∀ a ∈ (P - P₁).support, Finsupp.weight (witt_p_weight p (const_fin_fun 2 (m + 1))) a ≠ N := fun a ha hw => by
+    rw [mem_support_iff, coeff_sub, hc, ite_eq_left hw, sub_self] at ha
+    exact ha rfl
+  simp only [intersection_submodule_height_bound_framework_4, Submodule.mem_inf, Submodule.mem_iInf] at h ⊢
+  refine ⟨mem_closed_sublevel_iff.2 fun a ha => mem_closed_sublevel_iff.1 h.1 a (hsupp a ha).2, fun v e he positive_definite_lattice_reduction_holds => ?_⟩
+  refine weight_stratum_membership (P' := P - P₁) ?_ (fun a ha => (hsupp a ha).1) h_prod_bound
+  rw [add_sub_cancel]
+  exact h.2 v e he positive_definite_lattice_reduction_holds
+
+end bounded_height_framework_2.height_bound_framework.polynomial_data_structure

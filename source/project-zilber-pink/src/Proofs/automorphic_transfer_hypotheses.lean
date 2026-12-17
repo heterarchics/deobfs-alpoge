@@ -1,0 +1,11 @@
+import Proofs.automorphic_approximation_transfer
+import Proofs.lie_subalgebra_bounded_degree
+
+set_option autoImplicit false
+namespace automorphic_transfer_framework
+open almost_complex_lattice_automorphic
+structure main_hypotheses_bundle_automorphic_transfer_framework_2 : Prop where
+  (t2 : transfer_structure_congruence.iterated_tower_bounds) (sum_bounded_by_next_growth : transfer_structure_congruence.irreducible_triple_structure) (opaque_implication_3 : transfer_structure_congruence.diophantine_approximation_and_covering) (implies_four_properties : transfer_structure_congruence.polynomial_pairing) (atlas : theta_series_lie_algebra.good_uniformization_hypotheses.finite_cover_existence_good_uniformization_hypotheses) (en : theta_series_lie_algebra.good_uniformization_hypotheses.uniqueness_claim) (conjunction_of_three_props_analytic_derivations_and_algebraic_independence : G.ultrafilter_limit_specialization)
+  (threshold_property_for_large_k : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.trivial_condition_all_g) (ext_structure_implies_property : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.bounded_degree_universal_property) (schmidt_subspace_bound_via_theorem_a : theta_series_lie_algebra.height_bounds_and_theta_series_approximation.schmidt_subspace_bound_height_bounds_and_theta_series_approximation) (analytic_function_constant_on_lifts : Z.induction_scheme_ultraproduct_convergence) (plus : Z.existence_of_interpolation_data) (tag_of : Z.subring_containment_property) (p_adic_main_theorem : Z.torus_fourier_theta_series) (fderiv_re_eq_mul_re : Z.odd_prime_quadratic_form_condition)
+  (ramified_prime_divides_discriminant_holds : Z.ramified_prime_divides_discriminant) (double_iterate_property : ∀ S, H.condition_one_x S) (cast_to_complex : ∀ S, bounded_N_property S → trivial_spectrum S) (existence_of_commuting_projection : group_action_analytic_chart_data.algebraic_structure_statement) (eval_shift_hom : ∀ (S : zeta_measure_structure) D, H.commutativity_under_transfer (S.C D)) (fill : matrix_quadratic_form_bounds.analytic_zariski_dense_extension)
+end automorphic_transfer_framework

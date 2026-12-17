@@ -1,0 +1,153 @@
+import Proofs.bivariate_poly_homogenization
+import Proofs.bivariate_poly_reduction
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.FieldTheory.Separable
+
+noncomputable section
+namespace multivariate_polynomial_homogeneous.house_gauss_norm_bounds
+open bounded_height_framework bounded_height_framework.height_bound_transcendence
+open NumberField Polynomial IntermediateField Module bounded_height_framework.D
+
+section Helpers
+
+variable {S : Type*} [CommRing S]
+
+private def iterated_poly_ring_equiv : MvPolynomial (Fin 2) S ≃+* S[X][X] :=
+  RingEquiv.ofRingHom
+    (MvPolynomial.eval₂Hom ((C : S[X] →+* S[X][X]).comp (C : S →+* S[X])) ![C X, X])
+    (eval₂RingHom (eval₂RingHom MvPolynomial.C (MvPolynomial.X 0)) (MvPolynomial.X 1))
+    (by
+      refine ringHom_ext' (ringHom_ext' ?_ ?_) ?_
+      · ext r
+        simp
+      · simp
+      · simp)
+    (by
+      refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
+      · simp
+      · fin_cases i <;> simp)
+
+private lemma det_natDegree_bound_height_bound_transcendence {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n S[X]) (d : ℕ)
+    (h : ∀ i j, (A i j).natDegree ≤ d) : A.det.natDegree ≤ Fintype.card n * d := by
+  rw [Matrix.det_apply]
+  refine natDegree_sum_le_of_forall_le _ _ (fun σ _ => ?_)
+  rw [Units.smul_def]
+  refine (natDegree_smul_le _ _).trans ((natDegree_prod_le _ _).trans ?_)
+  calc ∑ i, (A (σ i) i).natDegree ≤ ∑ _i : n, d := Finset.sum_le_sum (fun i _ => h _ _)
+    _ = Fintype.card n * d := by simp
+
+private lemma resultant_natDegree_bound_house_gauss_norm_bounds (f g : S[X][X]) (m n d : ℕ)
+    (hf : ∀ k, (f.coeff k).natDegree ≤ d)
+    (hg : ∀ k, (g.coeff k).natDegree ≤ d) : (resultant f g m n).natDegree ≤ (m + n) * d := by
+  rw [resultant]
+  refine (det_natDegree_bound_height_bound_transcendence _ d (fun i j => ?_)).trans (by simp)
+  induction j using Fin.addCases <;> simp only [sylvester, Matrix.of_apply, Fin.addCases_left,
+    Fin.addCases_right] <;> split_ifs <;> simp [hf, hg]
+
+end Helpers
+
+variable {K : Type} [Field K] [NumberField K]
+
+theorem separable_specialization_existence (G₀ : MvPolynomial (Fin 2) (𝓞 K)) (i : K →+* algebraic_closure_Q_galois_stabilizer_arithmetic) (δ : ℕ)
+    (hδ : G₀.totalDegree ≤ δ)
+    (hirr : Irreducible (MvPolynomial.map (i.comp (algebraMap (𝓞 K) K)) G₀))
+    (hy : 0 < (mv_to_univariate_eval_height_bound_transcendence G₀).natDegree) :
+    ∃ e : ℕ, e ≤ 2 * δ ^ 2 + δ ∧ (mv_to_univariate_eval_height_bound_transcendence G₀).leadingCoeff.eval (e : 𝓞 K) ≠ 0 ∧
+      (((mv_to_univariate_eval_height_bound_transcendence G₀).map (evalRingHom (e : 𝓞 K))).map (algebraMap (𝓞 K) K)).Separable := by
+  classical
+  set A := mv_to_univariate_eval_height_bound_transcendence G₀ with hA
+  set φ : 𝓞 K →+* algebraic_closure_Q_galois_stabilizer_arithmetic := i.comp (algebraMap (𝓞 K) K) with phi_def
+  have hφ : Function.Injective φ := i.injective.comp (FaithfulSMul.algebraMap_injective (𝓞 K) K)
+  have h_lin_indep_smul : Function.Injective (mapRingHom φ) := map_injective φ hφ
+  obtain ⟨B, hB⟩ : ∃ B : algebraic_closure_Q_galois_stabilizer_arithmetic[X][X], B = A.map (mapRingHom φ) := ⟨_, rfl⟩
+  have h_choice_2 : B.natDegree = A.natDegree := by rw [hB]; exact natDegree_map_eq_of_injective h_lin_indep_smul A
+  have h_irreducible : Irreducible B := by
+    have := (MulEquiv.irreducible_iff (iterated_poly_ring_equiv (S := algebraic_closure_Q_galois_stabilizer_arithmetic))).mpr hirr
+    rwa [show iterated_poly_ring_equiv (MvPolynomial.map φ G₀) = B from hB ▸ univariate_reduction_commutes_with_ring_hom φ G₀] at this
+  have hprim : B.IsPrimitive := h_irreducible.isPrimitive (by omega)
+  have h_separable_3 : (B.map (algebraMap algebraic_closure_Q_galois_stabilizer_arithmetic[X] (FractionRing algebraic_closure_Q_galois_stabilizer_arithmetic[X]))).Separable :=
+    ((hprim.irreducible_iff_irreducible_map_fraction_map (K := FractionRing algebraic_closure_Q_galois_stabilizer_arithmetic[X])).mp
+        h_irreducible).separable
+  have hψ : Function.Injective (algebraMap algebraic_closure_Q_galois_stabilizer_arithmetic[X] (FractionRing algebraic_closure_Q_galois_stabilizer_arithmetic[X])) :=
+      IsFractionRing.injective _ _
+  have h_result_4 : resultant B (derivative B) ≠ 0 := by
+    intro h0
+    have h1 : resultant (B.map (algebraMap algebraic_closure_Q_galois_stabilizer_arithmetic[X] (FractionRing algebraic_closure_Q_galois_stabilizer_arithmetic[X])))
+        (derivative (B.map (algebraMap algebraic_closure_Q_galois_stabilizer_arithmetic[X] (FractionRing algebraic_closure_Q_galois_stabilizer_arithmetic[X])))) =
+        algebraMap algebraic_closure_Q_galois_stabilizer_arithmetic[X] (FractionRing algebraic_closure_Q_galois_stabilizer_arithmetic[X]) (resultant B (derivative B)) := by
+      rw [derivative_map, natDegree_map_eq_of_injective hψ, natDegree_map_eq_of_injective hψ,
+        resultant_map_map]
+    exact resultant_ne_zero _ _ h_separable_3 (by rw [h1, h0, map_zero])
+  obtain ⟨P, Q, -, -, hPQ⟩ := exists_mul_add_mul_eq_C_resultant B (derivative B) le_rfl le_rfl
+    (Or.inl (by omega))
+  have coeff_nat_deg_le : ∀ k, (A.coeff k).natDegree ≤ δ := fun k =>
+    (univariate_coeff_degree_bound hδ k).trans (Nat.sub_le δ k)
+  have h_power_bound : A.natDegree ≤ δ := (univariate_natDegree_le_totalDegree_height_bound_transcendence G₀).trans hδ
+  have coeff_nat_degree_le : ∀ k, (B.coeff k).natDegree ≤ δ := fun k => by
+    rw [hB, coeff_map, coe_mapRingHom]
+    exact natDegree_map_le.trans (coeff_nat_deg_le k)
+  have h_deriv_coeff_degree_bound : ∀ k, ((derivative B).coeff k).natDegree ≤ δ := fun k => by
+    rw [coeff_derivative]
+    have : ((k : algebraic_closure_Q_galois_stabilizer_arithmetic[X]) + 1).natDegree = 0 := by rw [← Nat.cast_succ, natDegree_natCast]
+    exact natDegree_mul_le.trans (by rw [this, add_zero]; exact coeff_nat_degree_le (k + 1))
+  have h_resultant_degree : (resultant B (derivative B)).natDegree ≤
+      (A.natDegree + (A.natDegree - 1)) * δ := by
+    refine (resultant_natDegree_bound_house_gauss_norm_bounds B (derivative B) _ _ δ coeff_nat_degree_le h_deriv_coeff_degree_bound).trans ?_
+    have := natDegree_derivative_le B
+    exact Nat.mul_le_mul_right _ (by omega)
+  have hB0 : B ≠ 0 := ne_zero_of_natDegree_gt (n := 0) (by omega)
+  have h_leading_coeff_ne_zero : B.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr hB0
+  have h_nat_degree_le_2 : B.leadingCoeff.natDegree ≤ δ := coeff_nat_degree_le _
+  have lead_coeff_map : B.leadingCoeff = A.leadingCoeff.map φ := by
+    rw [hB, leadingCoeff_map_of_injective h_lin_indep_smul, coe_mapRingHom]
+  have h_lift : B.leadingCoeff * resultant B (derivative B) ≠ 0 := mul_ne_zero h_leading_coeff_ne_zero h_result_4
+  have h_nat_degree_bound_2 : (B.leadingCoeff * resultant B (derivative B)).natDegree ≤ 2 * δ ^ 2 := by
+    refine natDegree_mul_le.trans ?_
+    have h2 : (A.natDegree + (A.natDegree - 1)) * δ + δ = 2 * A.natDegree * δ := by
+      have : A.natDegree + (A.natDegree - 1) + 1 = 2 * A.natDegree := by omega
+      rw [← this]
+      ring
+    have h3 : 2 * A.natDegree * δ ≤ 2 * δ ^ 2 := by
+      rw [sq, mul_assoc]
+      exact Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right δ h_power_bound)
+    linarith
+  obtain ⟨e, he, homogeneous_form_eval_diophantine_approximation_main_2⟩ : ∃ e ∈ Finset.range (2 * δ ^ 2 + δ + 1),
+      (B.leadingCoeff * resultant B (derivative B)).eval (e : algebraic_closure_Q_galois_stabilizer_arithmetic) ≠ 0 := by
+    by_contra! h
+    have hsub : (Finset.range (2 * δ ^ 2 + δ + 1)).image (Nat.cast : ℕ → algebraic_closure_Q_galois_stabilizer_arithmetic) ⊆
+        (B.leadingCoeff * resultant B (derivative B)).roots.toFinset := by
+      intro x hx
+      obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hx
+      rw [Multiset.mem_toFinset, mem_roots h_lift]
+      exact h e he
+    have h1 := Finset.card_le_card hsub
+    rw [Finset.card_image_of_injective _ Nat.cast_injective, Finset.card_range] at h1
+    have h2 := (Multiset.toFinset_card_le _).trans
+        (card_roots' (B.leadingCoeff * resultant B (derivative B)))
+    linarith
+  rw [eval_mul, mul_ne_zero_iff] at homogeneous_form_eval_diophantine_approximation_main_2
+  obtain ⟨h_main_result_6, h_approx_result⟩ := homogeneous_form_eval_diophantine_approximation_main_2
+  refine ⟨e, Nat.lt_succ_iff.mp (Finset.mem_range.mp he), fun h0 => h_main_result_6 ?_, ?_⟩
+  · rw [lead_coeff_map, eval_map, ← map_natCast φ e, eval₂_at_apply, h0, map_zero]
+  ·
+    rw [← separable_map i, Polynomial.map_map, Polynomial.map_map]
+    have hcomp : (i.comp (algebraMap (𝓞 K) K)).comp (evalRingHom (e : 𝓞 K)) =
+        (evalRingHom (e : algebraic_closure_Q_galois_stabilizer_arithmetic)).comp (mapRingHom φ) := by
+      refine RingHom.ext fun q => ?_
+      simp only [RingHom.comp_apply, coe_evalRingHom, coe_mapRingHom]
+      rw [eval_map, ← map_natCast φ e, eval₂_at_apply]
+      rfl
+    rw [hcomp, ← Polynomial.map_map, ← hB]
+    have is_unit_preserved_under_ring_map := congrArg (Polynomial.map (evalRingHom (e : algebraic_closure_Q_galois_stabilizer_arithmetic))) hPQ
+    simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, coe_evalRingHom] at is_unit_preserved_under_ring_map
+    rw [← derivative_map] at is_unit_preserved_under_ring_map
+    refine ⟨C ((resultant B (derivative B)).eval (e : algebraic_closure_Q_galois_stabilizer_arithmetic))⁻¹ * P.map (evalRingHom (e : algebraic_closure_Q_galois_stabilizer_arithmetic)),
+      C ((resultant B (derivative B)).eval (e : algebraic_closure_Q_galois_stabilizer_arithmetic))⁻¹ * Q.map (evalRingHom (e : algebraic_closure_Q_galois_stabilizer_arithmetic)), ?_⟩
+    have hc : C ((resultant B (derivative B)).eval (e : algebraic_closure_Q_galois_stabilizer_arithmetic))⁻¹ * C
+        ((resultant B (derivative B)).eval (e : algebraic_closure_Q_galois_stabilizer_arithmetic)) =
+        (1 : algebraic_closure_Q_galois_stabilizer_arithmetic[X]) := by
+      rw [← C_mul, inv_mul_cancel₀ h_approx_result, C_1]
+    linear_combination C ((resultant B (derivative B)).eval (e : algebraic_closure_Q_galois_stabilizer_arithmetic))⁻¹ * is_unit_preserved_under_ring_map + hc
+
+end multivariate_polynomial_homogeneous.house_gauss_norm_bounds

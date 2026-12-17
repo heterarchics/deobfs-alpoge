@@ -1,0 +1,54 @@
+module
+
+public import Proofs.bounded_rank_factorization_2
+
+@[expose] public section
+
+namespace entropy_decomposition_determinant.circuit_complexity_encoding.complex_graph_edges
+open Finset sorting_network_permutation_bounds Classical
+open cone_color_count (bool_vec)
+open W (F)
+open Comp (depends_on_single_coord)
+open Fintype (card)
+noncomputable section
+
+lemma precompose_masking_complexity_framework {D i u m : ℕ} {p : parameter_tuple_circuit_complexity_encoding} {X X' A : Type} [Fintype A] {f : X → nnreal_weighted_index} {f' : X → A → nnreal_weighted_index}
+    {n : X → A → Bool → ℕ} (h : subexponential_growth_ultrafilter_limit_independence D i p u m f f' n) (r : X' → X) :
+    subexponential_growth_ultrafilter_limit_independence D i p u m (fun x => f (r x)) (fun x => f' (r x)) fun x => n (r x) := fun x => h (r x)
+
+lemma predicate_monotone_in_upper_bound {p : parameter_tuple_circuit_complexity_encoding} {h u u' σ : ℕ} (H : p.tendsto_cubic_bound h u σ) (e : u' ≤ u) : p.tendsto_cubic_bound h u' σ :=
+  ⟨le_trans (by omega) H.1, le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ e) _) H.2⟩
+
+lemma card_function_type_box_counting_inequalities_2 (A B : Type) [Fintype A] [Fintype B] : card (A → B) = card B ^ card A := by
+  convert Fintype.card_fun (α := A) (β := B)
+
+def counting_estimate_sieve {pair_of_type A : Type} [Fintype pair_of_type] (n : A → Bool → ℕ) (σ : ℕ) (a : pair_of_type → A) : Prop := ∀ c, ∑ t, n (a t) c ≤ σ
+
+lemma product_sum_bound_under_flatness {dual_pair_separation : Frame} {h i c u m m' σ : ℕ} {p : parameter_tuple_circuit_complexity_encoding} {Z power_series_divisibility_instances pair_of_type X A₁ A₂ : Type} [Fintype Z] [Fintype power_series_divisibility_instances]
+    [Fintype pair_of_type] [Fintype A₁] [Fintype A₂] {f : X → nnreal_weighted_index} {F₁ : X → A₁ → nnreal_weighted_index} {G : X × A₁ → A₂ → nnreal_weighted_index}
+    {n₁ : A₁ → Bool → ℕ} {n₂ : A₂ → Bool → ℕ} (E₁ : subexponential_growth_ultrafilter_limit_independence dual_pair_separation.D i p u m f F₁ fun _ => n₁)
+    (E₂ : subexponential_growth_ultrafilter_limit_independence dual_pair_separation.D (i + 1) p u m (fun z : X × A₁ => F₁ z.1 z.2) G fun _ => n₂) (hF : dual_pair_separation.Flat i (i + 2) h)
+    (hA : card A₁ ≤ 2 ^ m') (hc : c + card pair_of_type * (m' + m + u * (p.m + 2)) + dual_pair_separation.s ≤ h)
+    (hp : p.tendsto_cubic_bound h (card pair_of_type * u) σ) (ρ : Z × power_series_divisibility_instances × power_series_divisibility_instances → pair_of_type → X) :
+    rank_approximation_property dual_pair_separation h i 2 c (fun z a b => ∏ t, f (ρ (z, a, b) t)) fun z a b => ∑ y₁ : pair_of_type → A₁, ∑ y₂ : pair_of_type → A₂,
+      ite_one_zero (counting_estimate_sieve n₁ σ y₁ ∧ counting_estimate_sieve n₂ σ y₂) * ∏ t, G (ρ (z, a, b) t, y₁ t) (y₂ t) := by
+  have hc' : c + (card pair_of_type * m' + card pair_of_type * m) + card pair_of_type * u * (p.m + 2) + dual_pair_separation.s ≤ h := by
+    rw [mul_add, mul_add, ← mul_assoc] at hc; omega
+  have weighted_summable_submodule : dual_pair_separation.Flat i (i + 1) h := hF.sub_2 le_rfl (by omega) (by omega)
+  have zmod_two : dual_pair_separation.Flat (i + 1) (i + 1 + 1) h := hF.sub_2 (by omega) (by omega) le_rfl
+  have R₁ := (subexponential_growth_ultrafilter_limit_independence.finset_prod_x fun t : pair_of_type => precompose_masking_complexity_framework E₁ fun x => ρ x t).rw (h := h) (c := c) weighted_summable_submodule (by omega) hp
+  have hn : ∀ _ : Z × power_series_divisibility_instances × power_series_divisibility_instances, ∑ y₁ : pair_of_type → A₁, norm_from_origin dual_pair_separation.D (ite_one_zero (counting_estimate_sieve n₁ σ y₁)) ≤ 2 ^ (card pair_of_type * m') := fun _ => by
+    refine (sum_le_card_nsmul _ _ 1 fun _ _ => weight_valuation_le_one _).trans ?_
+    rw [card_univ, card_function_type_box_counting_inequalities_2, nsmul_one, mul_comm, pow_mul]
+    exact_mod_cast Nat.pow_le_pow_left hA _
+  have R₂ := ((subexponential_growth_ultrafilter_limit_independence.finset_prod_x fun t : pair_of_type => precompose_masking_complexity_framework E₂ fun x : pair_of_type → X × A₁ => x t).derivative_region
+    (fun _ y₁ => ite_one_zero (counting_estimate_sieve n₁ σ y₁)) (fun x y₁ t => (ρ x t, y₁ t)) (fun _ _ => (is_sign_type_value.ite_one_zero _).pair_sup) hn).rw
+    (h := h) (c := c) zmod_two hc' hp
+  refine (R₁.trans R₂).congr (fun _ _ _ => rfl) fun z a b => ?_
+  rw [Fintype.sum_prod_type]
+  refine sum_congr rfl fun y₁ _ => sum_congr rfl fun y₂ _ => ?_
+  rw [← mul_assoc, prop_to_field_indicator_mul, and_comm]
+  rfl
+
+end
+end entropy_decomposition_determinant.circuit_complexity_encoding.complex_graph_edges

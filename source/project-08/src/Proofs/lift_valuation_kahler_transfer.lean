@@ -1,0 +1,19 @@
+module
+public import Proofs.iterate_bound_heights
+public import Proofs.valuation_derivations_kahler
+public import Proofs.rank_reduction_bounds
+public import Proofs.lagrange_interpolation_hensel_lift
+public import Proofs.artin_hasse_exponential
+public import Proofs.hankel_determinant_degree_bound
+public import Proofs.derivation_lift_valuation_bound
+
+@[expose] public section
+
+namespace valuation_height_bounds_4.heights_valuations_kahler
+
+theorem lift_implies_property_d_heights_valuations_kahler_3 : lift_implies_property_d_heights_valuations_kahler_2 :=
+  main_theorem_conjunction_instance power_series_ring_hom_existence_result power_series_hom_extension_instance
+    approximate_root_common_annihilator_exists unique_power_series_hom_extension_instance triple_iteration_degree_bound_heights_valuations_kahler_2
+    derivation_vanishing_result
+
+end valuation_height_bounds_4.heights_valuations_kahler

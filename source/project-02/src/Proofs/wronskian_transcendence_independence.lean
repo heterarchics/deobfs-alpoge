@@ -1,0 +1,269 @@
+module
+public import Proofs.dual_derivations_transcendence_2
+
+@[expose] public section
+
+namespace bounded_height_framework.V.derivation_logarithmic_matrix
+
+namespace strict_cardinality_reduction
+
+section Field
+
+variable {A : Type} [Field A] [CharZero A]
+
+theorem alg_indep_bot_iff {β : Type} (y : β → A) :
+    AlgebraicIndependent (⊥ : IntermediateField ℚ A) y ↔ AlgebraicIndependent ℚ y :=
+  ⟨fun h => h.restrictScalars (K := (⊥ : IntermediateField ℚ A)) (algebraMap ℚ _).injective,
+    fun h => h.extendScalars _⟩
+
+theorem transcendence_basis_bot_iff {β : Type} (y : β → A) :
+    IsTranscendenceBasis (⊥ : IntermediateField ℚ A) y ↔ IsTranscendenceBasis ℚ y := by
+  unfold IsTranscendenceBasis
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨(alg_indep_bot_iff y).1 h1, fun s hs hsub =>
+      h2 s ((alg_indep_bot_iff (fun x : s => (x : A))).2 hs) hsub⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨(alg_indep_bot_iff y).2 h1, fun s hs hsub =>
+      h2 s ((alg_indep_bot_iff (fun x : s => (x : A))).1 hs) hsub⟩
+
+def ring_hom_from_pq (x : A) : Derivation ℚ A A →ₗ[A] A where
+  toFun D := D x
+  map_add' _ _ := Derivation.add_apply x
+  map_smul' _ _ := rfl
+
+theorem derivation_sum_linearity {β : Type} (S : Finset β) (g : β → A) (D : β → Derivation ℚ A A) (x : A) :
+    (∑ i ∈ S, g i • D i) x = ∑ i ∈ S, g i * D i x := by
+  change ring_hom_from_pq x _ = _
+  rw [map_sum]
+  simp [ring_hom_from_pq]
+
+end Field
+
+theorem derivation_extension_formula_wronskian_transcendence_independence (ext : derivation_uniqueness_from_basis_derivation_logarithmic_matrix_3) {K₀ K : Type} [Field K₀] [CharZero K₀] [Field K] [CharZero K]
+    (ι : K₀ →+* K) {β : Type} [Fintype β] [DecidableEq β] (t : β → K₀)
+    (ht : IsTranscendenceBasis (⊥ : IntermediateField ℚ K₀) t) (d : β → Derivation ℚ K₀ K₀)
+    (hd : lattice_pairing_integer_def ⊥ d t) (E : Derivation ℚ K K) (x : K₀) :
+    E (ι x) = ∑ l, E (ι (t l)) * ι (d l x) := by
+  letI : Algebra K₀ K := ι.toAlgebra
+  let f : K₀ →ₗ[ℚ] K := E.toLinearMap.comp ι.toRatAlgHom.toLinearMap -
+    ∑ l, E (ι (t l)) • ι.toRatAlgHom.toLinearMap.comp (d l).toLinearMap
+  have hf : ∀ y, f y = E (ι y) - ∑ l, E (ι (t l)) * ι (d l y) := fun y => by simp [f]
+  let F : Derivation ℚ K₀ K := Derivation.mk' f fun a b => by
+    rw [Algebra.smul_def, Algebra.smul_def, RingHom.algebraMap_toAlgebra, hf, hf, hf, map_mul, Derivation.leibniz]
+    have hs : ∑ l, E (ι (t l)) * ι (d l (a * b)) =
+        ι a * ∑ l, E (ι (t l)) * ι (d l b) + ι b * ∑ l, E (ι (t l)) * ι (d l a) := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul]
+      ring
+    rw [hs, smul_eq_mul, smul_eq_mul]
+    ring
+  have hF0 : ∀ y, F y = f y := fun y => rfl
+  have hF : F = 0 := ext K₀ ⊥ K β t ht F (fun y hy => ?_) (fun i => ?_)
+  · have h0 := congrArg (fun G : Derivation ℚ K₀ K => G x) hF
+    simp only [hF0, hf, Derivation.zero_apply, sub_eq_zero] at h0
+    exact h0
+  · obtain ⟨q, rfl⟩ := IntermediateField.mem_bot.1 hy
+    exact F.map_algebraMap q
+  · rw [hF0, hf]
+    simp [hd.2, apply_ite, Finset.sum_ite_eq']
+
+theorem independent_complement_reindexing {K V : Type} [Field K] [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] {s : ℕ} {α : Type} (W : Fin s ⊕ α → V) (hW : LinearIndependent K (W ∘ Sum.inl))
+    (h_deformation : Submodule.span K (Set.range W) = ⊤) :
+    ∃ (c : ℕ) (σ : Fin c → α), c + s = Module.finrank K V ∧
+      LinearIndependent K (Sum.elim (W ∘ Sum.inr ∘ σ) (W ∘ Sum.inl)) := by
+  classical
+  have h0 : LinearIndepOn K W (Set.range Sum.inl) := by
+    have h := hW.comp (Equiv.ofInjective (Sum.inl : Fin s → Fin s ⊕ α) Sum.inl_injective).symm
+      (Equiv.injective _)
+    show LinearIndependent K (fun x : Set.range (Sum.inl : Fin s → Fin s ⊕ α) => W x)
+    convert h using 1
+    funext x
+    simp only [Function.comp_apply, Equiv.apply_ofInjective_symm]
+  obtain ⟨b, -, quadratic_form_bound_by_rank, lin_indep_ext, hb⟩ := exists_linearIndepOn_extension h0 (Set.subset_univ _)
+  have hb' : LinearIndependent K (fun x : b => W x) := hb
+  let subtype_set := {a : α // Sum.inr a ∈ b}
+  haveI : Finite b := hb'.finite
+  haveI : Finite subtype_set := Finite.of_injective (fun a : subtype_set => (⟨Sum.inr a.1, a.2⟩ : b))
+    (fun x y h => Subtype.ext (Sum.inr_injective (congrArg Subtype.val h)))
+  letI : Fintype subtype_set := Fintype.ofFinite subtype_set
+  let h_prime_order : Fin (Fintype.card subtype_set) ≃ subtype_set := (Fintype.equivFin subtype_set).symm
+  let g : Fin (Fintype.card subtype_set) ⊕ Fin s → b :=
+    Sum.elim (fun i => ⟨Sum.inr (h_prime_order i).1, (h_prime_order i).2⟩) (fun j => ⟨Sum.inl j, quadratic_form_bound_by_rank ⟨j, rfl⟩⟩)
+  have hg : Function.Injective g := by
+    rintro (i | i) (j | j) h
+    · exact congrArg Sum.inl (h_prime_order.injective (Subtype.ext (Sum.inr_injective (congrArg Subtype.val h))))
+    · exact absurd (congrArg Subtype.val h) Sum.inr_ne_inl
+    · exact absurd (congrArg Subtype.val h) Sum.inl_ne_inr
+    · exact congrArg Sum.inr (Sum.inl_injective (congrArg Subtype.val h))
+  have weighted_monomial_function : Sum.elim (W ∘ Sum.inr ∘ fun i => (h_prime_order i).1) (W ∘ Sum.inl) = (fun x : b => W x) ∘ g := by
+    funext k
+    cases k <;> rfl
+  have hind : LinearIndependent K (Sum.elim (W ∘ Sum.inr ∘ fun i => (h_prime_order i).1) (W ∘ Sum.inl)) := by
+    rw [weighted_monomial_function]
+    exact hb'.comp g hg
+  refine ⟨Fintype.card subtype_set, fun i => (h_prime_order i).1, le_antisymm ?_ ?_, hind⟩
+  · simpa using hind.fintype_card_le_finrank
+  · have htop : Submodule.span K (Set.range (Sum.elim (W ∘ Sum.inr ∘ fun i => (h_prime_order i).1) (W ∘ Sum.inl))) = ⊤ := by
+      rw [eq_top_iff, ← h_deformation, Submodule.span_le]
+      rintro _ ⟨x, rfl⟩
+      refine Submodule.span_mono ?_ (lin_indep_ext ⟨x, Set.mem_univ _, rfl⟩)
+      rintro _ ⟨y, hy, rfl⟩
+      rcases y with j | a
+      · exact ⟨Sum.inr j, rfl⟩
+      · refine ⟨Sum.inl (h_prime_order.symm ⟨a, hy⟩), ?_⟩
+        simp
+    have h := finrank_range_le_card (R := K)
+      (b := Sum.elim (W ∘ Sum.inr ∘ fun i => (h_prime_order i).1) (W ∘ Sum.inl))
+    rw [Set.finrank, htop, finrank_top] at h
+    simpa using h
+
+theorem wronskian_transformation_law {K₀ K : Type} [Field K₀] [CharZero K₀] [Field K] [CharZero K] (ι : K₀ →+* K)
+    {n : ℕ} {idx_type : Type} [Fintype idx_type] [DecidableEq idx_type] (e : idx_type ≃ Fin n)
+    (shift_deriv : Fin n → Derivation ℚ K₀ K₀) (E : idx_type → Derivation ℚ K K) (M : idx_type → Fin n → K)
+    (hM : ∀ k x, E k (ι x) = ∑ j, M k j * ι (shift_deriv j x)) (u : Fin n → K₀) :
+    determinant_ratio E (ι ∘ u ∘ e) = (Matrix.of fun i k => M k (e i)).det * ι (determinant_ratio shift_deriv u) := by
+  have h_matrix_def_2 : (Matrix.of fun i k => E k ((ι ∘ u ∘ e) i) / (ι ∘ u ∘ e) i) =
+      ((Matrix.of fun i j => shift_deriv j (u i) / u i).map ι).submatrix e e * Matrix.of fun i k => M k (e i) := by
+    ext i k
+    simp only [Matrix.of_apply, Matrix.mul_apply, Matrix.submatrix_apply, Matrix.map_apply, Function.comp_apply,
+      hM, map_div₀]
+    rw [Finset.sum_div]
+    exact (Fintype.sum_equiv e _ _ fun x => by ring).symm
+  unfold determinant_ratio
+  rw [h_matrix_def_2, Matrix.det_mul, Matrix.det_submatrix_equiv_self, RingHom.map_det, RingHom.mapMatrix_apply, mul_comm]
+
+theorem wronskian_nonsingular_iff_independent {K₀ K : Type} [Field K₀] [CharZero K₀] [Field K] [CharZero K]
+    (ι : K₀ →+* K) {n : ℕ} {idx_type β : Type} [Fintype idx_type] [DecidableEq idx_type] [Fintype β] (e : idx_type ≃ Fin n)
+    (shift_deriv : Fin n → Derivation ℚ K₀ K₀) (E : idx_type → Derivation ℚ K K) (M : idx_type → Fin n → K)
+    (hM : ∀ k x, E k (ι x) = ∑ j, M k j * ι (shift_deriv j x)) (t : β → K₀)
+    (hV : LinearIndependent K fun k l => E k (ι (t l))) :
+    (Matrix.of fun i k => M k (e i)).det ≠ 0 := by
+  have hcol : LinearIndependent K (Matrix.of fun i k => M k (e i)).col := by
+    refine LinearIndependent.of_comp (Matrix.of fun l i => ι (shift_deriv (e i) (t l))).mulVecLin ?_
+    convert hV using 1
+    funext k l
+    simp only [Function.comp_apply, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Matrix.col_apply,
+      Matrix.of_apply, hM]
+    exact Fintype.sum_equiv e _ _ fun i => mul_comm _ _
+  exact ((Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_cols_iff_isUnit.1 hcol)).ne_zero
+
+end strict_cardinality_reduction
+
+open strict_cardinality_reduction in
+theorem contraction_condition_placeholder : contraction_condition_derivation_logarithmic_matrix := by
+  intro dual ext K _ _ κ K₀ _ _ _ hκ ι n s shift_deriv T D hT hD
+  obtain ⟨t0, height_of_finite_family_nonneg⟩ := exists_isTranscendenceBasis (⊥ : IntermediateField ℚ K₀) K₀
+  classical
+  obtain ⟨d, hd⟩ := dual K₀ ⊥ t0 Subtype.val height_of_finite_family_nonneg
+  have h_gen_diff_nonzero : LinearIndependent K₀ d := by
+    refine linearIndependent_iff'.2 fun S g hg i hi => ?_
+    have h := congrArg (fun norm_quotient_bound : Derivation ℚ K₀ K₀ => norm_quotient_bound (i : K₀)) hg
+    simpa [derivation_sum_linearity, hd.2, hi] using h
+  haveI : Module.Finite K₀ (Derivation ℚ K₀ K₀) := Module.Finite.of_basis shift_deriv
+  haveI : Finite t0 := h_gen_diff_nonzero.finite
+  letI : Fintype t0 := Fintype.ofFinite t0
+  have hcard : Fintype.card t0 = n := by
+    refine le_antisymm ?_ ?_
+    · simpa [Module.finrank_eq_card_basis shift_deriv] using h_gen_diff_nonzero.fintype_card_le_finrank
+    · have homogeneous_submodule_as_span : Submodule.span K₀ (Set.range d) = ⊤ := by
+        refine Submodule.eq_top_iff'.2 fun norm_quotient_bound => ?_
+        have hD0 : norm_quotient_bound = ∑ l : t0, norm_quotient_bound (l : K₀) • d l := Derivation.ext fun x => by
+          rw [derivation_sum_linearity]
+          simpa using derivation_extension_formula_wronskian_transcendence_independence ext (RingHom.id K₀) Subtype.val height_of_finite_family_nonneg d hd norm_quotient_bound x
+        rw [hD0]
+        exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨l, rfl⟩)
+      have h := finrank_range_le_card (R := K₀) (b := d)
+      rwa [Set.finrank, homogeneous_submodule_as_span, finrank_top, Module.finrank_eq_card_basis shift_deriv, Fintype.card_fin] at h
+  haveI : Algebra.EssFiniteType ℚ κ := IntermediateField.essFiniteType_iff.2 hκ
+  obtain ⟨sτ, slice_membership⟩ := IntermediateField.exists_finset_maximalFor_isTranscendenceBasis_separableClosure ℚ κ
+  have hτ : IsTranscendenceBasis ℚ (Subtype.val : ↥(sτ : Set κ) → κ) := by
+    have h := slice_membership.1
+    beta_reduce at h
+    exact h
+  have hτ' := (transcendence_basis_bot_iff _).2 hτ
+  obtain ⟨h_decidable_eq_4, moller_char_formula⟩ := dual κ ⊥ (sτ : Set κ) Subtype.val hτ'
+  let B : Fin s ⊕ (sτ : Set κ) → K := Sum.elim (ι ∘ T) (algebraMap κ K ∘ Subtype.val)
+  have hB : IsTranscendenceBasis (⊥ : IntermediateField ℚ K) B :=
+    (transcendence_basis_bot_iff _).2 (hτ.sumElim_comp hT)
+  obtain ⟨D2, local_cont_diff_congruence_2⟩ := dual K ⊥ (Fin s ⊕ (sτ : Set κ)) B hB
+  have h_d_in_adjoin : ∀ j i, D j (ι (T i)) = if j = i then 1 else 0 := hD.2
+  have term_loopko : ∀ j, ∀ x ∈ κ, D j x = 0 := hD.1
+  have h_d2_inl : ∀ j, D2 (Sum.inl j) = D j := fun j => Derivation.ext fun x => by
+    have h := derivation_extension_formula_wronskian_transcendence_independence ext (RingHom.id K) B hB D2 local_cont_diff_congruence_2 (D j) x
+    rw [Fintype.sum_sum_type] at h
+    simpa [B, h_d_in_adjoin, term_loopko] using h.symm
+  have hpres : ∀ b, derivation_stable_on_subfield κ (D2 (Sum.inr b)) := fun b x hx => by
+    have h := derivation_extension_formula_wronskian_transcendence_independence ext (algebraMap κ K) Subtype.val hτ' h_decidable_eq_4 moller_char_formula (D2 (Sum.inr b)) ⟨x, hx⟩
+    have hb : ∀ b' : (sτ : Set κ), D2 (Sum.inr b) (algebraMap κ K (b' : κ)) = if b = b' then 1 else 0 :=
+      fun b' => by simpa [B] using local_cont_diff_congruence_2.2 (Sum.inr b) (Sum.inr b')
+    simp only [hb, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h
+    have hx' : algebraMap κ K ⟨x, hx⟩ = x := rfl
+    rw [hx'] at h
+    rw [h]
+    exact (h_decidable_eq_4 b ⟨x, hx⟩).2
+  have hti : AlgebraicIndependent ℚ (fun l : t0 => ι l) :=
+    ((transcendence_basis_bot_iff _).1 height_of_finite_family_nonneg).1.map' (f := ι.toRatAlgHom) ι.injective
+  obtain ⟨B', b'_exists, hB'⟩ :=
+    exists_isTranscendenceBasis_superset (R := ℚ) (s := Set.range fun l : t0 => ι l) hti.to_subtype_range
+  obtain ⟨valuation_data_structure_valuation_geometric_conditions, disc_formula⟩ := dual K ⊥ B' Subtype.val ((transcendence_basis_bot_iff _).2 hB')
+  let submodule_reindex_membership : t0 → Derivation ℚ K K := fun l => valuation_data_structure_valuation_geometric_conditions ⟨ι l, b'_exists ⟨l, rfl⟩⟩
+  have h_applied_3 : ∀ l m : t0, submodule_reindex_membership l (ι m) = if l = m then 1 else 0 := fun l m => by
+    have h := disc_formula.2 ⟨ι l, b'_exists ⟨l, rfl⟩⟩ ⟨ι m, b'_exists ⟨m, rfl⟩⟩
+    by_cases hlm : l = m
+    · subst hlm
+      simp only [if_pos rfl]
+      simpa using h
+    · rw [if_neg hlm]
+      rw [if_neg fun h' => hlm (Subtype.ext (ι.injective (congrArg Subtype.val h')))] at h
+      exact h
+  let V : Derivation ℚ K K → t0 → K := fun E l => E (ι l)
+  let W : Fin s ⊕ (sτ : Set κ) → t0 → K := fun g => V (D2 g)
+  have exp_nilpotent_intertiner : ∀ E : Derivation ℚ K K, V E = ∑ g, E (B g) • W g := fun E => funext fun m => by
+    have h := derivation_extension_formula_wronskian_transcendence_independence ext (RingHom.id K) B hB D2 local_cont_diff_congruence_2 E (ι m)
+    simpa [V, W, Finset.sum_apply] using h
+  have h_deformation : Submodule.span K (Set.range W) = ⊤ := by
+    refine Submodule.eq_top_iff'.2 fun v => ?_
+    have frame_derivative_formula : v = ∑ l, v l • V (submodule_reindex_membership l) := by
+      funext m
+      simp [V, h_applied_3, Finset.sum_apply]
+    rw [frame_derivative_formula]
+    refine Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ ?_
+    rw [exp_nilpotent_intertiner]
+    exact Submodule.sum_mem _ fun g _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨g, rfl⟩)
+  have hWl : LinearIndependent K (W ∘ Sum.inl) := by
+    refine linearIndependent_iff'.2 fun S a ha i hi => ?_
+    have h1 : ∀ l : t0, ∑ j ∈ S, a j * D j (ι l) = 0 := fun l => by
+      have := congrFun ha l
+      simpa [W, V, h_d2_inl, Finset.sum_apply] using this
+    have h2 : ∑ j ∈ S, a j * D j (ι (T i)) = 0 := by
+      have hc : ∀ j, D j (ι (T i)) = ∑ l : t0, D j (ι l) * ι (d l (T i)) := fun j =>
+        derivation_extension_formula_wronskian_transcendence_independence ext ι Subtype.val height_of_finite_family_nonneg d hd (D j) (T i)
+      simp_rw [hc, Finset.mul_sum, ← mul_assoc]
+      rw [Finset.sum_comm]
+      simp [← Finset.sum_mul, h1]
+    simpa [h_d_in_adjoin, hi] using h2
+  obtain ⟨c, σ, hcs, hli⟩ := independent_complement_reindexing W hWl h_deformation
+  rw [Module.finrank_fintype_fun_eq_card, hcard] at hcs
+  let δ : Fin c → Derivation ℚ K K := fun a => D2 (Sum.inr (σ a))
+  let e : Fin c ⊕ Fin s ≃ Fin n := finSumFinEquiv.trans (finCongr hcs)
+  let M : Fin c ⊕ Fin s → Fin n → K := fun k j => ∑ l : t0, Sum.elim δ D k (ι l) * ι (shift_deriv.repr (d l) j)
+  have hdx : ∀ l x, d l x = ∑ j, shift_deriv.repr (d l) j * shift_deriv j x := fun l x => by
+    conv_lhs => rw [← shift_deriv.sum_repr (d l)]
+    exact derivation_sum_linearity _ _ _ x
+  have hM : ∀ k x, Sum.elim δ D k (ι x) = ∑ j, M k j * ι (shift_deriv j x) := fun k x => by
+    rw [derivation_extension_formula_wronskian_transcendence_independence ext ι Subtype.val height_of_finite_family_nonneg d hd (Sum.elim δ D k) x]
+    simp only [M, hdx, map_sum, map_mul, Finset.mul_sum, Finset.sum_mul, mul_assoc]
+    exact Finset.sum_comm
+  have hV : LinearIndependent K fun k (l : t0) => Sum.elim δ D k (ι l) := by
+    convert hli using 1
+    funext k
+    rcases k with a | j
+    · rfl
+    · simp [W, V, h_d2_inl]
+  exact ⟨c, e, δ, _, wronskian_nonsingular_iff_independent ι e shift_deriv _ M hM Subtype.val hV, fun a => hpres _,
+    fun u => wronskian_transformation_law ι e shift_deriv _ M hM u⟩
+
+end bounded_height_framework.V.derivation_logarithmic_matrix

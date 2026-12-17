@@ -1,0 +1,28 @@
+import Proofs.valuation_sumset_bound
+import Proofs.entropy_collision_bounds
+import Proofs.entropy_density_height_bound_2
+import Proofs.eta_bound_cardinality
+import Proofs.entropy_mutual_information
+import Proofs.spectrum_shift_counting_bound
+import Proofs.entropy_density_shifted_bounds
+import Proofs.height_entropy_density_bounds
+import Proofs.schmidt_subspace_theorem
+import Proofs.monomial_span_norm_bound
+import Proofs.ring_hom_entropy_bounds
+import Proofs.entropy_density_height_bound
+import Proofs.iterated_sumset_bounds
+import Proofs.tower_function_bounds_2
+
+namespace valuation_height_bounds_3.entropy_axioms_and_sumset_bounds.growth_bound_monotonicity
+
+theorem growth_bound_result : galois_divisor_group fun g => diophantine_approximation_height_bounds.sub_fin_succ 5 (10 ^ 8 * (g + 1) ^ 3) := main_theorem_44 discriminant_log_bound_entropy_density_shifted_bounds_2 _ weighted_valuation_sumset_bound_instance
+
+theorem conjunction_x : specific_sum_product_conjecture ∧ specific_moment_bound_conjecture :=
+  main_composite_bound (is_entropy_density_shifted_bounds uniform_approximation_main_result secondary_height_lower_bound_holds scale_constraints_instance height_spectrum_decomposition_main height_spectrum_lower_bound_holds) entropy_method_main_result
+    tower_growth_condition_holds (height_and_filter_implies_nonexistence_entropy_density_shifted_bounds_2 height_bound_on_finite_set_theorem schmidt_subspace_theorem_main _ growth_bound_result)
+
+theorem specific_sum_product_conjecture_instance : specific_sum_product_conjecture := conjunction_x.1
+
+theorem specific_moment_bound_conjecture_instance : specific_moment_bound_conjecture := conjunction_x.2
+
+end valuation_height_bounds_3.entropy_axioms_and_sumset_bounds.growth_bound_monotonicity

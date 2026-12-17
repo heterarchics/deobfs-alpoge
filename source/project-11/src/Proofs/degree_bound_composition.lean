@@ -1,0 +1,9 @@
+import Proofs.place_height_structures
+
+noncomputable section
+namespace multivariate_polynomial_homogeneous.polynomial_system_degree_bounds.witt_vector_filtration_2
+open bounded_height_framework bounded_height_framework.diophantine_approximation_bounds_2 bounded_height_framework.diophantine_approximation_bounds_2.height_and_lattice_definitions
+
+def five_argument_degree_bound : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := combined_exponent_bound_witt_vector_filtration_2 bound_expression_witt_vector_filtration_2 degree_bound_formula_witt_vector_filtration_2 factorial_bound_N_q_d_t_u
+
+end multivariate_polynomial_homogeneous.polynomial_system_degree_bounds.witt_vector_filtration_2

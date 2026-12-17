@@ -1,0 +1,98 @@
+module
+public import Proofs.valuation_rename_mul_bound
+
+@[expose] public section
+
+noncomputable section
+namespace valuation_height_bounds_4.derivation_height_main.polynomial_encoding_degree
+open MvPolynomial bounded_height_framework.V.algebraic_independence_bounding
+
+theorem algebraic_element_is_ramified {G : ℕ → ℕ} (h_valuation_norm : size_bound_class.polynomial_restriction_existence G) (E : alg_indep_data_algebraic_independence_bounding) {m : ℕ} {R : Polynomial E.K} {x : E.K}
+    (hR : R ≠ 0) (total_coeff_degree : R.natDegree ≤ m) (h_deg : ∀ i, bounded_dependence_with_constant m E.y (R.coeff i)) (hx : R.eval x = 0) :
+    bounded_dependence_with_constant (G (2 * m + 2)) E.y x := by
+  classical
+  let y' : Option E.τ → (RatFunc E.K) := fun o => o.elim RatFunc.X fun j => algebraMap E.K (RatFunc E.K) (E.y j)
+  have hind : AlgebraicIndependent ℚ y' := by
+    have h0 : AlgebraicIndependent E.K fun _ : PUnit.{1} => (RatFunc.X : (RatFunc E.K)) :=
+      algebraicIndependent_unique_type_iff.2 (RatFunc.transcendental_X (K := E.K))
+    have h1 := AlgebraicIndependent.sumElim_comp (A := (RatFunc E.K)) E.indep h0
+    refine (algebraicIndependent_equiv' ((Equiv.optionEquivSumPUnit E.τ).trans (Equiv.sumComm _ _)) ?_).2 h1
+    funext o
+    cases o <;> rfl
+  let E' : alg_indep_data_algebraic_independence_bounding := { K := (RatFunc E.K), τ := Option E.τ, y := y', indep := hind }
+  let product_over_complement_vars : Option E.τ ⊕ Fin (m + 1) → Polynomial E.K :=
+    Sum.elim (fun o => o.elim Polynomial.X fun j => Polynomial.C (E.y j)) fun i => Polynomial.C (R.coeff i)
+  let w : Option E.τ ⊕ Fin (m + 1) → E'.K := Sum.elim y' fun i => algebraMap E.K (RatFunc E.K) (R.coeff i)
+  let w' : Option E.τ ⊕ Fin (m + 1) → E.K := Sum.elim (fun o => o.elim x E.y) fun i => R.coeff i
+  let h : MvPolynomial (Option E.τ ⊕ Fin (m + 1)) ℤ :=
+    ∑ i : Fin (m + 1), X (Sum.inr i) * X (Sum.inl none) ^ (i : ℕ)
+  have hw : w = algebraMap (Polynomial E.K) (RatFunc E.K) ∘ product_over_complement_vars := by
+    funext l
+    rcases l with (_ | j) | i
+    · simp [w, product_over_complement_vars, y', RatFunc.algebraMap_X]
+    · simp [w, product_over_complement_vars, y', RatFunc.algebraMap_C, RatFunc.algebraMap_eq_C]
+    · simp [w, product_over_complement_vars, RatFunc.algebraMap_C, RatFunc.algebraMap_eq_C]
+  have hw' : w' = Polynomial.evalRingHom x ∘ product_over_complement_vars := by
+    funext l
+    rcases l with (_ | j) | i <;> simp [w', product_over_complement_vars]
+  have aeval_eq_r_2 : aeval product_over_complement_vars h = R := by
+    simp only [h, product_over_complement_vars, map_sum, map_mul, map_pow, aeval_X, Sum.elim_inl, Sum.elim_inr, Option.elim_none]
+    rw [Fin.sum_univ_eq_sum_range (fun i => Polynomial.C (R.coeff i) * Polynomial.X ^ i) (m + 1)]
+    conv_rhs => rw [R.as_sum_range' (m + 1) (by omega)]
+    simp only [Polynomial.C_mul_X_pow_eq_monomial]
+  have key : ∀ f : MvPolynomial (Option E.τ ⊕ Fin (m + 1)) ℤ,
+      @aeval ℤ E'.K _ _ _ (Ring.toIntAlgebra E'.K) w f = algebraMap (Polynomial E.K) (RatFunc E.K) (aeval product_over_complement_vars f) := by
+    intro f
+    induction f using MvPolynomial.induction_on with
+    | C a => rw [step_base_auxiliary_bound.aeval_C_eq (inst := Ring.toIntAlgebra E'.K)]; simp
+    | add p q hp hq => rw [map_add, map_add, map_add, hp, hq]
+    | mul_X p l hp =>
+      rw [map_mul, map_mul, map_mul, hp, step_base_auxiliary_bound.aeval_X_eq_finite_set_domain_bound_valuation (inst := Ring.toIntAlgebra E'.K), aeval_X,
+        congrFun hw l]
+      rfl
+  have kernel_nonzero : @aeval ℤ E'.K _ _ _ (Ring.toIntAlgebra E'.K) w h ≠ 0 := by
+    rw [key, aeval_eq_r_2]
+    exact (map_ne_zero_iff _ (RatFunc.algebraMap_injective (K := E.K))).2 hR
+  have key₂ : ∀ (v : Option E.τ → E.K) (P : MvPolynomial (Option E.τ) ℤ),
+      @aeval ℤ E'.K (Option E.τ) _ _ (Ring.toIntAlgebra E'.K) (fun o => algebraMap E.K (RatFunc E.K) (v o)) P =
+        algebraMap E.K (RatFunc E.K) (aeval v P) := by
+    intro v P
+    induction P using MvPolynomial.induction_on with
+    | C a => rw [step_base_auxiliary_bound.aeval_C_eq (inst := Ring.toIntAlgebra E'.K)]; simp
+    | add p q hp hq => rw [map_add, map_add, map_add, hp, hq]
+    | mul_X p l hp =>
+      rw [map_mul, map_mul, map_mul, hp, step_base_auxiliary_bound.aeval_X_eq_finite_set_domain_bound_valuation (inst := Ring.toIntAlgebra E'.K), aeval_X]
+  have hsize : ∀ l, bounded_dependence_with_constant (2 * m + 2) E'.y (w l) := by
+    rintro (o | i)
+    · refine ⟨X none - X (some o), fun h0 => ?_, step_base_weak_bound.poly_degree_monotone_algebraic_independence_bounding (by omega) (step_base_auxiliary_bound.valuation_diff_of_variables _ _), ?_⟩
+      · exact absurd (X_injective (sub_eq_zero.1 h0)) (by simp)
+      · simp [w, E']
+    · obtain ⟨H, h_alg_indep_apply, h_second_component_16, h_remaining_13⟩ := h_deg (i : ℕ)
+      refine ⟨rename (Option.map some) H, fun h0 => h_alg_indep_apply (rename_injective _ (Option.map_injective (Option.some_injective _))
+        (h0.trans (map_zero _).symm)), step_base_weak_bound.poly_degree_monotone_algebraic_independence_bounding (by omega) (step_base_auxiliary_bound.rename_preserved h_second_component_16 _), ?_⟩
+      rw [aeval_rename]
+      have e : ((fun o : Option (Option E.τ) => o.elim (w (Sum.inr i)) E'.y) ∘ Option.map some) =
+          fun o : Option E.τ => (algebraMap E.K (RatFunc E.K) (o.elim (R.coeff i) E.y) : E'.K) := by
+        funext o
+        cases o <;> rfl
+      rw [e]
+      exact (key₂ (fun o => o.elim (R.coeff i) E.y) H).trans (by rw [h_remaining_13, map_zero])
+  have hh : bounded_height_number_field_structure (2 * m + 2) h := by
+    have := step_base_auxiliary_bound.gheight_finset_sum (g := m + 1) (Finset.univ : Finset (Fin (m + 1)))
+      (fun i => (X (Sum.inr i) * X (Sum.inl none) ^ (i : ℕ) : MvPolynomial (Option E.τ ⊕ Fin (m + 1)) ℤ))
+      fun i _ => step_base_weak_bound.poly_degree_monotone_algebraic_independence_bounding (by have := i.2; omega)
+        (step_base_auxiliary_bound.g_tightness_mul (step_base_weak_bound.poly_variable_degree_bound _) (step_base_auxiliary_bound.divisibility_pow_le (step_base_weak_bound.poly_variable_degree_bound _) _))
+    rw [Finset.card_univ, Fintype.card_fin] at this
+    exact step_base_weak_bound.poly_degree_monotone_algebraic_independence_bounding (by omega) this
+  obtain ⟨H, h_alg_indep_apply, h_second_component_16, hHs⟩ := h_valuation_norm E' (2 * m + 2) _ w Sum.inl h rfl hsize hh kernel_nonzero
+  have hspec : structure_equivalence_under_substitution w w' := by
+    intro f hf
+    rw [key] at hf
+    have hf' : aeval product_over_complement_vars f = 0 := (map_eq_zero_iff _ (RatFunc.algebraMap_injective (K := E.K))).1 hf
+    rw [hw', step_base_weak_bound.aeval_ring_hom_commute_polynomial_size_bounds, hf', map_zero]
+  have house_zero_eq_zero_house_function_and_theta_polynomials : aeval w' h = 0 := by
+    rw [hw', step_base_weak_bound.aeval_ring_hom_commute_polynomial_size_bounds, aeval_eq_r_2]
+    simpa using hx
+  exact ⟨H, h_alg_indep_apply, h_second_component_16, hHs E.K w' hspec house_zero_eq_zero_house_function_and_theta_polynomials⟩
+
+end valuation_height_bounds_4.derivation_height_main.polynomial_encoding_degree

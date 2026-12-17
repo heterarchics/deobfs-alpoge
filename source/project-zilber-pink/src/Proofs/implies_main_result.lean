@@ -1,0 +1,7 @@
+import Proofs.subresults_conjunction
+import Proofs.lattice_smoothness_bounds
+
+set_option autoImplicit false
+
+theorem approximation_growth_bounds.implies_main_result : approximation_growth_bounds.carlson_prop :=
+  approximation_growth_bounds.main_closure_theorem approximation_growth_bounds.smooth_fiber_analysis.all.1 approximation_growth_bounds.smooth_fiber_analysis.all.2.1 approximation_growth_bounds.smooth_fiber_analysis.all.2.2.1 approximation_growth_bounds.smooth_fiber_analysis.all.2.2.2.1 approximation_growth_bounds.smooth_fiber_analysis.all.2.2.2.2

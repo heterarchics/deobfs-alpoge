@@ -1,0 +1,127 @@
+import Proofs.local_height_descent_bounds
+
+open scoped ENNReal BigOperators
+noncomputable section
+namespace bounded_height_framework_2.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms.bounded_height_number_field_conditions
+open entropy_decomposition_determinant NumberField
+
+private abbrev const_matrix_unit {R : Type} (c : R) : Matrix Unit Unit R := Matrix.of fun _ _ => c
+
+private theorem const_matrix_mul {R : Type} [CommRing R] (a b : R) : const_matrix_unit (a * b) = const_matrix_unit a * const_matrix_unit b := by
+  ext i j
+  simp [Matrix.mul_apply]
+
+private theorem const_matrix_add {R : Type} [CommRing R] (a b : R) : const_matrix_unit (a + b) = const_matrix_unit a + const_matrix_unit b := by
+  ext i j
+  simp
+
+private theorem op_monotone_x (A : masking_structure) (ℓ : Nat.Primes) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι A.computable_with_exp_bound)
+    {S S' : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub ι} (h : S ≤ S') : A.B.op ℓ t S ≤ A.B.op ℓ t S' := by
+  rw [← sup_eq_right.2 h, A.B.op_sup]
+  exact le_sup_left
+
+private theorem op_le_identity (A : masking_structure) (ℓ : Nat.Primes) (c : A.computable_with_exp_bound) (U : A.M.Sub Unit) :
+    A.B.op ℓ (const_matrix_unit c) (A.B.d_minus ℓ U) ≤ A.B.d_minus ℓ U := by
+  refine (A.B.tate_data ℓ _ U).trans ((A.B.d_minus ℓ).mono ?_)
+  have e : quotient_alg_hom_cyclotomic_quotient_ring_construction (const_matrix_unit c) = ((c : A.F)) • (1 : Matrix Unit Unit A.F) := by
+    ext i j
+    simp
+  rw [e]
+  exact (matroid_structure_entropy_decomposition_determinant_2.Sub.integral_smul_weight_bound _ _ U).trans (matroid_structure_entropy_decomposition_determinant_2.Sub.sub_map_one U).le
+
+private theorem distinguished_submodule_eq_top (A : masking_structure) (ℓ : Nat.Primes) : A.B.d_minus ℓ (⊤ : A.M.Sub Unit) = (A.prime_subgroup ℓ).T.o := by
+  rw [A.B.uniform_avg_eq_2]
+  exact (A.prime_subgroup ℓ).colon_top_eq_top
+
+private theorem indicator_le_top (A : masking_structure) (ℓ : Nat.Primes) (U : A.M.Sub Unit) : A.B.d_minus ℓ U ≤ (A.prime_subgroup ℓ).T.o := by
+  rw [← distinguished_submodule_eq_top A ℓ]
+  exact (A.B.d_minus ℓ).mono le_top
+
+private theorem op_const_le_top (A : masking_structure) (ℓ : Nat.Primes) (c : A.computable_with_exp_bound) :
+    A.B.op ℓ (const_matrix_unit c) (A.prime_subgroup ℓ).T.o ≤ (A.prime_subgroup ℓ).T.o := by
+  rw [← distinguished_submodule_eq_top A ℓ]
+  exact op_le_identity A ℓ c ⊤
+
+private theorem op_coprime_fixes_distinguished (A : masking_structure) (ℓ : Nat.Primes) (m : ℕ) (hm : ¬ (ℓ : ℕ) ∣ m) (U : A.M.Sub Unit) :
+    A.B.op ℓ (const_matrix_unit (m : A.computable_with_exp_bound)) (A.B.d_minus ℓ U) = A.B.d_minus ℓ U := by
+  have e : const_matrix_unit (m : A.computable_with_exp_bound) = matrix_map_int_to_ring A.computable_with_exp_bound ((m : ℤ) • (1 : Matrix Unit Unit ℤ)) := by
+    ext ⟨⟩ ⟨⟩
+    simp [Matrix.natCast_apply]
+  have hC : A.B.d_minus ℓ U ∈ (A.prime_subgroup ℓ).T.C Unit := (A.B.approx_dual_basis ℓ U).1.1
+  have hm0 : (m : ℤ) ≠ 0 := by
+    rintro h
+    exact hm (by rw [Int.natCast_eq_zero.1 h]; exact dvd_zero _)
+  have ratio_le_sum_cross : padicValInt ℓ (m : ℤ) = 0 := by
+    refine padicValInt.eq_zero_of_not_dvd ?_
+    exact_mod_cast hm
+  rw [e, A.B.op_matrix_map_eq, A.B.cross_rel ℓ _ hC _ hm0, ratio_le_sum_cross, Nat.cast_zero]
+  exact ring_like_structure_on_relation.shift_zero_eq_id_shift_lift_convexity hC
+
+private theorem op_const_monotone_sub (A : masking_structure) (ℓ : Nat.Primes) (c : A.computable_with_exp_bound) {S : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub Unit}
+    (h : S ≤ (A.prime_subgroup ℓ).T.o) : A.B.op ℓ (const_matrix_unit c) S ≤ A.B.op ℓ (const_matrix_unit c) (A.prime_subgroup ℓ).T.o :=
+  op_monotone_x A ℓ _ h
+
+private theorem op_meet_join_inequality (A : masking_structure) (ℓ : Nat.Primes) (α β : A.computable_with_exp_bound) (hαβ : not_divisible_by_linear_comb ℓ α β)
+    (Y Z : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub Unit) (hY : A.B.op ℓ (const_matrix_unit α) (A.prime_subgroup ℓ).T.o ≤ Y)
+    (morphism_evaluation_at_points : A.B.op ℓ (const_matrix_unit β) (A.prime_subgroup ℓ).T.o ≤ Z) (U : A.M.Sub Unit) :
+    A.B.d_minus ℓ U ≤ (A.B.d_minus ℓ U ⊓ Y) ⊔ (A.B.d_minus ℓ U ⊓ Z) := by
+  obtain ⟨x, y, m, hm, hxy⟩ := hαβ
+  have part : ∀ (c d : A.computable_with_exp_bound) (W : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub Unit), A.B.op ℓ (const_matrix_unit c) (A.prime_subgroup ℓ).T.o ≤ W →
+      A.B.op ℓ (const_matrix_unit (d * c)) (A.B.d_minus ℓ U) ≤ A.B.d_minus ℓ U ⊓ W := by
+    intro c d W hW
+    refine le_inf (op_le_identity A ℓ _ U) ?_
+    rw [mul_comm, const_matrix_mul, A.B.op_mul]
+    exact (op_const_monotone_sub A ℓ c ((op_le_identity A ℓ d U).trans (indicator_le_top A ℓ U))).trans hW
+  calc A.B.d_minus ℓ U = A.B.op ℓ (const_matrix_unit (m : A.computable_with_exp_bound)) (A.B.d_minus ℓ U) := (op_coprime_fixes_distinguished A ℓ m hm U).symm
+    _ = A.B.op ℓ (const_matrix_unit (x * α) + const_matrix_unit (y * β)) (A.B.d_minus ℓ U) := by rw [← const_matrix_add, hxy]
+    _ ≤ _ := (A.B.op_add ℓ _ _ _).trans (sup_le_sup (part α x Y hY) (part β y Z morphism_evaluation_at_points))
+
+private theorem rel_inf_eq (A : masking_structure) (ℓ : Nat.Primes) (α β : A.computable_with_exp_bound) (hαβ : not_divisible_by_linear_comb ℓ α β)
+    (Y Z : (A.prime_subgroup ℓ).T.tomatroid_structure_entropy_decomposition_determinant_2.Sub Unit) (hY : A.B.op ℓ (const_matrix_unit α) (A.prime_subgroup ℓ).T.o ≤ Y)
+    (morphism_evaluation_at_points : A.B.op ℓ (const_matrix_unit β) (A.prime_subgroup ℓ).T.o ≤ Z) (U : A.M.Sub Unit) :
+    (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ U) Y + (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ U) Z =
+      (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ U) (Y ⊓ Z) := by
+  have val_add_lattice := (A.prime_subgroup ℓ).T.rel_modular_law_pair (A := A.B.d_minus ℓ U) (B := A.B.d_minus ℓ U) (a := A.B.d_minus ℓ U ⊓ Y)
+    (b := A.B.d_minus ℓ U ⊓ Z) inf_le_left inf_le_left
+  rw [(A.prime_subgroup ℓ).T.rel_inf_eq_rel, (A.prime_subgroup ℓ).T.rel_inf_eq_rel, sup_idem, inf_idem,
+    (A.prime_subgroup ℓ).T.rel_eq_zero_of_le_modular_lattice_metric (op_meet_join_inequality A ℓ α β hαβ Y Z hY morphism_evaluation_at_points U), zero_add] at val_add_lattice
+  rw [val_add_lattice, ← (A.prime_subgroup ℓ).T.rel_inf_eq_rel (A.B.d_minus ℓ U) (Y ⊓ Z)]
+  congr 1
+  rw [inf_inf_inf_comm, inf_idem]
+
+private theorem coprime_mul_right_main_estimates_and_descent_2 {R : Type} [CommRing R] (ℓ : Nat.Primes) {a b c : R} (hb : not_divisible_by_linear_comb ℓ a b)
+    (hc : not_divisible_by_linear_comb ℓ a c) : not_divisible_by_linear_comb ℓ a (b * c) := by
+  obtain ⟨x, y, m, hm, h⟩ := hb
+  obtain ⟨x', y', m', hm', h'⟩ := hc
+  refine ⟨x * x' * a + x * y' * c + y * b * x', y * y', m * m', fun hd => ?_, ?_⟩
+  · rcases (Nat.Prime.dvd_mul ℓ.2).1 hd with hd | hd
+    exacts [hm hd, hm' hd]
+  · push_cast
+    rw [← h, ← h']
+    ring
+
+private theorem coprime_one_right_x {R : Type} [CommRing R] (ℓ : Nat.Primes) (a : R) : not_divisible_by_linear_comb ℓ a 1 :=
+  ⟨0, 1, 1, ℓ.2.one_lt.ne' ∘ Nat.eq_one_of_dvd_one, by simp⟩
+
+theorem pairwise_relation_sum_bound_instance : pairwise_relation_sum_bound := by
+  intro A ℓ k a Y X U co_intertwining hY
+  classical
+  have main : ∀ s : Finset (Fin k), ∑ v ∈ s, (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ U) (Y v) =
+      (A.prime_subgroup ℓ).T.rel (A.B.d_minus ℓ U) (s.inf Y) ∧ A.B.op ℓ (const_matrix_unit (∏ v ∈ s, a v)) (A.prime_subgroup ℓ).T.o ≤ s.inf Y := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => exact ⟨by simp [(A.prime_subgroup ℓ).T.rel_eq_zero_of_le_modular_lattice_metric le_top], le_top⟩
+    | insert v s ratio_le_sum_cross ih =>
+      have hcop : not_divisible_by_linear_comb ℓ (a v) (∏ w ∈ s, a w) :=
+        Finset.prod_induction _ _ (fun _ _ => coprime_mul_right_main_estimates_and_descent_2 ℓ) (coprime_one_right_x ℓ _)
+          fun w hw => co_intertwining (fun e => ratio_le_sum_cross (e ▸ hw))
+      rw [Finset.sum_insert ratio_le_sum_cross, Finset.inf_insert, Finset.prod_insert ratio_le_sum_cross, ih.1]
+      refine ⟨rel_inf_eq A ℓ _ _ hcop _ _ (hY v).1 ih.2 U, le_inf ?_ ?_⟩
+      · rw [const_matrix_mul, A.B.op_mul]
+        exact (op_monotone_x A ℓ _ (op_const_le_top A ℓ _)).trans (hY v).1
+      · rw [mul_comm, const_matrix_mul, A.B.op_mul]
+        exact (op_monotone_x A ℓ _ (op_const_le_top A ℓ _)).trans ih.2
+  rw [(main Finset.univ).1]
+  exact (A.prime_subgroup ℓ).T.rel_antimono_right _ (Finset.le_inf fun v _ => (hY v).2)
+
+end bounded_height_framework_2.algebraic_number_theory_minkowski.sieve_bilinear_intersection_axioms.bounded_height_number_field_conditions

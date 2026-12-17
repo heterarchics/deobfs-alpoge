@@ -1,0 +1,227 @@
+module
+public import Proofs.weighted_log_bounds
+public import Proofs.depth_integral_bounds
+
+@[expose] public section
+
+noncomputable section
+namespace additive_combinatorics_sieve.CoefficientData
+
+open additive_combinatorics_sieve.iterate_step_gap_bounds MeasureTheory Set
+open scoped ENNReal
+
+theorem quadratic_lower_bound_depth_threshold_counting {m μ u : ℝ} (hm : 0 < m) (hμ : 0 < μ) (B j : ℕ)
+    (hu : u ∈ Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m)) :
+    1 - 2 * u - 4 * ((j : ℝ) * μ) / (m * u) ≤ 1 - 4 * B * μ / m - 4 * j * inverse_two_b_plus_two B := by
+  obtain ⟨hu1, hu2⟩ := hu
+  have hB0 : (0 : ℝ) ≤ B := Nat.cast_nonneg B
+  have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
+  have hu0 : 0 < u := lt_of_le_of_lt (by positivity) hu1
+  rw [div_lt_iff₀ hm] at hu1
+  rw [lt_div_iff₀ hm] at hu2
+  have h1 : 4 * B * μ / m ≤ 2 * u := by
+    rw [div_le_iff₀ hm]; linarith
+  have h2 : 4 * j * inverse_two_b_plus_two B ≤ 4 * ((j : ℝ) * μ) / (m * u) := by
+    unfold inverse_two_b_plus_two
+    rw [mul_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left hu2.le hj0]
+  linarith
+
+theorem quadratic_upper_bound_depth_threshold_counting {m μ u : ℝ} (hm : 0 < m) (hμ : 0 < μ) {B : ℕ} (hB : 2 ≤ B) (j : ℕ)
+    (hu : u ∈ Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m))
+    (ha : 0 < 1 + 8 * inverse_two_b_plus_two B - 4 * B * μ / m - 4 * inverse_two_b_plus_two B * (j + 5)) :
+    1 + 8 * inverse_two_b_plus_two B - 4 * B * μ / m - 4 * inverse_two_b_plus_two B * (j + 5) ≤
+      1 - 2 * u - 4 * ((j : ℝ) * μ) / (m * u) := by
+  obtain ⟨hu1, hu2⟩ := hu
+  have etale_lifting_3 : (2 : ℝ) ≤ B := by exact_mod_cast hB
+  have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg j
+  have hu0 : 0 < u := lt_of_le_of_lt (by positivity) hu1
+  rw [div_lt_iff₀ hm] at hu1
+  rw [lt_div_iff₀ hm] at hu2
+  set S := 4 * B * μ / m with hS
+  have hSB : 4 * μ / m = S / B := by
+    rw [hS]; field_simp
+  have h1 : 2 * u ≤ S + S / B := by
+    rw [← hSB, hS, ← add_div, le_div_iff₀ hm]; linarith
+  have h2 : 4 * ((j : ℝ) * μ) / (m * u) ≤ 2 * j / B := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left hu1.le hj0]
+  have he : inverse_two_b_plus_two B * (2 * B + 2) = 1 := by
+    unfold inverse_two_b_plus_two; field_simp
+  have he0 : 0 < inverse_two_b_plus_two B := by unfold inverse_two_b_plus_two; positivity
+  have hS0 : 0 ≤ S := by rw [hS]; positivity
+  have key : S / B + 2 * j / B ≤ 4 * inverse_two_b_plus_two B * j + 12 * inverse_two_b_plus_two B := by
+    rw [← add_div, div_le_iff₀ (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left etale_lifting_3 he0.le, mul_nonneg hj0 he0.le]
+  linarith
+
+theorem inverse_two_b_plus_two_pos (B : ℕ) : 0 < inverse_two_b_plus_two B := by
+  unfold inverse_two_b_plus_two; positivity
+
+theorem formula_depth_threshold_counting_4 (B : ℕ) : ratio_b_plus_five B = 1 + 8 * inverse_two_b_plus_two B := by
+  unfold ratio_b_plus_five inverse_two_b_plus_two
+  field_simp
+  ring
+
+theorem four_times_b_plus_one_cast (B₁ : ℕ) : (four_times_b_plus_one B₁ : ℝ) = 4 * ((B₁ : ℝ) + 1) := by
+  unfold four_times_b_plus_one; push_cast; ring
+
+private theorem N_is_positive (B₁ : ℕ) : (0 : ℝ) < four_times_b_plus_one B₁ := by
+  rw [four_times_b_plus_one_cast]; positivity
+
+theorem lintegral_upper_bound_depth_threshold_counting {m μ c : ℝ} (hm : 0 < m) (hμ : 0 < μ) {B : ℕ} (hB : 1 ≤ B) (j : ℕ)
+    (hc : ∀ u ∈ Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m),
+      1 - 2 * u - 4 * ((j : ℝ) * μ) / (m * u) ≤ c) :
+    ∫⁻ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), cone_energy_form m (j * μ) u ≤
+      ENNReal.ofReal (Real.log (1 + 1 / B) * (max c 0) ^ 2) := by
+  have hB1 : (1 : ℝ) ≤ B := by exact_mod_cast hB
+  have hpos : 0 < 2 * B * μ / m := by positivity
+  have hint : IntegrableOn (fun u : ℝ => u⁻¹) (Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m)) := by
+    refine (ContinuousOn.integrableOn_Icc ?_).mono_set Ioo_subset_Icc_self
+    exact continuousOn_inv₀.mono fun x hx => (lt_of_lt_of_le hpos hx.1).ne'
+  calc ∫⁻ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), cone_energy_form m (j * μ) u
+      ≤ ∫⁻ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), ENNReal.ofReal ((max c 0) ^ 2 * u⁻¹) := by
+        refine setLIntegral_mono' measurableSet_Ioo fun u hu => ?_
+        have hu0 : 0 < u := lt_trans hpos hu.1
+        unfold cone_energy_form
+        rw [← div_eq_mul_inv]
+        gcongr
+        exact hc u hu
+    _ = ENNReal.ofReal (∫ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), (max c 0) ^ 2 * u⁻¹) := by
+        rw [ofReal_integral_eq_lintegral_ofReal (hint.const_mul _)]
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+        have := lt_trans hpos hu.1
+        positivity
+    _ = ENNReal.ofReal (Real.log (1 + 1 / B) * (max c 0) ^ 2) := by
+        rw [integral_const_mul, integral_inverse_log hm hμ hB, mul_comm]
+
+theorem lintegral_lower_bound_depth_threshold_counting {m μ a : ℝ} (hm : 0 < m) (hμ : 0 < μ) {B : ℕ} (hB : 1 ≤ B) (j : ℕ)
+    (ha0 : 0 ≤ a) (ha : ∀ u ∈ Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m),
+      a ≤ max (1 - 2 * u - 4 * ((j : ℝ) * μ) / (m * u)) 0) :
+    ENNReal.ofReal (Real.log (1 + 1 / B) * a ^ 2) ≤
+      ∫⁻ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), cone_energy_form m (j * μ) u := by
+  have hB1 : (1 : ℝ) ≤ B := by exact_mod_cast hB
+  have hpos : 0 < 2 * B * μ / m := by positivity
+  have hint : IntegrableOn (fun u : ℝ => u⁻¹) (Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m)) := by
+    refine (ContinuousOn.integrableOn_Icc ?_).mono_set Ioo_subset_Icc_self
+    exact continuousOn_inv₀.mono fun x hx => (lt_of_lt_of_le hpos hx.1).ne'
+  calc ENNReal.ofReal (Real.log (1 + 1 / B) * a ^ 2)
+      = ENNReal.ofReal (∫ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), a ^ 2 * u⁻¹) := by
+        rw [integral_const_mul, integral_inverse_log hm hμ hB, mul_comm]
+    _ = ∫⁻ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), ENNReal.ofReal (a ^ 2 * u⁻¹) := by
+        rw [ofReal_integral_eq_lintegral_ofReal (hint.const_mul _)]
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+        have := lt_trans hpos hu.1
+        positivity
+    _ ≤ ∫⁻ u in Ioo (2 * B * μ / m) ((2 * B + 2) * μ / m), cone_energy_form m (j * μ) u := by
+        refine setLIntegral_mono' measurableSet_Ioo fun u hu => ?_
+        have hu0 : 0 < u := lt_trans hpos hu.1
+        unfold cone_energy_form
+        rw [← div_eq_mul_inv]
+        gcongr
+        exact ha u hu
+
+theorem sandwich (B₁ : ℕ) {B : ℕ} (hB : 2 ≤ B) {μ : ℝ} (hμ : 0 < μ) (i : ℕ) :
+    (max (clamped_ratio_minus_correction B₁ B μ - 4 * inverse_two_b_plus_two B * (i + 1 / 2) - inverse_two_b_plus_two B) 0) ^ 2 ≤
+        8 * inverse_two_b_plus_two B * fold_list (clamped_ratio_minus_correction B₁ B μ) (inverse_two_b_plus_two B) (iterative_update_exists_gamma B) i ∧
+      8 * inverse_two_b_plus_two B * fold_list (clamped_ratio_minus_correction B₁ B μ) (inverse_two_b_plus_two B) (iterative_update_exists_gamma B) i ≤
+        (max (clamped_ratio_minus_correction B₁ B μ - 4 * inverse_two_b_plus_two B * i) 0) ^ 2 := by
+  have etale_lifting_3 : (2 : ℝ) ≤ B := by exact_mod_cast hB
+  have hS : 0 ≤ 4 * B * μ / four_times_b_plus_one B₁ := by
+    have := N_is_positive B₁
+    positivity
+  have hle : clamped_ratio_minus_correction B₁ B μ ≤ ratio_b_plus_five B := by
+    unfold clamped_ratio_minus_correction
+    exact max_le (by linarith) (by unfold ratio_b_plus_five; positivity)
+  have hτ : ratio_b_plus_five B ≤ 7 / 3 := by
+    unfold ratio_b_plus_five
+    rw [div_le_iff₀ (by positivity)]
+    linarith
+  refine two_sided_bound_depth_threshold_counting hB rfl (le_max_right _ _) (hle.trans hτ) ?_ le_rfl i
+  rw [div_le_iff₀ (by have := inverse_two_b_plus_two_pos B; positivity)]
+  calc clamped_ratio_minus_correction B₁ B μ ≤ ratio_b_plus_five B := hle
+    _ = ((B : ℝ) + 5) / 2 * (4 * inverse_two_b_plus_two B) := by
+      unfold ratio_b_plus_five inverse_two_b_plus_two
+      field_simp
+      ring
+
+theorem log_one_plus_inv_B_nonneg (B : ℕ) : 0 ≤ Real.log (1 + 1 / (B : ℝ)) := by
+  have h1 : 0 ≤ 1 / (B : ℝ) := by positivity
+  exact Real.log_nonneg (by linarith)
+
+theorem log_weighted_expression_nonnegativity (B₁ B : ℕ) (μ : ℝ) (i : ℕ) :
+    0 ≤ Real.log (1 + 1 / (B : ℝ)) * (8 * inverse_two_b_plus_two B) *
+      fold_list (clamped_ratio_minus_correction B₁ B μ) (inverse_two_b_plus_two B) (iterative_update_exists_gamma B) i := by
+  have := inverse_two_b_plus_two_pos B
+  exact mul_nonneg (mul_nonneg (log_one_plus_inv_B_nonneg B) (by positivity))
+    (nonneg_depth_threshold_counting_3 _ _ _ i)
+
+theorem measure_upper_bound_by_threshold {B₁ : ℕ} {μ : ℝ} (hμ : 0 < μ) {i j : ℕ} (hj : 1 ≤ j)
+    (hij : i ≤ j + 1) :
+    antitone_on_interval (four_times_b_plus_one B₁) (j * μ) μ ≤ ENNReal.ofReal (weighted_log_sum_definition B₁ μ i) := by
+  have hm := N_is_positive B₁
+  rw [interval_decomposition (four_times_b_plus_one_cast B₁) hμ hj, weighted_log_sum_definition,
+    ENNReal.ofReal_sum_of_nonneg fun B _ => log_weighted_expression_nonnegativity B₁ B μ i]
+  refine Finset.sum_le_sum fun B hB => ?_
+  have etale_lifting_3 : 2 ≤ B := (Finset.mem_Icc.1 hB).1
+  refine (lintegral_upper_bound_depth_threshold_counting hm hμ (by omega) j
+    fun u hu => quadratic_lower_bound_depth_threshold_counting hm hμ B j hu).trans ?_
+  have he := inverse_two_b_plus_two_pos B
+  have hij' : (i : ℝ) ≤ j + 1 := by exact_mod_cast hij
+  have hc : 1 - 4 * B * μ / four_times_b_plus_one B₁ - 4 * j * inverse_two_b_plus_two B ≤
+      clamped_ratio_minus_correction B₁ B μ - 4 * inverse_two_b_plus_two B * (i + 1 / 2) - inverse_two_b_plus_two B := by
+    have h1 : ratio_b_plus_five B - 4 * B * μ / four_times_b_plus_one B₁ ≤ clamped_ratio_minus_correction B₁ B μ := le_max_left _ _
+    rw [formula_depth_threshold_counting_4] at h1
+    nlinarith [mul_le_mul_of_nonneg_left hij' he.le]
+  apply ENNReal.ofReal_le_ofReal
+  rw [mul_assoc (Real.log (1 + 1 / (B : ℝ))) (8 * inverse_two_b_plus_two B)]
+  refine mul_le_mul_of_nonneg_left ?_ (log_one_plus_inv_B_nonneg B)
+  exact (pow_le_pow_left₀ (le_max_right _ _) (max_le_max hc le_rfl) 2).trans
+    (sandwich B₁ etale_lifting_3 hμ i).1
+
+theorem threshold_lower_bound_by_measure {B₁ : ℕ} {μ : ℝ} (hμ : 0 < μ) {i j : ℕ} (hj : 1 ≤ j)
+    (hij : i = j + 5) :
+    ENNReal.ofReal (weighted_log_sum_definition B₁ μ i) ≤ antitone_on_interval (four_times_b_plus_one B₁) (j * μ) μ := by
+  have hm := N_is_positive B₁
+  rw [interval_decomposition (four_times_b_plus_one_cast B₁) hμ hj, weighted_log_sum_definition,
+    ENNReal.ofReal_sum_of_nonneg fun B _ => log_weighted_expression_nonnegativity B₁ B μ i]
+  refine Finset.sum_le_sum fun B hB => ?_
+  have etale_lifting_3 : 2 ≤ B := (Finset.mem_Icc.1 hB).1
+  have he := inverse_two_b_plus_two_pos B
+  refine le_trans ?_ (lintegral_lower_bound_depth_threshold_counting hm hμ (by omega) j
+    (a := max (clamped_ratio_minus_correction B₁ B μ - 4 * inverse_two_b_plus_two B * i) 0) (le_max_right _ _) ?_)
+  · apply ENNReal.ofReal_le_ofReal
+    rw [mul_assoc (Real.log (1 + 1 / (B : ℝ))) (8 * inverse_two_b_plus_two B)]
+    exact mul_le_mul_of_nonneg_left (sandwich B₁ etale_lifting_3 hμ i).2 (log_one_plus_inv_B_nonneg B)
+  · intro u hu
+    rcases le_or_gt (clamped_ratio_minus_correction B₁ B μ - 4 * inverse_two_b_plus_two B * i) 0 with h | h
+    · rw [max_eq_right h]; exact le_max_right _ _
+    · rw [max_eq_left h.le]
+      refine le_max_of_le_left ?_
+      have kernel_preservation_bounded_height_polynomials_and_eigenform_existence : (0 : ℝ) ≤ i := Nat.cast_nonneg i
+      have h_sigma_gamma_pos : 0 < clamped_ratio_minus_correction B₁ B μ := by nlinarith
+      have hx : 0 < ratio_b_plus_five B - 4 * B * μ / four_times_b_plus_one B₁ := by
+        by_contra hc
+        push_neg at hc
+        have : clamped_ratio_minus_correction B₁ B μ = 0 := max_eq_right hc
+        linarith
+      have hγ : clamped_ratio_minus_correction B₁ B μ = 1 + 8 * inverse_two_b_plus_two B - 4 * B * μ / four_times_b_plus_one B₁ := by
+        rw [← formula_depth_threshold_counting_4]; exact max_eq_left hx.le
+      subst hij
+      push_cast at h ⊢
+      rw [hγ] at h ⊢
+      have key := quadratic_upper_bound_depth_threshold_counting hm hμ etale_lifting_3 j hu (by linarith)
+      linarith
+
+theorem measure_le_threshold_general_index {B₁ : ℕ} (hB₁ : 2 ≤ B₁) {μ : ℝ} (hμ : 0 < μ) {i : ℕ} (hi : 1 ≤ i) :
+    antitone_on_interval (four_times_b_plus_one B₁) (i * μ) μ ≤ ENNReal.ofReal (weighted_log_sum_definition B₁ μ i) :=
+  measure_upper_bound_by_threshold hμ hi (by omega)
+
+theorem threshold_le_measure_shifted_index {B₁ : ℕ} (hB₁ : 2 ≤ B₁) {μ : ℝ} (hμ : 0 < μ) {i : ℕ} (hi : 6 ≤ i) :
+    ENNReal.ofReal (weighted_log_sum_definition B₁ μ i) ≤ antitone_on_interval (four_times_b_plus_one B₁) (((i : ℝ) - 5) * μ) μ := by
+  have := threshold_lower_bound_by_measure (B₁ := B₁) hμ (i := i) (j := i - 5) (by omega) (by omega)
+  rw [Nat.cast_sub (by omega : 5 ≤ i)] at this
+  push_cast at this
+  exact this
+
+end additive_combinatorics_sieve.CoefficientData

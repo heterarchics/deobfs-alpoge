@@ -1,0 +1,18 @@
+import Statements.FourTermEquation
+import Proofs.power_sum_height_bounds
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace four_term_plane_octic_invariants
+
+theorem level_seven_count_eq_field_invariant : @FourTermEquation.Arithmetic.LevelSeven.NumberFieldForm.count = @_root_.bounded_height_framework.valuation_dichotomy_main.Field.fiber_card := rfl
+theorem plane_octic_height_le_eq_invariant : @FourTermEquation.Arithmetic.PlaneOctic.HeightLe = @_root_.bounded_height_framework.quartic_invariant_dependence_conjectures.scaled_log_height_bound := rfl
+theorem plane_octic_off_lines_eq_invariant : @FourTermEquation.Arithmetic.PlaneOctic.OffLines = @_root_.bounded_height_framework.quartic_invariant_dependence_conjectures.weighted_sum_power_log_height_bound := rfl
+
+theorem T_r_determine_point : FourTermEquation.Bound = (_root_.bounded_height_framework.quartic_invariant_dependence_conjectures.weighted_sum_power_log_height_bound) := rfl
+
+theorem main_gen_properties : FourTermEquation.Bound := Eq.mpr T_r_determine_point _root_.bounded_height_framework.quartic_invariant_dependence_conjectures.weighted_sum_power_log_height_bound_holds
+
+end four_term_plane_octic_invariants

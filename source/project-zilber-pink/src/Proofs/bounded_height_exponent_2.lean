@@ -1,0 +1,20 @@
+import Mathlib
+import Proofs.integral_element_degree_bound_2
+import Proofs.hecke_finiteness_tangent
+import Proofs.zero_set_factorization
+import Proofs.rational_specialization
+import Proofs.complex_embedding_extension
+import Proofs.elliptic_curve_j_invariant
+import Proofs.sl2_matrix_divisibility
+import Proofs.hecke_algebraicity
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace abc_analytic_foundation.C
+
+theorem implies_target_property (effective_transfer_hyp : abc_analytic_foundation.shifted_family) : uniform_degree_bound_abc_hecke_algebraicity :=
+  chain_to_uniform_degree_bound (bounded_height_exponent_implies_compatible_ring_hom effective_transfer_hyp) C_holds namespace_C_main_result_statement g_at_zero_equals_zero_from_conjunction_dup abc_analytic_foundation.G.bounded_separating_polynomial_bound abc_analytic_foundation.J.lattice_pair_existence_for_algebraic_conjugates effective_transfer_hyp
+    solutions_are_algebraic_abc_hecke_algebraicity_2
+
+end abc_analytic_foundation.C

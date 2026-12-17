@@ -1,0 +1,2 @@
+module
+public import Proofs.mv_poly_degree_bounds

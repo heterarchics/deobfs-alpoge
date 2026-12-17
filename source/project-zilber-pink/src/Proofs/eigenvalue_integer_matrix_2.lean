@@ -1,0 +1,278 @@
+import Proofs.bounded_degree_growth
+import Proofs.submodule_height_bounds
+import Proofs.orthogonality_matrix_construction
+import Proofs.lie_algebra_complexification
+import Proofs.adjoint_action_invariance
+
+set_option autoImplicit false
+noncomputable section
+namespace almost_complex_lattice_automorphic.derivation_basis_structure.eigenvalue_lattice_bounds
+open Matrix almost_complex_lattice_automorphic.L
+open scoped ComplexOrder
+open almost_complex_lattice_automorphic.transfer_structure_congruence.integral_lift_result hiding involutive_structure
+open bilinear_form_shift_operator (map_int_to_rat)
+open galois_descent_framework.adjoint_action_invariant_subspace (approx_trace_zero)
+
+section
+variable {n X : ℕ} {U : nat_le_mul_class n} {μ : ℂ}
+def set_indicator_representation (B : sq_matrix n ℂ) (μ : ℂ) : Prop := ∃ v ≠ 0, B *ᵥ v = μ • v
+theorem eigenvalue_iff_charpoly_root {B : sq_matrix n ℂ} : set_indicator_representation B μ ↔ B.charpoly.eval μ = 0 := by
+  rw [eval_charpoly, ← exists_mulVec_eq_zero_iff]
+  refine exists_congr fun v => and_congr_right fun _ => ?_
+  rw [sub_mulVec, sub_eq_zero, eq_comm, scalar_apply, ← smul_one_eq_diagonal, smul_mulVec, one_mulVec]
+theorem eigenvalue_int_matrix_iff_charpoly_aeval {B : sq_matrix n ℤ} : set_indicator_representation (B.map (algebraMap ℤ ℂ)) μ ↔ Polynomial.aeval μ B.charpoly = 0 := by
+  rw [eigenvalue_iff_charpoly_root, charpoly_map, Polynomial.eval_map_algebraMap]
+theorem eigenvalue_bound_integer_matrix {B : sq_matrix n ℤ} (b : ∀ i j, |B i j| ≤ X) (h : set_indicator_representation (B.map (algebraMap ℤ ℂ)) μ) : ‖μ‖ ≤ (n * X : ℕ) := by
+  obtain ⟨v, v0, e⟩ := h
+  refine le_of_mul_le_mul_right ?_ (norm_pos_iff.2 v0)
+  rw [← norm_smul, ← e]
+  refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => (norm_sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ (X * ‖v‖) fun j _ =>
+    (norm_mul_le _ _).trans (mul_le_mul ?_ (norm_le_pi_norm v j) (norm_nonneg _) X.cast_nonneg)).trans_eq (by simp [mul_assoc]))
+  exact (Complex.norm_intCast _).trans_le (by exact_mod_cast b i j)
+theorem idempotent_trace_decomposition {e B : sq_matrix n ℂ} (i : e * e = e) (c : e * B = B * e) : ∃ τ : Fin n → ℂ, (e * B).trace = ∑ k, τ k ∧ ∀ k, τ k = 0 ∨ set_indicator_representation B (τ k) := by
+  classical
+  let ε := (Fintype.equivFinOfCardEq ((Multiset.card_coe _).trans (IsAlgClosed.card_roots_eq_natDegree.trans
+    ((charpoly_natDegree_eq_dim (e * B)).trans (Fintype.card_fin n))))).symm
+  refine ⟨fun k => ε k, by rw [trace_eq_sum_roots_charpoly, Multiset.sum_eq_sum_coe]; exact (ε.sum_comp _).symm, fun k => or_iff_not_imp_left.2 fun z => ?_⟩
+  obtain ⟨v, v0, h⟩ := eigenvalue_iff_charpoly_root.2 (Polynomial.isRoot_of_mem_roots (Multiset.coe_mem (x := ε k)))
+  have : e *ᵥ v = v := smul_right_injective _ z (by simp only [← mulVec_smul, ← h, mulVec_mulVec, ← mul_assoc, i])
+  exact ⟨v, v0, by rw [← h, c, ← mulVec_mulVec, this]⟩
+theorem skew_adjoint_eigenvalue_imaginary {Q B : sq_matrix n ℝ} (h : Q.PosDef) (s : Bᵀ * Q = -(Q * B)) (e : set_indicator_representation (B.map Complex.ofReal) μ) : μ.re = 0 := by
+  obtain ⟨v, v0, e⟩ := e
+  have k := congrArg (fun A => star v ⬝ᵥ Complex.ofRealHom.mapMatrix A *ᵥ v) s
+  simp only [map_mul, map_neg, neg_mulVec, ← mulVec_mulVec, RingHom.mapMatrix_apply] at k
+  rw [dotProduct_mulVec, show Bᵀ.map Complex.ofRealHom = (B.map Complex.ofReal)ᴴ from Matrix.ext fun _ _ => (Complex.conj_ofReal _).symm,
+    ← star_mulVec, show B.map Complex.ofRealHom *ᵥ v = _ from e, e, star_smul, smul_dotProduct, mulVec_smul, dotProduct_neg, dotProduct_smul,
+    ← neg_smul] at k
+  have := congrArg Complex.re (smul_left_injective ℂ ((one_over_E_positive h).dotProduct_mulVec_pos v0).ne' k)
+  simp only [Complex.star_def, Complex.conj_re, Complex.neg_re] at this
+  linarith
+open Polynomial IntermediateField in
+theorem rel {ι : Type} [Fintype ι] {N Y : ℕ} (q : Fin n → ℤ[X]) (m : ∀ j, (q j).Monic ∧ (q j).natDegree ≤ N)
+    (r : ∀ j (μ : ℂ), aeval μ (q j) = 0 → μ.re = 0 ∧ ‖μ‖ ≤ Y) (τ : Fin n × ι → ℂ) (z : ∀ p, aeval (τ p) (q p.1) = 0) : ∃ G : sq_matrix n ℤ,
+      (∀ i j, |G i j| ≤ (N ^ (n * Fintype.card ι) * (Fintype.card ι * Y) ^ 2 : ℕ)) ∧ ∀ s : vec_2 n ℚ, ∑ j, s j • ∑ k, τ (j, k) = 0 ↔ s ᵥ* map_int_to_rat G = 0 := by
+  classical
+  have it : ∀ p, IsIntegral ℤ (τ p) := fun p => ⟨_, (m _).1, z p⟩
+  have := finiteDimensional_adjoin (K := ℚ) (S := Set.range τ) (Set.forall_mem_range.2 fun p => (it p).tower_top)
+  let t := fun p => (⟨τ p, subset_adjoin ℚ _ ⟨p, rfl⟩⟩ : adjoin ℚ (Set.range τ))
+  have scaling_factor_existence : ∀ (σ : _ →ₐ[ℚ] ℂ) p, aeval (σ (t p)) (q p.1) = 0 := fun σ p => (aeval_algHom_apply (σ.restrictScalars ℤ) _ _).trans (by
+    rw [show aeval (t p) (q p.1) = 0 from Subtype.ext ((aeval_algHom_apply ((val _).restrictScalars ℤ) _ _).symm.trans (z p)), map_zero])
+  have ia : ∀ j, IsIntegral ℤ (∑ k, t (j, k)) := fun j => .sum _ fun k _ => (isIntegral_algebraMap_iff (B := ℂ)).1 (it _)
+  choose G g using fun j l => IsIntegrallyClosed.isIntegral_iff.1 (Algebra.isIntegral_trace (L := ℚ) ((ia j).mul (ia l)))
+  have nb : ∀ (σ : _ →ₐ[ℚ] ℂ) j, ‖σ (∑ k, t (j, k))‖ ≤ Fintype.card ι * Y := fun σ j => by
+    rw [map_sum]
+    exact (norm_sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun k _ => (r _ _ (scaling_factor_existence σ _)).2).trans_eq (nsmul_eq_mul ..))
+  have cd : Fintype.card (adjoin ℚ (Set.range τ) →ₐ[ℚ] ℂ) ≤ N ^ (n * Fintype.card ι) :=
+    (Finset.card_le_card_of_injOn (t := Fintype.piFinset fun p : Fin n × ι => ((q p.1).aroots ℂ).toFinset) (fun σ p => σ (t p))
+      (fun σ _ => Fintype.mem_piFinset.2 fun p => Multiset.mem_toFinset.2 (mem_aroots.2 ⟨(m _).1.ne_zero, scaling_factor_existence σ p⟩))
+      fun σ _ σ' _ e => adjoin_algHom_ext ℚ (by rintro _ ⟨p, rfl⟩; exact congrFun e p)).trans ((Fintype.card_piFinset _).trans_le
+        ((Finset.prod_le_pow_card _ _ N fun p _ => (Multiset.toFinset_card_le _).trans ((card_roots' _).trans
+          (natDegree_map_le.trans (m _).2))).trans_eq (by simp)))
+  have v : ∀ (s : vec_2 n ℚ) l, (s ᵥ* map_int_to_rat (of G)) l = Algebra.trace ℚ _ ((∑ j, s j • ∑ k, t (j, k)) * ∑ k, t (l, k)) := fun s l => by
+    rw [Finset.sum_mul, map_sum, vecMul, dotProduct]
+    exact Finset.sum_congr rfl fun j _ => by rw [smul_mul_assoc, map_smul, ← g]; rfl
+  refine ⟨of G, fun j l => ?_, fun s => ?_⟩
+  · have e := trace_eq_sum_embeddings ℂ (K := ℚ) (x := (∑ k, t (j, k)) * ∑ k, t (l, k))
+    have := ((congrArg norm e).trans_le (norm_sum_le _ _)).trans ((Finset.sum_le_card_nsmul _ _ _ fun σ _ => by
+      rw [map_mul, norm_mul]; exact mul_le_mul (nb σ j) (nb σ l) (norm_nonneg _) (by positivity)).trans (nsmul_le_nsmul_left (by positivity) cd))
+    rw [← g, eq_intCast, map_intCast, Complex.norm_intCast, nsmul_eq_mul, ← pow_two] at this
+    exact_mod_cast this
+  obtain ⟨x, e⟩ : ∃ x, x = ∑ j, s j • ∑ k, t (j, k) := ⟨_, rfl⟩
+  rw [show ∑ j, s j • ∑ k, τ (j, k) = val _ x by simp only [e, map_sum, Rat.smul_def, map_mul, map_ratCast]; rfl]
+  refine ⟨fun h => funext fun l => by rw [v, ← e, show x = 0 from Subtype.ext h, zero_mul, map_zero]; rfl, fun h => ?_⟩
+  have a : ∀ σ : _ →ₐ[ℚ] ℂ, (σ x).re = 0 := fun σ => by simp [e, Rat.smul_def, fun j k => (r _ _ (scaling_factor_existence σ (j, k))).1]
+  have b := congrArg Complex.re (trace_eq_sum_embeddings ℂ (K := ℚ) (x := x * x))
+  rw [congrArg (x * ·) e, Finset.mul_sum, map_sum, Finset.sum_eq_zero fun l _ => by
+    rw [mul_smul_comm, map_smul, e, ← v, h]; exact smul_zero _, ← Finset.mul_sum, ← e] at b
+  simp only [map_zero, Complex.zero_re, Complex.re_sum, map_mul, Complex.mul_re, a, mul_zero, zero_sub, Finset.sum_neg_distrib, zero_eq_neg] at b
+  exact Complex.ext (a _) (mul_self_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => mul_self_nonneg _).1 b _ (Finset.mem_univ _)))
+theorem vec_mul_matrix_col_expansion (s : vec_2 n ℚ) (A : sq_matrix n ℤ) : s ᵥ* map_int_to_rat A = ∑ j, s j • cast_vec_int_to_rat (A j) := funext fun _ => by rw [Finset.sum_apply]; rfl
+theorem real_map_vec_mul_expansion (s : vec_2 n ℚ) (A : sq_matrix n ℤ) : int_to_rat_coe (s ᵥ* map_int_to_rat A) = ∑ j, (s j : ℝ) • int_to_rat_coe (cast_vec_int_to_rat (A j)) := funext fun _ => by simp [vec_mul_matrix_col_expansion, int_to_rat_coe]
+theorem height_bind_le (h : transfer_structure_congruence.bounded_rational_submodule U X) : ∃ A : sq_matrix n ℤ, (∀ i j, |A i j| ≤ X) ∧ (∀ i, cast_vec_int_to_rat (A i) ∈ U) ∧ ∀ x, x ∈ U ↔ ∃ s, s ᵥ* map_int_to_rat A = x := by
+  obtain ⟨b, s, e, i⟩ := exists_linearIndependent ℚ {x ∈ U | ∃ a, x = cast_vec_int_to_rat a ∧ ∀ i, |a i| ≤ X}
+  have := i.finite
+  have := Fintype.ofFinite b
+  obtain ⟨ε⟩ := Function.Embedding.nonempty_of_card_le (β := Fin n) (i.fintype_card_le_finrank.trans_eq (by simp))
+  choose A a1 a2 a3 using fun j : Fin n => show ∃ a : vec_2 n ℤ, (∀ i, |a i| ≤ X) ∧ cast_vec_int_to_rat a ∈ U ∧ ∀ x, ε x = j → cast_vec_int_to_rat a = x by
+    by_cases o : ∃ x, ε x = j
+    · obtain ⟨x, rfl⟩ := o
+      obtain ⟨m, a, r, k⟩ := s x.2
+      exact ⟨a, k, r ▸ m, fun y c => ε.injective c ▸ r.symm⟩
+    · exact ⟨0, by simp, (show 0 = cast_vec_int_to_rat 0 from funext fun _ => Int.cast_zero.symm) ▸ zero_mem U, fun x c => absurd ⟨x, c⟩ o⟩
+  refine ⟨of A, a1, a2, fun x => ⟨fun m => ?_, fun ⟨s, r⟩ => r ▸ vec_mul_matrix_col_expansion s _ ▸ sum_mem fun j _ => U.smul_mem _ (a2 j)⟩⟩
+  simp only [vec_mul_matrix_col_expansion]
+  exact (Submodule.mem_span_range_iff_exists_fun ℚ).1 (Submodule.span_mono (fun y k => (Set.mem_range (f := fun j => cast_vec_int_to_rat (A j))).2 ⟨_, a3 _ ⟨y, k⟩ rfl⟩) (e.ge (h m)))
+theorem sub_2 (n : ℕ) : ∃ c, ∀ (T : nat_le_mul_class n) (A G : sq_matrix n ℤ) (X Y : ℕ), (∀ i j, |A i j| ≤ X) → (∀ i j, |G i j| ≤ Y) → (∀ x ∈ T, ∃ s, s ᵥ* map_int_to_rat A = x) →
+    (∀ s, s ᵥ* map_int_to_rat A ∈ T ↔ s ᵥ* map_int_to_rat G = 0) → transfer_structure_congruence.bounded_rational_submodule T (n * ((Y + 2) ^ c * X)) := (equiv_extension_pointwise_iff n).imp fun c h T A G X Y a g t e x m => by
+  obtain ⟨s, rfl⟩ := t x m
+  refine Submodule.mem_comap (f := (map_int_to_rat A).vecMulLinear).1 (lift_equiv (h (T.comap (map_int_to_rat A).vecMulLinear) Y ⟨.range Gᵀ, Set.forall_mem_range.2 fun j i => g i j,
+    fun s => (e s).trans ⟨fun k => Set.forall_mem_range.2 (congrFun k), fun k => funext fun j => k _ ⟨j, rfl⟩⟩⟩) (fun b p q => ?_) m)
+  exact Submodule.subset_span ⟨p, b ᵥ* A, funext fun i => ((Int.castRingHom ℚ).map_vecMul A b i).symm, fun i => extract_witness_from_existential_bounded_field_degree_framework q fun j => a j i⟩
+end
+
+variable {D : data_bundle_almost_complex_lattice_automorphic} {U M : nat_le_mul_class D.n} {y : vec_2 D.n ℝ}
+theorem existence_of_commuting_projection (h : D.compatible_tau_lie M y) : ∃ e : sq_matrix D.n ℚ, (∀ z, map_to_real_x e *ᵥ z ∈ real_span_lie M ∧ ∀ x ∈ real_span_lie M, (z - map_to_real_x e *ᵥ z) ⬝ᵥ transpose_relation D.L ℝ *ᵥ x = 0) ∧ map_to_real_x e * map_to_real_x e = map_to_real_x e ∧
+    (∀ x ∈ real_span_lie M, map_to_real_x e *ᵥ x = x) ∧ (map_to_real_x e)ᵀ * transpose_relation D.L ℝ = transpose_relation D.L ℝ * map_to_real_x e ∧
+      ∀ x, (∀ z ∈ real_span_lie M, ad D.L ℝ x *ᵥ z ∈ real_span_lie M) → map_to_real_x e * ad D.L ℝ x = ad D.L ℝ x * map_to_real_x e := by
+  choose b bound_iterated k_leq_R_bound using fun i => orthogonal_complement_projection M (fun w a k => funext fun j => Rat.cast_eq_zero.1
+    (congrFun (nondegenerate_on_span h _ (coe_mem_real_span a) (rational_orthogonality_lifts_to_real k)) j)) (Pi.single i 1)
+  have k : ∀ z, map_to_real_x (of b)ᵀ *ᵥ z ∈ real_span_lie M ∧ ∀ x ∈ real_span_lie M, (z - map_to_real_x (of b)ᵀ *ᵥ z) ⬝ᵥ transpose_relation D.L ℝ *ᵥ x = 0 := fun z => by
+    rw [show map_to_real_x (of b)ᵀ *ᵥ z = ∑ i, z i • int_to_rat_coe (b i) from funext fun j => by simp [map_to_real_x, int_to_rat_coe, mulVec, dotProduct, mul_comm]]
+    refine ⟨sum_mem fun i _ => (real_span_lie M).smul_mem _ (coe_mem_real_span (bound_iterated i)), fun x a => ?_⟩
+    rw [congrArg (· - _) (pi_eq_sum_univ' z), ← Finset.sum_sub_distrib, sum_dotProduct]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [← smul_sub, smul_dotProduct, show Pi.single i 1 - int_to_rat_coe (b i) = int_to_rat_coe (Pi.single i 1 - b i) from funext fun j => by
+      simp [int_to_rat_coe, Pi.single_apply, apply_ite (Rat.cast : ℚ → ℝ)], rational_orthogonality_lifts_to_real (k_leq_R_bound i) x a, smul_zero]
+  refine ⟨_, k, ?_⟩
+  generalize map_to_real_x (of b)ᵀ = w at k
+  have f : ∀ x ∈ real_span_lie M, w *ᵥ x = x := fun x m => (sub_eq_zero.1 (nondegenerate_on_span h _ (sub_mem m (k x).1) (k x).2)).symm
+  have s : ∀ u v, u ⬝ᵥ transpose_relation D.L ℝ *ᵥ w *ᵥ v = (w *ᵥ u) ⬝ᵥ transpose_relation D.L ℝ *ᵥ w *ᵥ v := fun u v =>
+    sub_eq_zero.1 ((sub_dotProduct ..).symm.trans ((k u).2 _ (k v).1))
+  refine ⟨ext_iff_mulVec.2 fun z => (mulVec_mulVec ..).symm.trans (f _ (k z).1), f, matrix_bilinear_form_injective fun u v => by
+    rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, s u, dot_product_symmetry, s v, dot_product_symmetry], fun x c => ext_iff_mulVec.2 fun z => ?_⟩
+  rw [← mulVec_mulVec, ← mulVec_mulVec]
+  refine sub_eq_zero.1 (nondegenerate_on_span h _ (sub_mem (k _).1 (c _ (k z).1)) fun u m => ?_)
+  rw [← sub_sub_sub_cancel_left _ _ (ad D.L ℝ x *ᵥ z), sub_dotProduct, (k _).2 u m, ← mulVec_sub, ad_skew_orthogonality, (k z).2 _ (c u m), neg_zero, sub_zero]
+theorem invariant_subspace_under_lie_action (h : D.good_sequence_properties U y) (l : D.product_height U y ≤ D.sd y) : ∀ x ∈ U, ∀ z ∈ D.minimal_sub_object y, ad D.L ℚ x *ᵥ z ∈ D.minimal_sub_object y := by
+  have m := projection_satisfies_relation h.1
+  have le : D.minimal_sub_object y ≤ U := sInf_le h.2
+  have e : real_span_lie (D.minimal_sub_object y) ⊓ D.pp y = real_span_lie U ⊓ D.pp y := Submodule.eq_of_le_of_finrank_le (inf_le_inf_right _ (real_span_mono.2 le)) (by
+    rw [finrank_meet_eq_double_dim (strong_implies_weak_condition h), finrank_meet_eq_double_dim (strong_implies_weak_condition m)]; exact Nat.mul_le_mul_left 2 l)
+  have : D.minimal_sub_object y ≤ D.minimal_sub_object y ⊓ transfer_structure_congruence.commutator_set D U (D.minimal_sub_object y) := sInf_le ⟨fun a p b q => ⟨m.2.1 a p.1 b q.1, mem_annihilator_iff_mul_vec.2 fun x u => by
+      rw [twisted_discriminant]; exact add_mem (m.2.1 _ (mem_annihilator_iff_mul_vec.1 p.2 x u) b q.1) (m.2.1 a p.1 _ (mem_annihilator_iff_mul_vec.1 q.2 x u))⟩,
+    toR_mem_span_toR.2 fun φ => ⟨toR_mem_span_toR.1 m.2.2 φ, mem_annihilator_iff_mul_vec.2 fun x u => by
+      rw [ad_antisymmetric_simultaneous_diagonalization_lie, ← ad_map_linear_eq]; exact neg_mem (toR_mem_span_toR.1 (e.ge ⟨(strong_implies_weak_condition h).2.2 x u, _, rfl⟩).1 φ)⟩⟩
+  exact fun x u z k => mem_annihilator_iff_mul_vec.1 (this k).2 x u
+theorem real_inner_product_compatibility (a b : vec_2 D.n ℚ) : int_to_rat_coe a ⬝ᵥ transpose_relation D.L ℝ *ᵥ int_to_rat_coe b = (a ⬝ᵥ transpose_relation D.L ℚ *ᵥ b : ℚ) := by simp [int_to_rat_coe, transpose_relation, mulVec, dotProduct]
+theorem Lie_action_realification_commutes (a : vec_2 D.n ℤ) : (ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat a))).map Complex.ofReal = (ad D.L ℤ a).map (algebraMap ℤ ℂ) := by
+  rw [ad_real_commutes_with_coe, adjoint_commutes_with_coe]; ext; simp [map_to_real_x, map_int_to_rat]
+
+open Polynomial in
+theorem degree_bound_growth_property : prop_diophantine_approximation_bound := fun D => by
+  obtain ⟨a, ha⟩ := sub_2 D.n
+  obtain ⟨b, hb⟩ := predicate_monotone_in_radius_v2 D.n
+  obtain ⟨c, hc⟩ := equiv_extension_pointwise_iff D.n
+  obtain ⟨κ, hκ⟩ := adjoint_entry_bound D
+  obtain ⟨κ', hk⟩ := Finite.exists_le fun p : _ × _ => (transpose_relation D.L ℤ p.1 p.2).natAbs
+  let p₁ : ℕ[X] := C D.n * ((C D.n * (C D.n * (C D.n * (C D.n * (X * C κ) * (C D.n * (X * C κ))))) + C 2) ^ a * X)
+  let p₂ : ℕ[X] := C D.n * ((C ((1 + (D.n + D.n)) ^ (D.n * (D.n + D.n))) * (C (D.n + D.n) * (C D.n * (C D.n * (p₁ * C κ)))) ^ 2 + C 2) ^ a * p₁)
+  refine (polynomial_nat_bounded_by_power (((X + C 2) ^ b + C D.n * (C κ' * p₂) + C 2) ^ c)).imp fun _ hp U y x h l sp => mono ?_ (hp x)
+  have m := projection_satisfies_relation h.1
+  have le : D.minimal_sub_object y ≤ U := sInf_le h.2
+  have id := invariant_subspace_under_lie_action h l
+  have one_point_to_pair_snd := X_mem_domain_of_L h.1
+  obtain ⟨e, e1, e2, g_inverse_lipschitz, eventually_property_c_at_top, bounded_height_and_index_main_implication⟩ := existence_of_commuting_projection (strong_implies_weak_condition m)
+  have nonzero_weight_existence_main_implication_chains_2 := fun x u => bounded_height_and_index_main_implication x (ad_real_span_pair_closure (fun x u z k => coe_mem_real_span (id x u z k)) x u)
+  obtain ⟨A, a1, a2, a3⟩ := height_bind_le sp
+  choose G g1 g2 using fun j l => show ∃ g : ℤ, |g| ≤ (D.n * (D.n * (D.n * (D.n * (x * κ) * (D.n * (x * κ))))) : ℕ) ∧
+      (g : ℝ) = (map_to_real_x e * (ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat (A j))) * ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat (A l))))).trace by
+    obtain ⟨τ, t1, t2⟩ := idempotent_trace_decomposition (e := Complex.ofRealHom.mapMatrix (map_to_real_x e)) (B := Complex.ofRealHom.mapMatrix (ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat (A j))) *
+      ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat (A l))))) (by rw [← map_mul, e2]) (Commute.map (Commute.mul_right (nonzero_weight_existence_main_implication_chains_2 _ (coe_mem_real_span (a2 j))) (nonzero_weight_existence_main_implication_chains_2 _ (coe_mem_real_span (a2 l)))) _)
+    rw [map_mul, show Complex.ofRealHom.mapMatrix _ = _ from Lie_action_realification_commutes (A j), show Complex.ofRealHom.mapMatrix _ = _ from Lie_action_realification_commutes (A l), ← Matrix.map_mul] at t2
+    rw [← map_mul, RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace] at t1
+    rw [ad_real_commutes_with_coe, ad_real_commutes_with_coe, ← rat_det_mul, ← rat_det_mul, show (map_to_real_x _).trace = _ from (AddMonoidHom.map_trace (Rat.castHom ℝ) _).symm] at t1 ⊢
+    obtain ⟨g, r⟩ := IsIntegrallyClosed.isIntegral_iff.1 ((isIntegral_algebraMap_iff (R := ℤ) (A := ℚ) (B := ℂ)).1 (t1.symm ▸ IsIntegral.sum _ fun k _ =>
+      (t2 k).elim (· ▸ isIntegral_zero) fun v => ⟨_, charpoly_monic _, eigenvalue_int_matrix_iff_charpoly_aeval.1 v⟩ : IsIntegral ℤ (Complex.ofRealHom (Rat.castHom ℝ _))))
+    rw [← r, eq_intCast, map_intCast] at t1 ⊢
+    have := ((congrArg norm t1).trans_le (norm_sum_le _ _)).trans (Finset.sum_le_card_nsmul _ _ _ fun k _ => (t2 k).elim
+      (fun z => by rw [z, norm_zero]; exact Nat.cast_nonneg _) (eigenvalue_bound_integer_matrix fun i i' => extract_witness_from_existential_bounded_field_degree_framework (hκ _ _ (a1 j) i) fun k => hκ _ _ (a1 l) k i'))
+    rw [map_intCast, Complex.norm_intCast, Finset.card_fin, nsmul_eq_mul] at this
+    exact ⟨g, by exact_mod_cast this, rfl⟩
+  have s1 : transfer_structure_congruence.bounded_rational_submodule (U ⊓ D.exists_commute (D.minimal_sub_object y)) (p₁.eval x) := by
+    simp only [p₁, eval_mul, eval_add, eval_pow, eval_C, eval_X]
+    refine ha _ A (of G) _ _ a1 g1 (fun z k => (a3 z).1 k.1) fun s => ?_
+    have u := (a3 _).2 ⟨s, rfl⟩
+    have v : ∀ l, (s ᵥ* map_int_to_rat (of G)) l = (map_to_real_x e * ad D.L ℝ (int_to_rat_coe (s ᵥ* map_int_to_rat A)) * ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat (A l)))).trace := fun l => by
+      simp only [real_map_vec_mul_expansion, ad_finset_sum, ad_smul_linear_bilinear_symplectic_bounds, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc, trace_sum, trace_smul, mul_assoc, ← g2]
+      simp [vec_mul_matrix_col_expansion, cast_vec_int_to_rat]
+    generalize s ᵥ* map_int_to_rat A = z at *
+    refine ⟨fun k => funext fun l => Rat.cast_eq_zero.1 ((v l).trans ?_), fun k => ⟨u, coe_mem_real_span_iff.1 (mem_span_iff_ad_zero.2 fun t w => ?_)⟩⟩
+    · rw [nonzero_weight_existence_main_implication_chains_2 _ (coe_mem_real_span u), show ad D.L ℝ (int_to_rat_coe z) * map_to_real_x e = 0 from ext_iff_mulVec.2 fun t => by
+        rw [← mulVec_mulVec, ad_antisymmetric_simultaneous_diagonalization_lie, mem_span_iff_ad_zero.1 (coe_mem_real_span k.2) _ (e1 t).1, neg_zero, zero_mulVec], zero_mul, trace_zero]
+    have o : left_mult_conjugation D.L y *ᵥ int_to_rat_coe z ∈ real_span_lie U := by
+      rw [left_mult_conjugation, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec]
+      exact add_mem (coe_mem_real_span u) ((real_span_lie U).smul_mem _ (sub_implies_lie_sub h.2.1 _ h.2.2 _ (sub_implies_lie_sub h.2.1 _ h.2.2 _ (coe_mem_real_span u))))
+    have t0 : (map_to_real_x e * ad D.L ℝ (int_to_rat_coe z) * ad D.L ℝ (left_mult_conjugation D.L y *ᵥ int_to_rat_coe z)).trace = 0 := (real_span_le_iff (W := LinearMap.ker (traceLinearMap _ ℝ ℝ ∘ₗ
+      LinearMap.mulLeft ℝ (map_to_real_x e * ad D.L ℝ (int_to_rat_coe z)) ∘ₗ ad_linear_map_simultaneous_diagonalization_lie D.L ℝ))).2 (fun t w => by
+        obtain ⟨s, rfl⟩ := (a3 t).1 w
+        exact real_map_vec_mul_expansion s A ▸ sum_mem fun l _ => Submodule.smul_mem _ _ ((v l).symm.trans (Rat.cast_eq_zero.2 (congrFun k l)))) o
+    have c1 : Commute (map_to_real_x e) (left_mult_conjugation D.L y) := (Commute.one_right _).add_right ((Commute.pow_right (nonzero_weight_existence_main_implication_chains_2 y h.2.2) 2).smul_right _)
+    have c2 := left_mult_matrix_is_invertible one_point_to_pair_snd.1 (left_mult_conjugation D.L y *ᵥ int_to_rat_coe z)
+    rw [trace_norm_weight one_point_to_pair_snd] at c2
+    have := approx_trace_zero (m := map_to_real_x e * ad D.L ℝ (int_to_rat_coe z)) (m' := -(ad D.L ℝ (left_mult_conjugation D.L y *ᵥ int_to_rat_coe z) * map_to_real_x e)) (posDef_simultaneous_diagonalization_lie one_point_to_pair_snd) (by
+      rw [transpose_mul, neg_j_times_tau]
+      linear_combination (norm := noncomm_ring) -((ad D.L ℝ (int_to_rat_coe z))ᵀ * eventually_property_c_at_top * left_mult_conjugation D.L y) - ad_transpose_anti_commute (L := D.L) (int_to_rat_coe z) * map_to_real_x e * left_mult_conjugation D.L y +
+        transpose_relation D.L ℝ * ad D.L ℝ (int_to_rat_coe z) * c1.eq - transpose_relation D.L ℝ * c2 * map_to_real_x e) (by
+      rw [mul_neg, trace_neg, ← mul_assoc, trace_mul_comm, ← mul_assoc, ← mul_assoc, e2, t0, neg_zero])
+    rw [ad_antisymmetric_simultaneous_diagonalization_lie, ← g_inverse_lipschitz t w, mulVec_mulVec, ← nonzero_weight_existence_main_implication_chains_2 _ (coe_mem_real_span u), this, zero_mulVec, neg_zero]
+  clear g1 g2 a1 a2 a3
+  obtain ⟨A, a1, a2, a3⟩ := height_bind_le s1
+  have cm : ∀ j, Commute (ad D.L ℝ y) (ad D.L ℝ (int_to_rat_coe (cast_vec_int_to_rat (A j)))) := fun j => sub_eq_zero.1 (by
+    rw [← ad_antisymmetry_lie_algebra_adjoint_properties, mem_span_iff_ad_zero.1 (coe_mem_real_span (a2 j).2) y m.2.2, ad_zero_simultaneous_diagonalization_lie])
+  have cc' : ∀ j, Commute (D.embed_right_real y) ((ad D.L ℤ (A j)).map (algebraMap ℤ ℂ)) := fun j => by
+    rw [← Lie_action_realification_commutes, data_bundle_almost_complex_lattice_automorphic.embed_right_real, ad_complex_lifts_real]; exact (cm j).map Complex.ofRealHom.mapMatrix
+  have star_pair_index : ∀ B : sq_matrix D.n ℤ, (-B).map (algebraMap ℤ ℂ) = -B.map (algebraMap ℤ ℂ) := map_neg (algebraMap ℤ ℂ).mapMatrix
+  choose τ t1 t2 using fun j => idempotent_trace_decomposition (idempotent_elements h.1).1 ((((cc' j).smul_left Complex.I).sub_left ((cc' j).pow_left 2)).smul_left _)
+  choose τ' u1 double_submodule_via_product using fun j => idempotent_trace_decomposition (idempotent_elements h.1).2 ((((cc' j).smul_left Complex.I).add_left ((cc' j).pow_left 2)).smul_left _).neg_left.neg_right
+  have r : ∀ j μ, set_indicator_representation ((ad D.L ℤ (A j)).map (algebraMap ℤ ℂ)) μ → μ.re = 0 ∧ ‖μ‖ ≤ (D.n * (D.n * (p₁.eval x * κ)) : ℕ) := fun j μ v =>
+    ⟨skew_adjoint_eigenvalue_imaginary (posDef_simultaneous_diagonalization_lie one_point_to_pair_snd) (by
+      have : Commute (left_mult_conjugation D.L y) _ := (Commute.one_left _).add_left (((cm j).pow_left 2).smul_left _)
+      rw [neg_j_times_tau]
+      linear_combination (norm := noncomm_ring) -(ad_transpose_anti_commute (L := D.L) (int_to_rat_coe (cast_vec_int_to_rat (A j))) * left_mult_conjugation D.L y) - transpose_relation D.L ℝ * this.eq) (Lie_action_realification_commutes _ ▸ v),
+      eigenvalue_bound_integer_matrix (hκ _ _ (a1 j)) v⟩
+  obtain ⟨G, g1, g2⟩ := rel (N := 1 + (D.n + D.n)) (Y := D.n * (D.n * (p₁.eval x * κ))) (fun j => X * ((ad D.L ℤ (A j)).charpoly * (-ad D.L ℤ (A j)).charpoly))
+    (fun j => ⟨monic_X.mul ((charpoly_monic _).mul (charpoly_monic _)), natDegree_mul_le.trans (add_le_add natDegree_X_le
+      (natDegree_mul_le.trans (by simp)))⟩) (fun j μ z => by
+      simp only [map_mul, aeval_X, mul_eq_zero, ← eigenvalue_int_matrix_iff_charpoly_aeval, star_pair_index] at z
+      rcases z with rfl | z | ⟨v, v0, z⟩
+      exacts [⟨rfl, norm_zero.trans_le (Nat.cast_nonneg _)⟩, r j μ z, by
+        simpa only [Complex.neg_re, neg_eq_zero, norm_neg] using r j (-μ) ⟨v, v0, by rw [neg_smul, ← z, neg_mulVec, neg_neg]⟩])
+    (fun p => Sum.elim (τ p.1) (τ' p.1) p.2) (by
+      simp only [map_mul, aeval_X, mul_eq_zero, ← eigenvalue_int_matrix_iff_charpoly_aeval, star_pair_index]
+      rintro ⟨j, k | k⟩
+      exacts [(t2 j k).imp_right .inl, (double_submodule_via_product j k).imp_right .inr])
+  let I : nat_le_mul_class D.n := U ⊓ ⨅ t ∈ D.minimal_sub_object y, (dot_product t).comap (transpose_relation D.L ℚ).mulVecLin
+  have i_two_ge_one : ∀ z, z ∈ I ↔ z ∈ U ∧ ∀ t ∈ D.minimal_sub_object y, t ⬝ᵥ transpose_relation D.L ℚ *ᵥ z = 0 := fun z => by simp only [I, Submodule.mem_inf, Submodule.mem_iInf]; rfl
+  have nd : ∀ {V}, D.compatible_tau_lie V y → ∀ w ∈ V, (∀ t ∈ V, t ⬝ᵥ transpose_relation D.L ℚ *ᵥ w = 0) → w = 0 := fun n w a k => funext fun j => Rat.cast_eq_zero.1
+    (congrFun (nondegenerate_on_span n _ (coe_mem_real_span a) (rational_orthogonality_lifts_to_real fun t b => (dot_product_symmetry ..).trans (k t b))) j)
+  have s2 : transfer_structure_congruence.bounded_rational_submodule I (p₂.eval x) := by
+    simp only [p₂, eval_mul, eval_add, eval_pow, eval_C]
+    rw [Fintype.card_sum, Fintype.card_fin] at g1
+    refine ha _ A G _ _ a1 g1 (fun z k => (a3 z).1 ⟨k.1, mem_iff_ad_zero.2 fun t w => nd (strong_implies_weak_condition m) _ (ad_antisymmetric_simultaneous_diagonalization_lie t z ▸ neg_mem (id z k.1 t w)) fun t' w' =>
+      neg_eq_zero.1 ((ad_skew_orthogonality ..).symm.trans (((i_two_ge_one z).1 k).2 _ (m.2.1 t w t' w')))⟩) fun s => Iff.trans ?_ (g2 s)
+    have u := (a3 _).2 ⟨s, rfl⟩
+    rw [show ∑ j, s j • ∑ k, Sum.elim (τ j) (τ' j) k = Complex.I * (y ⬝ᵥ transpose_relation D.L ℝ *ᵥ int_to_rat_coe (s ᵥ* map_int_to_rat A) : ℝ) by
+      simp only [real_map_vec_mul_expansion, mulVec_sum, mulVec_smul, dotProduct_sum, dotProduct_smul, Complex.ofReal_sum, Finset.mul_sum, ad_trace_bilinear_form, Fintype.sum_sum_type,
+        Sum.elim_inl, Sum.elim_inr, ← t1, ← u1]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [← trace_add, mul_neg, ← sub_eq_add_neg, ← sub_mul, show D.pm y - D.filter_add_step y = Complex.I • D.embed_right_real y by rw [data_bundle_almost_complex_lattice_automorphic.pm, data_bundle_almost_complex_lattice_automorphic.filter_add_step]; module,
+        smul_mul_assoc, trace_smul, ← Lie_action_realification_commutes, data_bundle_almost_complex_lattice_automorphic.embed_right_real, ad_complex_lifts_real]
+      simp [Rat.smul_def, trace, mul_apply, mul_left_comm], mul_eq_zero_iff_left Complex.I_ne_zero, Complex.ofReal_eq_zero, i_two_ge_one, and_iff_right (show _ ∈ U from u.1)]
+    generalize s ᵥ* map_int_to_rat A = z at *
+    refine ⟨fun k => (dot_product_symmetry ..).trans (rational_orthogonality_lifts_to_real (fun t w => (dot_product_symmetry ..).trans (k t w)) y m.2.2), fun k t w => (dotProduct_comm ..).trans ?_⟩
+    refine (show D.minimal_sub_object y ≤ D.minimal_sub_object y ⊓ dot_product (transpose_relation D.L ℚ *ᵥ z) from sInf_le ⟨fun a p b q => ⟨m.2.1 a p.1 b q.1, (dotProduct_comm (transpose_relation D.L ℚ *ᵥ z) _).trans ?_⟩,
+      toR_mem_span_toR.2 fun φ => ⟨toR_mem_span_toR.1 m.2.2 φ, ?_⟩⟩) w |>.2
+    · rw [ad_skew_orthogonality, mem_iff_ad_zero.1 u.2 a p.1, mulVec_zero, dotProduct_zero, neg_zero]
+    · have := congrArg φ k
+      rw [show transpose_relation D.L ℝ = map_to_real_x (transpose_relation D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, coe_matrix_vecMul_commute, dotProduct, map_sum, map_zero] at this
+      exact Eq.trans (a := ∑ i, (transpose_relation D.L ℚ *ᵥ z) i • φ (y i)) (Finset.sum_congr rfl fun i _ => ((φ.map_smul _ _).symm.trans (congrArg φ ((Rat.smul_def ..).trans (mul_comm ..))))) this
+  obtain ⟨S, c1, c2⟩ := hb U x sp
+  simp only [eval_mul, eval_add, eval_pow, eval_C, eval_X]
+  have val_D_L : ∀ z, cast_vec_int_to_rat (transpose_relation D.L ℤ *ᵥ z) = transpose_relation D.L ℚ *ᵥ cast_vec_int_to_rat z := fun z => funext fun i => (Int.castRingHom ℚ).map_mulVec _ z i
+  refine hc _ _ ⟨S ∪ (transpose_relation D.L ℤ *ᵥ ·) '' {z | cast_vec_int_to_rat z ∈ I ∧ ∀ i, |z i| ≤ (p₂.eval x : ℕ)}, ?_, fun t => ⟨fun w => ?_, fun k => ?_⟩⟩
+  · rintro _ (w | ⟨z, w, rfl⟩) i
+    · exact (c1 _ w i).trans (Int.ofNat_le.2 (Nat.le_add_right ..))
+    · exact (extract_witness_from_existential_bounded_field_degree_framework (fun l => (Int.natCast_natAbs _).symm.trans_le (Int.ofNat_le.2 (hk (i, l)))) w.2).trans (Int.ofNat_le.2 (Nat.le_add_left ..))
+  · rintro _ (u | ⟨z, u, rfl⟩)
+    exacts [(c2 t).1 (le w) _ u, val_D_L z ▸ ((i_two_ge_one _).1 u.1).2 t w]
+  have col_dot_symm : ∀ t ∈ U, ∃ b ∈ D.minimal_sub_object y, t - b ∈ I := fun t u => (orthogonal_complement_projection _ (fun w a k => nd (strong_implies_weak_condition m) w a fun t b => (dot_product_symmetry ..).trans (k t b)) t).imp
+    fun b v => ⟨v.1, (i_two_ge_one _).2 ⟨sub_mem u (le v.1), fun t w => (dot_product_symmetry ..).trans (v.2 t w)⟩⟩
+  obtain ⟨b, w, v⟩ := col_dot_symm t ((c2 t).2 fun s w => k s (.inl w))
+  have o := lift_equiv (W := (dot_product t).comap (transpose_relation D.L ℚ).mulVecLin) s2 fun z p q => (congrArg _ (val_D_L z)).symm.trans (k _ (.inr ⟨z, ⟨p, q⟩, rfl⟩))
+  refine sub_eq_zero.1 (nd (strong_implies_weak_condition h) _ v.1 fun s u => ?_) ▸ w
+  obtain ⟨b', w', v'⟩ := col_dot_symm s u
+  rw [← sub_add_cancel s b', add_dotProduct, ((i_two_ge_one _).1 v).2 b' w', add_zero, dot_product_symmetry, sub_dotProduct, ((i_two_ge_one _).1 v').2 b w, sub_zero]
+  exact o v'
+theorem map_compose_law : main_implication_chain_lie_algebra := fun _ _ _ _ _ _ => degree_bound_growth_property
+
+end almost_complex_lattice_automorphic.derivation_basis_structure.eigenvalue_lattice_bounds

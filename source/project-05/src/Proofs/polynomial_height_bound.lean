@@ -1,0 +1,13 @@
+module
+public import Proofs.sequence_property_transfer
+
+@[expose] public section
+
+noncomputable section
+namespace valuation_height_bounds_4.derivation_height_main
+
+theorem conjunction_single_multi_poly_height_bound : homogenization_height_bounds := fun _ _ left_kernel_of_one_minus_eps hT h_hypothesis_2 h_weighted_homog_sum h_homogeneous_sum_bound h_context hIM h_height_bound_7 =>
+  ⟨homogenization_height_bounds.transfer_property_between_sequences_homogenization_height_bounds_3 left_kernel_of_one_minus_eps hT h_hypothesis_2 h_weighted_homog_sum h_homogeneous_sum_bound hIM h_height_bound_7,
+    homogenization_height_bounds.transfer_property_between_sequences_homogenization_height_bounds_2 left_kernel_of_one_minus_eps hT h_hypothesis_2 h_weighted_homog_sum h_homogeneous_sum_bound h_context h_height_bound_7⟩
+
+end valuation_height_bounds_4.derivation_height_main

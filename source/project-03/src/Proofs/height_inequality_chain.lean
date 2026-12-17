@@ -1,0 +1,15 @@
+module
+public import Proofs.discriminant_height_bound
+public import Proofs.derivation_matrix_identity
+public import Proofs.ball_containment_valuation_bounds
+public import Proofs.root_height_tower_bound
+public import Proofs.auxiliary_real_inequalities
+
+@[expose] public section
+
+namespace bounded_height_framework.gaussian_theta_transformations.single_map_equivalence_data
+
+public theorem threshold_divisor : main_log_height_bound :=
+  main_log_height_bound.main_result_internal main_log_height_bound.main_result_main_log_height_bound main_log_height_bound.main_theorem_main_log_height_bound main_log_height_bound.main_result_111 main_log_height_bound.auxiliary_real_inequality_theorem
+
+end bounded_height_framework.gaussian_theta_transformations.single_map_equivalence_data

@@ -1,0 +1,32 @@
+module
+public import Proofs.oracle_degree_bound
+public import Proofs.p_adic_valuation_bounds
+public import Proofs.witt_frobenius_coefficients
+public import Proofs.weight_filtration_graded
+public import Proofs.bounded_height_main
+public import Proofs.filtration_shift_bound
+public import Proofs.witt_vector_eval_ideal
+public import Proofs.determinant_norm_bounds
+public import Proofs.witt_vector_p_adic
+public import Proofs.minimal_poly_coeff_bound
+public import Proofs.poly_remainder_determinant
+public import Proofs.witt_vector_char_zero_identity
+public import Proofs.null_ideal_monotonicity
+public import Proofs.minkowski_house_bound
+public import Proofs.witt_vector_eval_identity
+public import Proofs.cubic_degree_bound
+public import Proofs.witt_vector_submodule_membership
+public import Proofs.aeval_minpoly_properties
+public import Proofs.house_value_bounds
+public import Proofs.witt_vector_coordinate_poly
+
+@[expose] public section
+
+noncomputable section
+namespace bounded_height_framework
+
+theorem oracle_property_combined_degree_bound_relation :
+    oracle_property block_size_eq :=
+  multivariate_identity_with_integral_basis (chain_of_propositions_holds) (exists_integral_element_small_house_bounded_height_framework_3) (minimal_polynomial_coefficient_bound_main) (idempotent_discrete_scaling) (coordinate_valuation_bound_restated) (norm_polynomial_representation_exists) (trivial_coefficient_lift_bound_instance_bounded_height_framework) (hensel_implies_target_bounded_height_framework_2) (witt_vector_p_adic_complete_instance) (main_congruence_condition_result) (main_theorem_implication_chain_holds_bounded_height_framework) (main_result_instance_bounded_height_framework) (main_theorem_bounded_height_framework) (indeterminate_image_under_witt_frobenius) (null_ideal_monotonicity_bounded_height_framework_2) (main_result_45) (witt_vector_ideal_composition_result main_result_instance_bounded_height_framework main_theorem_bounded_height_framework) (number_field_witt_coefficient_identity_holds) (main_result_holds_3)
+
+end bounded_height_framework

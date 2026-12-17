@@ -1,0 +1,17 @@
+import Proofs.flat_existence_bounds
+import Proofs.flat_ring_instance
+import Proofs.flat_two_instance
+import Proofs.house_bound_approximation
+
+namespace bounded_height_framework.Flat
+open bounded_height_framework.algebraic_number_theory_minkowski
+
+theorem flat_property_a_holds : flatness_condition_prop :=
+  flat_existence_from_ring_and_frame m_divisibility_ideal_property_holds (main_result_51 different_ideal_kahler_vanishing main_ideal_surjectivity_theorem) bounded_divisor_existence_algebraic_number_theory_minkowski_2
+
+theorem flat_property_b_at_index_two : flat_symmetric_bound paired_orthogonality.flat_growth_function (algebraic_number_theory_minkowski.paired_orthogonality.tower_exponent_bound_main_estimates_and_descent 2) :=
+  (flat_conclusion_with_bounds flat_property_a_holds flat_ring_instance paired_orthogonality.seq_elem).1
+
+theorem flat_property_c_holds : flat_complexity_bound := (flat_conclusion_with_bounds flat_property_a_holds flat_ring_instance paired_orthogonality.seq_elem).2
+
+end bounded_height_framework.Flat

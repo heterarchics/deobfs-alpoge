@@ -1,0 +1,158 @@
+import Proofs.main_implication_chain_8
+import Proofs.integrality_implication_chain
+import Proofs.opaque_implication_chain_13
+import Proofs.homogeneous_integrality
+import Proofs.spectral_implication
+import Proofs.span_characterization
+import Proofs.bounded_degree_implication
+import Proofs.gen_span_transfer
+import Proofs.main_implication_chain_5
+import Proofs.spectral_valuation_transfer
+import Proofs.spectral_sl2_descent
+import Proofs.eventually_holds_property
+import Proofs.analytic_equiv_axioms
+import Proofs.analytic_ring_closure
+import Proofs.well_defined_polynomials
+import Proofs.homogeneous_poly_characterization
+import Proofs.poly_divisibility_chain
+import Proofs.pointwise_method_implication
+import Proofs.symmetric_function_composition
+import Proofs.isderm_structure_vanishing
+import Proofs.matrix_inverse_implication_chain
+import Proofs.witness_data_regularity
+import Proofs.analytic_data_height_bound
+import Proofs.main_implication_chain_4
+import Proofs.valuation_approximation_transfer
+import Proofs.parametric_existence
+import Proofs.implication_chain_prop
+import Proofs.valuation_bound_extension
+import Proofs.phi_commutes_operations
+import Proofs.opaque_height_implication
+import Proofs.root_bound_valuation
+import Proofs.derivation_vanishing_poly
+import Proofs.homogeneous_solution_lift
+import Proofs.field_existence_approximation
+import Proofs.main_implication_chain_6
+import Proofs.tower_bound_implication_chain
+import Proofs.height_bounded_arithmetic
+import Proofs.bounded_transcendence_implication
+import Proofs.evaluation_matrix_nondegeneracy
+import Proofs.ring_hom_matrix_substitution
+import Proofs.implication_chain_main_2
+import Proofs.eight_hypothesis_chain
+import Proofs.type_implication_chain
+import Proofs.hypothesis_chain_implication
+import Proofs.chained_implication_bounds
+import Proofs.homogeneous_poly_embedding
+import Proofs.spectral_sl2_descent_2
+import Proofs.spectral_sl2_technical
+import Proofs.main_implication_chain_7
+import Proofs.main_implication_chain_3
+import Proofs.spectral_sl2_implication_chain
+import Proofs.lattice_reduction_complement
+import Proofs.lattice_reduction_implication
+import Proofs.chain_zero_implication
+import Proofs.schmidt_subspace_height_2
+import Proofs.lattice_reduction_aux
+import Proofs.dimension_bound_monotone
+import Proofs.spectral_bundle_implication
+import Proofs.exponential_bound_inequalities
+import Proofs.primrec_arithmetic
+import Proofs.bounded_coeff_base_case
+import Proofs.computable_height_bounds_5
+import Proofs.ring_hom_evaluation_commute
+import Proofs.computable_height_bound_5
+import Proofs.denominator_valuation_approx
+import Proofs.norm_quotient_bound_estimates
+import Proofs.ideal_power_membership_bound
+import Proofs.valuation_condition_bounds
+import Proofs.lattice_basis_coordinate_bound
+import Proofs.trace_valuation_bounds
+import Proofs.spectrum_approximation
+import Proofs.height_bound_finiteness_2
+import Proofs.nonvanishing_preservation
+import Proofs.computable_height_closure
+import Proofs.polynomial_eval_closure
+import Proofs.bounded_rational_combination
+import Proofs.graded_data_measurable_structure
+import Proofs.closure_computability
+import Proofs.auxiliary_data_existence
+import Proofs.degree_component_prime
+
+open derivation_frame_existence.primcodable_structure
+
+namespace ideal_saturation_main_theorems.E
+
+theorem instance_C0 : main_theorem_interface where
+  hilbert_nullstellensatz_2 := main_implication_main_implication_chain_5_3
+  integrality_indep := conjunction_implies_main_implication_chain_5
+  conductor := opaque_implication_chain_5
+  level := opaque_implication_chain_for_transcendence_basis
+  smooth_case_iff_characterization := implication_chain_main_implication_chain_5_4
+  main_implication_chain_11 := span_characterization_alg_closed_main_implication_chain_5_3
+  bounded_degree_equiv := implication_chain_auxiliary_to_bounded_degree
+  complex_equiv_cond := seven_hypotheses_implication_chain
+  homogeneous_implication := main_implication_chain_four_terms
+  valuation_ring_transfer := main_result_E_main_implication_chain_5
+  ring_injection_descent := implication_chain_main_implication_chain_5_2
+  main_implication_26 := main_implication
+  equiv_main_axioms_2 := analytic_data_implies_equiv_main_axioms
+  h_equiv_ring_ops_closed := analytic_data_implies_ring_operations_closed
+  equiv_linear_algebra := main_composition_theorem_main_implication_chain_5_3
+  equiv_divisibility := main_implication_chain_main_implication_chain_5_7
+  equiv_resultant_prop := main_implication_chain_main_implication_chain_5_5
+  w_pointwise_method := main_theorem_pointwise_method_implication
+  coeff_matrix_factorization := main_composition_theorem_main_implication_chain_5_2
+  h_pointwise_witness := three_hypothesis_to_conclusion_in_module
+  pointwise_linear_comb := main_implication_chain_main_implication_chain_5_3
+  implies_pointwise_2 := main_implication_main_implication_chain_5_2
+  search := analytic_data_implies_primitive_recursive_height_bound
+  nonsingular_solution_bound_2 := main_theorem_implication_chain_2_main_implication_chain_5
+  dependent_sol_bound := main_theorem_implication_chain_main_implication_chain_5
+  power_series_closure_2 := main_consequence_main_implication_chain_5
+  monotone_majorization_2 := implication_chain_main_implication_chain_5_5
+  valuation_bound_asymptotic_2 := composite_implication_valuation_bound
+  h_embedding_implication := implication_chain_of_opaque_props
+  height_implication := opaque_implication_chain_main_implication_chain_5
+  chain_step_5 := implication_chain_main_implication_chain_5_3
+  valuation_frame := theta_environment_implication_chain
+  h_dependent_bound := main_type_signature_conclusion
+  h_interp_case := main_implication_chain_full_main_implication_chain_5
+  h_interpolation_case := main_implication_chain_main_implication_chain_5_6
+  ideal_divisor_exists := opaque_implication_chain_result_main_implication_chain_5
+  matrix_inverse_bound_2 := main_implication_of_three_hypotheses
+  exists_floor_interval := bounded_by_Q_implication
+  integral_solution := main_implication_main_implication_chain_5_4
+  embedding_bound := implies_chain_in_E
+  base_change_bound_2 := chained_implication_main_implication_chain_5_2
+  height_growth_bound_2 := eight_hypothesis_implication_chain
+  nonvanishing_det_implication := chain_of_type_implications
+  valuation_subring_transfer_6 := chain_of_four_hypotheses_implies_conclusion_main_implication_chain_5
+  gl_matrix_coeff_bound := chained_implication_main_implication_chain_5_3
+  complex_embedding_factor := opaque_chain_implies_complex_embedding
+  alg_ext_val_bound := namespace_theorem
+  base_field_bound := main_theorem_type_signature_main_implication_chain_5
+  matrix_bound := theorem_implication_chain_main_implication_chain_5
+  lattice_reduction_2 := main_implication_chain_main_implication_chain_5_4
+  lattice_reduction_dual := chain_of_implications_main_implication_chain_5
+  lattice_complement := e_lattice_reduction_complement_from_data
+  combined_lattice_reduction := chain_of_implications_to_combined_lattice_reduction
+  h_e_lattice := chain_implies_zero
+  h_combined_implication_2 := positivity_and_ratio_bound_existence
+  lattice_reduction := auxiliary_implies_lattice_reduction
+  ideal_height_bound := monotone_ok_implies
+  ideal_enumeration_bound := theorem_implication_2
+  extend_nnreal_function := auxiliary_implication_chain_to_conjunction
+
+theorem environment_data_instance : environment_bundle :=
+  have l := derivation_frame_existence.instance_of_structure
+  ⟨implies_spectral_sl2_analytic_3, base_case_finite_dimensional, implication_to base_case_finite_dimensional, transcendence_transfer_holds, subharmonic_global_bound_chain base_case_finite_dimensional, bounded_coefficients_implies_valuation_ring_approximation base_case_finite_dimensional, tower_bound_properties_instance, base_hypotheses_imply_main_result, triple_implication_chain_spectral_sl2_analytic implies_spectral_sl2_analytic_3 tower_bound_properties_instance base_case_finite_dimensional, lattice_basis_coordinate_bound_top_level,
+    main_composition_theorem_computable_height_bounds_4 implies_spectral_sl2_analytic_3 tower_bound_properties_instance l.valuation_facts lattice_basis_coordinate_bound_top_level (l.traceDual l.valuation_facts) l.trace_bnd_implies_norm_bnd, height_one_spectrum_approximation_from_closure_and_tower implies_spectral_sl2_analytic_3 tower_bound_properties_instance, height_bound_implies_finite_set l.height_bound_14⟩
+
+theorem analytic_data_instance : analytic_data :=
+  have k := full_closure_structure_holds
+  have m := implication_between_properties k
+  have v := main_implication_spectral_sl2_analytic_7 k m
+  ⟨k, derivation_compatibility_under_update_computable_height_bounds_4, bounded_minimization_computable_holds, m, v, theorem_spectral_sl2_analytic k m, implication_chain_computable_height_bounds_4_3 k m v, main_implication_chain_7 k m v (theorem_spectral_sl2_analytic k m) (implication_chain_computable_height_bounds_4_3 k m v)⟩
+
+end ideal_saturation_main_theorems.E

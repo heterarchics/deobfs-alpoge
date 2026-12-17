@@ -1,0 +1,8 @@
+import Proofs.extended_scheme_structure
+import Proofs.pullback_proper_flat_smooth
+
+namespace bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties
+
+theorem pullback_proper_flat_smooth_characterization_extended_scheme_height_properties_2 : pullback_proper_flat_smooth_char := smoothness_criterion_derivations lifted_weighted_sum (lemma_k_prop_b lifted_weighted_sum) main_result_246
+
+end bounded_height_framework.scheme_height_bounds.extended_scheme_height_properties

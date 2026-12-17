@@ -1,0 +1,15 @@
+import Proofs.opaque_arith_geo_theorem
+import Proofs.bogomolov_period_bound
+import Proofs.box_twist_composition
+import Proofs.main_conjunction_bundle
+import Proofs.analytic_continuation_axioms
+import Proofs.root_continuity_instances
+
+namespace bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system
+
+theorem full_implies_reduced : reduced_arithmetic_data := zeta_function_structure.seq_elem.top (main_hypothesis_bundle_assembled f_is_additive (step_finite_decomposition.full_implies_reduced f_is_additive).restrict_analytic_to_real_segment)
+
+theorem iterate_pair_distinct : global_bound_from_system :=
+  opaque_theorem_with_function_arguments full_implies_reduced cell_complex_analytic_continuation.seq_elem (fun p => bogomolov_main_from_period p valid_partition_main_estimates_and_descent.instance_root_continuity_and_factorization_4) logarithmic_growth_bound_instance
+
+end bounded_height_framework.height_bound_conjectures_2.resolution_approximation_system

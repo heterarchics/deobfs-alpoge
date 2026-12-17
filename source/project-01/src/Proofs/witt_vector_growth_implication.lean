@@ -1,0 +1,8 @@
+import Proofs.langlands_chamber_conditions
+
+namespace bounded_height_framework_2.witt_vector_valuation_filtration
+open bounded_height_framework_2.V.four_distinct_indices
+
+def main_implication_statement_witt_vector_valuation_filtration_3_2 : Prop := growth_hierarchy_axioms_number_field_approximation_and_witt_vectors → parameter_inequality_witt_vector_valuation_filtration_3
+
+end bounded_height_framework_2.witt_vector_valuation_filtration
