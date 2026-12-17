@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/hypothesis_squarefree_density_holds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/hypothesis_squarefree_density_holds.lean (project-05; old path P/M20870.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M20870.lean" data-proposed="Modules/hypothesis_squarefree_density_holds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/hypothesis_squarefree_density_holds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/hypothesis_squarefree_density_holds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M20870.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/hypothesis_squarefree_density_holds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M20870.lean</code> · old module <code>P.M20870</code> · proposed module <code>Modules.hypothesis_squarefree_density_holds</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">67 lines</span>
+    <span class="pill">2,404 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/threshold_n0_def.html">Modules/threshold_n0_def.lean</a> <span class="small muted">old: P/M55174.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/main_result_m93970_a.html">Modules/main_result_m93970_a.lean</a> <span class="small muted">old: P/M93970.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u208450"><span class="mini-kind">lemma</span> count_integer_roots_lower_bound</a></li><li><a href="#u208451"><span class="mini-kind">lemma</span> real_inequality_bound_valuation_height_bounds_5_3</a></li><li><a href="#u208452"><span class="mini-kind">theorem</span> hypothesis_squarefree_density_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u208450" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u208450">count_integer_roots_lower_bound</a><span class="pill private">private</span><code class="decl-old">w387988.w038570</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M20870.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma count_integer_roots_lower_bound (f : ℤ[X]) {M N : ℕ} (hMN : 2 * M ≤ N) :
+    count_kth_power_divisor_interval f 2 M M ≤
+      ((Finset.Icc 1 N).filter fun n : ℕ =&gt; k_th_power_free 2 (f.eval (n : ℤ))).card</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w038570 (f : ℤ[X]) {M N : ℕ} (hMN : 2 * M ≤ N) :
+    w240557 f 2 M M ≤
+      ((Finset.Icc 1 N).filter fun n : ℕ =&gt; w074685 2 (f.eval (n : ℤ))).card</pre></details><div class="docstring"><p class="stmt">For polynomial f over ℤ with 2M ≤ N, the count of n in [1,N] where f(n) has a 2-adic factor of multiplicity ≥ M is at_matrix_step_filtration_foundations least the M-th 2-adic valuation count of f.</p><p class="mean">Lower-bounds_semiabelian the number of integer roots with high 2-adic valuation.</p></div><div class="decl-meta small muted">lines 12–27 · proof 378 B · sig 174 B · tags: polynomial, valuation, counting, number theory</div></section><section class="decl" id="u208451" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u208451">real_inequality_bound_valuation_height_bounds_5_3</a><span class="pill private">private</span><code class="decl-old">w387988.w444299</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M20870.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma real_inequality_bound_valuation_height_bounds_5_3 {t c M N x : ℝ} (ht : 0 &lt; t) (hM : 0 ≤ M)
+    (hc : 1 / (2 * t) ≤ c) (hN : N ≤ 4 * M) (hx : c * M - M / (4 * t + 1) ≤ x) :
+    N / (16 * t) ≤ x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w444299 {t c M N x : ℝ} (ht : 0 &lt; t) (hM : 0 ≤ M)
+    (hc : 1 / (2 * t) ≤ c) (hN : N ≤ 4 * M) (hx : c * M - M / (4 * t + 1) ≤ x) :
+    N / (16 * t) ≤ x</pre></details><div class="docstring"><p class="stmt">Given 0 &lt; t, 0 ≤ M, 1/(2t) ≤ c, N ≤ 4M, and cM - M/(4t+1) ≤ x_algebraic_group_decomposition, then N/(16t) ≤ x.</p><p class="mean">A technical real-variable inequality_vojta_tower_bounds used in a larger argument.</p></div><div class="decl-meta small muted">lines 29–42 · proof 408 B · sig 178 B · tags: inequality, real analysis, bounding</div></section><section class="decl" id="u208452" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u208452">hypothesis_squarefree_density_holds</a><code class="decl-old">w387988.w794574</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M20870.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem hypothesis_squarefree_density_holds : squarefree_density_property_with_bounds</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w794574 : w329246</pre></details><div class="docstring"><p class="stmt">Under the hypothesis no_kth_power_root_bound, the squarefree value density property holds_free_lattice_evaluation with specific N₀ and D bounds.</p><p class="mean">States the main squarefree density result under a root-bound hypothesis.</p></div><div class="decl-meta small muted">lines 45–69 · proof 1070 B · sig 26 B · tags: number-theory, squarefree, density</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u208450" data-anchor="u208450">count_integer_roots_lower_bound</a><a href="#u208451" data-anchor="u208451">real_inequality_bound_valuation_height_bounds_5_3</a><a href="#u208452" data-anchor="u208452">hypothesis_squarefree_density_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

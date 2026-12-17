@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/convex_partition_of_smooth_function.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/convex_partition_of_smooth_function.lean (project-02; old path P/M72235.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M72235.lean" data-proposed="Modules/convex_partition_of_smooth_function.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/convex_partition_of_smooth_function.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/convex_partition_of_smooth_function.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M72235.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/convex_partition_of_smooth_function.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M72235.lean</code> · old module <code>P.M72235</code> · proposed module <code>Modules.convex_partition_of_smooth_function</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">56 lines</span>
+    <span class="pill">2,237 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/base_extended_prop_structure.html">Modules/base_extended_prop_structure.lean</a> <span class="small muted">old: P/M10377.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/main_theorem_m32872.html">Modules/main_theorem_m32872.lean</a> <span class="small muted">old: P/M32872.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u172189"><span class="mini-kind">theorem</span> convex_partition_of_smooth_function</a></li><li><a href="#u172190"><span class="mini-kind">theorem</span> smooth_partition_of_unity_main</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u172189" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u172189">convex_partition_of_smooth_function</a><code class="decl-old">w439130.w705092.v651840.w213792.v044035</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M72235.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem convex_partition_of_smooth_function (n : ℕ) (B : Set (v506607 n)) (τ : v506607 n → ℝ) (hB : IsOpen B)
+    (hτ : w670651 B τ) : ∃ (k : ℕ) (O : Fin k → Set (v506607 n)) (t : Fin k → v506607 n → ℝ),
+    (∀ i, IsOpen (O i) ∧ Convex ℝ (O i) ∧ O i ⊆ B ∧ w670651 (O i) (t i)) ∧ τ = ∑ i, t i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 (n : ℕ) (B : Set (v506607 n)) (τ : v506607 n → ℝ) (hB : IsOpen B)
+    (hτ : w670651 B τ) : ∃ (k : ℕ) (O : Fin k → Set (v506607 n)) (t : Fin k → v506607 n → ℝ),
+    (∀ i, IsOpen (O i) ∧ Convex ℝ (O i) ∧ O i ⊆ B ∧ w670651 (O i) (t i)) ∧ τ = ∑ i, t i</pre></details><div class="docstring"><p class="stmt">A smooth function on an open set admits a partition into convex open sets with smooth pieces summing to it.</p><p class="mean">Provides a convex partition-of-unity decomposition_valuation_height_approximation for smooth functions.</p></div><div class="decl-meta small muted">lines 16–50 · proof 1535 B · sig 302 B · tags: smooth-function, convex, partition, analysis</div></section><section class="decl" id="u172190" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u172190">smooth_partition_of_unity_main</a><code class="decl-old">w439130.w705092.v651840.w213792</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M72235.lean&amp;line=54">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem smooth_partition_of_unity_main : v575130</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w213792 : v575130</pre></details><div class="docstring"><p class="stmt">Every open cover indexed by ι admits a C_construction_and_lipschitz_estimates² partition of unity subordinate to it with locally finite support.</p><p class="mean">Main existence result for smooth partitions of unity on arbitrary open covers.</p></div><div class="decl-meta small muted">lines 54–57 · proof 91 B · sig 26 B · tags: analysis, partition of unity, smooth, topology</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u172189" data-anchor="u172189">convex_partition_of_smooth_function</a><a href="#u172190" data-anchor="u172190">smooth_partition_of_unity_main</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

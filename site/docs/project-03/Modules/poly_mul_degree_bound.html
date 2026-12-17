@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/poly_mul_degree_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/poly_mul_degree_bound.lean (project-03; old path P/M41095.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M41095.lean" data-proposed="Modules/poly_mul_degree_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/poly_mul_degree_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/poly_mul_degree_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M41095.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/poly_mul_degree_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M41095.lean</code> · old module <code>P.M41095</code> · proposed module <code>Modules.poly_mul_degree_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">10 declarations</span>
+    <span class="pill">158 lines</span>
+    <span class="pill">6,680 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M41095.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/bounded_kernel_lift_property.html">Modules/bounded_kernel_lift_property.lean</a> <span class="small muted">old: P/M61271.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/lift_polynomial_vector.html">Modules/lift_polynomial_vector.lean</a> <span class="small muted">old: P/M26107.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u51911"><span class="mini-kind">def</span> adjugate_column_def</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">9</span></h3><ul><li><a href="#u51905"><span class="mini-kind">theorem</span> poly_mul_degree_bound</a></li><li><a href="#u51906"><span class="mini-kind">theorem</span> poly_degree_cancellation</a></li><li><a href="#u51907"><span class="mini-kind">theorem</span> fin_succ_equiv_degree_bound</a></li><li><a href="#u51908"><span class="mini-kind">theorem</span> fin_succ_equiv_degree_exact</a></li><li><a href="#u51909"><span class="mini-kind">theorem</span> fin_succ_equiv_degree_le_total</a></li><li><a href="#u51910"><span class="mini-kind">theorem</span> matrix_vec_mul_diagonal_decomposition</a></li><li><a href="#u51912"><span class="mini-kind">theorem</span> adjugate_column_orthogonality</a></li><li><a href="#u51913"><span class="mini-kind">theorem</span> adjugate_column_degree_bound</a></li><li><a href="#u51914"><span class="mini-kind">theorem</span> solution_degree_decomposition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u51905" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51905">poly_mul_degree_bound</a><code class="decl-old">w439130.w364882.w419133</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem poly_mul_degree_bound {R : Type*} [CommRing R] {p q : R[X]} {a b : ℕ}
+    (hp : p.degree ≤ a) (hq : q.degree &lt; b) : (p * q).degree &lt; (a + b : ℕ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w419133 {R : Type*} [CommRing R] {p q : R[X]} {a b : ℕ}
+    (hp : p.degree ≤ a) (hq : q.degree &lt; b) : (p * q).degree &lt; (a + b : ℕ)</pre></details><div class="docstring"><p class="stmt">If deg(p) ≤ a and deg(q) &lt; b, then deg(p*q) &lt; a + b.</p><p class="mean">Degree of a polynomial product is bounded by the sum of degree bounds.</p></div><div class="decl-meta small muted">lines 13–23 · proof 394 B · sig 145 B · tags: polynomial, degree, bound</div></section><section class="decl" id="u51906" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51906">poly_degree_cancellation</a><code class="decl-old">w439130.w364882.w988945</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem poly_degree_cancellation {R : Type*} [CommRing R] [IsDomain R] {p q : R[X]} {e E : ℕ}
+    (hp : p.degree = e) (h : (p * q).degree &lt; (e + E : ℕ)) : q.degree &lt; E</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w988945 {R : Type*} [CommRing R] [IsDomain R] {p q : R[X]} {e E : ℕ}
+    (hp : p.degree = e) (h : (p * q).degree &lt; (e + E : ℕ)) : q.degree &lt; E</pre></details><div class="docstring"><p class="stmt">If deg(p) = e and deg(p*q) &lt; e + E, then deg(q) &lt; E.</p><p class="mean">Degree cancellation: if product degree is small, q has small degree.</p></div><div class="decl-meta small muted">lines 25–33 · proof 284 B · sig 155 B · tags: polynomial, degree, domain</div></section><section class="decl" id="u51907" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51907">fin_succ_equiv_degree_bound</a><code class="decl-old">w439130.w364882.w281087</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fin_succ_equiv_degree_bound {f : MvPolynomial (Fin (n + 1)) k} {N : ℕ} (h : f = 0 ∨ f.degreeOf 0 &lt; N) :
+    (finSuccEquiv k n f).degree &lt; N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w281087 {f : MvPolynomial (Fin (n + 1)) k} {N : ℕ} (h : f = 0 ∨ f.degreeOf 0 &lt; N) :
+    (finSuccEquiv k n f).degree &lt; N</pre></details><div class="docstring"><p class="stmt">If f is zero or its degree in variable 0 is less than N, then finSuccEquiv preserves degree &lt; N.</p><p class="mean">Degree bound is preserved under the finSuccEquiv transformation.</p></div><div class="decl-meta small muted">lines 37–43 · proof 118 B · sig 132 B · tags: multivariate-polynomial, degree, equivalence</div></section><section class="decl" id="u51908" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51908">fin_succ_equiv_degree_exact</a><code class="decl-old">w439130.w364882.w012288</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fin_succ_equiv_degree_exact {Δ : MvPolynomial (Fin (n + 1)) k}
+    (hΔ : Δ.coeff (Finsupp.single 0 Δ.totalDegree) ≠ 0) : (finSuccEquiv k n Δ).degree = Δ.totalDegree</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w012288 {Δ : MvPolynomial (Fin (n + 1)) k}
+    (hΔ : Δ.coeff (Finsupp.single 0 Δ.totalDegree) ≠ 0) : (finSuccEquiv k n Δ).degree = Δ.totalDegree</pre></details><div class="docstring"><p class="stmt">If the leading coefficient of Δ at_matrix_step_filtration_foundations totalDegree is nonzero, then finSuccEquiv preserves its degree exactly.</p><p class="mean">Exact degree preservation under finSuccEquiv when leading coefficient is nonzero.</p></div><div class="decl-meta small muted">lines 45–53 · proof 241 B · sig 161 B · tags: multivariate-polynomial, degree, leading-coefficient</div></section><section class="decl" id="u51909" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51909">fin_succ_equiv_degree_le_total</a><code class="decl-old">w439130.w364882.w011264</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fin_succ_equiv_degree_le_total (f : MvPolynomial (Fin (n + 1)) k) :
+    (finSuccEquiv k n f).degree ≤ f.totalDegree</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w011264 (f : MvPolynomial (Fin (n + 1)) k) :
+    (finSuccEquiv k n f).degree ≤ f.totalDegree</pre></details><div class="docstring"><p class="stmt">The degree of finSuccEquiv(f) is at_matrix_step_filtration_foundations most the total degree of f.</p><p class="mean">finSuccEquiv does not increase total degree.</p></div><div class="decl-meta small muted">lines 55–60 · proof 133 B · sig 103 B · tags: multivariate-polynomial, degree, bound</div></section><section class="decl" id="u51910" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51910">matrix_vec_mul_diagonal_decomposition</a><code class="decl-old">w439130.w364882.w454483</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_vec_mul_diagonal_decomposition (hdiag : ∀ i j : T, c i j = if i = j then Δ else 0)
+    (u : ι → MvPolynomial (Fin (n + 1)) k) (i : T) :
+    (c *ᵥ u) i = Δ * u i + ∑ j ∈ Finset.univ.filter (· ∉ T), c i j * u j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w454483 (hdiag : ∀ i j : T, c i j = if i = j then Δ else 0)
+    (u : ι → MvPolynomial (Fin (n + 1)) k) (i : T) :
+    (c *ᵥ u) i = Δ * u i + ∑ j ∈ Finset.univ.filter (· ∉ T), c i j * u j</pre></details><div class="docstring"><p class="stmt">For a diagonal matrix c with diagonal Δ, (c*v)_i = Δ*v_i plus a sum over off-diagonal entries.</p><p class="mean">Decomposes matrix-vector product into diagonal and off-diagonal parts.</p></div><div class="decl-meta small muted">lines 65–72 · proof 210 B · sig 210 B · tags: matrix, vector, decomposition</div></section><section class="decl" id="u51911" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u51911">adjugate_column_def</a><code class="decl-old">w439130.w364882.w967582</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">def adjugate_column_def (c : Matrix T ι (MvPolynomial (Fin (n + 1)) k)) (Δ : MvPolynomial (Fin (n + 1)) k) (j : ι) :
+    ι → MvPolynomial (Fin (n + 1)) k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w967582 (c : Matrix T ι (MvPolynomial (Fin (n + 1)) k)) (Δ : MvPolynomial (Fin (n + 1)) k) (j : ι) :
+    ι → MvPolynomial (Fin (n + 1)) k</pre></details><div class="docstring"><p class="stmt">Defines a column vector: Δ at_matrix_step_filtration_foundations index j, -c(i,j) for i in T (i≠j), and 0 otherwise.</p><p class="mean">Constructs a column used in adjugate-like matrix operations.</p></div><div class="decl-meta small muted">lines 74–77 · proof 80 B · sig 148 B · tags: matrix, column, construction</div></section><section class="decl" id="u51912" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51912">adjugate_column_orthogonality</a><code class="decl-old">w439130.w364882.w459209</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=79">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem adjugate_column_orthogonality (hdiag : ∀ i j : T, c i j = if i = j then Δ else 0) {j : ι} (hj : j ∉ T) :
+    c *ᵥ adjugate_column_def c Δ j = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w459209 (hdiag : ∀ i j : T, c i j = if i = j then Δ else 0) {j : ι} (hj : j ∉ T) :
+    c *ᵥ w967582 c Δ j = 0</pre></details><div class="docstring"><p class="stmt">For a diagonal matrix c and j not in T, the product c * (adjugate column at_matrix_step_filtration_foundations j) equals zero.</p><p class="mean">The constructed column is in the kernel of the diagonal matrix.</p></div><div class="decl-meta small muted">lines 79–91 · proof 297 B · sig 127 B · tags: matrix, kernel, orthogonality</div></section><section class="decl" id="u51913" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51913">adjugate_column_degree_bound</a><code class="decl-old">w439130.w364882.w785142</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=94">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem adjugate_column_degree_bound {E : ℕ} (w788560 : Δ.totalDegree ≤ E) (w613851 : ∀ i j, (c i j).totalDegree ≤ E)
+    (j i : ι) : (adjugate_column_def c Δ j i).totalDegree ≤ E</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w785142 {E : ℕ} (w788560 : Δ.totalDegree ≤ E) (w613851 : ∀ i j, (c i j).totalDegree ≤ E)
+    (j i : ι) : (w967582 c Δ j i).totalDegree ≤ E</pre></details><div class="docstring"><p class="stmt">If Δ and all entries of c have total degree ≤ E, then each entry of the constructed column has total degree ≤ E.</p><p class="mean">Degree bound is preserved by the adjugate column construction.</p></div><div class="decl-meta small muted">lines 94–101 · proof 121 B · sig 160 B · tags: matrix, degree, bound</div></section><section class="decl" id="u51914" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51914">solution_degree_decomposition</a><code class="decl-old">w439130.w364882.w319761</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M41095.lean&amp;line=103">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem solution_degree_decomposition (w157548 : polynomial_division_by_leading) (hΔ : Δ.coeff (Finsupp.single 0 Δ.totalDegree) ≠ 0)
+    (hdiag : ∀ i j : T, c i j = if i = j then Δ else 0) {E : ℕ} (w788560 : Δ.totalDegree ≤ E)
+    (w613851 : ∀ i j, (c i j).totalDegree ≤ E) (x : ι → MvPolynomial (Fin (n + 1)) k)
+    (r : T → MvPolynomial (Fin (n + 1)) k) (hr : ∀ i, (finSuccEquiv k n (r i)).degree &lt; Δ.totalDegree)
+    (hx : c *ᵥ x = r) :
+    ∃ y, c *ᵥ y = r ∧ (∀ i, (finSuccEquiv k n (y i)).degree &lt; E) ∧
+      x - y ∈ Submodule.span (MvPolynomial (Fin (n + 1)) k)
+        {v | c *ᵥ v = 0 ∧ ∀ i, (v i).totalDegree ≤ E}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w319761 (w157548 : w887182) (hΔ : Δ.coeff (Finsupp.single 0 Δ.totalDegree) ≠ 0)
+    (hdiag : ∀ i j : T, c i j = if i = j then Δ else 0) {E : ℕ} (w788560 : Δ.totalDegree ≤ E)
+    (w613851 : ∀ i j, (c i j).totalDegree ≤ E) (x : ι → MvPolynomial (Fin (n + 1)) k)
+    (r : T → MvPolynomial (Fin (n + 1)) k) (hr : ∀ i, (finSuccEquiv k n (r i)).degree &lt; Δ.totalDegree)
+    (hx : c *ᵥ x = r) :
+    ∃ y, c *ᵥ y = r ∧ (∀ i, (finSuccEquiv k n (y i)).degree &lt; E) ∧
+      x - y ∈ Submodule.span (MvPolynomial (Fin (n + 1)) k)
+        {v | c *ᵥ v = 0 ∧ ∀ i, (v i).totalDegree ≤ E}</pre></details><div class="docstring"><p class="stmt">Given a diagonal matrix system c*x_algebraic_group_decomposition = r, there exists y solving it with bounded degree, and x_algebraic_group_decomposition - y lies in the kernel with bounded degree.</p><p class="mean">Decomposes any solution into a bounded-degree solution plus a bounded kernel element.</p></div><div class="decl-meta small muted">lines 103–167 · proof 2457 B · sig 623 B · tags: linear-system, degree, decomposition, kernel</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u51911" data-anchor="u51911">adjugate_column_def</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u51905" data-anchor="u51905">poly_mul_degree_bound</a><a href="#u51906" data-anchor="u51906">poly_degree_cancellation</a><a href="#u51907" data-anchor="u51907">fin_succ_equiv_degree_bound</a><a href="#u51908" data-anchor="u51908">fin_succ_equiv_degree_exact</a><a href="#u51909" data-anchor="u51909">fin_succ_equiv_degree_le_total</a><a href="#u51910" data-anchor="u51910">matrix_vec_mul_diagonal_decomposition</a><a href="#u51912" data-anchor="u51912">adjugate_column_orthogonality</a><a href="#u51913" data-anchor="u51913">adjugate_column_degree_bound</a><a href="#u51914" data-anchor="u51914">solution_degree_decomposition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+{
+ "spine": "project-04__BombieriLangHypersurface",
+ "project": "project-04",
+ "statement": "BombieriLangHypersurface",
+ "status": "ok",
+ "glossary_refs": 76,
+ "result": {
+  "statement_plain": "The public theorem `BombieriLangHypersurface.Statement` (proved by `bombieri_lang_statement_holds`) is the conjunction of three packages. (1) `WithForms`: the effective divisorial-models statement `Arithmetic.DivisorialModels.OneHypersurface` at the height bound `G g = ack 17 (g + 5)`, i.e. the Hilbert-irreducibility-type polynomial-existence predicate `hilbert_irreducibility_criterion_w484235` at that bound. (2) `FromEquations`: the projective-heights statements `Arithmetic.ProjectiveHeights.GeneralOver` (predicate `height_bound_property_w937632`) and `Arithmetic.ProjectiveHeights.OneHypersurfaceOver` (predicate `auxiliary_polynomial_existence_property`), both at `G g = ack 19 (g + 6)`. (3) `Arithmetic.VojtaInequality.SchemeSetting.SizedDataExist` (internal `main_existence_statement_w666077`): for every number field `k`, every projective variety `V` over `k` of general type of dimension `n`, there exist a primitive element `θ`, a relevant coordinate `b`, an integer `m`, an index map `T : Fin n → Fin (V.M+1)` and functions `f` such that for all sufficiently large `g` the indeterminate values `w`, `t` satisfy the effective size hypotheses `AlgOfSize`/`QuotOfSize` at level `g` and the divisorial hypothesis `BigDivisorial k m t f`.",
+  "definitions": [
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Bounded",
+    "proposed_name": "Bounded",
+    "meaning": "An integer multivariate polynomial has total degree ≤ g and sum of absolute coefficients ≤ 2^g; definitionally equal to the internal `bounded_multivariate_poly` (`w439130.V.w618655.v992012`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.Exceptional",
+    "proposed_name": "Exceptional",
+    "meaning": "A tuple t is exceptional at level e if some nonzero integer polynomial of size ≤ e vanishes at t; definitionally equal to the internal `bounded_algebraic_dependence` (`w439130.V.w618655.w536890`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize",
+    "proposed_name": "AlgOfSize",
+    "meaning": "x is algebraic over the y's with a defining polynomial of effective size ≤ g; definitionally equal to the internal `bounded_dependence_with_constant` (`w439130.V.w618655.w854558`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.QuotOfSize",
+    "proposed_name": "QuotOfSize",
+    "meaning": "x is a quotient a/b of integer polynomials of size ≤ g that does not vanish at w; definitionally equal to the internal `bounded_rational_expression` (`w439130.V.w618655.w913216`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety",
+    "proposed_name": "ProjVariety",
+    "meaning": "A projective variety encoded by a prime homogeneous ideal in MvPolynomial (Fin (M+1)) k with a relevant coordinate; interconvertible with the internal structure `projective_scheme_data` (`w439130.V.w052580.w475708`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.indeterminateValues",
+    "proposed_name": "indeterminateValues",
+    "meaning": "The tuple w in the function field sending `none` to θ and `some i` to coord i / coord b."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType",
+    "proposed_name": "IsGeneralType",
+    "meaning": "K has transcendence degree n over k and admits n+1 pluri-forms with algebraically independent ratios, regular on every divisorial valuation ring; built from `has_transcendence_basis`, `is_proportional_family`, `is_expressible_over_set`, `n_residue_valuation_subring` and `tensor_valuation_condition`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.BigDivisorial",
+    "proposed_name": "BigDivisorial",
+    "meaning": "The pluri-forms f i • (wedgeD t)^{⊗m} have independent ratios and are regular on all divisorial valuation rings; definitionally equal to the internal `satisfies_global_condition` (`w439130.V.w052580.w776944`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.DivisorialModels.OneHypersurface",
+    "proposed_name": "OneHypersurface",
+    "meaning": "Effective auxiliary-polynomial statement: under the size/divisorial hypotheses one finds a homogeneous integer polynomial Ψ of explicit size, not in the ideal, vanishing at every point of every number-field extension of bounded degree and discriminant; equivalent to the internal `hilbert_irreducibility_criterion_w484235`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.ProjectiveHeights.GeneralOver",
+    "proposed_name": "GeneralOver",
+    "meaning": "Vojta-type alternative: for a point x of V over a number field F, either x b = 0, or the ratios x(T l)/x b are exceptional at level G g, or logHeight x is bounded by G(g + finrank F)·(1 + log|disc F|); equivalent to the internal `height_bound_property_w937632`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.ProjectiveHeights.OneHypersurfaceOver",
+    "proposed_name": "OneHypersurfaceOver",
+    "meaning": "Same effective auxiliary-polynomial statement as OneHypersurface but with the size bound using G(g+d) rather than d·G(g+d); equivalent to the internal `auxiliary_polynomial_existence_property` (`w439130.w680124.w692478`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.SchemeSetting.SizedDataExist",
+    "proposed_name": "SizedDataExist",
+    "meaning": "Existence of the sized data (θ, b, m, T, f, g₀) making all effective hypotheses hold for all g ≥ g₀; equivalent to the internal `main_existence_statement_w666077`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.wedgeD",
+    "proposed_name": "wedgeD",
+    "meaning": "The wedge product of Kähler differentials; definitionally equal to the internal `kaehler_differential_wedge` (`w439130.V.w052580.w172914`)."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.PluriForm",
+    "proposed_name": "PluriForm",
+    "meaning": "Definitionally equal to the internal `tensor_exterior_power` (`w439130.V.w052580.w187923`), the m-th tensor power of the n-th exterior power of Ω[K/k]."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.IsRegularOn",
+    "proposed_name": "IsRegularOn",
+    "meaning": "Definitionally equal to the internal `n_residue_valuation_subring` (`w439130.w705092.w374723.w556954`): a valuation subring containing ℚ, proper, with n-1 elements whose nontrivial polynomials have valuation 1."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.HasTrdeg",
+    "proposed_name": "HasTrdeg",
+    "meaning": "Definitionally equal to the internal `has_transcendence_basis` (`w439130.V.w052580.w502629`): K/k admits a transcendence basis of cardinality n."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.IsDivisorial",
+    "proposed_name": "IsDivisorial",
+    "meaning": "Definitionally equal to the internal `tensor_valuation_condition` (`w439130.V.w052580.w736076`): a structural plus valuation-subring condition on tensor-product elements."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.IndependentRatios",
+    "proposed_name": "IndependentRatios",
+    "meaning": "Definitionally equal to the internal `is_proportional_family` (`w439130.V.w052580.w816067`): ω_0 nonzero and all other members scalar multiples of ω_0 by algebraically independent elements."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.IsExpressibleOver",
+    "proposed_name": "IsExpressibleOver",
+    "meaning": "Definitionally equal to the internal `is_expressible_over_set` (`w439130.V.w052580.w818004`): a tensor of exterior powers is a finite linear combination of wedge products with coefficients and entries in S."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.BoundedDegreeAlgebraic",
+    "proposed_name": "bounded_degree_algebraic_element",
+    "meaning": "An element a is σ-bounded-algebraic if there exists a nonzero integer polynomial of degree and coefficients bounded by σ vanishing at a (`w208684.v074912`); the auxiliary notion behind the internal auxiliary-polynomial construction."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.height_bound_simple",
+    "proposed_name": "height_bound_simple",
+    "meaning": "The simplified height bound `w439130.w680124.w535252`: a streamlined Vojta estimate for algebraic points under a nondegeneracy and transcendence condition, without polynomial auxiliary data."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.height_bound_main",
+    "proposed_name": "height_bound_main_w513902",
+    "meaning": "The effective Vojta alternative `w439130.V.w052580.w513902`: under algebraic independence, valuation conditions and a tensor condition, logHeight x / degree is bounded by a function of the discriminant."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.combined_bound_conclusion",
+    "proposed_name": "combined_bound_conclusion_w451509_181432",
+    "meaning": "The conclusion type `w439130.w534333.w451509`: existence of two computable parameters for which all four height-bound variants hold simultaneously; inhabited by `combined_height_bound_conclusion_v940478`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.iterated_triple_composition",
+    "proposed_name": "iterated_triple_composition_a",
+    "meaning": "The growth function `w439130.w534333.w958404`, defined as the third iterate of `w126701`; bounded above by a shifted Ackermann function via `g_bounded_by_ackermann`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.polynomial_transition_matrix_property",
+    "proposed_name": "polynomial_transition_matrix_property_v405209",
+    "meaning": "For a homogeneous G not in V.ideal, existence of transition polynomials a, b, h enabling a matrix representation on the cone set S (`w439130.w772194.v405209`); the hypothesis `v405209` bootstrapped by `main_conclusion_with_ackermann_dichotomy`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.property_v_evaluation_determinant",
+    "proposed_name": "property_v_evaluation_determinant",
+    "meaning": "Given a derivation basis, existence of an injective evaluation map sending tensor products to determinants of matrices built from the basis (`w439130.V.w052580.w892421`); the property supplied by `main_result_m11986`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.schanuel_condition",
+    "proposed_name": "schanuel_condition",
+    "meaning": "For any basis of derivations, existence of algebraically independent ratios f_i/f_0 whose values lie in a span of Wronskian-type products over valuation subrings (`w439130.w824234.w206673`); asserted by `schanuel_condition_holds_w225906`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.field_nonvanishing_polynomial",
+    "proposed_name": "field_nonvanishing_polynomial",
+    "meaning": "Given bounded complexity and generating conditions, existence of a polynomial remaining nonzero under compatible field embeddings with controlled values (`w439130.V.w618655.Field.w659887`); one of the five conclusions of `main_conclusion_with_ackermann_dichotomy`."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Arithmetic.VojtaInequality.EffectiveForm.product_at_index",
+    "proposed_name": "product_at_index_definition",
+    "meaning": "Computes the product of the i-th evaluated weighted list entry at degree D, valued in the valuation-preserving subgroup (`w357961.w560388.w248723.w341874`); supplies the quotient sizes used in the SizedDataExist construction."
+   },
+   {
+    "lean": "BombieriLangHypersurface.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The public theorem: WithForms ∧ FromEquations ∧ SizedDataExist; proved by `bombieri_lang_statement_holds` via `bombieri_lang_hypersurface_iff_conjunction`."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w702949.w685450",
+    "claim": "Each public definition (Bounded, Exceptional, AlgOfSize, QuotOfSize, wedgeD, PluriForm, IsRegularOn, HasTrdeg, IsDivisorial, IndependentRatios, IsGeneralType, BigDivisorial) is definitionally equal to its internal twin (`bounded_multivariate_poly`, `bounded_algebraic_dependence`, `bounded_dependence_with_constant`, `bounded_rational_expression`, `kaehler_differential_wedge`, `tensor_exterior_power`, `n_residue_valuation_subring`, `has_transcendence_basis`, `tensor_valuation_condition`, `is_proportional_family`, `satisfies_global_condition`, `is_expressible_over_set`).",
+    "role": "Identifies the public vocabulary with the internal one by `rfl` (`definitions_match_reference_w685450_206640`), so internal theorems can be reused verbatim."
+   },
+   {
+    "lean": "w702949.w093495",
+    "claim": "A public `ProjVariety k` is converted to the internal structure `projective_scheme_data` (`w439130.V.w052580.w475708 k`) field-by-field (`proj_variety_to_scheme_setting`).",
+    "role": "Forward translation of varieties."
+   },
+   {
+    "lean": "w702949.w885852",
+    "claim": "Inverse conversion from internal `projective_scheme_data k` back to public `ProjVariety k` (`proj_variety_of_homogeneous_ideal`).",
+    "role": "Backward translation of varieties."
+   },
+   {
+    "lean": "w702949.inverse",
+    "claim": "The two conversions are mutually inverse (both by `rfl`) (`proj_variety_round_trip_inverse`).",
+    "role": "Shows the translation is an identity on varieties, used in the four Prop-transfer lemmas."
+   },
+   {
+    "lean": "w702949.w218558",
+    "claim": "`Arithmetic.DivisorialModels.OneHypersurface G ↔ hilbert_irreducibility_criterion_w484235 G` (`one_hypersurface_divisorial_models_iff`).",
+    "role": "Transfers the WithForms component to the internal statement."
+   },
+   {
+    "lean": "w702949.w981896",
+    "claim": "`Arithmetic.ProjectiveHeights.GeneralOver G ↔ height_bound_property_w937632 G` (`general_over_projective_heights_iff`).",
+    "role": "Transfers the GeneralOver component."
+   },
+   {
+    "lean": "w702949.w040533",
+    "claim": "`Arithmetic.ProjectiveHeights.OneHypersurfaceOver G ↔ auxiliary_polynomial_existence_property G` (`one_hypersurface_over_projective_heights_iff`).",
+    "role": "Transfers the OneHypersurfaceOver component."
+   },
+   {
+    "lean": "w702949.w947983",
+    "claim": "`SizedDataExist ↔ main_existence_statement_w666077` (`sized_data_exist_vojta_scheme_iff`).",
+    "role": "Transfers the SizedDataExist component."
+   },
+   {
+    "lean": "w702949.iff",
+    "claim": "`Statement ↔ (hilbert_irreducibility_criterion_w484235 (ack 17 ∘ +5) ∧ (height_bound_property_w937632 (ack 19 ∘ +6) ∧ auxiliary_polynomial_existence_property (ack 19 ∘ +6)) ∧ main_existence_statement_w666077)` (`bombieri_lang_hypersurface_iff_conjunction`).",
+    "role": "Assembles the four transfers into one equivalence for the whole conjunction via `and_congr`."
+   },
+   {
+    "lean": "w439130.w534333.w800559",
+    "claim": "`hilbert_irreducibility_criterion_w484235 (fun g => ack 17 (g+5))`, proved as `monotone_implies_growth_property` applied to the monotonicity of the shifted `ack 17` and to `ackermann_17_shifted_namespace_property` (`ackermann_shifted_satisfies_growth_property`).",
+    "role": "Proves the WithForms component."
+   },
+   {
+    "lean": "w439130.w534333.w069725",
+    "claim": "For monotone G, `height_bound_main_w513902 G → hilbert_irreducibility_criterion_w484235 G` (`monotone_implies_growth_property`); builds Ψ via `schmidt_subspace_theorem_w077255`, checks ideal-membership via `ideal_membership_via_evaluation_v583550` and `nonvanishing_under_algebraic_independence_w323265`, and converts the height alternative using `discriminant_log_bound_w682944` and `log_height_ratio_bound_w838940_206384`.",
+    "role": "Main engine of the WithForms component: turns the effective Vojta alternative into the existence of the auxiliary polynomial."
+   },
+   {
+    "lean": "w439130.w534333.w805179",
+    "claim": "`height_bound_main_w513902 (fun g => ack 17 (g+5))` (`ackermann_17_shifted_namespace_property`), reduced to `combined_height_bound_conclusion_v940478 : combined_bound_conclusion_w451509_181432` and using the monotonicity lemmas `field_element_degree_monotone`/`eval_degree_bound_monotone_w211533`, `log_discriminant_nonneg_w441119_177714` and `g_bounded_by_ackermann`.",
+    "role": "Supplies the effective Vojta alternative at `ack 17 (g+5)`."
+   },
+   {
+    "lean": "w439130.w680124.w457810",
+    "claim": "`height_bound_property_w937632 (fun g => ack 19 (g+6))`, proved as `shift_preserves_growth_property` applied to `schanuel_condition_holds_w225906` (`ackermann_19_shifted_has_growth_property`).",
+    "role": "Proves the GeneralOver component."
+   },
+   {
+    "lean": "w439130.w680124.w336790",
+    "claim": "`height_bound_simple G → height_bound_property_w937632 (G ∘ (+1))` (`shift_preserves_growth_property`); uses a projective change of coordinates (`finSuccEquiv` swapping `none` and `some b`) and the key estimate `height_bound_or_special_case`.",
+    "role": "Shifts the abstract Vojta alternative into the GeneralOver form."
+   },
+   {
+    "lean": "w439130.w680124.w161533.w483581",
+    "claim": "From `height_bound_simple G` and the sized/regularity data, derives the alternative: either `y∘T` is exceptional at level `G g` or `logHeight (y ∘ c)` is bounded by `G(g+rank)·(1+log|disc F|)` (`height_bound_or_special_case`).",
+    "role": "The core Vojta estimate used by `shift_preserves_growth_property`."
+   },
+   {
+    "lean": "w439130.w680124.w225906",
+    "claim": "The ack-19 height bound feeding `shift_preserves_growth_property`; glossary names it `schanuel_condition_holds_w225906`, while the related `height_bound_ackermann_19_w206673` (`w439130.w101341.w206673`) instantiates `auxiliary_height_bound_with_ackermann` at Ackermann-19; extracted as `(main_conclusion_with_ackermann_dichotomy ackermann_nine_is_growth_bound).1.1`.",
+    "role": "Provides the abstract Vojta alternative at `ack 19 (g+5)`."
+   },
+   {
+    "lean": "w439130.w680124.w846923",
+    "claim": "From `polynomial_transition_matrix_property_v405209 (ack 9 ∘ +1)` derives `(height_bound_ackermann_19_w206673 ∧ …) ∧ field_nonvanishing_polynomial (ack 21 ∘ +5)` (`main_conclusion_with_ackermann_dichotomy`).",
+    "role": "Bootstraps the Ackermann-9 bound into the Vojta alternative at ack 19."
+   },
+   {
+    "lean": "w439130.w680124.w521295",
+    "claim": "`auxiliary_polynomial_existence_property (fun g => ack 19 (g+6))`, proved as `monotone_growth_implies_property` applied to the monotonicity of the shifted `ack 19` and to `ackermann_19_shifted_has_growth_property` (`ackermann_19_shifted_has_strong_property`).",
+    "role": "Proves the OneHypersurfaceOver component from GeneralOver."
+   },
+   {
+    "lean": "w439130.w680124.w943441",
+    "claim": "For monotone G, `height_bound_property_w937632 G → auxiliary_polynomial_existence_property G` (`monotone_growth_implies_property`); again uses `schmidt_subspace_theorem_w077255` plus the ideal-membership and height-bound machinery.",
+    "role": "Main engine of the OneHypersurfaceOver component."
+   },
+   {
+    "lean": "w439130.V.w052580.w853209",
+    "claim": "`main_existence_statement_w666077` (internal SizedDataExist), proved by `main_existence_proof_w853209`: picks θ, b, T (via `transcendence_basis_exists_from_ideal` using `adjoin_range_is_top_w172001`), f (via `exists_solution_from_valuation_conditions` using `dual_derivations_exist_w183720_130019` and `main_result_m11986`), sizes `ga`/`product_at_index_definition` (via `transcendence_basis_element_representable_w929589_167732` and `element_expressible_as_bounded_rational_when_adjoin_full`, using `exists_finite_set_domain_bound_for_polynomial`), and threshold `g₀ = V.M + m + Σ ga + Σ product_at_index_definition`; monotonicity lemmas `cone_degree_monotone_w298764` and `coefficient_bound_monotone_w647596` lift the size hypotheses to all g ≥ g₀.",
+    "role": "Proves the SizedDataExist component."
+   },
+   {
+    "lean": "w702949.w765667",
+    "claim": "`BombieriLangHypersurface.Statement` (`bombieri_lang_statement_holds`).",
+    "role": "Final assembly: `bombieri_lang_hypersurface_iff_conjunction.2 ⟨ackermann_shifted_satisfies_growth_property, ⟨ackermann_19_shifted_has_growth_property, ackermann_19_shifted_has_strong_property⟩, main_existence_proof_w853209⟩`."
+   }
+  ],
+  "proof_outline": "The public goal is `BombieriLangHypersurface.Statement`, defined as `WithForms ∧ FromEquations ∧ SizedDataExist`. The proof is a two-layer reconstruction: first the public definitions are identified with their internal opaque twins, then each conjunct is discharged by an internal theorem, and finally everything is glued.\n\n**Step 1 — vocabulary identification.** `definitions_match_reference_w685450_206640` proves by `rfl` that each public definition (`Bounded`, `Exceptional`, `AlgOfSize`, `QuotOfSize`, `wedgeD`, `PluriForm`, `IsRegularOn`, `HasTrdeg`, `IsDivisorial`, `IndependentRatios`, `IsGeneralType`, `BigDivisorial`) is definitionally the corresponding internal definition (`bounded_multivariate_poly`, `bounded_algebraic_dependence`, `bounded_dependence_with_constant`, `bounded_rational_expression`, `kaehler_differential_wedge`, `tensor_exterior_power`, `n_residue_valuation_subring`, `has_transcendence_basis`, `tensor_valuation_condition`, `is_proportional_family`, `satisfies_global_condition`, `is_expressible_over_set`). The public `ProjVariety` structure and the internal `projective_scheme_data` are interconvertible by the field-wise maps `proj_variety_to_scheme_setting` and `proj_variety_of_homogeneous_ideal`, mutually inverse by `proj_variety_round_trip_inverse` (both directions `rfl`).\n\n**Step 2 — transfer of the four Props.** Using the translations, `one_hypersurface_divisorial_models_iff`, `general_over_projective_heights_iff`, `one_hypersurface_over_projective_heights_iff` and `sized_data_exist_vojta_scheme_iff` prove `OneHypersurface G ↔ hilbert_irreducibility_criterion_w484235 G`, `GeneralOver G ↔ height_bound_property_w937632 G`, `OneHypersurfaceOver G ↔ auxiliary_polynomial_existence_property G`, and `SizedDataExist ↔ main_existence_statement_w666077`. These are combined in `bombieri_lang_hypersurface_iff_conjunction` (via `and_congr`) into `Statement ↔ (hilbert_irreducibility_criterion_w484235 (ack 17 ∘ (+5)) ∧ (height_bound_property_w937632 (ack 19 ∘ (+6)) ∧ auxiliary_polynomial_existence_property (ack 19 ∘ (+6))) ∧ main_existence_statement_w666077)`.\n\n**Step 3 — WithForms.** `ackermann_shifted_satisfies_growth_property : hilbert_irreducibility_criterion_w484235 (fun g => ack 17 (g+5))` is `monotone_implies_growth_property` applied to the monotonicity of the shifted `ack 17` and to `ackermann_17_shifted_namespace_property`. `monotone_implies_growth_property` says: for any monotone `G`, the effective Vojta alternative `height_bound_main_w513902 G` implies `hilbert_irreducibility_criterion_w484235 G`. Its proof builds the auxiliary polynomial Ψ from the Schmidt subspace theorem `schmidt_subspace_theorem_w077255`, checks that `map (Int.castRingHom k) Ψ ∉ V.ideal` via `ideal_membership_via_evaluation_v583550` and `nonvanishing_under_algebraic_independence_w323265`, and converts the height alternative using `discriminant_log_bound_w682944` (bounding `1 + log|disc F|` by `Nat.log 2 D + 2`) and `log_height_ratio_bound_w838940_206384` (bounding `logHeight₁ (x i / x b)` by `logHeight x`). The hypothesis `height_bound_main_w513902 (ack 17 ∘ (+5))` is supplied by `ackermann_17_shifted_namespace_property`, which reduces to `combined_height_bound_conclusion_v940478 : combined_bound_conclusion_w451509_181432` (existence of two computable parameters for which all four height-bound variants hold simultaneously) and uses the monotonicity lemmas `field_element_degree_monotone`/`eval_degree_bound_monotone_w211533`, `log_discriminant_nonneg_w441119_177714` and `g_bounded_by_ackermann : iterated_triple_composition_a g ≤ ack (g+5)`.\n\n**Step 4 — FromEquations.** `ackermann_19_shifted_has_growth_property : height_bound_property_w937632 (fun g => ack 19 (g+6))` is `shift_preserves_growth_property` applied to the ack-19 bound `schanuel_condition_holds_w225906`. `shift_preserves_growth_property` upgrades a hypothesis `height_bound_simple G` to `height_bound_property_w937632 (G ∘ (+1))` by a projective change of coordinates (`finSuccEquiv` swapping `none` and `some b`) and the key estimate `height_bound_or_special_case`, which produces either an exceptional relation or the log-height bound. The ack-19 bound is extracted from `(main_conclusion_with_ackermann_dichotomy ackermann_nine_is_growth_bound).1.1`, where `ackermann_nine_is_growth_bound : polynomial_transition_matrix_property_v405209 (ack 9 ∘ (+1))` and `main_conclusion_with_ackermann_dichotomy` bootstraps the Ackermann-9 bound into the five conclusions (polynomial transition matrix, Schanuel condition, effective Nullstellensatz, sign decomposition, `field_nonvanishing_polynomial`). Then `ackermann_19_shifted_has_strong_property : auxiliary_polynomial_existence_property (fun g => ack 19 (g+6))` is `monotone_growth_implies_property` applied to the monotonicity of the shifted `ack 19` and to `ackermann_19_shifted_has_growth_property`; `monotone_growth_implies_property` again uses `schmidt_subspace_theorem_w077255` plus the ideal-membership and height-bound machinery.\n\n**Step 5 — SizedDataExist.** `main_existence_proof_w853209 : main_existence_statement_w666077` constructs the data: from general type it takes the transcendence-basis part, picks a relevant coordinate `b` and a primitive element `θ` (`Field.exists_primitive_element`), obtains the basis indexing `T` via `transcendence_basis_exists_from_ideal` (using `adjoin_range_is_top_w172001` that the coordinate ratios generate the function field over `k`), the coefficient functions `f` via `exists_solution_from_valuation_conditions` (using `dual_derivations_exist_w183720_130019` to build a dual derivation basis and `main_result_m11986`, i.e. `property_v_evaluation_determinant`, to build the injective evaluation-determinant correspondence), the algebraicity sizes `ga` via `transcendence_basis_element_representable_w929589_167732` and the quotient sizes via `element_expressible_as_bounded_rational_when_adjoin_full` (using `exists_finite_set_domain_bound_for_polynomial` to bound any polynomial's size), and the threshold `g₀ = V.M + m + Σ ga + Σ product_at_index_definition`. The monotonicity lemmas `cone_degree_monotone_w298764` and `coefficient_bound_monotone_w647596` lift `AlgOfSize`/`QuotOfSize` from `g₀` to every larger `g`.\n\n**Step 6 — assembly.** `bombieri_lang_statement_holds` applies `bombieri_lang_hypersurface_iff_conjunction.2` to the triple `⟨ackermann_shifted_satisfies_growth_property, ⟨ackermann_19_shifted_has_growth_property, ackermann_19_shifted_has_strong_property⟩, main_existence_proof_w853209⟩`, yielding `BombieriLangHypersurface.Statement`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "Identity of the ack-19 input to `shift_preserves_growth_property`: the outline uses `w439130.w680124.w225906`, which the glossary names `schanuel_condition_holds_w225906`, while the related glossary entries are `height_bound_ackermann_19_w206673` (`w439130.w101341.w206673`, instantiating `auxiliary_height_bound_with_ackermann` at Ackermann-19) and `schanuel_condition_holds_w225906_203977` (`w439130.w101341.w225906`). The exact instantiation chain from `main_conclusion_with_ackermann_dichotomy` to the `height_bound_simple` hypothesis expected by `shift_preserves_growth_property` is not fully resolved.",
+   "The monotonicity lemma used by `ackermann_17_shifted_namespace_property` is recorded in the outline as `w056610.w637777.w211533`, but the glossary only lists `w439130.w056610.w659653.w211533` (`field_element_degree_monotone`) and `w439130.V.w618655.w798481.w557829.w211533` (`eval_degree_bound_monotone_w211533`); which exact lemma is used is open.",
+   "Index discrepancy in `g_bounded_by_ackermann` (`w439130.v875870.w941856`): the glossary statement says `iterated_triple_composition_a g` is bounded by the 16th Ackermann function at `g+5`, while the outline claims the bound `ack 17 (g+5)`; the Ackermann index is open.",
+   "`height_bound_simple` exists in two namespaces (`w439130.w680124.w535252` and `w439130.w101341.w535252` → `auxiliary_height_bound_with_ackermann`); the outline uses the former, and the relationship between the two is not expanded.",
+   "The internal proof of `schmidt_subspace_theorem_w077255` is treated as a black box; its auxiliary machinery (`bounded_degree_algebraic_element` (`w208684.v074912`), the `house`/`house_zero_eq_zero_w579418` apparatus) is only partially glossed.",
+   "The four height-bound variants bundled in `combined_bound_conclusion_w451509_181432` are not individually expanded in the given material."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 12521,
+  "total_tokens": 27460,
+  "completion_tokens": 14939,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6168
+  }
+ }
+}

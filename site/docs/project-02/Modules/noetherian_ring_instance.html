@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/noetherian_ring_instance.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/noetherian_ring_instance.lean (project-02; old path P/M67436.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M67436.lean" data-proposed="Modules/noetherian_ring_instance.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/noetherian_ring_instance.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/noetherian_ring_instance.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M67436.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/noetherian_ring_instance.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M67436.lean</code> · old module <code>P.M67436</code> · proposed module <code>Modules.noetherian_ring_instance</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">194 lines</span>
+    <span class="pill">10,331 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/main_structure_prop.html">Modules/main_structure_prop.lean</a> <span class="small muted">old: P/M83913.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/cond_a_implies_q_26316.html">Modules/cond_a_implies_q_26316.lean</a> <span class="small muted">old: P/M26316.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u169582"><span class="mini-kind">theorem</span> noetherian_ring_instance</a></li><li><a href="#u169583"><span class="mini-kind">theorem</span> polynomial_division_step</a></li><li><a href="#u169584"><span class="mini-kind">theorem</span> finite_module_quotient_bound</a></li><li><a href="#u169585"><span class="mini-kind">theorem</span> quotient_finite_rank_bound</a></li><li><a href="#u169586"><span class="mini-kind">theorem</span> not_is_field_under_conditions</a></li><li><a href="#u169587"><span class="mini-kind">theorem</span> exists_kernel_element_with_given_order</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u169582" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169582">noetherian_ring_instance</a><code class="decl-old">w439130.w705092.w541206.v476208.w438592.v911848.w024529.w563794</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M67436.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem noetherian_ring_instance (hB : valid_chart_axioms) {L : Type} [Field L] {g : ℕ} (C : w569116 L g)
+    (hC : C.v225906) : IsNoetherianRing C.ring</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w563794 (hB : w589792) {L : Type} [Field L] {g : ℕ} (C : w569116 L g)
+    (hC : C.v225906) : IsNoetherianRing C.ring</pre></details><div class="docstring"><p class="stmt">Under hypothesis hB, for a field_witt_vector_filtration_main L and a structure C_construction_and_lipschitz_estimates with property torsion_data.good_hypotheses, the underlying ring of C_construction_and_lipschitz_estimates is Noetherian.</p><p class="mean">Establishes that a certain ring construction is Noetherian.</p></div><div class="decl-meta small muted">lines 10–16 · proof 242 B · sig 127 B · tags: Noetherian, ring, algebra</div></section><section class="decl" id="u169583" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169583">polynomial_division_step</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w541206.v476208.w438592.v911848.w024529.w236355</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M67436.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem polynomial_division_step {u v : L⸨X⸩} (w573381 : v ≠ 0) (h : u.order = v.order) :
+    u - (u.coeff u.order / v.coeff v.order) • v = 0 ∨
+      u.order &lt; (u - (u.coeff u.order / v.coeff v.order) • v).order</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w236355 {u v : L⸨X⸩} (w573381 : v ≠ 0) (h : u.order = v.order) :
+    u - (u.coeff u.order / v.coeff v.order) • v = 0 ∨
+      u.order &lt; (u - (u.coeff u.order / v.coeff v.order) • v).order</pre></details><div class="docstring"><p class="stmt">For Laurent series u, v with v ≠ 0 and equal order, either u minus the leading-coefficient ratio times v is zero, or its order strictly increases.</p><p class="mean">A single step of polynomial division increases order or terminates.</p></div><div class="decl-meta small muted">lines 20–37 · proof 793 B · sig 215 B · tags: polynomial, division, order</div></section><section class="decl" id="u169584" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169584">finite_module_quotient_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w541206.v476208.w438592.v911848.w024529.w845194</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M67436.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem finite_module_quotient_bound {A : Type} [CommRing A] [Algebra L A] (x : A) {a : ℕ} (z : Fin a → A)
+    (h : ∀ w : A, w ∈ Submodule.span L (Set.range z) ⊔ (Ideal.span {x}).restrictScalars L) :
+    Module.Finite L (A ⧸ Ideal.span {x}) ∧ Module.finrank L (A ⧸ Ideal.span {x}) ≤ a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w845194 {A : Type} [CommRing A] [Algebra L A] (x : A) {a : ℕ} (z : Fin a → A)
+    (h : ∀ w : A, w ∈ Submodule.span L (Set.range z) ⊔ (Ideal.span {x}).restrictScalars L) :
+    Module.Finite L (A ⧸ Ideal.span {x}) ∧ Module.finrank L (A ⧸ Ideal.span {x}) ≤ a</pre></details><div class="docstring"><p class="stmt">If every element of A lies in the span of a set of size a together with the ideal generated by x_algebraic_group_decomposition, then A modulo (x_algebraic_group_decomposition) is a finite L-module_canonical_heights of rank at_matrix_step_filtration_foundations most a.</p><p class="mean">Bounds the dimension of a quotient module_canonical_heights by a generating set size.</p></div><div class="decl-meta small muted">lines 39–55 · proof 722 B · sig 290 B · tags: module, finite, quotient, bound</div></section><section class="decl" id="u169585" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169585">quotient_finite_rank_bound</a><code class="decl-old">w439130.w705092.w541206.v476208.w438592.v911848.w024529.v838051</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M67436.lean&amp;line=59">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem quotient_finite_rank_bound (hE : bounded_order_subalgebra_characterization) (C : w569116 L g) (hC : C.v225906) (x : C.ring) (hx : x ≠ 0) :
+    Module.Finite L (C.ring ⧸ Ideal.span {x}) ∧
+      Module.finrank L (C.ring ⧸ Ideal.span {x}) ≤ (-x.1.order).toNat</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v838051 (hE : w715122) (C : w569116 L g) (hC : C.v225906) (x : C.ring) (hx : x ≠ 0) :
+    Module.Finite L (C.ring ⧸ Ideal.span {x}) ∧
+      Module.finrank L (C.ring ⧸ Ideal.span {x}) ≤ (-x.1.order).toNat</pre></details><div class="docstring"><p class="stmt">For a nonzero element x_algebraic_group_decomposition of the ring of C_construction_and_lipschitz_estimates, the quotient by (x_algebraic_group_decomposition) is a finite L-module_canonical_heights with rank at_matrix_step_filtration_foundations most the natural number of the negative order of x.</p><p class="mean">Bounds the rank of a principal ideal quotient in a structured ring.</p></div><div class="decl-meta small muted">lines 59–153 · proof 4949 B · sig 222 B · tags: module, finite, quotient, rank</div></section><section class="decl" id="u169586" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169586">not_is_field_under_conditions</a><code class="decl-old">w439130.w705092.w541206.v476208.w438592.v911848.w024529.w256260</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M67436.lean&amp;line=155">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem not_is_field_under_conditions (hE : bounded_order_subalgebra_characterization) (C : w569116 L g) (hC : C.v225906) : ¬ IsField C.ring</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w256260 (hE : w715122) (C : w569116 L g) (hC : C.v225906) : ¬ IsField C.ring</pre></details><div class="docstring"><p class="stmt">Given hypotheses hE and C_construction_and_lipschitz_estimates with property hC, the ring associated to C_construction_and_lipschitz_estimates is not a field.</p><p class="mean">Shows a specific ring construction fails to be a field.</p></div><div class="decl-meta small muted">lines 155–174 · proof 1020 B · sig 86 B · tags: field, ring, algebra</div></section><section class="decl" id="u169587" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169587">exists_kernel_element_with_given_order</a><code class="decl-old">w439130.w705092.w541206.v476208.w438592.v911848.w024529.w926176</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M67436.lean&amp;line=176">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_kernel_element_with_given_order (hB : valid_chart_axioms) (C : w569116 L g) (hC : C.v225906) (χ : C.ring →ₐ[L] L) :
+    ∃ x ∈ RingHom.ker χ, x ≠ 0 ∧ x.1.order = -((2 * g + 1 : ℕ) : ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w926176 (hB : w589792) (C : w569116 L g) (hC : C.v225906) (χ : C.ring →ₐ[L] L) :
+    ∃ x ∈ RingHom.ker χ, x ≠ 0 ∧ x.1.order = -((2 * g + 1 : ℕ) : ℤ)</pre></details><div class="docstring"><p class="stmt">Under hypotheses hB, C_construction_and_lipschitz_estimates, hC, and an algebra homomorphism χ, there exists a nonzero element in ker(χ) whose order equals -(2g+1).</p><p class="mean">Produces a nonzero kernel element with a specific negative order.</p></div><div class="decl-meta small muted">lines 176–199 · proof 1245 B · sig 175 B · tags: ring_hom, kernel, order, algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u169582" data-anchor="u169582">noetherian_ring_instance</a><a href="#u169583" data-anchor="u169583">polynomial_division_step</a><a href="#u169584" data-anchor="u169584">finite_module_quotient_bound</a><a href="#u169585" data-anchor="u169585">quotient_finite_rank_bound</a><a href="#u169586" data-anchor="u169586">not_is_field_under_conditions</a><a href="#u169587" data-anchor="u169587">exists_kernel_element_with_given_order</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

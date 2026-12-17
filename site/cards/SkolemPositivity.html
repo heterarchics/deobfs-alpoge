@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkolemPositivity · Deobfs Alpöge</title>
+<meta name="description" content="Result card for SkolemPositivity.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Polynomial values &amp; decidability</span><span class="pill">score 2.30/5 · rank 32</span><span class="pill">outline medium</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-03__SkolemPositivity.html">project-03__SkolemPositivity</a></p>
+<p class="small"><a href="../glossary.html?q=SkolemPositivity">Glossary search</a> · <a href="../assets/files/statements/SkolemPositivity.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>SkolemPositivity</h1>
+<blockquote>
+<p>Skolem positivity: ten statements on integer linear recurrences, including a Binet representation and zero-set structure.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Polynomial values &amp; decidability · <strong>Non-triviality:</strong> 2.30/5 (rank 32 of 41) · <strong>Outline confidence:</strong> medium · <strong>Projects:</strong> project-03</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>SkolemPositivity.Statement</code> (proved by <code>skolem_positivity_proved</code>, w888854.w765667) is a conjunction of ten assertions about integer linear recurrences, unfolding via <code>statement_unfolds_to_reference</code> (w888854.w118672) to the reference-library conjunction. With <code>L = skolemPeriod k = (torsionBound (k!))!</code> and <code>torsionBound d = (2d)^(d+1)</code>: (1) <code>ClassFormExists</code> = <code>existence_of_binet_representation</code> (w609207) — every bounded integer linear recurrence with nonzero constant term admits, for each offset r &lt; k, a Binet/Skolem class form <code>u(L*m+r) = Σ_i Q_i(m) β_i^m</code> with injective nonzero <code>β_i</code> and nonzero polynomials <code>Q_i</code>; (2) <code>ClassFormCount</code> = <code>degree_sum_bound_w354126</code> (w354126) — any such class form satisfies <code>Σ_i (deg Q_i + 1) ≤ k</code>; (3) <code>SignThresholdEffective</code> = <code>exists_computable_positive_bound</code> … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-03__SkolemPositivity</code> (medium; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Step 0 — final assembly. <code>w888854.w765667 : SkolemPositivity.Statement</code> is a term-mode anonymous constructor <code>⟨@w511258, @w571790, @w495561, @w704277, @w927664, @w295491, @w237079, @w890083, @w250215, @w232450⟩</code>. It typechecks because <code>Statement</code> delta-unfolds to the conjunction of the ten <code>Arithmetic.Roth.Positivity</code> definitions, each definitionally equal to the corresponding reference proposition (recorded by the <code>rfl</code> lemmas <code>w888854.w118672</code> … <em>(condensed)</em></p>
+<p>Step 11 — Skolem core. <code>w017364 : w872613</code>. Build the splitting field <code>M = adjoin ℚ (rootSet f)</code> of the characteristic polynomial <code>f</code> (monic degree k, separable, splits over ℂ); <code>finrank M ≤ k!</code> via the Galois group embedding into <code>Perm (rootSet)</code>; roots <code>β : Fin k → M</code> injective … <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 23 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w888854.w765667</code></td>
+<td>SkolemPositivity.Statement holds, as a 10-fold anonymous constructor from …</td>
+<td>the public theorem; final …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v204334.w660446</code></td>
+<td>w609207 ∧ w354126 ∧ w276568 ∧ w572746 ∧ …</td>
+<td>master assembly for components …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v204334.w339928</code></td>
+<td>w120272: computable bounded-negativity witness pair (N,W).</td>
+<td>intermediate for the dichotomy/decision …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v804606.w017364</code></td>
+<td>w872613: Skolem–Mahler–Lempel solution — number field, injective nonzero …</td>
+<td>deep analytic core behind …</td>
+</tr>
+<tr>
+<td><code>w888854.implies</code></td>
+<td>PositivitySimpleDominant + simpleListDominant → positivitySimple.</td>
+<td>logical bridge; not used …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Skolem–Mahler–Lempel / Binet form via splitting field, Vandermonde matrix and Cramer&#39;s rule</li>
+<li>strong induction on the recurrence to extend the base-case representation to all m</li>
+<li>height control via infinite places, integrality and log-height estimates (w321066, w819823, w343847, w526289)</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.30 / 5</strong> (raw 1.924; rank 32 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>L</code> 0.62 (3.12; mean outline 4,991 chars)</li>
+<li><code>C</code> 0.50 (2.00; explicit exponential / tower height 2-3)</li>
+<li>Components: L 3.12, S 2.00, N 1.66, D 3.50, C 2.00, P 0.00, X 0.77.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> medium (medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 4 in the catalogue, 4 in the proof read. Key items:<ul>
+<li>Definitions w787420, w905259, w183705, w441640, w620422, w034952 and the property defs w662842, w219184, w689213 …</li>
+<li>Bodies of w462769, w635243 (w516875), w426026 (w815232), w053134 (w915389), w374012 (w339079), w407836 (w160861), w250071 …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/SkolemPositivity.lean">statements/statements_only/SkolemPositivity.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-03, medium):</strong> <a href="../assets/files/outlines/project-03__SkolemPositivity.json">stage2b/run/outlines_refined/project-03__SkolemPositivity.json</a> · <a href="../assets/files/outlines/project-03__SkolemPositivity.md">.md</a></li>
+<li><strong>Proof read (project-03__SkolemPositivity):</strong> <a href="../proofs/project-03__SkolemPositivity.html">proof_read/project-03__SkolemPositivity.md</a> · <a href="../assets/files/proof_read/project-03__SkolemPositivity.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P7 — Effective approximation and its consequences)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

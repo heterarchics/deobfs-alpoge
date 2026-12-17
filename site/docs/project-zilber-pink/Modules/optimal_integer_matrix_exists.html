@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/optimal_integer_matrix_exists.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/optimal_integer_matrix_exists.lean (project-zilber-pink; old path P/M76377.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M76377.lean" data-proposed="Modules/optimal_integer_matrix_exists.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/optimal_integer_matrix_exists.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/optimal_integer_matrix_exists.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M76377.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/optimal_integer_matrix_exists.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M76377.lean</code> · old module <code>P.M76377</code> · proposed module <code>Modules.optimal_integer_matrix_exists</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">134 lines</span>
+    <span class="pill">6,203 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M76377.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/hermitian_eigenvalue_lower_bound.html">Modules/hermitian_eigenvalue_lower_bound.lean</a> <span class="small muted">old: P/M15530.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/int_matrix_det_cast_real.html">Modules/int_matrix_det_cast_real.lean</a> <span class="small muted">old: P/M67329.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u98378"><span class="mini-kind">theorem</span> optimal_integer_matrix_exists</a></li><li><a href="#u98379"><span class="mini-kind">theorem</span> off_diagonal_bound_optimal</a></li><li><a href="#u98380"><span class="mini-kind">theorem</span> congr_perm_submatrix</a></li><li><a href="#u98381"><span class="mini-kind">theorem</span> perm_preserves_unimodular</a></li><li><a href="#u98382"><span class="mini-kind">theorem</span> congr_perm_invariant</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u98378" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98378">optimal_integer_matrix_exists</a><code class="decl-old">w606751.w153885.v413367</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M76377.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem optimal_integer_matrix_exists {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :
+    ∃ w647341 : Matrix (Fin g) (Fin g) ℤ, IsUnit w647341.det ∧
+      ∀ U : Matrix (Fin g) (Fin g) ℤ, IsUnit U.det → product_of_congruence_diagonal w647341 Y ≤ product_of_congruence_diagonal U Y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v413367 {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :
+    ∃ w647341 : Matrix (Fin g) (Fin g) ℤ, IsUnit w647341.det ∧
+      ∀ U : Matrix (Fin g) (Fin g) ℤ, IsUnit U.det → w654764 w647341 Y ≤ w654764 U Y</pre></details><div class="docstring"><p class="stmt">For any positive-definite real matrix Y, there exists a unimodular integer matrix minimizing the congruence form product_of_congruence_diagonal.</p><p class="mean">Existence of an optimal unimodular integer matrix for a given real matrix.</p></div><div class="decl-meta small muted">lines 16–79 · proof 2877 B · sig 239 B · tags: matrix, optimization, unimodular, positive_definite</div></section><section class="decl" id="u98379" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98379">off_diagonal_bound_optimal</a><code class="decl-old">w606751.w153885.w707591</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M76377.lean&amp;line=81">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem off_diagonal_bound_optimal {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef)
+    {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det)
+    (exists_orthogonal_nilpotent_element : ∀ V : Matrix (Fin g) (Fin g) ℤ, IsUnit V.det → product_of_congruence_diagonal U Y ≤ product_of_congruence_diagonal V Y)
+    (i j : Fin g) (hij : i ≠ j) : 2 * |congr U Y i j| ≤ congr U Y i i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w707591 {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef)
+    {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det)
+    (w159613 : ∀ V : Matrix (Fin g) (Fin g) ℤ, IsUnit V.det → w654764 U Y ≤ w654764 V Y)
+    (i j : Fin g) (hij : i ≠ j) : 2 * |congr U Y i j| ≤ congr U Y i i</pre></details><div class="docstring"><p class="stmt">For an optimal unimodular U, off-diagonal entries satisfy 2|congr U Y i j| ≤ congr U Y i i for i ≠ j.</p><p class="mean">Off-diagonal entries of the optimal matrix are bounded by diagonal entries.</p></div><div class="decl-meta small muted">lines 81–119 · proof 1887 B · sig 303 B · tags: matrix, bound, off_diagonal, optimization</div></section><section class="decl" id="u98380" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98380">congr_perm_submatrix</a><code class="decl-old">w606751.w153885.w171348</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M76377.lean&amp;line=121">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem congr_perm_submatrix {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (Y : Matrix (Fin g) (Fin g) ℝ)
+    (σ : Equiv.Perm (Fin g)) (i j : Fin g) :
+    congr (U.submatrix id σ) Y i j = congr U Y (σ i) (σ j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w171348 {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (Y : Matrix (Fin g) (Fin g) ℝ)
+    (σ : Equiv.Perm (Fin g)) (i j : Fin g) :
+    congr (U.submatrix id σ) Y i j = congr U Y (σ i) (σ j)</pre></details><div class="docstring"><p class="stmt">Permuting columns of U via submatrix shifts the congruence form indices by the same permutation.</p><p class="mean">Congruence form commutes with column permutation of the integer matrix.</p></div><div class="decl-meta small muted">lines 121–126 · proof 37 B · sig 200 B · tags: matrix, permutation, congruence</div></section><section class="decl" id="u98381" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98381">perm_preserves_unimodular</a><code class="decl-old">w606751.w153885.w657863</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M76377.lean&amp;line=128">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem perm_preserves_unimodular {g : ℕ} {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det)
+    (σ : Equiv.Perm (Fin g)) : IsUnit (U.submatrix id σ).det</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w657863 {g : ℕ} {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det)
+    (σ : Equiv.Perm (Fin g)) : IsUnit (U.submatrix id σ).det</pre></details><div class="docstring"><p class="stmt">Column-permuting a unimodular integer matrix preserves unimodularity (unit determinant).</p><p class="mean">Permuting columns of a unimodular matrix yields a unimodular matrix.</p></div><div class="decl-meta small muted">lines 128–132 · proof 88 B · sig 142 B · tags: matrix, permutation, unimodular</div></section><section class="decl" id="u98382" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98382">congr_perm_invariant</a><code class="decl-old">w606751.w153885.w647509</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M76377.lean&amp;line=134">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem congr_perm_invariant {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (Y : Matrix (Fin g) (Fin g) ℝ)
+    (σ : Equiv.Perm (Fin g)) : product_of_congruence_diagonal (U.submatrix id σ) Y = product_of_congruence_diagonal U Y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w647509 {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (Y : Matrix (Fin g) (Fin g) ℝ)
+    (σ : Equiv.Perm (Fin g)) : w654764 (U.submatrix id σ) Y = w654764 U Y</pre></details><div class="docstring"><p class="stmt">The congruence form product_of_congruence_diagonal is invariant under column permutation of the integer matrix.</p><p class="mean">Congruence form value is unchanged by permuting columns of U.</p></div><div class="decl-meta small muted">lines 134–138 · proof 90 B · sig 168 B · tags: matrix, permutation, invariance</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u98378" data-anchor="u98378">optimal_integer_matrix_exists</a><a href="#u98379" data-anchor="u98379">off_diagonal_bound_optimal</a><a href="#u98380" data-anchor="u98380">congr_perm_submatrix</a><a href="#u98381" data-anchor="u98381">perm_preserves_unimodular</a><a href="#u98382" data-anchor="u98382">congr_perm_invariant</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

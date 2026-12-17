@@ -1,0 +1,82 @@
+{
+ "spine": "project-07__SerreUniformityQuestion",
+ "project": "project-07",
+ "statement": "SerreUniformityQuestion",
+ "status": "ok",
+ "glossary_refs": 15,
+ "result": {
+  "statement_plain": "Serre's uniformity theorem for elliptic curves over ℚ with an explicit bound: for every Weierstrass curve W over ℚ with nonzero discriminant Δ, assuming the 'no complex multiplication' hypothesis — for every ring embedding σ : ℚ → ℂ and every period pair L with L.g₂ = c₄(W^σ)/12 and L.g₃ = c₆(W^σ)/216, any α ∈ ℂ with α·L.lattice ⊆ L.lattice is an integer — and for every prime p > 2^2^161, there exists an injective additive map e : (Z/pZ)² → E(p)(algebraic closure of ℚ) whose range is exactly the p-torsion, such that every g ∈ GL₂(Z/pZ) is realized by some ℚ-algebra automorphism σ of the algebraic closure acting on points via e. This is the property `weierstrass_torsion_reduction_property` (w049030) at the bound 2^2^161, transported to the public predicate `SerreUniformityQuestion.SerreUniformityRatAbove` via a definitional equality.",
+  "definitions": [
+   {
+    "lean": "SerreUniformityQuestion.SerreUniformityRatAbove",
+    "proposed_name": "SerreUniformityRatAbove",
+    "meaning": "Public predicate: for all elliptic curves W over ℚ and primes p > B, under the no-CM hypothesis, the full p-torsion of W admits a Galois-equivariant identification of (Z/pZ)² on which GL₂(Z/pZ) acts through automorphisms of the algebraic closure."
+   },
+   {
+    "lean": "w049030",
+    "proposed_name": "weierstrass_torsion_reduction_property",
+    "meaning": "Defines a property of a bound B: for any Weierstrass curve over ℚ with nonzero discriminant and complex period pair, if all lattice multipliers are integers (no-CM), then mod-p torsion points embed injectively and the GL₂-action commutes with Galois. This is the internal twin of the public predicate."
+   },
+   {
+    "lean": "w935489",
+    "proposed_name": "isomorphic_pointwise_condition",
+    "meaning": "Companion property: for Weierstrass curves W₁, W₂ over ℚ and prime p < B, if the p-torsion subgroups are Galois-equivariantly isomorphic, then a Galois-equivariant group homomorphism with kernel conditions exists (the two-curve isogeny comparison)."
+   },
+   {
+    "lean": "w856922",
+    "proposed_name": "rational_effective_bound_property",
+    "meaning": "Defines a property of a natural bound B for Weierstrass curves over ℚ: if B < p then full Galois surjectivity holds. It is the first conjunct of `isolate_and_congruence_for_150` and is definitionally the same predicate as `weierstrass_torsion_reduction_property` (w049030), since w772677 types the result as w049030 (2^2^l) ∧ w935489 (2^2^l)."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w041520.w685450",
+    "claim": "@SerreUniformityQuestion.SerreUniformityRatAbove = @_root_.w049030, proved by rfl (serre_uniformity_rat_above_equals_target).",
+    "role": "Anchor: identifies the public statement with its internal twin weierstrass_torsion_reduction_property."
+   },
+   {
+    "lean": "w041520.w118672",
+    "claim": "SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) = (type_of% @w436976), via congrFun w041520.w685450 (2 ^ 2 ^ 161) (serre_uniformity_at_2pow2pow161).",
+    "role": "Specializes the anchor to the bound 2^2^161, reducing the goal to the internal theorem ferat161_weierstrass_torsion_reduction."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w772677",
+    "claim": "double_exponential_fermat_property: with k = 150 and l = 161, 2^(2^l) satisfies properties w049030 (2^2^l) and w935489 (2^2^l); proved as w838514 hk hl with the arithmetic side conditions 12*5+90 = k and k+11 = l discharged by norm_num.",
+    "role": "Parametric core: instantiating k = 150, l = 161 yields the required bound 2^2^161."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w838514",
+    "claim": "isolate_and_congruence_for_150: under the same arithmetic hypotheses, rational_effective_bound_property (2^2^161) holds, and for any two Weierstrass curves over ℚ with nonzero discriminant and prime p > 2^2^161, w999710 implies w970423. The first component is proved by invoking w115672 ℚ W p (large_prime_surjectivity_holds, the main uniformity theorem at the fixed bound 2^2^3 ≤ p), with the no-CM hypothesis transported by w703948 (cm_prime_isogeny_condition_holds) and the side condition ¬(p : ℤ) ∣ discr ℚ discharged since discr ℚ = 1 (rw [discr_rat]) contradicts p.Prime; the second component is proved by w289251 (cm_isogeny_class_condition_holds).",
+    "role": "The actual mathematical content: derives uniformity at 2^2^l from a uniformity theorem at the absolute bound 2^2^3 = 256, using 2^2^3 ≤ 2^2^l ≤ 2^2^l < p."
+   },
+   {
+    "lean": "w436976",
+    "claim": "ferat161_weierstrass_torsion_reduction: w049030 (2 ^ 2 ^ 161), the first projection of (w772677 (k := 150) (l := 161) (by norm_num) (by norm_num)).",
+    "role": "Internal theorem at the required bound."
+   },
+   {
+    "lean": "w041520.w765667",
+    "claim": "serre_uniformity_2pow2pow161_holds: SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) := w041520.w118672.mpr @w436976.",
+    "role": "Final glue: transports w436976 across the definitional equality to obtain the public theorem."
+   }
+  ],
+  "proof_outline": "The public theorem `SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161)` is assembled in three steps; all mathematical content sits behind the internal twin `weierstrass_torsion_reduction_property` (w049030).\n\n1. **Anchor (definitional identification).** `serre_uniformity_rat_above_equals_target` (w041520.w685450) proves `@SerreUniformityQuestion.SerreUniformityRatAbove = @_root_.w049030` by `rfl`: the public predicate is literally the internal predicate `weierstrass_torsion_reduction_property` (the same ∀-statement over Weierstrass curves over ℚ, with the no-CM hypothesis and the GL₂(Z/p)-realization conclusion). Applying `congrFun` at the bound `2 ^ 2 ^ 161` gives `serre_uniformity_at_2pow2pow161` (w041520.w118672) : `SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) = (type_of% @w436976)`.\n\n2. **Internal theorem at the bound.** `ferat161_weierstrass_torsion_reduction` (w436976) : `w049030 (2 ^ 2 ^ 161)` is the first projection of `double_exponential_fermat_property` (w772677) instantiated at (k, l) = (150, 161), with the arithmetic side conditions `12 * 5 + 90 = k` and `k + 11 = l` discharged by `norm_num` (150 + 11 = 161). Its body is `isolate_and_congruence_for_150` (w838514) `hk hl`, whose conclusion is stated with the twin names `rational_effective_bound_property` (w856922) and the explicit two-curve property `isomorphic_pointwise_condition` (w935489) — definitionally equal to w049030 and w935489 respectively. Inside `isolate_and_congruence_for_150`: the first component proves uniformity at `2 ^ 2 ^ l` by calling `large_prime_surjectivity_holds` (w115672) `ℚ W p` — the main uniformity theorem at the absolute bound `2 ^ 2 ^ 3 = 256` — using the chain `2 ^ 2 ^ 3 ≤ 2 ^ 2 ^ l < p` (`w739633`, `hB`), the no-CM hypothesis transported to the required form by `cm_prime_isogeny_condition_holds` (w703948) (with the arithmetic input `habc` from `abc_inequality_from_power_of_two` (w074864) / `diophantine_approximation_12n_plus_90` (w487804), and the discriminant bound `discriminant_bound_for_k_ge_8` (w378906)), and the side condition `¬ (p : ℤ) ∣ discr ℚ` proved by `rw [discr_rat]` (discr ℚ = 1) plus `Int.eq_one_of_dvd_one` contradicting `p.Prime`; the second component (the two-curve comparison property w935489) is proved by `cm_isogeny_class_condition_holds` (w289251).\n\n3. **Glue.** `serre_uniformity_2pow2pow161_holds` (w041520.w765667) concludes `SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161)` by rewriting the goal along `serre_uniformity_at_2pow2pow161` (`mpr`) and supplying `@w436976`.\n\nThus the entire public proof is: definitional identification of the statement with `weierstrass_torsion_reduction_property`, instantiation of the parametric conjunction `double_exponential_fermat_property` at (k, l) = (150, 161), projection of the first component, and transport back along the anchor equality. The deep number theory (uniformity at bound 256, the two-curve isogeny comparison) lives in `large_prime_surjectivity_holds` and `cm_isogeny_class_condition_holds`, invoked inside `isolate_and_congruence_for_150`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The full statements (and hence exact ordinary-mathematics claims) of large_prime_surjectivity_holds (w115672), cm_prime_isogeny_condition_holds (w703948), cm_isogeny_class_condition_holds (w289251), abc_inequality_from_power_of_two (w074864), diophantine_approximation_12n_plus_90 (w487804), and discriminant_bound_for_k_ge_8 (w378906) are only partially known; their roles above are inferred from their usage in the body of isolate_and_congruence_for_150.",
+   "The identifiers w999710, w970423, w085345, w739633, discr_rat, and the proposition large_prime_surjectivity_implies_full were not in the glossary; their exact statements remain unknown.",
+   "The body of rational_effective_bound_property (w856922) was not provided; its identification with weierstrass_torsion_reduction_property (w049030) is inferred from the fact that w772677 types w838514's result as w049030 (2^2^l) ∧ w935489 (2^2^l).",
+   "The exact reading of the side-condition argument in w838514 (rw [discr_rat] turning (p : ℤ) ∣ discr ℚ into (p : ℤ) ∣ 1) is inferred; the precise statement of w115672's hypotheses is unknown.",
+   "The other public definitions in the statement file (StrongUniformity, SerreUniformity, LargeImageAbove, Statement, and the GaloisImages namespace) are not used by this particular proved theorem and were not part of the spine."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 4443,
+  "total_tokens": 8093,
+  "completion_tokens": 3650,
+  "completion_tokens_details": {
+   "reasoning_tokens": 541
+  }
+ }
+}

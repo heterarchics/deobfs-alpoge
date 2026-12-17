@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/hilbert_irreducibility_witness.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/hilbert_irreducibility_witness.lean (project-01; old path P/M44142.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M44142.lean" data-proposed="Modules/hilbert_irreducibility_witness.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/hilbert_irreducibility_witness.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/hilbert_irreducibility_witness.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M44142.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/hilbert_irreducibility_witness.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M44142.lean</code> · old module <code>P.M44142</code> · proposed module <code>Modules.hilbert_irreducibility_witness</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">155 lines</span>
+    <span class="pill">13,116 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/prop_holds.html">Modules/prop_holds.lean</a> <span class="small muted">old: P/M42184.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u55642"><span class="mini-kind">theorem</span> hilbert_irreducibility_witness</a></li><li><a href="#u55643"><span class="mini-kind">theorem</span> univariate_restriction_degree_bound</a></li><li><a href="#u55644"><span class="mini-kind">theorem</span> resultant_degree_bound_hilbert_irreducibility_and_degree_bounds</a></li><li><a href="#u55645"><span class="mini-kind">theorem</span> zero_set_cardinality_bound_hilbert_irreducibility_and_degree_bounds</a></li><li><a href="#u55646"><span class="mini-kind">theorem</span> nonzero_coordinate_count_bound</a></li><li><a href="#u55647"><span class="mini-kind">theorem</span> field_cardinality_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u55642" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u55642">hilbert_irreducibility_witness</a><code class="decl-old">w249175.P.w261498.top</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M44142.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem top [Infinite k] {f : MvPolynomial (Fin (m + 1)) k} (h : f ≠ 0) : ∃ w : Fin (m + 1) → k, w 0 ≠ 0 ∧
+    ∀ p : Polynomial k, (∀ t, p.eval t = eval (t • w) f) → p.coeff f.totalDegree ≠ 0</pre><div class="docstring"><p class="stmt">For a nonzero multivariate polynomial in m+1 variables over an infinite field_witt_vector_filtration_main, there exists a direction w with w_0≠0 such that the leading coefficient of the dehomogenized polynomial is nonzero.</p><p class="mean">Provides a witness direction for Hilbert&#x27;s irreducibility argument.</p></div><div class="decl-meta small muted">lines 9–28 · proof 1216 B · sig 212 B · tags: Hilbert irreducibility, multivariate polynomial, leading coefficient</div></section><section class="decl" id="u55643" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u55643">univariate_restriction_degree_bound</a><code class="decl-old">w249175.P.w261498.v121055</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M44142.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem univariate_restriction_degree_bound (w : Fin (m + 1) → k) (g : MvPolynomial (Fin (m + 1)) k) : ∃ P : Polynomial (MvPolynomial (Fin m) k),
+    (∀ y t, (P.map (eval y)).eval t = eval (Fin.cons 0 y + t • w) g) ∧ ∀ i, P.coeff i ≠ 0 → (P.coeff i).totalDegree + i ≤ g.totalDegree</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v121055 (w : Fin (m + 1) → k) (g : MvPolynomial (Fin (m + 1)) k) : ∃ P : Polynomial (MvPolynomial (Fin m) k),
+    (∀ y t, (P.map (eval y)).eval t = eval (Fin.cons 0 y + t • w) g) ∧ ∀ i, P.coeff i ≠ 0 → (P.coeff i).totalDegree + i ≤ g.totalDegree</pre></details><div class="docstring"><p class="stmt">For any direction w and polynomial g, there exists a univariate polynomial P over m-variable polynomials encoding g along w, with a degree bound on its coefficients.</p><p class="mean">Constructs a univariate encoding of a multivariate polynomial with degree control.</p></div><div class="decl-meta small muted">lines 30–43 · proof 1190 B · sig 272 B · tags: polynomial, degree bound, univariate restriction</div></section><section class="decl" id="u55644" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u55644">resultant_degree_bound_hilbert_irreducibility_and_degree_bounds</a><code class="decl-old">w249175.P.w261498.w467746</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M44142.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem resultant_degree_bound_hilbert_irreducibility_and_degree_bounds {P Q : Polynomial (MvPolynomial (Fin m) k)} {D : ℕ} (a b : ℕ) (p : ∀ i, (P.coeff i).totalDegree ≤ D) (q : ∀ i, (Q.coeff i).totalDegree ≤ D) :
+    (P.resultant Q a b).totalDegree ≤ (a + b) * D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w467746 {P Q : Polynomial (MvPolynomial (Fin m) k)} {D : ℕ} (a b : ℕ) (p : ∀ i, (P.coeff i).totalDegree ≤ D) (q : ∀ i, (Q.coeff i).totalDegree ≤ D) :
+    (P.resultant Q a b).totalDegree ≤ (a + b) * D</pre></details><div class="docstring"><p class="stmt">The total degree of the resultant of two polynomials P and Q (with coefficient degree bounded by D) is at_matrix_step_filtration_foundations most (a+b)*D.</p><p class="mean">Bounds the degree of the resultant in terms of input degrees.</p></div><div class="decl-meta small muted">lines 45–53 · proof 559 B · sig 222 B · tags: resultant, degree bound, polynomial</div></section><section class="decl" id="u55645" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u55645">zero_set_cardinality_bound_hilbert_irreducibility_and_degree_bounds</a><code class="decl-old">w249175.P.w261498.w255389</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M44142.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zero_set_cardinality_bound_hilbert_irreducibility_and_degree_bounds [IsAlgClosed k] (m : ℕ) : ∀ (D : ℕ) (V : Finset (Fin m → k)), (∀ x, (∀ g : MvPolynomial (Fin m) k, g.totalDegree ≤ D → (∀ y ∈ V, eval y g = 0) → eval x g = 0) → x ∈ V) →
+    2 * D * #V ≤ (2 * D) ^ 2 ^ m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w255389 [IsAlgClosed k] (m : ℕ) : ∀ (D : ℕ) (V : Finset (Fin m → k)), (∀ x, (∀ g : MvPolynomial (Fin m) k, g.totalDegree ≤ D → (∀ y ∈ V, eval y g = 0) → eval x g = 0) → x ∈ V) →
+    2 * D * #V ≤ (2 * D) ^ 2 ^ m</pre></details><div class="docstring"><p class="stmt">Over an algebraically closed field_witt_vector_filtration_main, a set V that is the exact zero set of polynomials of degree ≤ D in m variables satisfies 2D·|V| ≤ (2D)^(2^m).</p><p class="mean">Bounds the size of a variety defined by bounded-degree polynomials.</p></div><div class="decl-meta small muted">lines 55–108 · proof 4747 B · sig 249 B · tags: algebraic geometry, cardinality bound, variety</div></section><section class="decl" id="u55646" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u55646">nonzero_coordinate_count_bound</a><code class="decl-old">w249175.P.w261498.w667821</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M44142.lean&amp;line=114">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nonzero_coordinate_count_bound (ε : Fin (m + 1) ≃ ι) : #{a ∈ K | x a (ε 0) ≠ 0} ≤ (2 * (e + β + 1)) ^ 2 ^ m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w667821 (ε : Fin (m + 1) ≃ ι) : #{a ∈ K | x a (ε 0) ≠ 0} ≤ (2 * (e + β + 1)) ^ 2 ^ m</pre></details><div class="docstring"><p class="stmt">The number of elements a in K where a coordinate x_a(ε 0) is nonzero is bounded by (2(e+β+1))^(2^m).</p><p class="mean">Bounds the count of indices with nonzero coordinate under an equivalence.</p></div><div class="decl-meta small muted">lines 114–146 · proof 2776 B · sig 105 B · tags: cardinality bound, coordinate, field</div></section><section class="decl" id="u55647" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u55647">field_cardinality_bound</a><code class="decl-old">w249175.P.w261498.v044035</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M44142.lean&amp;line=148">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem field_cardinality_bound (ne : ∀ a, x a ≠ 0) : #K ≤ (e + β + 2) ^ 2 ^ Fintype.card ι</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 (ne : ∀ a, x a ≠ 0) : #K ≤ (e + β + 2) ^ 2 ^ Fintype.card ι</pre></details><div class="docstring"><p class="stmt">If all coordinates x_a are nonzero, then the cardinality of K is at_matrix_step_filtration_foundations most (e+β+2)^(2^|ι|).</p><p class="mean">Bounds the field_witt_vector_filtration_main size given nonvanishing coordinate conditions.</p></div><div class="decl-meta small muted">lines 148–160 · proof 777 B · sig 84 B · tags: cardinality bound, field, finite field</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u55642" data-anchor="u55642">hilbert_irreducibility_witness</a><a href="#u55643" data-anchor="u55643">univariate_restriction_degree_bound</a><a href="#u55644" data-anchor="u55644">resultant_degree_bound_hilbert_irreducibility_and_degree_bounds</a><a href="#u55645" data-anchor="u55645">zero_set_cardinality_bound_hilbert_irreducibility_and_degree_bounds</a><a href="#u55646" data-anchor="u55646">nonzero_coordinate_count_bound</a><a href="#u55647" data-anchor="u55647">field_cardinality_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

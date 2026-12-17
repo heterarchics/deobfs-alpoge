@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/integral_model_existence.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/integral_model_existence.lean (project-02; old path P/M43320.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M43320.lean" data-proposed="Modules/integral_model_existence.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/integral_model_existence.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/integral_model_existence.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M43320.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/integral_model_existence.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M43320.lean</code> · old module <code>P.M43320</code> · proposed module <code>Modules.integral_model_existence</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">184 lines</span>
+    <span class="pill">9,952 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/main_hypotheses_imply_canonical_period_axioms.html">Modules/main_hypotheses_imply_canonical_period_axioms.lean</a> <span class="small muted">old: P/M30599.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/main_result_82529.html">Modules/main_result_82529.lean</a> <span class="small muted">old: P/M82529.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u158473"><span class="mini-kind">theorem</span> integral_coefficient_existence</a></li><li><a href="#u158474"><span class="mini-kind">theorem</span> single_coefficient_extraction_integral_model_existence</a></li><li><a href="#u158475"><span class="mini-kind">theorem</span> equivalence_uniqueness_integral_model_existence</a></li><li><a href="#u158476"><span class="mini-kind">theorem</span> integral_model_existence</a></li><li><a href="#u158477"><span class="mini-kind">theorem</span> integral_model_with_automorphism</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u158473" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158473">integral_coefficient_existence</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w494574.w911996.w412776.w235953</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M43320.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem integral_coefficient_existence (hS : coefficient_bundle.v754175) {O K : Type} [CommRing O] [IsDomain O] [Field K] [Algebra O K]
+    [IsFractionRing O K] {g : ℕ} (hg : 0 &lt; g) (w740289 : IsUnit (small g : O)) {E : w569116 K g} (hE : E.v225906)
+    {z : ℕ → K⸨X⸩} (hz : v524605 g E.ring z)
+    (hzw : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), coeffs_in_set_up_to_degree ((algebraMap O K).range : Set K) j ((4 * g + 2) ^ 2) (z j))
+    (h : ℕ) (hh : h &lt; 2 * g) : ∃ a ≠ (0 : K), v804745 ((algebraMap O K).range : Set K) (a • E.f h)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w235953 (hS : v476208.v754175) {O K : Type} [CommRing O] [IsDomain O] [Field K] [Algebra O K]
+    [IsFractionRing O K] {g : ℕ} (hg : 0 &lt; g) (w740289 : IsUnit (small g : O)) {E : w569116 K g} (hE : E.v225906)
+    {z : ℕ → K⸨X⸩} (hz : v524605 g E.ring z)
+    (hzw : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), w799828 ((algebraMap O K).range : Set K) j ((4 * g + 2) ^ 2) (z j))
+    (h : ℕ) (hh : h &lt; 2 * g) : ∃ a ≠ (0 : K), v804745 ((algebraMap O K).range : Set K) (a • E.f h)</pre></details><div class="docstring"><p class="stmt">Under integrality and valuation conditions, some coefficient of a power_smooth_curve_4 series has a nonzero scalar in the image of O.</p><p class="mean">Proves existence of integral coefficients under bounded valuation hypotheses.</p></div><div class="decl-meta small muted">lines 13–48 · proof 1422 B · sig 504 B · tags: integrality, valuation, power series</div></section><section class="decl" id="u158474" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158474">single_coefficient_extraction_integral_model_existence</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w494574.w911996.w412776.w797675</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M43320.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem single_coefficient_extraction_integral_model_existence {R : Type} [CommRing R] (p : ℕ → R) (k : ℕ) :
+    v080867 p (single (-(k : ℤ)) 1) = p k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w797675 {R : Type} [CommRing R] (p : ℕ → R) (k : ℕ) :
+    v080867 p (single (-(k : ℤ)) 1) = p k</pre></details><div class="docstring"><p class="stmt">The coefficient functional applied to single(-k_flat_polynomial_setup, 1) extracts the k_flat_polynomial_setup-th coefficient of the sequence.</p><p class="mean">Shows that single(-k_flat_polynomial_setup,1) picks out the k_flat_polynomial_setup-th coefficient.</p></div><div class="decl-meta small muted">lines 50–57 · proof 138 B · sig 120 B · tags: coefficient, polynomial, linear algebra</div></section><section class="decl" id="u158475" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158475">equivalence_uniqueness_integral_model_existence</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w494574.w911996.w412776.w012844</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M43320.lean&amp;line=59">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem equivalence_uniqueness_integral_model_existence {R : Type} [CommRing R] {g : ℕ} {C C&#x27; C&#x27;&#x27; : w569116 R g} {μ : Rˣ}
+    (h&#x27; : C.w644832 μ C&#x27;) (h&#x27;&#x27; : C.w644832 μ C&#x27;&#x27;) : C&#x27; = C&#x27;&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w012844 {R : Type} [CommRing R] {g : ℕ} {C C&#x27; C&#x27;&#x27; : w569116 R g} {μ : Rˣ}
+    (h&#x27; : C.w644832 μ C&#x27;) (h&#x27;&#x27; : C.w644832 μ C&#x27;&#x27;) : C&#x27; = C&#x27;&#x27;</pre></details><div class="docstring"><p class="stmt">If two objects are both equivalent to the same object via the same unit, they are equal.</p><p class="mean">Establishes uniqueness of equivalence targets up to the same unit scalar.</p></div><div class="decl-meta small muted">lines 59–75 · proof 278 B · sig 157 B · tags: equivalence, uniqueness, unit</div></section><section class="decl" id="u158476" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158476">integral_model_existence</a><code class="decl-old">w439130.w705092.w494574.w911996.w412776.w585389</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M43320.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_model_existence (w436464 : w900437) (w158682 : w953830) (w417674 : w980936)
+    (w284780 : matrix_completeness_property) (w549197 : discrete_valuation_ring_lifting)
+    {O K ι : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
+    [IsFractionRing O K] {g n : ℕ} (hg : 0 &lt; g) (w740289 : IsUnit (small g : O)) {M : v296206 K g n}
+    {M&#x27; : ι → v296206 K g n} (hM : M.v225906) (w721173 : M.w220208 M&#x27;) {E : v296206 K g n} (hE : E.v225906) {ν : Kˣ}
+    {Φ : K⸨X⸩ ≃ₐ[K] K⸨X⸩} (hΦ : M.v463352 E ν Φ) {z : ℕ → K⸨X⸩} (hz : v524605 g E.ring z)
+    (hzw : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), coeffs_in_set_up_to_degree ((algebraMap O K).range : Set K) j ((4 * g + 2) ^ 2) (z j))
+    (w107972 : ∀ i, E.val i (2 * g) ∈ (algebraMap O K).range) :
+    ∃ (a : ι) (D : v296206 O g n), D.v225906 ∧ (M&#x27; a).w644832 ν (D.map (algebraMap O K))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w585389 (w436464 : w900437) (w158682 : w953830) (w417674 : w980936)
+    (w284780 : w112589) (w549197 : w421479)
+    {O K ι : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
+    [IsFractionRing O K] {g n : ℕ} (hg : 0 &lt; g) (w740289 : IsUnit (small g : O)) {M : v296206 K g n}
+    {M&#x27; : ι → v296206 K g n} (hM : M.v225906) (w721173 : M.w220208 M&#x27;) {E : v296206 K g n} (hE : E.v225906) {ν : Kˣ}
+    {Φ : K⸨X⸩ ≃ₐ[K] K⸨X⸩} (hΦ : M.v463352 E ν Φ) {z : ℕ → K⸨X⸩} (hz : v524605 g E.ring z)
+    (hzw : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), w799828 ((algebraMap O K).range : Set K) j ((4 * g + 2) ^ 2) (z j))
+    (w107972 : ∀ i, E.val i (2 * g) ∈ (algebraMap O K).range) :
+    ∃ (a : ι) (D : v296206 O g n), D.v225906 ∧ (M&#x27; a).w644832 ν (D.map (algebraMap O K))</pre></details><div class="docstring"><p class="stmt">Under valuation and integrality conditions, there exists an integral model equivalent to a given object over K.</p><p class="mean">Produces an integral model from data over the fraction field_witt_vector_filtration_main K.</p></div><div class="decl-meta small muted">lines 77–132 · proof 2830 B · sig 838 B · tags: integral model, valuation ring, descent</div></section><section class="decl" id="u158477" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158477">integral_model_with_automorphism</a><code class="decl-old">w439130.w705092.w494574.w911996.w412776.w831501</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M43320.lean&amp;line=134">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_model_with_automorphism (w436464 : w900437) (w158682 : w953830) (w417674 : w980936)
+    (w284780 : matrix_completeness_property) (w549197 : discrete_valuation_ring_lifting)
+    {O K ι : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
+    [IsFractionRing O K] {g n : ℕ} (hg : 0 &lt; g) (w740289 : IsUnit (small g : O)) {M : v296206 K g n}
+    {M&#x27; : ι → v296206 K g n} {μ : Kˣ} (hM : M.v225906) (w721173 : M.w220208 M&#x27;) (a₀ : ι)
+    (ha₀ : ∀ p ∈ w767092 g n, (μ : K) ^ p.v668546 * (M&#x27; a₀).v493246 p ∈ (algebraMap O K).range) :
+    ∃ (a : ι) (D : v296206 O g n) (Φ : K⸨X⸩ ≃ₐ[K] K⸨X⸩), D.v225906 ∧ (M&#x27; a).w644832 μ (D.map (algebraMap O K)) ∧
+      M.v463352 (D.map (algebraMap O K)) μ Φ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w831501 (w436464 : w900437) (w158682 : w953830) (w417674 : w980936)
+    (w284780 : w112589) (w549197 : w421479)
+    {O K ι : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
+    [IsFractionRing O K] {g n : ℕ} (hg : 0 &lt; g) (w740289 : IsUnit (small g : O)) {M : v296206 K g n}
+    {M&#x27; : ι → v296206 K g n} {μ : Kˣ} (hM : M.v225906) (w721173 : M.w220208 M&#x27;) (a₀ : ι)
+    (ha₀ : ∀ p ∈ w767092 g n, (μ : K) ^ p.v668546 * (M&#x27; a₀).v493246 p ∈ (algebraMap O K).range) :
+    ∃ (a : ι) (D : v296206 O g n) (Φ : K⸨X⸩ ≃ₐ[K] K⸨X⸩), D.v225906 ∧ (M&#x27; a).w644832 μ (D.map (algebraMap O K)) ∧
+      M.v463352 (D.map (algebraMap O K)) μ Φ</pre></details><div class="docstring"><p class="stmt">Under integrality conditions, there exists an integral model with an automorphism relating it to the original.</p><p class="mean">Constructs an integral model together with a compatible automorphism.</p></div><div class="decl-meta small muted">lines 134–188 · proof 2740 B · sig 708 B · tags: integral model, automorphism, descent</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u158473" data-anchor="u158473">integral_coefficient_existence</a><a href="#u158474" data-anchor="u158474">single_coefficient_extraction_integral_model_existence</a><a href="#u158475" data-anchor="u158475">equivalence_uniqueness_integral_model_existence</a><a href="#u158476" data-anchor="u158476">integral_model_existence</a><a href="#u158477" data-anchor="u158477">integral_model_with_automorphism</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

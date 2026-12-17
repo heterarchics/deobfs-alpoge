@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/house_bound_scaled_homogeneous.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/house_bound_scaled_homogeneous.lean (project-06; old path P/M43834.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M43834.lean" data-proposed="Modules/house_bound_scaled_homogeneous.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/house_bound_scaled_homogeneous.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/house_bound_scaled_homogeneous.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M43834.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/house_bound_scaled_homogeneous.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M43834.lean</code> · old module <code>P.M43834</code> · proposed module <code>Modules.house_bound_scaled_homogeneous</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">90 lines</span>
+    <span class="pill">5,110 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/height_nonneg_height_and_house_sum_bounds.html">Modules/height_nonneg_height_and_house_sum_bounds.lean</a> <span class="small muted">old: P/M69078.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/coefficient_bound_via_lift.html">Modules/coefficient_bound_via_lift.lean</a> <span class="small muted">old: P/M87809.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u216818"><span class="mini-kind">theorem</span> house_bound_scaled_homogeneous</a></li><li><a href="#u216819"><span class="mini-kind">theorem</span> scaled_poly_in_integral_range</a></li><li><a href="#u216820"><span class="mini-kind">theorem</span> log_house_bound_homogeneous</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u216818" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216818">house_bound_scaled_homogeneous</a><code class="decl-old">w439130.w906888.w654828</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M43834.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem house_bound_scaled_homogeneous (p : mv_polynomial_two_vars_root_height_bounds_3 F) (m : F) (j c : ℕ) :
+    poly_house_sum_height_and_house_sum_bounds (MvPolynomial.C (m ^ c) * linear_substitution_alg_hom_linear_substitution_homogeneous_polynomials m (j : F) p) ≤
+      ∑ e ∈ p.support, house (p.coeff e * m ^ (e 0 + e 1 + c)) * (1 + j) ^ e 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w654828 (p : w387038 F) (m : F) (j c : ℕ) :
+    w677058 (MvPolynomial.C (m ^ c) * w702063 m (j : F) p) ≤
+      ∑ e ∈ p.support, house (p.coeff e * m ^ (e 0 + e 1 + c)) * (1 + j) ^ e 0</pre></details><div class="docstring"><p class="stmt">The house of a scaled homogeneous polynomial term is bounded by a sum over the support involving houses of coefficients and powers of (1+j).</p><p class="mean">Upper bound on house of a scaled polynomial in terms of coefficient houses.</p></div><div class="decl-meta small muted">lines 10–27 · proof 781 B · sig 200 B · tags: house, polynomial, bound, support</div></section><section class="decl" id="u216819" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216819">scaled_poly_in_integral_range</a><code class="decl-old">w439130.w906888.w317319</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M43834.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem scaled_poly_in_integral_range (p : mv_polynomial_two_vars_root_height_bounds_3 F) (m : 𝓞 F) (j c : ℕ)
+    (hint : ∀ e ∈ p.support, (m : F) * p.coeff e ∈ (algebraMap (𝓞 F) F).range)
+    (hpos : ∀ e ∈ p.support, 1 ≤ e 0 + e 1 + c) :
+    MvPolynomial.C ((m : F) ^ c) * linear_substitution_alg_hom_linear_substitution_homogeneous_polynomials (m : F) (j : F) p ∈
+      (MvPolynomial.map (algebraMap (𝓞 F) F)).range</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w317319 (p : w387038 F) (m : 𝓞 F) (j c : ℕ)
+    (hint : ∀ e ∈ p.support, (m : F) * p.coeff e ∈ (algebraMap (𝓞 F) F).range)
+    (hpos : ∀ e ∈ p.support, 1 ≤ e 0 + e 1 + c) :
+    MvPolynomial.C ((m : F) ^ c) * w702063 (m : F) (j : F) p ∈
+      (MvPolynomial.map (algebraMap (𝓞 F) F)).range</pre></details><div class="docstring"><p class="stmt">Under integrality hypotheses on coefficients, scaling a homogeneous polynomial by m^c yields an element in the range of the mapped polynomial ring over the ring of integers.</p><p class="mean">Integrality preservation under scaling of multivariate polynomials.</p></div><div class="decl-meta small muted">lines 29–46 · proof 676 B · sig 321 B · tags: integrality, algebraic_integers, polynomial, ring_map</div></section><section class="decl" id="u216820" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216820">log_house_bound_homogeneous</a><code class="decl-old">w439130.w906888.w188648</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M43834.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_house_bound_homogeneous {p : mv_polynomial_two_vars_root_height_bounds_3 F} {n : ℕ} (hp : p.IsHomogeneous n) (m : F) (j c : ℕ)
+    (hnc : 1 ≤ n + c) {B ℓ : ℝ} (hB : 0 ≤ B) (hℓ : 0 ≤ ℓ) (hm : Real.log (max 1 (house m)) ≤ B)
+    (w527694 : ∀ e, Real.log (max 1 (house (m * p.coeff e))) ≤ B) (hj : Real.log (1 + j) ≤ ℓ) (e&#x27; : Fin 2 →₀ ℕ) :
+    Real.log (max 1 (house ((MvPolynomial.C (m ^ c) * linear_substitution_alg_hom_linear_substitution_homogeneous_polynomials m (j : F) p).coeff e&#x27;))) ≤
+      n + (n + c) * B + n * ℓ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w188648 {p : w387038 F} {n : ℕ} (hp : p.IsHomogeneous n) (m : F) (j c : ℕ)
+    (hnc : 1 ≤ n + c) {B ℓ : ℝ} (hB : 0 ≤ B) (hℓ : 0 ≤ ℓ) (hm : Real.log (max 1 (house m)) ≤ B)
+    (w527694 : ∀ e, Real.log (max 1 (house (m * p.coeff e))) ≤ B) (hj : Real.log (1 + j) ≤ ℓ) (e&#x27; : Fin 2 →₀ ℕ) :
+    Real.log (max 1 (house ((MvPolynomial.C (m ^ c) * w702063 m (j : F) p).coeff e&#x27;))) ≤
+      n + (n + c) * B + n * ℓ</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial of degree n, the log-house of any coefficient of a scaled variant is bounded by n + (n+c)*B + n*ℓ.</p><p class="mean">Logarithmic house bound for coefficients of scaled homogeneous polynomials.</p></div><div class="decl-meta small muted">lines 48–92 · proof 2475 B · sig 450 B · tags: house, logarithm, homogeneous, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u216818" data-anchor="u216818">house_bound_scaled_homogeneous</a><a href="#u216819" data-anchor="u216819">scaled_poly_in_integral_range</a><a href="#u216820" data-anchor="u216820">log_house_bound_homogeneous</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

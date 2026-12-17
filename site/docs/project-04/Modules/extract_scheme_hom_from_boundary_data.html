@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/extract_scheme_hom_from_boundary_data.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/extract_scheme_hom_from_boundary_data.lean (project-04; old path R/M48496.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="R/M48496.lean" data-proposed="Modules/extract_scheme_hom_from_boundary_data.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/extract_scheme_hom_from_boundary_data.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/extract_scheme_hom_from_boundary_data.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=R/M48496.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/extract_scheme_hom_from_boundary_data.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>R/M48496.lean</code> · old module <code>R.M48496</code> · proposed module <code>Modules.extract_scheme_hom_from_boundary_data</code></p>
+  <div class="module-badges">
+    <span class="pill">38 declarations</span>
+    <span class="pill">1,120 lines</span>
+    <span class="pill">53,726 bytes</span>
+    <span class="pill">26 internal imports</span>
+    <span class="pill">7 importers</span>
+     <span class="pill">canonical: project-01/R/M48496.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/existence_of_factorization_through_closed_immersion.html">Modules/existence_of_factorization_through_closed_immersion.lean</a> <span class="small muted">old: R/M25534.lean</span></li><li><a href="../../../docs/project-04/Modules/pushforward_ideal.html">Modules/pushforward_ideal.lean</a> <span class="small muted">old: R/M61719.lean</span></li><li><a href="../../../docs/project-04/Modules/ideal_sheaf_data_comap.html">Modules/ideal_sheaf_data_comap.lean</a> <span class="small muted">old: R/M66304.lean</span></li><li><a href="../../../docs/project-04/Modules/ideal_sheaf_data_restrict.html">Modules/ideal_sheaf_data_restrict.lean</a> <span class="small muted">old: R/M97060.lean</span></li><li><a href="../../../docs/project-04/Modules/stalk_ideal.html">Modules/stalk_ideal.lean</a> <span class="small muted">old: R/M29553.lean</span></li><li><a href="../../../docs/project-04/Modules/directed_affine_cover_index_small_instance.html">Modules/directed_affine_cover_index_small_instance.lean</a> <span class="small muted">old: R/M18840.lean</span></li><li><a href="../../../docs/project-04/Modules/closed_immersion_ker_isomorphic_to_source.html">Modules/closed_immersion_ker_isomorphic_to_source.lean</a> <span class="small muted">old: R/M91027.lean</span></li><li><a href="../../../docs/project-04/Modules/iso_preimage_open.html">Modules/iso_preimage_open.lean</a> <span class="small muted">old: R/M53566.lean</span></li><li><a href="../../../docs/project-04/Modules/ideal_sheaf_condition_forward.html">Modules/ideal_sheaf_condition_forward.lean</a> <span class="small muted">old: R/M09352.lean</span></li><li><a href="../../../docs/project-04/Modules/ideal_sheaf_relation.html">Modules/ideal_sheaf_relation.lean</a> <span class="small muted">old: R/M44920.lean</span></li><li><a href="../../../docs/project-04/Modules/borel.html">Modules/borel.lean</a> <span class="small muted">old: R/M49707.lean</span></li><li><a href="../../../docs/project-04/Modules/construction_compatibility.html">Modules/construction_compatibility.lean</a> <span class="small muted">old: R/M05604.lean</span></li><li><a href="../../../docs/project-04/Modules/dia_seq_obj.html">Modules/dia_seq_obj.lean</a> <span class="small muted">old: R/M10244.lean</span></li><li><a href="../../../docs/project-04/Modules/boundary_step_default.html">Modules/boundary_step_default.lean</a> <span class="small muted">old: R/M51575.lean</span></li><li><a href="../../../docs/project-04/Modules/ideal_comap_identity.html">Modules/ideal_comap_identity.lean</a> <span class="small muted">old: R/M76172.lean</span></li><li><a href="../../../docs/project-04/Modules/noetherian_preservation_instance_exists.html">Modules/noetherian_preservation_instance_exists.lean</a> <span class="small muted">old: R/M87560.lean</span></li><li><a href="../../../docs/project-04/Modules/construct_cover_data_divisor_cover_construction.html">Modules/construct_cover_data_divisor_cover_construction.lean</a> <span class="small muted">old: R/M17238.lean</span></li><li><a href="../../../docs/project-04/Modules/smooth_ideal_sheaf_data_family.html">Modules/smooth_ideal_sheaf_data_family.lean</a> <span class="small muted">old: R/M01475.lean</span></li><li><a href="../../../docs/project-04/Modules/noetherian_preservation_prop.html">Modules/noetherian_preservation_prop.lean</a> <span class="small muted">old: R/M28606.lean</span></li><li><a href="../../../docs/project-04/Modules/scheme_tower.html">Modules/scheme_tower.lean</a> <span class="small muted">old: R/M88987.lean</span></li><li><a href="../../../docs/project-04/Modules/generic_freeness_condition_ideal_sheaf_smooth_resolution.html">Modules/generic_freeness_condition_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M07460.lean</span></li><li><a href="../../../docs/project-04/Modules/ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution.html">Modules/ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M49967.lean</span></li><li><a href="../../../docs/project-04/Modules/single_step_resolution_data.html">Modules/single_step_resolution_data.lean</a> <span class="small muted">old: R/M19847.lean</span></li><li><a href="../../../docs/project-04/Modules/withbot_enat_to_nat_succ.html">Modules/withbot_enat_to_nat_succ.lean</a> <span class="small muted">old: R/M99152.lean</span></li><li><a href="../../../docs/project-04/Modules/affine_embedding_data.html">Modules/affine_embedding_data.lean</a> <span class="small muted">old: R/M31313.lean</span></li><li><a href="../../../docs/project-04/Modules/locally_principal_ideal.html">Modules/locally_principal_ideal.lean</a> <span class="small muted">old: R/M27649.lean</span></li></ul><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (7)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/closed_immersion_support_image.html">Modules/closed_immersion_support_image.lean</a> <span class="small muted">old: R/M40780.lean</span></li><li><a href="../../../docs/project-04/Modules/resolution_main_property_from_data.html">Modules/resolution_main_property_from_data.lean</a> <span class="small muted">old: R/M19442.lean</span></li><li><a href="../../../docs/project-04/Modules/ker_closed_immersion_step_zero.html">Modules/ker_closed_immersion_step_zero.lean</a> <span class="small muted">old: R/M20737.lean</span></li><li><a href="../../../docs/project-04/Modules/boundary_subscheme_proj_commutes.html">Modules/boundary_subscheme_proj_commutes.lean</a> <span class="small muted">old: R/M21219.lean</span></li><li><a href="../../../docs/project-04/Modules/boundary_connected_component_set.html">Modules/boundary_connected_component_set.lean</a> <span class="small muted">old: R/M52022.lean</span></li><li><a href="../../../docs/project-04/Modules/list_take_succ_eq_get_eq_public.html">Modules/list_take_succ_eq_get_eq_public.lean</a> <span class="small muted">old: R/M56247.lean</span></li><li><a href="../../../docs/project-04/Modules/resolution_inductive_hypothesis_ideal_sheaf_boundary_tower.html">Modules/resolution_inductive_hypothesis_ideal_sheaf_boundary_tower.lean</a> <span class="small muted">old: R/M24439.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u132755"><span class="mini-kind">structure</span> boundary_construction_properties_ideal_sheaf_smooth_resolution_3</a></li></ul></div><div class="content-group"><h3>Definitions and abbreviations <span class="count">5</span></h3><ul><li><a href="#u132753"><span class="mini-kind">abbrev</span> extract_scheme_hom_from_boundary_data</a></li><li><a href="#u132754"><span class="mini-kind">abbrev</span> extract_scheme_hom_from_boundary_data_alt</a></li><li><a href="#u132756"><span class="mini-kind">def</span> ideal_sheaf_data_compatibility_condition</a></li><li><a href="#u132764"><span class="mini-kind">def</span> ideal_sheaf_data_from_kernel</a></li><li><a href="#u132774"><span class="mini-kind">def</span> extend_chain_ideal_sheaf_data</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">32</span></h3><ul><li><a href="#u132757"><span class="mini-kind">theorem</span> ideal_sheaf_data_main_inductive_step</a></li><li><a href="#u132758"><span class="mini-kind">theorem</span> ideal_sheaf_data_main_succ_step</a></li><li><a href="#u132759"><span class="mini-kind">theorem</span> comap_ker_closed_immersion_id</a></li><li><a href="#u132760"><span class="mini-kind">theorem</span> comap_preserves_empty_support</a></li><li><a href="#u132761"><span class="mini-kind">theorem</span> factor_through_kernel_closed_immersion</a></li><li><a href="#u132762"><span class="mini-kind">theorem</span> ideal_sheaf_data_base_case</a></li><li><a href="#u132763"><span class="mini-kind">theorem</span> kernel_of_succ_eq_step_map</a></li><li><a href="#u132765"><span class="mini-kind">theorem</span> kernel_tower_length_preserved</a></li><li><a href="#u132766"><span class="mini-kind">theorem</span> kernel_tower_satisfies_comap_condition</a></li><li><a href="#u132767"><span class="mini-kind">theorem</span> kernel_tower_zero_matches_boundary</a></li><li><a href="#u132768"><span class="mini-kind">theorem</span> kernel_tower_center_eq_ker_image</a></li><li><a href="#u132769"><span class="mini-kind">theorem</span> kernel_tower_center_support_contained</a></li><li><a href="#u132770"><span class="mini-kind">theorem</span> kernel_tower_succ_step_recurrence</a></li><li><a href="#u132771"><span class="mini-kind">theorem</span> kernel_tower_empty_support_intersection</a></li><li><a href="#u132772"><span class="mini-kind">theorem</span> local_ideal_sheaf_data_existence</a></li><li><a href="#u132773"><span class="mini-kind">theorem</span> boundary_covering_property</a></li><li><a href="#u132775"><span class="mini-kind">theorem</span> extended_chain_length_ideal_sheaf_smooth_resolution</a></li><li><a href="#u132776"><span class="mini-kind">theorem</span> extended_chain_iso_zero</a></li><li><a href="#u132777"><span class="mini-kind">theorem</span> extended_chain_center_zero</a></li><li><a href="#u132778"><span class="mini-kind">theorem</span> boundary_comap_iso_zero_identity</a></li><li><a href="#u132779"><span class="mini-kind">theorem</span> center_zero_support_subset_boundary_support</a></li><li><a href="#u132780"><span class="mini-kind">theorem</span> boundary_comap_center_support_is_open</a></li><li><a href="#u132781"><span class="mini-kind">theorem</span> extended_chain_center_successor</a></li><li><a href="#u132782"><span class="mini-kind">theorem</span> successor_center_support_subset_kernel_support</a></li><li><a href="#u132783"><span class="mini-kind">theorem</span> kernel_morphism_decomposition</a></li><li><a href="#u132784"><span class="mini-kind">theorem</span> ideal_sheaf_data_successor_decomposition</a></li><li><a href="#u132785"><span class="mini-kind">theorem</span> boundary_step_successor_morphism_relation</a></li><li><a href="#u132786"><span class="mini-kind">theorem</span> boundary_step_zero_base_case</a></li><li><a href="#u132787"><span class="mini-kind">theorem</span> boundary_terminal_support_disjoint</a></li><li><a href="#u132788"><span class="mini-kind">theorem</span> boundary_step_local_factorization</a></li><li><a href="#u132789"><span class="mini-kind">theorem</span> boundary_construction_satisfies_property</a></li><li><a href="#u132790"><span class="mini-kind">theorem</span> boundary_chain_existence_by_dimension</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u132753" data-kind="abbrev"><div class="decl-head"><span class="kind-pill kind-abbrev">abbrev</span><a class="decl-name" href="#u132753">extract_scheme_hom_from_boundary_data</a><code class="decl-old">w947660.w027093.w448227</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">abbrev extract_scheme_hom_from_boundary_data (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (boundary_subscheme_construction hres hno T j hj (ideal_comap_identity T) (boundary_comap_identity T) s hpr).tower_conditions
+      T.w011900 T.ideal T.mult T.boundary) :
+    T.tower_data_type</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">abbrev w448227 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w663906 hres hno T j hj (w411859 T) (w207566 T) s hpr).w817765
+      T.w011900 T.ideal T.mult T.boundary) :
+    T.v623521</pre></details><div class="docstring"><p class="stmt">Given resolution and Noetherian hypotheses on a boundary datum T, extracts a scheme homomorphism component from constructed data.</p><p class="mean">Abbreviation extracting a scheme morphism from boundary construction data.</p></div><div class="decl-meta small muted">lines 40–50 · proof 130 B · sig 386 B · tags: algebraic-geometry, scheme-morphism, boundary, noetherian</div></section><section class="decl" id="u132754" data-kind="abbrev"><div class="decl-head"><span class="kind-pill kind-abbrev">abbrev</span><a class="decl-name" href="#u132754">extract_scheme_hom_from_boundary_data_alt</a><code class="decl-old">w947660.w027093.w119922</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">abbrev extract_scheme_hom_from_boundary_data_alt (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (boundary_subscheme_construction hres hno T j hj (restricted_ideal_at_boundary_j T j hj) (restricted_boundary_at_j T j hj) s hpr)).tower_conditions
+      T.w011900 T.ideal T.mult T.boundary) :
+    T.tower_data_type</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">abbrev w119922 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w411115 T j hj))
+    (s : (w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w411115 T j hj) hb
+        (w663906 hres hno T j hj (w006557 T j hj) (w969189 T j hj) s hpr)).w817765
+      T.w011900 T.ideal T.mult T.boundary) :
+    T.v623521</pre></details><div class="docstring"><p class="stmt">Similar to the previous abbreviation but using an alternative boundary construction path with an openness hypothesis.</p><p class="mean">Alternative extraction of scheme morphism from boundary data with openness condition.</p></div><div class="decl-meta small muted">lines 52–65 · proof 186 B · sig 494 B · tags: algebraic-geometry, scheme-morphism, boundary, openness</div></section><section class="decl" id="u132755" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u132755">boundary_construction_properties_ideal_sheaf_smooth_resolution_3</a><code class="decl-old">w947660.w404000</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=69">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure boundary_construction_properties_ideal_sheaf_smooth_resolution_3 (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) : Prop where
+  w994863 :
+    ∀ (T : torsion_data.{u}), T.v225906 → ∀ (j : ℕ) (hj : j &lt; T.boundary.length),
+      IsOpen (⇑(T.boundary.get ⟨j, hj⟩).subschemeι ⁻¹&#x27;
+        ((w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj).support : Set ↥T.scheme))
+  ker_boundary_step_zero :
+    ∀ (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (s : (w027093.boundary_step_default T j hj).tower_data_type)
+      (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+      (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres hno T j hj (w027093.ideal_comap_identity T)
+          (w027093.boundary_comap_identity T) s hpr).tower_conditions
+            T.w011900 T.ideal T.mult T.boundary),
+      AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.ideal_comap_identity T)
+            (w027093.boundary_comap_identity T) s hpr 0) =
+        (T.boundary.get ⟨j, hj⟩).comap
+          (w027093.extract_scheme_hom_from_boundary_data hres hno T j hj s hpr main_conjunction_third_group_holds).isoZero.hom
+  ker_boundary_step_zero_comap :
+    ∀ (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+      (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+      (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+      (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+          (w027093.boundary_subscheme_construction hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+            (w027093.restricted_boundary_at_j T j hj) s hpr)).tower_conditions
+            T.w011900 T.ideal T.mult T.boundary),
+      AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+            (w027093.restricted_boundary_at_j T j hj) s hpr 0) =
+        ((T.boundary.get ⟨j, hj⟩).comap
+            (w027093.extract_scheme_hom_from_boundary_data_alt hres hno T j hj hb s hpr main_conjunction_third_group_holds).isoZero.hom).comap
+          ((w027093.extract_scheme_hom_from_boundary_data_alt hres hno T j hj hb s hpr main_conjunction_third_group_holds).blowup_sequence_step 0)
+  w718069 :
+    ∀ (T : torsion_data.{u}), T.v225906 → ∀ (j : ℕ) (hj : j &lt; T.boundary.length) (S : T.tower_data_type),
+      ideal_sheaf_smooth_over_field (S.composed_projection 0) ((T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom)
+  chain_step_subset_boundary_preimage :
+    ∀ (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (s : (w027093.boundary_step_default T j hj).tower_data_type)
+      (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+      (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres hno T j hj (w027093.ideal_comap_identity T)
+          (w027093.boundary_comap_identity T) s hpr).tower_conditions
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t &lt; s.length,
+        s.boundary_support_union t ⊆
+          ⇑(w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.ideal_comap_identity T)
+              (w027093.boundary_comap_identity T) s hpr t) ⁻¹&#x27;
+            ((w027093.extract_scheme_hom_from_boundary_data hres hno T j hj s hpr main_conjunction_third_group_holds).boundary_support_union_excluding j t)
+  extended_chain_step_subset_boundary_preimage :
+    ∀ (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+      (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+      (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+      (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+          (w027093.boundary_subscheme_construction hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+            (w027093.restricted_boundary_at_j T j hj) s hpr)).tower_conditions
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t &lt; s.length,
+        s.boundary_support_union t ⊆
+          ⇑(w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+              (w027093.restricted_boundary_at_j T j hj) s hpr t) ⁻¹&#x27;
+            ((w027093.extract_scheme_hom_from_boundary_data_alt hres hno T j hj hb s hpr main_conjunction_third_group_holds).boundary_support_union_excluding j (t + 1))
+  one_le_mult : ∀ T : torsion_data.{u}, T.v225906 → 1 ≤ T.mult
+  w347286 :
+    ∀ (T : torsion_data.{u}) (hV : T.v225906), T.multiplicity_bound_torsion_data_pullback_tower →
+      T.finite_type_multiplicity_condition hV.w921582 →
+      ∀ (j : ℕ) (hj : j &lt; T.boundary.length), w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj = ⊤ →
+        (w027093.boundary_step_default T j hj).v225906 →
+        ∀ [AlgebraicGeometry.IsNoetherian T.scheme] (s : (w027093.boundary_step_default T j hj).tower_data_type)
+          (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+          (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres hno T j hj (w027093.ideal_comap_identity T)
+              (w027093.boundary_comap_identity T) s hpr).tower_conditions
+                T.w011900 T.ideal T.mult T.boundary),
+        ∀ t ≤ s.length,
+          ideal_sheaf_smooth_over_field ((w027093.extract_scheme_hom_from_boundary_data hres hno T j hj s hpr main_conjunction_third_group_holds).composed_projection t)
+            (AlgebraicGeometry.Scheme.Hom.ker
+              (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.ideal_comap_identity T)
+                (w027093.boundary_comap_identity T) s hpr t))
+  w989109 :
+    ∀ (T : torsion_data.{u}) (hV : T.v225906), T.multiplicity_bound_torsion_data_pullback_tower →
+      T.finite_type_multiplicity_condition hV.w921582 →
+      ∀ (j : ℕ) (hj : j &lt; T.boundary.length), w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj ≠ ⊤ →
+        ∀ (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj)),
+        (w027093.boundary_step_with_provided_data T j hj).v225906 →
+        ∀ [AlgebraicGeometry.IsNoetherian T.scheme] (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+          (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+          (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+              (w027093.boundary_subscheme_construction hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+                (w027093.restricted_boundary_at_j T j hj) s hpr)).tower_conditions
+                T.w011900 T.ideal T.mult T.boundary),
+        ∀ t ≤ s.length,
+          ideal_sheaf_smooth_over_field ((w027093.extract_scheme_hom_from_boundary_data_alt hres hno T j hj hb s hpr main_conjunction_third_group_holds).composed_projection (t + 1))
+            (AlgebraicGeometry.Scheme.Hom.ker
+              (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+                (w027093.restricted_boundary_at_j T j hj) s hpr t))
+  eval_decompose_via_construction :
+    ∀ (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (s : (w027093.boundary_step_default T j hj).tower_data_type)
+      (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+      (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres hno T j hj (w027093.ideal_comap_identity T)
+          (w027093.boundary_comap_identity T) s hpr).tower_conditions
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t : ℕ,
+        s.composed_projection t =
+          w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.ideal_comap_identity T)
+              (w027093.boundary_comap_identity T) s hpr t ≫
+            (w027093.extract_scheme_hom_from_boundary_data hres hno T j hj s hpr main_conjunction_third_group_holds).composed_projection t
+  eval_decompose_shifted_index :
+    ∀ (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+      (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+      (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+      (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+          (w027093.boundary_subscheme_construction hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+            (w027093.restricted_boundary_at_j T j hj) s hpr)).tower_conditions
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t : ℕ,
+        s.composed_projection t =
+          w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj (w027093.restricted_ideal_at_boundary_j T j hj)
+              (w027093.restricted_boundary_at_j T j hj) s hpr t ≫
+            (w027093.extract_scheme_hom_from_boundary_data_alt hres hno T j hj hb s hpr main_conjunction_third_group_holds).composed_projection (t + 1)
+  w976579 :
+    ∀ (X Y : Scheme.{u}) (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
+      (I : X.IdealSheafData),
+      ((pushforward_ideal f I).support : Set ↥Y) ⊆
+        ((AlgebraicGeometry.Scheme.Hom.ker f).support : Set ↥Y)
+  w771009 :
+    ∀ (T : torsion_data.{u}), T.v225906 → ∀ (j : ℕ) (hj : j &lt; T.boundary.length),
+      ((w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj).support : Set ↥T.scheme) ⊆
+        ((T.boundary.get ⟨j, hj⟩).support : Set ↥T.scheme)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w404000 (hres : w818840.{u})
+    (hno : w662383.{u}) : Prop where
+  w994863 :
+    ∀ (T : w933046.{u}), T.v225906 → ∀ (j : ℕ) (hj : j &lt; T.boundary.length),
+      IsOpen (⇑(T.boundary.get ⟨j, hj⟩).subschemeι ⁻¹&#x27;
+        ((w027093.w411115 T j hj).support : Set ↥T.scheme))
+  w863062 :
+    ∀ (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (s : (w027093.w838976 T j hj).v623521)
+      (hpr : (w519411.w673309 s).tow389887.w467916)
+      (w062960 : (w027093.w663906 hres hno T j hj (w027093.w411859 T)
+          (w027093.w207566 T) s hpr).w817765
+            T.w011900 T.ideal T.mult T.boundary),
+      AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.w217601 hres hno T j hj (w027093.w411859 T)
+            (w027093.w207566 T) s hpr 0) =
+        (T.boundary.get ⟨j, hj⟩).comap
+          (w027093.w448227 hres hno T j hj s hpr w062960).isoZero.hom
+  w384252 :
+    ∀ (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+      (s : (w027093.w410139 T j hj).v623521)
+      (hpr : (w519411.w673309 s).tow389887.w467916)
+      (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+          (w027093.w663906 hres hno T j hj (w027093.w006557 T j hj)
+            (w027093.w969189 T j hj) s hpr)).w817765
+            T.w011900 T.ideal T.mult T.boundary),
+      AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.w217601 hres hno T j hj (w027093.w006557 T j hj)
+            (w027093.w969189 T j hj) s hpr 0) =
+        ((T.boundary.get ⟨j, hj⟩).comap
+            (w027093.w119922 hres hno T j hj hb s hpr w062960).isoZero.hom).comap
+          ((w027093.w119922 hres hno T j hj hb s hpr w062960).w058096 0)
+  w718069 :
+    ∀ (T : w933046.{u}), T.v225906 → ∀ (j : ℕ) (hj : j &lt; T.boundary.length) (S : T.v623521),
+      w208929 (S.w468724 0) ((T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom)
+  w528682 :
+    ∀ (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (s : (w027093.w838976 T j hj).v623521)
+      (hpr : (w519411.w673309 s).tow389887.w467916)
+      (w062960 : (w027093.w663906 hres hno T j hj (w027093.w411859 T)
+          (w027093.w207566 T) s hpr).w817765
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t &lt; s.length,
+        s.w157866 t ⊆
+          ⇑(w027093.w217601 hres hno T j hj (w027093.w411859 T)
+              (w027093.w207566 T) s hpr t) ⁻¹&#x27;
+            ((w027093.w448227 hres hno T j hj s hpr w062960).w354560 j t)
+  w555562 :
+    ∀ (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+      (s : (w027093.w410139 T j hj).v623521)
+      (hpr : (w519411.w673309 s).tow389887.w467916)
+      (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+          (w027093.w663906 hres hno T j hj (w027093.w006557 T j hj)
+            (w027093.w969189 T j hj) s hpr)).w817765
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t &lt; s.length,
+        s.w157866 t ⊆
+          ⇑(w027093.w217601 hres hno T j hj (w027093.w006557 T j hj)
+              (w027093.w969189 T j hj) s hpr t) ⁻¹&#x27;
+            ((w027093.w119922 hres hno T j hj hb s hpr w062960).w354560 j (t + 1))
+  one_le_mult : ∀ T : w933046.{u}, T.v225906 → 1 ≤ T.mult
+  w347286 :
+    ∀ (T : w933046.{u}) (hV : T.v225906), T.w498137 →
+      T.w634298 hV.w921582 →
+      ∀ (j : ℕ) (hj : j &lt; T.boundary.length), w027093.w411115 T j hj = ⊤ →
+        (w027093.w838976 T j hj).v225906 →
+        ∀ [AlgebraicGeometry.IsNoetherian T.scheme] (s : (w027093.w838976 T j hj).v623521)
+          (hpr : (w519411.w673309 s).tow389887.w467916)
+          (w062960 : (w027093.w663906 hres hno T j hj (w027093.w411859 T)
+              (w027093.w207566 T) s hpr).w817765
+                T.w011900 T.ideal T.mult T.boundary),
+        ∀ t ≤ s.length,
+          w208929 ((w027093.w448227 hres hno T j hj s hpr w062960).w468724 t)
+            (AlgebraicGeometry.Scheme.Hom.ker
+              (w027093.w217601 hres hno T j hj (w027093.w411859 T)
+                (w027093.w207566 T) s hpr t))
+  w989109 :
+    ∀ (T : w933046.{u}) (hV : T.v225906), T.w498137 →
+      T.w634298 hV.w921582 →
+      ∀ (j : ℕ) (hj : j &lt; T.boundary.length), w027093.w411115 T j hj ≠ ⊤ →
+        ∀ (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj)),
+        (w027093.w410139 T j hj).v225906 →
+        ∀ [AlgebraicGeometry.IsNoetherian T.scheme] (s : (w027093.w410139 T j hj).v623521)
+          (hpr : (w519411.w673309 s).tow389887.w467916)
+          (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+              (w027093.w663906 hres hno T j hj (w027093.w006557 T j hj)
+                (w027093.w969189 T j hj) s hpr)).w817765
+                T.w011900 T.ideal T.mult T.boundary),
+        ∀ t ≤ s.length,
+          w208929 ((w027093.w119922 hres hno T j hj hb s hpr w062960).w468724 (t + 1))
+            (AlgebraicGeometry.Scheme.Hom.ker
+              (w027093.w217601 hres hno T j hj (w027093.w006557 T j hj)
+                (w027093.w969189 T j hj) s hpr t))
+  w758714 :
+    ∀ (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (s : (w027093.w838976 T j hj).v623521)
+      (hpr : (w519411.w673309 s).tow389887.w467916)
+      (w062960 : (w027093.w663906 hres hno T j hj (w027093.w411859 T)
+          (w027093.w207566 T) s hpr).w817765
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t : ℕ,
+        s.w468724 t =
+          w027093.w217601 hres hno T j hj (w027093.w411859 T)
+              (w027093.w207566 T) s hpr t ≫
+            (w027093.w448227 hres hno T j hj s hpr w062960).w468724 t
+  w148161 :
+    ∀ (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+      (hj : j &lt; T.boundary.length) (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+      (s : (w027093.w410139 T j hj).v623521)
+      (hpr : (w519411.w673309 s).tow389887.w467916)
+      (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+          (w027093.w663906 hres hno T j hj (w027093.w006557 T j hj)
+            (w027093.w969189 T j hj) s hpr)).w817765
+            T.w011900 T.ideal T.mult T.boundary),
+      ∀ t : ℕ,
+        s.w468724 t =
+          w027093.w217601 hres hno T j hj (w027093.w006557 T j hj)
+              (w027093.w969189 T j hj) s hpr t ≫
+            (w027093.w119922 hres hno T j hj hb s hpr w062960).w468724 (t + 1)
+  w976579 :
+    ∀ (X Y : Scheme.{u}) (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
+      (I : X.IdealSheafData),
+      ((w896909 f I).support : Set ↥Y) ⊆
+        ((AlgebraicGeometry.Scheme.Hom.ker f).support : Set ↥Y)
+  w771009 :
+    ∀ (T : w933046.{u}), T.v225906 → ∀ (j : ℕ) (hj : j &lt; T.boundary.length),
+      ((w027093.w411115 T j hj).support : Set ↥T.scheme) ⊆
+        ((T.boundary.get ⟨j, hj⟩).support : Set ↥T.scheme)</pre></details><div class="docstring"><p class="stmt">A large Prop structure collecting all required properties of a boundary construction in resolution of singularities.</p><p class="mean">Defines the full set of properties needed for a boundary construction in the resolution proof.</p></div><div class="decl-meta small muted">lines 69–199 · sig 7058 B · tags: resolution-singularities, boundary, scheme, algebraic-geometry</div></section><section class="decl" id="u132756" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u132756">ideal_sheaf_data_compatibility_condition</a><span class="pill private">private</span><code class="decl-old">w947660.w821928</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=201">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def ideal_sheaf_data_compatibility_condition (T : torsion_data.{u}) (j : ℕ) (hj : j &lt; T.boundary.length)
+    (S : T.tower_data_type) : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w821928 (T : w933046.{u}) (j : ℕ) (hj : j &lt; T.boundary.length)
+    (S : T.v623521) : Prop</pre></details><div class="docstring"><p class="stmt">Defines a predicate requiring existence of ideal sheaf data satisfying support, comap, and local compatibility conditions along a boundary sequence.</p><p class="mean">Predicate encoding compatibility of ideal sheaf data with boundary construction steps.</p></div><div class="decl-meta small muted">lines 201–225 · proof 1242 B · sig 104 B · tags: ideal-sheaf, boundary, support, algebraic-geometry</div></section><section class="decl" id="u132757" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132757">ideal_sheaf_data_main_inductive_step</a><span class="pill private">private</span><code class="decl-old">w947660.w146249</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=227">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_sheaf_data_main_inductive_step {T : torsion_data.{u}} (j : ℕ) (hj : j &lt; T.boundary.length)
+    (S : T.tower_data_type) (len : ℕ) (D : (t : ℕ) → (S.v482225 t).IdealSheafData) (hlen : S.length = len)
+    (h1 : ∀ t ≤ len, ideal_sheaf_smooth_over_field (S.composed_projection t) (D t))
+    (h2 : D 0 = (T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom)
+    (h3 : ∀ t &lt; len, ((S.center t).support : Set ↥(S.v482225 t)) ⊆ ((D t).support : Set ↥(S.v482225 t)))
+    (h5 : ∀ t &lt; len, D (t + 1) = ideal_sheaf_data_ker_of_morphism (S.blowup_sequence_step t) (S.center t) (D t))
+    (w911673 : ideal_sheaf_vanishing_set (S.ideal len) T.mult ∩ ((D len).support : Set ↥(S.v482225 len)) = ∅)
+    (h7 : ∀ t &lt; len, ∃ J : (D t).subscheme.IdealSheafData,
+        ideal_sheaf_avoids_irreducible_components J ∧
+        (∀ x : ↥(D t).subscheme,
+            (D t).subschemeι x ∉ S.boundary_support_union_excluding j t →
+              ∃ V : (D t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι = ((S.ideal t).comap (D t).subschemeι).comap V.ι) ∧
+        ideal_sheaf_relation (D t).subscheme ((D t).subschemeι ≫ S.composed_projection t) J T.mult
+          (⇑(D t).subschemeι ⁻¹&#x27; S.boundary_support_union_excluding j t)
+          ((S.center t).comap (D t).subschemeι)) :
+    ideal_sheaf_data_compatibility_condition T j hj S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w146249 {T : w933046.{u}} (j : ℕ) (hj : j &lt; T.boundary.length)
+    (S : T.v623521) (len : ℕ) (D : (t : ℕ) → (S.v482225 t).IdealSheafData) (hlen : S.length = len)
+    (h1 : ∀ t ≤ len, w208929 (S.w468724 t) (D t))
+    (h2 : D 0 = (T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom)
+    (h3 : ∀ t &lt; len, ((S.center t).support : Set ↥(S.v482225 t)) ⊆ ((D t).support : Set ↥(S.v482225 t)))
+    (h5 : ∀ t &lt; len, D (t + 1) = w138317 (S.w058096 t) (S.center t) (D t))
+    (w911673 : w185976 (S.ideal len) T.mult ∩ ((D len).support : Set ↥(S.v482225 len)) = ∅)
+    (h7 : ∀ t &lt; len, ∃ J : (D t).subscheme.IdealSheafData,
+        w378854 J ∧
+        (∀ x : ↥(D t).subscheme,
+            (D t).subschemeι x ∉ S.w354560 j t →
+              ∃ V : (D t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι = ((S.ideal t).comap (D t).subschemeι).comap V.ι) ∧
+        w515323 (D t).subscheme ((D t).subschemeι ≫ S.w468724 t) J T.mult
+          (⇑(D t).subschemeι ⁻¹&#x27; S.w354560 j t)
+          ((S.center t).comap (D t).subschemeι)) :
+    w821928 T j hj S</pre></details><div class="docstring"><p class="stmt">Under hypotheses on a tower S of length len with ideal sheaf data D, support containment, subscheme conditions, and a disjointness condition at_matrix_step_filtration_foundations the end, conclude ideal_sheaf_data_compatibility_condition T j hj S.</p><p class="mean">Main inductive step establishing a key property of the tower S.</p></div><div class="decl-meta small muted">lines 227–249 · proof 190 B · sig 1116 B · tags: ideal-sheaf, tower, inductive-step, algebraic-geometry</div></section><section class="decl" id="u132758" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132758">ideal_sheaf_data_main_succ_step</a><span class="pill private">private</span><code class="decl-old">w947660.w495543</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=251">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_sheaf_data_main_succ_step {T : torsion_data.{u}} (j : ℕ) (hj : j &lt; T.boundary.length)
+    (S : T.tower_data_type) (len : ℕ) (hlen : S.length = len + 1)
+    (parameter_D1_positive : (S.v482225 0).IdealSheafData) (w387423 : (t : ℕ) → (S.v482225 (t + 1)).IdealSheafData)
+    (w984677 : ideal_sheaf_smooth_over_field (S.composed_projection 0) parameter_D1_positive)
+    (h1b : ∀ t ≤ len, ideal_sheaf_smooth_over_field (S.composed_projection (t + 1)) (w387423 t))
+    (h2 : parameter_D1_positive = (T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom)
+    (h3a : ((S.center 0).support : Set ↥(S.v482225 0)) ⊆ (parameter_D1_positive.support : Set ↥(S.v482225 0)))
+    (w233372 : ∀ t &lt; len, ((S.center (t + 1)).support : Set ↥(S.v482225 (t + 1))) ⊆
+        ((w387423 t).support : Set ↥(S.v482225 (t + 1))))
+    (h4 : IsOpen (⇑parameter_D1_positive.subschemeι ⁻¹&#x27; ((S.center 0).support : Set ↥(S.v482225 0))))
+    (w110434 : w387423 0 = parameter_D1_positive.comap (S.blowup_sequence_step 0))
+    (h5 : ∀ t &lt; len, w387423 (t + 1) =
+        ideal_sheaf_data_ker_of_morphism (S.blowup_sequence_step (t + 1)) (S.center (t + 1)) (w387423 t))
+    (w911673 : ideal_sheaf_vanishing_set (S.ideal (len + 1)) T.mult ∩
+             ((w387423 len).support : Set ↥(S.v482225 (len + 1))) = ∅)
+    (h7 : ∀ t &lt; len, ∃ J : (w387423 t).subscheme.IdealSheafData,
+        ideal_sheaf_avoids_irreducible_components J ∧
+        (∀ x : ↥(w387423 t).subscheme,
+            (w387423 t).subschemeι x ∉ S.boundary_support_union_excluding j (t + 1) →
+              ∃ V : (w387423 t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι = ((S.ideal (t + 1)).comap (w387423 t).subschemeι).comap V.ι) ∧
+        ideal_sheaf_relation (w387423 t).subscheme ((w387423 t).subschemeι ≫ S.composed_projection (t + 1)) J T.mult
+          (⇑(w387423 t).subschemeι ⁻¹&#x27; S.boundary_support_union_excluding j (t + 1))
+          ((S.center (t + 1)).comap (w387423 t).subschemeι)) :
+    ideal_sheaf_data_compatibility_condition T j hj S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w495543 {T : w933046.{u}} (j : ℕ) (hj : j &lt; T.boundary.length)
+    (S : T.v623521) (len : ℕ) (hlen : S.length = len + 1)
+    (w109557 : (S.v482225 0).IdealSheafData) (w387423 : (t : ℕ) → (S.v482225 (t + 1)).IdealSheafData)
+    (w984677 : w208929 (S.w468724 0) w109557)
+    (h1b : ∀ t ≤ len, w208929 (S.w468724 (t + 1)) (w387423 t))
+    (h2 : w109557 = (T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom)
+    (h3a : ((S.center 0).support : Set ↥(S.v482225 0)) ⊆ (w109557.support : Set ↥(S.v482225 0)))
+    (w233372 : ∀ t &lt; len, ((S.center (t + 1)).support : Set ↥(S.v482225 (t + 1))) ⊆
+        ((w387423 t).support : Set ↥(S.v482225 (t + 1))))
+    (h4 : IsOpen (⇑w109557.subschemeι ⁻¹&#x27; ((S.center 0).support : Set ↥(S.v482225 0))))
+    (w110434 : w387423 0 = w109557.comap (S.w058096 0))
+    (h5 : ∀ t &lt; len, w387423 (t + 1) =
+        w138317 (S.w058096 (t + 1)) (S.center (t + 1)) (w387423 t))
+    (w911673 : w185976 (S.ideal (len + 1)) T.mult ∩
+             ((w387423 len).support : Set ↥(S.v482225 (len + 1))) = ∅)
+    (h7 : ∀ t &lt; len, ∃ J : (w387423 t).subscheme.IdealSheafData,
+        w378854 J ∧
+        (∀ x : ↥(w387423 t).subscheme,
+            (w387423 t).subschemeι x ∉ S.w354560 j (t + 1) →
+              ∃ V : (w387423 t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι = ((S.ideal (t + 1)).comap (w387423 t).subschemeι).comap V.ι) ∧
+        w515323 (w387423 t).subscheme ((w387423 t).subschemeι ≫ S.w468724 (t + 1)) J T.mult
+          (⇑(w387423 t).subschemeι ⁻¹&#x27; S.w354560 j (t + 1))
+          ((S.center (t + 1)).comap (w387423 t).subschemeι)) :
+    w821928 T j hj S</pre></details><div class="docstring"><p class="stmt">Same conclusion_transcendence_bounded_freeness as the main theorem but for a tower S of length len+1, with data split into base_lift_frame_transfer case (index 0) and inductive tail (indices t+1).</p><p class="mean">Variant of the main inductive step for successor-length towers.</p></div><div class="decl-meta small muted">lines 251–300 · proof 717 B · sig 1679 B · tags: ideal-sheaf, tower, inductive-step, algebraic-geometry</div></section><section class="decl" id="u132759" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132759">comap_ker_closed_immersion_id</a><span class="pill private">private</span><code class="decl-old">w947660.w351367</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=302">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_ker_closed_immersion_id {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] (I : X.IdealSheafData) :
+    (pushforward_ideal f I).comap f = I</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w351367 {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] (I : X.IdealSheafData) :
+    (w896909 f I).comap f = I</pre></details><div class="docstring"><p class="stmt">For a closed immersion f: X → Y and ideal sheaf data I on X, pulling back the kernel of f applied to I along f recovers I.</p><p class="mean">The comap of the kernel construction is the identity for closed immersions.</p></div><div class="decl-meta small muted">lines 302–306 · proof 18 B · sig 156 B · tags: closed-immersion, ideal-sheaf, comap, scheme</div></section><section class="decl" id="u132760" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132760">comap_preserves_empty_support</a><span class="pill private">private</span><code class="decl-old">w947660.w760216</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=308">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_preserves_empty_support {X Y : Scheme.{u}} (e : X ≅ Y)
+    (I : Y.IdealSheafData) (m : ℕ) (h : ideal_sheaf_vanishing_set I m = (∅ : Set ↥Y)) :
+    ideal_sheaf_vanishing_set (I.comap e.hom) m = (∅ : Set ↥X)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w760216 {X Y : Scheme.{u}} (e : X ≅ Y)
+    (I : Y.IdealSheafData) (m : ℕ) (h : w185976 I m = (∅ : Set ↥Y)) :
+    w185976 (I.comap e.hom) m = (∅ : Set ↥X)</pre></details><div class="docstring"><p class="stmt">If the support of ideal sheaf data I on Y is empty, then the support of I pulled back along an isomorphism e: X ≅ Y is also empty.</p><p class="mean">Empty support is preserved under pullback_predicate_transfer_bounds along isomorphisms.</p></div><div class="decl-meta small muted">lines 308–312 · proof 45 B · sig 182 B · tags: support, isomorphism, ideal-sheaf, comap</div></section><section class="decl" id="u132761" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132761">factor_through_kernel_closed_immersion</a><span class="pill private">private</span><code class="decl-old">w947660.w852466</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=314">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem factor_through_kernel_closed_immersion {k : Type u} [Field k]
+    {X Y : Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
+    (weierstrassP_toK : X ⟶ Spec (CommRingCat.of k)) (w864074 : Y ⟶ Spec (CommRingCat.of k))
+    (I Z : X.IdealSheafData) (m : ℕ) (Mem : Set ↥X) (w229520 : Set ↥Y)
+    (w289734 ZY : Y.IdealSheafData)
+    (hp : weierstrassP_toK = f ≫ w864074)
+    (w326255 : Mem ⊆ ⇑f ⁻¹&#x27; w229520)
+    (hIY : w289734.comap f = I)
+    (w655231 : ZY = pushforward_ideal f Z)
+    (hnz : ideal_sheaf_avoids_irreducible_components I)
+    (w632393 : ideal_sheaf_relation X weierstrassP_toK I m Mem Z) :
+    ∃ J : (AlgebraicGeometry.Scheme.Hom.ker f).subscheme.IdealSheafData,
+      ideal_sheaf_avoids_irreducible_components J ∧
+      (∀ x : ↥(AlgebraicGeometry.Scheme.Hom.ker f).subscheme,
+          (AlgebraicGeometry.Scheme.Hom.ker f).subschemeι x ∉ w229520 →
+            ∃ V : (AlgebraicGeometry.Scheme.Hom.ker f).subscheme.Opens, x ∈ V ∧
+              J.comap V.ι =
+                (w289734.comap (AlgebraicGeometry.Scheme.Hom.ker f).subschemeι).comap V.ι) ∧
+      ideal_sheaf_relation (AlgebraicGeometry.Scheme.Hom.ker f).subscheme
+        ((AlgebraicGeometry.Scheme.Hom.ker f).subschemeι ≫ w864074) J m
+        (⇑(AlgebraicGeometry.Scheme.Hom.ker f).subschemeι ⁻¹&#x27; w229520)
+        (ZY.comap (AlgebraicGeometry.Scheme.Hom.ker f).subschemeι)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w852466 {k : Type u} [Field k]
+    {X Y : Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
+    (w043532 : X ⟶ Spec (CommRingCat.of k)) (w864074 : Y ⟶ Spec (CommRingCat.of k))
+    (I Z : X.IdealSheafData) (m : ℕ) (Mem : Set ↥X) (w229520 : Set ↥Y)
+    (w289734 ZY : Y.IdealSheafData)
+    (hp : w043532 = f ≫ w864074)
+    (w326255 : Mem ⊆ ⇑f ⁻¹&#x27; w229520)
+    (hIY : w289734.comap f = I)
+    (w655231 : ZY = w896909 f Z)
+    (hnz : w378854 I)
+    (w632393 : w515323 X w043532 I m Mem Z) :
+    ∃ J : (AlgebraicGeometry.Scheme.Hom.ker f).subscheme.IdealSheafData,
+      w378854 J ∧
+      (∀ x : ↥(AlgebraicGeometry.Scheme.Hom.ker f).subscheme,
+          (AlgebraicGeometry.Scheme.Hom.ker f).subschemeι x ∉ w229520 →
+            ∃ V : (AlgebraicGeometry.Scheme.Hom.ker f).subscheme.Opens, x ∈ V ∧
+              J.comap V.ι =
+                (w289734.comap (AlgebraicGeometry.Scheme.Hom.ker f).subschemeι).comap V.ι) ∧
+      w515323 (AlgebraicGeometry.Scheme.Hom.ker f).subscheme
+        ((AlgebraicGeometry.Scheme.Hom.ker f).subschemeι ≫ w864074) J m
+        (⇑(AlgebraicGeometry.Scheme.Hom.ker f).subschemeι ⁻¹&#x27; w229520)
+        (ZY.comap (AlgebraicGeometry.Scheme.Hom.ker f).subschemeι)</pre></details><div class="docstring"><p class="stmt">Given a closed immersion f and compatible ideal sheaf data, there exists ideal sheaf data on the kernel subscheme satisfying certain local and global conditions.</p><p class="mean">Factors ideal sheaf data through the kernel of a closed immersion.</p></div><div class="decl-meta small muted">lines 314–368 · proof 1363 B · sig 1272 B · tags: closed-immersion, kernel, ideal-sheaf, factorization</div></section><section class="decl" id="u132762" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132762">ideal_sheaf_data_base_case</a><span class="pill private">private</span><code class="decl-old">w947660.w002204</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=370">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_sheaf_data_base_case {T : torsion_data.{u}} (j : ℕ)
+    (hj : j &lt; T.boundary.length) (S : T.tower_data_type) (hlen : S.length = 0)
+    (aeval_homogeneous_scaling_span_integrality_transcendence : ideal_sheaf_smooth_over_field (S.composed_projection 0) ((T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom))
+    (hcs : ideal_sheaf_vanishing_set T.ideal T.mult = (∅ : Set ↥T.scheme)) :
+    ideal_sheaf_data_compatibility_condition T j hj S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w002204 {T : w933046.{u}} (j : ℕ)
+    (hj : j &lt; T.boundary.length) (S : T.v623521) (hlen : S.length = 0)
+    (w387345 : w208929 (S.w468724 0) ((T.boundary.get ⟨j, hj⟩).comap S.isoZero.hom))
+    (hcs : w185976 T.ideal T.mult = (∅ : Set ↥T.scheme)) :
+    w821928 T j hj S</pre></details><div class="docstring"><p class="stmt">For a tower S of length 0 with the boundary comap condition and empty support of the ideal, conclude ideal_sheaf_data_compatibility_condition T j hj S.</p><p class="mean">Base case (length 0) of the main induction.</p></div><div class="decl-meta small muted">lines 370–391 · proof 636 B · sig 296 B · tags: ideal-sheaf, base-case, tower, induction</div></section><section class="decl" id="u132763" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132763">kernel_of_succ_eq_step_map</a><span class="pill private">private</span><code class="decl-old">w947660.w752634</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=393">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_of_succ_eq_step_map (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length) (I₀ : T.scheme.IdealSheafData)
+    (E₀ : List T.scheme.IdealSheafData)
+    (s : (w027093.substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (t : ℕ) (ht : t &lt; s.length) :
+    AlgebraicGeometry.Scheme.Hom.ker
+        (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres noetherian_preservation_instance_exists T j hj I₀ E₀ s hpr
+          (t + 1)) =
+      ideal_sheaf_data_ker_of_morphism
+        ((w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj I₀ E₀ s hpr).map t)
+        ((w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj I₀ E₀ s hpr).center t)
+        (AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres noetherian_preservation_instance_exists T j hj I₀ E₀ s hpr
+            t))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w752634 (hres : w818840.{u})
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length) (I₀ : T.scheme.IdealSheafData)
+    (E₀ : List T.scheme.IdealSheafData)
+    (s : (w027093.w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (t : ℕ) (ht : t &lt; s.length) :
+    AlgebraicGeometry.Scheme.Hom.ker
+        (w027093.w217601 hres w901071 T j hj I₀ E₀ s hpr
+          (t + 1)) =
+      w138317
+        ((w027093.w663906 hres w901071 T j hj I₀ E₀ s hpr).map t)
+        ((w027093.w663906 hres w901071 T j hj I₀ E₀ s hpr).center t)
+        (AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.w217601 hres w901071 T j hj I₀ E₀ s hpr
+            t))</pre></details><div class="docstring"><p class="stmt">The kernel of the morphism at_matrix_step_filtration_foundations step t+1 equals the step operation applied to the map and center at_matrix_step_filtration_foundations t and the kernel at_matrix_step_filtration_foundations t.</p><p class="mean">Recursive characterization of kernel morphisms in the tower construction.</p></div><div class="decl-meta small muted">lines 393–415 · proof 285 B · sig 763 B · tags: kernel, recursive, tower, scheme-hom</div></section><section class="decl" id="u132764" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u132764">ideal_sheaf_data_from_kernel</a><span class="pill private">private</span><code class="decl-old">w947660.w461681</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=417">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def ideal_sheaf_data_from_kernel (hres : existence_of_factorization_through_closed_immersion.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    ((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr main_conjunction_third_group_holds).v482225
+      t).IdealSheafData</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w461681 (hres : w818840.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    ((w027093.w448227 hres w901071 T j hj s hpr w062960).v482225
+      t).IdealSheafData</pre></details><div class="docstring"><p class="stmt">Defines the ideal sheaf data at_matrix_step_filtration_foundations step t as the kernel of the scheme homomorphism at_matrix_step_filtration_foundations step t.</p><p class="mean">Constructs ideal sheaf data via kernels of scheme morphisms.</p></div><div class="decl-meta small muted">lines 417–429 · proof 135 B · sig 500 B · tags: ideal-sheaf, kernel, construction, definition</div></section><section class="decl" id="u132765" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132765">kernel_tower_length_preserved</a><span class="pill private">private</span><code class="decl-old">w947660.w249475</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=431">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_length_preserved (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr main_conjunction_third_group_holds).length =
+      s.length</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w249475 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.w448227 hres w901071 T j hj s hpr w062960).length =
+      s.length</pre></details><div class="docstring"><p class="stmt">The length of the kernel-constructed tower equals the length of the original tower s.</p><p class="mean">The kernel construction preserves the tower length.</p></div><div class="decl-meta small muted">lines 431–443 · proof 92 B · sig 489 B · tags: kernel, tower, length, preservation</div></section><section class="decl" id="u132766" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132766">kernel_tower_satisfies_comap_condition</a><span class="pill private">private</span><code class="decl-old">w947660.w954498</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=445">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_satisfies_comap_condition (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj = ⊤)
+    (w013595 : (w027093.boundary_step_default T j hj).v225906)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t ≤ s.length,
+      ideal_sheaf_smooth_over_field
+        ((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr main_conjunction_third_group_holds).composed_projection t)
+        (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w954498 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.w411115 T j hj = ⊤)
+    (w013595 : (w027093.w838976 T j hj).v225906)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t ≤ s.length,
+      w208929
+        ((w027093.w448227 hres w901071 T j hj s hpr w062960).w468724 t)
+        (w461681 hres T j hj s hpr w062960 t)</pre></details><div class="docstring"><p class="stmt">For all t ≤ s.length, the morphism at_matrix_step_filtration_foundations step t of the kernel tower is compatible with the ideal sheaf data from the kernel construction.</p><p class="mean">Verifies the compatibility condition for the kernel-constructed tower.</p></div><div class="decl-meta small muted">lines 445–462 · proof 65 B · sig 759 B · tags: kernel, compatibility, ideal-sheaf, tower</div></section><section class="decl" id="u132767" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132767">kernel_tower_zero_matches_boundary</a><span class="pill private">private</span><code class="decl-old">w947660.w251511</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=464">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_zero_matches_boundary (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) :
+    ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds 0 =
+      (T.boundary.get ⟨j, hj⟩).comap
+        (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+          main_conjunction_third_group_holds).isoZero.hom</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w251511 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) :
+    w461681 hres T j hj s hpr w062960 0 =
+      (T.boundary.get ⟨j, hj⟩).comap
+        (w027093.w448227 hres w901071 T j hj s hpr
+          w062960).isoZero.hom</pre></details><div class="docstring"><p class="stmt">The ideal sheaf data at_matrix_step_filtration_foundations step 0 of the kernel tower equals the boundary element j pulled back along the isoZero morphism.</p><p class="mean">The base_lift_frame_transfer of the kernel tower matches the boundary comap condition.</p></div><div class="decl-meta small muted">lines 464–478 · proof 43 B · sig 611 B · tags: kernel, boundary, base-case, ideal-sheaf</div></section><section class="decl" id="u132768" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132768">kernel_tower_center_eq_ker_image</a><span class="pill private">private</span><code class="decl-old">w947660.w577705</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=480">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_center_eq_ker_image (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr main_conjunction_third_group_holds).center t =
+      pushforward_ideal (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr t)
+        (s.center t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w577705 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (w027093.w448227 hres w901071 T j hj s hpr w062960).center t =
+      w896909 (w027093.w217601 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr t)
+        (s.center t)</pre></details><div class="docstring"><p class="stmt">The center at_matrix_step_filtration_foundations step t of the kernel tower equals the kernel construction applied to the center of the original tower at_matrix_step_filtration_foundations t.</p><p class="mean">Identifies centers of the kernel tower with kernel images of original centers.</p></div><div class="decl-meta small muted">lines 480–494 · proof 94 B · sig 615 B · tags: kernel, center, tower, scheme-hom</div></section><section class="decl" id="u132769" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132769">kernel_tower_center_support_contained</a><span class="pill private">private</span><code class="decl-old">w947660.w448334</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=496">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_center_support_contained (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+          main_conjunction_third_group_holds).center t).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+          main_conjunction_third_group_holds).v482225 t)) ⊆
+      ((ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+          main_conjunction_third_group_holds).v482225 t))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w448334 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (((w027093.w448227 hres w901071 T j hj s hpr
+          w062960).center t).support :
+        Set ↥((w027093.w448227 hres w901071 T j hj s hpr
+          w062960).v482225 t)) ⊆
+      ((w461681 hres T j hj s hpr w062960 t).support :
+        Set ↥((w027093.w448227 hres w901071 T j hj s hpr
+          w062960).v482225 t))</pre></details><div class="docstring"><p class="stmt">The support of the center at_matrix_step_filtration_foundations step t is contained in the support of the ideal sheaf data at_matrix_step_filtration_foundations step t of the kernel tower.</p><p class="mean">Support containment condition for the kernel-constructed tower.</p></div><div class="decl-meta small muted">lines 496–519 · proof 289 B · sig 783 B · tags: support, containment, kernel, ideal-sheaf</div></section><section class="decl" id="u132770" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132770">kernel_tower_succ_step_recurrence</a><span class="pill private">private</span><code class="decl-old">w947660.w187833</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=521">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_succ_step_recurrence (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t &lt; s.length,
+      ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds (t + 1) =
+        ideal_sheaf_data_ker_of_morphism
+          (((w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+                (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s
+                hpr).build_tower_object T.w011900 T.ideal T.mult T.boundary
+              main_conjunction_third_group_holds).w134221.blowup_sequence_step t)
+          (((w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+                (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s
+                hpr).build_tower_object T.w011900 T.ideal T.mult T.boundary
+              main_conjunction_third_group_holds).w134221.center t)
+          (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w187833 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t &lt; s.length,
+      w461681 hres T j hj s hpr w062960 (t + 1) =
+        w138317
+          (((w027093.w663906 hres w901071 T j hj
+                (w027093.w411859 T) (w027093.w207566 T) s
+                hpr).w796055 T.w011900 T.ideal T.mult T.boundary
+              w062960).w134221.w058096 t)
+          (((w027093.w663906 hres w901071 T j hj
+                (w027093.w411859 T) (w027093.w207566 T) s
+                hpr).w796055 T.w011900 T.ideal T.mult T.boundary
+              w062960).w134221.center t)
+          (w461681 hres T j hj s hpr w062960 t)</pre></details><div class="docstring"><p class="stmt">The ideal sheaf data at_matrix_step_filtration_foundations step t+1 of the kernel tower equals the step operation applied to the map, center, and data at_matrix_step_filtration_foundations step t.</p><p class="mean">Establishes the recursive step relation for the kernel tower.</p></div><div class="decl-meta small muted">lines 521–545 · proof 143 B · sig 972 B · tags: kernel, recursive, step, ideal-sheaf</div></section><section class="decl" id="u132771" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132771">kernel_tower_empty_support_intersection</a><span class="pill private">private</span><code class="decl-old">w947660.w124195</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=547">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_tower_empty_support_intersection
+    (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj = ⊤)
+    (w013595 : (w027093.boundary_step_default T j hj).v225906)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary)
+    (hfin : ideal_sheaf_vanishing_set (s.ideal s.length) T.mult = ∅) :
+    ideal_sheaf_vanishing_set
+        ((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr main_conjunction_third_group_holds).ideal
+          s.length) T.mult ∩
+      ((ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds s.length).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+          main_conjunction_third_group_holds).v482225 s.length)) = ∅</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w124195
+    (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.w411115 T j hj = ⊤)
+    (w013595 : (w027093.w838976 T j hj).v225906)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary)
+    (hfin : w185976 (s.ideal s.length) T.mult = ∅) :
+    w185976
+        ((w027093.w448227 hres w901071 T j hj s hpr w062960).ideal
+          s.length) T.mult ∩
+      ((w461681 hres T j hj s hpr w062960 s.length).support :
+        Set ↥((w027093.w448227 hres w901071 T j hj s hpr
+          w062960).v482225 s.length)) = ∅</pre></details><div class="docstring"><p class="stmt">If the ideal of the original tower has empty support, then the ideal of the kernel tower at_matrix_step_filtration_foundations its final step has empty support intersected with the kernel data support.</p><p class="mean">Disjointness condition at_matrix_step_filtration_foundations the final step of the kernel tower.</p></div><div class="decl-meta small muted">lines 547–568 · proof 62 B · sig 935 B · tags: kernel, support, empty, final-step</div></section><section class="decl" id="u132772" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132772">local_ideal_sheaf_data_existence</a><span class="pill private">private</span><code class="decl-old">w947660.w643212</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=570">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem local_ideal_sheaf_data_existence (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj = ⊤)
+    (w013595 : (w027093.boundary_step_default T j hj).v225906)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      ideal_sheaf_relation (s.v482225 t) (s.composed_projection t) (s.ideal t) T.mult (s.boundary_support_union t) (s.center t)) :
+    ∀ t &lt; s.length,
+      ∃ J : (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subscheme.IdealSheafData,
+        ideal_sheaf_avoids_irreducible_components J ∧
+        (∀ x : ↥(ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subscheme,
+            (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subschemeι x ∉
+                (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+                  main_conjunction_third_group_holds).boundary_support_union_excluding j t →
+              ∃ V : (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι =
+                  (((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+                      main_conjunction_third_group_holds).ideal t).comap
+                    (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subschemeι).comap V.ι) ∧
+        ideal_sheaf_relation (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subscheme
+          ((ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subschemeι ≫
+            (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+              main_conjunction_third_group_holds).composed_projection t) J T.mult
+          (⇑(ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subschemeι ⁻¹&#x27;
+            (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+              main_conjunction_third_group_holds).boundary_support_union_excluding j t)
+          (((w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr
+            main_conjunction_third_group_holds).center t).comap (ideal_sheaf_data_from_kernel hres T j hj s hpr main_conjunction_third_group_holds t).subschemeι)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w643212 (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.w411115 T j hj = ⊤)
+    (w013595 : (w027093.w838976 T j hj).v225906)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      w515323 (s.v482225 t) (s.w468724 t) (s.ideal t) T.mult (s.w157866 t) (s.center t)) :
+    ∀ t &lt; s.length,
+      ∃ J : (w461681 hres T j hj s hpr w062960 t).subscheme.IdealSheafData,
+        w378854 J ∧
+        (∀ x : ↥(w461681 hres T j hj s hpr w062960 t).subscheme,
+            (w461681 hres T j hj s hpr w062960 t).subschemeι x ∉
+                (w027093.w448227 hres w901071 T j hj s hpr
+                  w062960).w354560 j t →
+              ∃ V : (w461681 hres T j hj s hpr w062960 t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι =
+                  (((w027093.w448227 hres w901071 T j hj s hpr
+                      w062960).ideal t).comap
+                    (w461681 hres T j hj s hpr w062960 t).subschemeι).comap V.ι) ∧
+        w515323 (w461681 hres T j hj s hpr w062960 t).subscheme
+          ((w461681 hres T j hj s hpr w062960 t).subschemeι ≫
+            (w027093.w448227 hres w901071 T j hj s hpr
+              w062960).w468724 t) J T.mult
+          (⇑(w461681 hres T j hj s hpr w062960 t).subschemeι ⁻¹&#x27;
+            (w027093.w448227 hres w901071 T j hj s hpr
+              w062960).w354560 j t)
+          (((w027093.w448227 hres w901071 T j hj s hpr
+            w062960).center t).comap (w461681 hres T j hj s hpr w062960 t).subschemeι)</pre></details><div class="docstring"><p class="stmt">For each step t in a proper chain, there exists ideal sheaf data satisfying a local compatibility and support condition.</p><p class="mean">Constructs local ideal sheaf data at_matrix_step_filtration_foundations each step of a blow-up chain.</p></div><div class="decl-meta small muted">lines 570–626 · proof 862 B · sig 1971 B · tags: algebraic-geometry, ideal-sheaf, blow-up, existence</div></section><section class="decl" id="u132773" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132773">boundary_covering_property</a><span class="pill private">private</span><code class="decl-old">w947660.w349601</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=628">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_covering_property (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj = ⊤)
+    (w013595 : (w027093.boundary_step_default T j hj).v225906)
+    (s : (w027093.boundary_step_default T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+        (w027093.ideal_comap_identity T) (w027093.boundary_comap_identity T) s hpr).tower_conditions
+          T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      ideal_sheaf_relation (s.v482225 t) (s.composed_projection t) (s.ideal t) T.mult (s.boundary_support_union t) (s.center t))
+    (hfin : ideal_sheaf_vanishing_set (s.ideal s.length) T.mult = ∅) :
+    ideal_sheaf_data_compatibility_condition T j hj
+      (w027093.extract_scheme_hom_from_boundary_data hres noetherian_preservation_instance_exists T j hj s hpr main_conjunction_third_group_holds)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w349601 (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (htop : w027093.w411115 T j hj = ⊤)
+    (w013595 : (w027093.w838976 T j hj).v225906)
+    (s : (w027093.w838976 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w027093.w663906 hres w901071 T j hj
+        (w027093.w411859 T) (w027093.w207566 T) s hpr).w817765
+          T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      w515323 (s.v482225 t) (s.w468724 t) (s.ideal t) T.mult (s.w157866 t) (s.center t))
+    (hfin : w185976 (s.ideal s.length) T.mult = ∅) :
+    w821928 T j hj
+      (w027093.w448227 hres w901071 T j hj s hpr w062960)</pre></details><div class="docstring"><p class="stmt">If the final ideal in the chain is empty, then the constructed chain satisfies the boundary covering property.</p><p class="mean">Establishes the boundary covering property when the chain terminates trivially.</p></div><div class="decl-meta small muted">lines 628–654 · proof 486 B · sig 892 B · tags: algebraic-geometry, boundary, covering, termination</div></section><section class="decl" id="u132774" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u132774">extend_chain_ideal_sheaf_data</a><span class="pill private">private</span><code class="decl-old">w947660.w439263</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=656">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def extend_chain_ideal_sheaf_data (hres : existence_of_factorization_through_closed_immersion.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    ((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr main_conjunction_third_group_holds).v482225
+      (t + 1)).IdealSheafData</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w439263 (hres : w818840.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    ((w027093.w119922 hres w901071 T j hj hb s hpr w062960).v482225
+      (t + 1)).IdealSheafData</pre></details><div class="docstring"><p class="stmt">Defines the ideal sheaf data at_matrix_step_filtration_foundations step t+1 as the kernel of a scheme morphism.</p><p class="mean">Provides the ideal sheaf data for extending a chain by one step.</p></div><div class="decl-meta small muted">lines 656–670 · proof 145 B · sig 635 B · tags: algebraic-geometry, ideal-sheaf, kernel, construction</div></section><section class="decl" id="u132775" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132775">extended_chain_length_ideal_sheaf_smooth_resolution</a><span class="pill private">private</span><code class="decl-old">w947660.w990751</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=672">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem extended_chain_length_ideal_sheaf_smooth_resolution (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr main_conjunction_third_group_holds).length =
+      s.length + 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w990751 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.w119922 hres w901071 T j hj hb s hpr w062960).length =
+      s.length + 1</pre></details><div class="docstring"><p class="stmt">The extended chain has length equal to the original chain length plus one.</p><p class="mean">Confirms the length formula for the extended chain construction.</p></div><div class="decl-meta small muted">lines 672–687 · proof 136 B · sig 622 B · tags: algebraic-geometry, chain-length, extension</div></section><section class="decl" id="u132776" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132776">extended_chain_iso_zero</a><span class="pill private">private</span><code class="decl-old">w947660.w310241</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=689">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem extended_chain_iso_zero (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr main_conjunction_third_group_holds).isoZero =
+      Iso.refl T.scheme</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w310241 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.w119922 hres w901071 T j hj hb s hpr w062960).isoZero =
+      Iso.refl T.scheme</pre></details><div class="docstring"><p class="stmt">The isomorphism at_matrix_step_filtration_foundations index zero of the extended chain is the identity on the scheme.</p><p class="mean">Shows the zeroth isomorphism of the extended chain is trivial.</p></div><div class="decl-meta small muted">lines 689–704 · proof 154 B · sig 628 B · tags: algebraic-geometry, isomorphism, identity, chain</div></section><section class="decl" id="u132777" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132777">extended_chain_center_zero</a><span class="pill private">private</span><code class="decl-old">w947660.w859523</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=706">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem extended_chain_center_zero (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr main_conjunction_third_group_holds).center 0 =
+      w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w859523 (hres : w818840.{u})
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    (w027093.w119922 hres w901071 T j hj hb s hpr w062960).center 0 =
+      w027093.w411115 T j hj</pre></details><div class="docstring"><p class="stmt">The center at_matrix_step_filtration_foundations index zero of the extended chain equals the original boundary component.</p><p class="mean">Identifies the zeroth center of the extended chain with the boundary.</p></div><div class="decl-meta small muted">lines 706–721 · proof 154 B · sig 634 B · tags: algebraic-geometry, center, boundary, chain</div></section><section class="decl" id="u132778" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132778">boundary_comap_iso_zero_identity</a><span class="pill private">private</span><code class="decl-old">w947660.w146816</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=723">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_comap_iso_zero_identity (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    (T.boundary.get ⟨j, hj⟩).comap
+        (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).isoZero.hom = T.boundary.get ⟨j, hj⟩</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w146816 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    (T.boundary.get ⟨j, hj⟩).comap
+        (w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).isoZero.hom = T.boundary.get ⟨j, hj⟩</pre></details><div class="docstring"><p class="stmt">Comapping the boundary component along the zeroth isomorphism of the extended chain yields the boundary component itself.</p><p class="mean">Shows the boundary is preserved under the zeroth isomorphism.</p></div><div class="decl-meta small muted">lines 723–739 · proof 165 B · sig 688 B · tags: algebraic-geometry, boundary, comap, isomorphism</div></section><section class="decl" id="u132779" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132779">center_zero_support_subset_boundary_support</a><span class="pill private">private</span><code class="decl-old">w947660.w237841</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=741">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem center_zero_support_subset_boundary_support (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    (((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).center 0).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).v482225 0)) ⊆
+      ((((T.boundary.get ⟨j, hj⟩).comap
+          (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+            main_conjunction_third_group_holds).isoZero.hom).support) :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).v482225 0))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w237841 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    (((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).center 0).support :
+        Set ↥((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).v482225 0)) ⊆
+      ((((T.boundary.get ⟨j, hj⟩).comap
+          (w027093.w119922 hres w901071 T j hj hb s hpr
+            w062960).isoZero.hom).support) :
+        Set ↥((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).v482225 0))</pre></details><div class="docstring"><p class="stmt">The support of the zeroth center is contained in the support of the boundary comapped along the isomorphism.</p><p class="mean">Establishes a support inclusion between center and boundary supports.</p></div><div class="decl-meta small muted">lines 741–764 · proof 127 B · sig 1015 B · tags: algebraic-geometry, support, subset, center</div></section><section class="decl" id="u132780" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132780">boundary_comap_center_support_is_open</a><span class="pill private">private</span><code class="decl-old">w947660.w654247</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=766">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_comap_center_support_is_open
+    (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    IsOpen (⇑((T.boundary.get ⟨j, hj⟩).comap
+        (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).isoZero.hom).subschemeι ⁻¹&#x27;
+      ((((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).center 0).support) :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).v482225 0)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w654247
+    (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    IsOpen (⇑((T.boundary.get ⟨j, hj⟩).comap
+        (w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).isoZero.hom).subschemeι ⁻¹&#x27;
+      ((((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).center 0).support) :
+        Set ↥((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).v482225 0)))</pre></details><div class="docstring"><p class="stmt">The preimage of the zeroth center&#x27;s support under the boundary comap is open.</p><p class="mean">Proves openness of a key preimage set in the chain construction.</p></div><div class="decl-meta small muted">lines 766–788 · proof 127 B · sig 938 B · tags: algebraic-geometry, open-set, support, preimage</div></section><section class="decl" id="u132781" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132781">extended_chain_center_successor</a><span class="pill private">private</span><code class="decl-old">w947660.w915426</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=790">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem extended_chain_center_successor (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+        main_conjunction_third_group_holds).center (t + 1) =
+      pushforward_ideal (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres noetherian_preservation_instance_exists T j hj
+        (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s hpr t)
+        (s.center t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w915426 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (w027093.w119922 hres w901071 T j hj hb s hpr
+        w062960).center (t + 1) =
+      w896909 (w027093.w217601 hres w901071 T j hj
+        (w027093.w006557 T j hj) (w027093.w969189 T j hj) s hpr t)
+        (s.center t)</pre></details><div class="docstring"><p class="stmt">The center at_matrix_step_filtration_foundations step t+1 of the extended chain equals a pullback_predicate_transfer_bounds of the original center along a morphism.</p><p class="mean">Computes the successor center in terms of the original chain data.</p></div><div class="decl-meta small muted">lines 790–807 · proof 104 B · sig 768 B · tags: algebraic-geometry, center, successor, pullback</div></section><section class="decl" id="u132782" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132782">successor_center_support_subset_kernel_support</a><span class="pill private">private</span><code class="decl-old">w947660.w673649</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=809">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem successor_center_support_subset_kernel_support (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).center (t + 1)).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).v482225 (t + 1))) ⊆
+      ((extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).v482225 (t + 1)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w673649 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) (t : ℕ) :
+    (((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).center (t + 1)).support :
+        Set ↥((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).v482225 (t + 1))) ⊆
+      ((w439263 hres T j hj hb s hpr w062960 t).support :
+        Set ↥((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).v482225 (t + 1)))</pre></details><div class="docstring"><p class="stmt">The support of the successor center is contained in the support of the kernel ideal sheaf data.</p><p class="mean">Establishes a support inclusion for successor centers in the chain.</p></div><div class="decl-meta small muted">lines 809–835 · proof 316 B · sig 939 B · tags: algebraic-geometry, support, kernel, inclusion</div></section><section class="decl" id="u132783" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132783">kernel_morphism_decomposition</a><span class="pill private">private</span><code class="decl-old">w947660.w768685</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=837">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem kernel_morphism_decomposition (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) :
+    ∀ t &lt; s.length,
+      AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres noetherian_preservation_instance_exists T j hj
+            (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s hpr
+            (t + 1)) =
+        ideal_sheaf_data_ker_of_morphism
+          ((scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+              (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+                (w027093.restricted_ideal_at_boundary_j T j hj)
+                (w027093.restricted_boundary_at_j T j hj) s hpr)).map (t + 1))
+          ((scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+              (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+                (w027093.restricted_ideal_at_boundary_j T j hj)
+                (w027093.restricted_boundary_at_j T j hj) s hpr)).center (t + 1))
+          (AlgebraicGeometry.Scheme.Hom.ker
+            (w027093.boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres noetherian_preservation_instance_exists T j hj
+              (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s hpr
+              t))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w768685 (hres : w818840.{u})
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) :
+    ∀ t &lt; s.length,
+      AlgebraicGeometry.Scheme.Hom.ker
+          (w027093.w217601 hres w901071 T j hj
+            (w027093.w006557 T j hj) (w027093.w969189 T j hj) s hpr
+            (t + 1)) =
+        w138317
+          ((w389887.w705578 (w027093.w411115 T j hj) hb
+              (w027093.w663906 hres w901071 T j hj
+                (w027093.w006557 T j hj)
+                (w027093.w969189 T j hj) s hpr)).map (t + 1))
+          ((w389887.w705578 (w027093.w411115 T j hj) hb
+              (w027093.w663906 hres w901071 T j hj
+                (w027093.w006557 T j hj)
+                (w027093.w969189 T j hj) s hpr)).center (t + 1))
+          (AlgebraicGeometry.Scheme.Hom.ker
+            (w027093.w217601 hres w901071 T j hj
+              (w027093.w006557 T j hj) (w027093.w969189 T j hj) s hpr
+              t))</pre></details><div class="docstring"><p class="stmt">The kernel of the morphism at_matrix_step_filtration_foundations step t+1 decomposes via a map involving the previous kernel and center.</p><p class="mean">Provides a recursive decomposition_valuation_height_approximation of kernels along the chain.</p></div><div class="decl-meta small muted">lines 837–865 · proof 153 B · sig 1126 B · tags: algebraic-geometry, kernel, decomposition, recursion</div></section><section class="decl" id="u132784" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132784">ideal_sheaf_data_successor_decomposition</a><span class="pill private">private</span><code class="decl-old">w947660.w715186</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=867">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_sheaf_data_successor_decomposition (hres : existence_of_factorization_through_closed_immersion.{u})
+    (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t &lt; s.length,
+      extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds (t + 1) =
+        ideal_sheaf_data_ker_of_morphism
+          (((scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+                (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+                  (w027093.restricted_ideal_at_boundary_j T j hj)
+                  (w027093.restricted_boundary_at_j T j hj) s hpr)).build_tower_object
+              T.w011900 T.ideal T.mult T.boundary main_conjunction_third_group_holds).w134221.blowup_sequence_step (t + 1))
+          (((scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+                (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+                  (w027093.restricted_ideal_at_boundary_j T j hj)
+                  (w027093.restricted_boundary_at_j T j hj) s hpr)).build_tower_object
+              T.w011900 T.ideal T.mult T.boundary main_conjunction_third_group_holds).w134221.center (t + 1))
+          (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w715186 (hres : w818840.{u})
+    (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t &lt; s.length,
+      w439263 hres T j hj hb s hpr w062960 (t + 1) =
+        w138317
+          (((w389887.w705578 (w027093.w411115 T j hj) hb
+                (w027093.w663906 hres w901071 T j hj
+                  (w027093.w006557 T j hj)
+                  (w027093.w969189 T j hj) s hpr)).w796055
+              T.w011900 T.ideal T.mult T.boundary w062960).w134221.w058096 (t + 1))
+          (((w389887.w705578 (w027093.w411115 T j hj) hb
+                (w027093.w663906 hres w901071 T j hj
+                  (w027093.w006557 T j hj)
+                  (w027093.w969189 T j hj) s hpr)).w796055
+              T.w011900 T.ideal T.mult T.boundary w062960).w134221.center (t + 1))
+          (w439263 hres T j hj hb s hpr w062960 t)</pre></details><div class="docstring"><p class="stmt">The ideal sheaf data at_matrix_step_filtration_foundations step t+1 decomposes via a map involving the previous data and center.</p><p class="mean">Provides a recursive decomposition_valuation_height_approximation of ideal sheaf data along the chain.</p></div><div class="decl-meta small muted">lines 867–894 · proof 102 B · sig 1268 B · tags: algebraic-geometry, ideal-sheaf, decomposition, recursion</div></section><section class="decl" id="u132785" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132785">boundary_step_successor_morphism_relation</a><span class="pill private">private</span><code class="decl-old">w947660.w820053</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=896">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_step_successor_morphism_relation (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj ≠ ⊤)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (w013595 : (w027093.boundary_step_with_provided_data T j hj).v225906)
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t ≤ s.length,
+      ideal_sheaf_smooth_over_field
+        ((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).composed_projection (t + 1))
+        (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w820053 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.w411115 T j hj ≠ ⊤)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (w013595 : (w027093.w410139 T j hj).v225906)
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    ∀ t ≤ s.length,
+      w208929
+        ((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).w468724 (t + 1))
+        (w439263 hres T j hj hb s hpr w062960 t)</pre></details><div class="docstring"><p class="stmt">For each t ≤ s.length, the (t+1)-th morphism in the constructed chain satisfies the successor relation ideal_sheaf_smooth_over_field with respect to the t-th step.</p><p class="mean">Key inductive step in boundary construction for resolution of singularities.</p></div><div class="decl-meta small muted">lines 896–916 · proof 71 B · sig 912 B · tags: resolution of singularities, boundary construction, inductive step, algebraic geometry</div></section><section class="decl" id="u132786" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132786">boundary_step_zero_base_case</a><span class="pill private">private</span><code class="decl-old">w947660.w009836</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=918">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_step_zero_base_case (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary) :
+    extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds 0 =
+      ((T.boundary.get ⟨j, hj⟩).comap
+          (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+            main_conjunction_third_group_holds).isoZero.hom).comap
+        ((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).blowup_sequence_step 0)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w009836 (hres : w818840.{u})
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ)
+    (hj : j &lt; T.boundary.length)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary) :
+    w439263 hres T j hj hb s hpr w062960 0 =
+      ((T.boundary.get ⟨j, hj⟩).comap
+          (w027093.w119922 hres w901071 T j hj hb s hpr
+            w062960).isoZero.hom).comap
+        ((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).w058096 0)</pre></details><div class="docstring"><p class="stmt">The 0-th step of the constructed chain equals the comap of the j-th boundary component along the isoZero isomorphism.</p><p class="mean">Verifies the base_lift_frame_transfer case (t=0) of the boundary chain construction.</p></div><div class="decl-meta small muted">lines 918–936 · proof 46 B · sig 840 B · tags: algebraic_geometry, boundary, base_case, comap</div></section><section class="decl" id="u132787" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132787">boundary_terminal_support_disjoint</a><span class="pill private">private</span><code class="decl-old">w947660.w538913</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=938">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_terminal_support_disjoint
+    (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj ≠ ⊤)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (w013595 : (w027093.boundary_step_with_provided_data T j hj).v225906)
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary)
+    (hfin : ideal_sheaf_vanishing_set (s.ideal s.length) T.mult = ∅) :
+    ideal_sheaf_vanishing_set
+        ((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).ideal (s.length + 1)) T.mult ∩
+      ((extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds s.length).support :
+        Set ↥((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+          main_conjunction_third_group_holds).v482225 (s.length + 1))) = ∅</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w538913
+    (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.w411115 T j hj ≠ ⊤)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (w013595 : (w027093.w410139 T j hj).v225906)
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary)
+    (hfin : w185976 (s.ideal s.length) T.mult = ∅) :
+    w185976
+        ((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).ideal (s.length + 1)) T.mult ∩
+      ((w439263 hres T j hj hb s hpr w062960 s.length).support :
+        Set ↥((w027093.w119922 hres w901071 T j hj hb s hpr
+          w062960).v482225 (s.length + 1))) = ∅</pre></details><div class="docstring"><p class="stmt">If the ideal at_matrix_step_filtration_foundations s.length has empty support, then the terminal ideal intersected with the support of the last step is empty.</p><p class="mean">Shows the terminal step&#x27;s support is disjoint from the singular locus.</p></div><div class="decl-meta small muted">lines 938–961 · proof 68 B · sig 1087 B · tags: algebraic_geometry, support, ideal, boundary</div></section><section class="decl" id="u132788" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132788">boundary_step_local_factorization</a><span class="pill private">private</span><code class="decl-old">w947660.w573127</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=963">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_step_local_factorization (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj ≠ ⊤)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (w013595 : (w027093.boundary_step_with_provided_data T j hj).v225906)
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      ideal_sheaf_relation (s.v482225 t) (s.composed_projection t) (s.ideal t) T.mult (s.boundary_support_union t) (s.center t)) :
+    ∀ t &lt; s.length,
+      ∃ J : (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subscheme.IdealSheafData,
+        ideal_sheaf_avoids_irreducible_components J ∧
+        (∀ x : ↥(extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subscheme,
+            (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subschemeι x ∉
+                (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+                  main_conjunction_third_group_holds).boundary_support_union_excluding j (t + 1) →
+              ∃ V : (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι =
+                  (((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+                      main_conjunction_third_group_holds).ideal (t + 1)).comap
+                    (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subschemeι).comap V.ι) ∧
+        ideal_sheaf_relation (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subscheme
+          ((extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subschemeι ≫
+            (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+              main_conjunction_third_group_holds).composed_projection (t + 1)) J T.mult
+          (⇑(extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subschemeι ⁻¹&#x27;
+            (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+              main_conjunction_third_group_holds).boundary_support_union_excluding j (t + 1))
+          (((w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr
+            main_conjunction_third_group_holds).center (t + 1)).comap
+              (extend_chain_ideal_sheaf_data hres T j hj hb s hpr main_conjunction_third_group_holds t).subschemeι)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w573127 (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.w411115 T j hj ≠ ⊤)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (w013595 : (w027093.w410139 T j hj).v225906)
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      w515323 (s.v482225 t) (s.w468724 t) (s.ideal t) T.mult (s.w157866 t) (s.center t)) :
+    ∀ t &lt; s.length,
+      ∃ J : (w439263 hres T j hj hb s hpr w062960 t).subscheme.IdealSheafData,
+        w378854 J ∧
+        (∀ x : ↥(w439263 hres T j hj hb s hpr w062960 t).subscheme,
+            (w439263 hres T j hj hb s hpr w062960 t).subschemeι x ∉
+                (w027093.w119922 hres w901071 T j hj hb s hpr
+                  w062960).w354560 j (t + 1) →
+              ∃ V : (w439263 hres T j hj hb s hpr w062960 t).subscheme.Opens, x ∈ V ∧
+                J.comap V.ι =
+                  (((w027093.w119922 hres w901071 T j hj hb s hpr
+                      w062960).ideal (t + 1)).comap
+                    (w439263 hres T j hj hb s hpr w062960 t).subschemeι).comap V.ι) ∧
+        w515323 (w439263 hres T j hj hb s hpr w062960 t).subscheme
+          ((w439263 hres T j hj hb s hpr w062960 t).subschemeι ≫
+            (w027093.w119922 hres w901071 T j hj hb s hpr
+              w062960).w468724 (t + 1)) J T.mult
+          (⇑(w439263 hres T j hj hb s hpr w062960 t).subschemeι ⁻¹&#x27;
+            (w027093.w119922 hres w901071 T j hj hb s hpr
+              w062960).w354560 j (t + 1))
+          (((w027093.w119922 hres w901071 T j hj hb s hpr
+            w062960).center (t + 1)).comap
+              (w439263 hres T j hj hb s hpr w062960 t).subschemeι)</pre></details><div class="docstring"><p class="stmt">Given local factorization at_matrix_step_filtration_foundations each step t &lt; s.length, there exists a local ideal-sheaf datum J_universal_polynomial_resultant_and_growth_bounds satisfying the local factorization property at_matrix_step_filtration_foundations each step.</p><p class="mean">Transfers local factorization data from the original sequence to the constructed chain.</p></div><div class="decl-meta small muted">lines 963–1025 · proof 951 B · sig 2188 B · tags: algebraic_geometry, local_factorization, ideal_sheaf, boundary</div></section><section class="decl" id="u132789" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132789">boundary_construction_satisfies_property</a><span class="pill private">private</span><code class="decl-old">w947660.w745062</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=1027">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_construction_satisfies_property (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (T : torsion_data.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.multiplicity_bound_torsion_data_pullback_tower) (hD : T.finite_type_multiplicity_condition hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj ≠ ⊤)
+    (hb : normalized_blowup (𝟙 T.scheme) (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj))
+    (w013595 : (w027093.boundary_step_with_provided_data T j hj).v225906)
+    (s : (w027093.boundary_step_with_provided_data T j hj).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (main_conjunction_third_group_holds : (scheme_tower.w705578 (w027093.boundary_ideal_sheaf_data_ideal_sheaf_boundary_tower_2 T j hj) hb
+        (w027093.boundary_subscheme_construction hres noetherian_preservation_instance_exists T j hj
+          (w027093.restricted_ideal_at_boundary_j T j hj) (w027093.restricted_boundary_at_j T j hj) s
+          hpr)).tower_conditions T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      ideal_sheaf_relation (s.v482225 t) (s.composed_projection t) (s.ideal t) T.mult (s.boundary_support_union t) (s.center t))
+    (hfin : ideal_sheaf_vanishing_set (s.ideal s.length) T.mult = ∅) :
+    ideal_sheaf_data_compatibility_condition T j hj
+      (w027093.extract_scheme_hom_from_boundary_data_alt hres noetherian_preservation_instance_exists T j hj hb s hpr main_conjunction_third_group_holds)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w745062 (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (w353262 : w404000 hres w901071)
+    (T : w933046.{u}) [AlgebraicGeometry.IsNoetherian T.scheme] (hV : T.v225906)
+    (hO : T.w498137) (hD : T.w634298 hV.w921582)
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (w713276 : w027093.w411115 T j hj ≠ ⊤)
+    (hb : w718279 (𝟙 T.scheme) (w027093.w411115 T j hj))
+    (w013595 : (w027093.w410139 T j hj).v225906)
+    (s : (w027093.w410139 T j hj).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w062960 : (w389887.w705578 (w027093.w411115 T j hj) hb
+        (w027093.w663906 hres w901071 T j hj
+          (w027093.w006557 T j hj) (w027093.w969189 T j hj) s
+          hpr)).w817765 T.w011900 T.ideal T.mult T.boundary)
+    (w632393 : ∀ t &lt; s.length,
+      w515323 (s.v482225 t) (s.w468724 t) (s.ideal t) T.mult (s.w157866 t) (s.center t))
+    (hfin : w185976 (s.ideal s.length) T.mult = ∅) :
+    w821928 T j hj
+      (w027093.w119922 hres w901071 T j hj hb s hpr w062960)</pre></details><div class="docstring"><p class="stmt">Under all prior hypotheses including finite terminal ideal and local factorization, the constructed chain satisfies the target property ideal_sheaf_data_compatibility_condition.</p><p class="mean">Main assembly theorem: the constructed boundary chain meets the required property.</p></div><div class="decl-meta small muted">lines 1027–1062 · proof 842 B · sig 1026 B · tags: algebraic_geometry, boundary, construction, main_result</div></section><section class="decl" id="u132790" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u132790">boundary_chain_existence_by_dimension</a><code class="decl-old">w947660.w046525</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=R/M48496.lean&amp;line=1064">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem boundary_chain_existence_by_dimension
+    (hres : existence_of_factorization_through_closed_immersion.{u})
+    (w828552 : resolution_inductive_conditions hres noetherian_preservation_instance_exists)
+    (w353262 : boundary_construction_properties_ideal_sheaf_smooth_resolution_3 hres noetherian_preservation_instance_exists)
+    (n : ℕ) (L O : uniform_family_type_ideal_sheaf_smooth_resolution.{u})
+    (hL : tower_induction_hypothesis (fun d =&gt; d &lt; n) L O) (j : ℕ) :
+    ∀ (T : torsion_data.{u}) (hV : T.v225906), T.dim ≤ n → T.multiplicity_bound_torsion_data_pullback_tower →
+      T.finite_type_multiplicity_condition hV.w921582 → ∀ hj : j &lt; T.boundary.length,
+        ∃ (D : (t : ℕ) → (((build_resolution_data hres).borel_apply_strict L j T).v482225 t).IdealSheafData)
+          (b : Bool),
+          (∀ t ≤ ((build_resolution_data hres).borel_apply_strict L j T).length,
+              ideal_sheaf_smooth_over_field (((build_resolution_data hres).borel_apply_strict L j T).composed_projection t) (D t)) ∧
+          D 0 = (T.boundary.get ⟨j, hj⟩).comap
+              ((build_resolution_data hres).borel_apply_strict L j T).isoZero.hom ∧
+          (∀ t &lt; ((build_resolution_data hres).borel_apply_strict L j T).length,
+              ((((build_resolution_data hres).borel_apply_strict L j T).center t).support :
+                  Set ↥(((build_resolution_data hres).borel_apply_strict L j T).v482225 t)) ⊆
+                ((D t).support : Set ↥(((build_resolution_data hres).borel_apply_strict L j T).v482225 t))) ∧
+          (b = true →
+            0 &lt; ((build_resolution_data hres).borel_apply_strict L j T).length ∧
+            IsOpen (⇑(D 0).subschemeι ⁻¹&#x27;
+              (((((build_resolution_data hres).borel_apply_strict L j T).center 0).support :
+                Set ↥(((build_resolution_data hres).borel_apply_strict L j T).v482225 0)))) ∧
+            D 1 = (D 0).comap (((build_resolution_data hres).borel_apply_strict L j T).blowup_sequence_step 0)) ∧
+          (∀ t &lt; ((build_resolution_data hres).borel_apply_strict L j T).length, (b = true → t ≠ 0) →
+              D (t + 1) =
+                ideal_sheaf_data_ker_of_morphism (((build_resolution_data hres).borel_apply_strict L j T).blowup_sequence_step t)
+                  (((build_resolution_data hres).borel_apply_strict L j T).center t) (D t)) ∧
+          (ideal_sheaf_vanishing_set ((build_resolution_data hres).borel_apply_strict L j T).w160347 T.mult ∩
+              ((D ((build_resolution_data hres).borel_apply_strict L j T).length).support :
+                Set ↥(((build_resolution_data hres).borel_apply_strict L j T).v482225
+                  ((build_resolution_data hres).borel_apply_strict L j T).length)) = ∅) ∧
+          (∀ t &lt; ((build_resolution_data hres).borel_apply_strict L j T).length, (b = true → t ≠ 0) →
+            ∃ J : (D t).subscheme.IdealSheafData,
+              ideal_sheaf_avoids_irreducible_components J ∧
+              (∀ x : ↥(D t).subscheme,
+                  (D t).subschemeι x ∉
+                      ((build_resolution_data hres).borel_apply_strict L j T).boundary_support_union_excluding j t →
+                    ∃ V : (D t).subscheme.Opens, x ∈ V ∧
+                      J.comap V.ι =
+                        ((((build_resolution_data hres).borel_apply_strict L j T).ideal t).comap
+                          (D t).subschemeι).comap V.ι) ∧
+              ideal_sheaf_relation (D t).subscheme
+                ((D t).subschemeι ≫ ((build_resolution_data hres).borel_apply_strict L j T).composed_projection t) J T.mult
+                (⇑(D t).subschemeι ⁻¹&#x27;
+                  ((build_resolution_data hres).borel_apply_strict L j T).boundary_support_union_excluding j t)
+                ((((build_resolution_data hres).borel_apply_strict L j T).center t).comap (D t).subschemeι))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w046525
+    (hres : w818840.{u})
+    (w828552 : w676715 hres w901071)
+    (w353262 : w404000 hres w901071)
+    (n : ℕ) (L O : w015599.{u})
+    (hL : w715467 (fun d =&gt; d &lt; n) L O) (j : ℕ) :
+    ∀ (T : w933046.{u}) (hV : T.v225906), T.dim ≤ n → T.w498137 →
+      T.w634298 hV.w921582 → ∀ hj : j &lt; T.boundary.length,
+        ∃ (D : (t : ℕ) → (((w605563 hres).w645358 L j T).v482225 t).IdealSheafData)
+          (b : Bool),
+          (∀ t ≤ ((w605563 hres).w645358 L j T).length,
+              w208929 (((w605563 hres).w645358 L j T).w468724 t) (D t)) ∧
+          D 0 = (T.boundary.get ⟨j, hj⟩).comap
+              ((w605563 hres).w645358 L j T).isoZero.hom ∧
+          (∀ t &lt; ((w605563 hres).w645358 L j T).length,
+              ((((w605563 hres).w645358 L j T).center t).support :
+                  Set ↥(((w605563 hres).w645358 L j T).v482225 t)) ⊆
+                ((D t).support : Set ↥(((w605563 hres).w645358 L j T).v482225 t))) ∧
+          (b = true →
+            0 &lt; ((w605563 hres).w645358 L j T).length ∧
+            IsOpen (⇑(D 0).subschemeι ⁻¹&#x27;
+              (((((w605563 hres).w645358 L j T).center 0).support :
+                Set ↥(((w605563 hres).w645358 L j T).v482225 0)))) ∧
+            D 1 = (D 0).comap (((w605563 hres).w645358 L j T).w058096 0)) ∧
+          (∀ t &lt; ((w605563 hres).w645358 L j T).length, (b = true → t ≠ 0) →
+              D (t + 1) =
+                w138317 (((w605563 hres).w645358 L j T).w058096 t)
+                  (((w605563 hres).w645358 L j T).center t) (D t)) ∧
+          (w185976 ((w605563 hres).w645358 L j T).w160347 T.mult ∩
+              ((D ((w605563 hres).w645358 L j T).length).support :
+                Set ↥(((w605563 hres).w645358 L j T).v482225
+                  ((w605563 hres).w645358 L j T).length)) = ∅) ∧
+          (∀ t &lt; ((w605563 hres).w645358 L j T).length, (b = true → t ≠ 0) →
+            ∃ J : (D t).subscheme.IdealSheafData,
+              w378854 J ∧
+              (∀ x : ↥(D t).subscheme,
+                  (D t).subschemeι x ∉
+                      ((w605563 hres).w645358 L j T).w354560 j t →
+                    ∃ V : (D t).subscheme.Opens, x ∈ V ∧
+                      J.comap V.ι =
+                        ((((w605563 hres).w645358 L j T).ideal t).comap
+                          (D t).subschemeι).comap V.ι) ∧
+              w515323 (D t).subscheme
+                ((D t).subschemeι ≫ ((w605563 hres).w645358 L j T).w468724 t) J T.mult
+                (⇑(D t).subschemeι ⁻¹&#x27;
+                  ((w605563 hres).w645358 L j T).w354560 j t)
+                ((((w605563 hres).w645358 L j T).center t).comap (D t).subschemeι))</pre></details><div class="docstring"><p class="stmt">For any Noetherian scheme T of dimension ≤ n with given data, there exists a boundary chain satisfying all structural, support, and factorization conditions.</p><p class="mean">Top-level existence theorem for boundary chains parameterized by dimension bound n.</p></div><div class="decl-meta small muted">lines 1064–1155 · proof 2338 B · sig 2723 B · tags: algebraic_geometry, existence, dimension_bound, boundary</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u132755" data-anchor="u132755">boundary_construction_properties_ideal_sheaf_smooth_resolution_3</a></div><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u132753" data-anchor="u132753">extract_scheme_hom_from_boundary_data</a><a href="#u132754" data-anchor="u132754">extract_scheme_hom_from_boundary_data_alt</a><a href="#u132756" data-anchor="u132756">ideal_sheaf_data_compatibility_condition</a><a href="#u132764" data-anchor="u132764">ideal_sheaf_data_from_kernel</a><a href="#u132774" data-anchor="u132774">extend_chain_ideal_sheaf_data</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u132757" data-anchor="u132757">ideal_sheaf_data_main_inductive_step</a><a href="#u132758" data-anchor="u132758">ideal_sheaf_data_main_succ_step</a><a href="#u132759" data-anchor="u132759">comap_ker_closed_immersion_id</a><a href="#u132760" data-anchor="u132760">comap_preserves_empty_support</a><a href="#u132761" data-anchor="u132761">factor_through_kernel_closed_immersion</a><a href="#u132762" data-anchor="u132762">ideal_sheaf_data_base_case</a><a href="#u132763" data-anchor="u132763">kernel_of_succ_eq_step_map</a><a href="#u132765" data-anchor="u132765">kernel_tower_length_preserved</a><a href="#u132766" data-anchor="u132766">kernel_tower_satisfies_comap_condition</a><a href="#u132767" data-anchor="u132767">kernel_tower_zero_matches_boundary</a><a href="#u132768" data-anchor="u132768">kernel_tower_center_eq_ker_image</a><a href="#u132769" data-anchor="u132769">kernel_tower_center_support_contained</a><a href="#u132770" data-anchor="u132770">kernel_tower_succ_step_recurrence</a><a href="#u132771" data-anchor="u132771">kernel_tower_empty_support_intersection</a><a href="#u132772" data-anchor="u132772">local_ideal_sheaf_data_existence</a><a href="#u132773" data-anchor="u132773">boundary_covering_property</a><a href="#u132775" data-anchor="u132775">extended_chain_length_ideal_sheaf_smooth_resolution</a><a href="#u132776" data-anchor="u132776">extended_chain_iso_zero</a><a href="#u132777" data-anchor="u132777">extended_chain_center_zero</a><a href="#u132778" data-anchor="u132778">boundary_comap_iso_zero_identity</a><a href="#u132779" data-anchor="u132779">center_zero_support_subset_boundary_support</a><a href="#u132780" data-anchor="u132780">boundary_comap_center_support_is_open</a><a href="#u132781" data-anchor="u132781">extended_chain_center_successor</a><a href="#u132782" data-anchor="u132782">successor_center_support_subset_kernel_support</a><a href="#u132783" data-anchor="u132783">kernel_morphism_decomposition</a><a href="#u132784" data-anchor="u132784">ideal_sheaf_data_successor_decomposition</a><a href="#u132785" data-anchor="u132785">boundary_step_successor_morphism_relation</a><a href="#u132786" data-anchor="u132786">boundary_step_zero_base_case</a><a href="#u132787" data-anchor="u132787">boundary_terminal_support_disjoint</a><a href="#u132788" data-anchor="u132788">boundary_step_local_factorization</a><a href="#u132789" data-anchor="u132789">boundary_construction_satisfies_property</a><a href="#u132790" data-anchor="u132790">boundary_chain_existence_by_dimension</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

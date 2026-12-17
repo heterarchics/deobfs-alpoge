@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/limit_preserves_adjoin_membership.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/limit_preserves_adjoin_membership.lean (project-02; old path P/M03548.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M03548.lean" data-proposed="Modules/limit_preserves_adjoin_membership.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/limit_preserves_adjoin_membership.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/limit_preserves_adjoin_membership.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M03548.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/limit_preserves_adjoin_membership.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M03548.lean</code> · old module <code>P.M03548</code> · proposed module <code>Modules.limit_preserves_adjoin_membership</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">153 lines</span>
+    <span class="pill">8,417 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/uniformly_over_valuations.html">Modules/uniformly_over_valuations.lean</a> <span class="small muted">old: P/M76444.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/dual_height_bound_implies_valuation_bound.html">Modules/dual_height_bound_implies_valuation_bound.lean</a> <span class="small muted">old: P/M79737.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u138814"><span class="mini-kind">theorem</span> limit_preserves_adjoin_membership</a></li><li><a href="#u138815"><span class="mini-kind">theorem</span> algebraic_independence_of_subfield_closure</a></li><li><a href="#u138816"><span class="mini-kind">theorem</span> bounded_height_for_integral_elements</a></li><li><a href="#u138817"><span class="mini-kind">theorem</span> main_structure_implies_generic_point_condition_valuation_norm_height_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u138814" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138814">limit_preserves_adjoin_membership</a><code class="decl-old">w439130.w893729.v425721.w273670.w350812</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03548.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem limit_preserves_adjoin_membership {I : Type} {U : Filter I} {K : Type} [Field K] [CharZero K] {φ : I → K → w687479}
+    (h : almost_everywhere_ring_hom_scheme_height_bounds U (B := fun _ =&gt; w687479) φ) {κ : Type} (a : κ → K) {x : K}
+    (hx : x ∈ IntermediateField.adjoin ℚ (Set.range a)) :
+    ∀ᶠ i in U, φ i x ∈ Subfield.closure (Set.range fun t =&gt; φ i (a t))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w350812 {I : Type} {U : Filter I} {K : Type} [Field K] [CharZero K] {φ : I → K → w687479}
+    (h : w722995 U (B := fun _ =&gt; w687479) φ) {κ : Type} (a : κ → K) {x : K}
+    (hx : x ∈ IntermediateField.adjoin ℚ (Set.range a)) :
+    ∀ᶠ i in U, φ i x ∈ Subfield.closure (Set.range fun t =&gt; φ i (a t))</pre></details><div class="docstring"><p class="stmt">If φ converges along U, then for x_algebraic_group_decomposition in the adjoin of range a, φ_i(x_algebraic_group_decomposition) lies in the closure of range of φ_i∘a eventually.</p><p class="mean">Shows limits preserve membership in adjoint fields along filters.</p></div><div class="decl-meta small muted">lines 10–22 · proof 459 B · sig 326 B · tags: limit, adjoin, filter, field</div></section><section class="decl" id="u138815" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138815">algebraic_independence_of_subfield_closure</a><code class="decl-old">w439130.w893729.v425721.w273670.w932954</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03548.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem algebraic_independence_of_subfield_closure {F : Type} [Field F] [Algebra F w687479] {κ : Type} {b : κ → w687479} (hb : ∀ t, w231743 F (b t))
+    {y : w687479} (hy : y ∈ Subfield.closure (Set.range b)) : w231743 F y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w932954 {F : Type} [Field F] [Algebra F w687479] {κ : Type} {b : κ → w687479} (hb : ∀ t, w231743 F (b t))
+    {y : w687479} (hy : y ∈ Subfield.closure (Set.range b)) : w231743 F y</pre></details><div class="docstring"><p class="stmt">If each b_t is algebraically independent over F, then any element in the subfield closure of range b is also algebraically independent over F.</p><p class="mean">Extends algebraic independence to the subfield generated by independent elements.</p></div><div class="decl-meta small muted">lines 24–33 · proof 254 B · sig 196 B · tags: algebraic_independence, subfield, closure</div></section><section class="decl" id="u138816" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138816">bounded_height_for_integral_elements</a><code class="decl-old">w439130.w893729.v425721.w273670.w445440</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03548.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_height_for_integral_elements {I : Type} {U : Filter I} {K : Type} [Field K] [CharZero K] {φ : I → K → w687479}
+    (h : almost_everywhere_ring_hom_scheme_height_bounds U (B := fun _ =&gt; w687479) φ) {κ : Type} (a : κ → K) (c : K)
+    (hc : IsIntegral (IntermediateField.adjoin ℚ (Set.range a)) c) (hD : bounded_height_root_condition_valuation_norm_height_bounds)
+    (hpos : ∀ y : w687479, 0 ≤ ht ![y]) :
+    ∃ n : ℕ, ∀ᶠ i in U, intermediate_approximation_existence.universally_over_number_fields fun F _ _ _ =&gt; (∀ t, w231743 F (φ i (a t))) → ∃ M : ℕ, M ≠ 0 ∧
+      Real.log M ≤ n * finrank ℚ F * ht ![φ i c] ∧
+        ∀ v : AbsoluteValue w687479 ℝ, IsNonarchimedean v → v M * v (φ i c) ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w445440 {I : Type} {U : Filter I} {K : Type} [Field K] [CharZero K] {φ : I → K → w687479}
+    (h : w722995 U (B := fun _ =&gt; w687479) φ) {κ : Type} (a : κ → K) (c : K)
+    (hc : IsIntegral (IntermediateField.adjoin ℚ (Set.range a)) c) (hD : w338622)
+    (hpos : ∀ y : w687479, 0 ≤ ht ![y]) :
+    ∃ n : ℕ, ∀ᶠ i in U, v010040.w066914 fun F _ _ _ =&gt; (∀ t, w231743 F (φ i (a t))) → ∃ M : ℕ, M ≠ 0 ∧
+      Real.log M ≤ n * finrank ℚ F * ht ![φ i c] ∧
+        ∀ v : AbsoluteValue w687479 ℝ, IsNonarchimedean v → v M * v (φ i c) ≤ 1</pre></details><div class="docstring"><p class="stmt">Under convergence, integrality, and non-negativity conditions, there exists a uniform bound n on the height of φ_i(c) in terms of finrank.</p><p class="mean">Provides a uniform height bound for integral elements under a limit.</p></div><div class="decl-meta small muted">lines 35–87 · proof 2478 B · sig 586 B · tags: height, integral, bound, limit</div></section><section class="decl" id="u138817" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138817">main_structure_implies_generic_point_condition_valuation_norm_height_bounds</a><code class="decl-old">w439130.w893729.v425721.w778759</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03548.lean&amp;line=95">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_structure_implies_generic_point_condition_valuation_norm_height_bounds : w317058</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w778759 : w317058</pre></details><div class="docstring"><p class="stmt">Proves that the main structure implies the generic point condition.</p><p class="mean">Connects the main structural result to a generic point property.</p></div><div class="decl-meta small muted">lines 95–156 · proof 3823 B · sig 26 B · tags: algebraic geometry, generic point, structural implication</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u138814" data-anchor="u138814">limit_preserves_adjoin_membership</a><a href="#u138815" data-anchor="u138815">algebraic_independence_of_subfield_closure</a><a href="#u138816" data-anchor="u138816">bounded_height_for_integral_elements</a><a href="#u138817" data-anchor="u138817">main_structure_implies_generic_point_condition_valuation_norm_height_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

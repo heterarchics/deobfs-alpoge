@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/insert_point_additivity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/insert_point_additivity.lean (project-zeros; old path P/M97111.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M97111.lean" data-proposed="Modules/insert_point_additivity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/insert_point_additivity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/insert_point_additivity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M97111.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/insert_point_additivity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M97111.lean</code> · old module <code>P.M97111</code> · proposed module <code>Modules.insert_point_additivity</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">177 lines</span>
+    <span class="pill">10,866 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/field_step_inequality.html">Modules/field_step_inequality.lean</a> <span class="small muted">old: P/M35417.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/pow_thirty_mul_pow.html">Modules/pow_thirty_mul_pow.lean</a> <span class="small muted">old: P/M31852.lean</span></li><li><a href="../../../docs/project-zeros/Modules/main_distance_bound_lattice_approximation_and_height_bounds.html">Modules/main_distance_bound_lattice_approximation_and_height_bounds.lean</a> <span class="small muted">old: P/M92779.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u298839"><span class="mini-kind">theorem</span> insert_point_additivity</a></li><li><a href="#u298840"><span class="mini-kind">theorem</span> cost_bound_c_le_10o</a></li><li><a href="#u298841"><span class="mini-kind">theorem</span> energy_estimate_main</a></li><li><a href="#u298842"><span class="mini-kind">theorem</span> energy_estimate_vector_valued</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u298839" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u298839">insert_point_additivity</a><code class="decl-old">w883580.Field.w993584.w355315</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M97111.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem insert_point_additivity {Λ : w143928 K} {N : Finset (OnePoint K)} {s : OnePoint K} (hs : s ∉ N)
+    (z : OnePoint K → M.F) (x : M.F) (ξ : martingale_type_via_monotone_linear_growth Λ M) [DecidableEq (OnePoint K)] :
+    martingale_type_via_monotone_linear_growth.w943908 (insert s N) (Function.update z s x) ξ = martingale_type_via_monotone_linear_growth.w943908 N z ξ + martingale_type_via_monotone_linear_growth.v748064 s x ξ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w355315 {Λ : w143928 K} {N : Finset (OnePoint K)} {s : OnePoint K} (hs : s ∉ N)
+    (z : OnePoint K → M.F) (x : M.F) (ξ : w628217 Λ M) [DecidableEq (OnePoint K)] :
+    w628217.w943908 (insert s N) (Function.update z s x) ξ = w628217.w943908 N z ξ + w628217.v748064 s x ξ</pre></details><div class="docstring"><p class="stmt">Inserting a new point s into a finite set N decomposes the evaluation as the old evaluation plus a term at_matrix_step_filtration_foundations s.</p><p class="mean">Establishes additivity of evaluation when extending the index set by one point.</p></div><div class="decl-meta small muted">lines 14–23 · proof 310 B · sig 289 B · tags: additivity, evaluation, finite_set</div></section><section class="decl" id="u298840" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u298840">cost_bound_c_le_10o</a><code class="decl-old">w883580.Field.w993584.w795468</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M97111.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cost_bound_c_le_10o {L H q δ o G c : ℝ} (hL : 0 &lt; L) (hq : 1 ≤ q) (hH : H ≤ q * L / 2) (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (ho : 0 ≤ o) (hqc : q * c ≤ G) (hG : L * G ≤ 2 * (1 + δ) * o * L + H * ((1 + δ) * o + c)) : c ≤ 10 * o</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w795468 {L H q δ o G c : ℝ} (hL : 0 &lt; L) (hq : 1 ≤ q) (hH : H ≤ q * L / 2) (hδ : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (ho : 0 ≤ o) (hqc : q * c ≤ G) (hG : L * G ≤ 2 * (1 + δ) * o * L + H * ((1 + δ) * o + c)) : c ≤ 10 * o</pre></details><div class="docstring"><p class="stmt">Under positivity_hilbert_nullstellensatz_core and inequality_vojta_tower_bounds constraints on L, q, H, δ, o, G, c, one concludes c ≤ 10*o.</p><p class="mean">Derives a linear cost bound from a system of real-parameter inequalities.</p></div><div class="decl-meta small muted">lines 25–40 · proof 663 B · sig 242 B · tags: inequality, bound, real_analysis</div></section><section class="decl" id="u298841" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u298841">energy_estimate_main</a><code class="decl-old">w883580.Field.w993584.w453339</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M97111.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem energy_estimate_main {L δ o o₁ N U e P w734871 w492718 w200614 S w197249 : ℝ} (hL : 0 &lt; L) (hδ : 0 &lt; δ) (hδ1 : δ ≤ 1) (ho : 0 ≤ o)
+    (ho₁ : 0 ≤ o₁) (ha : δ * L * N - o ≤ w200614)
+    (hb : L * (δ * L) * e - (δ * L) ^ 2 * N / 2 - L * o - L ^ 2 * o₁ / 2 ≤ L * S)
+    (hc : w197249 ≤ δ * L * (N + (w734871 + δ ^ 2 * w492718 + 2 * δ * P)) / 2) (hd : w200614 + δ * S - w197249 ≤ 10 * o)
+    (he : w734871 ≤ N + o₁) (hf : w492718 ≤ U + o₁) :
+    e ≤ P + δ * (N + U) / 2 + 12 * o / (δ ^ 2 * L) + 2 * o₁ / δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w453339 {L δ o o₁ N U e P w734871 w492718 w200614 S w197249 : ℝ} (hL : 0 &lt; L) (hδ : 0 &lt; δ) (hδ1 : δ ≤ 1) (ho : 0 ≤ o)
+    (ho₁ : 0 ≤ o₁) (ha : δ * L * N - o ≤ w200614)
+    (hb : L * (δ * L) * e - (δ * L) ^ 2 * N / 2 - L * o - L ^ 2 * o₁ / 2 ≤ L * S)
+    (hc : w197249 ≤ δ * L * (N + (w734871 + δ ^ 2 * w492718 + 2 * δ * P)) / 2) (hd : w200614 + δ * S - w197249 ≤ 10 * o)
+    (he : w734871 ≤ N + o₁) (hf : w492718 ≤ U + o₁) :
+    e ≤ P + δ * (N + U) / 2 + 12 * o / (δ ^ 2 * L) + 2 * o₁ / δ</pre></details><div class="docstring"><p class="stmt">Under a system of real inequalities involving L, δ, o, N, U, e, P, S, one bounds_semiabelian e by P + δ(N+U)/2 + 12o/(δ²L) + 2o₁/δ.</p><p class="mean">Central energy estimate bounding a quantity in terms of problem parameters.</p></div><div class="decl-meta small muted">lines 42–68 · proof 1152 B · sig 548 B · tags: inequality, energy_estimate, bound</div></section><section class="decl" id="u298842" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u298842">energy_estimate_vector_valued</a><code class="decl-old">w883580.Field.w993584.w481245</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M97111.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem energy_estimate_vector_valued (V : Finset (OnePoint K)) (hV : (OnePoint.infty : OnePoint K) ∉ V) (hq : 1 ≤ V.card)
+    (shifted_family HI δ : ℝ≥0) (w820497 : 0 &lt; shifted_family) (w521087 : 0 &lt; HI) (w636060 : (HI : ℝ) ≤ V.card * shifted_family / 2) (hδ : 0 &lt; δ) (hδ1 : δ ≤ 1)
+    {o o₁ : ℝ} (ho : 0 ≤ o) (ho₁ : 0 ≤ o₁) {T T&#x27; w781969 : M.F} (hT : step_function_structure_entropy_decomposition_determinant.is_orthogonal_pair T T&#x27;) (Fs Φ u : OnePoint K → M.F)
+    (hFs : ∀ v ∈ V, w781969 ⊞₂ Fs v = T) (extended_sum_with_sigma def_height_bounds_and_constructions_5 N U e : ℝ)
+    (hΦ : ∀ v ∈ V, w225675 (Φ v) ^ 2 = N) (hu : ∀ v ∈ V, w225675 (u v) ^ 2 = U) (he : ∀ v ∈ V, e ≤ inner_product_form (Φ v) (u v))
+    {ξ η : admissible_valuation p M} (hξ : ξ.martingale_integrable) (hη : η.martingale_integrable) (w270489 : w225675 ξ ^ 2 ≤ N + o₁) (w428883 : w225675 η ^ 2 ≤ U + o₁)
+    (w577667 : HI * def_height_bounds_and_constructions_5 - o ≤ martingale_type_via_monotone_linear_growth.v748064 OnePoint.infty (HI • w781969) ξ - ξ.v201174)
+    (w265527 : -o ≤ martingale_type_via_monotone_linear_growth.v748064 OnePoint.infty (HI • w781969) η - η.v201174)
+    (w978833 : ∀ v ∈ V, shifted_family * extended_sum_with_sigma - o ≤ martingale_type_via_monotone_linear_growth.v748064 v (shifted_family • Fs v) ξ)
+    (w999319 : ∀ v ∈ V, shifted_family * U - o ≤ martingale_type_via_monotone_linear_growth.v748064 v (shifted_family • Fs v) η)
+    (w852373 : ∀ v ∈ V, (δ * shifted_family : ℝ≥0) * N - o ≤ martingale_type_via_monotone_linear_growth.v748064 v ((δ * shifted_family) • Φ v) ξ)
+    (w194434 : ∀ v ∈ V, shifted_family * U - o ≤ martingale_type_via_monotone_linear_growth.v748064 v (shifted_family • u v) η)
+    (w752458 : -HI * (extended_sum_with_sigma + def_height_bounds_and_constructions_5) - o ≤ HI * inner_product_form ξ (martingale_type_via_monotone_linear_growth.w220534 _ T&#x27;))
+    (w773094 : -HI * U - o ≤ HI * inner_product_form η (martingale_type_via_monotone_linear_growth.w220534 _ T&#x27;)) :
+    e ≤ inner_product_form ξ η + δ * (N + U) / 2 + 12 * o / (δ ^ 2 * shifted_family) + 2 * o₁ / δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w481245 (V : Finset (OnePoint K)) (hV : (OnePoint.infty : OnePoint K) ∉ V) (hq : 1 ≤ V.card)
+    (w174256 HI δ : ℝ≥0) (w820497 : 0 &lt; w174256) (w521087 : 0 &lt; HI) (w636060 : (HI : ℝ) ≤ V.card * w174256 / 2) (hδ : 0 &lt; δ) (hδ1 : δ ≤ 1)
+    {o o₁ : ℝ} (ho : 0 ≤ o) (ho₁ : 0 ≤ o₁) {T T&#x27; w781969 : M.F} (hT : w560912.w880964 T T&#x27;) (Fs Φ u : OnePoint K → M.F)
+    (hFs : ∀ v ∈ V, w781969 ⊞₂ Fs v = T) (w125775 w117776 N U e : ℝ)
+    (hΦ : ∀ v ∈ V, w225675 (Φ v) ^ 2 = N) (hu : ∀ v ∈ V, w225675 (u v) ^ 2 = U) (he : ∀ v ∈ V, e ≤ w530770 (Φ v) (u v))
+    {ξ η : w250134 p M} (hξ : ξ.w106031) (hη : η.w106031) (w270489 : w225675 ξ ^ 2 ≤ N + o₁) (w428883 : w225675 η ^ 2 ≤ U + o₁)
+    (w577667 : HI * w117776 - o ≤ w628217.v748064 OnePoint.infty (HI • w781969) ξ - ξ.v201174)
+    (w265527 : -o ≤ w628217.v748064 OnePoint.infty (HI • w781969) η - η.v201174)
+    (w978833 : ∀ v ∈ V, w174256 * w125775 - o ≤ w628217.v748064 v (w174256 • Fs v) ξ)
+    (w999319 : ∀ v ∈ V, w174256 * U - o ≤ w628217.v748064 v (w174256 • Fs v) η)
+    (w852373 : ∀ v ∈ V, (δ * w174256 : ℝ≥0) * N - o ≤ w628217.v748064 v ((δ * w174256) • Φ v) ξ)
+    (w194434 : ∀ v ∈ V, w174256 * U - o ≤ w628217.v748064 v (w174256 • u v) η)
+    (w752458 : -HI * (w125775 + w117776) - o ≤ HI * w530770 ξ (w628217.w220534 _ T&#x27;))
+    (w773094 : -HI * U - o ≤ HI * w530770 η (w628217.w220534 _ T&#x27;)) :
+    e ≤ w530770 ξ η + δ * (N + U) / 2 + 12 * o / (δ ^ 2 * w174256) + 2 * o₁ / δ</pre></details><div class="docstring"><p class="stmt">A vector-valued energy estimate bounding e in terms of ξ, η, δ, L, N, U, and error terms o, o₁.</p><p class="mean">Main vector-valued energy inequality_vojta_tower_bounds generalizing the scalar estimate to modules.</p></div><div class="decl-meta small muted">lines 71–180 · proof 5715 B · sig 1578 B · tags: energy_estimate, module, inequality</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u298839" data-anchor="u298839">insert_point_additivity</a><a href="#u298840" data-anchor="u298840">cost_bound_c_le_10o</a><a href="#u298841" data-anchor="u298841">energy_estimate_main</a><a href="#u298842" data-anchor="u298842">energy_estimate_vector_valued</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

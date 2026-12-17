@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/abstract_height_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/abstract_height_bound.lean (project-08; old path P/M57851.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-08" data-file="P/M57851.lean" data-proposed="Modules/abstract_height_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-08/index.html">project-08</a><span class="sep">/</span><span class="current">Modules/abstract_height_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/abstract_height_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-08&file=P/M57851.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-08/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/abstract_height_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M57851.lean</code> · old module <code>P.M57851</code> · proposed module <code>Modules.abstract_height_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">198 lines</span>
+    <span class="pill">10,377 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M57851.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-08/Modules/vandermonde_factorization_identity.html">Modules/vandermonde_factorization_identity.lean</a> <span class="small muted">old: P/M04866.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-08/Modules/exists_finite_set_trivial_place.html">Modules/exists_finite_set_trivial_place.lean</a> <span class="small muted">old: P/M19130.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u73493"><span class="mini-kind">theorem</span> abstract_height_bound</a></li><li><a href="#u73494"><span class="mini-kind">theorem</span> abs_sum_triangle_inequality</a></li><li><a href="#u73495"><span class="mini-kind">theorem</span> finite_place_sum_bound_place_height_bound</a></li><li><a href="#u73496"><span class="mini-kind">theorem</span> infinite_place_height_bound_place_height_bound</a></li><li><a href="#u73497"><span class="mini-kind">theorem</span> finite_place_height_bound_place_height_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u73493" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u73493">abstract_height_bound</a><code class="decl-old">w439130.V.v878938.w458312.w365749</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M57851.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abstract_height_bound {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F}
+    (h : S.v724991 x v) {lead : S.B → S.σ} (hl : S.lead_is_section lead) (hN : S.is_normalized_x lead x)
+    (abv : AbsoluteValue F ℝ) (κ : ℝ) (w169478 : 1 ≤ κ)
+    (hκ : ∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) → abv (∑ i, f i) ≤ κ * m) :
+    ∃ (interleaved_element_construction : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν),
+      (∀ t, abv (x (I t)) ≤ abv (x (interleaved_element_construction (S.β (.inl t))))) ∧ (∀ t, x (interleaved_element_construction (S.β (.inl t))) ≠ 0) ∧
+      (∀ s, abv (x (interleaved_element_construction (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
+      ∀ c : S.σ → Fin 3, (∀ t, S.frame_ratio lead x (interleaved_element_construction, I, c) t ≠ 0) →
+        S.frame_determinant_system_frame lead x v (interleaved_element_construction, I, c) ≠ 0 ∧ ∀ J, abv (S.tangent_determinant v J) ≤ κ ^ Fintype.card S.σ *
+          ((∏ s, abv (x (interleaved_element_construction (S.β (.inl s))))) * (∏ t, abv (S.frame_ratio lead x (interleaved_element_construction, I, c) t)) *
+            abv (S.frame_determinant_system_frame lead x v (interleaved_element_construction, I, c)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w365749 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.σ ⊕ S.ν → F}
+    (h : S.v724991 x v) {lead : S.B → S.σ} (hl : S.w892719 lead) (hN : S.w192684 lead x)
+    (abv : AbsoluteValue F ℝ) (κ : ℝ) (w169478 : 1 ≤ κ)
+    (hκ : ∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) → abv (∑ i, f i) ≤ κ * m) :
+    ∃ (w283160 : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν),
+      (∀ t, abv (x (I t)) ≤ abv (x (w283160 (S.β (.inl t))))) ∧ (∀ t, x (w283160 (S.β (.inl t))) ≠ 0) ∧
+      (∀ s, abv (x (w283160 (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
+      ∀ c : S.σ → Fin 3, (∀ t, S.w794167 lead x (w283160, I, c) t ≠ 0) →
+        S.w105166 lead x v (w283160, I, c) ≠ 0 ∧ ∀ J, abv (S.w349835 v J) ≤ κ ^ Fintype.card S.σ *
+          ((∏ s, abv (x (w283160 (S.β (.inl s))))) * (∏ t, abv (S.w794167 lead x (w283160, I, c) t)) *
+            abv (S.w105166 lead x v (w283160, I, c)))</pre></details><div class="docstring"><p class="stmt">Given a field_witt_vector_filtration_main, absolute value, and structural conditions, there exist selections achieving a product bound on a determinant-like quantity involving κ and suprema.</p><p class="mean">Provides a height bound via selected frame elements in abstract algebraic setting.</p></div><div class="decl-meta small muted">lines 13–81 · proof 2791 B · sig 1018 B · tags: height, absolute_value, number_field, bound</div></section><section class="decl" id="u73494" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u73494">abs_sum_triangle_inequality</a><code class="decl-old">w439130.V.v878938.w458312.w037014</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M57851.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abs_sum_triangle_inequality {F : Type} [Field F] (abv : AbsoluteValue F ℝ) (f : S.σ → F) (m : ℝ) (hm : 0 ≤ m)
+    (hf : ∀ i, abv (f i) ≤ m) : abv (∑ i, f i) ≤ ((Fintype.card S.σ : ℝ) + 1) * m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w037014 {F : Type} [Field F] (abv : AbsoluteValue F ℝ) (f : S.σ → F) (m : ℝ) (hm : 0 ≤ m)
+    (hf : ∀ i, abv (f i) ≤ m) : abv (∑ i, f i) ≤ ((Fintype.card S.σ : ℝ) + 1) * m</pre></details><div class="docstring"><p class="stmt">For an absolute value on a field_witt_vector_filtration_main, the absolute value of a finite sum is at_matrix_step_filtration_foundations most (card + 1) times the uniform bound on each term.</p><p class="mean">A triangle-inequality_vojta_tower_bounds variant giving a cardinality-dependent bound on sums.</p></div><div class="decl-meta small muted">lines 83–89 · proof 264 B · sig 200 B · tags: absolute_value, triangle_inequality, bound</div></section><section class="decl" id="u73495" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u73495">finite_place_sum_bound_place_height_bound</a><code class="decl-old">w439130.V.v878938.w458312.w266678</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M57851.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_place_sum_bound_place_height_bound {F : Type} [Field F] [NumberField F] (w : FinitePlace F) {ι : Type} (s : Finset ι)
+    (f : ι → F) (m : ℝ) (hm : 0 ≤ m) (hf : ∀ i, w (f i) ≤ m) : w (∑ i ∈ s, f i) ≤ m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w266678 {F : Type} [Field F] [NumberField F] (w : FinitePlace F) {ι : Type} (s : Finset ι)
+    (f : ι → F) (m : ℝ) (hm : 0 ≤ m) (hf : ∀ i, w (f i) ≤ m) : w (∑ i ∈ s, f i) ≤ m</pre></details><div class="docstring"><p class="stmt">For a finite place on a number field_witt_vector_filtration_main, the place value of a finite sum is at_matrix_step_filtration_foundations most the uniform bound on each term.</p><p class="mean">Finite places satisfy a non-Archimedean ultrametric-type sum bound.</p></div><div class="decl-meta small muted">lines 91–99 · proof 205 B · sig 202 B · tags: finite_place, number_field, bound</div></section><section class="decl" id="u73496" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u73496">infinite_place_height_bound_place_height_bound</a><code class="decl-old">w439130.V.v878938.w458312.w484971</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M57851.lean&amp;line=101">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem infinite_place_height_bound_place_height_bound {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν → F}
+    {v : S.σ → S.σ ⊕ S.ν → F} (h : S.v724991 x v) {lead : S.B → S.σ} (hl : S.lead_is_section lead)
+    (hN : S.is_normalized_x lead x) (w : InfinitePlace F) :
+    ∃ k : S.Frame, (S.frame_determinant_system_frame lead x v k ≠ 0 ∧ ∀ t, S.frame_ratio lead x k t ≠ 0) ∧
+      ∀ J, w (S.tangent_determinant v J) ≤ (((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ * 3 ^ Fintype.card S.σ) *
+        ((∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.frame_determinant_system_frame lead x v k))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w484971 {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν → F}
+    {v : S.σ → S.σ ⊕ S.ν → F} (h : S.v724991 x v) {lead : S.B → S.σ} (hl : S.w892719 lead)
+    (hN : S.w192684 lead x) (w : InfinitePlace F) :
+    ∃ k : S.Frame, (S.w105166 lead x v k ≠ 0 ∧ ∀ t, S.w794167 lead x k t ≠ 0) ∧
+      ∀ J, w (S.w349835 v J) ≤ (((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ * 3 ^ Fintype.card S.σ) *
+        ((∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.w105166 lead x v k))</pre></details><div class="docstring"><p class="stmt">For an infinite place on a number field_witt_vector_filtration_main, there exists a frame achieving a product bound involving (card+1)^card and 3^card factors.</p><p class="mean">Provides an Archimedean height bound with explicit exponential constants.</p></div><div class="decl-meta small muted">lines 101–154 · proof 2518 B · sig 534 B · tags: infinite_place, height, number_field, bound</div></section><section class="decl" id="u73497" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u73497">finite_place_height_bound_place_height_bound</a><code class="decl-old">w439130.V.v878938.w458312.w614010</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M57851.lean&amp;line=156">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_place_height_bound_place_height_bound {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν → F}
+    {v : S.σ → S.σ ⊕ S.ν → F} (h : S.v724991 x v) {lead : S.B → S.σ} (hl : S.lead_is_section lead)
+    (hN : S.is_normalized_x lead x) (w : FinitePlace F) :
+    ∃ k : S.Frame, (S.frame_determinant_system_frame lead x v k ≠ 0 ∧ ∀ t, S.frame_ratio lead x k t ≠ 0) ∧
+      (∀ t, w (S.frame_ratio lead x k t) = 1) ∧
+      ∀ J, w (S.tangent_determinant v J) ≤ (∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.frame_determinant_system_frame lead x v k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w614010 {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν → F}
+    {v : S.σ → S.σ ⊕ S.ν → F} (h : S.v724991 x v) {lead : S.B → S.σ} (hl : S.w892719 lead)
+    (hN : S.w192684 lead x) (w : FinitePlace F) :
+    ∃ k : S.Frame, (S.w105166 lead x v k ≠ 0 ∧ ∀ t, S.w794167 lead x k t ≠ 0) ∧
+      (∀ t, w (S.w794167 lead x k t) = 1) ∧
+      ∀ J, w (S.w349835 v J) ≤ (∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.w105166 lead x v k)</pre></details><div class="docstring"><p class="stmt">For a finite place on a number field_witt_vector_filtration_main, there exists a frame with unit place values on certain coordinates achieving a clean product bound.</p><p class="mean">Provides a non-Archimedean height bound with simplified constants.</p></div><div class="decl-meta small muted">lines 156–202 · proof 1946 B · sig 490 B · tags: finite_place, height, number_field, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u73493" data-anchor="u73493">abstract_height_bound</a><a href="#u73494" data-anchor="u73494">abs_sum_triangle_inequality</a><a href="#u73495" data-anchor="u73495">finite_place_sum_bound_place_height_bound</a><a href="#u73496" data-anchor="u73496">infinite_place_height_bound_place_height_bound</a><a href="#u73497" data-anchor="u73497">finite_place_height_bound_place_height_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/monotone_partition_indicator_sum.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/monotone_partition_indicator_sum.lean (project-zeros; old path P/M36386.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M36386.lean" data-proposed="Modules/monotone_partition_indicator_sum.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/monotone_partition_indicator_sum.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/monotone_partition_indicator_sum.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M36386.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/monotone_partition_indicator_sum.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M36386.lean</code> · old module <code>P.M36386</code> · proposed module <code>Modules.monotone_partition_indicator_sum</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">103 lines</span>
+    <span class="pill">4,082 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/exponential_eta.html">Modules/exponential_eta.lean</a> <span class="small muted">old: P/M18546.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_galois_inequality.html">Modules/main_galois_inequality.lean</a> <span class="small muted">old: P/M45982.lean</span></li><li><a href="../../../docs/project-zeros/Modules/monotone_partition_existence.html">Modules/monotone_partition_existence.lean</a> <span class="small muted">old: P/M55814.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u270486"><span class="mini-kind">theorem</span> monotone_partition_indicator_sum</a></li><li><a href="#u270487"><span class="mini-kind">theorem</span> sequence_monotone_in_range</a></li><li><a href="#u270488"><span class="mini-kind">theorem</span> sequence_bounded_by_n</a></li><li><a href="#u270489"><span class="mini-kind">theorem</span> threshold_index_existence</a></li><li><a href="#u270490"><span class="mini-kind">theorem</span> monotone_partition_measure_decomposition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u270486" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270486">monotone_partition_indicator_sum</a><code class="decl-old">w883580.w531319.w092828</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M36386.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem monotone_partition_indicator_sum {x : ℕ → ℝ} (hx : Monotone x) {a b : ℕ} (hab : a ≤ b) (μ : ℝ) :
+    ∑ i ∈ Finset.Ico a b, (Set.Ioc (x i) (x (i + 1))).indicator (1 : ℝ → ℝ≥0) μ =
+      (Set.Ioc (x a) (x b)).indicator (1 : ℝ → ℝ≥0) μ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w092828 {x : ℕ → ℝ} (hx : Monotone x) {a b : ℕ} (hab : a ≤ b) (μ : ℝ) :
+    ∑ i ∈ Finset.Ico a b, (Set.Ioc (x i) (x (i + 1))).indicator (1 : ℝ → ℝ≥0) μ =
+      (Set.Ioc (x a) (x b)).indicator (1 : ℝ → ℝ≥0) μ</pre></details><div class="docstring"><p class="stmt">For a monotone_iterated_sumset_valuation_filtration sequence x_algebraic_group_decomposition, the sum of indicators over consecutive intervals equals the indicator over the full interval.</p><p class="mean">Decomposes an interval indicator into a sum over monotone_iterated_sumset_valuation_filtration subintervals.</p></div><div class="decl-meta small muted">lines 13–21 · proof 262 B · sig 251 B · tags: measure, indicator, monotone, partition</div></section><section class="decl" id="u270487" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270487">sequence_monotone_in_range</a><code class="decl-old">w883580.v298554.w020987</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M36386.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sequence_monotone_in_range {i j : ℕ} (hij : i ≤ j) (hj : j &lt; L) : t.w721853 i ≤ t.w721853 j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w020987 {i j : ℕ} (hij : i ≤ j) (hj : j &lt; L) : t.w721853 i ≤ t.w721853 j</pre></details><div class="docstring"><p class="stmt">The sequence t.flat_sequence_gap is monotone_iterated_sumset_valuation_filtration increasing on indices up to L.</p><p class="mean">Establishes monotonicity of a threshold sequence.</p></div><div class="decl-meta small muted">lines 28–32 · proof 127 B · sig 87 B · tags: monotone, sequence, ordering</div></section><section class="decl" id="u270488" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270488">sequence_bounded_by_n</a><code class="decl-old">w883580.v298554.w810189</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M36386.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sequence_bounded_by_n (i : ℕ) : t.w721853 i ≤ t.n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w810189 (i : ℕ) : t.w721853 i ≤ t.n</pre></details><div class="docstring"><p class="stmt">Each value of the sequence t.flat_sequence_gap is bounded above by t.n.</p><p class="mean">Provides an upper bound on the threshold sequence.</p></div><div class="decl-meta small muted">lines 34–36 · proof 54 B · sig 48 B · tags: bound, sequence</div></section><section class="decl" id="u270489" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270489">threshold_index_existence</a><code class="decl-old">w883580.v298554.w134721</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M36386.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem threshold_index_existence (d : ℕ) : ∃ a ≤ L, ∀ i &lt; L, (d &lt; t.w721853 i ↔ a ≤ i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w134721 (d : ℕ) : ∃ a ≤ L, ∀ i &lt; L, (d &lt; t.w721853 i ↔ a ≤ i)</pre></details><div class="docstring"><p class="stmt">For each d_langlands_T_sequence_bounds, there exists a threshold index a ≤ L such that d_langlands_T_sequence_bounds &lt; t.flat_sequence_gap i iff a ≤ i.</p><p class="mean">Existence of a cutoff index for each threshold value.</p></div><div class="decl-meta small muted">lines 38–46 · proof 323 B · sig 82 B · tags: threshold, existence, ordering</div></section><section class="decl" id="u270490" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270490">monotone_partition_measure_decomposition</a><code class="decl-old">w883580.v298554.w486241</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M36386.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem v298554.monotone_partition_measure_decomposition {g : w566519} {L : ℕ} (t : v298554 g L) {n&#x27; : ℕ} (hn : t.n ≤ n&#x27;)
+    (hL : L ≤ g.K) :
+    ∃ p : ℕ → ℝ, Monotone p ∧ (∀ d, g.β ≤ p d) ∧ (∀ d, ∃ i ≤ L, p d = g.β * Real.exp (i * g.η)) ∧
+      p n&#x27; = g.beta_times_exponential L ∧
+      t.truncated_indicator_sum L = ∑ d ∈ Finset.range n&#x27;, v108763 (d + 1) (Set.Ioc (p d) (p (d + 1)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v298554.w486241 {g : w566519} {L : ℕ} (t : v298554 g L) {n&#x27; : ℕ} (hn : t.n ≤ n&#x27;)
+    (hL : L ≤ g.K) :
+    ∃ p : ℕ → ℝ, Monotone p ∧ (∀ d, g.β ≤ p d) ∧ (∀ d, ∃ i ≤ L, p d = g.β * Real.exp (i * g.η)) ∧
+      p n&#x27; = g.w274817 L ∧
+      t.w114037 L = ∑ d ∈ Finset.range n&#x27;, v108763 (d + 1) (Set.Ioc (p d) (p (d + 1)))</pre></details><div class="docstring"><p class="stmt">There exists a monotone_iterated_sumset_valuation_filtration sequence p with exponential spacing such that a certain quantity equals a sum of measures over intervals defined by p.</p><p class="mean">Constructs a monotone_iterated_sumset_valuation_filtration partition decomposing a measure into exponential-scale_admissible_path_inner_product intervals.</p></div><div class="decl-meta small muted">lines 50–107 · proof 2228 B · sig 363 B · tags: monotone, measure, decomposition, exponential</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u270486" data-anchor="u270486">monotone_partition_indicator_sum</a><a href="#u270487" data-anchor="u270487">sequence_monotone_in_range</a><a href="#u270488" data-anchor="u270488">sequence_bounded_by_n</a><a href="#u270489" data-anchor="u270489">threshold_index_existence</a><a href="#u270490" data-anchor="u270490">monotone_partition_measure_decomposition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/tensor_lift.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/tensor_lift.lean (project-02; old path P/M06168.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M06168.lean" data-proposed="Modules/tensor_lift.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/tensor_lift.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/tensor_lift.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M06168.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/tensor_lift.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M06168.lean</code> · old module <code>P.M06168</code> · proposed module <code>Modules.tensor_lift</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">71 lines</span>
+    <span class="pill">3,848 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/prop_trivial.html">Modules/prop_trivial.lean</a> <span class="small muted">old: P/M31453.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/tensor_product_factorization_through_valuations.html">Modules/tensor_product_factorization_through_valuations.lean</a> <span class="small muted">old: P/M67594.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u140249"><span class="mini-kind">theorem</span> tensor_lift</a></li><li><a href="#u140250"><span class="mini-kind">theorem</span> factor_through_kernel</a></li><li><a href="#u140251"><span class="mini-kind">theorem</span> tensor_one_nonzero</a></li><li><a href="#u140252"><span class="mini-kind">theorem</span> tensor_element_is_simple</a></li><li><a href="#u140253"><span class="mini-kind">theorem</span> tensor_map_injective_tensor_residue_decomposition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u140249" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140249">tensor_lift</a><code class="decl-old">w439130.v240138.w357451.w742584</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M06168.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tensor_lift {A T : Type} [AddCommGroup A] [AddCommGroup T] [Module Ω T] (ρ : A →+ P) (τ : A →+ T)
+    (hs : ∀ (c : k) a, ∃ a&#x27;, ρ a&#x27; = c • ρ a ∧ τ a&#x27; = algebraMap k Ω c • τ a) (h0 : ∀ a, ρ a = 0 → τ a = 0) :
+    ∃ S : Ω ⊗[k] P →+ T, ∀ ω a, S (ω ⊗ₜ ρ a) = ω • τ a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w742584 {A T : Type} [AddCommGroup A] [AddCommGroup T] [Module Ω T] (ρ : A →+ P) (τ : A →+ T)
+    (hs : ∀ (c : k) a, ∃ a&#x27;, ρ a&#x27; = c • ρ a ∧ τ a&#x27; = algebraMap k Ω c • τ a) (h0 : ∀ a, ρ a = 0 → τ a = 0) :
+    ∃ S : Ω ⊗[k] P →+ T, ∀ ω a, S (ω ⊗ₜ ρ a) = ω • τ a</pre></details><div class="docstring"><p class="stmt">Given compatible maps ρ and τ with a kernel condition, there exists a lifted map on the tensor product Ω ⊗ P.</p><p class="mean">Constructs a tensor-product lift from compatible module_canonical_heights homomorphisms.</p></div><div class="decl-meta small muted">lines 8–27 · proof 782 B · sig 314 B · tags: tensor_product, lift, module, linear_map</div></section><section class="decl" id="u140250" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140250">factor_through_kernel</a><code class="decl-old">w439130.v240138.w357451.w493493</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M06168.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem factor_through_kernel {X Y : Type} [AddCommGroup X] [Module k X] [AddCommGroup Y] [Module k Y] (f : P →ₗ[k] X)
+    (g : P →ₗ[k] Y) (h : LinearMap.ker f ≤ LinearMap.ker g) : ∃ r : X →ₗ[k] Y, r ∘ₗ f = g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w493493 {X Y : Type} [AddCommGroup X] [Module k X] [AddCommGroup Y] [Module k Y] (f : P →ₗ[k] X)
+    (g : P →ₗ[k] Y) (h : LinearMap.ker f ≤ LinearMap.ker g) : ∃ r : X →ₗ[k] Y, r ∘ₗ f = g</pre></details><div class="docstring"><p class="stmt">If ker f ≤ ker g for linear maps f and g, then g factors through f.</p><p class="mean">Standard factorization of linear maps through a common kernel containment.</p></div><div class="decl-meta small muted">lines 29–37 · proof 335 B · sig 215 B · tags: linear_map, kernel, factorization, module</div></section><section class="decl" id="u140251" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140251">tensor_one_nonzero</a><code class="decl-old">w439130.v240138.w357451.w945366</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M06168.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tensor_one_nonzero {o : P} (ho : o ≠ 0) : ((1 : Ω) ⊗ₜ[k] o) ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w945366 {o : P} (ho : o ≠ 0) : ((1 : Ω) ⊗ₜ[k] o) ≠ 0</pre></details><div class="docstring"><p class="stmt">For a nonzero element o of P, the tensor 1 ⊗ o is nonzero in Ω ⊗ P.</p><p class="mean">Shows that tensoring a nonzero element with 1 remains nonzero.</p></div><div class="decl-meta small muted">lines 39–43 · proof 174 B · sig 70 B · tags: tensor_product, nonzero, module</div></section><section class="decl" id="u140252" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140252">tensor_element_is_simple</a><code class="decl-old">w439130.v240138.w357451.w114200</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M06168.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tensor_element_is_simple {o : P} (ho : o ≠ 0) (A B : Submodule k P) (h : ∀ x ∈ A, x ∈ B → ∃ c : k, x = c • o)
+    (ε : Ω ⊗[k] P) (hA : A.mkQ.lTensor Ω ε = 0) (hB : B.mkQ.lTensor Ω ε = 0) : ∃ ω : Ω, ε = ω ⊗ₜ o</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w114200 {o : P} (ho : o ≠ 0) (A B : Submodule k P) (h : ∀ x ∈ A, x ∈ B → ∃ c : k, x = c • o)
+    (ε : Ω ⊗[k] P) (hA : A.mkQ.lTensor Ω ε = 0) (hB : B.mkQ.lTensor Ω ε = 0) : ∃ ω : Ω, ε = ω ⊗ₜ o</pre></details><div class="docstring"><p class="stmt">Under kernel conditions on submodules A and B, any element ε of Ω ⊗ P equals ω ⊗ o for some ω.</p><p class="mean">Shows that certain tensor elements are pure tensors with a fixed generator.</p></div><div class="decl-meta small muted">lines 45–65 · proof 996 B · sig 232 B · tags: tensor_product, simple_tensor, submodule</div></section><section class="decl" id="u140253" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140253">tensor_map_injective_tensor_residue_decomposition</a><code class="decl-old">w439130.v240138.w357451.v748150</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M06168.lean&amp;line=67">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tensor_map_injective_tensor_residue_decomposition {R A : Type} [CommRing R] [CommRing A] [Algebra R A] [Algebra R k] [Algebra R Ω]
+    [IsScalarTower R k Ω] :
+    Function.Injective (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R k Ω) (AlgHom.id R A))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v748150 {R A : Type} [CommRing R] [CommRing A] [Algebra R A] [Algebra R k] [Algebra R Ω]
+    [IsScalarTower R k Ω] :
+    Function.Injective (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R k Ω) (AlgHom.id R A))</pre></details><div class="docstring"><p class="stmt">The tensor product map induced by the scalar tower k_flat_polynomial_setup → Ω is injective.</p><p class="mean">Proves injectivity_derivations_and_valuations of a tensor map arising from a scalar tower extension.</p></div><div class="decl-meta small muted">lines 67–75 · proof 314 B · sig 226 B · tags: tensor_product, injective, scalar_tower, algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u140249" data-anchor="u140249">tensor_lift</a><a href="#u140250" data-anchor="u140250">factor_through_kernel</a><a href="#u140251" data-anchor="u140251">tensor_one_nonzero</a><a href="#u140252" data-anchor="u140252">tensor_element_is_simple</a><a href="#u140253" data-anchor="u140253">tensor_map_injective_tensor_residue_decomposition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

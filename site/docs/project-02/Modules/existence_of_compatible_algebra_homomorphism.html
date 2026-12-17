@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/existence_of_compatible_algebra_homomorphism.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/existence_of_compatible_algebra_homomorphism.lean (project-02; old path P/M15202.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M15202.lean" data-proposed="Modules/existence_of_compatible_algebra_homomorphism.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/existence_of_compatible_algebra_homomorphism.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/existence_of_compatible_algebra_homomorphism.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M15202.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/existence_of_compatible_algebra_homomorphism.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M15202.lean</code> · old module <code>P.M15202</code> · proposed module <code>Modules.existence_of_compatible_algebra_homomorphism</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">86 lines</span>
+    <span class="pill">3,698 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/mv_power_series_is_domain_derivations_and_power_series_independence.html">Modules/mv_power_series_is_domain_derivations_and_power_series_independence.lean</a> <span class="small muted">old: P/M30960.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/multivariate_power_series_algebraic_independence.html">Modules/multivariate_power_series_algebraic_independence.lean</a> <span class="small muted">old: P/M24277.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u145188"><span class="mini-kind">theorem</span> algebra_map_constant_in_set</a></li><li><a href="#u145189"><span class="mini-kind">theorem</span> aeval_preserves_set_membership</a></li><li><a href="#u145190"><span class="mini-kind">theorem</span> existence_of_compatible_algebra_homomorphism</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u145188" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u145188">algebra_map_constant_in_set</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w085165</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M15202.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem algebra_map_constant_in_set {ι T F : Type} [Field F] {r d : ℕ}
+    {w : ι → MvPowerSeries T F} {witt_index_inr_inr_inr_inl : Fin (r + 1) → ι}
+    {Φ : MvPowerSeries T F →ₐ[F] MvPowerSeries (Fin d) (AlgebraicClosure F)} (c : F) :
+    algebraMap (MvPowerSeries (Fin d) (AlgebraicClosure F)) (fraction_ring_mv_power_series_alg_closure F d)
+      (Φ (algebraMap F (MvPowerSeries T F) c)) ∈ intermediate_field_adjoin_images Φ w witt_index_inr_inr_inr_inl</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w085165 {ι T F : Type} [Field F] {r d : ℕ}
+    {w : ι → MvPowerSeries T F} {w972207 : Fin (r + 1) → ι}
+    {Φ : MvPowerSeries T F →ₐ[F] MvPowerSeries (Fin d) (AlgebraicClosure F)} (c : F) :
+    algebraMap (MvPowerSeries (Fin d) (AlgebraicClosure F)) (w975090 F d)
+      (Φ (algebraMap F (MvPowerSeries T F) c)) ∈ w753350 Φ w w972207</pre></details><div class="docstring"><p class="stmt">The image of a constant_polynomial_degree_bound_instances c under an algebra homomorphism Φ lies in a specific set defined by Φ and a family of power_smooth_curve_4 series.</p><p class="mean">Shows constant_polynomial_degree_bound_instances terms map into a designated set of power_smooth_curve_4 series.</p></div><div class="decl-meta small muted">lines 11–19 · proof 184 B · sig 367 B · tags: power_series, algebra_homomorphism, field</div></section><section class="decl" id="u145189" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u145189">aeval_preserves_set_membership</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w833765</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M15202.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem aeval_preserves_set_membership {ι T F : Type} [Field F] {r d : ℕ}
+    {w : ι → MvPowerSeries T F} {witt_index_inr_inr_inr_inl : Fin (r + 1) → ι}
+    {Φ : MvPowerSeries T F →ₐ[F] MvPowerSeries (Fin d) (AlgebraicClosure F)}
+    (hw : ∀ i, algebraMap (MvPowerSeries (Fin d) (AlgebraicClosure F)) (fraction_ring_mv_power_series_alg_closure F d)
+      (Φ (w i)) ∈ intermediate_field_adjoin_images Φ w witt_index_inr_inr_inr_inl) (P : MvPolynomial ι F) :
+    algebraMap (MvPowerSeries (Fin d) (AlgebraicClosure F)) (fraction_ring_mv_power_series_alg_closure F d)
+      (Φ (aeval w P)) ∈ intermediate_field_adjoin_images Φ w witt_index_inr_inr_inr_inl</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w833765 {ι T F : Type} [Field F] {r d : ℕ}
+    {w : ι → MvPowerSeries T F} {w972207 : Fin (r + 1) → ι}
+    {Φ : MvPowerSeries T F →ₐ[F] MvPowerSeries (Fin d) (AlgebraicClosure F)}
+    (hw : ∀ i, algebraMap (MvPowerSeries (Fin d) (AlgebraicClosure F)) (w975090 F d)
+      (Φ (w i)) ∈ w753350 Φ w w972207) (P : MvPolynomial ι F) :
+    algebraMap (MvPowerSeries (Fin d) (AlgebraicClosure F)) (w975090 F d)
+      (Φ (aeval w P)) ∈ w753350 Φ w w972207</pre></details><div class="docstring"><p class="stmt">If images of power_smooth_curve_4 series w i under Φ lie in a set, then the image of any polynomial evaluation aeval_integral_symplectic_embedding w P also lies in that set.</p><p class="mean">Extends set membership from generators to polynomial evaluations.</p></div><div class="decl-meta small muted">lines 21–38 · proof 278 B · sig 488 B · tags: power_series, polynomial, algebra_homomorphism</div></section><section class="decl" id="u145190" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u145190">existence_of_compatible_algebra_homomorphism</a><code class="decl-old">w387988.w607049.w614906</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M15202.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem existence_of_compatible_algebra_homomorphism {ι T F : Type} [Field F] {r d : ℕ} {x : ι → F}
+    {w : ι → MvPowerSeries T F} (hw0 : ∀ i, MvPowerSeries.constantCoeff (w i) = x i)
+    (witt_index_inr_inr_inr_inl : Fin (r + 1) → ι) (w178794 : ι) (hcov : ∀ i, i = w178794 ∨ ∃ l, i = witt_index_inr_inr_inr_inl l)
+    (w162378 : w w178794 = algebraMap F (MvPowerSeries T F) (x w178794))
+    (Φ : MvPowerSeries T F →ₐ[F] MvPowerSeries (Fin d) (AlgebraicClosure F))
+    (w120671 : ∀ f, MvPowerSeries.constantCoeff (Φ f) =
+      algebraMap F (AlgebraicClosure F) (MvPowerSeries.constantCoeff f)) :
+    ∃ ψ : w787058 x w →ₐ[F] intermediate_field_adjoin_images Φ w witt_index_inr_inr_inr_inl,
+      ∀ f, (ψ f : fraction_ring_mv_power_series_alg_closure F d) = algebraMap _ (fraction_ring_mv_power_series_alg_closure F d) (Φ f)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w614906 {ι T F : Type} [Field F] {r d : ℕ} {x : ι → F}
+    {w : ι → MvPowerSeries T F} (hw0 : ∀ i, MvPowerSeries.constantCoeff (w i) = x i)
+    (w972207 : Fin (r + 1) → ι) (w178794 : ι) (hcov : ∀ i, i = w178794 ∨ ∃ l, i = w972207 l)
+    (w162378 : w w178794 = algebraMap F (MvPowerSeries T F) (x w178794))
+    (Φ : MvPowerSeries T F →ₐ[F] MvPowerSeries (Fin d) (AlgebraicClosure F))
+    (w120671 : ∀ f, MvPowerSeries.constantCoeff (Φ f) =
+      algebraMap F (AlgebraicClosure F) (MvPowerSeries.constantCoeff f)) :
+    ∃ ψ : w787058 x w →ₐ[F] w753350 Φ w w972207,
+      ∀ f, (ψ f : w975090 F d) = algebraMap _ (w975090 F d) (Φ f)</pre></details><div class="docstring"><p class="stmt">Under conditions on constant_polynomial_degree_bound_instances coefficients and a distinguished index, there exists an algebra homomorphism ψ making a certain diagram commute.</p><p class="mean">Constructs an algebra homomorphism satisfying compatibility conditions.</p></div><div class="decl-meta small muted">lines 40–88 · proof 1559 B · sig 678 B · tags: algebra_homomorphism, power_series, existence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u145188" data-anchor="u145188">algebra_map_constant_in_set</a><a href="#u145189" data-anchor="u145189">aeval_preserves_set_membership</a><a href="#u145190" data-anchor="u145190">existence_of_compatible_algebra_homomorphism</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

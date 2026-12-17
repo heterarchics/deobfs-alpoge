@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/dimension_bound_chain.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/dimension_bound_chain.lean (project-11; old path P/M60967.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M60967.lean" data-proposed="Modules/dimension_bound_chain.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/dimension_bound_chain.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/dimension_bound_chain.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M60967.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/dimension_bound_chain.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M60967.lean</code> · old module <code>P.M60967</code> · proposed module <code>Modules.dimension_bound_chain</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">306 lines</span>
+    <span class="pill">21,163 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/membership_monotone_in_radius.html">Modules/membership_monotone_in_radius.lean</a> <span class="small muted">old: P/M91191.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/main_theorem_implication_chain_m58368.html">Modules/main_theorem_implication_chain_m58368.lean</a> <span class="small muted">old: P/M58368.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u233254"><span class="mini-kind">theorem</span> dimension_bound_chain</a></li><li><a href="#u233255"><span class="mini-kind">theorem</span> frobenius_twist_of_constant</a></li><li><a href="#u233256"><span class="mini-kind">theorem</span> map_rename_commutes_polynomial_system_degree_bounds</a></li><li><a href="#u233257"><span class="mini-kind">theorem</span> frobenius_twist_membership</a></li><li><a href="#u233258"><span class="mini-kind">theorem</span> homogeneous_frobenius_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u233254" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u233254">dimension_bound_chain</a><code class="decl-old">w403962.w560503.w883853</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M60967.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem dimension_bound_chain {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
+    d * degree_bound_exponent_height_and_lattice_definitions N q d t ≤ grand_bound_to_the_eighth N q d t u ∧
+    d * (bound_expression_a N q d t + degree_bound_exponent_height_and_lattice_definitions N q d t) ≤ grand_bound_to_the_eighth N q d t u ∧
+    d * (bound_expression_a N q d t + scaled_cubic N q d t + degree_bound_exponent_height_and_lattice_definitions N q d t) + d * degree_bound_total N (power_of_four_bound N q t) (scaled_cubic N q d
+        t) +
+      d * bound_expression_b N q d t ≤ half_of_bound N q d t u ∧
+    d * ((N + 1) * bound_expression_b N q d t) + d * (bound_expression_a N q d t + bound_expression_b N q d t) ≤ half_of_bound N q d t u ∧
+    bound_expression_b N q d t ≤ grand_bound_to_the_eighth N q d t u ∧ squared_growth_rate_bound N t ≤ grand_bound_to_the_eighth N q d t u ∧ 1 ≤ grand_bound_to_the_eighth N q d t u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w883853 {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
+    d * w973357 N q d t ≤ w898457 N q d t u ∧
+    d * (w391680 N q d t + w973357 N q d t) ≤ w898457 N q d t u ∧
+    d * (w391680 N q d t + w376178 N q d t + w973357 N q d t) + d * w189719 N (w907265 N q t) (w376178 N q d
+        t) +
+      d * w457337 N q d t ≤ w155098 N q d t u ∧
+    d * ((N + 1) * w457337 N q d t) + d * (w391680 N q d t + w457337 N q d t) ≤ w155098 N q d t u ∧
+    w457337 N q d t ≤ w898457 N q d t u ∧ w818331 N t ≤ w898457 N q d t u ∧ 1 ≤ w898457 N q d t u</pre></details><div class="docstring"><p class="stmt">Establishes a chain of upper bounds_semiabelian relating several dimension/count functions for parameters N, q, d_langlands_T_sequence_bounds, t, u.</p><p class="mean">Provides interrelated upper bounds_semiabelian on combinatorial dimension parameters.</p></div><div class="decl-meta small muted">lines 10–107 · proof 5650 B · sig 572 B · tags: bounds, dimension, combinatorics</div></section><section class="decl" id="u233255" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u233255">frobenius_twist_of_constant</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w198864</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M60967.lean&amp;line=113">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem frobenius_twist_of_constant {K : Type} [Field K] {κ : Type} (dep : κ → ℕ) (c : K) : w199037 p dep K (C
+    c) = C c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w198864 {K : Type} [Field K] {κ : Type} (dep : κ → ℕ) (c : K) : w199037 p dep K (C
+    c) = C c</pre></details><div class="docstring"><p class="stmt">The Frobenius twist of a constant_polynomial_degree_bound_instances polynomial C_construction_and_lipschitz_estimates(c) equals C_construction_and_lipschitz_estimates(c) itself.</p><p class="mean">Shows the Frobenius twist fixes constant_polynomial_degree_bound_instances polynomials.</p></div><div class="decl-meta small muted">lines 113–116 · proof 64 B · sig 118 B · tags: frobenius, polynomial, constant</div></section><section class="decl" id="u233256" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u233256">map_rename_commutes_polynomial_system_degree_bounds</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w414657</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M60967.lean&amp;line=118">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem map_rename_commutes_polynomial_system_degree_bounds {K : Type} [Field K] (φ : R →+* K) (i : Fin d) (j : Fin N) :
+    map φ (rename (fun l : case_sum_type N q d (squared_growth_rate_bound N t) =&gt; (l, i)) (minor_det_poly (N := N) (q := q) (d := d) (r₁
+        := squared_growth_rate_bound N t) R j)) =
+      signed_determinant_polynomial K (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d (squared_growth_rate_bound N t)), i)) j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w414657 {K : Type} [Field K] (φ : R →+* K) (i : Fin d) (j : Fin N) :
+    map φ (rename (fun l : w549288 N q d (w818331 N t) =&gt; (l, i)) (w316436 (N := N) (q := q) (d := d) (r₁
+        := w818331 N t) R j)) =
+      w700534 K (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d (w818331 N t)), i)) j</pre></details><div class="docstring"><p class="stmt">Mapping a ring homomorphism φ through a renamed polynomial equals a corresponding constructed polynomial.</p><p class="mean">Shows ring-homomorphism mapping commutes with variable renaming.</p></div><div class="decl-meta small muted">lines 118–128 · proof 174 B · sig 313 B · tags: ring-homomorphism, polynomial, rename</div></section><section class="decl" id="u233257" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u233257">frobenius_twist_membership</a><code class="decl-old">w403962.w560503.w249731</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M60967.lean&amp;line=130">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem frobenius_twist_membership (w751357 : frobenius_constant_coeff_ideal_membership_polynomial_system_degree_bounds) (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (hk : 1 ≤ grand_bound_to_the_eighth N q d t u) :
+    w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (C (M₀ :
+            w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) * signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d (squared_growth_rate_bound N
+                t)), i)) j₁ -
+            X (case_sum_type.g, i) * X (case_sum_type.a, i)) ∈ evaluation_submodule_bounded_height_framework p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (power_of_four_bound N q t + 1) (grand_bound_to_the_eighth N q d t u)
+              (witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1)) ∧
+    w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (C (M₀ :
+            w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) * (signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d (squared_growth_rate_bound N
+                t)), i)) j₂ +
+            C (w403562 : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) * signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d
+                (squared_growth_rate_bound N t)), i)) j₁) - X (case_sum_type.g, i) * X (case_sum_type.v337716, i)) ∈ evaluation_submodule_bounded_height_framework p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (power_of_four_bound
+                    N q t + 1) (grand_bound_to_the_eighth N q d t u)
+              (witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w249731 (w751357 : w917626) (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (hk : 1 ≤ w898457 N q d t u) :
+    w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (C (M₀ :
+            w080701.w702044 p) * w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d (w818331 N
+                t)), i)) j₁ -
+            X (w549288.g, i) * X (w549288.a, i)) ∈ w783971 p (w080701.w702044 p) (w907265 N q t + 1) (w898457 N q d t u)
+              (w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1)) ∧
+    w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (C (M₀ :
+            w080701.w702044 p) * (w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d (w818331 N
+                t)), i)) j₂ +
+            C (w403562 : w080701.w702044 p) * w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d
+                (w818331 N t)), i)) j₁) - X (w549288.g, i) * X (w549288.v337716, i)) ∈ w783971 p (w080701.w702044 p) (w907265
+                    N q t + 1) (w898457 N q d t u)
+              (w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1))</pre></details><div class="docstring"><p class="stmt">Two specific Frobenius-twisted polynomial expressions belong to a designated ideal in a Witt-vector polynomial ring.</p><p class="mean">Establishes ideal membership for key Frobenius-twist expressions.</p></div><div class="decl-meta small muted">lines 130–152 · proof 295 B · sig 1416 B · tags: frobenius, ideal-membership, witt-vector</div></section><section class="decl" id="u233258" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u233258">homogeneous_frobenius_bound</a><code class="decl-old">w403962.w560503.w591298</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M60967.lean&amp;line=159">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_frobenius_bound (hN : 2 ≤ N) (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (hr1 : w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (C (M₀
+        : (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) * signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d (squared_growth_rate_bound N
+            t)), i)) j₁ - X (case_sum_type.g, i) * X (case_sum_type.a, i)) ∈ evaluation_submodule_bounded_height_framework p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (power_of_four_bound N q t +
+                1) (grand_bound_to_the_eighth N q d t u)
+          (witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1)))
+    (w367731 : w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (C (M₀
+        : (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) * (signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d (squared_growth_rate_bound
+            N t)), i)) j₂ + C (w403562 : (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) * signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y
+                b j&#x27; : case_sum_type N q d (squared_growth_rate_bound N t)), i)) j₁) -
+        X (case_sum_type.g, i) * X (case_sum_type.v337716, i)) ∈ evaluation_submodule_bounded_height_framework p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (power_of_four_bound N q t + 1) (grand_bound_to_the_eighth N q d t u)
+          (witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1)))
+    (h : MvPolynomial (Fin 2) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) {δ : ℕ} (hh : h.IsHomogeneous δ) :
+    w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (X (case_sum_type.g,
+            i)) ^ δ *
+            aeval ![w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (X
+                (case_sum_type.a, i)), w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t +
+                    1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (X (case_sum_type.v337716, i))] (shear_substitution_valuation_filter_submodule_properties (w403562 : (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) h) -
+      C (M₀ : (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) ^ δ * w199037 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t +
+          1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (aeval ![signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q
+              d (squared_growth_rate_bound N t)), i)) j₁, signed_determinant_polynomial (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (fun b j&#x27; =&gt; ((case_sum_type.y b j&#x27; : case_sum_type N q d
+                  (squared_growth_rate_bound N t)), i)) j₂] h) ∈
+      evaluation_submodule_bounded_height_framework p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (power_of_four_bound N q t + 1) (grand_bound_to_the_eighth N q d t u)
+          (witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1)) * weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : case_sum_type N q d
+              (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) 1 (δ * ((N : ℝ) + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w591298 (hN : 2 ≤ N) (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (hr1 : w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (C (M₀
+        : (w080701.w702044 p)) * w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d (w818331 N
+            t)), i)) j₁ - X (w549288.g, i) * X (w549288.a, i)) ∈ w783971 p (w080701.w702044 p) (w907265 N q t +
+                1) (w898457 N q d t u)
+          (w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1)))
+    (w367731 : w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (C (M₀
+        : (w080701.w702044 p)) * (w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d (w818331
+            N t)), i)) j₂ + C (w403562 : (w080701.w702044 p)) * w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y
+                b j&#x27; : w549288 N q d (w818331 N t)), i)) j₁) -
+        X (w549288.g, i) * X (w549288.v337716, i)) ∈ w783971 p (w080701.w702044 p) (w907265 N q t + 1) (w898457 N q d t u)
+          (w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1)))
+    (h : MvPolynomial (Fin 2) (w080701.w702044 p)) {δ : ℕ} (hh : h.IsHomogeneous δ) :
+    w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (X (w549288.g,
+            i)) ^ δ *
+            aeval ![w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (X
+                (w549288.a, i)), w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t +
+                    1) (w080701.w702044 p) (X (w549288.v337716, i))] (w051846 (w403562 : (w080701.w702044 p)) h) -
+      C (M₀ : (w080701.w702044 p)) ^ δ * w199037 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t +
+          1) (w080701.w702044 p) (aeval ![w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q
+              d (w818331 N t)), i)) j₁, w700534 (w080701.w702044 p) (fun b j&#x27; =&gt; ((w549288.y b j&#x27; : w549288 N q d
+                  (w818331 N t)), i)) j₂] h) ∈
+      w783971 p (w080701.w702044 p) (w907265 N q t + 1) (w898457 N q d t u)
+          (w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1)) * w271546 p (fun _ : w549288 N q d
+              (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) 1 (δ * ((N : ℝ) + 1))</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial h_step_submodule_rank_defects of degree δ, a Frobenius-twist evaluation expression lies in an ideal scaled by a power_smooth_curve_4 bound.</p><p class="mean">Bounds a homogeneous evaluation in terms of ideal powers under Frobenius twisting.</p></div><div class="decl-meta small muted">lines 159–308 · proof 9524 B · sig 2629 B · tags: frobenius, homogeneous, ideal-bound, witt-vector</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u233254" data-anchor="u233254">dimension_bound_chain</a><a href="#u233255" data-anchor="u233255">frobenius_twist_of_constant</a><a href="#u233256" data-anchor="u233256">map_rename_commutes_polynomial_system_degree_bounds</a><a href="#u233257" data-anchor="u233257">frobenius_twist_membership</a><a href="#u233258" data-anchor="u233258">homogeneous_frobenius_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

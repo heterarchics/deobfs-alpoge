@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-11__MordellPlaneCurves · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-11__MordellPlaneCurves.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-11__MordellPlaneCurves</code> · <strong>Project:</strong> <a href="../dossiers/project-11.html">project-11</a> ·
+<strong>Statement:</strong> <a href="../cards/MordellPlaneCurves.html">MordellPlaneCurves</a></p>
+<p class="small"><a href="../assets/files/outlines/project-11__MordellPlaneCurves.md">Outline MD</a> · <a href="../assets/files/outlines/project-11__MordellPlaneCurves.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-11__MordellPlaneCurves.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-11__MordellPlaneCurves — proof reading</h1>
+<h2>Statement</h2>
+<p>Mordell-type explicit height bound for roots of plane curves over number fields. Let K be a number field with d = [K:ℚ], δ ∈ ℕ, G ∈ K[X,Y] of total degree ≤ δ, η ∈ ℝ, and i : K →+* ℚ̄ a ring embedding. Assume (i) the image of G under i is &#39;good&#39; (HasLargeHeight / w650212): it is irreducible and there exist a field extension Ω of ℚ̄, elements x,y ∈ Ω with x transcendental over ℚ̄, ℚ̄⟮x,y⟯ = ⊤, G(x,y) = 0, and a genus g ≥ 2 satisfying the Riemann–Roch condition Genus (w541206); and (ii) every coefficient of G has absolute logarithmic height ≤ η. Then for any x,y ∈ K with G(x,y) = 0, max(absoluteLogHeight x, absoluteLogHeight y) ≤ (15·δ·d)^(2·10^9·d)·(1 + η + log|disc K|) + (15·δ·d)^(4·10^16·d), where absoluteLogHeight(z) = logHeight₁(z)/finrank ℚ K.</p>
+<h2>Proof sketch</h2>
+<p><strong>Step 0 (unfolding).</strong> <code>MordellPlaneCurves.Statement</code> is by definition <code>ExplicitBounds.CurveHeights.mordell_height_max_le</code>, a universally quantified proposition over δ, K, i, G, η, x, y with the hypotheses listed above and the stated two-term upper bound on the max of the two normalized heights.</p>
+<p><strong>Step 1 (glue layer, pure boilerplate).</strong> <code>w363960.w685450</code> (<code>mordell_definitions_match_reference</code>) proves by <code>rfl</code> that the five public definitions are definitionally equal to the internal opaque ones: <code>absoluteLogHeight = w351061.ht</code>, <code>AlgebraicNumbers = w439130.w845435.w340002</code>, <code>Place = w877358</code>, <code>Genus = w541206</code>, <code>HasLargeHeight = w650212</code>. <code>w363960.w118672</code> (<code>mordell_statement_type_match</code>) proves by <code>rfl</code> that <code>Statement = (type_of% @w403962.w180618.w921537)</code>. The final theorem <code>w363960.w765667</code> (<code>mordell_statement_proved</code>) is then just the term <code>@w403962.w180618.w921537</code>. These three declarations carry no mathematical content; they only identify the public interface with the proved theorem.</p>
+<p><strong>Step 2 (pointwise bound, <code>w403962.w180618.w921537</code>).</strong> Given δ, K, i, G, η, x, y with the hypotheses, the proof is two lines: instantiate the master bound <code>w403962.w180618.w284285 : w439130.w180618.w209440</code> at <code>d := finrank ℚ K</code> (the <code>rfl</code> argument discharges <code>finrank ℚ K = d</code>), <code>H := η</code>, <code>P := ![x, y]</code>, passing <code>hδ</code>, <code>hG</code>, <code>hη</code>, <code>h</code>. This yields <code>both : ∀ j, ht (P j) ≤ (15δd)^(2·10^9·d)·(1+η+log|disc K|) + (15δd)^(4·10^16·d)</code>; the goal follows by <code>max_le (both 0) (both 1)</code>. The heights <code>ht</code> and <code>absoluteLogHeight</code> agree by Step 1.</p>
+<p><strong>Step 3 (master estimate, <code>w403962.w180618.w284285</code>, type <code>w209440</code>).</strong> Introduce all data <code>d δ K i G H</code> with <code>hd : finrank ℚ K = d</code>, <code>hG : w650212 (map i G)</code>, degree bound <code>w534596</code>, coefficient-height bound <code>hH</code>, zero <code>P</code>, index <code>j</code>. First apply the decomposition lemma <code>w403962.w180618.w415927 : w632277</code> (<code>reduction_to_univariate</code>) to obtain <code>⟨N, w168020, G&#39;, α, β, lam, hD, hS, w167635⟩</code>: a threshold N, an auxiliary univariate curve G&#39; with parameters α, β, λ, a size/degree hypothesis <code>hD</code> (whose field <code>N2</code> gives <code>2 ≤ N</code>), a bound <code>hS</code>, and a dichotomy <code>w167635</code> about the coordinates of any zero. Rewrite <code>hd</code> into <code>hS</code> and <code>w167635</code>. Then invoke the core Diophantine estimate <code>w403962.w180618.w238596 : w439130.w180618.v406768</code> (<code>modified_gamma_diophantine_bound</code>) at the parameter <code>a := 28 * δ^9</code> to get <code>hT</code>.</p>
+<p><strong>Step 4 (elementary arithmetic scaffolding).</strong> Establish: <code>w110546 : 1 ≤ d</code> (from <code>Module.finrank_pos</code> along <code>hd</code>); <code>hδ : (2:ℝ) ≤ δ</code> (from <code>hD.N2.trans w168020</code>); <code>w152520 : 0 ≤ H</code> (nonnegativity of height at 0, <code>w552000</code>, chained with <code>hH 0</code>); <code>hL := w403962.w180618.w564298 K : 0 ≤ Real.log |disc K|</code>; <code>hX : (2:ℝ) ≤ 15·δ·d</code>; power comparisons <code>hc : (δd+2)^200 ≤ (15δd)^200</code> and <code>hc&#39; : (δ+2)^6 ≤ (15δd)^200</code> via <code>pow_le_pow_left₀</code>/<code>pow_le_pow_right₀</code>; and the size bound <code>hsize : 15·(28δ^9)·N·d ≤ (15δd)^10</code>, proved in ℕ by a <code>calc</code> chain using <code>gcongr</code> (with <code>N ≤ δ</code> from <code>w168020</code>), <code>Nat.le_self_pow</code>, and <code>ring</code>, then cast. Finally the exponent arithmetic <code>he : 10·(16·10^7·d) + 2·200 + 2 ≤ 2·10^9·d</code> and <code>hf : 10·(31·10^14·d) + 200 ≤ 4·10^16·d</code> by <code>omega</code>.</p>
+<p><strong>Step 5 (normalizing the huge constants).</strong> <code>generalize</code> the recurring expressions to opaque variables: <code>e = 16·10^7·d</code>, <code>e&#39; = 2·10^9·d</code>, <code>f = 31·10^14·d</code>, <code>f&#39; = 4·10^16·d</code>, <code>c = (δd+2)^200</code>, <code>c&#39; = (δ+2)^6</code>, <code>Y = 15·(28δ^9)·N·d</code>, <code>X = 15δd</code>. Then <code>hY</code> and <code>hB</code> raise <code>hsize</code> to the powers <code>e</code> and <code>f</code> via <code>pow_le_pow_left₀</code> and rewrite <code>(Y^10)^k</code> as <code>Y^(10k)</code> with <code>pow_mul</code>.</p>
+<p><strong>Step 6 (the dichotomy).</strong> <code>rcases w167635 P hP j</code> into two cases. Case 1 (a direct bound <code>h</code> on <code>ht (P j)</code>): chain <code>h</code> with the power comparison <code>hc</code> (upgraded by <code>pow_le_pow_right₀</code> using <code>he</code>), multiply by the factor bound, and absorb the additive term with <code>le_add_of_nonneg_right</code> (using <code>hL</code> and <code>w152520</code>). Case 2 (witnesses <code>s, t</code> with <code>hst</code> and a bound <code>h</code>): apply an opaque <code>transfer</code> lemma fed with <code>hX</code>, <code>w152520</code>, <code>hL</code>, nonnegativity of <code>Y^e</code>, <code>hY</code>, <code>hB</code>, <code>he</code>, <code>hf</code>, the bound <code>hS</code> (multiplied by <code>hc</code>), the Diophantine estimate <code>(hT s t hst)</code> (normalized by <code>ring</code>), and <code>h</code> (multiplied by <code>hc&#39;</code> and <code>w552000 t</code>). This packages everything into the two target exponents.</p>
+<p><strong>Step 7 (inside the core estimate <code>w238596</code>).</strong> Its proof introduces <code>a N d F G α β lam hD s t hst</code>, derives <code>1 ≤ d</code>, extracts the hypotheses <code>hD.a1</code>, <code>hD.N2</code>, and applies a chain of opaque arithmetic/combinatorial results: <code>w336478</code>, <code>w302783</code>, <code>w137123</code> (producing two <code>w098372</code> bounds, i.e. statements of the form <code>a ≤ X^e</code>), <code>w166170</code>/<code>w654211</code> (a filtration/existence statement), and <code>w777673</code> (a quantity is ≥ 1). It then combines these via the <code>w098372</code> structure&#39;s operations (<code>const</code>, <code>mul</code>, <code>pow</code>, <code>mono</code>, <code>v639272</code>) and <code>max_le</code> to reach the bound in <code>v406768</code>.</p>
+<p><strong>Step 8 (the decomposition and the discriminant).</strong> <code>w415927</code> is a term-mode application <code>w549000 w148654 w495891 (w571678 w654141 w389273 (w542308 w389273) w495891 w374670) w146727 v796865 w762389</code> of opaque component theorems (base case, main existence, main approximation property, etc.); its internal structure is not visible. <code>w564298</code> is short and real: <code>Real.log_nonneg</code> applied to <code>Int.one_le_abs (discr_ne_zero F)</code>, i.e. <code>|disc K| ≥ 1</code> since the discriminant is a nonzero integer.</p>
+<p><strong>Conclusion.</strong> The public statement follows from <code>w363960.w765667 := @w921537</code>, whose proof is the master bound <code>w284285</code> evaluated at <code>![x, y]</code> plus <code>max_le</code>; the master bound itself is the decomposition <code>w415927</code> + Diophantine estimate <code>w238596</code> + a long chain of elementary inequalities closed by a case split on <code>w167635</code>.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w363960.w685450</code> — The five public definitions (absoluteLogHeight, AlgebraicNumbers, Place, Genus, HasLargeHeight) are definitionally equal to the reference opaque definitions (ht, w340002, w877358, w541206, w650212). <em>(Identification layer; all components are rfl, no mathematical content.)</em></li>
+<li><code>w363960.w118672</code> — MordellPlaneCurves.Statement = (type_of% @w403962.w180618.w921537), by rfl. <em>(Unfolds the public statement into the type of the proved theorem.)</em></li>
+<li><code>w363960.w765667</code> — MordellPlaneCurves.Statement holds. <em>(Final theorem; the term is exactly @w403962.w180618.w921537.)</em></li>
+<li><code>w403962.w180618.w921537</code> — For a bivariate polynomial over a number field vanishing at (x,y), max(ht x, ht y) is bounded by the explicit expression in δ, finrank, and |disc K|. <em>(Top-level mathematical content; proof is instantiation of the master bound at P = ![x,y] plus max_le.)</em></li>
+<li><code>w403962.w180618.w284285</code> — Master estimate (type w209440): for all d δ K i G H with finrank ℚ K = d, totalDegree G ≤ δ, HasLargeHeight (map i G), coefficient heights ≤ H, every coordinate of every zero P satisfies the stated bound. <em>(The deep engine; its proof combines the decomposition lemma, the Diophantine estimate, and a long inequality chain closed by a case split.)</em></li>
+<li><code>w403962.w180618.w415927</code> — Decomposition (type w632277 / reduction_to_univariate): from bounded-degree, bounded-height bivariate data one obtains N, an auxiliary univariate curve G&#39;, parameters α β λ, and hypotheses hD, hS, and a solution dichotomy w167635. <em>(First step of the master estimate; proved by term-mode composition of opaque components (w549000, w148654, w495891, ...).)</em></li>
+<li><code>w403962.w180618.w238596</code> — Core Diophantine approximation bound (type v406768) at parameter a = 28·δ^9 for the modified gamma data (G&#39;, α, β, λ). <em>(Provides the estimate hT used in the second branch of the master case split.)</em></li>
+<li><code>w403962.w180618.w564298</code> — 0 ≤ Real.log |(discr F : ℝ)|. <em>(Nonnegativity of the log-discriminant term, absorbed via le_add_of_nonneg_right / transfer.)</em></li>
+<li><code>w439130.w180618.w209440</code> — The Prop stating the master height bound for all coordinates of all zeros. <em>(Type of w284285; the interface between the pointwise theorem and the engine.)</em></li>
+<li><code>w403962.w180618.w098372</code> — Structure w098372 X e a : Prop with field le : a ≤ X^e, equipped with const/mul/pow/mono/v639272 operations. <em>(Bookkeeping device for power-type bounds inside w238596.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Defitional unfolding via rfl (glue layer: definitions and statement types identified by rfl).</li>
+<li>Instantiation of a universally quantified master bound at a concrete point P = ![x, y], with d := finrank ℚ K forced by a rfl argument.</li>
+<li>max_le to combine two coordinate bounds into the max bound.</li>
+<li>Dichotomy/case split on the decomposition hypothesis w167635 P hP j (direct bound vs. existence of witnesses s, t).</li>
+<li>Monotonicity of powers: pow_le_pow_left₀, pow_le_pow_right₀, pow_mul, to raise the size bound hsize to the target exponents.</li>
+<li>gcongr and Nat.le_self_pow for the natural-number size estimate 15·(28δ^9)·N·d ≤ (15δd)^10.</li>
+<li>omega for linear exponent arithmetic (he, hf); exact_mod_cast and push_cast for ℕ↝ℝ casts.</li>
+<li>generalize to replace huge recurring constants (2·10^9·d, 4·10^16·d, (δd+2)^200, 15δd, ...) by opaque variables, keeping the proof readable.</li>
+<li>positivity / linarith / nlinarith for side conditions; Real.log_nonneg with Int.one_le_abs (discr_ne_zero F) for the discriminant term.</li>
+<li>Term-mode composition of opaque component theorems (w415927 := w549000 w148654 ...).</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The entire glue layer (w363960.w685450, w363960.w118672, w363960.w765667) is boilerplate: five rfls, one rfl, and a one-term wrapper. None carries mathematical content.</li>
+<li>w921537 is a two-line proof: one instantiation plus max_le; it could be inlined into the final theorem.</li>
+<li>The master proof w284285 is a long chain of ~20 <code>have</code>s whose only purpose is to manage the huge explicit constants; the <code>generalize</code> calls are a readability device, not mathematical steps.</li>
+<li>w415927 is a single term applying nine opaque component theorems; its proof gives no structural insight into the decomposition.</li>
+<li>The <code>transfer</code> lemma used in the second branch of the case split is opaque and unnamed in the given source; its exact statement is unknown.</li>
+<li>w238596&#39;s proof manipulates the w098372 power-bound structure with chained const/mul/pow/mono operations — verbose bookkeeping around a few arithmetic inputs.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w363960.w685450</code> — Five definitional equalities, each proved by rfl; can be deleted since the final theorem only needs the type-level rfl of w363960.w118672 (or even direct elaboration).</li>
+<li><code>w363960.w118672</code> — A single rfl type equality; the final theorem w363960.w765667 could instead be stated and proved directly as <code>theorem : Statement := @w921537</code> without the intermediate identification.</li>
+<li><code>w363960.w765667</code> — A pure wrapper around @w921537; harmless but redundant if the statement is unfolded directly.</li>
+<li><code>w403962.w180618.w921537</code> — Two lines (instantiate + max_le); could be folded into the final theorem, though keeping it documents the master-bound interface.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The bodies of w632277 (reduction_to_univariate), v406768 (diophantine_approximation_bound), and the component theorems w549000, w148654, w495891, w571678, w654141, w389273, w542308, w146727, v796865, w762389 are opaque; the internal mathematics of the decomposition and the Diophantine estimate is not visible.</li>
+<li>The exact statement of the dichotomy w167635 and of the <code>transfer</code> lemma used in the second branch are not given; their roles are inferred from usage in w284285.</li>
+<li>The hypotheses w168020 (presumably 2 ≤ N), w534596 (totalDegree ≤ δ), w552000 (nonnegativity of ht at 0), and w578840-level components are only known by name.</li>
+<li>Name-prefix discrepancies from the first-pass outline (e.g. w415927 and w564298 listed under both w403962.w180618 and w439130.w577750) are unresolved; the claims match but full names need verification.</li>
+<li>The meaning of <code>type_of%</code> in w363960.w118672 is taken on faith from the source.</li>
+<li>How ht (w351061.ht) is defined relative to logHeight₁/finrank is not shown; the rfl in the glue layer asserts their definitional equality without displaying the body.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

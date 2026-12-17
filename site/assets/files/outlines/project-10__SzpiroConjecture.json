@@ -1,0 +1,226 @@
+{
+ "spine": "project-10__SzpiroConjecture",
+ "project": "project-10",
+ "statement": "SzpiroConjecture",
+ "status": "ok",
+ "glossary_refs": 52,
+ "result": {
+  "statement_plain": "The public theorem `SzpiroConjecture.Statement` is the conjunction of three assertions: (1) `OverField` — the sharp Szpiro inequality over number fields with the explicit constant `szpiroFieldSharpConst sharpConstant`; (2) `ConstantComputable` — that same constant function is computable; (3) `OverRationals` — for every natural number `n` and every globally minimal Weierstrass curve `W` over ℤ with nonzero discriminant, if `B = sizeRoot (1/(n+6)) (integerConstant (n+5)) (conductor (W.baseChange ℚ))`, then `max (max |c₄|³ |c₆|²) (1728|Δ|) ≤ B^12`. Here `sizeRoot ε K N = 6·(K·(36N)^(1+ε))^(1/(2(1-5ε)))` (the height-bound expression `height_bound_expression_w707298`), `integerConstant n = tower 3 (12n+90)` with `tower` the iterated power tower `iterated_power_tower_w719260`, and `conductor` is the global conductor `global_conductor`, the product over primes of `p^conductorExponent`, where `conductorExponent` is the local conductor exponent `local_conductor_exponent_w171622` = sInf of the conductor candidate set `conductor_candidate_set` (the Ogg–Šafarevič values). The supplied proof spine establishes only the third conjunct, `OverRationals` (theorem `szpiro_conjecture_holds_over_rationals_w765667`).",
+  "definitions": [
+   {
+    "lean": "SzpiroConjecture.AbcStatement.tower",
+    "proposed_name": "tower",
+    "meaning": "Iterated exponential tower: tower 0 x = x, tower (h+1) x = 2^(tower h x); identified with `iterated_power_tower_w719260` by `szpiro_abc_tower_equals_reference`."
+   },
+   {
+    "lean": "SzpiroConjecture.Arithmetic.ExplicitConstantsForm.integerConstant",
+    "proposed_name": "integerConstant",
+    "meaning": "Explicit constant integerConstant n = tower 3 (12n+90); identified with `helper_fn_n` (w439130.w363232.w704592) by `szpiro_integer_constant_eq_reference`."
+   },
+   {
+    "lean": "SzpiroConjecture.Arithmetic.ExplicitConstantsForm.sharpConstant",
+    "proposed_name": "sharpConstant",
+    "meaning": "Explicit constant sharpConstant d n = tower (100(d+1)) (d+n), used to build the field constant."
+   },
+   {
+    "lean": "SzpiroConjecture.Corollaries.IsGloballyMinimal",
+    "proposed_name": "IsGloballyMinimal",
+    "meaning": "A curve over ℤ whose discriminant has minimal absolute value among all ℤ-models; identified with `minimal_discriminant` (w387988.w588313) by `szpiro_is_globally_minimal_eq_reference`."
+   },
+   {
+    "lean": "SzpiroConjecture.Corollaries.sizeRoot",
+    "proposed_name": "sizeRoot",
+    "meaning": "The bounding quantity B = 6·(K·(36N)^(1+ε))^(1/(2(1-5ε))); identified with `height_bound_expression_w707298` by `szpiro_size_root_eq_reference`."
+   },
+   {
+    "lean": "SzpiroConjecture.Corollaries.ConductorCount.oggValues",
+    "proposed_name": "oggValues",
+    "meaning": "Set of Ogg–Šafarevič values f of a curve over ℚ_p realized by integral models; identified with `conductor_candidate_set` (w387988.w007212.w125112) by `szpiro_ogg_values_eq_reference`."
+   },
+   {
+    "lean": "SzpiroConjecture.Corollaries.ConductorCount.conductorExponent",
+    "proposed_name": "conductorExponent",
+    "meaning": "Local conductor exponent = sInf (conductor_candidate_set E); identified with `local_conductor_exponent_w171622` by `szpiro_conductor_exponent_eq_reference`."
+   },
+   {
+    "lean": "SzpiroConjecture.Corollaries.ConductorCount.conductor",
+    "proposed_name": "conductor",
+    "meaning": "Global conductor ∏ p^(conductorExponent of E over ℚ_p); identified with `global_conductor` (w387988.w007212.v579723) by `szpiro_conductor_eq_reference`."
+   },
+   {
+    "lean": "w351061.w856042",
+    "proposed_name": "radical_w856042",
+    "meaning": "The radical of m is the product of all distinct prime factors of m."
+   },
+   {
+    "lean": "w351061.w481361",
+    "proposed_name": "abc_inequality",
+    "meaning": "For positive coprime naturals a, b with a + b = c, (c : ℝ) ≤ K * (radical (a*b*c))^(1+ε) — the ABC inequality with constant K and exponent 1+ε."
+   },
+   {
+    "lean": "w351061.w773498",
+    "proposed_name": "forall_n_w481361_condition",
+    "meaning": "For all n : ℕ, abc_inequality (1/(n+1)) (tower 3 (12n+90)) — the explicit tower constant is admissible for ε = 1/(n+1)."
+   },
+   {
+    "lean": "w351061.w704086",
+    "proposed_name": "coprime_log_inequality_w704086",
+    "meaning": "For positive coprime naturals a, b with a+b=c≥4, if the iterated base-2 log of c exceeds 78, then log c minus log of a function of a*b*c is bounded by 12·log c divided by (iterated log minus 78)."
+   },
+   {
+    "lean": "w387988.w445573",
+    "proposed_name": "curve_radical_bound",
+    "meaning": "curve_radical_bound W = discriminant_radical_bound_w537826 W.c₄ W.Δ; it divides the conductor."
+   },
+   {
+    "lean": "w387988.w537826",
+    "proposed_name": "discriminant_radical_bound_w537826",
+    "meaning": "Defines a natural number as the product over prime factors of |k| of p² if p|x, else p — a radical-type bound used in discriminant estimates."
+   },
+   {
+    "lean": "w387988.w146202",
+    "proposed_name": "conductor_divisibility_w146202",
+    "meaning": "For a minimal integral Weierstrass curve, the conductor is at least 1 and divisible by the product of primes dividing the curve's discriminant (i.e. curve_radical_bound W divides the conductor)."
+   },
+   {
+    "lean": "w387988.w093067",
+    "proposed_name": "conductor_bounds",
+    "meaning": "Each local conductor exponent is between 1 and the p-adic valuation of the discriminant, and the global conductor (conductor_product) is bounded by the number of divisors of |Δ|."
+   },
+   {
+    "lean": "w387988.w906181",
+    "proposed_name": "height_bound_conjecture_w906181",
+    "meaning": "Conjectural bound on the Faltings height, logarithmic height, and conductor in terms of conductor N and parameters ε, K: for 0 < ε < 1/5, K ≥ 1 satisfying abc_inequality ε K, every globally minimal W over ℤ with Δ ≠ 0 and N = conductor satisfies the coefficient bound ≤ height_bound_expression_w707298 ε K N ^ 12, plus a log bound and a divisor-count bound."
+   },
+   {
+    "lean": "SzpiroConjecture.OverRationals",
+    "proposed_name": "OverRationals",
+    "meaning": "The rational Szpiro bound: coefficients of a globally minimal integral curve are ≤ B^12 for the explicit B."
+   },
+   {
+    "lean": "SzpiroConjecture.OverField",
+    "proposed_name": "OverField",
+    "meaning": "Sharp Szpiro inequality over number fields with constant szpiroFieldSharpConst sharpConstant."
+   },
+   {
+    "lean": "SzpiroConjecture.ConstantComputable",
+    "proposed_name": "ConstantComputable",
+    "meaning": "Computability of the constant function szpiroFieldSharpConst sharpConstant."
+   },
+   {
+    "lean": "SzpiroConjecture.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The public conjunction OverField ∧ ConstantComputable ∧ OverRationals."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w266767.w280367",
+    "claim": "szpiro_abc_tower_equals_reference: SzpiroConjecture.AbcStatement.tower = iterated_power_tower_w719260 (definitionally).",
+    "role": "Anchor identifying the tower function with its internal twin."
+   },
+   {
+    "lean": "w266767.w382389",
+    "claim": "szpiro_integer_constant_eq_reference: integerConstant = helper_fn_n, by unfolding and rewriting with szpiro_abc_tower_equals_reference.",
+    "role": "Identifies the explicit constant used in B."
+   },
+   {
+    "lean": "w266767.w168392",
+    "claim": "szpiro_size_root_eq_reference: sizeRoot = height_bound_expression_w707298 (definitionally).",
+    "role": "Identifies the bounding function."
+   },
+   {
+    "lean": "w266767.w049004",
+    "claim": "szpiro_is_globally_minimal_eq_reference: IsGloballyMinimal = minimal_discriminant (definitionally).",
+    "role": "Identifies the minimality hypothesis."
+   },
+   {
+    "lean": "w266767.w333539",
+    "claim": "szpiro_ogg_values_eq_reference: oggValues = conductor_candidate_set, via the explicit bijection between kodaira_type and the conductor_candidate_set constructors.",
+    "role": "Identifies the Ogg-value set."
+   },
+   {
+    "lean": "w266767.w268921",
+    "claim": "szpiro_conductor_exponent_eq_reference: conductorExponent = local_conductor_exponent_w171622, by rewriting with szpiro_ogg_values_eq_reference.",
+    "role": "Identifies the local conductor exponent."
+   },
+   {
+    "lean": "w266767.w716796",
+    "claim": "szpiro_conductor_eq_reference: conductor = global_conductor, by rewriting with szpiro_conductor_exponent_eq_reference.",
+    "role": "Identifies the global conductor."
+   },
+   {
+    "lean": "w266767.w118672",
+    "claim": "szpiro_over_rationals_def: OverRationals unfolds (via the four anchors above) to the internal proposition `fun n W hΔ hW B hB => (weierstrass_curve_height_bound_w066376 n W hΔ hW B hB).1`.",
+    "role": "Bridge from the public statement to the internal theorem."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w066376",
+    "claim": "weierstrass_curve_height_bound_w066376: for all n, W, hΔ, hW, B with B = height_bound_expression_w707298 (1/(n+6)) (helper_fn_n (n+5)) (global_conductor (W.baseChange ℚ)), the coefficient bound holds (plus two extra conclusions). Proved by applying height_bound_conjecture_w322033 and bound_1_over_n_plus_1.",
+    "role": "The actual mathematical content: the Szpiro bound."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w322033",
+    "claim": "height_bound_conjecture_w322033: height_bound_conjecture_w906181, obtained as height_bound_from_conductor_divisibility conductor_divisibility_w137817 global_conductor_bounded_by_discriminant_valuation.",
+    "role": "Main engine supplying the inequality machinery."
+   },
+   {
+    "lean": "w387988.w190578",
+    "claim": "height_bound_from_conductor_divisibility: from conductor_divisibility_w146202 and conductor_bounds derives height_bound_conjecture_w906181, via conjecture_a_holds.",
+    "role": "Combines the two arithmetic inputs into the Szpiro engine."
+   },
+   {
+    "lean": "w387988.w689739",
+    "claim": "conjecture_a_holds: the engine height_bound_conjecture_w906181 (as conjecture_a_implies_height_bound): given hT : conductor_divisibility_w146202, hD : conductor_bounds, ε ∈ (0,1/5), K ≥ 1 with abc_inequality ε K, and W globally minimal with N = conductor, proves the coefficient bound via implies_w716492_from_w481361 + monotonicity w707298_monotone_in_a + rewriting w707298_twelve_power_formula, the log bound via szpiro_explicit_bound_thm + w707298_log_formula, and the divisor bound via hD + divisor_count_polynomial_bound_w564066.",
+    "role": "The actual proof of the Szpiro engine."
+   },
+   {
+    "lean": "w387988.w137817",
+    "claim": "conductor_divisibility_w137817: conductor_divisibility_w146202, proved as (conductor_theorem_m93117_export reduction_count_bounds_w774172).1.",
+    "role": "Supplies conductor ≥ 1 and the divisibility curve_radical_bound W ∣ conductor."
+   },
+   {
+    "lean": "w387988.w174176",
+    "claim": "global_conductor_bounded_by_discriminant_valuation: conductor_bounds, proved as main_p_adic_theorem_result tate_algorithm_minimality valuation_bound_for_non_special_kappa_w975168 conductor_exponent_invariance_under_variable_change conductor_exponent_bounded_by_kappa conductor_exponent_bounded_by_special_index.",
+    "role": "Supplies the local conductor-exponent bounds and the divisor-count bound."
+   },
+   {
+    "lean": "w439130.w363232.w169102",
+    "claim": "bound_1_over_n_plus_1: for all n, abc_inequality (1/(n+1)) (helper_fn_n n), proved by forall_n_abc_inequality_holds.",
+    "role": "Supplies the admissibility of the explicit constant for the exponent ε = 1/(n+6)."
+   },
+   {
+    "lean": "w439130.w398142",
+    "claim": "forall_n_abc_inequality_holds: forall_n_w481361_condition, proved as abc_inequality_and_log_bound_conjunction.1.",
+    "role": "Proves that the explicit tower constant is admissible for every ε = 1/(n+1)."
+   },
+   {
+    "lean": "w439130.w873140.v942309",
+    "claim": "abc_inequality_and_log_bound_conjunction: forall_n_w481361_condition ∧ coprime_log_inequality_w704086, proved by a long application of inductive_two_properties_conclusion.",
+    "role": "The deep number-theoretic proof of constant admissibility (and a companion property)."
+   },
+   {
+    "lean": "w266767.w765667",
+    "claim": "szpiro_conjecture_holds_over_rationals_w765667: OverRationals, by rewriting with the anchors and applying the first component of weierstrass_curve_height_bound_w066376.",
+    "role": "The top-level proved theorem in the supplied spine."
+   }
+  ],
+  "proof_outline": "The public goal `SzpiroConjecture.Statement` is the conjunction `OverField ∧ ConstantComputable ∧ OverRationals`. The supplied spine proves only the third conjunct; the first two are not covered by any declaration shown (see remaining gaps).\n\n**Step 1 — anchor the building blocks.** A chain of `rfl`/unfold lemmas identifies each public definition with its internal twin: `szpiro_abc_tower_equals_reference` (tower = `iterated_power_tower_w719260`), `szpiro_integer_constant_eq_reference` (integerConstant = `helper_fn_n`, obtained by unfolding and rewriting with the tower anchor), `szpiro_size_root_eq_reference` (sizeRoot = `height_bound_expression_w707298`), `szpiro_is_globally_minimal_eq_reference` (IsGloballyMinimal = `minimal_discriminant`), and, on the conductor side, `szpiro_ogg_values_eq_reference` (oggValues = `conductor_candidate_set`, via the constructor-by-constructor correspondence between `kodaira_type` and the candidate-set constructors), `szpiro_conductor_exponent_eq_reference` (conductorExponent = `local_conductor_exponent_w171622`), and `szpiro_conductor_eq_reference` (conductor = `global_conductor`).\n\n**Step 2 — restate the goal internally.** `szpiro_over_rationals_def` unfolds `SzpiroConjecture.OverRationals` and rewrites with the four anchors `szpiro_conductor_eq_reference`, `szpiro_integer_constant_eq_reference`, `szpiro_size_root_eq_reference`, `szpiro_is_globally_minimal_eq_reference`, showing that `OverRationals` is (definitionally) the statement `∀ n W hΔ hW B hB, (weierstrass_curve_height_bound_w066376 n W hΔ hW B hB).1`.\n\n**Step 3 — the core inequality.** `weierstrass_curve_height_bound_w066376` proves, for any globally minimal integral curve `W` with `W.Δ ≠ 0` and `B = height_bound_expression_w707298 (1/(n+6)) (helper_fn_n (n+5)) (global_conductor (W.baseChange ℚ))`, the bound `max (max |c₄|³ |c₆|²) (1728|Δ|) ≤ B^12` (together with two further conclusions not needed here). Its proof substitutes `hB` and applies two ingredients:\n\n* The engine `height_bound_conjecture_w322033 : height_bound_conjecture_w906181`. By definition `height_bound_conjecture_w906181` says: for every `0 < ε < 1/5` and `K ≥ 1` satisfying the admissibility condition `abc_inequality ε K` (namely, for all positive coprime naturals `a, b` with `a + b = c`, `(c : ℝ) ≤ K * (radical_w856042 (a*b*c))^(1+ε)`, where `radical_w856042` is the product of distinct prime factors), every globally minimal `W` over ℤ with `Δ ≠ 0` and `N = conductor (W.baseChange ℚ)` satisfies the coefficient bound `≤ height_bound_expression_w707298 ε K N ^ 12`, plus a log bound and a divisor-count bound. This engine is assembled by `height_bound_from_conductor_divisibility` from two arithmetic inputs: `conductor_divisibility_w137817 : conductor_divisibility_w146202` (conductor ≥ 1 and `curve_radical_bound W ∣ conductor`, where `curve_radical_bound W = discriminant_radical_bound_w537826 W.c₄ W.Δ` — the product over prime factors of |c₄| of p² if p|Δ, else p) and `global_conductor_bounded_by_discriminant_valuation : conductor_bounds` (local conductor exponents bounded by `max 1 (padicValInt p Δ)`, and `conductor_product W ≤ (|Δ|.natAbs.divisors).card`), combined via `conjecture_a_holds`. Inside `conjecture_a_holds`, the divisibility gives `curve_radical_bound W ≤ N` and `1 ≤ curve_radical_bound W`; monotonicity `w707298_monotone_in_a` upgrades the bound at `curve_radical_bound W` (from `implies_w716492_from_w481361`, rewritten by `w707298_twelve_power_formula`) to the bound at `N` via `pow_le_pow_left₀`; the log bound comes from `szpiro_explicit_bound_thm` rewritten by `w707298_log_formula`; and the divisor bound chains `conductor_product W ≤ divisors.card ≤ (2k)^(2^k)·|Δ|^(1/k) ≤ (2k)^(2^k)·B^(12/k)` using `divisor_count_polynomial_bound_w564066`.\n* The constant-admissibility fact `bound_1_over_n_plus_1 (n+5)`, which asserts `abc_inequality (1/(n+6)) (helper_fn_n (n+5))`. It is an instance of `forall_n_abc_inequality_holds : forall_n_w481361_condition` (i.e. `∀ n, abc_inequality (1/(n+1)) (tower 3 (12n+90))`), itself obtained as `abc_inequality_and_log_bound_conjunction.1`, where `abc_inequality_and_log_bound_conjunction` proves the conjunction `forall_n_w481361_condition ∧ coprime_log_inequality_w704086` by a long application of `inductive_two_properties_conclusion`.\n\nThe side conditions of the engine are discharged by `one_div_lt_one_div_of_lt` (showing ε = 1/(n+6) < 1, hence ε < 1/5) and `Nat.one_le_two_pow` (showing K = tower 3 (12(n+5)+90) ≥ 1).\n\n**Step 4 — assemble.** `szpiro_conjecture_holds_over_rationals_w765667 : SzpiroConjecture.OverRationals` is exactly `szpiro_over_rationals_def.mpr` applied to the first components of `weierstrass_curve_height_bound_w066376`.\n\n**Step 5 — the remaining conjuncts.** `OverField` and `ConstantComputable` are not proved anywhere in the supplied material; the public `Statement` would additionally require proofs of those two components, which are absent from the given spine.",
+  "need": [],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "The supplied spine proves only `OverRationals` (szpiro_conjecture_holds_over_rationals_w765667); no declarations for `OverField` or `ConstantComputable` are given, so the full conjunction `Statement` is not covered by the material shown.",
+   "The deep proof of constant admissibility `abc_inequality_and_log_bound_conjunction` (via `inductive_two_properties_conclusion`) and the companion property `coprime_log_inequality_w704086` are not unpacked; the inductive hypotheses of `inductive_two_properties_conclusion` remain opaque.",
+   "Whether `Statement` is assembled elsewhere (e.g. in a Statements/*Proved* file not shown) is unknown.",
+   "The exact internal statement of `implies_w716492_from_w481361`'s target `w716492` is still opaque (only its role as the intermediate analytic property is known)."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 10025,
+  "total_tokens": 16929,
+  "completion_tokens": 6904,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1586
+  }
+ }
+}

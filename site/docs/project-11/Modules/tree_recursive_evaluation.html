@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/tree_recursive_evaluation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/tree_recursive_evaluation.lean (project-11; old path P/M81666.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M81666.lean" data-proposed="Modules/tree_recursive_evaluation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/tree_recursive_evaluation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/tree_recursive_evaluation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M81666.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/tree_recursive_evaluation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M81666.lean</code> · old module <code>P.M81666</code> · proposed module <code>Modules.tree_recursive_evaluation</code></p>
+  <div class="module-badges">
+    <span class="pill">8 declarations</span>
+    <span class="pill">132 lines</span>
+    <span class="pill">5,942 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/substitute_variable_def.html">Modules/substitute_variable_def.lean</a> <span class="small muted">old: P/M71712.lean</span></li><li><a href="../../../docs/project-11/Modules/auxiliary_structure_for_number_field_approximation.html">Modules/auxiliary_structure_for_number_field_approximation.lean</a> <span class="small muted">old: P/M18837.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/main_result_char_p_field_substitution_coefficient_estimates.html">Modules/main_result_char_p_field_substitution_coefficient_estimates.lean</a> <span class="small muted">old: P/M88124.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u235020"><span class="mini-kind">def</span> tree_recursive_evaluation</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u235021"><span class="mini-kind">theorem</span> depth_zero_is_root</a></li><li><a href="#u235022"><span class="mini-kind">theorem</span> eval_at_root_is_base</a></li><li><a href="#u235023"><span class="mini-kind">theorem</span> eval_succ_unfold</a></li><li><a href="#u235024"><span class="mini-kind">theorem</span> eval_is_linear_map</a></li><li><a href="#u235025"><span class="mini-kind">theorem</span> eval_stable_past_depth</a></li><li><a href="#u235026"><span class="mini-kind">theorem</span> witt_vector_exchange_recursive_coeff</a></li><li><a href="#u235027"><span class="mini-kind">theorem</span> witt_vector_eval_jacobi_factorization</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u235020" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u235020">tree_recursive_evaluation</a><code class="decl-old">w403962.w506519.w770573</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">def tree_recursive_evaluation {R : Type} [CommRing R] [Algebra K R] {s H g m : ℕ}
+    {Φ : filtered_ring K R s H} {B : Type} [DecidableEq B] (𝒯 : jacobi_tree p K Φ g B)
+    (η : B → Fin m → mv_polynomial_indexed R s m) (N : ℕ) (Q₀ : mv_polynomial_indexed R s m) :
+    ℕ → B → mv_polynomial_indexed R s m
+  | 0, _ =&gt; Q₀
+  | n + 1, β =&gt; if h : β = 𝒯.root then Q₀ else
+      v225764 (𝒯.pos β) (η β) (𝒯.exchange β h).implicit_function_jacobian_none N
+        (tree_recursive_evaluation 𝒯 η N Q₀ n (𝒯.parent β))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w770573 {R : Type} [CommRing R] [Algebra K R] {s H g m : ℕ}
+    {Φ : w440855 K R s H} {B : Type} [DecidableEq B] (𝒯 : w591980 p K Φ g B)
+    (η : B → Fin m → w049458 R s m) (N : ℕ) (Q₀ : w049458 R s m) :
+    ℕ → B → w049458 R s m
+  | 0, _ =&gt; Q₀
+  | n + 1, β =&gt; if h : β = 𝒯.root then Q₀ else
+      v225764 (𝒯.pos β) (η β) (𝒯.exchange β h).w608686 N
+        (w770573 𝒯 η N Q₀ n (𝒯.parent β))</pre></details><div class="docstring"><p class="stmt">Defines a recursive function on a tree structure, evaluating at_matrix_step_filtration_foundations each node by combining local data with the parent&#x27;s value, returning a base_lift_frame_transfer value at_matrix_step_filtration_foundations the root.</p><p class="mean">Recursively evaluates a tree-indexed family of linear maps or vectors.</p></div><div class="decl-meta small muted">lines 13–21 · sig 447 B · tags: tree, recursion, linear-algebra</div></section><section class="decl" id="u235021" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235021">depth_zero_is_root</a><span class="pill private">private</span><code class="decl-old">w403962.w506519.w987744</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem depth_zero_is_root {β : B} (h : 𝒯.depth β = 0) : β = 𝒯.root</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w987744 {β : B} (h : 𝒯.depth β = 0) : β = 𝒯.root</pre></details><div class="docstring"><p class="stmt">Any node of depth 0 in the tree 𝒯 is the root.</p><p class="mean">Characterizes the root as the unique depth-0 node.</p></div><div class="decl-meta small muted">lines 28–32 · proof 62 B · sig 74 B · tags: tree, root, depth</div></section><section class="decl" id="u235022" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235022">eval_at_root_is_base</a><code class="decl-old">w403962.w506519.w847278</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_at_root_is_base (Q₀ : mv_polynomial_indexed R s m) (n : ℕ) :
+    tree_recursive_evaluation p K 𝒯 η N Q₀ n 𝒯.root = Q₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w847278 (Q₀ : w049458 R s m) (n : ℕ) :
+    w770573 p K 𝒯 η N Q₀ n 𝒯.root = Q₀</pre></details><div class="docstring"><p class="stmt">The recursive evaluation at_matrix_step_filtration_foundations the root node equals the base_lift_frame_transfer value Q₀ for any n.</p><p class="mean">The base_lift_frame_transfer case of the tree recursion returns Q₀ at_matrix_step_filtration_foundations the root.</p></div><div class="decl-meta small muted">lines 35–38 · proof 36 B · sig 101 B · tags: tree, base-case, root</div></section><section class="decl" id="u235023" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235023">eval_succ_unfold</a><span class="pill private">private</span><code class="decl-old">w403962.w506519.w434509</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_succ_unfold (Q₀ : mv_polynomial_indexed R s m) (n : ℕ) {β : B}
+    (h : β ≠ 𝒯.root) :
+    tree_recursive_evaluation p K 𝒯 η N Q₀ (n + 1) β =
+      v225764 (𝒯.pos β) (η β) (𝒯.exchange β h).implicit_function_jacobian_none N
+        (tree_recursive_evaluation p K 𝒯 η N Q₀ n (𝒯.parent β))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w434509 (Q₀ : w049458 R s m) (n : ℕ) {β : B}
+    (h : β ≠ 𝒯.root) :
+    w770573 p K 𝒯 η N Q₀ (n + 1) β =
+      v225764 (𝒯.pos β) (η β) (𝒯.exchange β h).w608686 N
+        (w770573 p K 𝒯 η N Q₀ n (𝒯.parent β))</pre></details><div class="docstring"><p class="stmt">For a non-root node β, the evaluation at_matrix_step_filtration_foundations step n+1 unfolds to a local operation applied to the parent&#x27;s evaluation at_matrix_step_filtration_foundations step n.</p><p class="mean">Unfolds the recursive step for non-root nodes via parent.</p></div><div class="decl-meta small muted">lines 41–47 · proof 27 B · sig 262 B · tags: tree, recursion, unfold</div></section><section class="decl" id="u235024" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235024">eval_is_linear_map</a><code class="decl-old">w403962.w506519.w516885</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_is_linear_map (n : ℕ) (β : B) :
+    ∃ L : mv_polynomial_indexed R s m →ₗ[R] mv_polynomial_indexed R s m, ∀ Q₀,
+      tree_recursive_evaluation p K 𝒯 η N Q₀ n β = L Q₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w516885 (n : ℕ) (β : B) :
+    ∃ L : w049458 R s m →ₗ[R] w049458 R s m, ∀ Q₀,
+      w770573 p K 𝒯 η N Q₀ n β = L Q₀</pre></details><div class="docstring"><p class="stmt">For each n and node β, the evaluation map Q₀ ↦ eval(n,β,Q₀) is a linear map over R.</p><p class="mean">Shows the tree evaluation is linear in the base_lift_frame_transfer value Q₀.</p></div><div class="decl-meta small muted">lines 50–64 · proof 516 B · sig 145 B · tags: linearity, tree, linear-map</div></section><section class="decl" id="u235025" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235025">eval_stable_past_depth</a><span class="pill private">private</span><code class="decl-old">w403962.w506519.w259458</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=67">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_stable_past_depth (Q₀ : mv_polynomial_indexed R s m) {n n&#x27; : ℕ} {β : B}
+    (hn : 𝒯.depth β ≤ n) (hn&#x27; : 𝒯.depth β ≤ n&#x27;) :
+    tree_recursive_evaluation p K 𝒯 η N Q₀ n β = tree_recursive_evaluation p K 𝒯 η N Q₀ n&#x27; β</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w259458 (Q₀ : w049458 R s m) {n n&#x27; : ℕ} {β : B}
+    (hn : 𝒯.depth β ≤ n) (hn&#x27; : 𝒯.depth β ≤ n&#x27;) :
+    w770573 p K 𝒯 η N Q₀ n β = w770573 p K 𝒯 η N Q₀ n&#x27; β</pre></details><div class="docstring"><p class="stmt">If both n and n&#x27; are at_matrix_step_filtration_foundations least the depth of β, then the evaluation at_matrix_step_filtration_foundations n and n&#x27; of β agree.</p><p class="mean">Evaluation stabilizes once the step count exceeds the node&#x27;s depth.</p></div><div class="decl-meta small muted">lines 67–82 · proof 462 B · sig 202 B · tags: tree, stabilization, depth</div></section><section class="decl" id="u235026" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235026">witt_vector_exchange_recursive_coeff</a><code class="decl-old">w403962.w506519.w204340</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=85">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem witt_vector_exchange_recursive_coeff (Q₀ : mv_polynomial_indexed R s m) {β : B} (h : β ≠ 𝒯.root) :
+    tree_recursive_evaluation p K 𝒯 η N Q₀ (𝒯.depth β) β =
+      v225764 (𝒯.pos β) (η β) (𝒯.exchange β h).implicit_function_jacobian_none N
+      (tree_recursive_evaluation p K 𝒯 η N Q₀ (𝒯.depth (𝒯.parent β)) (𝒯.parent β))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w204340 (Q₀ : w049458 R s m) {β : B} (h : β ≠ 𝒯.root) :
+    w770573 p K 𝒯 η N Q₀ (𝒯.depth β) β =
+      v225764 (𝒯.pos β) (η β) (𝒯.exchange β h).w608686 N
+      (w770573 p K 𝒯 η N Q₀ (𝒯.depth (𝒯.parent β)) (𝒯.parent β))</pre></details><div class="docstring"><p class="stmt">The Witt vector coefficient at_matrix_step_filtration_foundations node β equals a function of its position, η, parent exchange data, and the parent&#x27;s Witt vector coefficient.</p><p class="mean">Recursive formula for Witt vector coefficients on a tree structure.</p></div><div class="decl-meta small muted">lines 85–93 · proof 258 B · sig 274 B · tags: Witt vectors, tree, recursive, coefficients</div></section><section class="decl" id="u235027" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u235027">witt_vector_eval_jacobi_factorization</a><code class="decl-old">w403962.w506519.w823582</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M81666.lean&amp;line=95">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem witt_vector_eval_jacobi_factorization
+    (hη : ∀ β (h : β ≠ 𝒯.root) (A : Type) [CommRing A] [Algebra K A] (f : R →ₐ[K] A)
+      (Y : WittVector p A) (x : Fin s → WittVector p A),
+      Y.coeff 0 = f (𝒯.ξ (𝒯.parent β) (𝒯.pos β)) →
+      (∀ i, (x i).coeff 0 = f (𝒯.ξ β i)) →
+      (∀ j ≤ m, (eval_witt_vector_poly p K
+          (fun o : Option (Fin s) =&gt; o.elim Y x) (𝒯.exchange β h).P).coeff j = 0) →
+      ∀ j : Fin m, Y.coeff ((j : ℕ) + 1) =
+        eval₂ f.toRingHom (fun v =&gt; (x v.1).coeff ((v.2 : ℕ) + 1)) (η β j))
+    (Q₀ : mv_polynomial_indexed R s m) (A : Type) [CommRing A] [Algebra K A]
+    (z : 𝒯.w281707 p K m A) (β : B) :
+    eval₂ z.f.toRingHom (fun v =&gt; (z.x 𝒯.root v.1).coeff ((v.2 : ℕ) + 1)) Q₀ =
+      z.f (𝒯.jac β) ^ N * eval₂ z.f.toRingHom (fun v =&gt; (z.x β v.1).coeff ((v.2 : ℕ) + 1))
+        (tree_recursive_evaluation p K 𝒯 η N Q₀ (𝒯.depth β) β)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w823582
+    (hη : ∀ β (h : β ≠ 𝒯.root) (A : Type) [CommRing A] [Algebra K A] (f : R →ₐ[K] A)
+      (Y : WittVector p A) (x : Fin s → WittVector p A),
+      Y.coeff 0 = f (𝒯.ξ (𝒯.parent β) (𝒯.pos β)) →
+      (∀ i, (x i).coeff 0 = f (𝒯.ξ β i)) →
+      (∀ j ≤ m, (w761600 p K
+          (fun o : Option (Fin s) =&gt; o.elim Y x) (𝒯.exchange β h).P).coeff j = 0) →
+      ∀ j : Fin m, Y.coeff ((j : ℕ) + 1) =
+        eval₂ f.toRingHom (fun v =&gt; (x v.1).coeff ((v.2 : ℕ) + 1)) (η β j))
+    (Q₀ : w049458 R s m) (A : Type) [CommRing A] [Algebra K A]
+    (z : 𝒯.w281707 p K m A) (β : B) :
+    eval₂ z.f.toRingHom (fun v =&gt; (z.x 𝒯.root v.1).coeff ((v.2 : ℕ) + 1)) Q₀ =
+      z.f (𝒯.jac β) ^ N * eval₂ z.f.toRingHom (fun v =&gt; (z.x β v.1).coeff ((v.2 : ℕ) + 1))
+        (w770573 p K 𝒯 η N Q₀ (𝒯.depth β) β)</pre></details><div class="docstring"><p class="stmt">Evaluating Q₀ via a ring homomorphism equals the Jacobian raised to N times the evaluation of the recursive Witt vector expression.</p><p class="mean">Factorization of Witt vector evaluation using the Jacobian power.</p></div><div class="decl-meta small muted">lines 95–139 · proof 1649 B · sig 894 B · tags: Witt vectors, Jacobian, evaluation, ring homomorphism</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u235020" data-anchor="u235020">tree_recursive_evaluation</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u235021" data-anchor="u235021">depth_zero_is_root</a><a href="#u235022" data-anchor="u235022">eval_at_root_is_base</a><a href="#u235023" data-anchor="u235023">eval_succ_unfold</a><a href="#u235024" data-anchor="u235024">eval_is_linear_map</a><a href="#u235025" data-anchor="u235025">eval_stable_past_depth</a><a href="#u235026" data-anchor="u235026">witt_vector_exchange_recursive_coeff</a><a href="#u235027" data-anchor="u235027">witt_vector_eval_jacobi_factorization</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

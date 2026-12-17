@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/eval_step_continuity_result.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/eval_step_continuity_result.lean (project-06; old path P/M08118.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M08118.lean" data-proposed="Modules/eval_step_continuity_result.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/eval_step_continuity_result.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/eval_step_continuity_result.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M08118.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/eval_step_continuity_result.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08118.lean</code> · old module <code>P.M08118</code> · proposed module <code>Modules.eval_step_continuity_result</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">63 lines</span>
+    <span class="pill">3,658 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M08118.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/identity_matrix_from_single.html">Modules/identity_matrix_from_single.lean</a> <span class="small muted">old: P/M64578.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/evaluation_well_definedness_base.html">Modules/evaluation_well_definedness_base.lean</a> <span class="small muted">old: P/M40226.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u10084"><span class="mini-kind">theorem</span> eval_monotone_of_pointwise_le</a></li><li><a href="#u10085"><span class="mini-kind">theorem</span> sup_val_difference_bound</a></li><li><a href="#u10086"><span class="mini-kind">theorem</span> inf_val_difference_bound</a></li><li><a href="#u10087"><span class="mini-kind">theorem</span> tendsto_val_of_monotone_op</a></li><li><a href="#u10088"><span class="mini-kind">theorem</span> tendsto_val_step_right_continuous</a></li><li><a href="#u10089"><span class="mini-kind">theorem</span> eval_step_continuity_result</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u10084" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10084">eval_monotone_of_pointwise_le</a><span class="pill private">private</span><code class="decl-old">w439130.w906888.w731238.w078826</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M08118.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_monotone_of_pointwise_le {α : Type} {L : Type*} [Lattice L] {g h : α → L} (hgh : ∀ a, g a ≤ h a)
+    (x : w689164 α) : x.eval g ≤ x.eval h</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w078826 {α : Type} {L : Type*} [Lattice L] {g h : α → L} (hgh : ∀ a, g a ≤ h a)
+    (x : w689164 α) : x.eval g ≤ x.eval h</pre></details><div class="docstring"><p class="stmt">If g(a) ≤ h_step_submodule_rank_defects(a) for all a, then x.eval g ≤ x.eval h_step_submodule_rank_defects for any finset expression x.</p><p class="mean">Shows that evaluating a finset expression preserves pointwise ordering.</p></div><div class="decl-meta small muted">lines 9–15 · proof 140 B · sig 149 B · tags: lattice, monotonicity, eval</div></section><section class="decl" id="u10085" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10085">sup_val_difference_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w906888.w731238.w385133</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M08118.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem sup_val_difference_bound {L : Type*} [Lattice L] [valued_lattice L] {a b a&#x27; b&#x27; : L} (h : b ≤ a) (h&#x27; : b&#x27; ≤ a&#x27;) :
+    val (a ⊔ a&#x27;) - val (b ⊔ b&#x27;) ≤ (val a - val b) + (val a&#x27; - val b&#x27;)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w385133 {L : Type*} [Lattice L] [w919496 L] {a b a&#x27; b&#x27; : L} (h : b ≤ a) (h&#x27; : b&#x27; ≤ a&#x27;) :
+    val (a ⊔ a&#x27;) - val (b ⊔ b&#x27;) ≤ (val a - val b) + (val a&#x27; - val b&#x27;)</pre></details><div class="docstring"><p class="stmt">For a lattice with valuation, if b≤a and b&#x27;≤a&#x27;, then val(a⊔a&#x27;)-val(b⊔b&#x27;) ≤ (val a-val b)+(val a&#x27;-val b&#x27;).</p><p class="mean">Bounds the valuation difference of suprema by the sum of individual differences.</p></div><div class="decl-meta small muted">lines 17–21 · proof 107 B · sig 185 B · tags: lattice, valuation, sup, inequality</div></section><section class="decl" id="u10086" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10086">inf_val_difference_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w906888.w731238.w181751</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M08118.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem inf_val_difference_bound {L : Type*} [Lattice L] [valued_lattice L] {a b a&#x27; b&#x27; : L} (h : b ≤ a) (h&#x27; : b&#x27; ≤ a&#x27;) :
+    val (a ⊓ a&#x27;) - val (b ⊓ b&#x27;) ≤ (val a - val b) + (val a&#x27; - val b&#x27;)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w181751 {L : Type*} [Lattice L] [w919496 L] {a b a&#x27; b&#x27; : L} (h : b ≤ a) (h&#x27; : b&#x27; ≤ a&#x27;) :
+    val (a ⊓ a&#x27;) - val (b ⊓ b&#x27;) ≤ (val a - val b) + (val a&#x27; - val b&#x27;)</pre></details><div class="docstring"><p class="stmt">For a lattice with valuation, if b≤a and b&#x27;≤a&#x27;, then val(a⊓a&#x27;)-val(b⊓b&#x27;) ≤ (val a-val b)+(val a&#x27;-val b&#x27;).</p><p class="mean">Bounds the valuation difference of infima by the sum of individual differences.</p></div><div class="decl-meta small muted">lines 23–27 · proof 107 B · sig 185 B · tags: lattice, valuation, inf, inequality</div></section><section class="decl" id="u10087" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10087">tendsto_val_of_monotone_op</a><span class="pill private">private</span><code class="decl-old">w439130.w906888.w731238.w234148</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M08118.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem tendsto_val_of_monotone_op {L : Type*} [Lattice L] [valued_lattice L] (op : L → L → L)
+    (mono : ∀ {a b a&#x27; b&#x27; : L}, b ≤ a → b&#x27; ≤ a&#x27; → op b b&#x27; ≤ op a a&#x27;)
+    (bound : ∀ {a b a&#x27; b&#x27; : L}, b ≤ a → b&#x27; ≤ a&#x27; → val (op a a&#x27;) - val (op b b&#x27;) ≤ (val a - val b) + (val a&#x27; - val b&#x27;))
+    {u v : ℝ → L} {u₀ v₀ : L} (w407711 : ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), u₀ ≤ u ε) (hv₀ : ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), v₀ ≤ v ε)
+    (hu : Tendsto (fun ε =&gt; val (u ε)) (𝓝[&gt;] 0) (𝓝 (val u₀)))
+    (boolean_component_weight : Tendsto (fun ε =&gt; val (v ε)) (𝓝[&gt;] 0) (𝓝 (val v₀))) :
+    Tendsto (fun ε =&gt; val (op (u ε) (v ε))) (𝓝[&gt;] 0) (𝓝 (val (op u₀ v₀)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w234148 {L : Type*} [Lattice L] [w919496 L] (op : L → L → L)
+    (mono : ∀ {a b a&#x27; b&#x27; : L}, b ≤ a → b&#x27; ≤ a&#x27; → op b b&#x27; ≤ op a a&#x27;)
+    (bound : ∀ {a b a&#x27; b&#x27; : L}, b ≤ a → b&#x27; ≤ a&#x27; → val (op a a&#x27;) - val (op b b&#x27;) ≤ (val a - val b) + (val a&#x27; - val b&#x27;))
+    {u v : ℝ → L} {u₀ v₀ : L} (w407711 : ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), u₀ ≤ u ε) (hv₀ : ∀ᶠ ε in 𝓝[&gt;] (0 : ℝ), v₀ ≤ v ε)
+    (hu : Tendsto (fun ε =&gt; val (u ε)) (𝓝[&gt;] 0) (𝓝 (val u₀)))
+    (w573381 : Tendsto (fun ε =&gt; val (v ε)) (𝓝[&gt;] 0) (𝓝 (val v₀))) :
+    Tendsto (fun ε =&gt; val (op (u ε) (v ε))) (𝓝[&gt;] 0) (𝓝 (val (op u₀ v₀)))</pre></details><div class="docstring"><p class="stmt">Under monotonicity and valuation-difference bounds_semiabelian, a binary operation on lattice-valued functions is continuous in valuation.</p><p class="mean">Proves continuity of val(op(uε,vε)) from monotonicity and bound hypotheses.</p></div><div class="decl-meta small muted">lines 29–42 · proof 428 B · sig 682 B · tags: lattice, continuity, tendsto, valuation</div></section><section class="decl" id="u10088" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10088">tendsto_val_step_right_continuous</a><span class="pill private">private</span><code class="decl-old">w439130.w906888.w731238.w534992</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M08118.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem tendsto_val_step_right_continuous {L : Type*} [valued_complete_lattice L] (y : w560912 L) (c : ℝ) :
+    Tendsto (fun ε =&gt; val (y.step (c - ε))) (𝓝[&gt;] 0) (𝓝 (val (y.step c)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w534992 {L : Type*} [w694147 L] (y : w560912 L) (c : ℝ) :
+    Tendsto (fun ε =&gt; val (y.step (c - ε))) (𝓝[&gt;] 0) (𝓝 (val (y.step c)))</pre></details><div class="docstring"><p class="stmt">For a step function y and real c, val(y.step(c-ε)) tends to val(y.step(c)) as ε→0⁺.</p><p class="mean">Shows right-continuity of the valuation of a step function.</p></div><div class="decl-meta small muted">lines 44–56 · proof 791 B · sig 158 B · tags: lattice, step-function, continuity, valuation</div></section><section class="decl" id="u10089" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10089">eval_step_continuity_result</a><code class="decl-old">w439130.w906888.w731238.w966967</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M08118.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_step_continuity_result : eval_step_continuity</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w966967 : w229659</pre></details><div class="docstring"><p class="stmt">The evaluation of step functions with shifted arguments is continuous from the right at_matrix_step_filtration_foundations zero.</p><p class="mean">Top-level theorem establishing right-continuity of a step-function evaluation map.</p></div><div class="decl-meta small muted">lines 58–68 · proof 548 B · sig 26 B · tags: analysis, continuity, step-functions</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u10084" data-anchor="u10084">eval_monotone_of_pointwise_le</a><a href="#u10085" data-anchor="u10085">sup_val_difference_bound</a><a href="#u10086" data-anchor="u10086">inf_val_difference_bound</a><a href="#u10087" data-anchor="u10087">tendsto_val_of_monotone_op</a><a href="#u10088" data-anchor="u10088">tendsto_val_step_right_continuous</a><a href="#u10089" data-anchor="u10089">eval_step_continuity_result</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

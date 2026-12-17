@@ -1,0 +1,496 @@
+{
+ "spine": "project-03__HeightConjecture",
+ "project": "project-03",
+ "statement": "HeightConjecture",
+ "status": "ok",
+ "glossary_refs": 123,
+ "result": {
+  "statement_plain": "The public theorem `HeightConjecture.Statement` (proved by `height_conjecture_proved`, w390513.w765667) is a conjunction of five assertions about abelian varieties over number fields, all with the explicit constant C(g,n,d) = ack 28 (g + n + d + 5): (1) `StableHeightWith C` — for every number field K, abelian variety A over K, finite set S of height-one primes outside which A has good reduction, and every regular top form model m of A, the stable height `stableHeight m` (= `minimal_height_w512736 m`, the sInf of the height spectrum set `height_spectrum_set m`) is the greatest lower bound of `bounds m` and satisfies `stableHeight m ≤ H` for the explicit bound H = ((dim/2 + 1/(n+1)) * (Σ_{w∈S} log|w| + log|disc K|)/[K:ℚ]) + C(dim,n,[K:ℚ]); (2) `StableNeronHeightWith C` — the same bound holds for the multipliers of any Neron (or proper) smooth model after passing to a compositum, via the dual bound scheme `dual_bound_via_extension`; (3) `DegreeIsStable` — the degree condition `DegreeBelow m (multipliers ...) H` is equivalent to `stableHeight m ≤ H` and is invariant under compositum of number fields (`height_bound_equivalence`); (4) `SlopeSharp` — for every number field K and every 0 < a < g/2 there exist a g-dimensional abelian variety A, a finite set S of primes outside which A has good reduction, and a regular top form m with A.dim = g such that a·(Σ_{w∈S} log|w| + log|disc K|)/[K:ℚ] + C < stableHeight m (`height_lower_bound_existence_w219145`); (5) `AllVarietiesOccurInFamilies` — every such A admits a regular top form m which is unique up to a scalar Kˣ among regular forms (`rank_one_lattice_existence`).",
+  "definitions": [
+   {
+    "lean": "w390513.w765667",
+    "proposed_name": "height_conjecture_proved",
+    "meaning": "Main theorem establishing the Height Conjecture statement."
+   },
+   {
+    "lean": "w031474.iff",
+    "proposed_name": "height_conjecture_statement_iff_conjunction",
+    "meaning": "Decomposes the height conjecture into five independent sub-conditions."
+   },
+   {
+    "lean": "w031474.height",
+    "proposed_name": "stable_height_iff_glb_height_condition",
+    "meaning": "Characterizes StableHeightWith via the GLB height condition on C."
+   },
+   {
+    "lean": "w031474.w134558",
+    "proposed_name": "stable_neron_height_dual_iff_bound_via_extension",
+    "meaning": "Characterizes the dual stable Néron height via field extension and norm map bounds."
+   },
+   {
+    "lean": "w031474.degree",
+    "proposed_name": "degree_is_stable_iff_height_bound_equivalence",
+    "meaning": "Characterizes DegreeIsStable via a height bound equivalence for Néron models."
+   },
+   {
+    "lean": "w031474.slope",
+    "proposed_name": "slope_sharp_iff_height_lower_bound",
+    "meaning": "Links slope sharpness conjecture to height lower bound existence."
+   },
+   {
+    "lean": "w031474.w647942",
+    "proposed_name": "dual_all_varieties_iff_rank_one_lattice",
+    "meaning": "Equivalence between family coverage and rank-one lattice existence in dual heights."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w545183",
+    "proposed_name": "glb_height_condition",
+    "meaning": "Internal twin of `StableHeightWith C`: IsGLB (bounds m) (stableHeight m) ∧ stableHeight m ≤ H."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w865001",
+    "proposed_name": "dual_bound_via_extension",
+    "meaning": "Internal twin of `StableNeronHeightWith C`: dual height bound scheme via field extensions and norm maps."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w170821",
+    "proposed_name": "height_bound_equivalence",
+    "meaning": "Internal twin of `DegreeIsStable`: heights of a Néron model bounded below by the minimal height of a motive."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w219145",
+    "proposed_name": "height_lower_bound_existence_w219145",
+    "meaning": "Internal twin of `SlopeSharp`: existence of algebras with controlled minimal height bounds."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w074788",
+    "proposed_name": "rank_one_lattice_existence",
+    "meaning": "Internal twin of `AllVarietiesOccurInFamilies`: rank-one lattice element generating all others via K-scalars."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w306920",
+    "proposed_name": "dual_bound_via_lattice",
+    "meaning": "Internal twin of the main uniform bound `w306920 C`: dual height bound scheme via a lattice-based construction."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w892818",
+    "proposed_name": "dual_conjecture_statement",
+    "meaning": "For every number field K and abelian variety A with module m, there exists h with adjusted_height = finrank·h bounding all heights."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w483221",
+    "proposed_name": "height_spectrum_set",
+    "meaning": "Internal twin of `bounds m`: the set of real H such that the degree condition holds eventually in families."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w512736",
+    "proposed_name": "minimal_height_w512736",
+    "meaning": "Internal twin of `stableHeight m = sInf (bounds m)`."
+   },
+   {
+    "lean": "w439130.w611278.w219925.w309385",
+    "proposed_name": "adjusted_height",
+    "meaning": "EReal-valued corrected height: negative of total height plus half the sum of logs of embedding weights."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w249072",
+    "proposed_name": "height_bound_condition_w249072",
+    "meaning": "Internal twin of `DegreeBelow`: existence of a nonzero fractional ideal whose log-norm plus embedding sum is bounded by H."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w002538",
+    "proposed_name": "height_bound_property_w002538",
+    "meaning": "For all extensions L'/K', the module m satisfies the height bound at level H."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w170831",
+    "proposed_name": "integral_form_conductor_set",
+    "meaning": "Set of c in L such that c•ω is generated by R over O via Kähler differentials."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w611878.w036980",
+    "proposed_name": "model_integrality_set",
+    "meaning": "Set of c in L such that c•ω is generated by the ring of functions at every point of the model."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w611878.w119823",
+    "proposed_name": "unique_extension_property_w119823",
+    "meaning": "Unique extension property defining a Neron model."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w478529",
+    "proposed_name": "is_good_neron",
+    "meaning": "Internal twin of `HasSemiabelianReduction`: a group law with semiabelian components after every base change."
+   },
+   {
+    "lean": "w439130.w611278.w561494.w481522",
+    "proposed_name": "locally_quasi_finite_condition",
+    "meaning": "Technical condition on a norm 𝒩: surjective hom and locally quasi-finite endomorphisms for approximation."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w594461",
+    "proposed_name": "model_conductor_agreement",
+    "meaning": "Model integrality set equals the integral form conductor set across all models."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w817392",
+    "proposed_name": "height_to_conductor_bound",
+    "meaning": "If m has height bound H and all algebraic elements are in the base field, the conductor is bounded by finrank·H."
+   },
+   {
+    "lean": "w439130.w611278.w681870.v133500",
+    "proposed_name": "base_change_transfer",
+    "meaning": "Internal twin of `Eventually`: a property holding in a cofinal family of number-field extensions."
+   },
+   {
+    "lean": "w439130.w611278.w765773",
+    "proposed_name": "commuting_square_compatible",
+    "meaning": "Internal twin of `IsCompositum`: compatibility of ring maps plus preservation of linear independence and generation."
+   },
+   {
+    "lean": "w439130.w611278.w219925",
+    "proposed_name": "transcendence_basis_data_w219925",
+    "meaning": "Internal twin of `TopFormModel`: finitely generated subalgebra with transcendence basis, coordinate system, nonzero coefficient."
+   },
+   {
+    "lean": "w439130.w611278.w219925.w876779",
+    "proposed_name": "canonical_kahler_generator",
+    "meaning": "Internal twin of `formIn`: canonical generator of the g-th exterior power of Kähler differentials."
+   },
+   {
+    "lean": "w439130.w611278.w219925.w484065",
+    "proposed_name": "embedding_weight_integral",
+    "meaning": "Internal twin of `archSqNorm`: ENNReal-valued integral of squared archimedean coefficient norms."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w611878",
+    "proposed_name": "smooth_model_structure",
+    "meaning": "Internal twin of `SmoothModel`: smooth, separated, quasi-compact scheme over R with pullback square to A."
+   },
+   {
+    "lean": "w439130.w611278.w864268",
+    "proposed_name": "geometrically_integral_proper_over_spec",
+    "meaning": "Internal twin of `AbelianVariety`: proper, geometrically integral group object over Spec of a field."
+   },
+   {
+    "lean": "w439130.w611278.w864268.w428201",
+    "proposed_name": "galois_triviality_on_torsion",
+    "meaning": "Internal twin of `HasGoodReductionAt`: Galois acts trivially on torsion away from w."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w988404",
+    "proposed_name": "dual_height_bound_scheme",
+    "meaning": "Internal twin of `ForAllVarieties`: uniform quantifier pattern over K, A, S, m, H."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w131742",
+    "proposed_name": "dual_height_bound_statement_w131742",
+    "meaning": "Height bound for abelian varieties via dual constructions over height-one spectra."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w282408",
+    "proposed_name": "module_height_product_formula",
+    "meaning": "Product formula for heights of module bases and scaling behavior."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w341153",
+    "proposed_name": "dual_module_generator_uniqueness",
+    "meaning": "All generators of the module are scalar multiples of a fixed generator m."
+   },
+   {
+    "lean": "w439130.w611278.Dual.v469580",
+    "proposed_name": "dual_eighth_power_comparison",
+    "meaning": "Eighth-power comparison result in the dual setting."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w721538",
+    "proposed_name": "elliptic_curve_relation",
+    "meaning": "The curve equation y² + xy = x³ + 4tx² + tx."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w787435",
+    "proposed_name": "curve_discriminant_integral",
+    "meaning": "The integral ∫⁻ z, 1/|z(4z+1)(z+4t)| over ℂ."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w535453",
+    "proposed_name": "discriminant_integral_growth_bound_w535453",
+    "meaning": "The curve discriminant integral is bounded by C·t^(ε-1) for any ε > 0."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w089943",
+    "proposed_name": "discriminant_integral_growth_bound_w089943",
+    "meaning": "Theorem instance of the discriminant integral growth bound."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w768071",
+    "proposed_name": "derivative_valuation_divisibility",
+    "meaning": "For points on the curve over a valuation subring, the derivative D_K_F(x) has controlled valuation up to units."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w269442",
+    "proposed_name": "derivative_valuation_divisibility_main",
+    "meaning": "Main theorem on derivative valuation bounds for points on curves."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w567476",
+    "proposed_name": "height_lower_bound_number_field_w567476",
+    "meaning": "Lower bound on adjusted_height in terms of degree and log of a volume bound V."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w002568",
+    "proposed_name": "height_lower_bound_main_result_w002568",
+    "meaning": "Top-level theorem asserting the height lower bound proposition."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w748663",
+    "proposed_name": "prime_ideal_log_norm_sum_bound",
+    "meaning": "Bounds the sum of log absolute norms of primes dividing a nonzero integer."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w105467",
+    "proposed_name": "prime_ideal_log_norm_sum_bound_main",
+    "meaning": "Main theorem confirming the bounded log-norm sum bound."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w722944",
+    "proposed_name": "height_bound_with_coefficient_control",
+    "meaning": "For algebraically independent elements satisfying the curve relation, a matrix with controlled coefficients and bounded height exists."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w590212",
+    "proposed_name": "height_bound_with_coefficient_control_instance",
+    "meaning": "Theorem instance of the height bound with controlled matrix coefficients."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w709416",
+    "proposed_name": "number_field_elliptic_curve_existence",
+    "meaning": "For any number field K and positive t,g, an elliptic curve of dimension g with prescribed height and local conditions exists."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w934978",
+    "proposed_name": "number_field_elliptic_curve_existence_main",
+    "meaning": "Main theorem on number field elliptic curve existence with height conditions."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w220530",
+    "proposed_name": "elliptic_curve_representability",
+    "meaning": "Representability of elliptic curves via a scheme with explicit coordinate conditions."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w315792",
+    "proposed_name": "main_theorem_90535_a",
+    "meaning": "Main theorem establishing elliptic curve representability."
+   },
+   {
+    "lean": "w439130.w611278.w732448.v595967",
+    "proposed_name": "fiber_product_existence_v595967",
+    "meaning": "Existence of fiber products with dimension additivity; products of abelian varieties."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w507382",
+    "proposed_name": "generating_tuple_condition",
+    "meaning": "Points (x,y) on the elliptic curve generate the full field extension over K."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w425809",
+    "proposed_name": "integral_scheme_function_field_surjective_w425809",
+    "meaning": "Maps from fields to function fields of integral schemes are surjective."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w136547",
+    "proposed_name": "integral_scheme_function_field_surjective_w136547",
+    "meaning": "Theorem instance of surjectivity for maps to function fields."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w904649",
+    "proposed_name": "isomorphism_lift_adjoin_decomposition",
+    "meaning": "Decomposes an isomorphism lift into generating algebra homomorphisms from components."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w461404",
+    "proposed_name": "implies_isomorphism_lift_decomposition",
+    "meaning": "States the implication from surjectivity to the lift decomposition."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w190663",
+    "proposed_name": "valuation_torsion_point_uniqueness",
+    "meaning": "p-adic uniqueness property for torsion points on elliptic curves."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w705159",
+    "proposed_name": "valuation_torsion_uniqueness_main_result",
+    "meaning": "Main theorem concluding the valuation torsion point uniqueness result."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w340833",
+    "proposed_name": "number_field_lattice_equiv",
+    "meaning": "Equivalence of conditions in a number-theoretic lattice setting."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w154831",
+    "proposed_name": "result_for_quadratic_form",
+    "meaning": "Proves DegreeIsStable from the degree-transfer property."
+   },
+   {
+    "lean": "w439130.w611278.w732448.v162989",
+    "proposed_name": "good_neron_implies_property",
+    "meaning": "Good Néron models imply a specific structural property."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w093678",
+    "proposed_name": "good_neron_model_property",
+    "meaning": "A good Néron model satisfies the required property for number fields."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w616754",
+    "proposed_name": "dual_conjecture_height_bound_implication",
+    "meaning": "Master theorem linking dual conditions to height lower bounds via elliptic curve existence."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w028003",
+    "proposed_name": "dual_conjecture_implication_chain",
+    "meaning": "Encodes the long implication chain in the dual conjecture framework."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w547175",
+    "proposed_name": "dual_prop_j_holds",
+    "meaning": "Dual property linking three predicates under given hypotheses."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w009153",
+    "proposed_name": "dual_prop_j_w009153",
+    "meaning": "Prop asserting two conclusions from one hypothesis on C."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w698180",
+    "proposed_name": "main_dual_theorem_instance",
+    "meaning": "Instantiates the dual-side main result from four standing hypotheses."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w880216",
+    "proposed_name": "dual_prop_i_w880216",
+    "meaning": "Universal statement over R and C with two predicates under four hypotheses."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w654503.w946352",
+    "proposed_name": "sum_over_embeddings_averaging",
+    "meaning": "Relates sums over embeddings of L and K via degree normalization."
+   },
+   {
+    "lean": "w439130.w611278.w681870.w967980.w389325",
+    "proposed_name": "transcendence_basis_degree_of_omega",
+    "meaning": "Relates transcendence degree to the dimension of differentials."
+   },
+   {
+    "lean": "w439130.w276051.w215278.w723506",
+    "proposed_name": "dim_wise_ideal_bound_instance",
+    "meaning": "Concrete instance of the dimension-wise ideal height bound."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w710469.w131663",
+    "proposed_name": "existence_of_integral_generator",
+    "meaning": "Existence of an integral generator for a module lattice."
+   },
+   {
+    "lean": "w357961.w142571.v538031",
+    "proposed_name": "threshold_time",
+    "meaning": "Computes the last time a tuple's value exceeds a threshold h."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w390513.w765667",
+    "claim": "HeightConjecture.Statement (height_conjecture_proved)",
+    "role": "Top-level glue theorem: applies the definitional equivalence `height_conjecture_statement_iff_conjunction` and supplies the five component proofs."
+   },
+   {
+    "lean": "w031474.iff",
+    "claim": "Statement ↔ (glb_height_condition C ∧ dual_bound_via_extension C ∧ height_bound_equivalence ∧ height_lower_bound_existence_w219145 ∧ rank_one_lattice_existence)",
+    "role": "Unfolds each public definition into its internal twin via `stable_height_iff_glb_height_condition`, `stable_neron_height_dual_iff_bound_via_extension`, `degree_is_stable_iff_height_bound_equivalence`, `slope_sharp_iff_height_lower_bound`, `dual_all_varieties_iff_rank_one_lattice`."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w235024",
+    "claim": "glb_height_condition C (StableHeightWith) — ramsey_upper_bound_ackermann",
+    "role": "Component 1: from the main bound `ackermann_bound_theorem_instance : dual_bound_via_lattice C` and `dual_conjecture_statement_holds : dual_conjecture_statement` builds IsGLB (height_spectrum_set m) (minimal_height_w512736 m) and the upper bound via `isGLB_csInf`."
+   },
+   {
+    "lean": "w439130.w276051.w395789.w570642",
+    "claim": "dual_bound_via_extension C (StableNeronHeightWith) — ackermann_bound_via_extension_instance",
+    "role": "Component 2: first projection of `(dual_prop_j_holds polarization_data_result height_to_conductor_bound_instance _ ackermann_bound_theorem_instance)`, where `dual_prop_j_holds : dual_prop_j_w009153` converts the smooth-multiplier bound into the Neron-model bound."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w780226",
+    "claim": "height_bound_equivalence (DegreeIsStable) — height_bound_equivalence_holds",
+    "role": "Component 3: `result_for_quadratic_form good_neron_model_property`, transferring the degree condition across a compositum via `number_field_lattice_equiv`."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w244196",
+    "claim": "height_lower_bound_existence_w219145 (SlopeSharp) — height_lower_bound_existence_holds",
+    "role": "Component 4: master theorem `dual_conjecture_height_bound_implication : dual_conjecture_implication_chain` fed by the main bound, the family theorem, integral estimates, and the construction of g-dimensional abelian varieties."
+   },
+   {
+    "lean": "w439130.w276051.w395789.w627143",
+    "claim": "rank_one_lattice_existence (AllVarietiesOccurInFamilies) — rank_one_lattice_existence_instance",
+    "role": "Component 5: `main_dual_theorem_instance : dual_prop_i_w880216` applied to the auxiliary Dual properties and the complexity bound `ackermann_dual_height_bound : dual_height_bound_statement_w131742 threshold_time (fun t => ack 23 (t+5))`."
+   },
+   {
+    "lean": "w439130.w276051.w395789.w637567",
+    "claim": "dual_bound_via_lattice C: for all K, A, S, regular m, and the explicit H, `height_bound_condition_w249072 m (smoothMultipliers L' (𝓞 L') (canonical_kahler_generator)) H` holds Eventually (base_change_transfer) in families — ackermann_bound_theorem_instance",
+    "role": "The central uniform height bound with constant ack 28 (g+n+d+5); used in components 1, 2 and 4."
+   },
+   {
+    "lean": "w439130.w276051.w395789.w021630",
+    "claim": "dual_conjecture_statement: for every regular m there is h with adjusted_height = [K:ℚ]·h and h ≤ H for every H satisfying the eventual degree condition — dual_conjecture_statement_holds",
+    "role": "Auxiliary property giving the stable height as a rational multiple of finrank and a lower bound; used in components 1 and 4."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w547175",
+    "claim": "dual_prop_j_w009153: model_conductor_agreement → height_to_conductor_bound → ∀ C, dual_bound_via_lattice C → (dual_bound_via_extension C ∧ dual_bound_linear_in_height C) — dual_prop_j_holds",
+    "role": "Implication package converting the smooth-multiplier bound into the Neron-model bound; its first projection yields component 2."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w154831",
+    "claim": "good_neron_implies_property → height_bound_equivalence — result_for_quadratic_form",
+    "role": "Proves DegreeIsStable from the degree-transfer property; uses `number_field_lattice_equiv`, `rank_one_lattice_existence_instance`, `sum_over_embeddings_averaging`, `morphism_evaluation_at_points`."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w093678",
+    "claim": "good_neron_implies_property: every good Néron model (`is_good_neron`) satisfies `locally_quasi_finite_condition` — good_neron_model_property",
+    "role": "Supplies the hypothesis of `result_for_quadratic_form`; previously described as the first projection of `f_is_additive`-adjacent data, now directly the theorem `good_neron_model_property`."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w616754",
+    "claim": "dual_conjecture_implication_chain: dual_bound_via_lattice C → rank_one_lattice_existence → dual_conjecture_statement → discriminant_integral_growth_bound_w535453 → height_bound_with_coefficient_control → derivative_valuation_divisibility → height_lower_bound_number_field_w567476 → prime_ideal_log_norm_sum_bound → number_field_elliptic_curve_existence → height_lower_bound_existence_w219145 — dual_conjecture_height_bound_implication",
+    "role": "Master theorem constructing the abelian variety, the regular form, and the sharp slope estimate from nine input properties."
+   },
+   {
+    "lean": "w439130.w611278.w732448.w934978",
+    "claim": "number_field_elliptic_curve_existence from elliptic_curve_representability, fiber_product_existence_v595967, valuation_torsion_point_uniqueness, integral_scheme_function_field_surjective_w425809, isomorphism_lift_adjoin_decomposition — number_field_elliptic_curve_existence_main",
+    "role": "Builds abelian varieties of every dimension g by induction using products and the curve data."
+   },
+   {
+    "lean": "w439130.w611278.Dual.w698180",
+    "claim": "dual_prop_i_w880216: module_height_product_formula → dual_module_generator_uniqueness → dual_eighth_power_comparison → all_coeffs_val_lt_one → ∀ R C, dual_height_bound_statement_w131742 R C → rank_one_lattice_existence — main_dual_theorem_instance",
+    "role": "Master theorem for component 5; splits on A.dim = 0 vs positive and uses `morphism_evaluation_at_points`/`dim_wise_ideal_bound_instance`."
+   }
+  ],
+  "proof_outline": "The public goal `HeightConjecture.Statement` is a five-fold conjunction. The proof is the single term `height_conjecture_proved` (w390513.w765667), which rewrites the goal along `height_conjecture_statement_iff_conjunction` (w031474.iff) and then supplies a five-tuple.\n\n1. **Definitional unfolding.** `height_conjecture_statement_iff_conjunction` states `Statement ↔ (glb_height_condition C ∧ dual_bound_via_extension C ∧ height_bound_equivalence ∧ height_lower_bound_existence_w219145 ∧ rank_one_lattice_existence)` with `C = fun g n d => ack 28 (g+n+d+5)`. It is built by `and_congr` from five unfolding lemmas, now all with confirmed names: `stable_height_iff_glb_height_condition` (w031474.height), `stable_neron_height_dual_iff_bound_via_extension` (w031474.w134558, proved by transporting along the abbreviations `geometric_spec_to_abelian_variety`, `opaque_top_form_model_to_top_form_model`, `opaque_smooth_model_to_smooth_model`), `degree_is_stable_iff_height_bound_equivalence` (w031474.degree), `slope_sharp_iff_height_lower_bound` (w031474.slope), and `dual_all_varieties_iff_rank_one_lattice` (w031474.w647942).\n\n2. **Component 1, StableHeightWith.** `ramsey_upper_bound_ackermann` (w439130.w611278.w732448.w235024) proves `glb_height_condition C`. For each regular model m it invokes the main bound `ackermann_bound_theorem_instance : dual_bound_via_lattice C` — which says that for the explicit H the degree condition `height_bound_condition_w249072 m (smoothMultipliers L' (𝓞 L') (canonical_kahler_generator)) H` holds Eventually (`base_change_transfer`) in families — to get an element of `height_spectrum_set m`, and `dual_conjecture_statement_holds : dual_conjecture_statement` — which produces h with `adjusted_height = [K:ℚ]·h` and `h ≤ H` for every H satisfying the eventual degree condition — to show every H in the spectrum set dominates `minimal_height_w512736 m`; `isGLB_csInf` then yields `IsGLB (height_spectrum_set m) (minimal_height_w512736 m)` and the inequality.\n\n3. **Component 2, StableNeronHeightWith.** `ackermann_bound_via_extension_instance` (w439130.w276051.w395789.w570642) is the first projection of `(dual_prop_j_holds polarization_data_result height_to_conductor_bound_instance _ ackermann_bound_theorem_instance)`. `dual_prop_j_holds : dual_prop_j_w009153` has type `model_conductor_agreement → height_to_conductor_bound → ∀ C, dual_bound_via_lattice C → (dual_bound_via_extension C ∧ dual_bound_linear_in_height C)`; it converts the smooth-multiplier bound into the Neron-model bound using `transcendence_basis_degree_of_omega` (dimension of the Kähler module over a compositum) and the regularity inputs `polarization_data_result : model_conductor_agreement` and `height_to_conductor_bound_instance : height_to_conductor_bound`.\n\n4. **Component 3, DegreeIsStable.** `height_bound_equivalence_holds := result_for_quadratic_form good_neron_model_property`. `good_neron_model_property : good_neron_implies_property` says every good Néron model (`is_good_neron`) satisfies `locally_quasi_finite_condition`. `result_for_quadratic_form` transfers the top form and its archimedean norm along the compositum (via `module_height_product_formula`), uses `sum_over_embeddings_averaging` to compare the sums over embeddings of K and L, and reduces the Neron-model degree condition to the abstract `height_bound_property_w002538` via `number_field_lattice_equiv`; it concludes that `height_bound_condition_w249072` is equivalent to `minimal_height_w512736 m ≤ H` by exhibiting a constant d with `minimal_height_w512736 m = d`.\n\n5. **Component 4, SlopeSharp.** `height_lower_bound_existence_holds := dual_conjecture_height_bound_implication _ ackermann_bound_theorem_instance rank_one_lattice_existence_instance dual_conjecture_statement_holds discriminant_integral_growth_bound_w089943 height_bound_with_coefficient_control_instance derivative_valuation_divisibility_main height_lower_bound_main_result_w002568 prime_ideal_log_norm_sum_bound_main (number_field_elliptic_curve_existence_main main_theorem_90535_a weighted_product_expression_w993968 (valuation_torsion_uniqueness_main_result division_polynomial_formula_on_weierstrass_curve_w932888) integral_scheme_function_field_surjective_w136547 (implies_isomorphism_lift_decomposition integral_scheme_function_field_surjective_w136547))`. The master theorem `dual_conjecture_height_bound_implication : dual_conjecture_implication_chain` has type `dual_bound_via_lattice C → rank_one_lattice_existence → dual_conjecture_statement → discriminant_integral_growth_bound_w535453 → height_bound_with_coefficient_control → derivative_valuation_divisibility → height_lower_bound_number_field_w567476 → prime_ideal_log_norm_sum_bound → number_field_elliptic_curve_existence → height_lower_bound_existence_w219145`. Its inputs are: the main bound; the family theorem `rank_one_lattice_existence_instance`; the stable-height decomposition `dual_conjecture_statement_holds`; the complex integral estimate `discriminant_integral_growth_bound_w089943` (∀ ε>0 ∃ C>0 ∀ t>0, curve_discriminant_integral t ≤ C·t^(ε-1)); the model-construction `height_bound_with_coefficient_control_instance`; the valuation lemma `derivative_valuation_divisibility_main` (for the curve relation `elliptic_curve_relation`, (2y+x)⁻¹·D x is a unit multiple of D of an O-element); the EReal bound `height_lower_bound_main_result_w002568` ([K:ℚ]·(-log V/2) ≤ adjusted_height); the prime-norm estimate `prime_ideal_log_norm_sum_bound_main` (Σ_{w∈S} log|w| ≤ [K:ℚ]·log n); and the dimension-g abelian variety construction `number_field_elliptic_curve_existence` (∀ t,g>0 ∃ A with A.dim = g, points x,y satisfying `generating_tuple_condition`, and good reduction outside primes dividing t(16t-1)), built inductively by `number_field_elliptic_curve_existence_main` from `main_theorem_90535_a : elliptic_curve_representability`, `fiber_product_existence_v595967`, the torsion/valuation property `valuation_torsion_uniqueness_main_result` (via `division_polynomial_formula_on_weierstrass_curve_w932888`), the generic-point property `integral_scheme_function_field_surjective_w136547`, and `implies_isomorphism_lift_decomposition`. It then produces A, S, m with `A.dim = g` and the sharp inequality.\n\n6. **Component 5, AllVarietiesOccurInFamilies.** `rank_one_lattice_existence_instance := main_dual_theorem_instance module_height_product_formula dual_module_generator_uniqueness dual_eighth_power_comparison all_coeffs_val_lt_one _ _ ackermann_dual_height_bound`. `main_dual_theorem_instance : dual_prop_i_w880216` has type `module_height_product_formula → dual_module_generator_uniqueness → dual_eighth_power_comparison → all_coeffs_val_lt_one → ∀ R C, dual_height_bound_statement_w131742 R C → rank_one_lattice_existence`; it splits on whether `A.dim = 0` (handled by `existence_of_integral_generator`) or positive, where it uses `morphism_evaluation_at_points` and `dim_wise_ideal_bound_instance` to produce the family and the regular form; the complexity bookkeeping is `ackermann_dual_height_bound : dual_height_bound_statement_w131742 threshold_time (fun t => ack 23 (t+5))`.\n\nAll five components are then assembled by `height_conjecture_statement_iff_conjunction.2` in `height_conjecture_proved`, giving `HeightConjecture.Statement`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The bodies of several component theorems remain opaque (e.g. `dual_prop_b_main` w035395, `dual_conjecture_height_bound_implication` w616754, `main_dual_theorem_instance` w698180, `ramsey_upper_bound_ackermann` w235024); only their statements are known, so the exact proof terms inside each component cannot be verified.",
+   "The precise relationship between `locally_quasi_finite_condition` (w481522, used in `good_neron_implies_property`) and `is_good_neron` (w478529) / `unique_extension_property_w119823` is still not fully visible; `result_for_quadratic_form` applies `number_field_lattice_equiv` which expects `locally_quasi_finite_condition 𝒢`.",
+   "The earlier outline identified `good_neron_model_property` (w093678) as the first projection of `f_is_additive`-related data (w727006.1); the glossary now names it directly as `good_neron_model_property`, but the connection to `f_is_additive` (w357961.w915910.w727006) is unconfirmed.",
+   "Some auxiliary Dual definitions (`dual_height_scaling_characterization`, `dual_nonzero_finite_weight`, `dual_supremum_level`, `dual_min_weight`, `number_field_forall`, `ring_homomorphism_compatibility_w475692`, `is_admissible_theta`, `product_lattice_condition`, `dual_valuation_subring_condition`, `dual_valuation_at_prime_lt_one`, `is_torsion_point`, `dual_existence_and_additivity`, `dense_kernel_structure`, `dual_algebraic_independent_finite_adjoin`, `kaehler_form_in_subring`, `trivial_dual_over_field`, `derivation_rank_kernel_structure`) are named but their internal structure is still only sketched by the glossary."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 17967,
+  "total_tokens": 30937,
+  "completion_tokens": 12970,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3494
+  }
+ }
+}

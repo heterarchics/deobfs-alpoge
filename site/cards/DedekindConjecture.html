@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DedekindConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Result card for DedekindConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">ERH / Artin / Dedekind</span><span class="pill">score 2.58/5 · rank 26</span><span class="pill">outline medium</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-zeros.html">project-zeros</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-zeros__DedekindConjecture.html">project-zeros__DedekindConjecture</a></p>
+<p class="small"><a href="../glossary.html?q=DedekindConjecture">Glossary search</a> · <a href="../assets/files/statements/DedekindConjecture.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>DedekindConjecture</h1>
+<blockquote>
+<p>Dedekind conjecture: the Dedekind zeta quotient is entire, plus the compositum relation.</p>
+</blockquote>
+
+<p><strong>Area:</strong> ERH / Artin / Dedekind · <strong>Non-triviality:</strong> 2.58/5 (rank 26 of 41) · <strong>Outline confidence:</strong> medium · <strong>Projects:</strong> project-zeros</p>
+<h2>Plain statement</h2>
+<p>Dedekind&#39;s conjecture, as formalized here, is the conjunction <code>Statement := Quotient ∧ Compositum</code> of two assertions about the Dedekind zeta function <code>dedekindZeta</code>. (Quotient) For every pair of number fields <code>k ⊆ K</code> (i.e. <code>[Algebra k K]</code>), there exists a differentiable function <code>g : ℂ → ℂ</code> such that for every <code>s</code> with <code>1 &lt; s.re</code>, <code>g s * dedekindZeta k s = dedekindZeta K s</code>. (Compositum) For every pair of number fields <code>K, M</code> inside <code>AlgebraicClosure ℚ</code> (with <code>K ⊔ M</code> and <code>K ⊓ M</code> also number fields), there exists a differentiable <code>g : ℂ → ℂ</code> such that for … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-zeros</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-zeros__DedekindConjecture</code> (medium; primary)</li>
+<li><strong>Coverage:</strong> Single outline. The spine proves <code>Quotient</code> and <code>Compositum</code>; the final glue theorem assembling <code>Statement = Quotient ∧ Compositum</code> is not among the shown declarations (proof-read gap).</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<ol>
+<li><p><code>obtain ⟨g, hg, h⟩ := w920300.w696083.w715011 k K</code>. The external input <code>w715011 : w552363</code> is the same quotient property with the equality oriented as <code>dedekindZeta K s = f s * dedekindZeta k s</code> (definition <code>w920300.w552363</code>). 2. <em>(condensed)</em></p>
+</li>
+<li><p>First branch (the essential one): <code>w638770.w600904</code> (compositum_from_galois_intermediate_fields). Given arbitrary K, M, pass to the normal closure <code>N = normalClosure ℚ ↥(K ⊔ M)</code> inside <code>AlgebraicClosure ℚ</code>, which is Galois over ℚ (<code>Normal</code>, <code>IsGalois</code> instances from <code>normalClosure.normal</code>). <em>(condensed)</em></p>
+</li>
+</ol>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 25 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w257247.w765667</code></td>
+<td>DedekindConjecture.Quotient holds.</td>
+<td>Depth-0 proof of the …</td>
+</tr>
+<tr>
+<td><code>w920300.w620515.w233032</code></td>
+<td>w165825 → w158968.</td>
+<td>Compositum engine: Galois closure …</td>
+</tr>
+<tr>
+<td><code>w920300.w620515.w621281</code></td>
+<td>From ρ with finrank of invariants = 0 …</td>
+<td>Bridge from the core …</td>
+</tr>
+<tr>
+<td><code>w920300.w620515.w091917</code></td>
+<td>L_function_series (φ − ψ, s) = L_function_series φ …</td>
+<td>Subtraction linearity of the …</td>
+</tr>
+<tr>
+<td><code>w920300.w314569</code></td>
+<td>w850815 (main sieve bound holds).</td>
+<td>Opaque input supplying the …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Reduction to the Galois case via normal closures (w134787.w070653 for fields, normalClosure + lift …</li>
+<li>Transport of Dedekind zeta across ring isomorphisms (w638770.w145054, proved via absNorm-preserving bijection on ideals …</li>
+<li>Artin L-function representation theory: induced trivial characters (w376962), characters as traces (w682963), and construction …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.58 / 5</strong> (raw 2.083; rank 26 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>L</code> 1.00 (5.00; mean outline 8,449 chars)</li>
+<li><code>S</code> 0.48 (3.20; 32 skeleton entries)</li>
+<li>Components: L 5.00, S 3.20, N 2.10, D 5.00, C 0.00, P 0.00, X 0.38.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> medium (medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 5 in the catalogue, 6 in the proof read. Key items:<ul>
+<li>The definitions of dedekindZeta, w258296 (L_function_series), w376962 (induced_function), w682963 (rep_character_value), w229611 / w898837 (decomposition …</li>
+<li>The glue theorem assembling <code>DedekindConjecture.Statement = Quotient ∧ Compositum</code> (presumably <code>And.intro w257247.w765667 w638770.w765667</code>) is …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/DedekindConjecture.lean">statements/statements_only/DedekindConjecture.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-zeros, medium):</strong> <a href="../assets/files/outlines/project-zeros__DedekindConjecture.json">stage2b/run/outlines_refined/project-zeros__DedekindConjecture.json</a> · <a href="../assets/files/outlines/project-zeros__DedekindConjecture.md">.md</a></li>
+<li><strong>Proof read (project-zeros__DedekindConjecture):</strong> <a href="../proofs/project-zeros__DedekindConjecture.html">proof_read/project-zeros__DedekindConjecture.md</a> · <a href="../assets/files/proof_read/project-zeros__DedekindConjecture.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P6 — L-functions: ERH, Artin holomorphy and Dedekind)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

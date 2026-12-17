@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/valuation_derivation_product_bounds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/valuation_derivation_product_bounds.lean (project-02; old path P/M46373.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M46373.lean" data-proposed="Modules/valuation_derivation_product_bounds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/valuation_derivation_product_bounds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/valuation_derivation_product_bounds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M46373.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/valuation_derivation_product_bounds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M46373.lean</code> · old module <code>P.M46373</code> · proposed module <code>Modules.valuation_derivation_product_bounds</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">254 lines</span>
+    <span class="pill">13,100 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/wronskian_absolute_value_comparison.html">Modules/wronskian_absolute_value_comparison.lean</a> <span class="small muted">old: P/M09392.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/existence_valuation_subring_derivation.html">Modules/existence_valuation_subring_derivation.lean</a> <span class="small muted">old: P/M62798.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u159625"><span class="mini-kind">theorem</span> valuation_of_nonzero_integer_is_one</a></li><li><a href="#u159626"><span class="mini-kind">theorem</span> derivation_log_ratio_decomposition</a></li><li><a href="#u159627"><span class="mini-kind">theorem</span> derivation_valuation_strict_increase_derivations_and_power_series_independence</a></li><li><a href="#u159628"><span class="mini-kind">theorem</span> no_infinite_ascending_chain_bounded</a></li><li><a href="#u159629"><span class="mini-kind">theorem</span> valuation_derivation_product_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u159625" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159625">valuation_of_nonzero_integer_is_one</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w159166</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46373.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem valuation_of_nonzero_integer_is_one (v : Valuation K (WithZero (Multiplicative ℤ)))
+    (B : Subalgebra ℚ K) (hB : ∀ b ∈ B, v b ≤ 1) {m : ℤ} (hm : m ≠ 0) : v (m : K) = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w159166 (v : Valuation K (WithZero (Multiplicative ℤ)))
+    (B : Subalgebra ℚ K) (hB : ∀ b ∈ B, v b ≤ 1) {m : ℤ} (hm : m ≠ 0) : v (m : K) = 1</pre></details><div class="docstring"><p class="stmt">For a ℤ-valued valuation on K with integral closure B, any nonzero integer m has valuation 1.</p><p class="mean">Nonzero integers are units under the given valuation.</p></div><div class="decl-meta small muted">lines 15–19 · proof 97 B · sig 172 B · tags: valuation, integer, unit</div></section><section class="decl" id="u159626" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159626">derivation_log_ratio_decomposition</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w105296</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46373.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_log_ratio_decomposition
+    (v : Valuation K (WithZero (Multiplicative ℤ))) (B : Subalgebra ℚ K)
+    (hunit : ∀ x, v x = 1 → ∃ a ∈ B, ∃ b ∈ B, v b = 1 ∧ x * b = a) (d : Derivation ℚ K K)
+    {q : K} (w190203 : q ≠ 0) (hq : v q &lt; 1) {x : K} (hx : x ≠ 0) :
+    ∃ a ∈ B, ∃ b ∈ B, v a = 1 ∧ v b = 1 ∧ ∃ e m : ℤ, e ≠ 0 ∧ (v x &lt; 1 → m ≠ 0) ∧
+      (e : K) * (d x / x) = d a / a - d b / b - (m : K) * (d q / q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w105296
+    (v : Valuation K (WithZero (Multiplicative ℤ))) (B : Subalgebra ℚ K)
+    (hunit : ∀ x, v x = 1 → ∃ a ∈ B, ∃ b ∈ B, v b = 1 ∧ x * b = a) (d : Derivation ℚ K K)
+    {q : K} (w190203 : q ≠ 0) (hq : v q &lt; 1) {x : K} (hx : x ≠ 0) :
+    ∃ a ∈ B, ∃ b ∈ B, v a = 1 ∧ v b = 1 ∧ ∃ e m : ℤ, e ≠ 0 ∧ (v x &lt; 1 → m ≠ 0) ∧
+      (e : K) * (d x / x) = d a / a - d b / b - (m : K) * (d q / q)</pre></details><div class="docstring"><p class="stmt">For a derivation d_langlands_T_sequence_bounds and q with v(q)&lt;1, the log-derivative d_langlands_T_sequence_bounds(x_algebraic_group_decomposition)/x_algebraic_group_decomposition decomposes into terms from B and d_langlands_T_sequence_bounds(q)/q.</p><p class="mean">Decomposes logarithmic derivatives into algebra and correction terms.</p></div><div class="decl-meta small muted">lines 21–68 · proof 2470 B · sig 454 B · tags: derivation, valuation, decomposition</div></section><section class="decl" id="u159627" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159627">derivation_valuation_strict_increase_derivations_and_power_series_independence</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w990525</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46373.lean&amp;line=70">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_valuation_strict_increase_derivations_and_power_series_independence
+    (v : Valuation K (WithZero (Multiplicative ℤ))) (R B : Subalgebra ℚ K) (w544230 : R ≤ B)
+    (hB : ∀ b ∈ B, v b ≤ 1) (hint : ∀ b ∈ B, IsIntegral R b) (d : Derivation ℚ K K)
+    (hR : ∀ r ∈ R, v (d r) ≤ 1) {u : K} (hu : u ∈ B) (hvu : v u = 1) (hdu : 1 &lt; v (d u)) :
+    ∃ z : K, z ≠ 0 ∧ v (d u) &lt; v (d z / z)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w990525
+    (v : Valuation K (WithZero (Multiplicative ℤ))) (R B : Subalgebra ℚ K) (w544230 : R ≤ B)
+    (hB : ∀ b ∈ B, v b ≤ 1) (hint : ∀ b ∈ B, IsIntegral R b) (d : Derivation ℚ K K)
+    (hR : ∀ r ∈ R, v (d r) ≤ 1) {u : K} (hu : u ∈ B) (hvu : v u = 1) (hdu : 1 &lt; v (d u)) :
+    ∃ z : K, z ≠ 0 ∧ v (d u) &lt; v (d z / z)</pre></details><div class="docstring"><p class="stmt">If v(u)=1 but v(d_langlands_T_sequence_bounds(u))&gt;1, then there exists z≠0 with strictly larger valuation of d_langlands_T_sequence_bounds(z)/z.</p><p class="mean">Finds an element with strictly higher derivation valuation ratio.</p></div><div class="decl-meta small muted">lines 70–131 · proof 2860 B · sig 367 B · tags: derivation, valuation, growth</div></section><section class="decl" id="u159628" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159628">no_infinite_ascending_chain_bounded</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w512612</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46373.lean&amp;line=133">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem no_infinite_ascending_chain_bounded {P : WithZero (Multiplicative ℤ) → Prop}
+    {N : WithZero (Multiplicative ℤ)} (hN : ∀ y, P y → y ≤ N)
+    (w424931 : ∀ y, P y → 1 &lt; y → ∃ y&#x27;, P y&#x27; ∧ y &lt; y&#x27;) {y₀ : WithZero (Multiplicative ℤ)}
+    (hy₀ : P y₀) (h1 : 1 &lt; y₀) : False</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w512612 {P : WithZero (Multiplicative ℤ) → Prop}
+    {N : WithZero (Multiplicative ℤ)} (hN : ∀ y, P y → y ≤ N)
+    (w424931 : ∀ y, P y → 1 &lt; y → ∃ y&#x27;, P y&#x27; ∧ y &lt; y&#x27;) {y₀ : WithZero (Multiplicative ℤ)}
+    (hy₀ : P y₀) (h1 : 1 &lt; y₀) : False</pre></details><div class="docstring"><p class="stmt">A bounded predicate on WithZero(Multiplicative ℤ) with no maximal element above 1 yields a contradiction.</p><p class="mean">Rules out infinite strictly increasing sequences in a bounded set.</p></div><div class="decl-meta small muted">lines 133–168 · proof 1312 B · sig 288 B · tags: order, boundedness, contradiction</div></section><section class="decl" id="u159629" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159629">valuation_derivation_product_bounds</a><code class="decl-old">w387988.w607049.w154805</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46373.lean&amp;line=172">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_derivation_product_bounds {K : Type} [Field K] [CharZero K]
+    (v : Valuation K (WithZero (Multiplicative ℤ)))
+    (R B : Subalgebra ℚ K) (w544230 : R ≤ B) (hB : ∀ b ∈ B, v b ≤ 1) (hint : ∀ b ∈ B, IsIntegral R b)
+    (hunit : ∀ x, v x = 1 → ∃ a ∈ B, ∃ b ∈ B, v b = 1 ∧ x * b = a) (d : Derivation ℚ K K)
+    (hR : ∀ r ∈ R, v (d r) ≤ 1) (hN : ∃ N, ∀ b ∈ B, v (d b) ≤ N) {q : K} (hq : v q &lt; 1)
+    (w877104 : v (d q) = 1) :
+    (∀ b ∈ B, v (q * d b) &lt; 1) ∧ ∀ x : K, x ≠ 0 → v x &lt; 1 → v (q * (d x / x)) = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w154805 {K : Type} [Field K] [CharZero K]
+    (v : Valuation K (WithZero (Multiplicative ℤ)))
+    (R B : Subalgebra ℚ K) (w544230 : R ≤ B) (hB : ∀ b ∈ B, v b ≤ 1) (hint : ∀ b ∈ B, IsIntegral R b)
+    (hunit : ∀ x, v x = 1 → ∃ a ∈ B, ∃ b ∈ B, v b = 1 ∧ x * b = a) (d : Derivation ℚ K K)
+    (hR : ∀ r ∈ R, v (d r) ≤ 1) (hN : ∃ N, ∀ b ∈ B, v (d b) ≤ N) {q : K} (hq : v q &lt; 1)
+    (w877104 : v (d q) = 1) :
+    (∀ b ∈ B, v (q * d b) &lt; 1) ∧ ∀ x : K, x ≠ 0 → v x &lt; 1 → v (q * (d x / x)) = 1</pre></details><div class="docstring"><p class="stmt">Under bounded derivation valuations and v(q)&lt;1, products q·d_langlands_T_sequence_bounds(b) have valuation &lt;1 and q·d_langlands_T_sequence_bounds(x_algebraic_group_decomposition)/x_algebraic_group_decomposition has valuation 1.</p><p class="mean">Establishes valuation bounds_semiabelian on derivation products with a small element.</p></div><div class="decl-meta small muted">lines 172–258 · proof 4286 B · sig 554 B · tags: valuation, derivation, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u159625" data-anchor="u159625">valuation_of_nonzero_integer_is_one</a><a href="#u159626" data-anchor="u159626">derivation_log_ratio_decomposition</a><a href="#u159627" data-anchor="u159627">derivation_valuation_strict_increase_derivations_and_power_series_independence</a><a href="#u159628" data-anchor="u159628">no_infinite_ascending_chain_bounded</a><a href="#u159629" data-anchor="u159629">valuation_derivation_product_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

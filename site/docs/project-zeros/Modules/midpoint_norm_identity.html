@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/midpoint_norm_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/midpoint_norm_identity.lean (project-zeros; old path P/M73301.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M73301.lean" data-proposed="Modules/midpoint_norm_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/midpoint_norm_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/midpoint_norm_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M73301.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/midpoint_norm_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M73301.lean</code> · old module <code>P.M73301</code> · proposed module <code>Modules.midpoint_norm_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">93 lines</span>
+    <span class="pill">4,808 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/pair_set_spectral_character_approximation.html">Modules/pair_set_spectral_character_approximation.lean</a> <span class="small muted">old: P/M80458.lean</span></li><li><a href="../../../docs/project-zeros/Modules/product_invariant_under_equiv.html">Modules/product_invariant_under_equiv.lean</a> <span class="small muted">old: P/M02951.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/membership_transfer_via_injection.html">Modules/membership_transfer_via_injection.lean</a> <span class="small muted">old: P/M49267.lean</span></li><li><a href="../../../docs/project-zeros/Modules/convex_combination_flow.html">Modules/convex_combination_flow.lean</a> <span class="small muted">old: P/M99065.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u288108"><span class="mini-kind">theorem</span> midpoint_norm_identity</a></li><li><a href="#u288109"><span class="mini-kind">theorem</span> bounded_midpoint_inequality</a></li><li><a href="#u288110"><span class="mini-kind">theorem</span> product_midpoint_dist_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u288108" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u288108">midpoint_norm_identity</a><code class="decl-old">w920300.w541013.w023890.w932048</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M73301.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem midpoint_norm_identity {X : Type} [MetricSpace X] [normed_smul_metric_space X] [katet_metric_space X] (a b : X) :
+    inner_product_form a (a ⊞₂ b) + inner_product_form b (a ⊞₂ b) = w225675 (a ⊞₂ b) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w932048 {X : Type} [MetricSpace X] [w903466 X] [v767560 X] (a b : X) :
+    w530770 a (a ⊞₂ b) + w530770 b (a ⊞₂ b) = w225675 (a ⊞₂ b) ^ 2</pre></details><div class="docstring"><p class="stmt">In a metric space with appropriate structure, inner_product_form a (a ⊞₂ b) + inner_product_form b (a ⊞₂ b) = norm_normed_cone_structure (a ⊞₂ b) ^ 2.</p><p class="mean">An identity relating distances from points to their midpoint.</p></div><div class="decl-meta small muted">lines 15–24 · proof 229 B · sig 158 B · tags: metric, midpoint, identity</div></section><section class="decl" id="u288109" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u288109">bounded_midpoint_inequality</a><code class="decl-old">w920300.w541013.w023890.w510813</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M73301.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_midpoint_inequality {X : Type} [MetricSpace X] [normed_smul_metric_space X] [katet_metric_space X] (a b c : X) (K ε : ℝ)
+    (ha : w225675 a ≤ K) (hb : w225675 b ≤ K) (hc : w225675 c ≤ K) (hd : dist (a ⊞₂ b) c ≤ ε) :
+    inner_product_form a a + inner_product_form b b + 2 * inner_product_form a b + inner_product_form c c - 2 * inner_product_form c a - 2 * inner_product_form c b ≤ 8 * K * ε</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w510813 {X : Type} [MetricSpace X] [w903466 X] [v767560 X] (a b c : X) (K ε : ℝ)
+    (ha : w225675 a ≤ K) (hb : w225675 b ≤ K) (hc : w225675 c ≤ K) (hd : dist (a ⊞₂ b) c ≤ ε) :
+    w530770 a a + w530770 b b + 2 * w530770 a b + w530770 c c - 2 * w530770 c a - 2 * w530770 c b ≤ 8 * K * ε</pre></details><div class="docstring"><p class="stmt">Under boundedness and proximity conditions, a combination of inner_product_form and norm_normed_cone_structure terms is bounded by 8Kε.</p><p class="mean">Provides an inequality_vojta_tower_bounds bound involving distances and norms under constraints.</p></div><div class="decl-meta small muted">lines 26–61 · proof 1493 B · sig 314 B · tags: inequality, bound, metric</div></section><section class="decl" id="u288110" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u288110">product_midpoint_dist_bound</a><code class="decl-old">w920300.w541013.w023890.w554884</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M73301.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_midpoint_dist_bound (w : v690086.w178017 L) {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type}
+    [∀ i, Fintype (Γ i)] [∀ i, DecidableEq (Γ i)] (X : ∀ i, w131897 → Γ i) (hX : uniform_random_variable (fun o i =&gt; X i o))
+    (a b c : ν → w.W.M.F) (K ε : ℝ) (ha : ∀ i, is_nonpositive_on_special_set (a i)) (hb : ∀ i, is_nonpositive_on_special_set (b i)) (hc : ∀ i, is_nonpositive_on_special_set (c i))
+    (w741467 : ∀ i, stabilizer_of_coloring (X i) (a i)) (hfb : ∀ i, stabilizer_of_coloring (X i) (b i)) (hfc : ∀ i, stabilizer_of_coloring (X i) (c i))
+    (hna : ∀ i, w225675 (a i) ≤ K) (hnb : ∀ i, w225675 (b i) ≤ K) (hnc : ∀ i, w225675 (c i) ≤ K)
+    (hd : ∀ i, dist (a i ⊞₂ b i) (c i) ≤ ε) :
+    dist (w381257 Finset.univ a ⊞₂ w381257 Finset.univ b) (w381257 Finset.univ c) ^ 2 ≤
+      8 * Fintype.card ν * K * ε</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w554884 (w : v690086.w178017 L) {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type}
+    [∀ i, Fintype (Γ i)] [∀ i, DecidableEq (Γ i)] (X : ∀ i, w131897 → Γ i) (hX : w369767 (fun o i =&gt; X i o))
+    (a b c : ν → w.W.M.F) (K ε : ℝ) (ha : ∀ i, w521195 (a i)) (hb : ∀ i, w521195 (b i)) (hc : ∀ i, w521195 (c i))
+    (w741467 : ∀ i, v050344 (X i) (a i)) (hfb : ∀ i, v050344 (X i) (b i)) (hfc : ∀ i, v050344 (X i) (c i))
+    (hna : ∀ i, w225675 (a i) ≤ K) (hnb : ∀ i, w225675 (b i) ≤ K) (hnc : ∀ i, w225675 (c i) ≤ K)
+    (hd : ∀ i, dist (a i ⊞₂ b i) (c i) ≤ ε) :
+    dist (w381257 Finset.univ a ⊞₂ w381257 Finset.univ b) (w381257 Finset.univ c) ^ 2 ≤
+      8 * Fintype.card ν * K * ε</pre></details><div class="docstring"><p class="stmt">The squared distance between componentwise midpoints is bounded by 8 * |ν| * K * ε.</p><p class="mean">Bounds the distance between products of midpoints in a finite product space.</p></div><div class="decl-meta small muted">lines 65–93 · proof 1496 B · sig 753 B · tags: product, distance, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u288108" data-anchor="u288108">midpoint_norm_identity</a><a href="#u288109" data-anchor="u288109">bounded_midpoint_inequality</a><a href="#u288110" data-anchor="u288110">product_midpoint_dist_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

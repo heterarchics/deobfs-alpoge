@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/adic_fixed_point.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/adic_fixed_point.lean (project-zilber-pink; old path P/M01080.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M01080.lean" data-proposed="Modules/adic_fixed_point.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/adic_fixed_point.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/adic_fixed_point.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M01080.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/adic_fixed_point.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M01080.lean</code> · old module <code>P.M01080</code> · proposed module <code>Modules.adic_fixed_point</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">221 lines</span>
+    <span class="pill">19,316 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/triv_sq_zero_ext_with_fin.html">Modules/triv_sq_zero_ext_with_fin.lean</a> <span class="small muted">old: P/M01044.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/variable_ideal_weight_support_and_adic_conditions.html">Modules/variable_ideal_weight_support_and_adic_conditions.lean</a> <span class="small muted">old: P/M46520.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u300862"><span class="mini-kind">theorem</span> adic_fixed_point</a></li><li><a href="#u300863"><span class="mini-kind">theorem</span> ring_hom_equality_mod_nilpotent</a></li><li><a href="#u300864"><span class="mini-kind">theorem</span> ideal_membership_sum_shift</a></li><li><a href="#u300865"><span class="mini-kind">theorem</span> adic_lift_existence_uniqueness</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u300862" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u300862">adic_fixed_point</a><code class="decl-old">w581521.w380013.w559729.fix&#x27;</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M01080.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fix&#x27; {ι : Type} (I : Ideal A) [IsAdicComplete I A] (T : (ι → A) → ι → A) (o : ι → A) (h0 : ∀ i, T o i - o i ∈ I)
+    (h : ∀ k v v&#x27;, (∀ i, v i - o i ∈ I) → (∀ i, v&#x27; i - o i ∈ I) → (∀ i, v i - v&#x27; i ∈ I ^ (k + 1)) →
+      ∀ i, T v i - T v&#x27; i ∈ I ^ (k + 2)) : ∃! v, (∀ i, v i - o i ∈ I) ∧ T v = v</pre><div class="docstring"><p class="stmt">In an I-adically complete ring, a contraction-like map T satisfying certain congruence conditions has a unique fixed point near a given initial approximation.</p><p class="mean">Adic fixed-point theorem generalizing Banach/Hensel-type arguments.</p></div><div class="decl-meta small muted">lines 12–30 · proof 1160 B · sig 349 B · tags: adic_completion, fixed_point, contraction</div></section><section class="decl" id="u300863" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u300863">ring_hom_equality_mod_nilpotent</a><code class="decl-old">w581521.w380013.w559729.w294663</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M01080.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ring_hom_equality_mod_nilpotent (o : a.v364617 p H μ Λ) (P : p_adic_complete_regular p A) {N : Ideal A} (nil : IsNilpotent N) {x x&#x27; : R →+* A}
+    (h : v974137 (Ideal.span {(p : A)} ⊔ N) x x&#x27;) (e : ∀ i, x&#x27; (a.t i) = x (a.t i)) : x&#x27; = x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w294663 (o : a.v364617 p H μ Λ) (P : w590302 p A) {N : Ideal A} (nil : IsNilpotent N) {x x&#x27; : R →+* A}
+    (h : v974137 (Ideal.span {(p : A)} ⊔ N) x x&#x27;) (e : ∀ i, x&#x27; (a.t i) = x (a.t i)) : x&#x27; = x</pre></details><div class="docstring"><p class="stmt">Two ring homomorphisms agreeing on generators are equal if they agree modulo the span of p and a nilpotent ideal.</p><p class="mean">Uniqueness of ring homomorphisms modulo nilpotent ideals.</p></div><div class="decl-meta small muted">lines 32–43 · proof 831 B · sig 212 B · tags: ring_hom, nilpotent, ideal, uniqueness</div></section><section class="decl" id="u300864" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u300864">ideal_membership_sum_shift</a><code class="decl-old">w581521.w380013.w559729.v233583</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M01080.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_membership_sum_shift {I : Ideal B} (a a&#x27; : B) (ε y s : Fin m → B) (h : a - (a&#x27; - -∑ i, ε i * y i) + ∑ i, ε i * (y i - -s i) ∈ I) :
+    ∑ i, ε i * s i + (a - a&#x27;) ∈ I</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v233583 {I : Ideal B} (a a&#x27; : B) (ε y s : Fin m → B) (h : a - (a&#x27; - -∑ i, ε i * y i) + ∑ i, ε i * (y i - -s i) ∈ I) :
+    ∑ i, ε i * s i + (a - a&#x27;) ∈ I</pre></details><div class="docstring"><p class="stmt">If a - (a&#x27; - sum ε_i y_i) + sum ε_i(y_i - s_i) ∈ I, then sum ε_i s_i + (a - a&#x27;) ∈ I.</p><p class="mean">Algebraic rearrangement of ideal membership involving indexed sums.</p></div><div class="decl-meta small muted">lines 45–49 · proof 112 B · sig 176 B · tags: ideal, sum, algebra, membership</div></section><section class="decl" id="u300865" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u300865">adic_lift_existence_uniqueness</a><code class="decl-old">w581521.w380013.w559729.v537254</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M01080.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem adic_lift_existence_uniqueness (o : a.v364617 p H μ Λ) (fb : hasse_deriv_uniqueness_and_properties p H μ Λ a) (E : w161820 H μ B) (J : Ideal B) [IsAdicComplete J B]
+    (c : IsAdicComplete (Ideal.span {(p : B)} ⊔ J) B) (P : p_adic_complete_regular p B) (Q : ∀ r, p_adic_complete_regular p (B ⧸ J ^ r)) {φ : B →+* B} (L&#x27; : Lift p φ)
+    (j : ∀ r, J ^ (r + 1) ≤ (J ^ (r + 2)).comap φ) {G k₀ : w427199 n B} (w : w102026 p H μ Λ G) {z₀ : R →+* B} (w456038 : weight_condition_and_lattice_diff H Λ k₀)
+    (w475049 : w925180 H μ k₀) (w303567 : ∀ G₁, w664428 p H a φ z₀ G₁ → (G * k₀).map (mk (J ^ 1)) = (k₀.map φ * G₁).map (mk (J ^ 1))) :
+    ∃! s : (R →+* B) × w427199 n B, w889322 p H μ Λ a φ G s.1 s.2 ∧ v974137 J z₀ s.1 ∧ w476069.w095252 J s.2 k₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v537254 (o : a.v364617 p H μ Λ) (fb : w833885 p H μ Λ a) (E : w161820 H μ B) (J : Ideal B) [IsAdicComplete J B]
+    (c : IsAdicComplete (Ideal.span {(p : B)} ⊔ J) B) (P : w590302 p B) (Q : ∀ r, w590302 p (B ⧸ J ^ r)) {φ : B →+* B} (L&#x27; : Lift p φ)
+    (j : ∀ r, J ^ (r + 1) ≤ (J ^ (r + 2)).comap φ) {G k₀ : w427199 n B} (w : w102026 p H μ Λ G) {z₀ : R →+* B} (w456038 : w231902 H Λ k₀)
+    (w475049 : w925180 H μ k₀) (w303567 : ∀ G₁, w664428 p H a φ z₀ G₁ → (G * k₀).map (mk (J ^ 1)) = (k₀.map φ * G₁).map (mk (J ^ 1))) :
+    ∃! s : (R →+* B) × w427199 n B, w889322 p H μ Λ a φ G s.1 s.2 ∧ v974137 J z₀ s.1 ∧ w476069.w095252 J s.2 k₀</pre></details><div class="docstring"><p class="stmt">Under adic completeness and compatibility hypotheses, there exists a unique pair_smooth_curve_4 of ring homomorphism and element satisfying lifting conditions.</p><p class="mean">Existence and uniqueness of adic lifts in a formal setting.</p></div><div class="decl-meta small muted">lines 51–224 · proof 15420 B · sig 709 B · tags: adic, lift, existence, uniqueness</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u300862" data-anchor="u300862">adic_fixed_point</a><a href="#u300863" data-anchor="u300863">ring_hom_equality_mod_nilpotent</a><a href="#u300864" data-anchor="u300864">ideal_membership_sum_shift</a><a href="#u300865" data-anchor="u300865">adic_lift_existence_uniqueness</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

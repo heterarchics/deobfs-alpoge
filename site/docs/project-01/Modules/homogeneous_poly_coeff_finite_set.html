@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/homogeneous_poly_coeff_finite_set.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/homogeneous_poly_coeff_finite_set.lean (project-01; old path P/M63667.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M63667.lean" data-proposed="Modules/homogeneous_poly_coeff_finite_set.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/homogeneous_poly_coeff_finite_set.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/homogeneous_poly_coeff_finite_set.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M63667.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/homogeneous_poly_coeff_finite_set.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M63667.lean</code> · old module <code>P.M63667</code> · proposed module <code>Modules.homogeneous_poly_coeff_finite_set</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">34 lines</span>
+    <span class="pill">1,870 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/denominator_clearing_implies_jacobian_condition.html">Modules/denominator_clearing_implies_jacobian_condition.lean</a> <span class="small muted">old: P/M76842.lean</span></li><li><a href="../../../docs/project-01/Modules/valuation_subring_map_preservation.html">Modules/valuation_subring_map_preservation.lean</a> <span class="small muted">old: P/M11662.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u81275"><span class="mini-kind">theorem</span> homogeneous_poly_coeff_finite_set</a></li><li><a href="#u81276"><span class="mini-kind">theorem</span> scalar_multiple_in_GL</a></li><li><a href="#u81277"><span class="mini-kind">theorem</span> GL_ring_field_inverse_identity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u81275" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81275">homogeneous_poly_coeff_finite_set</a><code class="decl-old">w341306.w740558.w451170</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M63667.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_poly_coeff_finite_set {n : ℕ} {K : Type} [CommRing K] (d : ℕ) (Z : Set K) (morphism_evaluation_at_points : Z.Finite) :
+    {G : MvPolynomial (Fin n) K | G.IsHomogeneous d ∧ ∀ α, G.coeff α ∈ Z}.Finite</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w451170 {n : ℕ} {K : Type} [CommRing K] (d : ℕ) (Z : Set K) (w512847 : Z.Finite) :
+    {G : MvPolynomial (Fin n) K | G.IsHomogeneous d ∧ ∀ α, G.coeff α ∈ Z}.Finite</pre></details><div class="docstring"><p class="stmt">The set of degree-d_langlands_T_sequence_bounds homogeneous multivariate polynomials over K with all coefficients in a finite set Z is finite.</p><p class="mean">Finiteness of homogeneous polynomials with constrained coefficients.</p></div><div class="decl-meta small muted">lines 8–19 · proof 534 B · sig 184 B · tags: polynomial, finiteness, homogeneous</div></section><section class="decl" id="u81276" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81276">scalar_multiple_in_GL</a><code class="decl-old">w341306.w740558.v563462</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M63667.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem scalar_multiple_in_GL {n : ℕ} {K : Type} [Field K] (b : K) (hb : b ≠ 0) (g : GL (Fin n) K) :
+    ∃ g&#x27; : GL (Fin n) K, g&#x27;.val = b • g.val</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v563462 {n : ℕ} {K : Type} [Field K] (b : K) (hb : b ≠ 0) (g : GL (Fin n) K) :
+    ∃ g&#x27; : GL (Fin n) K, g&#x27;.val = b • g.val</pre></details><div class="docstring"><p class="stmt">For any nonzero scalar b and g in GL(n,K), there exists g&#x27; in GL(n,K) whose underlying matrix equals b • g.val.</p><p class="mean">A nonzero scalar multiple of an invertible matrix is still invertible.</p></div><div class="decl-meta small muted">lines 21–26 · proof 272 B · sig 139 B · tags: general-linear-group, scalar-multiple, invertibility</div></section><section class="decl" id="u81277" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81277">GL_ring_field_inverse_identity</a><code class="decl-old">w341306.w740558.w694462</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M63667.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem GL_ring_field_inverse_identity {n : ℕ} {R K : Type} [CommRing R] [Field K] (f : R →+* K) (g g₀ : GL (Fin n) K) (u : GL (Fin n) R)
+    (h : (g⁻¹).val = g₀.val * u.val.map f) : g.val * g₀.val = (u⁻¹).val.map f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w694462 {n : ℕ} {R K : Type} [CommRing R] [Field K] (f : R →+* K) (g g₀ : GL (Fin n) K) (u : GL (Fin n) R)
+    (h : (g⁻¹).val = g₀.val * u.val.map f) : g.val * g₀.val = (u⁻¹).val.map f</pre></details><div class="docstring"><p class="stmt">Given g⁻¹ = g₀ * u.map f, then g * g₀ = (u⁻¹).map f.</p><p class="mean">An algebraic identity relating inverses in GL over a ring and field.</p></div><div class="decl-meta small muted">lines 28–36 · proof 421 B · sig 209 B · tags: general-linear-group, inverse, ring-homomorphism</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u81275" data-anchor="u81275">homogeneous_poly_coeff_finite_set</a><a href="#u81276" data-anchor="u81276">scalar_multiple_in_GL</a><a href="#u81277" data-anchor="u81277">GL_ring_field_inverse_identity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

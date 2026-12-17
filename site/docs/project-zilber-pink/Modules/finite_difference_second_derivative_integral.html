@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/finite_difference_second_derivative_integral.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/finite_difference_second_derivative_integral.lean (project-zilber-pink; old path P/M89799.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M89799.lean" data-proposed="Modules/finite_difference_second_derivative_integral.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/finite_difference_second_derivative_integral.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/finite_difference_second_derivative_integral.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M89799.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/finite_difference_second_derivative_integral.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M89799.lean</code> · old module <code>P.M89799</code> · proposed module <code>Modules.finite_difference_second_derivative_integral</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">126 lines</span>
+    <span class="pill">6,031 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-zeros/P/M89799.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/exp_sum_equals.html">Modules/exp_sum_equals.lean</a> <span class="small muted">old: P/M47224.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/tsum_over_primes_as_tsum_over_naturals.html">Modules/tsum_over_primes_as_tsum_over_naturals.lean</a> <span class="small muted">old: P/M23175.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u295714"><span class="mini-kind">theorem</span> finite_difference_second_derivative_integral</a></li><li><a href="#u295715"><span class="mini-kind">theorem</span> finite_difference_integral_from_origin</a></li><li><a href="#u295716"><span class="mini-kind">theorem</span> finite_difference_difference_integral</a></li><li><a href="#u295717"><span class="mini-kind">theorem</span> kernel_integral_identity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u295714" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u295714">finite_difference_second_derivative_integral</a><code class="decl-old">w883580.w218261</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89799.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_difference_second_derivative_integral (hDL : LipschitzWith L D)
+    (hD : ∀ v, HasDerivAt D (g v) v) (hg : Continuous g) (hM : ∀ v, |g v| ≤ M) (t : ℝ) :
+    exponential_sum_integral_transform ![12, -24, 12] ![1, 2, 3] D t =
+      4 * D t + ∫ u in Ioi 0, g (t + u) * (4 - cubic_relu_of_one_minus_exp 0 u)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w218261 (hDL : LipschitzWith L D)
+    (hD : ∀ v, HasDerivAt D (g v) v) (hg : Continuous g) (hM : ∀ v, |g v| ≤ M) (t : ℝ) :
+    w197371 ![12, -24, 12] ![1, 2, 3] D t =
+      4 * D t + ∫ u in Ioi 0, g (t + u) * (4 - w507377 0 u)</pre></details><div class="docstring"><p class="stmt">For a Lipschitz differentiable function D with bounded derivative g, a weighted finite difference of D at_matrix_step_filtration_foundations t equals 4·D(t) plus an integral involving g.</p><p class="mean">Expresses a finite difference operator via an integral of the derivative.</p></div><div class="decl-meta small muted">lines 14–88 · proof 3787 B · sig 245 B · tags: finite_difference, integral, derivative</div></section><section class="decl" id="u295715" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u295715">finite_difference_integral_from_origin</a><code class="decl-old">w883580.w144616</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89799.lean&amp;line=90">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_difference_integral_from_origin (hDL : LipschitzWith L D) (hD : ∀ v, HasDerivAt D (g v) v)
+    (hg : Continuous g) (hM : ∀ v, |g v| ≤ M) {t : ℝ} (ht : 0 ≤ t) :
+    exponential_sum_integral_transform ![12, -24, 12] ![1, 2, 3] D t =
+      4 * D 0 + ∫ v in Ioi 0, g v * (4 - cubic_relu_of_one_minus_exp t v)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w144616 (hDL : LipschitzWith L D) (hD : ∀ v, HasDerivAt D (g v) v)
+    (hg : Continuous g) (hM : ∀ v, |g v| ≤ M) {t : ℝ} (ht : 0 ≤ t) :
+    w197371 ![12, -24, 12] ![1, 2, 3] D t =
+      4 * D 0 + ∫ v in Ioi 0, g v * (4 - w507377 t v)</pre></details><div class="docstring"><p class="stmt">For nonneg t, the same finite difference equals 4·D(0) plus an integral of g over positive reals.</p><p class="mean">Rewrites the finite difference as an integral starting from the origin.</p></div><div class="decl-meta small muted">lines 90–97 · proof 160 B · sig 254 B · tags: finite_difference, integral, derivative</div></section><section class="decl" id="u295716" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u295716">finite_difference_difference_integral</a><code class="decl-old">w883580.w028253</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89799.lean&amp;line=99">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_difference_difference_integral (hDL : LipschitzWith L D) (hD : ∀ v, HasDerivAt D (g v) v)
+    (hg : Continuous g) (hM : ∀ v, |g v| ≤ M) {t t&#x27; : ℝ} (ht : 0 ≤ t) (w654578 : t ≤ t&#x27;) :
+    exponential_sum_integral_transform ![12, -24, 12] ![1, 2, 3] D t&#x27; - exponential_sum_integral_transform ![12, -24, 12] ![1, 2, 3] D t =
+      ∫ v in Ioi 0, g v * (cubic_relu_of_one_minus_exp t v - cubic_relu_of_one_minus_exp t&#x27; v)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w028253 (hDL : LipschitzWith L D) (hD : ∀ v, HasDerivAt D (g v) v)
+    (hg : Continuous g) (hM : ∀ v, |g v| ≤ M) {t t&#x27; : ℝ} (ht : 0 ≤ t) (w654578 : t ≤ t&#x27;) :
+    w197371 ![12, -24, 12] ![1, 2, 3] D t&#x27; - w197371 ![12, -24, 12] ![1, 2, 3] D t =
+      ∫ v in Ioi 0, g v * (w507377 t v - w507377 t&#x27; v)</pre></details><div class="docstring"><p class="stmt">For 0 ≤ t ≤ t&#x27;, the difference of finite differences at_matrix_step_filtration_foundations t&#x27; and t equals an integral involving g and a kernel difference.</p><p class="mean">Expresses the difference of two finite differences as an integral.</p></div><div class="decl-meta small muted">lines 99–109 · proof 201 B · sig 320 B · tags: finite_difference, integral, difference</div></section><section class="decl" id="u295717" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u295717">kernel_integral_identity</a><code class="decl-old">w883580.w575840</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89799.lean&amp;line=111">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem kernel_integral_identity {t t&#x27; : ℝ} (ht : 0 ≤ t) (w654578 : t ≤ t&#x27;) :
+    ∫ v in Ioi 0, (cubic_relu_of_one_minus_exp t v - cubic_relu_of_one_minus_exp t&#x27; v) = 4 * (t&#x27; - t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w575840 {t t&#x27; : ℝ} (ht : 0 ≤ t) (w654578 : t ≤ t&#x27;) :
+    ∫ v in Ioi 0, (w507377 t v - w507377 t&#x27; v) = 4 * (t&#x27; - t)</pre></details><div class="docstring"><p class="stmt">The integral of the kernel difference cubic_relu_of_one_minus_exp(t,v) - cubic_relu_of_one_minus_exp(t&#x27;,v) over positive reals equals 4(t&#x27; - t).</p><p class="mean">Computes the integral of a kernel difference as a linear function.</p></div><div class="decl-meta small muted">lines 111–129 · proof 738 B · sig 131 B · tags: integral, kernel, identity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u295714" data-anchor="u295714">finite_difference_second_derivative_integral</a><a href="#u295715" data-anchor="u295715">finite_difference_integral_from_origin</a><a href="#u295716" data-anchor="u295716">finite_difference_difference_integral</a><a href="#u295717" data-anchor="u295717">kernel_integral_identity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

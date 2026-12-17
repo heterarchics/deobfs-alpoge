@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-01__LangSilvermanConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-01__LangSilvermanConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-01__LangSilvermanConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-01.html">project-01</a> ·
+<strong>Statement:</strong> <a href="../cards/LangSilvermanConjecture.html">LangSilvermanConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-01__LangSilvermanConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-01__LangSilvermanConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-01__LangSilvermanConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-01__LangSilvermanConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>The theorem <code>LangSilvermanConjecture.Statement</code> asserts the conjunction of three uniform polynomial-bound statements, quantified over all number fields K inside a fixed algebraic closure of ℚ, all abelian varieties A over K, and all &#39;embeddings&#39; c (finite affine covers of A with transition sections) of some dimension m, with the explicit constant B = (2·[K:ℚ])^(32·dim A): (1) LangSilverman: if dim A ≠ 0 and a rational point P generates A(K) (some nonzero multiple of P meets every nonempty open), then <code>Below A (B·ĥ(c,P))</code> holds — bad reduction is confined to a finite set of places of total log-conductor ≤ B·ĥ, every regular top form has its smooth multipliers degree-bounded (eventually over compositum towers), its relative Faltings height is ≤ [K:ℚ]·B·ĥ, and Neron-model multipliers are likewise bounded; (2) OverGround: the same B yields the stronger <code>Over</code> bound for single generators, for the set of points of canonical height ≤ t, and for r linearly independent generators with bound (B·r)^r·reg(c,P); (3) HeightGap: points not of finite order have canonical height ≥ 1/B, and any rank-r subgroup Γ of A(K) has at most B·((B·T)^{1/2}+1)^r points of canonical height ≤ T.</p>
+<h2>Proof sketch</h2>
+<p>The goal <code>LangSilvermanConjecture.Statement</code> is the conjunction <code>LangSilverman ∧ OverGround ∧ HeightGap</code>. The proof (<code>w189314.w765667</code>) is a two-layer reduction: first the public statement is transported, componentwise, to three internal propositions; then each internal proposition is discharged by a deep library theorem. All mathematical content lives in the internal layer; the public layer is pure definitional plumbing.</p>
+<p><strong>Step 1 — Definitional identification (boilerplate, documentation only).</strong> <code>w189314.w685450</code> proves by <code>rfl</code> that all 13 public AbelianHeights building blocks (<code>placeOrder</code>, <code>IsAbovePlace</code>, <code>normalizedLogAbs</code>, <code>InLogLattice</code>, <code>specOver</code>, <code>sectionValue</code>, <code>IsInertiaAt</code>, <code>IsCompositum</code>, <code>RegularOn</code>, <code>IsSmoothPlace</code>, <code>smoothMultipliers</code>, <code>Eventually</code>, <code>Ground</code>) are definitionally equal to their canonical counterparts in the <code>w439130.w611278.*</code> / <code>w249175.*</code> namespaces. This is not used by the final proof term; it certifies that the bridges below are field-wise copies rather than new mathematics.</p>
+<p><strong>Step 2 — Structure bridges (boilerplate).</strong> Field-wise record copies are built in both directions: <code>toA</code>/<code>w095575</code> (abelian varieties ↔ <code>w864268</code>), <code>toM</code>/<code>ofM</code> (top-form models ↔ <code>w219925</code>), <code>toN</code>/<code>w127709</code> (Neron smooth models ↔ <code>w611878</code>), <code>toE</code>/<code>w220504</code> (embeddings ↔ <code>v106995</code>). <code>w189314.inverse</code> shows <code>toA</code> and <code>w095575</code> are mutually inverse by <code>rfl</code>. Each bridge just re-assigns the seven (or six) fields; no proof content.</p>
+<p><strong>Step 3 — Predicate transfer (mechanical, essential for the reduction).</strong></p>
+<ul>
+<li><code>w189314.w710103</code>: <code>Below A H ↔ w249175.w098372 (toA A) H</code>. The proof splits the conjunctions componentwise; the quantifier over top-form models is transported with <code>toM</code>/<code>ofM</code>, the quantifier over Neron models with <code>toN</code>/<code>w127709</code>, and the finite bad-place set and Faltings-height bound transfer directly.</li>
+<li><code>w189314.w569360</code>: <code>Over A H ↔ Poly.Over (toA A) H</code>, same pattern.</li>
+<li><code>w189314.w091736</code>: <code>LangSilverman ↔ w249175.Poly.w662277</code>, obtained by applying <code>w710103</code> in both directions to the output of <code>h</code> (resp. feeding <code>h</code> the bridged <code>w095575 A</code> and <code>w220504 c</code>).</li>
+<li><code>w189314.w968367</code>: <code>OverGround ↔ Poly.w674139</code>, via <code>w569360</code>.</li>
+<li><code>w189314.w051418</code>: <code>HeightGap ↔ Poly.w551207</code>, a direct field-wise translation (the bodies are literally the same up to the bridges).</li>
+<li><code>w189314.iff</code>: combines the three with <code>and_congr</code>, giving <code>Statement ↔ (w662277 ∧ w674139 ∧ w551207)</code> (wrapped with <code>type_of%</code> term wrappers).</li>
+</ul>
+<p><strong>Step 4 — The shared data bundle (deep input, opaque internals).</strong> <code>w249175.Poly.w413949</code> assembles an instance of the 24-condition bundle <code>w328335</code> from ~24 named theorems spanning the <code>Dual</code>, <code>w439130.w276051</code>, <code>w872523</code>, and <code>w249175.P</code> namespaces. <code>w872523.w196243 : v227629</code> is <code>w484720 w433116</code>. <code>w249175.Poly.w926195</code> combines these into the 12-component master bundle <code>w772755</code> (components: <code>w211960 i</code>, <code>a</code>, <code>w570314 i</code>, <code>w466581 i</code>, <code>w002171</code>, <code>w763837 i</code>, <code>w414180 i</code>, <code>w266261</code>, <code>w815783</code>, <code>w382422</code>, <code>w477995</code>, <code>w885608</code>).</p>
+<p><strong>Step 5 — LangSilverman.</strong> <code>w310353.w794066 := w249175.Poly.w794066 := w310231 (w926195 w413949 w872523.w196243)</code>. <code>w310231</code> (the main theorem of M31624(b)) applies the threshold theorem <code>w835481</code> (M31624(a)) to the bound instance produced by the finiteness-transfer component <code>o.w822188</code> at t = 1: the generation hypothesis is reduced to a singleton by rewriting <code>one_smul</code> and <code>Set.mem_singleton_iff</code> and using <code>AddSubgroup.subset_closure</code>.</p>
+<p><strong>Step 6 — HeightGap.</strong> <code>w310353.w938749 := w249175.Poly.w938749 := w514071 (w926195 w413949 w872523.w196243)</code>. Contrary to the glossary&#39;s &#39;trivial proposition&#39; description, the source shows <code>w514071</code> is a genuine derivation: it extracts the second component <code>q</code> of <code>w270791</code> (the number-field coefficient property), obtains two bounds <code>u, v</code> from <code>o.w361913</code> applied to <code>q</code> and <code>o.w312980 o.w670872</code>, then weakens them arithmetically — <code>a^3 ≤ (2d)^32</code> via <code>Nat.le_self_pow</code> and <code>omega</code>, and the counting bound via monotonicity of <code>Nat.sqrt</code> and <code>Nat.pow_le_pow_left</code>.</p>
+<p><strong>Step 7 — OverGround.</strong> <code>w310353.w013952 := w249175.Poly.w013952 := w900509 w413949 (fun … =&gt; c.w200652 w519636 g r s) Poly.w938749</code>. The supporting relation theorem is <code>w249175.w265480.w900509</code>, which derives the main relation property <code>w243048</code> from the bundle by applying <code>w249175.P.rel</code> (<code>main_relation_theorem</code>) to ~18 components extracted from <code>i : w328335</code> (<code>w232732 i</code>, <code>w994610 i</code>, <code>w723786 i</code>, <code>w570314 i</code>, <code>w763837 i</code>, <code>i.w356048</code>, …) plus global theorems (<code>w648178</code>, <code>w002171</code>, <code>w382422</code>, <code>w885608</code>, <code>w266261</code>, <code>w330121</code>, <code>w815783</code>, <code>w270537</code>, <code>w530906</code>, <code>w502385</code>, <code>w416904</code>). The OverGround statement then combines this lattice relation with <code>w519636</code> (<code>combined_properties_conjunction_holds_w519636_69944</code>, supplying <code>w200652</code>) and the HeightGap result <code>Poly.w938749</code> — so OverGround depends on HeightGap.</p>
+<p><strong>Step 8 — Conclusion.</strong> <code>w189314.w765667 := iff.2 ⟨w310353.w794066, w310353.w013952, w310353.w938749⟩</code>, yielding <code>Statement</code>.</p>
+<p>Essential mathematical steps: the three deep inputs (Steps 5–7) and the predicate transfers (Step 3). Everything else — the bridges, the <code>rfl</code> identification, the aliases <code>w310353.*</code>, the <code>type_of%</code> wrappers — is padding that exists only to reconcile the public and internal namespaces.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w189314.w765667</code> — LangSilvermanConjecture.Statement holds. <em>(Final theorem: applies iff.2 to the triple of deep inputs.)</em></li>
+<li><code>w189314.iff</code> — Statement ↔ (w662277 ∧ w674139 ∧ w551207), via and_congr of the three transfers. <em>(Reduces the public conjunction to the internal one.)</em></li>
+<li><code>w189314.w091736</code> — LangSilverman ↔ w249175.Poly.w662277. <em>(First conjunct transfer; uses w710103 and the bridges.)</em></li>
+<li><code>w189314.w968367</code> — OverGround ↔ w249175.Poly.w674139. <em>(Second conjunct transfer; uses w569360.)</em></li>
+<li><code>w189314.w051418</code> — HeightGap ↔ w249175.Poly.w551207. <em>(Third conjunct transfer; direct field-wise translation.)</em></li>
+<li><code>w189314.w710103</code> — Below A H ↔ w249175.w098372 (toA A) H. <em>(Predicate-level transfer of the height-bound condition.)</em></li>
+<li><code>w189314.w569360</code> — Over A H ↔ w249175.Poly.Over (toA A) H. <em>(Predicate-level transfer of the stronger Over condition.)</em></li>
+<li><code>w189314.w685450</code> — All 13 public AbelianHeights definitions are rfl-equal to their canonical counterparts. <em>(Documentation that the bridges are definitional; unused in the final term.)</em></li>
+<li><code>w189314.inverse</code> — toA and w095575 are mutually inverse (rfl). <em>(Sanity check that the abelian-variety bridge is an equivalence; unused downstream.)</em></li>
+<li><code>w249175.Poly.w794066</code> — w662277 holds, via w310231 applied to the bundle w926195 w413949 w872523.w196243. <em>(Deep input: LangSilverman bound.)</em></li>
+<li><code>w249175.Poly.w310231</code> — Derives w662277 from the threshold theorem w835481 using the finiteness-transfer component o.w822188 at t = 1, reducing generation to a singleton. <em>(Main theorem of M31624(b).)</em></li>
+<li><code>w249175.Poly.w938749</code> — w551207 holds, via w514071 applied to the same bundle. <em>(Deep input: HeightGap bound.)</em></li>
+<li><code>w249175.Poly.w514071</code> — Derives w551207 by extracting bounds u, v from w270791 (via o.w361913) and weakening them arithmetically (omega, sqrt/pow monotonicity). <em>(Genuine derivation; contradicts the &#39;trivial proposition&#39; glossary entry.)</em></li>
+<li><code>w249175.Poly.w013952</code> — w674139 holds, via w900509 w413949 (fun … =&gt; c.w200652 w519636 g r s) Poly.w938749. <em>(Deep input: OverGround bound; depends on HeightGap.)</em></li>
+<li><code>w249175.w265480.w900509</code> — From i : w328335 derives the main relation property w243048 by applying w249175.P.rel to ~18 bundle components plus global theorems. <em>(Central relation theorem feeding the OverGround pipeline.)</em></li>
+<li><code>w249175.Poly.w926195</code> — From i : w328335 and a : v227629 assembles the 12-component bundle w772755. <em>(Common engine feeding all three deep inputs.)</em></li>
+<li><code>w249175.Poly.w413949</code> — Constructs the 24-condition bundle w328335 from ~24 named theorems. <em>(Supplies the bulk of the mathematical data.)</em></li>
+<li><code>w872523.w196243</code> — v227629 holds, via w484720 w433116. <em>(Second input to the master bundle.)</em></li>
+<li><code>w439130.w276051.w031391.w519636</code> — combined_properties_conjunction (w997902) holds, supplying w200652 used in the OverGround proof. <em>(Feeds the enriched data used by OverGround.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional identification: 13 rfl-equalities (w685450) certify that public and canonical definitions coincide.</li>
+<li>Structure transport: field-wise record copies (toA/w095575, toM/ofM, toN/w127709, toE/w220504) with rfl round-trips.</li>
+<li>Predicate transfer via anonymous-constructor term-mode proofs (w710103, w569360), then and_congr (iff).</li>
+<li>Threshold instantiation: the master threshold theorem w835481 is applied at t = 1, with the generation hypothesis reduced to a singleton by one_smul/Set.mem_singleton_iff rewriting.</li>
+<li>Arithmetic weakening: Nat.le_self_pow, omega, Nat.sqrt monotonicity, Nat.pow_le_pow_left to pass from coefficient-property bounds to the explicit (2d)^32 constant.</li>
+<li>Bundle assembly: a 24-field Prop structure (w328335) and a 12-field structure (w772755) package the hypotheses consumed by the deep theorems.</li>
+<li>Dependency chaining: OverGround is derived from the lattice relation theorem plus the HeightGap result.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The bridges toA, w095575, toM, ofM, toN, w127709, toE, w220504 are pure field-wise copies; they exist only because public and canonical structures are separate declarations.</li>
+<li>w710103 and w569360 are long term-mode anonymous-constructor proofs that merely re-pair identical components — mechanical padding.</li>
+<li>w310353.w794066 / w013952 / w938749 are one-line aliases of w249175.Poly.* theorems.</li>
+<li>The <code>type_of% @…</code> wrappers in w189314.iff are term wrappers around the three deep theorems.</li>
+<li>w514071&#39;s proof uses generalize + omega for arithmetic weakening — boilerplate on top of a real derivation.</li>
+<li>w685450 and w189314.inverse are documentation; neither appears in the final proof term of w765667.</li>
+<li>The 24-field w413949 and 12-field w926195 bundles are large but each field is a single named-theorem application; the depth lies in the opaque named theorems, not the assembly.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w189314.inverse</code> — Not used by any transfer or by the final theorem; it is a round-trip sanity check and can be dropped or marked as a remark.</li>
+<li><code>w189314.w685450</code> — Documentation only; the final proof term never references it. Could be removed or replaced by a comment.</li>
+<li><code>w310353.w794066</code> — Pure alias of w249175.Poly.w794066; inline it.</li>
+<li><code>w310353.w013952</code> — Pure alias of w249175.Poly.w013952; inline it.</li>
+<li><code>w310353.w938749</code> — Pure alias of w249175.Poly.w938749; inline it.</li>
+<li><code>w189314.toM</code> — Could be made reducible or replaced by a structure-map instance, since the underlying definitions are rfl-equal (w685450).</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>Application mismatch: w013952 applies w900509 to three arguments, but the displayed signature of w249175.w265480.w900509 takes one explicit argument (i : w328335) and returns w243048; presumably w243048 unfolds to a Pi-type or there are implicit arguments. The exact typing is not visible.</li>
+<li>The anonymous <code>o</code> in w310231 and w514071 (with fields o.w822188, o.w361913, o.w312980, o.w670872, o.num) is presumably the w772755 bundle passed implicitly, but its binding is not visible in the provided source.</li>
+<li>The master theorems w835481 (threshold), w270791 (coefficient property), w249175.P.rel (main relation), and the structures w328335, w772755, v227629, w997902, w243048 are opaque; the actual height/point-counting mathematics lies deeper in the library.</li>
+<li>Whether w243048 is definitionally equal to w674139 (needed for w013952&#39;s typecheck) is not confirmed by the provided material.</li>
+<li>The glossary describes w514071 as a trivial unconditional proposition, but its source shows a genuine derivation from w270791; we follow the source, yet the role of the anonymous <code>o</code> in that derivation remains untraced.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

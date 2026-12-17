@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/ultraproduct_inverse_preserved.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/ultraproduct_inverse_preserved.lean (project-02; old path P/M14639.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M14639.lean" data-proposed="Modules/ultraproduct_inverse_preserved.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/ultraproduct_inverse_preserved.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/ultraproduct_inverse_preserved.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M14639.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/ultraproduct_inverse_preserved.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M14639.lean</code> · old module <code>P.M14639</code> · proposed module <code>Modules.ultraproduct_inverse_preserved</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">99 lines</span>
+    <span class="pill">3,873 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/m58238_main_structure.html">Modules/m58238_main_structure.lean</a> <span class="small muted">old: P/M58238.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/opaque_theorem_652370.html">Modules/opaque_theorem_652370.lean</a> <span class="small muted">old: P/M94525.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u144743"><span class="mini-kind">theorem</span> ultraproduct_inverse_preserved</a></li><li><a href="#u144744"><span class="mini-kind">theorem</span> ultraproduct_agreement_ae</a></li><li><a href="#u144745"><span class="mini-kind">theorem</span> zero_in_unit_ball</a></li><li><a href="#u144746"><span class="mini-kind">theorem</span> one_in_unit_ball_scheme_function_field_main_construction</a></li><li><a href="#u144747"><span class="mini-kind">theorem</span> neg_one_in_unit_ball</a></li><li><a href="#u144748"><span class="mini-kind">theorem</span> prop_implication_c_result</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u144743" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u144743">ultraproduct_inverse_preserved</a><code class="decl-old">w439130.w285463.v861911.w333621</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M14639.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ultraproduct_inverse_preserved {𝒰 : Ultrafilter ℕ} {L : ℕ → Type} [∀ k, Field (L k)] {Ω : Type}
+    [Field Ω] {ℓ : (∀ k, L k) →+* Ω} (h : ultraproduct_ring_homomorphism 𝒰 ℓ) (w : ∀ k, L k) :
+    ℓ (fun k =&gt; (w k)⁻¹) = (ℓ w)⁻¹</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w333621 {𝒰 : Ultrafilter ℕ} {L : ℕ → Type} [∀ k, Field (L k)] {Ω : Type}
+    [Field Ω] {ℓ : (∀ k, L k) →+* Ω} (h : v146281 𝒰 ℓ) (w : ∀ k, L k) :
+    ℓ (fun k =&gt; (w k)⁻¹) = (ℓ w)⁻¹</pre></details><div class="docstring"><p class="stmt">If ℓ is a limit along an ultrafilter of fields L k_flat_polynomial_setup, then ℓ of the pointwise inverse equals the inverse of ℓ.</p><p class="mean">Inverses are preserved by ultraproduct ring homomorphisms.</p></div><div class="decl-meta small muted">lines 10–27 · proof 555 B · sig 225 B · tags: ultraproduct, field, ring-homomorphism</div></section><section class="decl" id="u144744" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u144744">ultraproduct_agreement_ae</a><code class="decl-old">w439130.w285463.v861911.w399992</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M14639.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ultraproduct_agreement_ae {𝒰 : Ultrafilter ℕ} {L : ℕ → Type} [∀ k, Field (L k)] {Ω : Type}
+    [Field Ω] {ℓ : (∀ k, L k) →+* Ω} (h : ultraproduct_ring_homomorphism 𝒰 ℓ) {w w&#x27; : ∀ k, L k} (e : ℓ w = ℓ w&#x27;) :
+    ∀ᶠ k in (𝒰 : Filter ℕ), w k = w&#x27; k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w399992 {𝒰 : Ultrafilter ℕ} {L : ℕ → Type} [∀ k, Field (L k)] {Ω : Type}
+    [Field Ω] {ℓ : (∀ k, L k) →+* Ω} (h : v146281 𝒰 ℓ) {w w&#x27; : ∀ k, L k} (e : ℓ w = ℓ w&#x27;) :
+    ∀ᶠ k in (𝒰 : Filter ℕ), w k = w&#x27; k</pre></details><div class="docstring"><p class="stmt">If ℓ w = ℓ w&#x27; for an ultraproduct limit, then w k_flat_polynomial_setup = w&#x27; k_flat_polynomial_setup for almost all k_flat_polynomial_setup in the ultrafilter.</p><p class="mean">Ultraproduct equality implies almost-everywhere agreement.</p></div><div class="decl-meta small muted">lines 29–35 · proof 136 B · sig 252 B · tags: ultraproduct, filter, field</div></section><section class="decl" id="u144745" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u144745">zero_in_unit_ball</a><code class="decl-old">w439130.w285463.v861911.w501339</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M14639.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zero_in_unit_ball {L : Type} [Field L] {β : ℕ+ → Set L} (g : w862952 β) :
+    (0 : L) ∈ β 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w501339 {L : Type} [Field L] {β : ℕ+ → Set L} (g : w862952 β) :
+    (0 : L) ∈ β 1</pre></details><div class="docstring"><p class="stmt">For a valuation-like family β on a field_witt_vector_filtration_main L, 0 belongs to β 1.</p><p class="mean">The zero element lies in the unit-level set of a filtration.</p></div><div class="decl-meta small muted">lines 37–40 · proof 55 B · sig 99 B · tags: valuation, field, filtration</div></section><section class="decl" id="u144746" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u144746">one_in_unit_ball_scheme_function_field_main_construction</a><code class="decl-old">w439130.w285463.v861911.w964398</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M14639.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem one_in_unit_ball_scheme_function_field_main_construction {L : Type} [Field L] {β : ℕ+ → Set L} (g : w862952 β) :
+    (1 : L) ∈ β 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w964398 {L : Type} [Field L] {β : ℕ+ → Set L} (g : w862952 β) :
+    (1 : L) ∈ β 1</pre></details><div class="docstring"><p class="stmt">For a valuation-like family β on a field_witt_vector_filtration_main L, 1 belongs to β 1.</p><p class="mean">The unit element lies in the unit-level set of a filtration.</p></div><div class="decl-meta small muted">lines 42–45 · proof 55 B · sig 99 B · tags: valuation, field, filtration</div></section><section class="decl" id="u144747" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u144747">neg_one_in_unit_ball</a><code class="decl-old">w439130.w285463.v861911.w461388</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M14639.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem neg_one_in_unit_ball {L : Type} [Field L] {β : ℕ+ → Set L} (g : w862952 β) :
+    (-1 : L) ∈ β 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w461388 {L : Type} [Field L] {β : ℕ+ → Set L} (g : w862952 β) :
+    (-1 : L) ∈ β 1</pre></details><div class="docstring"><p class="stmt">For a valuation-like family β on a field_witt_vector_filtration_main L, −1 belongs to β 1.</p><p class="mean">The element −1 lies in the unit-level set of a filtration.</p></div><div class="decl-meta small muted">lines 47–50 · proof 58 B · sig 100 B · tags: valuation, field, filtration</div></section><section class="decl" id="u144748" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u144748">prop_implication_c_result</a><code class="decl-old">w439130.w285463.v861911.w213298</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M14639.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prop_implication_c_result : base_hypothesis_implies_conclusion_b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w213298 : w693131</pre></details><div class="docstring"><p class="stmt">Establishes prop_implication_c: one hypothesis implies one opaque conclusion.</p><p class="mean">Proves a logical implication between two opaque propositions.</p></div><div class="decl-meta small muted">lines 52–104 · proof 2108 B · sig 26 B · tags: logical_implication, opaque, propositional</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u144743" data-anchor="u144743">ultraproduct_inverse_preserved</a><a href="#u144744" data-anchor="u144744">ultraproduct_agreement_ae</a><a href="#u144745" data-anchor="u144745">zero_in_unit_ball</a><a href="#u144746" data-anchor="u144746">one_in_unit_ball_scheme_function_field_main_construction</a><a href="#u144747" data-anchor="u144747">neg_one_in_unit_ball</a><a href="#u144748" data-anchor="u144748">prop_implication_c_result</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

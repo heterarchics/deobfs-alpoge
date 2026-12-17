@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/algebraic_element_fixed_by_valuation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/algebraic_element_fixed_by_valuation.lean (project-zilber-pink; old path P/M87175.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M87175.lean" data-proposed="Modules/algebraic_element_fixed_by_valuation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/algebraic_element_fixed_by_valuation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/algebraic_element_fixed_by_valuation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M87175.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/algebraic_element_fixed_by_valuation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M87175.lean</code> · old module <code>P.M87175</code> · proposed module <code>Modules.algebraic_element_fixed_by_valuation</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">58 lines</span>
+    <span class="pill">4,975 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/generic_point_transfer.html">Modules/generic_point_transfer.lean</a> <span class="small muted">old: P/M87958.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/main_result_with_fewer_hypotheses.html">Modules/main_result_with_fewer_hypotheses.lean</a> <span class="small muted">old: P/M73182.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u351606"><span class="mini-kind">theorem</span> algebraic_element_fixed_by_valuation</a></li><li><a href="#u351607"><span class="mini-kind">theorem</span> evaluation_is_algebraic_galois_descent_valuation</a></li><li><a href="#u351608"><span class="mini-kind">theorem</span> fixed_element_under_valuation_automorphism</a></li><li><a href="#u351609"><span class="mini-kind">theorem</span> unit_eigenvalue_implies_galois_invariance</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u351606" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u351606">algebraic_element_fixed_by_valuation</a><code class="decl-old">w581521.w243304.w339835.w207307</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M87175.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem algebraic_element_fixed_by_valuation {c : ℂ} (h : IsAlgebraic ℚ c) : holds_for_all_large_primes_def fun _ V =&gt; c ∈ V ∧ ∀ σ : ℂ ≃+* ℂ, V.valuation (σ c - c) &lt; 1 → σ c = c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w207307 {c : ℂ} (h : IsAlgebraic ℚ c) : w274932 fun _ V =&gt; c ∈ V ∧ ∀ σ : ℂ ≃+* ℂ, V.valuation (σ c - c) &lt; 1 → σ c = c</pre></details><div class="docstring"><p class="stmt">For an algebraic number c, any ring automorphism σ with valuation(σ(c) - c) &lt; 1 must fix c.</p><p class="mean">Shows algebraic elements are rigid under small-valuation automorphisms.</p></div><div class="decl-meta small muted">lines 8–12 · proof 410 B · sig 147 B · tags: algebraic-number, valuation, automorphism, rigidity</div></section><section class="decl" id="u351607" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u351607">evaluation_is_algebraic_galois_descent_valuation</a><code class="decl-old">w581521.w243304.w339835.w779695</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M87175.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem evaluation_is_algebraic_galois_descent_valuation (h : m.v542217 k x) (f : T.R) : IsAlgebraic k (T.ev x f)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w779695 (h : m.v542217 k x) (f : T.R) : IsAlgebraic k (T.ev x f)</pre></details><div class="docstring"><p class="stmt">If m.rational_point_def k_flat_polynomial_setup x_algebraic_group_decomposition holds_free_lattice_evaluation, then evaluating x_algebraic_group_decomposition at_matrix_step_filtration_foundations any f in T.R yields an algebraic element over k.</p><p class="mean">Establishes algebraicity of evaluations under a structural hypothesis.</p></div><div class="decl-meta small muted">lines 15–20 · proof 561 B · sig 73 B · tags: algebraic, evaluation, field-theory</div></section><section class="decl" id="u351608" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u351608">fixed_element_under_valuation_automorphism</a><code class="decl-old">w581521.w243304.w339835.w860305</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M87175.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fixed_element_under_valuation_automorphism {f : T.R} (h : f ∈ T.v062926 m.Γ) : holds_for_all_large_primes_def fun _ V =&gt; ∀ x (σ : ℂ ≃+* ℂ), (∀ a ∈ V, IsAlgebraic ℚ a → V.valuation (σ a - a) &lt; 1) →
+    (∀ i, σ (T.ev x (m.z i)) = T.ev x (m.z i)) → σ (T.ev x f) = T.ev x f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w860305 {f : T.R} (h : f ∈ T.v062926 m.Γ) : w274932 fun _ V =&gt; ∀ x (σ : ℂ ≃+* ℂ), (∀ a ∈ V, IsAlgebraic ℚ a → V.valuation (σ a - a) &lt; 1) →
+    (∀ i, σ (T.ev x (m.z i)) = T.ev x (m.z i)) → σ (T.ev x f) = T.ev x f</pre></details><div class="docstring"><p class="stmt">For f in a specified set, any automorphism fixing certain evaluations and satisfying a valuation condition must fix f.</p><p class="mean">Proves rigidity of elements under valuation-constrained automorphisms.</p></div><div class="decl-meta small muted">lines 22–31 · proof 632 B · sig 249 B · tags: automorphism, valuation, fixed-point, algebraic</div></section><section class="decl" id="u351609" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u351609">unit_eigenvalue_implies_galois_invariance</a><code class="decl-old">w581521.w243304.w339835.w526872</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M87175.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem unit_eigenvalue_implies_galois_invariance (w507285 : group_ring_decomposition) : w868536</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w526872 (w507285 : w796849) : w868536</pre></details><div class="docstring"><p class="stmt">Given the unit eigenvalue condition, the Galois invariance statement holds_free_lattice_evaluation for finite sets of ring elements.</p><p class="mean">Derives Galois invariance of evaluations from the unit eigenvalue condition.</p></div><div class="decl-meta small muted">lines 33–61 · proof 2566 B · sig 46 B · tags: galois-theory, eigenvalue, field-automorphism</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u351606" data-anchor="u351606">algebraic_element_fixed_by_valuation</a><a href="#u351607" data-anchor="u351607">evaluation_is_algebraic_galois_descent_valuation</a><a href="#u351608" data-anchor="u351608">fixed_element_under_valuation_automorphism</a><a href="#u351609" data-anchor="u351609">unit_eigenvalue_implies_galois_invariance</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

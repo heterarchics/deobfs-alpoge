@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/j_invariant_differential_operator.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/j_invariant_differential_operator.lean (project-08; old path P/M70918.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-08" data-file="P/M70918.lean" data-proposed="Modules/j_invariant_differential_operator.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-08/index.html">project-08</a><span class="sep">/</span><span class="current">Modules/j_invariant_differential_operator.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/j_invariant_differential_operator.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-08&file=P/M70918.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-08/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/j_invariant_differential_operator.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M70918.lean</code> · old module <code>P.M70918</code> · proposed module <code>Modules.j_invariant_differential_operator</code></p>
+  <div class="module-badges">
+    <span class="pill">10 declarations</span>
+    <span class="pill">255 lines</span>
+    <span class="pill">14,264 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-08/Modules/tower_exponent_bound_valuation_height_bounds_5_2.html">Modules/tower_exponent_bound_valuation_height_bounds_5_2.lean</a> <span class="small muted">old: P/M22951.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-08/Modules/vanishing_implies_zero_instance.html">Modules/vanishing_implies_zero_instance.lean</a> <span class="small muted">old: P/M73104.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u223517"><span class="mini-kind">def</span> j_invariant_differential_operator</a></li><li><a href="#u223519"><span class="mini-kind">def</span> j_invariant_polynomial_form</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">8</span></h3><ul><li><a href="#u223518"><span class="mini-kind">theorem</span> j_invariant_operator_vanishes</a></li><li><a href="#u223520"><span class="mini-kind">theorem</span> j_invariant_operator_equals_polynomial</a></li><li><a href="#u223521"><span class="mini-kind">theorem</span> j_invariant_polynomial_difference_identity</a></li><li><a href="#u223522"><span class="mini-kind">theorem</span> weierstrass_cubic_transformation_identity</a></li><li><a href="#u223523"><span class="mini-kind">theorem</span> derivative_of_power_in_power_series</a></li><li><a href="#u223524"><span class="mini-kind">theorem</span> derivative_product_rule_power_series</a></li><li><a href="#u223525"><span class="mini-kind">theorem</span> hensel_lift_step_j_invariant</a></li><li><a href="#u223526"><span class="mini-kind">theorem</span> hensel_lift_full_step</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u223517" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u223517">j_invariant_differential_operator</a><code class="decl-old">w387988.w832615</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def j_invariant_differential_operator (j₀ : K) (φ : K⟦X⟧) : K⟦X⟧</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def w832615 (j₀ : K) (φ : K⟦X⟧) : K⟦X⟧</pre></details><div class="docstring"><p class="stmt">Defines a power_smooth_curve_4 series expression in j₀ and φ involving derivatives, with coefficients 1728, 1968, 2654208, resembling a j-invariant differential relation.</p><p class="mean">Constructs a differential polynomial in φ related to the j-invariant of an elliptic curve.</p></div><div class="decl-meta small muted">lines 13–20 · proof 471 B · sig 64 B · tags: j_invariant, power_series, differential, elliptic_curve</div></section><section class="decl" id="u223518" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223518">j_invariant_operator_vanishes</a><code class="decl-old">w387988.w976033</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem j_invariant_operator_vanishes {j₀ u : K} {φ : K⟦X⟧} (h : modular_equation_condition j₀ u φ) : j_invariant_differential_operator j₀ φ = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w976033 {j₀ u : K} {φ : K⟦X⟧} (h : w650034 j₀ u φ) : w832615 j₀ φ = 0</pre></details><div class="docstring"><p class="stmt">If the relation modular_equation_condition holds_free_lattice_evaluation between j₀, u, and φ, then the operator j_invariant_differential_operator applied to j₀ and φ equals zero.</p><p class="mean">Shows the differential j-invariant expression vanishes under a given condition.</p></div><div class="decl-meta small muted">lines 22–26 · proof 70 B · sig 91 B · tags: j_invariant, vanishing, power_series</div></section><section class="decl" id="u223519" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u223519">j_invariant_polynomial_form</a><span class="pill private">private</span><code class="decl-old">w387988.w568583</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def j_invariant_polynomial_form {R : Type*} [CommRing R] (c X y y₁ y₂ y₃ : R) : R</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w568583 {R : Type*} [CommRing R] (c X y y₁ y₂ y₃ : R) : R</pre></details><div class="docstring"><p class="stmt">Defines a polynomial expression in variables c, X, y, y₁, y₂, y₃ over a commutative ring, mirroring the structure of j_invariant_differential_operator.</p><p class="mean">Provides a ring-polynomial abstraction of the j-invariant differential operator.</p></div><div class="decl-meta small muted">lines 28–33 · proof 309 B · sig 76 B · tags: j_invariant, polynomial, commutative_ring</div></section><section class="decl" id="u223520" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223520">j_invariant_operator_equals_polynomial</a><span class="pill private">private</span><code class="decl-old">w387988.w292106</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem j_invariant_operator_equals_polynomial (j₀ : K) (φ : K⟦X⟧) :
+    j_invariant_differential_operator j₀ φ = j_invariant_polynomial_form (C j₀) X φ (derivative φ) (derivative (derivative φ))
+      (derivative (derivative (derivative φ)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w292106 (j₀ : K) (φ : K⟦X⟧) :
+    w832615 j₀ φ = w568583 (C j₀) X φ (derivative φ) (derivative (derivative φ))
+      (derivative (derivative (derivative φ)))</pre></details><div class="docstring"><p class="stmt">The power_smooth_curve_4 series operator j_invariant_differential_operator equals the polynomial j_invariant_polynomial_form evaluated at_matrix_step_filtration_foundations C_construction_and_lipschitz_estimates j₀, X, φ, and its first three derivatives.</p><p class="mean">Establishes that the power_smooth_curve_4 series definition coincides with the polynomial form.</p></div><div class="decl-meta small muted">lines 35–38 · proof 8 B · sig 190 B · tags: j_invariant, polynomial, power_series, equality</div></section><section class="decl" id="u223521" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223521">j_invariant_polynomial_difference_identity</a><span class="pill private">private</span><code class="decl-old">w387988.w237979</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem j_invariant_polynomial_difference_identity {R : Type*} [CommRing R] (c X Y s0 p1 p2 w042049 D w926895 E2 W w209888 m : R)
+    (hc : c = 0) (hW : X * W = Y * (m * (m + 1) * (m + 2) * D + X * w209888)) :
+    j_invariant_polynomial_form c X (X * (s0 + X * Y * D)) (p1 + X * Y * ((m + 2) * D + X * w926895)) (p2 + Y * E2) (w042049 +
+      W) - j_invariant_polynomial_form c X (X * s0) p1 p2 w042049 =
+      X ^ 3 * Y * (2 * (X - 1728) ^ 2 * (X ^ 2 * ((m + 2) * D + X * w926895) * (w042049 + W) * ((s0 + X * Y
+        * D)
+      ^ 2 * ((X * (s0 + X * Y * D)) - 1728) ^ 2) + p1 * (m * (m + 1) * (m + 2) * D + X * w209888) *
+        ((s0 + X
+      * Y * D) ^ 2 * ((X * (s0 + X * Y * D)) - 1728) ^ 2) + X ^ 2 * p1 * w042049 * D * (((s0 + X * Y *
+        D) +
+      s0) * ((X * (s0 + X * Y * D)) - 1728) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) -
+      3456))) - 3 * X * (X - 1728) ^ 2 * (E2 * ((p2 + Y * E2) + p2) * ((s0 + X * Y * D) ^ 2 * ((X
+        * (s0
+      + X * Y * D)) - 1728) ^ 2) + X * p2 ^ 2 * D * (((s0 + X * Y * D) + s0) * ((X * (s0 + X * Y *
+        D))
+      - 1728) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) - 3456))) + (X - 1728) ^ 2 *
+        (((m +
+      2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X * w926895)) + p1) * ((p1 + X * Y * ((m + 2) *
+        D + X
+      * w926895)) ^ 2 + p1 ^ 2) * ((X * (s0 + X * Y * D)) ^ 2 - 1968 * (X * (s0 + X * Y * D)) +
+        2654208) +
+      p1 ^ 4 * X * D * ((X * (s0 + X * Y * D)) + (X * s0) - 1968)) - (X ^ 2 - 1968 * X + 2654208) *
+      (((m + 2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X * w926895)) + p1) * ((s0 + X * Y * D) ^
+        2 *
+      ((X * (s0 + X * Y * D)) - 1728) ^ 2) + p1 ^ 2 * D * (((s0 + X * Y * D) + s0) * ((X * (s0 + X
+        * Y
+      * D)) - 1728) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) - 3456))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w237979 {R : Type*} [CommRing R] (c X Y s0 p1 p2 w042049 D w926895 E2 W w209888 m : R)
+    (hc : c = 0) (hW : X * W = Y * (m * (m + 1) * (m + 2) * D + X * w209888)) :
+    w568583 c X (X * (s0 + X * Y * D)) (p1 + X * Y * ((m + 2) * D + X * w926895)) (p2 + Y * E2) (w042049 +
+      W) - w568583 c X (X * s0) p1 p2 w042049 =
+      X ^ 3 * Y * (2 * (X - 1728) ^ 2 * (X ^ 2 * ((m + 2) * D + X * w926895) * (w042049 + W) * ((s0 + X * Y
+        * D)
+      ^ 2 * ((X * (s0 + X * Y * D)) - 1728) ^ 2) + p1 * (m * (m + 1) * (m + 2) * D + X * w209888) *
+        ((s0 + X
+      * Y * D) ^ 2 * ((X * (s0 + X * Y * D)) - 1728) ^ 2) + X ^ 2 * p1 * w042049 * D * (((s0 + X * Y *
+        D) +
+      s0) * ((X * (s0 + X * Y * D)) - 1728) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) -
+      3456))) - 3 * X * (X - 1728) ^ 2 * (E2 * ((p2 + Y * E2) + p2) * ((s0 + X * Y * D) ^ 2 * ((X
+        * (s0
+      + X * Y * D)) - 1728) ^ 2) + X * p2 ^ 2 * D * (((s0 + X * Y * D) + s0) * ((X * (s0 + X * Y *
+        D))
+      - 1728) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) - 3456))) + (X - 1728) ^ 2 *
+        (((m +
+      2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X * w926895)) + p1) * ((p1 + X * Y * ((m + 2) *
+        D + X
+      * w926895)) ^ 2 + p1 ^ 2) * ((X * (s0 + X * Y * D)) ^ 2 - 1968 * (X * (s0 + X * Y * D)) +
+        2654208) +
+      p1 ^ 4 * X * D * ((X * (s0 + X * Y * D)) + (X * s0) - 1968)) - (X ^ 2 - 1968 * X + 2654208) *
+      (((m + 2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X * w926895)) + p1) * ((s0 + X * Y * D) ^
+        2 *
+      ((X * (s0 + X * Y * D)) - 1728) ^ 2) + p1 ^ 2 * D * (((s0 + X * Y * D) + s0) * ((X * (s0 + X
+        * Y
+      * D)) - 1728) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) - 3456))))</pre></details><div class="docstring"><p class="stmt">Under c=0 and a constraint on X*vojta_zmod_two_field, the difference of two evaluations of j_invariant_polynomial_form equals a long explicit polynomial identity.</p><p class="mean">Proves a detailed polynomial identity arising from the j-invariant construction.</p></div><div class="decl-meta small muted">lines 40–71 · proof 162 B · sig 1781 B · tags: j_invariant, polynomial_identity, commutative_ring, algebraic</div></section><section class="decl" id="u223522" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223522">weierstrass_cubic_transformation_identity</a><span class="pill private">private</span><code class="decl-old">w387988.w341077</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=73">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem weierstrass_cubic_transformation_identity {R : Type*} [CommRing R] (c X Y s0 p1 p2 w042049 D w926895 E2 W w209888 m
+  : R)
+    (hc : c = 1728) (hW : X * W = Y * (m * (m + 1) * (m + 2) * D + X * w209888)) :
+    j_invariant_polynomial_form c X (X * (s0 + X * Y * D)) (p1 + X * Y * ((m + 2) * D + X * w926895)) (p2 + Y * E2) (w042049 +
+      W) - j_invariant_polynomial_form c X (X * s0) p1 p2 w042049 =
+      X ^ 3 * Y * (2 * (1728 + X) ^ 2 * (X ^ 2 * ((m + 2) * D + X * w926895) * (w042049 + W) * ((s0 + X * Y
+        * D)
+      ^ 2 * (1728 + (X * (s0 + X * Y * D))) ^ 2) + p1 * (m * (m + 1) * (m + 2) * D + X * w209888) *
+        ((s0 + X
+      * Y * D) ^ 2 * (1728 + (X * (s0 + X * Y * D))) ^ 2) + X ^ 2 * p1 * w042049 * D * (((s0 + X * Y *
+        D) +
+      s0) * (1728 + (X * (s0 + X * Y * D))) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) +
+      3456))) - 3 * X * (1728 + X) ^ 2 * (E2 * ((p2 + Y * E2) + p2) * ((s0 + X * Y * D) ^ 2 *
+        (1728 +
+      (X * (s0 + X * Y * D))) ^ 2) + X * p2 ^ 2 * D * (((s0 + X * Y * D) + s0) * (1728 + (X * (s0
+        + X *
+      Y * D))) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) + 3456))) + (1728 + X) ^ 2 *
+        (((m
+      + 2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X * w926895)) + p1) * ((p1 + X * Y * ((m + 2)
+        * D +
+      X * w926895)) ^ 2 + p1 ^ 2) * ((1728 + (X * (s0 + X * Y * D))) ^ 2 - 1968 * (1728 + (X * (s0 + X
+        * Y *
+      D))) + 2654208) + p1 ^ 4 * X * D * ((X * (s0 + X * Y * D)) + (X * s0) + 1488)) - ((1728 + X)
+        ^ 2
+      - 1968 * (1728 + X) + 2654208) * (((m + 2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X *
+        w926895))
+      + p1) * ((s0 + X * Y * D) ^ 2 * (1728 + (X * (s0 + X * Y * D))) ^ 2) + p1 ^ 2 * D * (((s0 +
+        X * Y
+      * D) + s0) * (1728 + (X * (s0 + X * Y * D))) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X *
+      s0) + 3456))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w341077 {R : Type*} [CommRing R] (c X Y s0 p1 p2 w042049 D w926895 E2 W w209888 m
+  : R)
+    (hc : c = 1728) (hW : X * W = Y * (m * (m + 1) * (m + 2) * D + X * w209888)) :
+    w568583 c X (X * (s0 + X * Y * D)) (p1 + X * Y * ((m + 2) * D + X * w926895)) (p2 + Y * E2) (w042049 +
+      W) - w568583 c X (X * s0) p1 p2 w042049 =
+      X ^ 3 * Y * (2 * (1728 + X) ^ 2 * (X ^ 2 * ((m + 2) * D + X * w926895) * (w042049 + W) * ((s0 + X * Y
+        * D)
+      ^ 2 * (1728 + (X * (s0 + X * Y * D))) ^ 2) + p1 * (m * (m + 1) * (m + 2) * D + X * w209888) *
+        ((s0 + X
+      * Y * D) ^ 2 * (1728 + (X * (s0 + X * Y * D))) ^ 2) + X ^ 2 * p1 * w042049 * D * (((s0 + X * Y *
+        D) +
+      s0) * (1728 + (X * (s0 + X * Y * D))) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) +
+      3456))) - 3 * X * (1728 + X) ^ 2 * (E2 * ((p2 + Y * E2) + p2) * ((s0 + X * Y * D) ^ 2 *
+        (1728 +
+      (X * (s0 + X * Y * D))) ^ 2) + X * p2 ^ 2 * D * (((s0 + X * Y * D) + s0) * (1728 + (X * (s0
+        + X *
+      Y * D))) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X * s0) + 3456))) + (1728 + X) ^ 2 *
+        (((m
+      + 2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X * w926895)) + p1) * ((p1 + X * Y * ((m + 2)
+        * D +
+      X * w926895)) ^ 2 + p1 ^ 2) * ((1728 + (X * (s0 + X * Y * D))) ^ 2 - 1968 * (1728 + (X * (s0 + X
+        * Y *
+      D))) + 2654208) + p1 ^ 4 * X * D * ((X * (s0 + X * Y * D)) + (X * s0) + 1488)) - ((1728 + X)
+        ^ 2
+      - 1968 * (1728 + X) + 2654208) * (((m + 2) * D + X * w926895) * ((p1 + X * Y * ((m + 2) * D + X *
+        w926895))
+      + p1) * ((s0 + X * Y * D) ^ 2 * (1728 + (X * (s0 + X * Y * D))) ^ 2) + p1 ^ 2 * D * (((s0 +
+        X * Y
+      * D) + s0) * (1728 + (X * (s0 + X * Y * D))) ^ 2 + X * s0 ^ 2 * ((X * (s0 + X * Y * D)) + (X *
+      s0) + 3456))))</pre></details><div class="docstring"><p class="stmt">A polynomial identity over a commutative ring relating a function j_invariant_polynomial_form evaluated at_matrix_step_filtration_foundations transformed arguments to a large explicit polynomial expression.</p><p class="mean">Key algebraic identity for Weierstrass sigma-function transformations under parameter shifts.</p></div><div class="decl-meta small muted">lines 73–107 · proof 162 B · sig 1836 B · tags: elliptic-curve, polynomial-identity, weierstrass</div></section><section class="decl" id="u223523" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223523">derivative_of_power_in_power_series</a><span class="pill private">private</span><code class="decl-old">w387988.w144504</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivative_of_power_in_power_series (j : ℕ) :
+    (X : K⟦X⟧) * derivative (X ^ j) = (j : K⟦X⟧) * X ^ j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w144504 (j : ℕ) :
+    (X : K⟦X⟧) * derivative (X ^ j) = (j : K⟦X⟧) * X ^ j</pre></details><div class="docstring"><p class="stmt">The derivative of X^j in formal power_smooth_curve_4 series K⟦X⟧ equals j * X^j.</p><p class="mean">Standard power_smooth_curve_4 rule for the derivative of monomials in formal power_smooth_curve_4 series.</p></div><div class="decl-meta small muted">lines 109–116 · proof 157 B · sig 101 B · tags: formal-power-series, derivative, power-rule</div></section><section class="decl" id="u223524" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223524">derivative_product_rule_power_series</a><span class="pill private">private</span><code class="decl-old">w387988.w708509</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=118">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivative_product_rule_power_series (a b : K⟦X⟧) :
+    derivative (a * b) = a * derivative b + b * derivative a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w708509 (a b : K⟦X⟧) :
+    derivative (a * b) = a * derivative b + b * derivative a</pre></details><div class="docstring"><p class="stmt">The derivative of a product a*b in K⟦X⟧ satisfies the Leibniz rule: derivative(a*b) = a*derivative(b) + b*derivative(a).</p><p class="mean">Product rule for formal power_smooth_curve_4 series derivatives.</p></div><div class="decl-meta small muted">lines 118–121 · proof 59 B · sig 104 B · tags: formal-power-series, derivative, product-rule</div></section><section class="decl" id="u223525" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223525">hensel_lift_step_j_invariant</a><span class="pill private">private</span><code class="decl-old">w387988.w781237</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=123">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem hensel_lift_step_j_invariant [CharZero K] {j₀ : ℤ} (w095346 : j₀ = 0 ∨ j₀ = 1728) {u : K}
+    (hu : u ≠ 0) {φ ψ : K⟦X⟧} (w018247 : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u)
+    (hφ : j_invariant_differential_operator (j₀ : K) φ = 0) {m : ℕ} (hn : (X : K⟦X⟧) ^ (m + 2) ∣ ψ - φ)
+    (hψ : (X : K⟦X⟧) ^ (m + 4) ∣ j_invariant_differential_operator (j₀ : K) ψ) : (X : K⟦X⟧) ^ (m + 3) ∣ ψ - φ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w781237 [CharZero K] {j₀ : ℤ} (w095346 : j₀ = 0 ∨ j₀ = 1728) {u : K}
+    (hu : u ≠ 0) {φ ψ : K⟦X⟧} (w018247 : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u)
+    (hφ : w832615 (j₀ : K) φ = 0) {m : ℕ} (hn : (X : K⟦X⟧) ^ (m + 2) ∣ ψ - φ)
+    (hψ : (X : K⟦X⟧) ^ (m + 4) ∣ w832615 (j₀ : K) ψ) : (X : K⟦X⟧) ^ (m + 3) ∣ ψ - φ</pre></details><div class="docstring"><p class="stmt">Under divisibility and vanishing conditions on a j-invariant operator, X^(m+3) divides ψ - φ given X^(m+2) | ψ - φ and X^(m+4) | operator(ψ).</p><p class="mean">Hensel-lifting step improving divisibility for solutions to j-invariant equations.</p></div><div class="decl-meta small muted">lines 123–240 · proof 7022 B · sig 384 B · tags: hensel-lifting, j-invariant, formal-power-series</div></section><section class="decl" id="u223526" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u223526">hensel_lift_full_step</a><code class="decl-old">w387988.w379448</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M70918.lean&amp;line=242">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem hensel_lift_full_step [CharZero K] {j₀ : ℤ} (w095346 : j₀ = 0 ∨ j₀ = 1728) {u : K} (hu : u
+  ≠ 0)
+    {φ ψ : K⟦X⟧} (w018247 : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u) (w774950 : constantCoeff ψ = 0)
+    (w368949 : coeff 1 ψ = u) (hφ : j_invariant_differential_operator (j₀ : K) φ = 0) {N : ℕ}
+    (hψ : (X : K⟦X⟧) ^ N ∣ j_invariant_differential_operator (j₀ : K) ψ) : (X : K⟦X⟧) ^ (N - 1) ∣ ψ - φ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w379448 [CharZero K] {j₀ : ℤ} (w095346 : j₀ = 0 ∨ j₀ = 1728) {u : K} (hu : u
+  ≠ 0)
+    {φ ψ : K⟦X⟧} (w018247 : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u) (w774950 : constantCoeff ψ = 0)
+    (w368949 : coeff 1 ψ = u) (hφ : w832615 (j₀ : K) φ = 0) {N : ℕ}
+    (hψ : (X : K⟦X⟧) ^ N ∣ w832615 (j₀ : K) ψ) : (X : K⟦X⟧) ^ (N - 1) ∣ ψ - φ</pre></details><div class="docstring"><p class="stmt">If φ,ψ share constant_polynomial_degree_bound_instances term 0 and first coefficient u, and X^N divides the j-invariant operator applied to ψ, then X^(N-1) divides ψ - φ.</p><p class="mean">Hensel-lifting result reducing the divisibility gap by one for j-invariant solutions.</p></div><div class="decl-meta small muted">lines 242–264 · proof 692 B · sig 388 B · tags: hensel-lifting, j-invariant, formal-power-series</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u223517" data-anchor="u223517">j_invariant_differential_operator</a><a href="#u223519" data-anchor="u223519">j_invariant_polynomial_form</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u223518" data-anchor="u223518">j_invariant_operator_vanishes</a><a href="#u223520" data-anchor="u223520">j_invariant_operator_equals_polynomial</a><a href="#u223521" data-anchor="u223521">j_invariant_polynomial_difference_identity</a><a href="#u223522" data-anchor="u223522">weierstrass_cubic_transformation_identity</a><a href="#u223523" data-anchor="u223523">derivative_of_power_in_power_series</a><a href="#u223524" data-anchor="u223524">derivative_product_rule_power_series</a><a href="#u223525" data-anchor="u223525">hensel_lift_step_j_invariant</a><a href="#u223526" data-anchor="u223526">hensel_lift_full_step</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

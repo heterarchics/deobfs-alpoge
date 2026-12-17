@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/root_sum_equals_coefficient.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/root_sum_equals_coefficient.lean (project-02; old path P/M57240.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M57240.lean" data-proposed="Modules/root_sum_equals_coefficient.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/root_sum_equals_coefficient.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/root_sum_equals_coefficient.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M57240.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/root_sum_equals_coefficient.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M57240.lean</code> · old module <code>P.M57240</code> · proposed module <code>Modules.root_sum_equals_coefficient</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">100 lines</span>
+    <span class="pill">5,722 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/trinomial_polynomial.html">Modules/trinomial_polynomial.lean</a> <span class="small muted">old: P/M73727.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/conjunction_bundle_instance_schannuel_implication_chain.html">Modules/conjunction_bundle_instance_schannuel_implication_chain.lean</a> <span class="small muted">old: P/M76995.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u164696"><span class="mini-kind">theorem</span> root_sum_equals_coefficient</a></li><li><a href="#u164697"><span class="mini-kind">theorem</span> root_absolute_value_bound_root_separation_and_height</a></li><li><a href="#u164698"><span class="mini-kind">theorem</span> root_pair_separation_bound</a></li><li><a href="#u164699"><span class="mini-kind">theorem</span> mul_height_lower_bound</a></li><li><a href="#u164700"><span class="mini-kind">theorem</span> instance_schannuel_implication_chain_3</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u164696" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164696">root_sum_equals_coefficient</a><code class="decl-old">w439130.w705092.w564828.w475116.w232788</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M57240.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem root_sum_equals_coefficient {E : Type} [Field E] {n : ℕ} {u : E} {α : Fin (n + 1) → E}
+    (h : v220501 n u = ∏ i, (X - C (α i))) : ∑ i, α i = -u ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w232788 {E : Type} [Field E] {n : ℕ} {u : E} {α : Fin (n + 1) → E}
+    (h : v220501 n u = ∏ i, (X - C (α i))) : ∑ i, α i = -u ^ n</pre></details><div class="docstring"><p class="stmt">If a degree-(n+1) polynomial factors as the product of (X - α_i), then the sum of the roots α_i equals -u^n.</p><p class="mean">Relates the sum of polynomial roots to a specific coefficient via Vieta&#x27;s formula.</p></div><div class="decl-meta small muted">lines 13–20 · proof 441 B · sig 149 B · tags: polynomial, roots, Vieta, coefficient</div></section><section class="decl" id="u164697" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164697">root_absolute_value_bound_root_separation_and_height</a><code class="decl-old">w439130.w705092.w564828.w475116.w156197</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M57240.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem root_absolute_value_bound_root_separation_and_height {E : Type} [Field E] {n : ℕ} (hn : 0 &lt; n) {u : E} {α : Fin (n + 1) → E}
+    (h : v220501 n u = ∏ i, (X - C (α i))) (v : AbsoluteValue E ℝ) (w573381 : v n = n) :
+    ∃ j, v (α j) ≤ (n : ℝ) ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w156197 {E : Type} [Field E] {n : ℕ} (hn : 0 &lt; n) {u : E} {α : Fin (n + 1) → E}
+    (h : v220501 n u = ∏ i, (X - C (α i))) (v : AbsoluteValue E ℝ) (w573381 : v n = n) :
+    ∃ j, v (α j) ≤ (n : ℝ) ^ n</pre></details><div class="docstring"><p class="stmt">If a polynomial factors into linear terms and an absolute value sends n to n, then at_matrix_step_filtration_foundations least one root has absolute value at_matrix_step_filtration_foundations most n^n.</p><p class="mean">Guarantees a small root in absolute value for a factored polynomial.</p></div><div class="decl-meta small muted">lines 22–34 · proof 691 B · sig 225 B · tags: absolute value, root bound, polynomial factorization</div></section><section class="decl" id="u164698" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164698">root_pair_separation_bound</a><code class="decl-old">w439130.w705092.w564828.w475116.w500133</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M57240.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem root_pair_separation_bound {E : Type} [Field E] {n : ℕ} (hn : 0 &lt; n) {u : E} {α : Fin (n + 1) → E}
+    (h : v220501 n u = ∏ i, (X - C (α i))) (v : AbsoluteValue E ℝ) (w573381 : v n = n) {t : ℝ}
+    (ht : 2 * (n + 1) * (n : ℝ) ^ n ≤ t) (htu : t ≤ v u) :
+    ∃ p : Fin (n + 1) × Fin (n + 1), t ^ n / (2 * (n + 1)) ≤ v (α p.1 - α p.2)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w500133 {E : Type} [Field E] {n : ℕ} (hn : 0 &lt; n) {u : E} {α : Fin (n + 1) → E}
+    (h : v220501 n u = ∏ i, (X - C (α i))) (v : AbsoluteValue E ℝ) (w573381 : v n = n) {t : ℝ}
+    (ht : 2 * (n + 1) * (n : ℝ) ^ n ≤ t) (htu : t ≤ v u) :
+    ∃ p : Fin (n + 1) × Fin (n + 1), t ^ n / (2 * (n + 1)) ≤ v (α p.1 - α p.2)</pre></details><div class="docstring"><p class="stmt">Under the same factorization and absolute value setup, if t bounds_semiabelian v u from above, then some pair_smooth_curve_4 of roots has absolute difference at_matrix_step_filtration_foundations least t^n / (2(n+1)).</p><p class="mean">Provides a lower bound on the separation between some pair_smooth_curve_4 of roots.</p></div><div class="decl-meta small muted">lines 36–58 · proof 974 B · sig 346 B · tags: root separation, absolute value, pigeonhole</div></section><section class="decl" id="u164699" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164699">mul_height_lower_bound</a><code class="decl-old">w439130.w705092.w564828.w475116.w014401</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M57240.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem mul_height_lower_bound {E ι : Type} [Field E] [NumberField E] [Finite ι] (x : ι → E) {K : ℕ} (hK : 0 &lt; K) {c : ℝ}
+    (hc : 0 &lt; c) (hinf : ∀ v : InfinitePlace E, ∃ p, c ≤ v (x p)) (hfin : ∀ w : FinitePlace E, ∃ p, w K ≤ w (x p)) :
+    (c / K) ^ finrank ℚ E ≤ mulHeight x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w014401 {E ι : Type} [Field E] [NumberField E] [Finite ι] (x : ι → E) {K : ℕ} (hK : 0 &lt; K) {c : ℝ}
+    (hc : 0 &lt; c) (hinf : ∀ v : InfinitePlace E, ∃ p, c ≤ v (x p)) (hfin : ∀ w : FinitePlace E, ∃ p, w K ≤ w (x p)) :
+    (c / K) ^ finrank ℚ E ≤ mulHeight x</pre></details><div class="docstring"><p class="stmt">For a finite tuple in a number field_witt_vector_filtration_main with lower bounds_semiabelian at_matrix_step_filtration_foundations infinite and finite places, the multiplicative height is at_matrix_step_filtration_foundations least (c/K) raised to the degree over ℚ.</p><p class="mean">Gives a lower bound on the multiplicative height from place-wise bounds.</p></div><div class="decl-meta small muted">lines 60–81 · proof 1164 B · sig 289 B · tags: height, number field, lower bound, places</div></section><section class="decl" id="u164700" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164700">instance_schannuel_implication_chain_3</a><code class="decl-old">w439130.w705092.w564828.w284971</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M57240.lean&amp;line=85">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem instance_schannuel_implication_chain_3 : implication_finite_to_infinite_place</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w284971 : w042115</pre></details><div class="docstring"><p class="stmt">Establishes the proposition or structure implication_finite_to_infinite_place.</p><p class="mean">Declares or proves the opaque statement implication_finite_to_infinite_place.</p></div><div class="decl-meta small muted">lines 85–104 · proof 1226 B · sig 26 B · tags: opaque, declaration</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u164696" data-anchor="u164696">root_sum_equals_coefficient</a><a href="#u164697" data-anchor="u164697">root_absolute_value_bound_root_separation_and_height</a><a href="#u164698" data-anchor="u164698">root_pair_separation_bound</a><a href="#u164699" data-anchor="u164699">mul_height_lower_bound</a><a href="#u164700" data-anchor="u164700">instance_schannuel_implication_chain_3</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

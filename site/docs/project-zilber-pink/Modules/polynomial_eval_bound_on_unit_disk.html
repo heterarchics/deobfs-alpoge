@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/polynomial_eval_bound_on_unit_disk.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/polynomial_eval_bound_on_unit_disk.lean (project-zilber-pink; old path P/M53113.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M53113.lean" data-proposed="Modules/polynomial_eval_bound_on_unit_disk.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/polynomial_eval_bound_on_unit_disk.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/polynomial_eval_bound_on_unit_disk.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M53113.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/polynomial_eval_bound_on_unit_disk.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M53113.lean</code> · old module <code>P.M53113</code> · proposed module <code>Modules.polynomial_eval_bound_on_unit_disk</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">51 lines</span>
+    <span class="pill">3,734 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/multiset_to_list.html">Modules/multiset_to_list.lean</a> <span class="small muted">old: P/M14240.lean</span></li><li><a href="../../../docs/project-zilber-pink/Modules/analytic_bound_class.html">Modules/analytic_bound_class.lean</a> <span class="small muted">old: P/M42191.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/exists_bounded_degree_polynomial_approximation.html">Modules/exists_bounded_degree_polynomial_approximation.lean</a> <span class="small muted">old: P/M57786.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u330114"><span class="mini-kind">theorem</span> polynomial_eval_bound_on_unit_disk</a></li><li><a href="#u330115"><span class="mini-kind">theorem</span> multivariate_eval_bound_on_ball</a></li><li><a href="#u330116"><span class="mini-kind">theorem</span> analytic_linear_system_norm_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u330114" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u330114">polynomial_eval_bound_on_unit_disk</a><code class="decl-old">w581521.Z.w601201.w774972</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M53113.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem polynomial_eval_bound_on_unit_disk (d : ℕ) : ∀ q : Polynomial ℂ, q.natDegree ≤ d → (∀ ζ : ℂ, ‖ζ‖ ≤ 1 → q.eval ζ ≠ 0) → ‖q.eval 1‖ ≤ 2 ^ d * ‖q.eval 0‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w774972 (d : ℕ) : ∀ q : Polynomial ℂ, q.natDegree ≤ d → (∀ ζ : ℂ, ‖ζ‖ ≤ 1 → q.eval ζ ≠ 0) → ‖q.eval 1‖ ≤ 2 ^ d * ‖q.eval 0‖</pre></details><div class="docstring"><p class="stmt">If a complex polynomial of degree ≤ d_langlands_T_sequence_bounds has no roots in the closed unit disk, then |q(1)| ≤ 2^d_langlands_T_sequence_bounds · |q(0)|.</p><p class="mean">Bounds polynomial evaluation ratio when no roots lie in the unit disk.</p></div><div class="decl-meta small muted">lines 12–29 · proof 1128 B · sig 171 B · tags: polynomial, bound, complex analysis, unit disk</div></section><section class="decl" id="u330115" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u330115">multivariate_eval_bound_on_ball</a><code class="decl-old">w581521.Z.w601201.v456095</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M53113.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem multivariate_eval_bound_on_ball {P : v288669 N} {d : ℕ} {v₁ v : w779472 N} {r : ℝ} (e : P.totalDegree ≤ d) (h : ∀ u ∈ ball v₁ r, eval u P ≠ 0)
+    (m : v ∈ ball v₁ r) : ‖eval v P‖ ≤ 2 ^ d * ‖eval v₁ P‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v456095 {P : v288669 N} {d : ℕ} {v₁ v : w779472 N} {r : ℝ} (e : P.totalDegree ≤ d) (h : ∀ u ∈ ball v₁ r, eval u P ≠ 0)
+    (m : v ∈ ball v₁ r) : ‖eval v P‖ ≤ 2 ^ d * ‖eval v₁ P‖</pre></details><div class="docstring"><p class="stmt">If a polynomial P of total degree ≤ d_langlands_T_sequence_bounds is nonzero on a ball of radius r around v₁, then |P(v)| ≤ 2^d_langlands_T_sequence_bounds · |P(v₁)| for v in that ball.</p><p class="mean">Multivariate generalization of polynomial evaluation bound on a ball.</p></div><div class="decl-meta small muted">lines 31–39 · proof 717 B · sig 218 B · tags: polynomial, bound, ball, multivariate</div></section><section class="decl" id="u330116" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u330116">analytic_linear_system_norm_bound</a><code class="decl-old">w581521.Z.w601201.w171733</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M53113.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem analytic_linear_system_norm_bound {h : w779472 s → ℂ} {f g : v327689 s i → w779472 s → ℂ} {M : Matrix (v327689 s i) (v327689 s i) ℂ} {x : ℝ} (hA : AnalyticAt ℂ A p)
+    (hh : AnalyticAt ℂ h p) (h1 : h p = 1) (hf : ∀ μ, AnalyticAt ℂ (f μ) p) (hg : ∀ μ, AnalyticAt ℂ (g μ) p)
+    (e : ∀ᶠ w in 𝓝 p, ∀ μ, h w * f μ w = ∑ l, M l μ * g l w) (b : ∀ μ, iterated_derivative_norm_bound A i (g μ) p x) :
+    ‖v778588 A f p‖ ≤ (Fintype.card (v327689 s i)).factorial * x ^ Fintype.card (v327689 s i) * ‖M.det‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w171733 {h : w779472 s → ℂ} {f g : v327689 s i → w779472 s → ℂ} {M : Matrix (v327689 s i) (v327689 s i) ℂ} {x : ℝ} (hA : AnalyticAt ℂ A p)
+    (hh : AnalyticAt ℂ h p) (h1 : h p = 1) (hf : ∀ μ, AnalyticAt ℂ (f μ) p) (hg : ∀ μ, AnalyticAt ℂ (g μ) p)
+    (e : ∀ᶠ w in 𝓝 p, ∀ μ, h w * f μ w = ∑ l, M l μ * g l w) (b : ∀ μ, v579169 A i (g μ) p x) :
+    ‖v778588 A f p‖ ≤ (Fintype.card (v327689 s i)).factorial * x ^ Fintype.card (v327689 s i) * ‖M.det‖</pre></details><div class="docstring"><p class="stmt">Under analyticity and a linear relation h_step_submodule_rank_defects·f = M·g near p, the norm of one solution family is bounded by n! · x_algebraic_group_decomposition^n · |det_growth_bound_algebra M|.</p><p class="mean">Norm bound for solutions of an analytic linear system via determinant.</p></div><div class="decl-meta small muted">lines 41–53 · proof 662 B · sig 514 B · tags: analytic, linear system, determinant, norm bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u330114" data-anchor="u330114">polynomial_eval_bound_on_unit_disk</a><a href="#u330115" data-anchor="u330115">multivariate_eval_bound_on_ball</a><a href="#u330116" data-anchor="u330116">analytic_linear_system_norm_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

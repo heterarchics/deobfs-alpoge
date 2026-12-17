@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/transcendence_degree_compression.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/transcendence_degree_compression.lean (project-01; old path P/M28761.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M28761.lean" data-proposed="Modules/transcendence_degree_compression.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/transcendence_degree_compression.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/transcendence_degree_compression.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M28761.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/transcendence_degree_compression.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M28761.lean</code> · old module <code>P.M28761</code> · proposed module <code>Modules.transcendence_degree_compression</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">89 lines</span>
+    <span class="pill">6,438 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/derivation_aeval_chain_rule_transcendence_degree_derivations.html">Modules/derivation_aeval_chain_rule_transcendence_degree_derivations.lean</a> <span class="small muted">old: P/M81446.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/auxiliary_data_implies_linear_independence_gl_reduction.html">Modules/auxiliary_data_implies_linear_independence_gl_reduction.lean</a> <span class="small muted">old: P/M04675.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u36137"><span class="mini-kind">theorem</span> transcendence_degree_compression</a></li><li><a href="#u36138"><span class="mini-kind">theorem</span> linear_form_coefficient_extraction</a></li><li><a href="#u36139"><span class="mini-kind">theorem</span> prime_ideal_jacobian_rank</a></li><li><a href="#u36140"><span class="mini-kind">theorem</span> homogeneous_ideal_restriction</a></li><li><a href="#u36141"><span class="mini-kind">theorem</span> linear_independent_coordinate_change</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u36137" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u36137">transcendence_degree_compression</a><code class="decl-old">w675311.W.w569026.v616128</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M28761.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem transcendence_degree_compression {A : Type} [CommRing A] [Nontrivial A] [Algebra k A] (t : Algebra.trdeg k A ≤ r) (y : Fin N → A)
+    (l : Fin (r + 1) → MvPolynomial (Fin N) k) : ∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval y (aeval l R) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v616128 {A : Type} [CommRing A] [Nontrivial A] [Algebra k A] (t : Algebra.trdeg k A ≤ r) (y : Fin N → A)
+    (l : Fin (r + 1) → MvPolynomial (Fin N) k) : ∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval y (aeval l R) = 0</pre></details><div class="docstring"><p class="stmt">If A has transcendence degree ≤ r over k_flat_polynomial_setup, then for any N elements of A there exists a nonzero polynomial R in r+1 variables annihilating them via substitution.</p><p class="mean">A dimension-counting result producing an algebraic relation among elements.</p></div><div class="decl-meta small muted">lines 11–18 · proof 257 B · sig 242 B · tags: transcendence-degree, algebraic-independence, polynomial</div></section><section class="decl" id="u36138" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u36138">linear_form_coefficient_extraction</a><code class="decl-old">w675311.W.w569026.v957874</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M28761.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_form_coefficient_extraction {f : MvPolynomial (Fin N) k} (h : f.IsHomogeneous 1) : ∃ a : Fin N → k, ∑ j, a j • X j = f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v957874 {f : MvPolynomial (Fin N) k} (h : f.IsHomogeneous 1) : ∃ a : Fin N → k, ∑ j, a j • X j = f</pre></details><div class="docstring"><p class="stmt">Any homogeneous degree-1 multivariate polynomial f equals a linear combination ∑ aⱼ Xⱼ for some coefficient vector a.</p><p class="mean">Shows that a degree-1 homogeneous polynomial is a linear form.</p></div><div class="decl-meta small muted">lines 20–22 · proof 99 B · sig 115 B · tags: homogeneous, linear-form, polynomial</div></section><section class="decl" id="u36139" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u36139">prime_ideal_jacobian_rank</a><code class="decl-old">w675311.W.w569026.v439092</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M28761.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prime_ideal_jacobian_rank {I P : Ideal (MvPolynomial (Fin N) k)} [P.IsPrime] (le : I ≤ P) (sat : ∀ f ∈ P, ∀ l, ∃ e, X l ^ e * f ∈ I) {o : Fin N}
+    (x0 : X o ∉ P) (w942729 : ∀ (L : Type) [Field L] (φ : k →+* L) (x : Fin N → L), x ≠ 0 → (∀ f ∈ I, eval₂ φ x f = 0) →
+      ∃ w : Fin r → Fin N → L, ∀ v : Fin N → L, (∀ f ∈ I, ∑ i, eval₂ φ x (pderiv i f) * v i = 0) → v ∈ Submodule.span L (range w))
+    (l : Fin (r + 1) → MvPolynomial (Fin N) k) (hl : (l 0).IsHomogeneous 1) :
+    ∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval l R ∈ I</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v439092 {I P : Ideal (MvPolynomial (Fin N) k)} [P.IsPrime] (le : I ≤ P) (sat : ∀ f ∈ P, ∀ l, ∃ e, X l ^ e * f ∈ I) {o : Fin N}
+    (x0 : X o ∉ P) (w942729 : ∀ (L : Type) [Field L] (φ : k →+* L) (x : Fin N → L), x ≠ 0 → (∀ f ∈ I, eval₂ φ x f = 0) →
+      ∃ w : Fin r → Fin N → L, ∀ v : Fin N → L, (∀ f ∈ I, ∑ i, eval₂ φ x (pderiv i f) * v i = 0) → v ∈ Submodule.span L (range w))
+    (l : Fin (r + 1) → MvPolynomial (Fin N) k) (hl : (l 0).IsHomogeneous 1) :
+    ∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval l R ∈ I</pre></details><div class="docstring"><p class="stmt">Under saturation and Jacobian-rank conditions at_matrix_step_filtration_foundations a prime ideal P, there exists a nonzero polynomial R in r+1 variables whose evaluation lies in I.</p><p class="mean">Produces a polynomial relation from ideal-theoretic and Jacobian conditions.</p></div><div class="decl-meta small muted">lines 24–40 · proof 962 B · sig 594 B · tags: ideal, jacobian, prime-ideal, polynomial</div></section><section class="decl" id="u36140" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u36140">homogeneous_ideal_restriction</a><code class="decl-old">w675311.W.w569026.v005054</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M28761.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_ideal_restriction (I : Ideal (MvPolynomial (Fin N) k)) (w : Fin r → Fin N → k) (hI : ∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I)
+    (hk : ∀ P : Fin N → MvPolynomial (Fin r) k, (∀ i, (P i).IsHomogeneous 1) → ∀ f : MvPolynomial (Fin N) k, aeval P f = 0 →
+      ∀ m, aeval P (homogeneousComponent m f) = 0) :
+    ∃ J ≤ I, (∀ f ∈ J, ∀ m, homogeneousComponent m f ∈ J) ∧ (∀ x ∈ Submodule.span k (range w), ∀ f ∈ J, eval x f = 0) ∧
+      ∀ l : Fin (r + 1) → MvPolynomial (Fin N) k, (∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval l R ∈ I) →
+        ∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval l R ∈ J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v005054 (I : Ideal (MvPolynomial (Fin N) k)) (w : Fin r → Fin N → k) (hI : ∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I)
+    (hk : ∀ P : Fin N → MvPolynomial (Fin r) k, (∀ i, (P i).IsHomogeneous 1) → ∀ f : MvPolynomial (Fin N) k, aeval P f = 0 →
+      ∀ m, aeval P (homogeneousComponent m f) = 0) :
+    ∃ J ≤ I, (∀ f ∈ J, ∀ m, homogeneousComponent m f ∈ J) ∧ (∀ x ∈ Submodule.span k (range w), ∀ f ∈ J, eval x f = 0) ∧
+      ∀ l : Fin (r + 1) → MvPolynomial (Fin N) k, (∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval l R ∈ I) →
+        ∃ R : MvPolynomial (Fin (r + 1)) k, R ≠ 0 ∧ aeval l R ∈ J</pre></details><div class="docstring"><p class="stmt">There exists a sub-ideal J_universal_polynomial_resultant_and_growth_bounds of I preserving homogeneous components, vanishing on a given subspace, and retaining the polynomial-relation property.</p><p class="mean">Constructs a homogeneous sub-ideal with controlled evaluation properties.</p></div><div class="decl-meta small muted">lines 42–58 · proof 851 B · sig 675 B · tags: ideal, homogeneous, submodule, algebraic-geometry</div></section><section class="decl" id="u36141" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u36141">linear_independent_coordinate_change</a><code class="decl-old">w675311.W.w569026.v761929</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M28761.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_independent_coordinate_change {w : Fin r → Fin N → k} (li : LinearIndependent k w) (l : Fin r → MvPolynomial (Fin N) k)
+    (hl : ∀ i, (l i).IsHomogeneous 1) (h : ∀ x ∈ Submodule.span k (range w), x ≠ 0 → ∃ i, eval x (l i) ≠ 0) :
+    ∃ (g : GL (Fin N) k) (κ : Fin (N - r) → Fin N), κ.Injective ∧ ∀ (K : Type) [Field K] (φ : k →+* K) (x : Fin N → K),
+      (g.val.map φ *ᵥ x = 0 → x = 0) ∧ ((∀ i ∉ range κ, x i = 0) → ∀ i, eval₂ φ (g.val.map φ *ᵥ x) (l i) = 0)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v761929 {w : Fin r → Fin N → k} (li : LinearIndependent k w) (l : Fin r → MvPolynomial (Fin N) k)
+    (hl : ∀ i, (l i).IsHomogeneous 1) (h : ∀ x ∈ Submodule.span k (range w), x ≠ 0 → ∃ i, eval x (l i) ≠ 0) :
+    ∃ (g : GL (Fin N) k) (κ : Fin (N - r) → Fin N), κ.Injective ∧ ∀ (K : Type) [Field K] (φ : k →+* K) (x : Fin N → K),
+      (g.val.map φ *ᵥ x = 0 → x = 0) ∧ ((∀ i ∉ range κ, x i = 0) → ∀ i, eval₂ φ (g.val.map φ *ᵥ x) (l i) = 0)</pre></details><div class="docstring"><p class="stmt">Given linearly independent vectors and nonvanishing linear forms on their span, there exists a change of coordinates isolating r coordinates where the forms vanish.</p><p class="mean">A coordinate-change result for linearly independent directions and linear forms.</p></div><div class="decl-meta small muted">lines 60–93 · proof 1948 B · sig 503 B · tags: linear-independence, coordinate-change, linear-algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u36137" data-anchor="u36137">transcendence_degree_compression</a><a href="#u36138" data-anchor="u36138">linear_form_coefficient_extraction</a><a href="#u36139" data-anchor="u36139">prime_ideal_jacobian_rank</a><a href="#u36140" data-anchor="u36140">homogeneous_ideal_restriction</a><a href="#u36141" data-anchor="u36141">linear_independent_coordinate_change</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

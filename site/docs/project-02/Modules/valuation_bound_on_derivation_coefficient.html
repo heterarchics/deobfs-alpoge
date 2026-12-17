@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/valuation_bound_on_derivation_coefficient.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/valuation_bound_on_derivation_coefficient.lean (project-02; old path P/M56520.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M56520.lean" data-proposed="Modules/valuation_bound_on_derivation_coefficient.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/valuation_bound_on_derivation_coefficient.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/valuation_bound_on_derivation_coefficient.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M56520.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/valuation_bound_on_derivation_coefficient.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M56520.lean</code> · old module <code>P.M56520</code> · proposed module <code>Modules.valuation_bound_on_derivation_coefficient</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">87 lines</span>
+    <span class="pill">4,974 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/valuation_bound_on_multivariate_polynomial_eval.html">Modules/valuation_bound_on_multivariate_polynomial_eval.lean</a> <span class="small muted">old: P/M02457.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/derivation_coefficient_evaluation.html">Modules/derivation_coefficient_evaluation.lean</a> <span class="small muted">old: P/M15838.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u164399"><span class="mini-kind">theorem</span> valuation_bound_on_derivation_coefficient</a></li><li><a href="#u164400"><span class="mini-kind">theorem</span> derivation_vanishes_on_span_derivation_lie_algebra_galois</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u164399" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164399">valuation_bound_on_derivation_coefficient</a><code class="decl-old">w387988.w430892.w785084.w950047</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M56520.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_bound_on_derivation_coefficient {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k}
+    (hρ : v178736 ρ) (ω : w473788 ρ) {K : Type} [Field K] [Algebra k K] (w : Valuation K ℤᵐ⁰)
+    (hk : ∀ c : k, w (algebraMap k K c) ≤ 1) (δ : Derivation k K K) (w550570 : ∀ x, w x ≤ 1 → w (δ x) ≤ 1)
+    (w941878 : ∀ x, w x ≤ 1 → x ≠ 0 → w (δ x / x) ≤ 1) {o : Fin (r + 1)} {ξ : Fin (r + 1) → K}
+    (ho : ω.base_point_condition o ξ) (a : Fin ω.g) : w (ω.v080867 a o ξ δ) ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w950047 {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k}
+    (hρ : v178736 ρ) (ω : w473788 ρ) {K : Type} [Field K] [Algebra k K] (w : Valuation K ℤᵐ⁰)
+    (hk : ∀ c : k, w (algebraMap k K c) ≤ 1) (δ : Derivation k K K) (w550570 : ∀ x, w x ≤ 1 → w (δ x) ≤ 1)
+    (w941878 : ∀ x, w x ≤ 1 → x ≠ 0 → w (δ x / x) ≤ 1) {o : Fin (r + 1)} {ξ : Fin (r + 1) → K}
+    (ho : ω.w402805 o ξ) (a : Fin ω.g) : w (ω.v080867 a o ξ δ) ≤ 1</pre></details><div class="docstring"><p class="stmt">Under valuation and derivation hypotheses, the valuation of a specific coefficient built from derivations and polynomial data is at_matrix_step_filtration_foundations most 1.</p><p class="mean">Shows a valuation bound for coefficients arising from derivations on polynomial systems.</p></div><div class="decl-meta small muted">lines 12–33 · proof 750 B · sig 513 B · tags: valuation, derivation, polynomial, bound</div></section><section class="decl" id="u164400" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u164400">derivation_vanishes_on_span_derivation_lie_algebra_galois</a><code class="decl-old">w387988.w430892.w785084.w738118</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M56520.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_vanishes_on_span_derivation_lie_algebra_galois {k : Type} [Field k] [CharZero k] {r : ℕ} {ι : Type}
+    {ρ : ι → MvPolynomial (Fin (r + 1)) k} (hρ : v178736 ρ) (ω : w473788 ρ) {E L : Type} [Field E] [Field L]
+    [Algebra k E] [Algebra E L] [Algebra k L] [IsScalarTower k E L] {n : ℕ} (o : Fin n → Fin (r + 1))
+    (x : Fin n → Fin (r + 1) → L) (hx : ∀ j, ω.base_point_condition (o j) (x j)) (s : L) (μ : Fin n → Fin ω.g → E)
+    (hs : ∀ v : Derivation E L L, v s = ∑ j, ∑ a, μ j a • ω.v080867 a (o j) (x j) v) (v : Derivation E L L) :
+    v s = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w738118 {k : Type} [Field k] [CharZero k] {r : ℕ} {ι : Type}
+    {ρ : ι → MvPolynomial (Fin (r + 1)) k} (hρ : v178736 ρ) (ω : w473788 ρ) {E L : Type} [Field E] [Field L]
+    [Algebra k E] [Algebra E L] [Algebra k L] [IsScalarTower k E L] {n : ℕ} (o : Fin n → Fin (r + 1))
+    (x : Fin n → Fin (r + 1) → L) (hx : ∀ j, ω.w402805 (o j) (x j)) (s : L) (μ : Fin n → Fin ω.g → E)
+    (hs : ∀ v : Derivation E L L, v s = ∑ j, ∑ a, μ j a • ω.v080867 a (o j) (x j) v) (v : Derivation E L L) :
+    v s = 0</pre></details><div class="docstring"><p class="stmt">If a derivation v applied to s equals a sum of terms involving ω-data, then v s = 0.</p><p class="mean">Shows that a derivation vanishes on elements expressible in a certain span.</p></div><div class="decl-meta small muted">lines 35–88 · proof 2988 B · sig 542 B · tags: derivation, vanishing, field extension</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u164399" data-anchor="u164399">valuation_bound_on_derivation_coefficient</a><a href="#u164400" data-anchor="u164400">derivation_vanishes_on_span_derivation_lie_algebra_galois</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

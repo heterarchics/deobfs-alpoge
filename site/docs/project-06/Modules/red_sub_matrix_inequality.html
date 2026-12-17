@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/red_sub_matrix_inequality.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/red_sub_matrix_inequality.lean (project-06; old path P/M74541.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M74541.lean" data-proposed="Modules/red_sub_matrix_inequality.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/red_sub_matrix_inequality.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/red_sub_matrix_inequality.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M74541.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/red_sub_matrix_inequality.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M74541.lean</code> · old module <code>P.M74541</code> · proposed module <code>Modules.red_sub_matrix_inequality</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">91 lines</span>
+    <span class="pill">5,481 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M74541.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/reduction_mod_prime_property.html">Modules/reduction_mod_prime_property.lean</a> <span class="small muted">old: P/M18539.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/degree_subtract_image_bound_conclusion.html">Modules/degree_subtract_image_bound_conclusion.lean</a> <span class="small muted">old: P/M32153.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u96361"><span class="mini-kind">theorem</span> red_sub_matrix_inequality</a></li><li><a href="#u96362"><span class="mini-kind">theorem</span> red_lam_inequality</a></li><li><a href="#u96363"><span class="mini-kind">theorem</span> red_module_component_inequality</a></li><li><a href="#u96364"><span class="mini-kind">theorem</span> rank_drop_bound</a></li><li><a href="#u96365"><span class="mini-kind">theorem</span> membership_transfer_under_reduction</a></li><li><a href="#u96366"><span class="mini-kind">theorem</span> main_reduction_result</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u96361" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u96361">red_sub_matrix_inequality</a><code class="decl-old">w439130.w906888.v602443.w514021.w273078.w675803</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M74541.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem red_sub_matrix_inequality (π : A.w682678) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι A.v129527) (S : A.M.Sub κ) :
+    A.B.red π (S.v663963 (matrix_map_algebra_map_algebraic_number_theory_minkowski_2 t)) ≤ (A.B.red π S).v663963 (t.map π.v163401)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w675803 (π : A.w682678) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι A.v129527) (S : A.M.Sub κ) :
+    A.B.red π (S.v663963 (v341367 t)) ≤ (A.B.red π S).v663963 (t.map π.v163401)</pre></details><div class="docstring"><p class="stmt">The reduction of a matrix subspace under π is bounded above by the reduction of the mapped subspace.</p><p class="mean">Establishes an inequality_vojta_tower_bounds between reduced subspaces under a ring homomorphism.</p></div><div class="decl-meta small muted">lines 13–17 · proof 123 B · sig 207 B · tags: matrix, reduction, inequality</div></section><section class="decl" id="u96362" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u96362">red_lam_inequality</a><code class="decl-old">w439130.w906888.v602443.w514021.w273078.w491604</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M74541.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem red_lam_inequality (π : A.w682678) {k : ℕ} (z : Fin k → A.M.F) (R : Fin k → ℕ) :
+    A.B.red π (w982506.lam z R) ≤ w982506.lam (fun v =&gt; A.w420401 π (z v)) R</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w491604 (π : A.w682678) {k : ℕ} (z : Fin k → A.M.F) (R : Fin k → ℕ) :
+    A.B.red π (w982506.lam z R) ≤ w982506.lam (fun v =&gt; A.w420401 π (z v)) R</pre></details><div class="docstring"><p class="stmt">The reduction of a lattice element defined by z and R is bounded by the lattice element built from the images of z under π.</p><p class="mean">Bounds the reduction of a lattice element by its image under a homomorphism.</p></div><div class="decl-meta small muted">lines 19–32 · proof 670 B · sig 168 B · tags: lattice, reduction, inequality</div></section><section class="decl" id="u96363" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u96363">red_module_component_inequality</a><code class="decl-old">w439130.w906888.v602443.w514021.w273078.w864523</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M74541.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem red_module_component_inequality {k : ℕ} (E : A.B.w494126 k) {π : A.w682678} {E&#x27; : shifted_monomial_map.v999155 (A.v163401 π).M k} (h : E.w540751 π E&#x27;) (e : ℕ) :
+    A.B.red π (E.w915440 e) ≤ E&#x27;.w915440 e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w864523 {k : ℕ} (E : A.B.w494126 k) {π : A.w682678} {E&#x27; : w904492.v999155 (A.v163401 π).M k} (h : E.w540751 π E&#x27;) (e : ℕ) :
+    A.B.red π (E.w915440 e) ≤ E&#x27;.w915440 e</pre></details><div class="docstring"><p class="stmt">The e-th component of the reduction of module_canonical_heights E under π is bounded by the corresponding component of E&#x27;.</p><p class="mean">Compares components of a reduced module_canonical_heights with the target module.</p></div><div class="decl-meta small muted">lines 34–46 · proof 609 B · sig 185 B · tags: module, reduction, inequality</div></section><section class="decl" id="u96364" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u96364">rank_drop_bound</a><code class="decl-old">w439130.w906888.v602443.w514021.w273078.w236813</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M74541.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rank_drop_bound {k : ℕ} (E : A.B.w494126 k) {π : A.w682678} {E&#x27; : shifted_monomial_map.v999155 (A.v163401 π).M k} (h : E.w540751 π E&#x27;) (s : A.v129527)
+    (e : ℕ) :
+    valued_lattice.rel ((E&#x27;.w915440 e).map (pair_to_monomial_matrix (π.v163401 s, 1) e) : (A.v163401 π).M.Sub Unit)
+      (A.v040221 π ((E.w915440 e).map (pair_to_monomial_matrix ((s : A.F), 1) e))) ≤ finite_strict_complete_distance.w553964 (E&#x27;.w915440 e) - finite_strict_complete_distance.w553964 (E.w915440 e)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w236813 {k : ℕ} (E : A.B.w494126 k) {π : A.w682678} {E&#x27; : w904492.v999155 (A.v163401 π).M k} (h : E.w540751 π E&#x27;) (s : A.v129527)
+    (e : ℕ) :
+    w919496.rel ((E&#x27;.w915440 e).map (w781849 (π.v163401 s, 1) e) : (A.v163401 π).M.Sub Unit)
+      (A.v040221 π ((E.w915440 e).map (w781849 ((s : A.F), 1) e))) ≤ w322504.w553964 (E&#x27;.w915440 e) - w322504.w553964 (E.w915440 e)</pre></details><div class="docstring"><p class="stmt">The relation between mapped subspaces is bounded by the difference of ranks of corresponding components of E&#x27; and E.</p><p class="mean">Bounds a subspace relation by the rank difference between source and target modules.</p></div><div class="decl-meta small muted">lines 48–57 · proof 359 B · sig 389 B · tags: module, rank, inequality, reduction</div></section><section class="decl" id="u96365" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u96365">membership_transfer_under_reduction</a><code class="decl-old">w439130.w906888.v602443.w514021.w273078.v187697</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M74541.lean&amp;line=59">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem membership_transfer_under_reduction {k : ℕ} (E : A.B.w494126 k) {π : A.w682678} {E&#x27; : shifted_monomial_map.v999155 (A.v163401 π).M k} (h : E.w540751 π E&#x27;) {s : A.v129527}
+    (hs : E&#x27;.w932892 (π.v163401 s, 1)) : E.w932892 ((s : A.F), 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v187697 {k : ℕ} (E : A.B.w494126 k) {π : A.w682678} {E&#x27; : w904492.v999155 (A.v163401 π).M k} (h : E.w540751 π E&#x27;) {s : A.v129527}
+    (hs : E&#x27;.w932892 (π.v163401 s, 1)) : E.w932892 ((s : A.F), 1)</pre></details><div class="docstring"><p class="stmt">If a vector is in the e-th component of E&#x27; (the reduction target), then the corresponding preimage vector is in E.</p><p class="mean">Transfers membership from a reduced module_canonical_heights back to the original module.</p></div><div class="decl-meta small muted">lines 59–66 · proof 370 B · sig 210 B · tags: module, membership, reduction</div></section><section class="decl" id="u96366" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u96366">main_reduction_result</a><code class="decl-old">w439130.w906888.v602443.w514021.w314736</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M74541.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_reduction_result : distance_squared_bound_degree_bound_main_assembly</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w314736 : w273078</pre></details><div class="docstring"><p class="stmt">The main theorem distance_squared_bound_degree_bound_main_assembly holds_free_lattice_evaluation (as an instance of the preceding results).</p><p class="mean">States the main reduction theorem as a consequence of the preceding lemmas.</p></div><div class="decl-meta small muted">lines 71–96 · proof 1820 B · sig 26 B · tags: main-result, reduction, opaque</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u96361" data-anchor="u96361">red_sub_matrix_inequality</a><a href="#u96362" data-anchor="u96362">red_lam_inequality</a><a href="#u96363" data-anchor="u96363">red_module_component_inequality</a><a href="#u96364" data-anchor="u96364">rank_drop_bound</a><a href="#u96365" data-anchor="u96365">membership_transfer_under_reduction</a><a href="#u96366" data-anchor="u96366">main_reduction_result</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

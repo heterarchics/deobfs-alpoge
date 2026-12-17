@@ -1,0 +1,246 @@
+{
+ "spine": "project-02__SharpMordellConjecture",
+ "project": "project-02",
+ "statement": "SharpMordellConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 136365,
+ "result": {
+  "statement_plain": "The public goal is `SharpMordellConjecture.Statement`, defined as the conjunction of eight packages: (1) ExplicitInequalities — the explicit sharp inequality `discHeight F P ≤ (1+ε)·P.conductor + ack 19 (s+5)` together with the explicit psi-height bound at the same Ackermann constant; (2) SharpInequality — existence and uniqueness-up-to-bounded-error of the canonical psi-height, the asymptotic `(1+ε)·conductor + C` bound for every psi-height, and finiteness of the bad-prime locus; (3) Comparisons — completeness of Weil families, comparability of any two Weil heights, transfer of the uniform-approximation predicate to the bounded-height-by-presentation predicate, and the explicit bound at the 24-fold iterated Ackermann composite; (4) ExplicitConstantsForm — the canonical disc height `sInf {h | P.DiscLe h}` is a psi-height, obeys the explicit bound at `nestedBound 24`, satisfies the exact height shift, and is the GLB of the disc-height bounds; (5) AckermannBounds — the full bundle of Ackermann-bounded height inequalities (line, point, pair, pole, canonical, divisor forms); (6) AuxiliaryInequalities — the additive error bound, the base-case (γ=0, n=4) approximation, and the bounded approximation conjecture; (7) Families — the pointed-height bound conjecture for all `2 < 2g+n`, the divisor-forms property, and pair splitting/uniqueness; (8) Rings — computability of `nestedBound 22`/`nestedBound 23` together with the two diagonal ring-theoretic height bounds. In ordinary mathematics this is a sharp Mordell/Lang-type height inequality for pairs (smooth curve, point, divisor) over number fields, with explicit Ackermann-function constants, a canonical height unique up to bounded error, and finiteness/computability side conditions.",
+  "proof_sketch": "**Step 0 — glue layer (boilerplate).** The final theorem `w256726.w765667` is `w118672.mpr ⟨22-tuple⟩`. `w256726.w118672` (`statement_iff_conjunction_of_all_components`) rewrites `Statement` into a flat conjunction of 22 internal propositions by a nested `and_congr` chain built from the eight translation lemmas `w888971.w297038` (ExplicitInequalities), `w919388` (SharpInequality), `w047254` (Comparisons), `w462809` (ExplicitConstantsForm), `w357693` (AckermannBounds), `w724987` (AuxiliaryInequalities), `w258880` (Families), `w088338` (Rings). These translations use `w888971.w937818 : nestedBound = w705092.w906611` (iterated Ackermann composite) and the definitional unfoldings of the public predicates. No mathematics happens here; it is pure `and_congr`/`Iff.of_eq` plumbing.\n\n**Step 1 — the master hypothesis.** `w439130.v240138.w803362 : condition_level_9_with_descend` is built as `⟨w553554, w355717 w553554⟩`. `w553554 : condition_level_8` is `⟨w383839, w711634 w383839⟩` (base geometry data plus a transcendental-image property). The `descend` field `w355717 : condition_level_8 → subgroup_polynomial_coefficient_avoidance` is proved using `w578598` (pair extension existence) and a base-change compatibility result. Everything downstream is driven by this single inhabitant.\n\n**Step 2 — three geometric pillars from the master hypothesis.** (a) `w439130.v240138.w163696` turns the master hypothesis into `uniform_bounded_presentation_exists` (`v875870`, i.e. `Complete`): for each `2 < 2g+m` it extracts a finite family `Φ : Fin N → WeilFamily` from `h.w630204` and the `descend` field; packaged as `w439130.w285463.v452909`. (b) `w439130.v240138.w307320` gives `height_comparison_between_forms` (`v497744`, i.e. `Comparable`) via a ~25-step structure ladder `w674407 → w440375 → … → w424773` through the `w478512`/`w692647` condition levels; packaged as `w932023`. (c) `w439130.v240138.w031855` gives `exact_height_shift_w376205` (`DiscsOfWeil`) via a similar ~30-step ladder; packaged as `w397653`.\n\n**Step 3 — the analytic pillar.** `w439130.w285463.w438591 : additive_error_bound` (`w871506`) is a single large term: it builds the cell/slope data `b := v296206.w519636 v861911.w652370 w049560` (a 78-field structure assembled in `w519636`), then feeds `w901442`, `w437801`, `w836470`, `w517061`, `w446248 (w779122 w459908)`, `w234255`, `w915202`, `w188880` into the master analytic theorem. Mathematically: cells, slopes, convergence and mass estimates yield a constant `c` with `w ≤ h + c` whenever the pair satisfies the height predicate at `h`.\n\n**Step 4 — splitting/uniqueness.** `w439130.w285463.w578598 : pair_extension_existence` (`w665982`) is `v296206.w261441 w049560 (w563771 v480369 (w025514 v480369))`: every pair has a unique maximal `n` for which it extends, and the extension exists over a tower of number fields. This also feeds the `descend` field of Step 1.\n\n**Step 5 — Ackermann-bounded inductive hypotheses.** `w670620 : inductive_hypothesis_bundle_w680429` is `w721169 w705092.v178587 w526077 w216525`, assembling line/point/pair/pole bounds with constants `ack 16 (s+5)`, `ack 19 (s+5)`, `ack 19 (s+5) + 4s`. Its projections give `w285260 : CanonicalAckermannBounds` (`w128231`) and `w211664 : DivisorAckermannBounds` (`w456057`).\n\n**Step 6 — finite bad locus.** `w318829 : finite_bad_locus_property_w679749` is `w604772 w647942.2 w510766.w430693 w510766.w052117 w067306.w109672`: for genus 0 it uses line/polynomial data and reduction statements; for `g > 0` it uses the finite bad set from `w647942`.\n\n**Step 7 — the Ackermann-constant disc bounds.** `w267157 : height_upper_bound_with_growth (ack 19 ∘ +5)` and `w878990 : height_upper_bound_with_growth (nestedBound 24)` are both instances of `w693962`, which converts the finite-bad-locus property, line bounds and pair bounds into `P.DiscLe ((1+1/(s+1))·conductor + G s)`; the constant comparison uses `w014367` (monotonicity of `bound`) and `ack_mono_left`. `w580392 : w075803` (the nestedBound-constant version of the inductive bundle) is `w963095 w067306 w510766`, built from the Rings theorems `w097608`/`w754460`.\n\n**Step 8 — Rings.** `w705092.w097608 : computability_and_bound_for_iter22` rewrites `nestedBound 22 = jump^[22] …` via `w595772` and proves computability by iterating `Cone.w101212` (computability of `jump^[20]`) plus the diagonal height bound from `w541206.w006659`. `w705092.w754460 : bounded_growth_computable` does the same at iterate 23 using `Cone.w289661.w126701.w126701` and `w867106`.\n\n**Step 9 — assembling the eight packages.** *ExplicitInequalities*: `w215705 = w248856 w267157` (upgrade disc bound to the explicit sharp inequality) and `w188566 = w860556 v452909 w438591 w267157` (explicit psi bound). *SharpInequality*: `w074223 = w984395 v452909 w932023 w578598` (psi-height existence/uniqueness), `w328907 = w775429 w137915` (drop explicit constant to arbitrary C), `w318829`. *Comparisons*: `v452909`, `w932023`, `w039976 = w818305 w932023 w578598`, `w137915 = w860556 v452909 w438591 w878990`. *ExplicitConstantsForm*: `w098485 = w619867 w438591 w397653` (canonical height is a psi-height), `w755491 = w484908 v452909 w438591 w878990` (explicit bound via `csInf_le`), `w397653`, and `w871127 : Least` proved directly by `isGLB_csInf` from `v452909`, `w438591`, `w397653`. *AckermannBounds*: `w639321 = w961551 w438591 w267157`, `w267157`, `w670620`, `w285260`, `w211664`. *AuxiliaryInequalities*: `w438591`, `w227862 = w527658 w049560 v861911.w652370 w578598` (base case γ=0,n=4), `w069825 = w628244 w318829 w987453` (bounded approximation from finite bad locus + height bound conjecture). *Families*: `w987453 : ∀ g n, height_bound_conjecture_w569122` is `w394149 w411197 w153940 w884584 w355731 w007694 w580392 w276827 w924706` — a case split on `g = 0`, `g = 1`, `g ≥ 2` using the line bounds, the Ackermann bundle, and the genus-specific theorems; `w975502 = w673116 w153940 w884584 w580392`; `w578598`. *Rings*: `w097608`, `w754460`.\n\n**Step 10 — conclusion.** `w765667` applies `w118672.mpr` to the assembled 22-tuple of the above theorems, yielding `Statement`.",
+  "key_lemmas": [
+   {
+    "lean": "w256726.w118672",
+    "claim": "Statement ↔ flat conjunction of 22 internal propositions, via nested and_congr of the eight translation lemmas.",
+    "role": "Glue: reduces the public goal to internal components."
+   },
+   {
+    "lean": "w256726.w765667",
+    "claim": "Statement, by w118672.mpr applied to the assembled tuple.",
+    "role": "Final public theorem."
+   },
+   {
+    "lean": "w439130.v240138.w803362",
+    "claim": "condition_level_9_with_descend := ⟨w553554, w355717 w553554⟩.",
+    "role": "Root hypothesis driving the whole proof."
+   },
+   {
+    "lean": "w439130.v240138.w553554",
+    "claim": "condition_level_8 := ⟨w383839, w711634 w383839⟩.",
+    "role": "Base geometry data."
+   },
+   {
+    "lean": "w439130.v240138.w355717",
+    "claim": "condition_level_8 → subgroup_polynomial_coefficient_avoidance (the descend field), using pair_extension_existence.",
+    "role": "Completes the master hypothesis."
+   },
+   {
+    "lean": "w439130.v240138.w163696",
+    "claim": "master hypothesis → uniform_bounded_presentation_exists.",
+    "role": "Pillar 1 (Complete)."
+   },
+   {
+    "lean": "w439130.v240138.w307320",
+    "claim": "master hypothesis → height_comparison_between_forms, via a structure ladder.",
+    "role": "Pillar 2 (Comparable)."
+   },
+   {
+    "lean": "w439130.v240138.w031855",
+    "claim": "master hypothesis → exact_height_shift_w376205, via a structure ladder.",
+    "role": "Pillar 3 (DiscsOfWeil)."
+   },
+   {
+    "lean": "w439130.w285463.v452909",
+    "claim": "uniform_bounded_presentation_exists = w163696 w803362.",
+    "role": "Feeds uniqueness, explicit bounds, GLB."
+   },
+   {
+    "lean": "w439130.w285463.w932023",
+    "claim": "height_comparison_between_forms = w307320 w803362.",
+    "role": "Feeds predicate transfer and uniqueness."
+   },
+   {
+    "lean": "w439130.w285463.w397653",
+    "claim": "exact_height_shift_w376205 = w031855 w803362.",
+    "role": "Feeds psi-height property and GLB."
+   },
+   {
+    "lean": "w439130.w285463.w438591",
+    "claim": "additive_error_bound (w871506), a large analytic term.",
+    "role": "Key analytic input; feeds psi property, explicit bounds, Ackermann bundle."
+   },
+   {
+    "lean": "w439130.w285463.w578598",
+    "claim": "pair_extension_existence (w665982).",
+    "role": "Splitting/uniqueness of degree; feeds descend, uniqueness, transfer."
+   },
+   {
+    "lean": "w439130.w285463.w670620",
+    "claim": "inductive_hypothesis_bundle_w680429 with Ackermann constants.",
+    "role": "All Ackermann-bounded height inequalities at once."
+   },
+   {
+    "lean": "w439130.w285463.w318829",
+    "claim": "finite_bad_locus_property_w679749.",
+    "role": "Finiteness of bad primes; feeds Ackermann disc bounds."
+   },
+   {
+    "lean": "w439130.w285463.w267157",
+    "claim": "height_upper_bound_with_growth (ack 19 ∘ +5) via w693962.",
+    "role": "Disc bound with Ackermann constant."
+   },
+   {
+    "lean": "w439130.w285463.w878990",
+    "claim": "height_upper_bound_with_growth (nestedBound 24) via w693962 and w580392.",
+    "role": "Disc bound with nested-jump constant."
+   },
+   {
+    "lean": "w439130.w285463.w580392",
+    "claim": "w075803 (nestedBound-constant inductive bundle) = w963095 w067306 w510766.",
+    "role": "Bridges Rings theorems into the Families/Ackermann chain."
+   },
+   {
+    "lean": "w439130.w285463.w098485",
+    "claim": "uniform_bound_property_w328296 = w619867 w438591 w397653.",
+    "role": "Canonical disc height is a psi-height."
+   },
+   {
+    "lean": "w439130.w285463.w755491",
+    "claim": "growth_bound_with_error_function (nestedBound 24) = w484908 v452909 w438591 w878990.",
+    "role": "Explicit bound on the canonical height."
+   },
+   {
+    "lean": "w439130.w285463.w871127",
+    "claim": "Least: canonical height is the GLB of {h | P.DiscLe h}, via isGLB_csInf.",
+    "role": "Fourth component of ExplicitConstantsForm."
+   },
+   {
+    "lean": "w439130.w285463.w137915",
+    "claim": "height_bound_with_error_function (nestedBound 24) = w860556 v452909 w438591 w878990.",
+    "role": "Fourth component of Comparisons."
+   },
+   {
+    "lean": "w439130.w285463.w188566",
+    "claim": "height_bound_with_error_function (ack 19 ∘ +5) = w860556 v452909 w438591 w267157.",
+    "role": "Second component of ExplicitInequalities."
+   },
+   {
+    "lean": "w439130.w285463.w215705",
+    "claim": "bounded_height_approximation_property (ack 19 ∘ +5) = w248856 w267157.",
+    "role": "First component of ExplicitInequalities."
+   },
+   {
+    "lean": "w439130.w285463.w328907",
+    "claim": "height_asymptotic_bound_w083630 = w775429 w137915.",
+    "role": "Second component of SharpInequality."
+   },
+   {
+    "lean": "w439130.w285463.w074223",
+    "claim": "height_function_uniqueness = w984395 v452909 w932023 w578598.",
+    "role": "First component of SharpInequality."
+   },
+   {
+    "lean": "w439130.w285463.w039976",
+    "claim": "height_predicate_implication = w818305 w932023 w578598.",
+    "role": "Third component of Comparisons."
+   },
+   {
+    "lean": "w439130.w285463.w639321",
+    "claim": "height_approximation_with_error (ack) = w961551 w438591 w267157.",
+    "role": "First component of AckermannBounds."
+   },
+   {
+    "lean": "w439130.w285463.w227862",
+    "claim": "base_case_approximation_w106897 = w527658 w049560 v861911.w652370 w578598.",
+    "role": "Second component of AuxiliaryInequalities."
+   },
+   {
+    "lean": "w439130.w285463.w069825",
+    "claim": "bounded_approximation_conjecture = w628244 w318829 w987453.",
+    "role": "Third component of AuxiliaryInequalities."
+   },
+   {
+    "lean": "w439130.w285463.w987453",
+    "claim": "∀ g n, 2 < 2g+n → height_bound_conjecture_w569122, via w394149 and the genus case split.",
+    "role": "First component of Families."
+   },
+   {
+    "lean": "w439130.w285463.w975502",
+    "claim": "diophantine_approximation_property_w110312 = w673116 w153940 w884584 w580392.",
+    "role": "Second component of Families."
+   },
+   {
+    "lean": "w439130.w705092.w097608",
+    "claim": "computability_and_bound_for_iter22 (Rings 1).",
+    "role": "First component of Rings; feeds w580392."
+   },
+   {
+    "lean": "w439130.w705092.w754460",
+    "claim": "bounded_growth_computable (Rings 2).",
+    "role": "Second component of Rings; feeds w580392."
+   },
+   {
+    "lean": "w888971.w937818",
+    "claim": "nestedBound = w705092.w906611 (iterated Ackermann composite).",
+    "role": "Identifies the public constants with the internal ones."
+   }
+  ],
+  "proof_techniques": [
+   "Propositional glue: nested `and_congr` / `Iff.of_eq` to reduce a public conjunction to internal twins (w118672, w888971.*).",
+   "Single master hypothesis (condition_level_9_with_descend) from which three geometric pillars are derived by structure-ladder induction.",
+   "Structure-ladder induction: long chains of `have` steps through the w478512/w692647 condition levels (w307320, w031855).",
+   "Analytic Diophantine approximation: cells, slopes, convergence and mass estimates assembled into additive_error_bound (w438591).",
+   "csInf / isGLB_csInf to identify the canonical height as the greatest lower bound of disc-height bounds (w871127, w484908, w619867).",
+   "Ackermann monotonicity and growth comparisons (w014367, ack_mono_left) to transfer bounds between constants.",
+   "Hyperfilter/ultraproduct arguments in the transcendence and comparison sub-proofs (w356049, w142980).",
+   "Computability of iterated Ackermann functions via Cone.w101212 and iterate_succ rewriting (w097608, w754460)."
+  ],
+  "verbosity_notes": [
+   "w256726.w118672 and w256726.w765667 are pure boilerplate: an `and_congr` chain and a `.mpr` application of a 22-tuple; no mathematical content.",
+   "w439130.v240138.w307320 and w031855 are ~25–30-step `have` ladders through opaque condition levels; each step is a one-line structure wrapper, so the proof is extremely verbose relative to its content.",
+   "w439130.w285463.w438591 is a single huge term with deeply nested applications; the individual sub-theorems (w901442, w234255, w915202, w188880, …) carry the real content but are only partially visible.",
+   "w439130.w285463.v296206.w519636 assembles a 78-field structure by listing every field; this is mechanical padding.",
+   "w267157 and w878990 both instantiate the same converter w693962 with different constants; the constant-comparison arguments (w014367, ack_mono_left) are repeated boilerplate.",
+   "w871127 is a short tactic proof (obtain + isGLB_csInf) and is the least padded of the ExplicitConstantsForm components."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w256726.w118672",
+    "why": "The nested and_congr chain could be replaced by a single `simp only`/`constructor`-style proof using the eight translation lemmas, or the public Statement could be defined directly as the internal conjunction."
+   },
+   {
+    "lean": "w439130.v240138.w307320",
+    "why": "The 25-step structure ladder is a repetitive induction; a single recursive lemma over the condition levels would compress it."
+   },
+   {
+    "lean": "w439130.v240138.w031855",
+    "why": "Same ladder pattern as w307320; the two ladders share most steps and could be factored into one common induction."
+   },
+   {
+    "lean": "w439130.w285463.v296206.w519636",
+    "why": "The 78-field structure assembly is mechanical; structure instance notation or a tactic would shorten it."
+   },
+   {
+    "lean": "w439130.w285463.w267157",
+    "why": "The constant-transfer argument duplicates w878990; a single parametrized lemma with the constant as a variable would remove the repetition."
+   }
+  ],
+  "remaining_gaps": [
+   "The bodies of w383839 (condition_level_7_with_reduce) and the extra field of condition_level_8 are not visible; the content of the master hypothesis is known only through its structure signature and field uses.",
+   "Many internal predicates (w341530, w212658, w685212, w199020, w036227, w944474, w261524, w820005, w265161, w075803, etc.) are only partially glossed; their meanings are inferred from the public definitions and translation lemmas.",
+   "The internal proof of w438591 (additive_error_bound) relies on depth-3/4 sub-theorems (w901442, w234255, w915202, w188880, w446248, w779122, …) whose full statements are only partially visible.",
+   "The Ackermann-bound chain w670620 ← w721169/v178587/w526077/w216525 and the Rings theorems rely on depth-3 declarations (Cone.*, w494574.v211053.*) whose bodies were not requested.",
+   "The exact feeding chain of w580392 (w075803) into w987453 is recorded but the identity of some sieve/filtration parameters remains unresolved.",
+   "The genus case split inside w394149 (g=0, g=1, g≥2) uses several opaque theorems (w153940, w884584, w355731, w007694, w276827, w924706) whose statements are only partially known."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 180744,
+  "total_tokens": 192111,
+  "completion_tokens": 11367,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4096
+  }
+ },
+ "finish_reason": "stop"
+}

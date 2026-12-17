@@ -1,0 +1,260 @@
+{
+ "spine": "project-11__EffectiveSubspace",
+ "project": "project-11",
+ "statement": "EffectiveSubspace",
+ "status": "ok",
+ "prompt_est_tokens": 26205,
+ "result": {
+  "statement_plain": "Let K be a number field and r, R, n natural numbers with 2 ≤ r. Let L : Fin R → Fin r → K be a family of R linear forms in r variables, T a finite set of finite places of K, and fI : InfinitePlace K → Fin r → Fin R, fF : FinitePlace K → Fin r → Fin R two index-selection maps. Assume the Frames condition: for every infinite place w the selected forms L (fI w i) (i : Fin r) are linearly independent over K, and for every v ∈ T the selected forms L (fF v i) are linearly independent over K. Let x : Fin r → K be nonzero. Assume (hle): (∏_w ∏_i (w(L(fI w i)·x)/infiniteNorm w x)^{mult w}) · (∏_{v∈T} ∏_i v(L(fF v i)·x)/finiteNorm v x) ≤ exp(-(r + 1/(n+1))·[K:ℚ]·affineHeight x), and (hlt): singleBound(r, R, [K:ℚ], n) · (1 + listHeight L + log|disc K| + Σ_{v∈T} log N(v)) < affineHeight x, where singleBound(n,R,d,t) = 2^((16(n+R+1))^(3n+70)·((d+1)^7 (t+1)^6 (log2((d+1)(t+1))+1)^7)). Conclusion: there exists y : Fin r → K with y ≠ 0, y·x = 0 (y orthogonal to x), and affineHeight y ≤ 4^r (r+1)^2 (1 + listHeight L). This is an effective subspace/Roth-type theorem: a nonzero vector in the hyperplane orthogonal to x whose (affine) height is bounded by 4^r(r+1)^2 times the height of the form list.",
+  "proof_sketch": "## 0. What is actually proved\n\nThe public file `Statements/EffectiveSubspace.lean` contains only definitions (`infiniteNorm`, `finiteNorm`, `relativeLogHeight`, `affineHeight`, `formHeight`, `listHeight`, `leftHandSide`, `Frames`, `singleBound`) and the Prop `Statement := ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound`. All mathematical content lives in other files; the public file is a restatement layer.\n\n## 1. Glue layer (pure `rfl`, no mathematics)\n\n- `w546447.w118672 : EffectiveSubspace.Statement = (type_of% @w403962.w560503.w268253) := rfl` records that the public statement is *definitionally* the type of the core theorem `w268253` (`orthogonal_vector_bound`).\n- `w546447.w685450` records nine `rfl` equalities between the public definitions and their internal twins (`infiniteNorm = w467041`, `finiteNorm = w369295`, `relativeLogHeight = w126728`, `affineHeight = v818239`, `formHeight = w819823`, `listHeight = w224273`, `leftHandSide = lhs`, `Frames = v249888`, `singleBound = w311950`).\n- `w546447.w765667 : EffectiveSubspace.Statement := @w403962.w560503.w268253`. So the entire proof of the public statement is the single term `w268253`.\n\n## 2. Core theorem `w403962.w560503.w268253` (orthogonal_vector_bound)\n\nIts statement is literally the public theorem with internal names (`lhs`, `v818239`, `v249888`, `w311950`, `w224273`). Its proof has three moves:\n\n1. `have hd : (finrank ℚ K : ℝ) ≠ 0 := Nat.cast_ne_zero.2 finrank_pos.ne'` — supplies the nonzero denominator used later by `field_simp`.\n2. `obtain ⟨y, hy0, hy, hh⟩ := w399254 r R _ n hr K rfl L T w254510 w461042 hF x hx (hle') (hlt')`, where `w399254 : w937552` is the master theorem. The degree argument is passed as `_` (inferred to be `finrank ℚ K`) together with an `rfl` witnessing that the abstract degree parameter is `finrank ℚ K` (inferred from the binder structure of `w230480`).\n   - **Conversion of `hle`.** The master theorem expects its exponential hypothesis in rpow form `lhs ≤ relativeLogHeight x ^ (-(r + 1/(n+1)))` (exact shape inferred, since the body of `w824932` is hidden). The proof does `rw [Real.rpow_def_of_pos (w164605.2.2.1 K r x hx).1]` — using the toolbox component `0 < w126728 x` (ultimately `w547570`) — then `refine hle.trans (le_of_eq (congrArg Real.exp ?_))`, `rw [v818239]` (unfold `affineHeight = log(relativeLogHeight x)/[K:ℚ]`) and `field_simp` (using `hd`) to show the two exponents `-(r+1/(n+1))·[K:ℚ]·affineHeight x` and `-(r+1/(n+1))·log(relativeLogHeight x)` agree.\n   - **Conversion of `hlt`.** The master theorem expects the largeness hypothesis in terms of the bundled constant `v674267 L T = 1 + w224273 L + log|disc K| + log(∏_{v∈T} N v)`. The proof does `rw [v674267, w285502, Real.log_prod fun v _ => Nat.cast_ne_zero.2 (Ideal.absNorm_eq_zero_iff.not.2 v.maximalIdeal.ne_bot)]`, turning `log(∏ N v)` into `Σ log(N v)` (each `N v ≠ 0` because maximal ideals are not `⊥`), and then `exact hlt`.\n3. `exact ⟨y, hy0, hy, by simpa using hh⟩` — `simpa` normalizes the height bound `hh` (presumably `v818239 y ≤ w754176 r * (1 + w224273 L)`) into the public shape `4^r (r+1)^2 (1 + listHeight L)`; the exact effect of `simpa` is not visible.\n\n## 3. Master theorem `w403962.w560503.w399254 : w937552`\n\nOne-line term: `w399254 := w230480 (w142011 (w148056 w518264)) (w899092 w900008)`. Here `w937552 := w824932 w311950 (fun n => 4^n * (n+1)^2)`, i.e. the generic scheme `w824932` (simplified_orthogonal_constant_pair) instantiated with the public `singleBound` and the bound `4^n(n+1)^2`. The two arguments are the two hypothesis bundles:\n- bundle A (`w722405`, main_witt_vector_conjecture) := `w142011 (w148056 w518264)`;\n- bundle B (`w185718`, evaluation_factorization_conjecture) := `w899092 w900008`.\n\n## 4. Combinator `w403962.w560503.w338905.w230480` (derive_polynomial_growth_condition)\n\nType `(aux : w722405) → (w667821 : w185718) → w937552`. Term-mode: it unfolds `w937552` to the Pi type of `w824932 w311950 (fun n => 4^n(n+1)^2)`, introduces `n R d t hn K _ _ hd L T fI fF hF x hx h₁ h₂`, and applies `w090685` (explicit_bound_from_heights) to:\n- `hH := w083402 (w835963 aux w667821) : w155753 w679185` (bound-function hypothesis);\n- `w060308 := w173045 : w148568`, `w825991 := w428890 : w674629`;\n- twelve anonymous auxiliary hypotheses `w756813 : w040129`, `w100439 : w750765 w029046`, `w978477 : w425427 (w326984 w426207)`, `w223864 : w641208`, `w502564 : w939032`, `w872048 : w589174`, `w316363 : w284861`, `w199536 : w191038 (w004418 w029046)`, `w070808 : w629605`, `w919296 : w306568`, `w182257 : w159629 (fun _ _ d => d)`, `w402018 : w858582 w112560`;\n- the toolbox `w164605 : w684879`;\n- then the parameters and the *weakened* largeness hypothesis `lt_of_le_of_lt (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (w069831 hn)) (zero_le_one.trans (w164605.2.2.2.2.2.2.1 K n R L T).2.2.2)) h₂`.\n\nThe conclusion of `w090685` is `w824932 (w543805 w679185 w029046 (w326984 w426207) (w004418 w029046) (fun _ _ d => d) w112560) w754176`; `w069831` (main_complexity_inequality) gives `composite ≤ w311950` pointwise, and `1 ≤ v674267 L T` (toolbox component 2.2.2.2.2.2.2.1) lets one multiply that inequality, so the hypothesis `composite · v674267 < v818239 x` needed by the generic scheme follows from the public `h₂ : w311950 · v674267 < v818239 x`. (The reading that `w824932 A B` mentions `A` only in its hypotheses and `B` only in its conclusion is inferred from this term structure, since the body of `w824932` is hidden.)\n\n## 5. Bundle A: the Witt-vector/pigeonhole chain (real proofs)\n\n- `w518264 : w340040` (partition_function_bound_conjecture): proves the product formula `w424600 p m θ d = ∏_j (1 - exp(-(d·y_j)))⁻¹` with `y_j = p^j/(θ p^m)` (via `w220495`, `w560068`, `ENNReal.tsum_geometric`), positivity, `≠ ⊤`, and the exponential upper bound using `w745657` and `w654219` (`∑_{j≤m} p^j ≤ 2 p^m`).\n- `w148056 : w889990` (partition_bound_implies_pigeonhole_digit_sum): given the partition bound, bounds the ENNReal sums over exponent vectors by splitting head/tail contributions (`w381810`, `w976352`, `w158559`, `w850073`, `w560068`, `w818129`, `w801075`), uses `w745615` and `w788938` to show `q·N·(…) + K·R^N < 1`, and derives a contradiction.\n- `w142011 : w898942` (pigeonhole_digit_sum_implies_main_witt_vector): classical; obtains the digit-sum level `S` and the cardinality inequality, builds finite sets of exponent vectors, a linear map `L` from the coefficient space to the evaluation space with `finrank` comparison (`hrank`), a nontrivial kernel (`Submodule.exists_mem_ne_zero_of_ne_bot`, `LinearMap.ker_ne_bot_of_finrank_lt`), yielding a nonzero weighted-homogeneous polynomial `Φ c` with support in the good set and evaluations in the prescribed sets (`w423200`, `w910113`, `w970813`, `w905512`, `w704981`, `w583062`).\n\n## 6. Bundle B: the Teichmüller/evaluation-factorization chain (real proofs)\n\n- `w900008 : w551268` (teichmuller_coeff_decomposition): the Witt-vector truncation identity `truncate (m+1) (u^r) = truncate (m+1) ([u_0]^(r-m) · w988884 p r m u)`, proved via `w837863` (the 0th coefficient of `u - [u_0]` vanishes), `w906008` (powers of a valuation-positive Witt vector), and `w583903` (binomial expansion when `V^(m+1) = 0`).\n- `w899092 : w044932` (teichmuller_decomposition_implies_evaluation_factorization): builds the required submodule element as `∑_{a ∈ Q.support} Q.coeff a • (∏_k (Teichmüller constant term)^((r-m)·exponent) · ev(…)(monomial a 1))`, using the evaluation factorization `w763612`, the valuation-set product rules `w294710`, `w872616`, `w052183`, `w071190`, `w603680`, `w439215`, the characterization `w606670` of `w271546` via `v957260`, and the degree bound `w387387`.\n\n## 7. Assembly chain (signatures only)\n\n`w835963` (combine_conjectures_to_existence) turns the two bundles into `w095365` (main_existence_statement); `w083402` (derive_height_bound_from_existence) turns that into `w155753 w679185` (main_height_bound_statement for the bound function `w679185`); `w090685` (explicit_bound_from_heights) combines the bound-function hypothesis with `w148568`, `w674629`, the twelve auxiliary Props and the toolbox to produce `w824932 (composite) w754176`. `w173045 : w148568` and `w428890 : w674629` are bare theorems with no hypotheses.\n\n## 8. The height toolbox `w403962.w560503.w164605 : w684879`\n\nEight components, each from private lemmas:\n1. scaling invariance of `v818239`: `w750244` (via `w557070 : w126728 (μ•x) = w126728 x`);\n2. `lhs` invariance under scaling of `x`: pointwise via `w199414` (`infiniteNorm w (μ•x) = w μ · infiniteNorm w x`) and `w031093` (finite analogue), `dotProduct_smul`, `map_mul`, `mul_div_mul_left`, with `InfinitePlace.pos_iff`/`FinitePlace.pos_iff`;\n3. positivity: `⟨w547570 hx, w297631 hx⟩` (`0 < w126728 x` via `Finset.prod_pos` and `finprod_induction` with `w673785`, `w795287`; `0 ≤ v818239 x` by scaling by an inverse and `w511433`);\n4. monotonicity under an embedding `e : Fin m ↪ Fin n`: `w206139` (via `w571129`, `w602516`, `finprod_le_finprod₀`, `w674196`);\n5. house bound: `w828349` (private): `infiniteNorm ≤ exp h` via `norm_embedding_le_house`, `finiteNorm ≤ 1` via integrality and `FinitePlace.norm_le_one`, product `≤ exp([K:ℚ]·h)` using `InfinitePlace.sum_mult_eq`, then `Real.log_le_iff_le_exp`;\n6. row bounds `v818239 (L r) ≤ w819823 (L r) ≤ w224273 L` via `le_ciSup` and `w206139` with `Fin.succEmb n`;\n7. nonnegativity: `w285437` (`0 ≤ log|disc K|` via `Int.one_le_abs` and `discr_ne_zero`), `w959816` (`1 ≤ w285502 T` via `Finset.prod_induction` and `absNorm ≠ 0`), `w351125` (`0 ≤ w819823 l`), then `linarith` for `1 ≤ v674267 L T`;\n8. Frames-based extraction: `w529907` (private) using `Matrix.linearIndependent_rows_iff_isUnit`, `Matrix.mulVec_injective_iff_isUnit`, `le_ciSup`, plus `w264725` for the monotone `λ` part.\n\n## 9. Essential vs. boilerplate\n\nEssential mathematics: Steps 5–8 (the pigeonhole/partition/Witt-vector machinery and the height toolbox). Boilerplate: Steps 1–4 are definitional glue, `rfl` records, one-line aliases and a term-mode application with 17 arguments; Step 2's two `rw`-conversions are pure normalization of hypotheses into the master theorem's expected shapes.",
+  "key_lemmas": [
+   {
+    "lean": "w546447.w765667",
+    "claim": "EffectiveSubspace.Statement holds; proved by the single term @w403962.w560503.w268253.",
+    "role": "Top-level theorem: the entire public proof is this one term."
+   },
+   {
+    "lean": "w546447.w118672",
+    "claim": "EffectiveSubspace.Statement = (type_of% @w403962.w560503.w268253), by rfl.",
+    "role": "Definitional glue identifying the public statement with the core theorem's type."
+   },
+   {
+    "lean": "w546447.w685450",
+    "claim": "Nine rfl equalities between the public definitions (infiniteNorm, finiteNorm, relativeLogHeight, affineHeight, formHeight, listHeight, leftHandSide, Frames, singleBound) and their internal twins.",
+    "role": "Anchor record tying public names to internal names; pure boilerplate."
+   },
+   {
+    "lean": "w403962.w560503.w268253",
+    "claim": "orthogonal_vector_bound: under hle and hlt there is y ≠ 0 with y·x = 0 and v818239 y ≤ 4^r (r+1)^2 (1 + w224273 L).",
+    "role": "Core theorem; converts the two hypotheses and applies the master theorem w399254."
+   },
+   {
+    "lean": "w403962.w560503.w399254",
+    "claim": "w937552, i.e. w824932 w311950 (fun n => 4^n*(n+1)^2), := w230480 (w142011 (w148056 w518264)) (w899092 w900008).",
+    "role": "Master theorem: one-line alias assembling the two hypothesis bundles."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w937552",
+    "claim": "poly_growth_condition := w824932 w311950 (fun n => 4^n*(n+1)^2).",
+    "role": "Target proposition of the master theorem."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w824932",
+    "claim": "Generic scheme (A : ℕ→ℕ→ℕ→ℕ→ℕ) → (B : ℕ→ℕ) → Prop; body hidden.",
+    "role": "The generic 'simplified orthogonal constant pair' property; inferred to mention A in hypotheses and B in the conclusion."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w230480",
+    "claim": "derive_polynomial_growth_condition : (aux : w722405) → (w667821 : w185718) → w937552.",
+    "role": "Combinator applying explicit_bound_from_heights to the chain plus 12 auxiliary Props and the toolbox, and weakening h₂ via w069831."
+   },
+   {
+    "lean": "w403962.w560503.w090685",
+    "claim": "explicit_bound_from_heights: from hH : w155753 w939421, w148568, w674629, twelve auxiliary Props and w684879, derives w824932 (composite) w754176.",
+    "role": "Main assembly lemma of the chain."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w083402",
+    "claim": "derive_height_bound_from_existence : w095365 → w155753 w679185.",
+    "role": "Produces the bound-function hypothesis hH."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w835963",
+    "claim": "combine_conjectures_to_existence : w722405 → w185718 → w095365.",
+    "role": "Converts the two hypothesis bundles into the algebraic existence statement."
+   },
+   {
+    "lean": "w403962.w560503.w173045",
+    "claim": "w148568 (main_theorem_part1), bare theorem with no hypotheses.",
+    "role": "Supplies the large hypothesis bundle w060308."
+   },
+   {
+    "lean": "w403962.w560503.w428890",
+    "claim": "w674629 (main_conclusion_from_bounds), bare theorem with no hypotheses.",
+    "role": "Supplies w825991; role ambiguous (glossary: namespace assembly; outline: main reduction)."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w069831",
+    "claim": "main_complexity_inequality (hn : 2 ≤ n): composite w543805 … n R d t ≤ w311950 n R d t.",
+    "role": "Replaces the generic bound by the public singleBound; used to weaken h₂."
+   },
+   {
+    "lean": "w403962.w560503.w164605",
+    "claim": "w684879: conjunction of 8 height axioms (scale invariance, lhs invariance, positivity, embedding monotonicity, house bound, row bounds, nonnegativity, Frames extraction).",
+    "role": "Toolbox powering the hypothesis conversions and passed into the master combinator."
+   },
+   {
+    "lean": "w403962.w560503.w547570",
+    "claim": "x ≠ 0 → 0 < w126728 x.",
+    "role": "Positivity used in the rpow conversion of hle."
+   },
+   {
+    "lean": "w403962.w560503.w297631",
+    "claim": "x ≠ 0 → 0 ≤ v818239 x.",
+    "role": "Nonnegativity of affine height; toolbox component."
+   },
+   {
+    "lean": "w403962.w560503.w750244",
+    "claim": "μ ≠ 0 → v818239 (μ•x) = v818239 x (via w557070).",
+    "role": "Scaling invariance of affine height."
+   },
+   {
+    "lean": "w403962.w560503.w206139",
+    "claim": "Restricting x along e : Fin m ↪ Fin n gives v818239 (x∘e) ≤ v818239 x.",
+    "role": "Monotonicity under subforms; used in row bounds."
+   },
+   {
+    "lean": "w403962.w560503.w828349",
+    "claim": "house_bound_height: integral x with all houses ≤ exp h has v818239 x ≤ h.",
+    "role": "House-bound estimate, toolbox component 5."
+   },
+   {
+    "lean": "w403962.w560503.w199414",
+    "claim": "infiniteNorm w (μ•x) = w μ * infiniteNorm w x.",
+    "role": "Homogeneity used in lhs invariance."
+   },
+   {
+    "lean": "w403962.w560503.w031093",
+    "claim": "finiteNorm v (μ•x) = v μ * finiteNorm v x.",
+    "role": "Homogeneity used in lhs invariance."
+   },
+   {
+    "lean": "w403962.w560503.w285437",
+    "claim": "0 ≤ Real.log |(discr K : ℝ)|.",
+    "role": "Nonnegativity of the discriminant term."
+   },
+   {
+    "lean": "w403962.w560503.w959816",
+    "claim": "1 ≤ w285502 T (product of absolute norms over T).",
+    "role": "Nonnegativity of the finite-place product; gives 1 ≤ v674267."
+   },
+   {
+    "lean": "w403962.w560503.w351125",
+    "claim": "0 ≤ w819823 l (form height).",
+    "role": "Nonnegativity giving 0 ≤ listHeight."
+   },
+   {
+    "lean": "w403962.w560503.w529907",
+    "claim": "Under v249888 and z ≠ 0, 0 < w121485 (…) b z (Frames-based extraction).",
+    "role": "Last component of the toolbox."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w518264",
+    "claim": "w340040: partition function w424600 is nonzero, finite, and exponentially bounded, via the product formula ∏_j (1-exp(-(d·y_j)))⁻¹.",
+    "role": "Base of bundle A."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w148056",
+    "claim": "w889990: partition bound implies the pigeonhole digit-sum bound.",
+    "role": "Middle of bundle A."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w142011",
+    "claim": "w898942: pigeonhole digit-sum implies the main Witt-vector existence (rank comparison + nontrivial kernel).",
+    "role": "Top of bundle A; yields w722405."
+   },
+   {
+    "lean": "w403962.w560503.w900008",
+    "claim": "w551268: Teichmüller coefficient decomposition (Witt-vector truncation identity).",
+    "role": "Base of bundle B."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w899092",
+    "claim": "w044932: Teichmüller decomposition implies the evaluation factorization conjecture.",
+    "role": "Top of bundle B; yields w185718."
+   },
+   {
+    "lean": "w403962.w560503.w338905.w763612",
+    "claim": "Evaluation of a product of Witt-vector polynomials factors as a product of Teichmüller constant-term powers times a bounded evaluation.",
+    "role": "Key algebraic identity used in w899092."
+   },
+   {
+    "lean": "w439130.v447140.v804606.v674267",
+    "claim": "place_product_bound = 1 + w224273 L + log|disc K| + log(w285502 T).",
+    "role": "Bundled largeness constant expected by the master theorem."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w285502",
+    "claim": "product_abs_norms_finite_places T = ∏_{v∈T} N(v).",
+    "role": "Finite-place norm product; unfolded in the hlt conversion."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w311950",
+    "claim": "complexity_bound_exp = singleBound: 2^((16(n+R+1))^(3n+70)·((d+1)^7(t+1)^6(log2((d+1)(t+1))+1)^7)).",
+    "role": "The public explicit complexity bound."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding / rfl glue: the public statement and all nine definitions are definitionally equal to internal twins, so the proof is a term-level transfer.",
+   "Hypothesis normalization by rewriting: Real.rpow_def_of_pos + field_simp to convert the exponential height bound into rpow form; Real.log_prod to convert a sum of logs into a log of a product.",
+   "Pigeonhole + linear algebra: finite sets of exponent vectors, a linear map between spaces of different finrank, nontrivial kernel via LinearMap.ker_ne_bot_of_finrank_lt, producing a nonzero weighted-homogeneous polynomial.",
+   "ENNReal analysis: product formula for the partition function via geometric series (ENNReal.tsum_geometric), head/tail splitting of tsum, and explicit real inequalities (w745615, w788938, w745657, w654219).",
+   "Witt-vector machinery: Teichmüller lift decomposition, truncation identities, binomial expansion when V^(m+1)=0, and valuation-set membership characterized by v957260.",
+   "Height toolbox: sup-norm homogeneity, scaling invariance, embedding monotonicity, house bound via InfinitePlace.sum_mult_eq, and nonnegativity of log|disc| and of finite-place norm products.",
+   "Monotonicity of the complexity bound: composite ≤ singleBound (w069831) combined with 1 ≤ v674267 to weaken the largeness hypothesis."
+  ],
+  "verbosity_notes": [
+   "The public file Statements/EffectiveSubspace.lean contains no proof at all — only definitions and the Prop Statement; the proof lives in Statements/EffectiveSubspaceProved.lean and deep files.",
+   "w546447.w118672 and w546447.w685450 are pure rfl records (the latter a 9-fold conjunction of rfl); they carry no mathematical content.",
+   "w546447.w765667 and w403962.w560503.w399254 are one-line term aliases; w403962.w560503.w268253 is a short tactic proof whose substance is two hypothesis rewrites plus an application.",
+   "w403962.w560503.w338905.w230480 is a term-mode application passing 17 arguments, 12 of them anonymous auxiliary Props (w040129, w750765, w425427, w641208, w939032, w589174, w284861, w191038, w629605, w306568, w159629, w858582) whose bodies were not requested.",
+   "The real mathematical content is in the long tactic proofs w518264, w148056, w142011, w899092, w900008 and the toolbox w164605 (with private lemmas w547570, w297631, w750244, w206139, w828349, w529907, w959816, w285437, w351125, w199414, w031093, w557070, w674196, w511433, w673785, w795287, w836580, w132141, w571129, w602516).",
+   "The final `simpa using hh` may hide a nontrivial normalization of the height bound (unfolding w754176 to 4^r(r+1)^2); its exact effect is open.",
+   "All definitions are duplicated between the public namespace and the internal twins, doubling the surface area without adding content."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w546447.w118672",
+    "why": "Pure rfl type-match record; the identification is definitional and could be omitted or folded into the statement of w765667."
+   },
+   {
+    "lean": "w546447.w685450",
+    "why": "Conjunction of nine rfl equalities; a restatement anchor that could be replaced by a single `rfl`-based Iff or dropped since the core theorem is already stated with internal names."
+   },
+   {
+    "lean": "w546447.w765667",
+    "why": "One-line wrapper `:= @w268253`; redundant with w118672 — one of the two glue theorems suffices."
+   },
+   {
+    "lean": "w403962.w560503.w399254",
+    "why": "Alias of `w230480 (w142011 (w148056 w518264)) (w899092 w900008)`; could be inlined into w268253."
+   },
+   {
+    "lean": "w403962.w560503.w173045",
+    "why": "Bare theorem with no hypotheses; could be inlined at its single use site in w230480."
+   },
+   {
+    "lean": "w403962.w560503.w428890",
+    "why": "Bare theorem with no hypotheses; could be inlined, and its ambiguous role clarified."
+   },
+   {
+    "lean": "w403962.w560503.w090685",
+    "why": "Takes 12 anonymous auxiliary Props plus 3 bundles; bundling them into a single structure/record would make the application in w230480 readable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w311950",
+    "why": "The huge explicit exponent could be abstracted behind a named complexity function to keep the statement legible."
+   }
+  ],
+  "remaining_gaps": [
+   "The body of the generic scheme w824932 (simplified_orthogonal_constant_pair) is hidden; the reading that A appears only in hypotheses and B only in the conclusion is inferred from the term structure of w230480 and w268253.",
+   "The bodies of the hypothesis bundles w722405 (main_witt_vector_conjecture), w185718 (evaluation_factorization_conjecture), w044932, w889990, w340040, w898942, w551268, w155753, w095365, w679185, w543805, w754176, w674629, w148568 are not visible, so the exact interfaces are only partially understood.",
+   "The exact rpow form expected by the master theorem in the hle conversion (e.g. `lhs ≤ w126728 x ^ (-(r+1/(n+1)))`) is inferred from the use of Real.rpow_def_of_pos, not read off.",
+   "The role of w428890 (final_namespace_assembly) is ambiguous: the glossary calls it a namespace-level assembly of main_conclusion_from_bounds, while the outline treats it as the main reduction/normalization lemma splitting on whether some selected form vanishes at x.",
+   "The glossary description of Frames (pair_nonvanishing_indexed_family) — a structure with a finite type B and nonvanishing weight — does not literally match the 'linear independence at each place' reading of v249888; the correspondence is open.",
+   "The twelve auxiliary Props inside explicit_bound_from_heights (w040129, w750765, w425427, w641208, w939032, w589174, w284861, w191038, w629605, w306568, w159629, w858582) are not expanded; their bodies were not requested.",
+   "The exact effect of the final `simpa using hh` (normalization of w754176 r to 4^r(r+1)^2) is open.",
+   "The glossary entry for v818239 is a different declaration (degree_weight_finsupp), so the body of affineHeight is only indirectly verified via w297631 / w750244 / w828349."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 42816,
+  "total_tokens": 67756,
+  "completion_tokens": 24940,
+  "completion_tokens_details": {
+   "reasoning_tokens": 15004
+  }
+ },
+ "finish_reason": "stop"
+}

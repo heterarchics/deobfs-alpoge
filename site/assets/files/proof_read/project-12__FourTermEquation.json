@@ -1,0 +1,134 @@
+{
+ "spine": "project-12__FourTermEquation",
+ "project": "project-12",
+ "statement": "FourTermEquation",
+ "status": "ok",
+ "prompt_est_tokens": 4423,
+ "result": {
+  "statement_plain": "Let F be a number field with ring of integers 𝓞 F, and let N be a natural number with 7 ≤ N and N ≠ 8. For any vectors c, x : Fin 4 → F such that (i) every c i is nonzero, (ii) ∑ i, c i * x i ^ N = 0, and (iii) no pairwise sum c i * x i ^ N + c j * x j ^ N (i ≠ j) vanishes, the height bound HeightLe 29 N c x holds, i.e. N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * (sum of Real.log (Ideal.absNorm v) over height-one primes v of 𝓞 F at which some c i is a non-unit) + ack(13, finrank ℚ F + 29) * (1 + Real.log |discr F|). The public goal FourTermEquation.Bound is by definition this statement (Arithmetic.PlaneOctic.OffLines).",
+  "proof_sketch": "1. **Definitional anchors.** The public statement is a chain of definitions: `FourTermEquation.Bound` is by definition `Arithmetic.PlaneOctic.OffLines`, whose body is literally the internal proposition `w439130.w242815.w356692` (the same quantified statement with `w493557` in place of `HeightLe` and `v655071` in place of `count`). The anchor `w532850.w118672 : FourTermEquation.Bound = w439130.w242815.w356692` records this equality by `rfl` (likewise `w071628` for `HeightLe = w493557` and `w394553` for `count = v655071`). The top theorem `w532850.w765667 : FourTermEquation.Bound` is then just `Eq.mpr w118672 w646867`, i.e. the internal result `w646867 : w356692` transported along the definitional equality. So everything reduces to proving `w356692`.\n\n2. **Assembly of the internal result.** `w439130.w242815.w646867 : w356692 := w502001 v211985` applies the reduction theorem `w502001 : w863832` (which is definitionally `v810778 → w356692`, i.e. power_conjecture → weighted_sum_power_log_height_bound) to the packaged core bound `v211985 : v810778`.\n\n3. **Packaging the core bound.** `v211985` is a one-line lambda forwarding its arguments to `w439130.v817492.w973136` (log_height_bound_for_power_sum). `v810778` (power_conjecture) is the universally quantified form: for N ≥ 7, N ≠ 8, and c, x with `v774258 (fun i => c i * x i ^ N)` (good_four_tuple: sum zero, all entries nonzero, no two entries summing to zero), the bound `w493557 28 N c x` holds — the same inequality as the goal but with `ack(13, finrank ℚ F + 28)` instead of `+29`.\n\n4. **Core bound at n = 28 (`w973136`).** Given `p : v774258 (fun i => c i * x i ^ N)`, first note each `c i * x i ^ N ≠ 0` via `left_ne_zero_of_mul (p.2.1 i)`, giving `c0`. Rewrite `logHeight x ^ N` using `← logHeight_pow` and the identity `x ^ N = c⁻¹ * fun i => c i * x i ^ N` (pointwise `inv_mul_cancel_left₀ (c0 i)`). Then `logHeight_mul_le` splits the height, leaving the first factor as `logHeight c⁻¹` and the second factor bounded by `w920736` (log_height_ackermann_bound): `logHeight s ≤ ack 13 28 * count(· ∈ S) + ack 13 (finrank ℚ F + 28) * (1 + log |discr F|)`. Its hypotheses are supplied by `w900915 c0` (the set `{v | ∃ i, v.valuation F (c i) ≠ 1}` is finite) and `p`, with the valuation side conditions discharged by `v455516` (growth_factor): for each height-one prime v not in S and each k, the ratio valuations `v(c j * x j^N / (c k * x k^N))` satisfy `y = 1 ∨ y ≤ exp(-7)` and `y = exp(-8) → N = 8`. The hypothesis `N ≠ 8` enters exactly through `mt (g 0).2 w376869`, ruling out the `exp(-8)` case; the rest is `(g j).1`.\n\n5. **Reduction theorem (`w502001 : w863832`).** Given `hD : v810778`, split on whether all `x i` are nonzero. (a) If `∀ i, x i ≠ 0`, then `hD F N hN w393059 c x ⟨hsum, fun i => mul_ne_zero (hc i) (pow_ne_zero _ (h0 i)), w286148⟩` gives the n = 28 bound; unfold `w493557` and upgrade to n = 29: `ack_mono_right 13` gives `ack(13, finrank+28) ≤ ack(13, finrank+29)`, and `0 ≤ 1 + Real.log |discr F|` follows from `1 ≤ |discr F|` via `Int.one_le_abs (discr_ne_zero F)` and `Real.log_nonneg`; `nlinarith` closes the inequality. (b) If some `x i = 0`, the off-lines hypothesis `w286148` forces the other three terms nonzero: for `j ≠ i`, if `c j * x j ^ N = 0` then `c j * x j^N + c i * x i^N = 0` (using `zero_pow` with `N ≠ 0` from omega), contradiction. Then `Fin.sum_univ_four` and `fin_cases i` reduce the sum to three terms, and `v918387` is applied with the three surviving indices, its sum side condition verified by `linear_combination hsum` and the coverage/nonvanishing side conditions by `fin_cases`/`simp`.\n\n6. **Three-term degenerate case (`v918387`).** With three surviving indices p, q, r and terms summing to zero, case-split on whether two of the terms are equal: if `c p * x p^N = c q * x q^N`, delegate to `v537254` (main_estimate_theorem_v537254, a three-term bound that also consumes `hD`) with the reordered indices (r, p, q), verifying the required sum and non-equality side conditions by `linear_combination` combinations of `hs` and `hpq`; similarly for `c p * x p^N = c r * x r^N`; otherwise apply `v537254` directly with the distinctness hypotheses `hpq`, `hpr`.\n\n7. **Conclusion.** `w646867 = w502001 v211985` proves `w356692`, and `w765667 = Eq.mpr w118672 w646867` proves the public `FourTermEquation.Bound`.",
+  "key_lemmas": [
+   {
+    "lean": "w532850.w118672",
+    "claim": "FourTermEquation.Bound = w439130.w242815.w356692 (by rfl).",
+    "role": "Definitional anchor identifying the public statement with the internal weighted_sum_power_log_height_bound; used by the top theorem via Eq.mpr."
+   },
+   {
+    "lean": "w532850.w765667",
+    "claim": "FourTermEquation.Bound := Eq.mpr w118672 w646867.",
+    "role": "Top-level theorem: transports the internal result along the rfl anchor."
+   },
+   {
+    "lean": "w439130.w242815.w646867",
+    "claim": "w356692 := w502001 v211985.",
+    "role": "Main internal result: reduction theorem applied to the packaged core bound."
+   },
+   {
+    "lean": "w439130.w242815.w502001",
+    "claim": "w863832, i.e. v810778 → w356692.",
+    "role": "Reduction theorem: case split on whether all x i are nonzero; upgrades the n = 28 bound to n = 29 via ack_mono_right and nonnegativity of 1 + log |discr F|; degenerate branch handled by v918387."
+   },
+   {
+    "lean": "w439130.w242815.v211985",
+    "claim": "v810778 (power_conjecture) := lambda forwarding to w973136.",
+    "role": "Packaging of the core bound into the hypothesis consumed by the reduction theorem."
+   },
+   {
+    "lean": "w439130.v817492.w973136",
+    "claim": "For N ≥ 7, N ≠ 8 and p : v774258 (fun i => c i * x i^N), N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * count{v : ∃ i, v.valuation F (c i) ≠ 1} + ack(13, finrank ℚ F + 28) * (1 + log |discr F|).",
+    "role": "Deepest mathematical input (core bound at n = 28): rewrites x^N = c⁻¹ * (c·x^N), applies logHeight_mul_le, and bounds the second factor via w920736 with valuation estimates from v455516; N ≠ 8 used through mt (g 0).2."
+   },
+   {
+    "lean": "w439130.v817492.w920736",
+    "claim": "Under valuation conditions on s (good_four_tuple) and a finite set S, logHeight s ≤ ack(13,28) * count(· ∈ S) + ack(13, finrank ℚ F + 28) * (1 + log |discr F|).",
+    "role": "Ackermann-form height bound consumed by w973136."
+   },
+   {
+    "lean": "w439130.v817492.w900915",
+    "claim": "For nonzero c, {v : ∃ i, v.valuation F (c i) ≠ 1} is finite.",
+    "role": "Finiteness of the count set, needed for the finsum in w973136."
+   },
+   {
+    "lean": "w439130.v817492.v455516",
+    "claim": "For N ≥ 7, ratio valuations y of c·x^N terms satisfy y = 1 ∨ y ≤ exp(-7), and y = exp(-8) → N = 8.",
+    "role": "Valuation comparison supplying the side conditions of w920736; the N ≠ 8 hypothesis enters via mt (g 0).2."
+   },
+   {
+    "lean": "w439130.w242815.w502001.v918387",
+    "claim": "Given hD, N ≥ 7, N ≠ 8, nonzero c, three indices p q r covering the nonzero x's, nonzero terms summing to zero, conclude w493557 29 N c x.",
+    "role": "Degenerate (one coordinate zero) branch: case-splits on equality of two terms and delegates to v537254."
+   },
+   {
+    "lean": "w439130.w242815.w502001.v537254",
+    "claim": "Three-term version: given hD, N ≥ 7, N ≠ 8, nonzero c, indices a b e with coverage, nonzero terms, sum zero, and distinctness hab, hae, conclude w493557 29 N c x.",
+    "role": "Three-term bound consuming the core hypothesis hD; invoked by v918387 in all three branches."
+   },
+   {
+    "lean": "FourTermEquation.Arithmetic.PlaneOctic.HeightLe",
+    "claim": "The bound N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * count{...} + ack(13, finrank ℚ F + n) * (1 + log |discr F|).",
+    "role": "Public form of the scaled log-height bound (w493557)."
+   },
+   {
+    "lean": "FourTermEquation.Arithmetic.LevelSeven.NumberFieldForm.count",
+    "claim": "∑ᶠ over height-one primes satisfying P of Real.log (Ideal.absNorm v.asIdeal).",
+    "role": "Public form of the selective log-norm sum (v655071)."
+   },
+   {
+    "lean": "w439130.w559789.v774258",
+    "claim": "good_four_tuple: a 4-tuple sums to zero, all entries nonzero, no two entries sum to zero.",
+    "role": "Hypothesis package matching the public conditions (ii)+(iii) applied to c·x^N."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding and Eq.mpr transport along rfl anchors (Bound = OffLines = w356692).",
+   "Case split on whether all coordinates x i are nonzero (by_cases h0).",
+   "Ackermann monotonicity (ack_mono_right) plus nonnegativity of 1 + log |discr F| (from 1 ≤ |discr F| via discr_ne_zero) to upgrade n = 28 to n = 29, closed by nlinarith.",
+   "Finite case analysis: Fin.sum_univ_four + fin_cases on the vanishing index and on the auxiliary index.",
+   "linear_combination to verify sum and non-equality side conditions in the three-term reduction.",
+   "Valuation-theoretic estimates: logHeight_mul_le, inv_mul_cancel_left₀, left_ne_zero_of_mul, and the growth-factor lemma v455516 where N ≠ 8 excludes the exp(-8) valuation case via mt.",
+   "Finiteness of the count set (w900915) to make the finsum well-defined."
+  ],
+  "verbosity_notes": [
+   "The anchors w118672, w071628, w394553, w010118 are pure rfl restatements of definitional equalities; they add no mathematical content.",
+   "w765667 is a one-line Eq.mpr wrapper; since Bound, OffLines, and w356692 are definitionally equal, the theorem could simply be `theorem w765667 : FourTermEquation.Bound := w646867` (Lean unfolds the defs).",
+   "v211985 is a lambda wrapper forwarding to w973136, and w646867 is a one-line application `w502001 v211985`; both are pure plumbing.",
+   "In w502001, the four fin_cases branches are near-identical boilerplate differing only in the choice of the three surviving indices; they could be unified by a helper lemma taking the vanishing index as a variable.",
+   "In v918387, the three branches (hpq, hpr, neither) are structurally identical applications of v537254 with permuted indices and linear_combination side conditions; the proof is repetitive but each branch is short."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w532850.w765667",
+    "why": "The Eq.mpr transport is unnecessary: Bound is definitionally w356692, so `exact w646867` (or just `:= w646867`) closes the goal directly."
+   },
+   {
+    "lean": "w439130.w242815.v211985",
+    "why": "A trivial lambda wrapper around w973136; could be inlined or replaced by an eta-expanded alias."
+   },
+   {
+    "lean": "w439130.w242815.w646867",
+    "why": "A one-line composition `w502001 v211985`; could be inlined into w765667."
+   },
+   {
+    "lean": "w439130.w242815.w502001",
+    "why": "The four fin_cases branches duplicate the same argument with permuted indices; a single lemma parameterized by the vanishing index would remove the repetition."
+   }
+  ],
+  "remaining_gaps": [
+   "The proof body of v537254 (main_estimate_theorem_v537254) is not provided (signature only); its internal derivation of w493557 29 N c x from hD and the three-term data is not visible, though its role as the three-term bound consuming hD is clear from its signature and usage.",
+   "The body of v774258 (good_four_tuple) is not shown (signature only); its meaning (sum zero, entries nonzero, no two summing to zero) is inferred from usage in w502001 and w973136 (p.2.1, p.2.2 projections).",
+   "The hypothesis `h` of w920736 is only partially visible; the exact valuation conditions and how v455516 supplies them are reconstructed from the call site in w973136.",
+   "The glossary describes v455516 as the rational growth factor (1 + η/2)/(1 − η/4), but its actual statement is a valuation dichotomy; the glossary description does not match the Lean signature and was not relied upon.",
+   "Exact full namespaces of the deeper helpers (w573381, S in w920736, c0 in w900915) are not fully visible from the given source."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 10402,
+  "total_tokens": 16619,
+  "completion_tokens": 6217,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1640
+  }
+ },
+ "finish_reason": "stop"
+}

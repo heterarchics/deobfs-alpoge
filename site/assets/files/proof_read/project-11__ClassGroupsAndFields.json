@@ -1,0 +1,161 @@
+{
+ "spine": "project-11__ClassGroupsAndFields",
+ "project": "project-11",
+ "statement": "ClassGroupsAndFields",
+ "status": "ok",
+ "prompt_est_tokens": 13426,
+ "result": {
+  "statement_plain": "Let `tower h x` be the h-fold iterated exponential tower (tower 0 x = x, tower (h+1) x = 2^(tower h x)). Define the two explicit constants `fiveExponentialsConstant d g = tower 5 (2^(7*(d+4)^4) * (g+1)^6)` and `towerConst g = tower 6 ((g+2)^27)`. The public goal `ClassGroupsAndFields.Statement` is the conjunction of two explicit counting results for number fields. (A) `CountsFiveExponentials`: in the two-variable formulation (a constant `C d g` depending on degree `d` and a parameter `g`, with no `d ≤ g` side condition), all five bounds hold with `C = fiveExponentialsConstant`: (i) for `d, m > 0`, the number of degree-`d` fields whose discriminant's prime divisors all divide `m` is at most `C d g * m^(1/(g+1))`; (ii) for `d, D > 0`, the number of degree-`d` fields with `|disc| = D` is at most `C d g * D^(1/(g+1))`; (iii) for `d, X ≥ 1`, the number of degree-`d` fields with `|disc| ≤ X` is at most `C d g * X^(1+1/(g+1))`; (iv) (Malle) for `d, a > 0, X ≥ 1`, the number of degree-`d` fields with `|disc| ≤ X` whose nonzero embedding-index values are all `≥ a` is at most `C d g * X^(1/a + 1/(g+1))`; (v) for `0 < l` and any number field `K` of degree exactly `d`, the size of the `l`-torsion of the class group of `O_K` is at most `C ((d+1)*l) g * |disc K|^(1/(g+1))`. (B) `countsSixExponentials`: in the one-variable `CountingFields` formulation (a constant `C g` with side condition `d ≤ g`, and a class-group bound for `finrank ≤ g`), the analogous five bounds hold with `C = towerConst`. Here `AtMost S x` means `S` is finite with `|S| ≤ x`, and `index K σ` is the sum over cycles of (cycle length − 1) of the permutation that `σ ∈ Aut(AlgebraicClosure ℚ)` induces on the embeddings `K →ₐ[ℚ] AlgebraicClosure ℚ`.",
+  "proof_sketch": "The whole theorem is a formal wrapper: a definitional unfolding of `Statement` plus two assembly chains fed by one deep hypothesis. No number-theoretic argument appears at the top level; all mathematical content is hidden behind opaque `Prop` bundles.\n\n**Step 0 (definitions).** `tower`, `Subfields`, `AtMost`, `index`, the five `CountingFields.*With` bounds, the five `Torsion.*With` bounds, `AllCountsWith`, `fiveExponentialsConstant`, `towerConst`, `CountsFiveExponentials`, `countsSixExponentials` and `Statement` are all definitions in the statement file. The identification lemma `w193900.w685450` records, as an 18-component conjunction of `rfl`s, that each public definition is *literally* the internal twin (`w719260`, `w061165`, `w468562`, `w848634`, `w687192`, `w156827`, `w921125`, `w547393`, `w792482`, `w756217`, `w932337`, `w352827`, …). This lemma is pure bookkeeping and is not used by the final proof.\n\n**Step 1 (unfold the goal).** `w193900.w118672 : Statement = (type_of% @w403962.w179356.v298554.w915776) ∧ (type_of% @w403962.w179356.v298554.w379400)`, proved by `rfl`. This is definitional: `Statement` is by definition `CountsFiveExponentials ∧ countsSixExponentials`, and the two components are by definition the internal propositions `w756217` (the five `Torsion` bounds at `w792482 = fiveExponentialsConstant`, with the torsion constant re-indexed by `(d+1)*l`) and `w932337 w352827` (the five `CountingFields` bounds at `towerConst`).\n\n**Step 2 (final theorem).** `w193900.w765667 : Statement := w193900.w118672.mpr ⟨w915776, w379400⟩`. So everything reduces to the two component theorems.\n\n**Step 3 (five-exponential half).** `w403962.w179356.v298554.w915776 : w756217 := w522555 w820376.w552837.w865362`. The wrapper `w522555 (w208618 : w885023) : w756217` is the one-liner `w093942 (w519636 w003258.w086888) w652370 w208618`. (Note: the binder is *named* `w208618`, which shadows the unrelated normalized Weyl element `w357961.w080701.w208618`; the glossary role 'index type nontrivial' does not match this statement.)\n\n**Step 4 (the three structured inputs).** (a) `w403962.w003258.w086888 : w450958` (bounded-multivariate-polynomial closure properties) is a single term-mode anonymous-constructor chain over the closure lemmas `v992012.*` (zero, neg, add, mul, pow, pderiv, rename, aeval, sums, products, det, sumAlgEquiv, optionEquivLeft, support-card bound `w797177`). (b) `w519636 (w727006 : w450958) : w997902` packages that instance together with ~20 fixed constants (`w745143`, `w166436`, `w309067`, `w614548`, `w655405`, `w742789`, `w500408 …`, a 14-tuple, `w764538`) into the structure `w997902` (fields `w727006, w473136, w683356, radical, discriminant, generated, w387973, short, roots, mono`). (c) `w652370 : w836271` is a 20-field structure literal (`cut, w215121, w464261, height, step, frames, w152134, avoid, w901029, cells, cluster, count, w407061, speed, linear, integral, w199536, minimal, core, all`).\n\n**Step 5 (the five-exponential assembly).** `w093942 (k : w997902) (s : w836271) (w208618 : w885023) : w756217` proceeds in three moves: (i) `w152134 := s.w152134 k.w727006 k.short (s.frames s.cut (s.step s.w215121 (s.w464261 k.w473136) k.mono s.height w208618))` — here the deep hypothesis `w885023` is consumed for the first time, through the `height`/`step`/`frames` fields of `s`; (ii) `linear := s.linear k.w727006 (s.speed k.w727006 k.roots.dual k.roots.product k.roots.separation k.roots.vector (s.w407061 k.w727006 (k.roots.roots k.w727006)))`; (iii) the conclusion is `w528772 k (w717686 k.w387973 linear (s.w199536 k.roots.w050328 k.roots.w117464 k.roots.split (s.integral k.w683356 k.radical k.roots.w050328 k.roots.strict)) (s.count s.avoid s.cells (s.cluster k.w727006 w152134 s.w901029)))`, where `w528772 (k : w997902) (count : w915357.w765722 w663581) : w756217` is the final opaque step that turns a 'count' into the five counting bounds.\n\n**Step 6 (six-exponential half).** `w379400 : w932337 w352827 := w735992 w865362`, and `w735992 (w208618 : w885023) : w932337 w352827 := w106857 w086888 w208618`, where `w106857 (w727006 : w450958) (w208618 : w885023) : w932337 w352827 := w020073 (w519636 w727006) w652370 w208618`. So this half uses exactly the same three inputs as Step 4/5 but routes through `w020073 (k : w997902) (s : w836271) (w208618 : w885023) : w367739`; the type ascription in `w106857` only works because `w367739` is definitionally `w932337 w352827` (not shown in the provided source).\n\n**Step 7 (the shared deep hypothesis).** `w865362 : w885023 := v887503.w520494.w208618 w620917 w463889 (w227055 le_rfl)`, where `w885023` is `∀ K k L m, 0 < k → k ≤ 2^L → w333998 K k (2^2^L) (2^2^w289288 K k L) m ((m+2)^2^2^w289288 K k L)` (a uniform multivariate-polynomial height bound with threshold parameter `w289288 = 10^12*(K+1)^3*k*(L+1)` per the glossary). Its ingredients: `w620917 : w575420 := w862930`; `w227055 {i} (hi : 8 ≤ i) (a) : w203833 a (v538031 a i)`, applied as `w227055 le_rfl` (i.e. at `i = 8`), whose body is a long application of `w834719` to `w226247 w234184`, `w129323`, `w086888`, `w620917`, `w091024`, `w892624`, `w035001`, a pointwise family built from `w031787`, `w802878`, and `hi`.\n\n**Step 8 (the only visible real mathematics).** `w463889 : w247201` is the one declaration in the spine with an actual proof. It does `classical; rintro s e m J t w513829 ⟨H, H0, hd, hc, w891873⟩`, obtains a coefficient family from `w564828.w317629` applied to `H.support`, builds the integer polynomial `P = ∑ a ∈ H.support, monomial a.1 (x a)`, and proves: `P.map (Int.castRingHom ℚ) = C (N:ℚ) * H` (by `conv`/`simp` with `map_monomial`, `C_mul_monomial`), `N ≠ 0`, coefficient equality `P.coeff a = N * H.coeff a` (hence `P.support = H.support` and `P.totalDegree ≤ e`), the coefficient bound via `w797177` (`support.card ≤ (κ+1)^s`), `mul_le_mul_of_nonneg_left`, `div_le_iff₀`, `positivity` and `linarith`, and finally `aeval P … = 0` via `aeval_def`, `eval₂_eq_eval_map` and `hP`. This is a 'clear denominators / scale a multivariate polynomial' argument, but its connection to the number-field counting bounds is entirely inside the opaque `w333998`/`w247201`/`w528772`/`w020073` predicates.\n\n**Summary.** `Statement` follows by `rfl`-unfolding (`w193900.w118672`) and then supplying the pair `⟨w915776, w379400⟩`; each component is a composition of wrappers (`w522555`/`w735992` → `w093942`/`w106857` → `w528772`/`w020073`) applied to the constructed inputs `w519636 w086888`, `w652370` and the deep hypothesis `w865362 : w885023`.",
+  "key_lemmas": [
+   {
+    "lean": "w193900.w118672",
+    "claim": "Statement = (type_of% @w915776) ∧ (type_of% @w379400), by rfl.",
+    "role": "Definitional unfolding of the public goal into the two internal propositions w756217 and w932337 w352827; used via .mpr in the final theorem."
+   },
+   {
+    "lean": "w193900.w765667",
+    "claim": "ClassGroupsAndFields.Statement.",
+    "role": "Final theorem: w193900.w118672.mpr ⟨w915776, w379400⟩."
+   },
+   {
+    "lean": "w193900.w685450",
+    "claim": "An 18-fold conjunction of rfl equalities identifying every public definition with its internal twin.",
+    "role": "Bookkeeping/identification only; not referenced by the final proof. Explains why the rfl in w193900.w118672 goes through."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w915776",
+    "claim": "w756217 (the five Torsion counting bounds at fiveExponentialsConstant).",
+    "role": "Five-exponential half of the conjunction; obtained as w522555 w865362."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w379400",
+    "claim": "w932337 w352827 (the five CountingFields bounds at towerConst).",
+    "role": "Six-exponential half; obtained as w735992 w865362."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w522555",
+    "claim": "(w208618 : w885023) → w756217, body w093942 (w519636 w086888) w652370 w208618.",
+    "role": "One-line wrapper for the five-exponential path; glossary name 'index_type_nontrivial' does not match its actual statement."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w735992",
+    "claim": "(w208618 : w885023) → w932337 w352827, body w106857 w086888 w208618.",
+    "role": "One-line wrapper for the six-exponential path; glossary name 'index_type_inhabited' likewise mismatched."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w093942",
+    "claim": "(k : w997902) → (s : w836271) → w885023 → w756217.",
+    "role": "Main five-exponential assembly: derives w152134 and linear from the bundles, then applies w528772 to a constructed 'count'."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w106857",
+    "claim": "(w727006 : w450958) → w885023 → w932337 w352827, body w020073 (w519636 w727006) w652370 w208618.",
+    "role": "Main six-exponential assembly; relies on w367739 being definitionally w932337 w352827."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w519636",
+    "claim": "w450958 → w997902, by an anonymous constructor with ~20 fixed constants.",
+    "role": "Packages the bounded-polynomial closure instance into the structured input expected by the assembly lemmas."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w652370",
+    "claim": "w836271, by a 20-field structure literal.",
+    "role": "Supplies the second structured input (cut/step/frames/w152134/linear/integral/count/… fields) used by both assemblies."
+   },
+   {
+    "lean": "w403962.w003258.w086888",
+    "claim": "w450958 (closure of bounded multivariate polynomials under 0, neg, add, mul, pow, pderiv, rename, aeval, sums, products, det, sumAlgEquiv, optionEquivLeft, support bound).",
+    "role": "The algebraic-structure instance consumed by w519636 (and directly by w106857/w227055)."
+   },
+   {
+    "lean": "w403962.w820376.w552837.w865362",
+    "claim": "w885023, body v887503.w520494.w208618 w620917 w463889 (w227055 le_rfl).",
+    "role": "The single deep hypothesis driving both halves: the uniform multivariate height bound ∀ K k L m, 0 < k → k ≤ 2^L → w333998 K k (2^2^L) (2^2^w289288 K k L) m ((m+2)^2^2^w289288 K k L)."
+   },
+   {
+    "lean": "w403962.w820376.w552837.w463889",
+    "claim": "w247201, proved by constructing P = ∑ monomial a.1 (x a) over H.support with P.map = C N * H, same support, totalDegree ≤ e, and coefficient bounds.",
+    "role": "The only declaration in the spine with a visible mathematical proof; feeds w865362."
+   },
+   {
+    "lean": "w403962.w820376.w552837.w227055",
+    "claim": "{i : ℕ} (hi : 8 ≤ i) (a : ℕ) : w203833 a (v538031 a i).",
+    "role": "Applied as w227055 le_rfl (at i = 8) inside w865362; body is a long application of w834719."
+   },
+   {
+    "lean": "w403962.w820376.w057328.w620917",
+    "claim": "w575420 := w862930.",
+    "role": "Trivial ingredient of w865362."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w528772",
+    "claim": "(k : w997902) → (count : w915357.w765722 w663581) → w756217.",
+    "role": "Final opaque step of the five-exponential path: turns a 'count' into the five counting bounds. Body not provided."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w020073",
+    "claim": "(k : w997902) → (s : w836271) → w885023 → w367739.",
+    "role": "Final opaque step of the six-exponential path. Body not provided; w367739 must be defeq to w932337 w352827."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (rfl) of the public statement into internal twin propositions, then .mpr to transport the pair of component theorems.",
+   "Term-mode composition of one-line wrappers (w522555, w735992, w106857) over a shared deep hypothesis.",
+   "Anonymous-constructor / structure-literal assembly of large opaque hypothesis bundles (w997902 with ~20 constants, w836271 with 20 fields, w450958 as a big closure-property term).",
+   "Opaque Prop abstraction: all number-theoretic content is hidden behind w885023, w333998, w289288, w247201, w528772, w020073.",
+   "The one visible proof (w463889) uses classical choice (obtain from w317629), multivariate-polynomial support/totalDegree/coefficient manipulation (mem_support_iff, coeff_C_mul, totalDegree, support_eq_empty), the support-cardinality bound w797177, and real-arithmetic tactics (positivity, mul_le_mul_of_nonneg_left, div_le_iff₀, linarith).",
+   "Reliance on definitional equality between w367739 and w932337 w352827 (and between all public defs and their twins) rather than explicit rewriting."
+  ],
+  "verbosity_notes": [
+   "w193900.w685450 is an 18-component rfl conjunction used only to identify public names with internal twins; it is dead weight for the proof and could be deleted.",
+   "w522555 and w735992 are single-application wrappers whose glossary roles ('index type nontrivial' / 'index type inhabited') do not match their statements; they add no content and could be inlined into w915776/w379400.",
+   "w106857 duplicates the input-gathering of w522555 (w519636 w086888, w652370) and differs only in the final opaque step; the two paths could share a single 'inputs' lemma.",
+   "w193900.w118672 plus .mpr is unnecessary: since the equality is rfl, `exact ⟨w915776, w379400⟩` would typecheck directly by defeq.",
+   "w086888, w519636 and w652370 are long term-mode constructor chains / structure literals of fixed constants; they are data, not reasoning, and dominate the source length.",
+   "The binder name w208618 is reused for the hypothesis of type w885023 in w522555/w735992/w093942/w106857, colliding with the unrelated normalized Weyl element w357961.w080701.w208618 — confusing but harmless.",
+   "The constants tower 5 (2^(7*(d+4)^4)*(g+1)^6) and tower 6 ((g+2)^27) are enormous explicit numbers; nothing in the provided source shows how the exponents 5/6 or the polynomial factors were chosen."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w193900.w685450",
+    "why": "Pure name-identification boilerplate (18 rfl components); unused by w193900.w765667 and removable."
+   },
+   {
+    "lean": "w193900.w118672",
+    "why": "The rfl step and the .mpr transport are redundant: the pair ⟨w915776, w379400⟩ already has type Statement up to defeq."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w522555",
+    "why": "One-line wrapper around w093942 (w519636 w086888) w652370; can be inlined into w915776."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w735992",
+    "why": "One-line wrapper around w106857 w086888; can be inlined into w379400."
+   },
+   {
+    "lean": "w403962.w179356.v298554.w106857",
+    "why": "Duplicates the input construction of w522555; the two halves could share a lemma producing (w997902 × w836271) from w450958."
+   }
+  ],
+  "remaining_gaps": [
+   "The bridge from the deep hypothesis w885023 (a uniform multivariate-polynomial height bound, per the glossary) to the five number-field counting bounds is not visible: the bodies of w528772, w020073, w333998, w289288, w247201, w450958 and the fields of w997902/w836271 were not provided.",
+   "w106857 ascribes type w932337 w352827 to a term of type w367739; the definitional equality between these two opaque propositions is asserted by the source but not exhibited.",
+   "The body of v887503.w520494.w208618 (the first argument of w865362) is unknown, and the w208618 occurring in that body may or may not be the normalized Weyl element w357961.w080701.w208618.",
+   "The glossary roles of w522555/w735992 ('index type nontrivial'/'inhabited') are inconsistent with their actual statements; whether these are mislabelled or whether an intermediate coercion exists is unresolved.",
+   "The exact use of the fields s.w152134, s.linear, s.count, s.cluster, s.integral, s.w199536 inside w093942 is opaque, so it cannot be checked how the tower-depth parameters 5 and 6 (and the constants (d+4)^4, (g+1)^6, (g+2)^27) arise.",
+   "w463889's conclusion w247201 is opaque, so even the one visible mathematical argument cannot be tied to the counting statements.",
+   "The inner predicates w203833 and the function v538031 used in w227055 are only signatures; the divisibility/large-index content claimed by the glossary is open."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 26037,
+  "total_tokens": 37821,
+  "completion_tokens": 11784,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4204
+  }
+ },
+ "finish_reason": "stop"
+}

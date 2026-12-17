@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/lift_bounded_degree_polynomial.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/lift_bounded_degree_polynomial.lean (project-04; old path P/M00476.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M00476.lean" data-proposed="Modules/lift_bounded_degree_polynomial.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/lift_bounded_degree_polynomial.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/lift_bounded_degree_polynomial.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M00476.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/lift_bounded_degree_polynomial.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M00476.lean</code> · old module <code>P.M00476</code> · proposed module <code>Modules.lift_bounded_degree_polynomial</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">85 lines</span>
+    <span class="pill">6,494 bytes</span>
+    <span class="pill">3 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/imports_c8603a4d.html">Modules/imports_c8603a4d.lean</a> <span class="small muted">old: P/M92971.lean</span></li><li><a href="../../../docs/project-04/Modules/mono_effective_complexity_bounds.html">Modules/mono_effective_complexity_bounds.lean</a> <span class="small muted">old: P/M99259.lean</span></li><li><a href="../../../docs/project-04/Modules/pred_forall_bounded.html">Modules/pred_forall_bounded.lean</a> <span class="small muted">old: P/M42371.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/polynomial_closure_properties_holds.html">Modules/polynomial_closure_properties_holds.lean</a> <span class="small muted">old: P/M69090.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u197085"><span class="mini-kind">theorem</span> lift_bounded_degree_polynomial</a></li><li><a href="#u197086"><span class="mini-kind">theorem</span> alg_closed_element_lift</a></li><li><a href="#u197087"><span class="mini-kind">theorem</span> field_property_result</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u197085" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197085">lift_bounded_degree_polynomial</a><code class="decl-old">w756626.K.w645500.lift</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M00476.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lift {f : MvPolynomial ι K} (d : f.totalDegree ≤ g) (h : ∀ m, ∃ c, w536022 g c ∧ algebraMap dual_algebraic_closure_Q K c = f.coeff m) :
+    ∃ P, v071449 g P ∧ map (algebraMap dual_algebraic_closure_Q K) P = f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem lift {f : MvPolynomial ι K} (d : f.totalDegree ≤ g) (h : ∀ m, ∃ c, w536022 g c ∧ algebraMap w687479 K c = f.coeff m) :
+    ∃ P, v071449 g P ∧ map (algebraMap w687479 K) P = f</pre></details><div class="docstring"><p class="stmt">If a multivariate polynomial f of total degree ≤ g has all coefficients in the image of an algebra map, then f lifts to a polynomial P of bounded degree over the source ring.</p><p class="mean">Lifting polynomials through algebra maps with degree control.</p></div><div class="decl-meta small muted">lines 16–25 · proof 465 B · sig 196 B · tags: polynomial, lifting, algebra-map</div></section><section class="decl" id="u197086" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197086">alg_closed_element_lift</a><code class="decl-old">w756626.K.w645500.v485831</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M00476.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem alg_closed_element_lift (w890725 : effective_field_structure) (w455305 : w316072) (hK : IsAlgClosed K) {x : K} (h : w399838.K.w415322.w645500.w254209 g x) : ∃ c, w536022 (U (1 + 1) g) c ∧ algebraMap dual_algebraic_closure_Q K c = x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v485831 (w890725 : w864303) (w455305 : w316072) (hK : IsAlgClosed K) {x : K} (h : w399838.K.w415322.w645500.w254209 g x) : ∃ c, w536022 (U (1 + 1) g) c ∧ algebraMap w687479 K c = x</pre></details><div class="docstring"><p class="stmt">In an algebraically closed field_witt_vector_filtration_main K, any element x_algebraic_group_decomposition satisfying a certain condition lifts to an element c over the base_lift_frame_transfer ring with bounded degree.</p><p class="mean">Lifting elements in algebraically closed fields through algebra maps.</p></div><div class="decl-meta small muted">lines 27–44 · proof 1378 B · sig 193 B · tags: algebraic-closure, lifting, field-theory</div></section><section class="decl" id="u197087" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197087">field_property_result</a><code class="decl-old">w756626.K.w012859</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M00476.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem field_property_result (w890725 : effective_field_structure) (arbitrary_element_extension : w126738) (w455305 : w316072) : effective_vanishing_ideal</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w012859 (w890725 : w864303) (w296653 : w126738) (w455305 : w316072) : w955294</pre></details><div class="docstring"><p class="stmt">Under the given hypotheses on the field_witt_vector_filtration_main structure, a property effective_vanishing_ideal holds.</p><p class="mean">Concludes a structural property of the field_witt_vector_filtration_main under stated hypotheses.</p></div><div class="decl-meta small muted">lines 48–87 · proof 3792 B · sig 86 B · tags: field-theory, algebraic-closure</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u197085" data-anchor="u197085">lift_bounded_degree_polynomial</a><a href="#u197086" data-anchor="u197086">alg_closed_element_lift</a><a href="#u197087" data-anchor="u197087">field_property_result</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

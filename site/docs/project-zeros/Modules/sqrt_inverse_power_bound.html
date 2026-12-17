@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sqrt_inverse_power_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sqrt_inverse_power_bound.lean (project-zeros; old path P/M08870.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M08870.lean" data-proposed="Modules/sqrt_inverse_power_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/sqrt_inverse_power_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sqrt_inverse_power_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M08870.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sqrt_inverse_power_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08870.lean</code> · old module <code>P.M08870</code> · proposed module <code>Modules.sqrt_inverse_power_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">156 lines</span>
+    <span class="pill">8,570 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/index_main_theorem.html">Modules/index_main_theorem.lean</a> <span class="small muted">old: P/M79877.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/field_height_bound_existence_energy_and_field_height_existence_thresholds.html">Modules/field_height_bound_existence_energy_and_field_height_existence_thresholds.lean</a> <span class="small muted">old: P/M42764.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u257904"><span class="mini-kind">theorem</span> sqrt_inverse_power_bound</a></li><li><a href="#u257905"><span class="mini-kind">theorem</span> log_lower_bound_from_beta</a></li><li><a href="#u257906"><span class="mini-kind">theorem</span> log_cubic_upper_bound_nested_product_and_log_cubic_bounds</a></li><li><a href="#u257907"><span class="mini-kind">theorem</span> product_bound_via_parameters</a></li><li><a href="#u257908"><span class="mini-kind">theorem</span> nested_product_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u257904" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257904">sqrt_inverse_power_bound</a><code class="decl-old">w920300.w017958.w119176.w380340</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M08870.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sqrt_inverse_power_bound {x a η ℓ : ℝ} {N₁ m₁ : ℕ} (hx : 1 ≤ x) (ha : 0 ≤ a) (hN : x ^ (2 * (a + 30)) ≤ N₁)
+    (hm : (m₁ : ℝ) ≤ ℓ * x ^ (a + 30) + 1) (hℓ : 1 ≤ ℓ) (w113729 : (N₁ : ℝ) * m₁ * η = ℓ) :
+    (Real.sqrt N₁)⁻¹ * (Real.sqrt (N₁ * η))⁻¹ ≤ Real.sqrt 2 * x ^ (-(a + 30) / 2) ∧ (Real.sqrt N₁)⁻¹ ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w380340 {x a η ℓ : ℝ} {N₁ m₁ : ℕ} (hx : 1 ≤ x) (ha : 0 ≤ a) (hN : x ^ (2 * (a + 30)) ≤ N₁)
+    (hm : (m₁ : ℝ) ≤ ℓ * x ^ (a + 30) + 1) (hℓ : 1 ≤ ℓ) (w113729 : (N₁ : ℝ) * m₁ * η = ℓ) :
+    (Real.sqrt N₁)⁻¹ * (Real.sqrt (N₁ * η))⁻¹ ≤ Real.sqrt 2 * x ^ (-(a + 30) / 2) ∧ (Real.sqrt N₁)⁻¹ ≤ 1</pre></details><div class="docstring"><p class="stmt">Given 1≤x_algebraic_group_decomposition, 0≤a, x_algebraic_group_decomposition^(2(a+30))≤N₁, m₁≤ℓ·x_algebraic_group_decomposition^(a+30)+1, 1≤ℓ, N₁·m₁·η=ℓ, then (√N₁)⁻¹·(√(N₁η))⁻¹ ≤ √2·x_algebraic_group_decomposition^(-(a+30)/2) and (√N₁)⁻¹≤1.</p><p class="mean">Provides upper bounds_semiabelian on inverse square roots in terms of a power_smooth_curve_4 of x.</p></div><div class="decl-meta small muted">lines 18–62 · proof 1830 B · sig 360 B · tags: sqrt, bound, real-analysis</div></section><section class="decl" id="u257905" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257905">log_lower_bound_from_beta</a><code class="decl-old">w920300.w017958.w119176.w369157</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M08870.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_lower_bound_from_beta (E : main_structure_spectral_character_approximation L) {a₀ q₀ : ℝ} (hβ : E.g.β = a₀ / q₀ ^ 3) (ha₀ : 0 &lt; a₀) (hq₀ : 0 &lt; q₀)
+    {j : ℕ} (h : E.exponential_threshold_diophantine_approximation_main_10 (j + 1) ≤ 2 * a₀) :
+    (j : ℝ) + 1 ≤ Real.log (2 * q₀ ^ 3) / (E.N₁ * E.g.η)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w369157 (E : w541013 L) {a₀ q₀ : ℝ} (hβ : E.g.β = a₀ / q₀ ^ 3) (ha₀ : 0 &lt; a₀) (hq₀ : 0 &lt; q₀)
+    {j : ℕ} (h : E.w368455 (j + 1) ≤ 2 * a₀) :
+    (j : ℝ) + 1 ≤ Real.log (2 * q₀ ^ 3) / (E.N₁ * E.g.η)</pre></details><div class="docstring"><p class="stmt">If E.β = a₀/q₀³ with a₀,q₀&gt;0 and E&#x27;s (j+1)-th term ≤ 2a₀, then j+1 ≤ log(2q₀³)/(E.N₁·E.η).</p><p class="mean">Gives a logarithmic upper bound on an index j from a growth condition.</p></div><div class="decl-meta small muted">lines 64–78 · proof 514 B · sig 240 B · tags: logarithm, bound, index</div></section><section class="decl" id="u257906" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257906">log_cubic_upper_bound_nested_product_and_log_cubic_bounds</a><code class="decl-old">w920300.w017958.w119176.w141350</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M08870.lean&amp;line=80">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_cubic_upper_bound_nested_product_and_log_cubic_bounds {x e q₀ : ℝ} (hx : 1 ≤ x) (w094685 : 1 ≤ q₀) (hq : q₀ ≤ 2 * x ^ e) :
+    Real.log (2 * q₀ ^ 3) ≤ 3 + 3 * e * Real.log x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w141350 {x e q₀ : ℝ} (hx : 1 ≤ x) (w094685 : 1 ≤ q₀) (hq : q₀ ≤ 2 * x ^ e) :
+    Real.log (2 * q₀ ^ 3) ≤ 3 + 3 * e * Real.log x</pre></details><div class="docstring"><p class="stmt">If 1≤x_algebraic_group_decomposition, 1≤q₀, and q₀≤2x_algebraic_group_decomposition^e, then log(2q₀³) ≤ 3 + 3e·log(x_algebraic_group_decomposition).</p><p class="mean">Bounds the logarithm of a cubic expression by a linear function of log x.</p></div><div class="decl-meta small muted">lines 80–90 · proof 367 B · sig 154 B · tags: logarithm, inequality, real-analysis</div></section><section class="decl" id="u257907" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257907">product_bound_via_parameters</a><code class="decl-old">w920300.w017958.w119176.w841050</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M08870.lean&amp;line=92">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_bound_via_parameters {iN cN Sf Pm d J sF L₀ Λ F X s w802580 w153377 w226739 w413276 B : ℝ} (epsilon_bound_v2 : 0 ≤ iN) (w133564 : 0 &lt; cN)
+    (w430589 : Sf ≤ d * J * sF) (w513829 : J = L₀ / (cN * cN)) (hQ : iN * cN⁻¹ ≤ w413276) (hd : 0 ≤ d) (w440636 : 0 ≤ L₀)
+    (w706792 : L₀ ≤ Λ) (w492318 : 0 ≤ sF) (hsF : sF ≤ F) (hF : F ≤ X) (w022361 : Pm = F * s * w802580) (hs0 : 0 ≤ s)
+    (hs : s ≤ w226739) (w702395 : 0 ≤ w802580) (w221092 : w802580 ≤ w153377) (hfin : X ^ 2 * w153377 * d * Λ * w413276 ≤ B) :
+    iN * (Sf * (cN * Pm)) ≤ w226739 * B</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w841050 {iN cN Sf Pm d J sF L₀ Λ F X s w802580 w153377 w226739 w413276 B : ℝ} (w999028 : 0 ≤ iN) (w133564 : 0 &lt; cN)
+    (w430589 : Sf ≤ d * J * sF) (w513829 : J = L₀ / (cN * cN)) (hQ : iN * cN⁻¹ ≤ w413276) (hd : 0 ≤ d) (w440636 : 0 ≤ L₀)
+    (w706792 : L₀ ≤ Λ) (w492318 : 0 ≤ sF) (hsF : sF ≤ F) (hF : F ≤ X) (w022361 : Pm = F * s * w802580) (hs0 : 0 ≤ s)
+    (hs : s ≤ w226739) (w702395 : 0 ≤ w802580) (w221092 : w802580 ≤ w153377) (hfin : X ^ 2 * w153377 * d * Λ * w413276 ≤ B) :
+    iN * (Sf * (cN * Pm)) ≤ w226739 * B</pre></details><div class="docstring"><p class="stmt">Under numerous nonnegativity and inequality constraints on real-valued parameters, a product iN·(Sf·(cN·Pm)) is bounded by a scaled bound B.</p><p class="mean">Establishes a product bound from a chain of parameter constraints.</p></div><div class="decl-meta small muted">lines 92–125 · proof 1975 B · sig 575 B · tags: inequality, product, bound</div></section><section class="decl" id="u257908" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257908">nested_product_bound</a><code class="decl-old">w920300.w017958.w119176.w388113</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M08870.lean&amp;line=127">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nested_product_bound {iN w151872 d w646443 T Z y Pm F X s w802580 w153377 w226739 B : ℝ} (w765622 : 0 ≤ iN) (epsilon_bound_v2 : iN ≤ 1) (w193650 : 0 ≤ w151872)
+    (w906234 : w151872 ≤ Z) (hd : 0 ≤ d) (w935293 : 0 ≤ w646443) (w344882 : w646443 ≤ Z) (w081952 : 1 ≤ Z) (hT : Z ^ 3 ≤ T) (hy : Z⁻¹ ≤ y)
+    (w022361 : Pm = F * s * w802580) (hF0 : 0 ≤ F) (hF : F ≤ X) (hs0 : 0 ≤ s) (hs : s ≤ w226739) (w702395 : 0 ≤ w802580)
+    (w221092 : w802580 ≤ w153377) (hfin : X * w153377 * d * y ≤ B) :
+    iN * (w151872 * (d * (w646443 * (T⁻¹ * Pm)))) ≤ w226739 * B</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w388113 {iN w151872 d w646443 T Z y Pm F X s w802580 w153377 w226739 B : ℝ} (w765622 : 0 ≤ iN) (w999028 : iN ≤ 1) (w193650 : 0 ≤ w151872)
+    (w906234 : w151872 ≤ Z) (hd : 0 ≤ d) (w935293 : 0 ≤ w646443) (w344882 : w646443 ≤ Z) (w081952 : 1 ≤ Z) (hT : Z ^ 3 ≤ T) (hy : Z⁻¹ ≤ y)
+    (w022361 : Pm = F * s * w802580) (hF0 : 0 ≤ F) (hF : F ≤ X) (hs0 : 0 ≤ s) (hs : s ≤ w226739) (w702395 : 0 ≤ w802580)
+    (w221092 : w802580 ≤ w153377) (hfin : X * w153377 * d * y ≤ B) :
+    iN * (w151872 * (d * (w646443 * (T⁻¹ * Pm)))) ≤ w226739 * B</pre></details><div class="docstring"><p class="stmt">Under constraints on real-valued parameters, a nested product iN·(a·(d·(b·(T⁻¹·Pm)))) is bounded by a scaled bound B.</p><p class="mean">Establishes a nested product bound from parameter constraints.</p></div><div class="decl-meta small muted">lines 127–158 · proof 1654 B · sig 583 B · tags: inequality, product, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u257904" data-anchor="u257904">sqrt_inverse_power_bound</a><a href="#u257905" data-anchor="u257905">log_lower_bound_from_beta</a><a href="#u257906" data-anchor="u257906">log_cubic_upper_bound_nested_product_and_log_cubic_bounds</a><a href="#u257907" data-anchor="u257907">product_bound_via_parameters</a><a href="#u257908" data-anchor="u257908">nested_product_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

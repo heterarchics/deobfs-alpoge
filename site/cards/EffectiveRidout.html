@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffectiveRidout · Deobfs Alpöge</title>
+<meta name="description" content="Result card for EffectiveRidout.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Effective approximation (Roth–Ridout–Schmidt–Subspace)</span><span class="pill">score 1.77/5 · rank 37</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-03__EffectiveRidout.html">project-03__EffectiveRidout</a></p>
+<p class="small"><a href="../glossary.html?q=EffectiveRidout">Glossary search</a> · <a href="../assets/files/statements/EffectiveRidout.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>EffectiveRidout</h1>
+<blockquote>
+<p>Effective Ridout: an explicit S-unit approximation threshold for algebraic numbers.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Effective approximation (Roth–Ridout–Schmidt–Subspace) · <strong>Non-triviality:</strong> 1.77/5 (rank 37 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-03</p>
+<h2>Plain statement</h2>
+<p>Let C(d,t) = 2 ^ (((d + t + 2) ^ (2 * d + 4) ^ (24 * (t + 1) ^ 2 + 2) + 2) ^ 16000). Then for every d,t with 2 ≤ d, every integer polynomial f of degree d that is irreducible over ℚ, every real root α of f, every finite set S of primes, and every coprime integers x ≠ 0 and y &gt; 0 satisfying C(d,t) * (1 + log(∑<em>{i∈support f} |f_i|) + ∑</em>{l∈S} log l) ≤ log y, one has (y : ℝ)^(-2 - 1/(t+1)) &lt; |α - x/y| * … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-03__EffectiveRidout</code> (high; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<ol start="0">
+<li><p>Definitional identification (boilerplate). <code>EffectiveRidout.Statement</code> unfolds by definition to <code>Arithmetic.Roth.ridoutWith_explicit</code>, i.e. <code>RidoutWith ridoutExplicit</code>. The anchor theorem <code>w893560.w685450</code> proves by <code>rfl</code> that the five public definitions coincide with their internal twins (<code>coefficientNorm = v804937</code>, <code>logSum = w990363</code>, <code>RidoutBound = w589546</code>, <code>RidoutWith = w066673</code>, <code>ridoutExplicit = w121076</code>), and <code>w893560.w118672</code> proves by <code>rfl</code> … <em>(condensed)</em></p>
+</li>
+<li><p>Auxiliary inputs. <code>w126223</code> proves <code>w000119 3 (X₀X₁(X₀+X₁))</code>: each factor is irreducible over ℚ (<code>X_prime.irreducible</code>, <code>irreducible_of_totalDegree_eq_one</code>) and the product is squarefree (<code>squarefree_mul_iff</code>). <code>w665163</code> derives <code>w488267</code> from this: it reduces to coprime a,b with c = a+b, applies the Ridout-type bound at (n,d,κ) = (2,3,√6) with ε = 1/(40t+40) = (1/(t+1))/40 … <em>(condensed)</em></p>
+</li>
+</ol>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 23 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w893560.w765667</code></td>
+<td>EffectiveRidout.Statement holds; the proof is the single term …</td>
+<td>Final public theorem, pure …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.w128601</code></td>
+<td>Given w109773 B and nine auxiliary hypotheses, the …</td>
+<td>Large assembly theorem behind …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.w851469</code></td>
+<td>From admissibility at the complexity threshold and auxiliary …</td>
+<td>Core step of the …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.w755930</code></td>
+<td>w966372.</td>
+<td>Transitivity step via w767777 …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.w138499</code></td>
+<td>w297435, an opaque application w923056 of 8 arguments.</td>
+<td>Auxiliary hypothesis of the …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding (rfl) to identify the public statement with the internal theorem.</li>
+<li>Monotonicity of the bound in the constant C, using nonnegativity of the logarithmic factor …</li>
+<li>Tower-arithmetic via a monotone calculus of the predicates D.Poly and D.w623612 (add/mul/pow/const/mono closure lemmas).</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 1.77 / 5</strong> (raw 1.626; rank 37 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 0.75 (3.00; tower&gt;=4 / Ackermann 6-17 / iterated exponent / large constant chain)</li>
+<li><code>L</code> 0.47 (2.33; mean outline 3,720 chars)</li>
+<li>Components: L 2.33, S 1.10, N 0.97, D 2.00, C 3.00, P 0.00, X 0.00.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 3 in the catalogue, 4 in the proof read. Key items:<ul>
+<li>The predicates w000119, w488267, w999191, w584951, w351741, w297435, w966372, w791917, w732108, w780902, w285561, w235207 …</li>
+<li>The proof of w794403 (w586686 w457980 w323943) is opaque; the link between the multisorted …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/EffectiveRidout.lean">statements/statements_only/EffectiveRidout.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-03, high):</strong> <a href="../assets/files/outlines/project-03__EffectiveRidout.json">stage2b/run/outlines_refined/project-03__EffectiveRidout.json</a> · <a href="../assets/files/outlines/project-03__EffectiveRidout.md">.md</a></li>
+<li><strong>Proof read (project-03__EffectiveRidout):</strong> <a href="../proofs/project-03__EffectiveRidout.html">proof_read/project-03__EffectiveRidout.md</a> · <a href="../assets/files/proof_read/project-03__EffectiveRidout.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P7 — Effective approximation and its consequences)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

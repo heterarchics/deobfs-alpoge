@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/box_finset.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/box_finset.lean (project-zeros; old path P/M37107.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M37107.lean" data-proposed="Modules/box_finset.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/box_finset.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/box_finset.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M37107.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/box_finset.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M37107.lean</code> · old module <code>P.M37107</code> · proposed module <code>Modules.box_finset</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">143 lines</span>
+    <span class="pill">6,539 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/repr_component_eq_val.html">Modules/repr_component_eq_val.lean</a> <span class="small muted">old: P/M59972.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/basis_linear_combination_diff.html">Modules/basis_linear_combination_diff.lean</a> <span class="small muted">old: P/M37818.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u271002"><span class="mini-kind">def</span> box_finset</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u271003"><span class="mini-kind">theorem</span> box_membership_iff_box_cardinality</a></li><li><a href="#u271004"><span class="mini-kind">theorem</span> box_cardinality</a></li><li><a href="#u271005"><span class="mini-kind">theorem</span> coordinate_bound_from_height</a></li><li><a href="#u271006"><span class="mini-kind">theorem</span> ideal_box_count_bound</a></li><li><a href="#u271007"><span class="mini-kind">theorem</span> ideal_filter_card_lower_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u271002" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u271002">box_finset</a><code class="decl-old">w883580.Field.w578033</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M37107.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">def box_finset (b : Module.Basis D ℤ O) (v : D → ℤ) (Ω : ℕ) : Finset O</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w578033 (b : Module.Basis D ℤ O) (v : D → ℤ) (Ω : ℕ) : Finset O</pre></details><div class="docstring"><p class="stmt">The image of the integer box [v(j), v(j)+Ω) for each coordinate j under the basis equivalence.</p><p class="mean">Constructs a finite box of lattice points in a number field.</p></div><div class="decl-meta small muted">lines 15–18 · proof 119 B · sig 77 B · tags: lattice, box, finset, basis</div></section><section class="decl" id="u271003" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u271003">box_membership_iff_box_cardinality</a><code class="decl-old">w883580.Field.w844452.w271437</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M37107.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem box_membership_iff_box_cardinality (b : Module.Basis D ℤ O) (v : D → ℤ) (Ω : ℕ) (z : O) :
+    z ∈ box_finset b v Ω ↔ ∀ j, v j ≤ b.repr z j ∧ b.repr z j &lt; v j + Ω</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w271437 (b : Module.Basis D ℤ O) (v : D → ℤ) (Ω : ℕ) (z : O) :
+    z ∈ w578033 b v Ω ↔ ∀ j, v j ≤ b.repr z j ∧ b.repr z j &lt; v j + Ω</pre></details><div class="docstring"><p class="stmt">z belongs to the box iff for each coordinate j, v(j) ≤ repr(z)(j) &lt; v(j)+Ω.</p><p class="mean">Characterizes membership in the box via coordinate bounds.</p></div><div class="decl-meta small muted">lines 25–36 · proof 376 B · sig 161 B · tags: membership, characterization, box</div></section><section class="decl" id="u271004" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u271004">box_cardinality</a><code class="decl-old">w883580.Field.w844452.w724587</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M37107.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem box_cardinality (b : Module.Basis D ℤ O) (v : D → ℤ) (Ω : ℕ) :
+    (box_finset b v Ω).card = Ω ^ Fintype.card D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w724587 (b : Module.Basis D ℤ O) (v : D → ℤ) (Ω : ℕ) :
+    (w578033 b v Ω).card = Ω ^ Fintype.card D</pre></details><div class="docstring"><p class="stmt">The cardinality of the box equals Ω raised to the power_smooth_curve_4 of the dimension of D.</p><p class="mean">Computes the size of the integer box as Ω^dim.</p></div><div class="decl-meta small muted">lines 38–43 · proof 92 B · sig 120 B · tags: cardinality, box, counting</div></section><section class="decl" id="u271005" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u271005">coordinate_bound_from_height</a><code class="decl-old">w883580.Field.w844452.w688931</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M37107.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coordinate_bound_from_height {b : Module.Basis D ℤ O} {y : O} {t : ℕ} (h : basis_repr_max_nat_abs b y ≤ t) (j : D) :
+    |b.repr y j| ≤ (t : ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w688931 {b : Module.Basis D ℤ O} {y : O} {t : ℕ} (h : w154501 b y ≤ t) (j : D) :
+    |b.repr y j| ≤ (t : ℤ)</pre></details><div class="docstring"><p class="stmt">If the height of y is at_matrix_step_filtration_foundations most t, then each coordinate of repr(y) is bounded by t in absolute value.</p><p class="mean">Bounds lattice coordinates using a height constraint.</p></div><div class="decl-meta small muted">lines 45–51 · proof 185 B · sig 126 B · tags: height, bound, coordinates</div></section><section class="decl" id="u271006" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u271006">ideal_box_count_bound</a><code class="decl-old">w883580.Field.w358406.w748762</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M37107.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_box_count_bound {𝔞 : Ideal (𝓞 L)} (w197232 : 𝔞 ≠ ⊥) (a : 𝓞 L) (v : D → ℤ) (Ω t : ℕ)
+    (ht : c * (Ideal.absNorm 𝔞 : ℝ) ^ ((1 : ℝ) / Fintype.card D) ≤ t) :
+    ((((box_finset b v Ω).filter fun z =&gt; z - a ∈ 𝔞).card : ℝ) * Ideal.absNorm 𝔞) ≤
+      ((Ω : ℝ) + 2 * t) ^ Fintype.card D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w748762 {𝔞 : Ideal (𝓞 L)} (w197232 : 𝔞 ≠ ⊥) (a : 𝓞 L) (v : D → ℤ) (Ω t : ℕ)
+    (ht : c * (Ideal.absNorm 𝔞 : ℝ) ^ ((1 : ℝ) / Fintype.card D) ≤ t) :
+    ((((w578033 b v Ω).filter fun z =&gt; z - a ∈ 𝔞).card : ℝ) * Ideal.absNorm 𝔞) ≤
+      ((Ω : ℝ) + 2 * t) ^ Fintype.card D</pre></details><div class="docstring"><p class="stmt">The count of box elements in a nonzero ideal times its absolute norm is at_matrix_step_filtration_foundations most (Ω+2t)^dim.</p><p class="mean">Upper bounds_semiabelian the number of lattice points in an ideal-box intersection.</p></div><div class="decl-meta small muted">lines 60–101 · proof 2084 B · sig 326 B · tags: ideal, lattice, counting, bound</div></section><section class="decl" id="u271007" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u271007">ideal_filter_card_lower_bound</a><code class="decl-old">w883580.Field.w358406.w993434</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M37107.lean&amp;line=103">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_filter_card_lower_bound {𝔞 : Ideal (𝓞 L)} (w197232 : 𝔞 ≠ ⊥) (a : 𝓞 L) (v : D → ℤ) (Ω t : ℕ)
+    (ht : c * (Ideal.absNorm 𝔞 : ℝ) ^ ((1 : ℝ) / Fintype.card D) ≤ t) (w976298 : 2 * t ≤ Ω) :
+    ((Ω : ℝ) - 2 * t) ^ Fintype.card D ≤
+      (((box_finset b v Ω).filter fun z =&gt; z - a ∈ 𝔞).card : ℝ) * Ideal.absNorm 𝔞</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w993434 {𝔞 : Ideal (𝓞 L)} (w197232 : 𝔞 ≠ ⊥) (a : 𝓞 L) (v : D → ℤ) (Ω t : ℕ)
+    (ht : c * (Ideal.absNorm 𝔞 : ℝ) ^ ((1 : ℝ) / Fintype.card D) ≤ t) (w976298 : 2 * t ≤ Ω) :
+    ((Ω : ℝ) - 2 * t) ^ Fintype.card D ≤
+      (((w578033 b v Ω).filter fun z =&gt; z - a ∈ 𝔞).card : ℝ) * Ideal.absNorm 𝔞</pre></details><div class="docstring"><p class="stmt">For a nonzero ideal 𝔞 in 𝓞 L, under norm and dimension bounds_semiabelian, the count of elements congruent to a mod 𝔞 is at_matrix_step_filtration_foundations least ((Ω - 2t)^|D|) / |𝔞|.</p><p class="mean">Lower bound on elements in a residue class modulo an ideal.</p></div><div class="decl-meta small muted">lines 103–146 · proof 2000 B · sig 349 B · tags: ideal, counting, residue, number theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u271002" data-anchor="u271002">box_finset</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u271003" data-anchor="u271003">box_membership_iff_box_cardinality</a><a href="#u271004" data-anchor="u271004">box_cardinality</a><a href="#u271005" data-anchor="u271005">coordinate_bound_from_height</a><a href="#u271006" data-anchor="u271006">ideal_box_count_bound</a><a href="#u271007" data-anchor="u271007">ideal_filter_card_lower_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

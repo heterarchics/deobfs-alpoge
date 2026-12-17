@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/lift_coefficient_prescription.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/lift_coefficient_prescription.lean (project-02; old path P/M86494.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M86494.lean" data-proposed="Modules/lift_coefficient_prescription.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/lift_coefficient_prescription.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/lift_coefficient_prescription.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M86494.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/lift_coefficient_prescription.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M86494.lean</code> · old module <code>P.M86494</code> · proposed module <code>Modules.lift_coefficient_prescription</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">240 lines</span>
+    <span class="pill">12,918 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/hahn_series_map_ring_hom_hahn_series_map_lifting_residue.html">Modules/hahn_series_map_ring_hom_hahn_series_map_lifting_residue.lean</a> <span class="small muted">old: P/M73500.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/opaque_field_theorem_instance.html">Modules/opaque_field_theorem_instance.lean</a> <span class="small muted">old: P/M57010.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u179031"><span class="mini-kind">theorem</span> lift_coefficient_prescription</a></li><li><a href="#u179032"><span class="mini-kind">theorem</span> nth_complement_finite_set</a></li><li><a href="#u179033"><span class="mini-kind">theorem</span> delta_coefficient_identifies_basis</a></li><li><a href="#u179034"><span class="mini-kind">theorem</span> span_of_complement_basis_elements</a></li><li><a href="#u179035"><span class="mini-kind">theorem</span> map_preserves_delta_coefficients</a></li><li><a href="#u179036"><span class="mini-kind">theorem</span> lift_curve_matching_residue</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u179031" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u179031">lift_coefficient_prescription</a><code class="decl-old">w439130.w705092.w541206.v476208.w721757.w131125</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M86494.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lift_coefficient_prescription {g : ℕ} (C : w569116 K g) (hg : 0 &lt; g)
+    (hy : ∀ j ∈ Set.Icc (2 * g) (4 * g), ∃ y ∈ C.ring, leading_term_at_k j y ∧ v804745 (algebraMap O K).range y)
+    (Cb : w569116 (ResidueField O) g) (w155199 : Cb.v225906) (w642460 : Cb.v307400) (w050878 : Cb.ring = v579139 C.ring)
+    (j N : ℕ) (hj : j ∉ Cb.w658876) (w525050 : j ≤ N) (hN : 2 * g ≤ N + 1) :
+    ∃ e : O⸨X⸩, e.map (algebraMap O K) ∈ C.ring ∧ (∀ n &lt; -(N : ℤ), e.coeff n = 0) ∧
+      ∀ i ∉ Cb.w658876, i ≤ N → e.coeff (-(i : ℤ)) = if i = j then 1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w131125 {g : ℕ} (C : w569116 K g) (hg : 0 &lt; g)
+    (hy : ∀ j ∈ Set.Icc (2 * g) (4 * g), ∃ y ∈ C.ring, w371391 j y ∧ v804745 (algebraMap O K).range y)
+    (Cb : w569116 (ResidueField O) g) (w155199 : Cb.v225906) (w642460 : Cb.v307400) (w050878 : Cb.ring = v579139 C.ring)
+    (j N : ℕ) (hj : j ∉ Cb.w658876) (w525050 : j ≤ N) (hN : 2 * g ≤ N + 1) :
+    ∃ e : O⸨X⸩, e.map (algebraMap O K) ∈ C.ring ∧ (∀ n &lt; -(N : ℤ), e.coeff n = 0) ∧
+      ∀ i ∉ Cb.w658876, i ≤ N → e.coeff (-(i : ℤ)) = if i = j then 1 else 0</pre></details><div class="docstring"><p class="stmt">Given a curve C_construction_and_lipschitz_estimates over K and residue data, constructs a power_smooth_curve_4 series e over O with prescribed negative-degree coefficients matching a delta at_matrix_step_filtration_foundations j.</p><p class="mean">Constructs a Laurent series with controlled coefficients lifting residue data.</p></div><div class="decl-meta small muted">lines 17–86 · proof 2985 B · sig 562 B · tags: laurent-series, lifting, curve</div></section><section class="decl" id="u179032" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u179032">nth_complement_finite_set</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w541206.v476208.w721757.w590138</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M86494.lean&amp;line=88">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem nth_complement_finite_set {g : ℕ} (G : Finset ℕ) (hG : G.card = g) (w793207 : ∀ i ∈ G, 1 ≤ i ∧ i &lt; 2 * g) :
+    (∀ a : Fin g, Nat.nth (· ∉ G) a ∉ G ∧ Nat.nth (· ∉ G) a &lt; 2 * g) ∧
+    Function.Injective (fun a : Fin g =&gt; Nat.nth (· ∉ G) a) ∧
+    ∀ i &lt; 2 * g, i ∉ G → ∃ a : Fin g, Nat.nth (· ∉ G) a = i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w590138 {g : ℕ} (G : Finset ℕ) (hG : G.card = g) (w793207 : ∀ i ∈ G, 1 ≤ i ∧ i &lt; 2 * g) :
+    (∀ a : Fin g, Nat.nth (· ∉ G) a ∉ G ∧ Nat.nth (· ∉ G) a &lt; 2 * g) ∧
+    Function.Injective (fun a : Fin g =&gt; Nat.nth (· ∉ G) a) ∧
+    ∀ i &lt; 2 * g, i ∉ G → ∃ a : Fin g, Nat.nth (· ∉ G) a = i</pre></details><div class="docstring"><p class="stmt">For a finite set G of size g in [1,2g), the g-th complements in [0,2g) are distinct, avoid G, and cover all non-members of G below 2g.</p><p class="mean">Establishes a bijection between Fin g and complement indices.</p></div><div class="decl-meta small muted">lines 88–108 · proof 1006 B · sig 341 B · tags: finite-set, complement, nat</div></section><section class="decl" id="u179033" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u179033">delta_coefficient_identifies_basis</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w541206.v476208.w721757.w636134</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M86494.lean&amp;line=110">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem delta_coefficient_identifies_basis {R : Type} [CommRing R] {g : ℕ} (D : w569116 R g) (hD : D.v225906)
+    (hb : ∀ y : R⸨X⸩, y ∈ D.ring ↔ y = ∑ᶠ l : ℕ, y.coeff (-(l : ℤ)) • D.f l) {y : R⸨X⸩} (hy : y ∈ D.ring) (j : ℕ)
+    (hyc : ∀ l ∉ D.w658876, y.coeff (-(l : ℤ)) = if l = j then 1 else 0) (hj : j ∉ D.w658876) : y = D.f j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w636134 {R : Type} [CommRing R] {g : ℕ} (D : w569116 R g) (hD : D.v225906)
+    (hb : ∀ y : R⸨X⸩, y ∈ D.ring ↔ y = ∑ᶠ l : ℕ, y.coeff (-(l : ℤ)) • D.f l) {y : R⸨X⸩} (hy : y ∈ D.ring) (j : ℕ)
+    (hyc : ∀ l ∉ D.w658876, y.coeff (-(l : ℤ)) = if l = j then 1 else 0) (hj : j ∉ D.w658876) : y = D.f j</pre></details><div class="docstring"><p class="stmt">If a Laurent series y in a module_canonical_heights has coefficients that are delta at_matrix_step_filtration_foundations j (outside a distinguished set), then y equals the basis element f_j.</p><p class="mean">A delta-coefficient condition uniquely identifies a basis element.</p></div><div class="decl-meta small muted">lines 110–119 · proof 233 B · sig 349 B · tags: laurent-series, basis, module</div></section><section class="decl" id="u179034" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u179034">span_of_complement_basis_elements</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w541206.v476208.w721757.w106145</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M86494.lean&amp;line=121">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem span_of_complement_basis_elements {g : ℕ} {C : w569116 K g} (hg : 0 &lt; g) (hC : C.v225906)
+    (hb : ∀ y : K⸨X⸩, y ∈ C.ring ↔ y = ∑ᶠ l : ℕ, y.coeff (-(l : ℤ)) • C.f l)
+    (hsurj : ∀ i &lt; 2 * g, i ∉ C.w658876 → ∃ a : Fin g, Nat.nth (· ∉ C.w658876) a = i)
+    {y : K⸨X⸩} (hy : y ∈ C.ring) (w800715 : ∀ n &lt; -((2 * g - 1 : ℕ) : ℤ), y.coeff n = 0) :
+    y ∈ Submodule.span K (Set.range fun a : Fin g =&gt; C.f (Nat.nth (· ∉ C.w658876) a))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w106145 {g : ℕ} {C : w569116 K g} (hg : 0 &lt; g) (hC : C.v225906)
+    (hb : ∀ y : K⸨X⸩, y ∈ C.ring ↔ y = ∑ᶠ l : ℕ, y.coeff (-(l : ℤ)) • C.f l)
+    (hsurj : ∀ i &lt; 2 * g, i ∉ C.w658876 → ∃ a : Fin g, Nat.nth (· ∉ C.w658876) a = i)
+    {y : K⸨X⸩} (hy : y ∈ C.ring) (w800715 : ∀ n &lt; -((2 * g - 1 : ℕ) : ℤ), y.coeff n = 0) :
+    y ∈ Submodule.span K (Set.range fun a : Fin g =&gt; C.f (Nat.nth (· ∉ C.w658876) a))</pre></details><div class="docstring"><p class="stmt">Any Laurent series in C.ring with bounded negative degrees lies in the span of basis elements indexed by the g complement positions.</p><p class="mean">Shows the ring is spanned by g specific basis elements.</p></div><div class="decl-meta small muted">lines 121–139 · proof 598 B · sig 470 B · tags: laurent-series, span, module</div></section><section class="decl" id="u179035" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u179035">map_preserves_delta_coefficients</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w541206.v476208.w721757.w183543</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M86494.lean&amp;line=141">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem map_preserves_delta_coefficients {R : Type} [CommRing R] (σ : O →+* R) (S : Finset ℕ) {e : O⸨X⸩} {j N : ℕ}
+    (w525050 : j ≤ N) (heN : ∀ n &lt; -(N : ℤ), e.coeff n = 0)
+    (w682459 : ∀ i ∉ S, i ≤ N → e.coeff (-(i : ℤ)) = if i = j then 1 else 0) :
+    ∀ l ∉ S, (e.map σ).coeff (-(l : ℤ)) = if l = j then 1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w183543 {R : Type} [CommRing R] (σ : O →+* R) (S : Finset ℕ) {e : O⸨X⸩} {j N : ℕ}
+    (w525050 : j ≤ N) (heN : ∀ n &lt; -(N : ℤ), e.coeff n = 0)
+    (w682459 : ∀ i ∉ S, i ≤ N → e.coeff (-(i : ℤ)) = if i = j then 1 else 0) :
+    ∀ l ∉ S, (e.map σ).coeff (-(l : ℤ)) = if l = j then 1 else 0</pre></details><div class="docstring"><p class="stmt">If a Laurent series e has delta coefficients at_matrix_step_filtration_foundations j outside S, then its image under any ring homomorphism sigma preserves this delta pattern.</p><p class="mean">Ring homomorphisms preserve prescribed delta coefficient structure.</p></div><div class="decl-meta small muted">lines 141–150 · proof 191 B · sig 336 B · tags: laurent-series, ring-homomorphism, coefficients</div></section><section class="decl" id="u179036" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u179036">lift_curve_matching_residue</a><code class="decl-old">w439130.w705092.w541206.v476208.w721757.w300472</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M86494.lean&amp;line=152">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lift_curve_matching_residue (hS : v754175) {g : ℕ} (C : w569116 K g) (hg : 0 &lt; g) (hC : C.v225906)
+    (hy : ∀ j ∈ Set.Icc (2 * g) (4 * g), ∃ y ∈ C.ring, leading_term_at_k j y ∧ v804745 (algebraMap O K).range y)
+    (Cb : w569116 (ResidueField O) g) (w155199 : Cb.v225906) (w642460 : Cb.v307400) (w050878 : Cb.ring = v579139 C.ring) :
+    ∃ C&#x27; : w569116 K g, C&#x27;.v225906 ∧ C&#x27;.w658876 = Cb.w658876 ∧ C&#x27;.ring = C.ring ∧
+      ∀ j, ∃ y : O⸨X⸩, y.map (algebraMap O K) = C&#x27;.f j ∧ y.map (residue O) = Cb.f j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w300472 (hS : v754175) {g : ℕ} (C : w569116 K g) (hg : 0 &lt; g) (hC : C.v225906)
+    (hy : ∀ j ∈ Set.Icc (2 * g) (4 * g), ∃ y ∈ C.ring, w371391 j y ∧ v804745 (algebraMap O K).range y)
+    (Cb : w569116 (ResidueField O) g) (w155199 : Cb.v225906) (w642460 : Cb.v307400) (w050878 : Cb.ring = v579139 C.ring) :
+    ∃ C&#x27; : w569116 K g, C&#x27;.v225906 ∧ C&#x27;.w658876 = Cb.w658876 ∧ C&#x27;.ring = C.ring ∧
+      ∀ j, ∃ y : O⸨X⸩, y.map (algebraMap O K) = C&#x27;.f j ∧ y.map (residue O) = Cb.f j</pre></details><div class="docstring"><p class="stmt">Given a curve C_construction_and_lipschitz_estimates over K and compatible residue curve Cb, constructs C&#x27; over K whose generators reduce to Cb&#x27;s generators modulo the residue map.</p><p class="mean">Lifts a residue-field_witt_vector_filtration_main curve to a matching curve over the base_lift_frame_transfer field.</p></div><div class="decl-meta small muted">lines 152–245 · proof 4964 B · sig 509 B · tags: curve, lifting, residue-field</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u179031" data-anchor="u179031">lift_coefficient_prescription</a><a href="#u179032" data-anchor="u179032">nth_complement_finite_set</a><a href="#u179033" data-anchor="u179033">delta_coefficient_identifies_basis</a><a href="#u179034" data-anchor="u179034">span_of_complement_basis_elements</a><a href="#u179035" data-anchor="u179035">map_preserves_delta_coefficients</a><a href="#u179036" data-anchor="u179036">lift_curve_matching_residue</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

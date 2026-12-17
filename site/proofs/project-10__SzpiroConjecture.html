@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-10__SzpiroConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-10__SzpiroConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-10__SzpiroConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-10.html">project-10</a> ·
+<strong>Statement:</strong> <a href="../cards/SzpiroConjecture.html">SzpiroConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-10__SzpiroConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-10__SzpiroConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-10__SzpiroConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-10__SzpiroConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>The public goal <code>SzpiroConjecture.Statement</code> is the conjunction <code>OverField ∧ ConstantComputable ∧ OverRationals</code>. The third conjunct <code>OverRationals</code> says: for every natural number <code>n</code>, every Weierstrass curve <code>W</code> over ℤ with <code>W.Δ ≠ 0</code> which is globally minimal (<code>IsGloballyMinimal W</code>), and every real <code>B</code> equal to <code>sizeRoot (1/(n+6)) (integerConstant (n+5)) (conductor (W.baseChange ℚ))</code>, one has <code>max (max |W.c₄|³ |W.c₆|²) (1728·|W.Δ|) ≤ B^12</code>. Here <code>sizeRoot ε K N = 6·(K·(36N)^(1+ε))^(1/(2(1-5ε)))</code>, <code>integerConstant n = tower 3 (12n+90)</code> with <code>tower</code> the iterated base-2 power tower, and <code>conductor</code> is the global conductor <code>∏ p^conductorExponent</code>, where <code>conductorExponent E = sInf (oggValues E)</code> is the local conductor exponent defined via Ogg–Šafarevič (Kodaira-type) models. The supplied spine proves only <code>OverRationals</code> (theorem <code>w266767.w765667</code>); <code>OverField</code> and <code>ConstantComputable</code> are not covered by any declaration shown.</p>
+<h2>Proof sketch</h2>
+<p><strong>Step 1 — Anchor the public definitions to their internal twins.</strong> A chain of identification lemmas translates each public definition into the opaque reference definitions used by the internal theory:</p>
+<ul>
+<li><code>w266767.w280367 : tower = w351061.w719260</code> (by <code>rfl</code>, both are the same two-case iterated power tower).</li>
+<li><code>w266767.w382389 : integerConstant = w439130.w363232.w704592</code> (by <code>funext</code>, unfold both sides, rewrite with <code>w280367</code>).</li>
+<li><code>w266767.w168392 : sizeRoot = w387988.w707298</code> (by <code>rfl</code>, identical closed formula).</li>
+<li><code>w266767.w049004 : IsGloballyMinimal = w387988.w588313</code> (by <code>rfl</code>, identical minimality quantifier).</li>
+<li><code>w266767.w333539 : oggValues = w387988.w007212.w125112</code> (by <code>funext</code>, <code>ext f</code>, and a case analysis matching each <code>KodairaSymbol</code> constructor — including the <code>typeIStar (n+1)</code> split into <code>0</code>/<code>succ</code> — with the corresponding <code>w594332</code> constructor; the auxiliary predicate identifications are bundled in <code>w266767.w685450</code>).</li>
+<li><code>w266767.w268921 : conductorExponent = w387988.w007212.w171622</code> (unfold both <code>sInf</code> definitions, rewrite with <code>w333539</code>).</li>
+<li><code>w266767.w716796 : conductor = w387988.w007212.v579723</code> (unfold both finite products, rewrite with <code>w268921</code>).</li>
+</ul>
+<p><strong>Step 2 — Restate the goal internally.</strong> <code>w266767.w118672 : OverRationals = (fun n W hΔ hW B hB =&gt; (w066376 n W hΔ hW B hB).1)</code>, proved by unfolding <code>OverRationals</code> and rewriting with the four anchors <code>w716796</code>, <code>w382389</code>, <code>w168392</code>, <code>w049004</code>. This shows the public rational Szpiro statement is definitionally the first projection of the internal triple-conclusion theorem.</p>
+<p><strong>Step 3 — The core inequality.</strong> <code>w439130.v850939.v215566.w066376</code> proves, for any globally minimal integral curve <code>W</code> with <code>W.Δ ≠ 0</code> and <code>B = w707298 (1/(n+6)) (w704592 (n+5)) (v579723 (W.baseChange ℚ))</code>, the conjunction: coefficient bound <code>≤ B^12</code>, a log bound <code>w217776 W ≤ log B</code>, and a divisor bound. Its proof substitutes <code>hB</code> and applies the engine <code>w322033 : w906181</code> with <code>ε = 1/(n+6)</code>, <code>K = w704592 (n+5)</code>, <code>N = v579723 (W.baseChange ℚ)</code>, supplying:</p>
+<ul>
+<li>admissibility <code>w439130.w363232.w169102 (n+5) : w481361 (1/(n+6)) (w704592 (n+5))</code> (the ABC inequality <code>c ≤ K·radical(a·b·c)^(1+ε)</code> for all positive coprime <code>a,b</code> with <code>a+b=c</code>);</li>
+<li><code>0 &lt; ε</code> by <code>positivity</code>;</li>
+<li><code>ε &lt; 1/5</code> via <code>one_div_lt_one_div_of_lt</code> (since <code>1 &lt; n+6</code> gives <code>1/(n+6) &lt; 1 &lt; 1/5</code>);</li>
+<li><code>1 ≤ K</code> via <code>Nat.one_le_two_pow</code> (a tower of 2s is ≥ 1).</li>
+</ul>
+<p><strong>Step 4 — The engine.</strong> <code>w322033 : w906181</code> is <code>w190578 w137817 w174176</code>, where <code>w190578 : w146202 → w093067 → w906181</code> is <code>w689739 hdvd w704457</code>. The two arithmetic inputs are:</p>
+<ul>
+<li><code>w387988.w137817 : w146202</code> (conductor ≥ 1 and <code>curve_radical_bound W ∣ conductor</code>), obtained as <code>(w385480 w774172).1</code>;</li>
+<li><code>w387988.w174176 : w093067</code> (local conductor exponents bounded by <code>max 1 (padicValInt p Δ)</code> and the global conductor bounded by the divisor count of <code>|Δ|</code>), obtained as <code>w740392 w661081 w975168 w831795 w705368 w807861</code>.
+Inside <code>w689739</code>, the divisibility yields <code>curve_radical_bound W ≤ N</code> and <code>1 ≤ curve_radical_bound W</code>; monotonicity of <code>w707298</code> in its third argument upgrades the bound from the radical to <code>N</code> (via <code>pow_le_pow_left₀</code>), the log bound comes from the explicit Szpiro bound theorem, and the divisor bound chains <code>conductor ≤ divisors.card ≤ (2k)^(2^k)·|Δ|^(1/k) ≤ (2k)^(2^k)·B^(12/k)</code>.</li>
+</ul>
+<p><strong>Step 5 — Constant admissibility.</strong> <code>w169102 n := w398142 n</code>, where <code>w398142 : w773498</code> (i.e. <code>∀ n, w481361 (1/(n+1)) (w704592 n)</code>) is the first projection of <code>w439130.w873140.v942309 : w773498 ∧ w704086</code>, the deep number-theoretic proof that the explicit tower constant is admissible for every <code>ε = 1/(n+1)</code> (plus a companion logarithmic inequality).</p>
+<p><strong>Step 6 — Assembly.</strong> <code>w266767.w765667 : SzpiroConjecture.OverRationals</code> is exactly <code>w118672.mpr fun n W hΔ hW B hB =&gt; (w066376 n W hΔ hW B hB).1</code>.</p>
+<p><strong>Step 7 — Remaining conjuncts.</strong> No declaration in the supplied material proves <code>OverField</code> or <code>ConstantComputable</code>, and no declaration assembles the full conjunction <code>Statement</code>; those components are gaps.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w266767.w280367</code> — tower = w351061.w719260 (iterated power tower), by rfl. <em>(Anchor identifying the tower function.)</em></li>
+<li><code>w266767.w382389</code> — integerConstant = w439130.w363232.w704592, by funext/unfold/rw with w280367. <em>(Identifies the explicit constant K used in B.)</em></li>
+<li><code>w266767.w168392</code> — sizeRoot = w387988.w707298, by rfl. <em>(Identifies the bounding expression.)</em></li>
+<li><code>w266767.w049004</code> — IsGloballyMinimal = w387988.w588313, by rfl. <em>(Identifies the minimality hypothesis.)</em></li>
+<li><code>w266767.w333539</code> — oggValues = w387988.w007212.w125112, by a constructor-by-constructor case analysis on KodairaSymbol vs w594332. <em>(Identifies the Ogg–Šafarevič candidate set.)</em></li>
+<li><code>w266767.w268921</code> — conductorExponent = w387988.w007212.w171622, by unfold and rw with w333539. <em>(Identifies the local conductor exponent.)</em></li>
+<li><code>w266767.w716796</code> — conductor = w387988.w007212.v579723, by unfold and rw with w268921. <em>(Identifies the global conductor.)</em></li>
+<li><code>w266767.w118672</code> — OverRationals = (fun n W hΔ hW B hB =&gt; (w066376 n W hΔ hW B hB).1), by unfold and rewriting with the four anchors. <em>(Bridge from the public statement to the internal theorem.)</em></li>
+<li><code>w439130.v850939.v215566.w066376</code> — For globally minimal W over ℤ with Δ ≠ 0 and B = w707298 (1/(n+6)) (w704592 (n+5)) (v579723 (W.baseChange ℚ)): coefficient bound ≤ B^12, plus log and divisor bounds. <em>(The actual Szpiro inequality; only its first component is used.)</em></li>
+<li><code>w439130.v850939.v215566.w322033</code> — w906181 (the conjectural height/conductor bound engine), as w190578 w137817 w174176. <em>(Main engine supplying the inequality.)</em></li>
+<li><code>w387988.w190578</code> — w146202 → w093067 → w906181, via w689739. <em>(Combines the two arithmetic inputs into the engine.)</em></li>
+<li><code>w387988.w137817</code> — w146202 (conductor ≥ 1 and curve_radical_bound W ∣ conductor), as (w385480 w774172).1. <em>(Arithmetic input 1: conductor divisibility.)</em></li>
+<li><code>w387988.w174176</code> — w093067 (local conductor-exponent bounds and divisor-count bound), as w740392 w661081 w975168 w831795 w705368 w807861. <em>(Arithmetic input 2: conductor bounds.)</em></li>
+<li><code>w439130.w363232.w169102</code> — ∀ n, w481361 (1/(n+1)) (w704592 n), as w398142 n. <em>(Admissibility of the explicit constant for ε = 1/(n+6).)</em></li>
+<li><code>w439130.w398142</code> — w773498 (∀ n, w481361 (1/(n+1)) (w704592 n)), as w873140.v942309.1. <em>(Deep proof of constant admissibility.)</em></li>
+<li><code>w439130.w873140.v942309</code> — w773498 ∧ w704086 (admissibility plus a companion logarithmic inequality). <em>(Root of the admissibility chain; internals opaque.)</em></li>
+<li><code>w266767.w765667</code> — OverRationals, as w118672.mpr applied to the first components of w066376. <em>(Top-level proved theorem in the spine.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Defitional identification (rfl) of public definitions with internal reference definitions, plus funext/unfold/rw chains for the non-definitional ones.</li>
+<li>Case analysis on inductive types (KodairaSymbol constructors, including the typeIStar 0/succ split) to match two parallel definitions of the Ogg candidate set.</li>
+<li>Application of a conjectural engine w906181 assembled from two arithmetic inputs (conductor divisibility and conductor bounds).</li>
+<li>Monotonicity of the bounding expression in N to upgrade a radical bound to the conductor bound (pow_le_pow_left₀).</li>
+<li>Elementary side-condition arithmetic: positivity, one_div_lt_one_div_of_lt for ε &lt; 1/5, Nat.one_le_two_pow for K ≥ 1.</li>
+<li>Projection (.1) of a conjunction to extract the needed coefficient bound from the triple-conclusion theorem.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w266767.w118672 and w266767.w716796 use <code>first | (rw [...]; done) | (rw [...]; rfl)</code> — the duplicated tactic chain with done/rfl fallback is pure boilerplate; a single <code>rw [...]</code> (or <code>rfl</code> if definitional unfolding suffices) would do.</li>
+<li>w266767.w685450 bundles six rfl identifications of auxiliary predicates; it is not actually used by the proof of w333539 (which does the case analysis directly), so it is unused padding relative to the spine.</li>
+<li>w439130.v850939.v215566.w066376 proves three conclusions (coefficient, log, divisor bounds) but only the first is consumed by w765667; the extra two are harmless surplus.</li>
+<li>The anchor lemmas w280367, w168392, w049004 are one-line <code>rfl</code> statements; the chain w382389 → w280367, w268921 → w333539, w716796 → w268921 is a mechanical translation layer that could be collapsed if the public definitions were stated directly in terms of the references.</li>
+<li>w333539 is a long but purely mechanical 16-case constructor correspondence; it carries no mathematical difficulty beyond checking that the two Ogg encodings agree.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w266767.w118672</code> — The <code>first | rw; done | rw; rfl</code> wrapper is redundant; the equality is likely provable by <code>rfl</code> after <code>unfold SzpiroConjecture.OverRationals</code> since all four anchors are rfl/definitional, or by a single <code>rw</code>.</li>
+<li><code>w266767.w716796</code> — Same <code>first | rw; done | rw; rfl</code> boilerplate; a single rewrite with w268921 (or rfl) suffices.</li>
+<li><code>w266767.w685450</code> — Bundles six rfl predicate identifications that are never invoked by the rest of the spine; can be deleted or inlined where needed.</li>
+<li><code>w439130.v850939.v215566.w066376</code> — Proves a conjunction of three bounds while only the first is used; a specialized version returning just the coefficient bound would remove the unused log/divisor machinery from the critical path.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The supplied spine proves only OverRationals (w266767.w765667); no declarations for OverField or ConstantComputable are given, so the full conjunction Statement is not covered by the material shown.</li>
+<li>The deep internals of the admissibility proof w439130.w873140.v942309 (via inductive_two_properties_conclusion) and of the engine w387988.w689739 remain opaque; only their statements are known.</li>
+<li>The exact target of the intermediate analytic property (w716492 / implies_w716492_from_w481361) is not visible in the supplied source.</li>
+<li>Whether Statement is assembled elsewhere (e.g. in a Statements/<em>Proved</em> file not shown) is unknown.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

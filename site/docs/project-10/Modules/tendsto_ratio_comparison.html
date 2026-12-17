@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/tendsto_ratio_comparison.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/tendsto_ratio_comparison.lean (project-10; old path P/M78612.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-10" data-file="P/M78612.lean" data-proposed="Modules/tendsto_ratio_comparison.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-10/index.html">project-10</a><span class="sep">/</span><span class="current">Modules/tendsto_ratio_comparison.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/tendsto_ratio_comparison.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-10&file=P/M78612.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-10/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/tendsto_ratio_comparison.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M78612.lean</code> · old module <code>P.M78612</code> · proposed module <code>Modules.tendsto_ratio_comparison</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">53 lines</span>
+    <span class="pill">3,142 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M78612.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-10/Modules/multidimensional_tendsto_convergence.html">Modules/multidimensional_tendsto_convergence.lean</a> <span class="small muted">old: P/M80161.lean</span></li><li><a href="../../../docs/project-10/Modules/realizable_by_euclidean_embedding.html">Modules/realizable_by_euclidean_embedding.lean</a> <span class="small muted">old: P/M16707.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-10/Modules/pairwise_inequality_from_index_set.html">Modules/pairwise_inequality_from_index_set.lean</a> <span class="small muted">old: P/M81527.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u100885"><span class="mini-kind">theorem</span> tendsto_ratio_comparison</a></li><li><a href="#u100886"><span class="mini-kind">theorem</span> flat_limit_implies_height_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u100885" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u100885">tendsto_ratio_comparison</a><code class="decl-old">w357961.v174784.w011344.w822658</code><a class="decl-src" href="../../../source.html?project=project-10&amp;file=P/M78612.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tendsto_ratio_comparison {S : Type} {𝒰 : Filter S} {P Q : S → ℝ} {L : ℝ} (hP : Tendsto P 𝒰 (𝓝 L))
+    (h : ∀ η : ℝ, 1 &lt; η → ∀ᶠ j in 𝒰, P j ≤ η * Q j ∧ Q j ≤ η * P j) : Tendsto Q 𝒰 (𝓝 L)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w822658 {S : Type} {𝒰 : Filter S} {P Q : S → ℝ} {L : ℝ} (hP : Tendsto P 𝒰 (𝓝 L))
+    (h : ∀ η : ℝ, 1 &lt; η → ∀ᶠ j in 𝒰, P j ≤ η * Q j ∧ Q j ≤ η * P j) : Tendsto Q 𝒰 (𝓝 L)</pre></details><div class="docstring"><p class="stmt">If P→L and P,Q are eventually_neron_3 within a factor η&gt;1 of each other, then Q→L.</p><p class="mean">Two sequences with asymptotically bounded ratios share the same limit.</p></div><div class="decl-meta small muted">lines 14–27 · proof 749 B · sig 221 B · tags: tendsto, filter, limit, real</div></section><section class="decl" id="u100886" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u100886">flat_limit_implies_height_bound</a><code class="decl-old">w357961.v174784.w011344.w418537</code><a class="decl-src" href="../../../source.html?project=project-10&amp;file=P/M78612.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem flat_limit_implies_height_bound (F : Flat) {C R J : Type} {r : tagged_rmk C R} {pc : J → ℝ → C} {pr : J → ℝ → R}
+    {G : J → J → ℝ} {q : ℕ} (n : ℕ → Fin q → ℕ) (e : Fin q → ℝ) (he : ∀ i, 0 &lt; e i)
+    (hn : ∀ i, Tendsto (fun j =&gt; Real.log (n j i) / 2 ^ j) atTop (𝓝 (e i))) (ξ : J → Fin q → ℝ)
+    (hξ : ∀ c i, 0 ≤ ξ c i) (hG : ∀ c c&#x27;, ∑ i, ξ c i * ξ c&#x27; i * e i = G c c&#x27;)
+    (hlim : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → J × ℝ≥0 × ℝ) (a : ι → J × ℝ≥0 × ℝ) (m : Matrix κ ι ℚ),
+      Tendsto (fun j =&gt; (w482381 1 (fun k =&gt; (multi_index_state_construction (n j) j (((b k).2.1 : ℝ) • ξ (b k).1)).up (-(b k).2.2))
+        (fun i =&gt; (multi_index_state_construction (n j) j (((a i).2.1 : ℝ) • ξ (a i).1)).up (a i).2.2) m).ex F 1) ultrafilter_on_naturals
+        (𝓝 (r.N (fun k =&gt; ⟨pr (b k).1 (b k).2.1, (b k).2.2⟩) (fun i =&gt; ⟨pc (a i).1 (a i).2.1, (a i).2.2⟩) m))) :
+    realizable_by_euclidean_embedding r pc pr G</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w418537 (F : Flat) {C R J : Type} {r : w879198 C R} {pc : J → ℝ → C} {pr : J → ℝ → R}
+    {G : J → J → ℝ} {q : ℕ} (n : ℕ → Fin q → ℕ) (e : Fin q → ℝ) (he : ∀ i, 0 &lt; e i)
+    (hn : ∀ i, Tendsto (fun j =&gt; Real.log (n j i) / 2 ^ j) atTop (𝓝 (e i))) (ξ : J → Fin q → ℝ)
+    (hξ : ∀ c i, 0 ≤ ξ c i) (hG : ∀ c c&#x27;, ∑ i, ξ c i * ξ c&#x27; i * e i = G c c&#x27;)
+    (hlim : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → J × ℝ≥0 × ℝ) (a : ι → J × ℝ≥0 × ℝ) (m : Matrix κ ι ℚ),
+      Tendsto (fun j =&gt; (w482381 1 (fun k =&gt; (w890221 (n j) j (((b k).2.1 : ℝ) • ξ (b k).1)).up (-(b k).2.2))
+        (fun i =&gt; (w890221 (n j) j (((a i).2.1 : ℝ) • ξ (a i).1)).up (a i).2.2) m).ex F 1) v706521
+        (𝓝 (r.N (fun k =&gt; ⟨pr (b k).1 (b k).2.1, (b k).2.2⟩) (fun i =&gt; ⟨pc (a i).1 (a i).2.1, (a i).2.2⟩) m))) :
+    w180619 r pc pr G</pre></details><div class="docstring"><p class="stmt">Under convergence conditions on log-scaled counts and a Gram-matrix identity, a height bound realizable_by_euclidean_embedding holds.</p><p class="mean">Establishes a Diophantine height bound from asymptotic and algebraic conditions.</p></div><div class="decl-meta small muted">lines 29–54 · proof 1037 B · sig 922 B · tags: height, diophantine, flat, limit</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u100885" data-anchor="u100885">tendsto_ratio_comparison</a><a href="#u100886" data-anchor="u100886">flat_limit_implies_height_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

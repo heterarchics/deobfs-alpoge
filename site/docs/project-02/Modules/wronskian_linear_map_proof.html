@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/wronskian_linear_map_proof.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/wronskian_linear_map_proof.lean (project-02; old path P/M42744.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M42744.lean" data-proposed="Modules/wronskian_linear_map_proof.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/wronskian_linear_map_proof.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/wronskian_linear_map_proof.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M42744.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/wronskian_linear_map_proof.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M42744.lean</code> · old module <code>P.M42744</code> · proposed module <code>Modules.wronskian_linear_map_proof</code></p>
+  <div class="module-badges">
+    <span class="pill">10 declarations</span>
+    <span class="pill">286 lines</span>
+    <span class="pill">16,532 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/limit_valuation.html">Modules/limit_valuation.lean</a> <span class="small muted">old: P/M17190.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/opaque_instance_183644.html">Modules/opaque_instance_183644.lean</a> <span class="small muted">old: P/M96258.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u158256"><span class="mini-kind">def</span> weighted_l2_seminorm</a></li><li><a href="#u158261"><span class="mini-kind">def</span> weighted_sup_norm_valuation_dimension_and_covering_bounds</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">8</span></h3><ul><li><a href="#u158254"><span class="mini-kind">theorem</span> norm_bounded_by_seminorm</a></li><li><a href="#u158255"><span class="mini-kind">theorem</span> pointwise_bound_by_seminorm</a></li><li><a href="#u158257"><span class="mini-kind">theorem</span> integral_scalar_mul_valuation_dimension_and_covering_bounds</a></li><li><a href="#u158258"><span class="mini-kind">theorem</span> e_norm_sq_exp_weight_eq_ofReal</a></li><li><a href="#u158259"><span class="mini-kind">theorem</span> ofReal_mul_exp_half_pow_two</a></li><li><a href="#u158260"><span class="mini-kind">theorem</span> weighted_seminorm_is_seminorm</a></li><li><a href="#u158262"><span class="mini-kind">theorem</span> weighted_sup_norm_properties</a></li><li><a href="#u158263"><span class="mini-kind">theorem</span> wronskian_linear_map_proof</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u158254" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158254">norm_bounded_by_seminorm</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w596639</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem norm_bounded_by_seminorm {E : Type} [AddCommGroup E] [Module ℂ E] [Module.Finite ℂ E] (q : E → ℝ)
+    (w239453 : ∀ v (c : ℂ), q (c • v) = ‖c‖ * q v) (w081924 : ∀ v w, q (v + w) ≤ q v + q w)
+    (w799057 : ∀ v, q v = 0 → v = 0) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ v i, ‖(Module.finBasis ℂ E).equivFun v i‖ ≤ K * q v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w596639 {E : Type} [AddCommGroup E] [Module ℂ E] [Module.Finite ℂ E] (q : E → ℝ)
+    (w239453 : ∀ v (c : ℂ), q (c • v) = ‖c‖ * q v) (w081924 : ∀ v w, q (v + w) ≤ q v + q w)
+    (w799057 : ∀ v, q v = 0 → v = 0) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ v i, ‖(Module.finBasis ℂ E).equivFun v i‖ ≤ K * q v</pre></details><div class="docstring"><p class="stmt">A positive-definite subadditive_section_bundle_quotient_2 ℂ-seminorm q on a finite-dimensional space bounds_semiabelian the coordinate norms by a constant_polynomial_degree_bound_instances times q.</p><p class="mean">Establishes equivalence between a seminorm and the standard norm topology.</p></div><div class="decl-meta small muted">lines 12–36 · proof 943 B · sig 347 B · tags: norm, seminorm, finite_dimensional, analysis</div></section><section class="decl" id="u158255" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158255">pointwise_bound_by_seminorm</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w482279</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem pointwise_bound_by_seminorm {X : Type} (V : Submodule ℂ (X → ℂ)) [Module.Finite ℂ V]
+    (q : (X → ℂ) → ℝ) (w239453 : ∀ f ∈ V, ∀ c : ℂ, q (c • f) = ‖c‖ * q f)
+    (w081924 : ∀ f ∈ V, ∀ g ∈ V, q (f + g) ≤ q f + q g) (w799057 : ∀ f ∈ V, q f = 0 → f = 0) :
+    ∃ (r : ℕ) (W : Fin r → X → ℂ), (∀ i, W i ∈ V) ∧ ∀ f ∈ V, ∀ x, ‖f x‖ ^ 2 ≤ q f ^ 2 * v728589 W x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w482279 {X : Type} (V : Submodule ℂ (X → ℂ)) [Module.Finite ℂ V]
+    (q : (X → ℂ) → ℝ) (w239453 : ∀ f ∈ V, ∀ c : ℂ, q (c • f) = ‖c‖ * q f)
+    (w081924 : ∀ f ∈ V, ∀ g ∈ V, q (f + g) ≤ q f + q g) (w799057 : ∀ f ∈ V, q f = 0 → f = 0) :
+    ∃ (r : ℕ) (W : Fin r → X → ℂ), (∀ i, W i ∈ V) ∧ ∀ f ∈ V, ∀ x, ‖f x‖ ^ 2 ≤ q f ^ 2 * v728589 W x</pre></details><div class="docstring"><p class="stmt">For a finite-dimensional subspace, pointwise squared norms are bounded by q² times a weight function derived from a basis.</p><p class="mean">Provides pointwise control of functions via a seminorm and basis data.</p></div><div class="decl-meta small muted">lines 38–71 · proof 2086 B · sig 424 B · tags: seminorm, pointwise_bound, submodule, analysis</div></section><section class="decl" id="u158256" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u158256">weighted_l2_seminorm</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w239483</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=75">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def weighted_l2_seminorm (U : structure_with_polynomial_data X n) (φ : X → ℝ) (f : X → ℂ) : ℝ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w239483 (U : w166840 X n) (φ : X → ℝ) (f : X → ℂ) : ℝ</pre></details><div class="docstring"><p class="stmt">Defines a weighted L²-type seminorm using a measure U, a weight function φ, and a complex function f.</p><p class="mean">Introduces a Gaussian-weighted L² seminorm for analytic estimates.</p></div><div class="decl-meta small muted">lines 75–77 · proof 97 B · sig 77 B · tags: seminorm, measure, weighted, analysis</div></section><section class="decl" id="u158257" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158257">integral_scalar_mul_valuation_dimension_and_covering_bounds</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w159767</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=80">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem integral_scalar_mul_valuation_dimension_and_covering_bounds (U : structure_with_polynomial_data X n) (a : ℝ≥0∞) (ha : a ≠ ⊤) (g : X → ℝ≥0∞) :
+    U.v296260 (fun x =&gt; a * g x) = a * U.v296260 g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w159767 (U : w166840 X n) (a : ℝ≥0∞) (ha : a ≠ ⊤) (g : X → ℝ≥0∞) :
+    U.v296260 (fun x =&gt; a * g x) = a * U.v296260 g</pre></details><div class="docstring"><p class="stmt">The integral of a constant_polynomial_degree_bound_instances times a function equals the constant_polynomial_degree_bound_instances times the integral of the function.</p><p class="mean">Standard homogeneity_sieve_tower_construction property of integration with respect to a measure.</p></div><div class="decl-meta small muted">lines 80–85 · proof 102 B · sig 152 B · tags: integral, measure, linearity</div></section><section class="decl" id="u158258" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158258">e_norm_sq_exp_weight_eq_ofReal</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w029579</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=88">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem e_norm_sq_exp_weight_eq_ofReal (f : X → ℂ) (φ : X → ℝ) (z : X) :
+    ‖f z‖ₑ ^ 2 * ENNReal.ofReal (Real.exp (-φ z)) = ENNReal.ofReal (‖f z‖ ^ 2 * Real.exp (-φ z))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w029579 (f : X → ℂ) (φ : X → ℝ) (z : X) :
+    ‖f z‖ₑ ^ 2 * ENNReal.ofReal (Real.exp (-φ z)) = ENNReal.ofReal (‖f z‖ ^ 2 * Real.exp (-φ z))</pre></details><div class="docstring"><p class="stmt">For f:X→ℂ, φ:X→ℝ, z:X, the e-norm squared of f(z) times exp(-φ z) equals ofReal of the same product.</p><p class="mean">Relates e-norm squared to real norm squared under exponential weight.</p></div><div class="decl-meta small muted">lines 88–91 · proof 98 B · sig 176 B · tags: e-norm, ENNReal, exponential, weight</div></section><section class="decl" id="u158259" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158259">ofReal_mul_exp_half_pow_two</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w582615</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=93">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ofReal_mul_exp_half_pow_two (a t : ℝ) (ha : 0 ≤ a) :
+    ENNReal.ofReal (a * Real.exp (-t / 2)) ^ (2 : ℝ) = ENNReal.ofReal (a ^ 2 * Real.exp (-t))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w582615 (a t : ℝ) (ha : 0 ≤ a) :
+    ENNReal.ofReal (a * Real.exp (-t / 2)) ^ (2 : ℝ) = ENNReal.ofReal (a ^ 2 * Real.exp (-t))</pre></details><div class="docstring"><p class="stmt">For a≥0 and t:ℝ, (ofReal(a·exp(-t/2)))² = ofReal(a²·exp(-t)).</p><p class="mean">Simplifies squaring an ofReal exponential expression.</p></div><div class="decl-meta small muted">lines 93–99 · proof 131 B · sig 149 B · tags: ENNReal, exponential, algebraic_identity</div></section><section class="decl" id="u158260" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158260">weighted_seminorm_is_seminorm</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w494087</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=101">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem weighted_seminorm_is_seminorm (hL : v602443) (U : structure_with_polynomial_data X n) (φ : X → ℝ) (hU : U.valid_branch_chart) (hφ : U.w021741 φ) :
+    (∀ f ∈ U.v179057 φ, ∀ c : ℂ, weighted_l2_seminorm U φ (c • f) = ‖c‖ * weighted_l2_seminorm U φ f) ∧
+    (∀ f ∈ U.v179057 φ, ∀ g ∈ U.v179057 φ, weighted_l2_seminorm U φ (f + g) ≤ weighted_l2_seminorm U φ f + weighted_l2_seminorm U φ g) ∧
+    ∀ f ∈ U.v179057 φ, weighted_l2_seminorm U φ f = 0 → f = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w494087 (hL : v602443) (U : w166840 X n) (φ : X → ℝ) (hU : U.w169128) (hφ : U.w021741 φ) :
+    (∀ f ∈ U.v179057 φ, ∀ c : ℂ, w239483 U φ (c • f) = ‖c‖ * w239483 U φ f) ∧
+    (∀ f ∈ U.v179057 φ, ∀ g ∈ U.v179057 φ, w239483 U φ (f + g) ≤ w239483 U φ f + w239483 U φ g) ∧
+    ∀ f ∈ U.v179057 φ, w239483 U φ f = 0 → f = 0</pre></details><div class="docstring"><p class="stmt">The weighted seminorm weighted_l2_seminorm is homogeneous, subadditive_section_bundle_quotient_2, and definite on the space U.jacobian_adj_row0_independent φ.</p><p class="mean">Establishes that the weighted seminorm satisfies seminorm axioms.</p></div><div class="decl-meta small muted">lines 101–187 · proof 4878 B · sig 383 B · tags: seminorm, homogeneity, triangle_inequality, definiteness</div></section><section class="decl" id="u158261" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u158261">weighted_sup_norm_valuation_dimension_and_covering_bounds</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.v232916</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=189">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def weighted_sup_norm_valuation_dimension_and_covering_bounds (U : structure_with_polynomial_data X n) (φ : X → ℝ) (f : X → ℂ) : ℝ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def v232916 (U : w166840 X n) (φ : X → ℝ) (f : X → ℂ) : ℝ</pre></details><div class="docstring"><p class="stmt">Defines a weighted sup_weight_diagonalizability_3-norm as the supremum of ‖f x_algebraic_group_decomposition‖ₑ·exp(-φ x_algebraic_group_decomposition/2) over U.Ω, converted to ℝ.</p><p class="mean">Defines a weighted supremum norm used in the main construction.</p></div><div class="decl-meta small muted">lines 189–191 · proof 84 B · sig 77 B · tags: sup_norm, weight, exponential, definition</div></section><section class="decl" id="u158262" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158262">weighted_sup_norm_properties</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w890988</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=193">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem weighted_sup_norm_properties (U : structure_with_polynomial_data X n) (φ : X → ℝ) :
+    (∀ f ∈ U.v832321 φ, ∀ c : ℂ, weighted_sup_norm_valuation_dimension_and_covering_bounds U φ (c • f) = ‖c‖ * weighted_sup_norm_valuation_dimension_and_covering_bounds U φ f) ∧
+    (∀ f ∈ U.v832321 φ, ∀ g ∈ U.v832321 φ, weighted_sup_norm_valuation_dimension_and_covering_bounds U φ (f + g) ≤ weighted_sup_norm_valuation_dimension_and_covering_bounds U φ f + weighted_sup_norm_valuation_dimension_and_covering_bounds U φ g) ∧
+    (∀ f ∈ U.v832321 φ, weighted_sup_norm_valuation_dimension_and_covering_bounds U φ f = 0 → f = 0) ∧
+    ∀ (f : X → ℂ) (C : ℝ), 0 ≤ C → (∀ x ∈ U.Ω, ‖f x‖ ^ 2 ≤ C * Real.exp (φ x)) → weighted_sup_norm_valuation_dimension_and_covering_bounds U φ f ^ 2 ≤ C</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w890988 (U : w166840 X n) (φ : X → ℝ) :
+    (∀ f ∈ U.v832321 φ, ∀ c : ℂ, v232916 U φ (c • f) = ‖c‖ * v232916 U φ f) ∧
+    (∀ f ∈ U.v832321 φ, ∀ g ∈ U.v832321 φ, v232916 U φ (f + g) ≤ v232916 U φ f + v232916 U φ g) ∧
+    (∀ f ∈ U.v832321 φ, v232916 U φ f = 0 → f = 0) ∧
+    ∀ (f : X → ℂ) (C : ℝ), 0 ≤ C → (∀ x ∈ U.Ω, ‖f x‖ ^ 2 ≤ C * Real.exp (φ x)) → v232916 U φ f ^ 2 ≤ C</pre></details><div class="docstring"><p class="stmt">The weighted sup_weight_diagonalizability_3-norm is homogeneous, subadditive_section_bundle_quotient_2, definite, and satisfies a growth bound: ‖f x_algebraic_group_decomposition‖²≤C_construction_and_lipschitz_estimates·exp(φ x_algebraic_group_decomposition) implies its square ≤C.</p><p class="mean">Proves the weighted sup_weight_diagonalizability_3-norm satisfies all required norm-like properties.</p></div><div class="decl-meta small muted">lines 193–245 · proof 2808 B · sig 468 B · tags: sup_norm, seminorm, growth_bound, weight</div></section><section class="decl" id="u158263" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u158263">wronskian_linear_map_proof</a><code class="decl-old">w439130.w705092.v262492.w928879</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M42744.lean&amp;line=247">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem wronskian_linear_map_proof : prop_f_wronskian_linear_map_implication</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w928879 : w673684</pre></details><div class="docstring"><p class="stmt">Theorem establishing the Wronskian linear map axiom, derived from the box-twist length condition via the opaque implication prop_f.</p><p class="mean">Proves the Wronskian linear map axiom from box-twist conditions.</p></div><div class="decl-meta small muted">lines 247–295 · proof 2723 B · sig 26 B · tags: wronskian, linear-map, box-twist, opaque</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u158256" data-anchor="u158256">weighted_l2_seminorm</a><a href="#u158261" data-anchor="u158261">weighted_sup_norm_valuation_dimension_and_covering_bounds</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u158254" data-anchor="u158254">norm_bounded_by_seminorm</a><a href="#u158255" data-anchor="u158255">pointwise_bound_by_seminorm</a><a href="#u158257" data-anchor="u158257">integral_scalar_mul_valuation_dimension_and_covering_bounds</a><a href="#u158258" data-anchor="u158258">e_norm_sq_exp_weight_eq_ofReal</a><a href="#u158259" data-anchor="u158259">ofReal_mul_exp_half_pow_two</a><a href="#u158260" data-anchor="u158260">weighted_seminorm_is_seminorm</a><a href="#u158262" data-anchor="u158262">weighted_sup_norm_properties</a><a href="#u158263" data-anchor="u158263">wronskian_linear_map_proof</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

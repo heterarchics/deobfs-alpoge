@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/minimal_prime_of_principal_is_prime.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/minimal_prime_of_principal_is_prime.lean (project-04; old path P/M06219.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M06219.lean" data-proposed="Modules/minimal_prime_of_principal_is_prime.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/minimal_prime_of_principal_is_prime.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/minimal_prime_of_principal_is_prime.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M06219.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/minimal_prime_of_principal_is_prime.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M06219.lean</code> · old module <code>P.M06219</code> · proposed module <code>Modules.minimal_prime_of_principal_is_prime</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">88 lines</span>
+    <span class="pill">4,654 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M06219.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/affine_chart_covering_condition.html">Modules/affine_chart_covering_condition.lean</a> <span class="small muted">old: P/M05289.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/membership_in_valuation_ring.html">Modules/membership_in_valuation_ring.lean</a> <span class="small muted">old: P/M34168.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u7732"><span class="mini-kind">theorem</span> minimal_prime_of_principal_is_prime</a></li><li><a href="#u7733"><span class="mini-kind">theorem</span> factor_via_prime_powers_from_radical</a></li><li><a href="#u7734"><span class="mini-kind">theorem</span> factor_nonzero_elem_via_prime_powers</a></li><li><a href="#u7735"><span class="mini-kind">theorem</span> generator_of_span_in_local_ring</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u7732" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u7732">minimal_prime_of_principal_is_prime</a><code class="decl-old">w439130.w772194.v795747.w403019.w571698</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M06219.lean&amp;line=6">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem minimal_prime_of_principal_is_prime {R : Type} [CommRing R] [IsDomain R]
+    [IsNoetherianRing R] {x p : R} (hp : Prime p) {P : Ideal R}
+    (hP : P ∈ (Ideal.span {x}).minimalPrimes) (hpP : p ∈ P) : Ideal.span {p} = P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w571698 {R : Type} [CommRing R] [IsDomain R]
+    [IsNoetherianRing R] {x p : R} (hp : Prime p) {P : Ideal R}
+    (hP : P ∈ (Ideal.span {x}).minimalPrimes) (hpP : p ∈ P) : Ideal.span {p} = P</pre></details><div class="docstring"><p class="stmt">In a Noetherian domain, if a prime p lies in a minimal prime of (x_algebraic_group_decomposition), then (p) equals that minimal prime.</p><p class="mean">Identifies minimal primes of principal ideals with prime elements in Noetherian domains.</p></div><div class="decl-meta small muted">lines 6–20 · proof 715 B · sig 202 B · tags: ideal, prime, Noetherian, domain</div></section><section class="decl" id="u7733" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u7733">factor_via_prime_powers_from_radical</a><code class="decl-old">w439130.w772194.v795747.w403019.w693064</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M06219.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem factor_via_prime_powers_from_radical {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    {n : ℕ} (z : Fin n → R) (hp : ∀ i, Prime (z i)) (S : Finset (Fin n)) {h : R}
+    (w062432 : (Ideal.span {h}).radical = Ideal.span {∏ i ∈ S, z i}) (x : R) (hx0 : x ≠ 0)
+    (hxh : x ∣ h) : ∃ (u : Rˣ) (a : Fin n → ℕ), x = u * ∏ i, z i ^ a i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w693064 {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    {n : ℕ} (z : Fin n → R) (hp : ∀ i, Prime (z i)) (S : Finset (Fin n)) {h : R}
+    (w062432 : (Ideal.span {h}).radical = Ideal.span {∏ i ∈ S, z i}) (x : R) (hx0 : x ≠ 0)
+    (hxh : x ∣ h) : ∃ (u : Rˣ) (a : Fin n → ℕ), x = u * ∏ i, z i ^ a i</pre></details><div class="docstring"><p class="stmt">If the radical of (h_step_submodule_rank_defects) equals (∏ zᵢ) and x_algebraic_group_decomposition is a nonzero divisor of h_step_submodule_rank_defects, then x_algebraic_group_decomposition factors as a unit times a product of prime powers.</p><p class="mean">Gives a prime factorization of divisors using radical conditions on ideals.</p></div><div class="decl-meta small muted">lines 22–55 · proof 1457 B · sig 340 B · tags: factorization, prime, radical, ideal</div></section><section class="decl" id="u7734" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u7734">factor_nonzero_elem_via_prime_powers</a><code class="decl-old">w439130.w772194.v795747.w403019.w553153</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M06219.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem factor_nonzero_elem_via_prime_powers {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    {n : ℕ} (z : Fin n → R) (hp : ∀ i, Prime (z i)) (S : Finset (Fin n)) {h : R} (h0 : h ≠ 0)
+    (w062432 : (Ideal.span {h}).radical = Ideal.span {∏ i ∈ S, z i}) :
+    ∃ (u : Rˣ) (a : Fin n → ℕ), h = u * ∏ i, z i ^ a i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w553153 {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    {n : ℕ} (z : Fin n → R) (hp : ∀ i, Prime (z i)) (S : Finset (Fin n)) {h : R} (h0 : h ≠ 0)
+    (w062432 : (Ideal.span {h}).radical = Ideal.span {∏ i ∈ S, z i}) :
+    ∃ (u : Rˣ) (a : Fin n → ℕ), h = u * ∏ i, z i ^ a i</pre></details><div class="docstring"><p class="stmt">If the radical of (h_step_submodule_rank_defects) equals (∏ zᵢ) and h_step_submodule_rank_defects ≠ 0, then h_step_submodule_rank_defects factors as a unit times a product of prime powers.</p><p class="mean">Expresses a nonzero element as a product of prime powers via radical ideal conditions.</p></div><div class="decl-meta small muted">lines 57–62 · proof 51 B · sig 315 B · tags: factorization, prime, radical, ideal</div></section><section class="decl" id="u7735" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u7735">generator_of_span_in_local_ring</a><code class="decl-old">w439130.w772194.v795747.w403019.w067643</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M06219.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem generator_of_span_in_local_ring {R : Type} [CommRing R] [IsLocalRing R] {s : ℕ}
+    (g : Fin s → R) {h : R} (hh : h ∈ nonZeroDivisors R)
+    (hs : Ideal.span (Set.range g) = Ideal.span {h}) : ∃ l, ∃ u : Rˣ, g l = u * h</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w067643 {R : Type} [CommRing R] [IsLocalRing R] {s : ℕ}
+    (g : Fin s → R) {h : R} (hh : h ∈ nonZeroDivisors R)
+    (hs : Ideal.span (Set.range g) = Ideal.span {h}) : ∃ l, ∃ u : Rˣ, g l = u * h</pre></details><div class="docstring"><p class="stmt">In a local ring, if the span of a finite set equals (h_step_submodule_rank_defects) with h_step_submodule_rank_defects a non-zero-divisor, some generator is a unit multiple of h.</p><p class="mean">In local rings, generators of an ideal spanned by elements are unit multiples of a given generator.</p></div><div class="decl-meta small muted">lines 64–91 · proof 1264 B · sig 214 B · tags: local-ring, ideal, generator, unit</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u7732" data-anchor="u7732">minimal_prime_of_principal_is_prime</a><a href="#u7733" data-anchor="u7733">factor_via_prime_powers_from_radical</a><a href="#u7734" data-anchor="u7734">factor_nonzero_elem_via_prime_powers</a><a href="#u7735" data-anchor="u7735">generator_of_span_in_local_ring</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

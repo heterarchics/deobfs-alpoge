@@ -1,0 +1,232 @@
+{
+ "spine": "project-05__EffectiveFaltingsCosets",
+ "project": "project-05",
+ "statement": "EffectiveFaltingsCosets",
+ "status": "ok",
+ "glossary_refs": 75,
+ "result": {
+  "statement_plain": "The public theorem `EffectiveFaltingsCosets.Statement` (final theorem `fueter_polya_rational_case_statement`, w601852.w765667) is the conjunction of three assertions: (1) `vojta_constant_is_explicit` — the explicit Vojta bound `vojtaConst` (= `vojta_bound_equals_explicit_value` = `defined_nat_function_instance`, built from `jump` = `iterated_99_composition`, `constant_zero_identified_value`, `block_size_identified_value`) is computable at every iterate (`iterate_computability`), dominated by Ackermann functions `ack (12+j) (b+5)` (`iterate_bound_by_ackermann_w581994`), and supplies addition laws (`cone_existence_property_holds`) plus effective coset bounds `OffCosetsWith` at `jump^[5]` (`height_bound_statement_for_5th_iterate`), `CosetsUniform` at `jump^[4]` (`height_bound_property_for_4th_iterate`) and `CosetListWith` at `jump^[6]` (`sixth_iterate_satisfies_height_relation`), each with diagonal bound `B g d = shifted_bound_function_w300917`; (2) `ackermann_bounds_hold` — the same coset statements with crude Ackermann bounds `ack 17 (g+5)` / `ack 18 (g+5)` (`ackermann17_additive_height_bound`, `ackermann18_additive_height_bound`); (3) `effective_faltings_cosets_cut_out_in_weight` — the cut-out variant `OffCutCosetsWith` holds with Ackermann bounds and cut-out weight `g ↦ (g+2)^(2*(g+2)^2)` (`height_bound_with_ackermann`, upgraded by `height_bound_with_explicit_exponent`). The proof transports each component across the public/internal dictionary of bridge equivalences.",
+  "definitions": [
+   {
+    "lean": "EffectiveFaltingsCosets.Statement",
+    "proposed_name": "Statement",
+    "meaning": "Conjunction of the explicit-bound statement, the Ackermann-bound statement, and the cut-out statement."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.ExplicitWith",
+    "proposed_name": "ExplicitWith",
+    "meaning": "Computability + Ackermann domination of iterates of a bound function V, plus existence of addition laws and three effective coset bounds instantiated at iterates jump^[4], jump^[5], jump^[6] of V."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.AckermannBounds",
+    "proposed_name": "AckermannBounds",
+    "meaning": "OffCosetsWith and CosetListWith with explicit Ackermann bounds ack 17 / ack 18."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.CutOutInWeight",
+    "proposed_name": "CutOutInWeight",
+    "meaning": "OffCutCosetsWith (cut-out cosets) with Ackermann bounds and cut-out weight (g+2)^(2*(g+2)^2)."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.AbelianSetting.OffCosetsWith",
+    "proposed_name": "OffCosetsWith",
+    "meaning": "Effective bound: for a point P on an abelian variety cut out by homogeneous polynomials σ and addition laws `law`, either an infinite subgroup H with P*H staying in the closed set X exists, or logHeight z is bounded by a g * (coeff heights) + B g (finrank) * (1 + log |disc|); internal twin `height_bound_statement_w765373`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.AbelianSetting.OffCutCosetsWith",
+    "proposed_name": "OffCutCosetsWith",
+    "meaning": "Same as OffCosetsWith but the infinite subgroup must additionally be cut out (IsCutOut) at weight e g, both for H and its translate; internal twin `main_height_bound_property_w877580`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.Corollaries.LogCotangent.CosetsUniform",
+    "proposed_name": "CosetsUniform",
+    "meaning": "Uniform coset bound for log-forms data: either an infinite additive subgroup keeping P on σ, or a logHeight bound involving boundaryCount and coeffHeight; internal twin `height_bound_property_w256949`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.Corollaries.LogCotangent.CosetListWith",
+    "proposed_name": "CosetListWith",
+    "meaning": "List-of-cosets variant: produces a sized subgroup H, a representative Q, a number field F' of bounded rank, and a height bound for a coordinate vector y; internal twin `height_bound_main_property`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.AbelianSetting.AdditionLawsExist",
+    "proposed_name": "AdditionLawsExist",
+    "meaning": "Every closed subset X of an abelian variety (with charts) is cut out by homogeneous polynomials and admits addition laws (IsLawOn); internal twin `cone_existence_property_w881658`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.Arithmetic.VojtaEffective.vojtaConst",
+    "proposed_name": "vojtaConst",
+    "meaning": "The explicit bound function: vojtaBound constantZero blockSize, i.e. jump^[7] of baseBound constantZero blockSize; identified with `defined_nat_function_instance` by `vojta_const_equals_explicit_value`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.Arithmetic.VojtaInequality.EffectiveForm.jump",
+    "proposed_name": "jump",
+    "meaning": "jump G b = G^[G^[99] b] b, the fast-growing iterator used to build all bound functions; internal twin `iterated_99_composition`."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.Corollaries.LogCotangent.coeffHeight",
+    "proposed_name": "coeffHeight",
+    "meaning": "Sum of logHeight₁ of the coefficients of a multivariate polynomial over a number field."
+   },
+   {
+    "lean": "EffectiveFaltingsCosets.Arithmetic.VojtaInequality.EffectiveForm.w300917",
+    "proposed_name": "shifted_bound_function_w300917",
+    "meaning": "The diagonal bound function G(g+d), used wherever the coset statements are instantiated at B g d = a (g+d)."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w601852.w765667",
+    "claim": "EffectiveFaltingsCosets.Statement",
+    "role": "Final theorem `fueter_polya_rational_case_statement`: the triple ⟨vojta_constant_is_explicit, ackermann_bounds_hold, effective_faltings_cosets_cut_out_in_weight⟩."
+   },
+   {
+    "lean": "w601852.w955682",
+    "claim": "ExplicitWith Arithmetic.VojtaEffective.vojtaConst",
+    "role": "First component `vojta_constant_is_explicit`; obtained as `explicit_vojta_iff_conditions`.mpr applied to six internal facts."
+   },
+   {
+    "lean": "w601852.w284371",
+    "claim": "ExplicitWith vojtaConst ↔ (computability ∧ Ackermann domination ∧ cone_existence_property_w881658 ∧ height_bound_statement_for_5th_iterate ∧ height_bound_property_for_4th_iterate ∧ sixth_iterate_satisfies_height_relation)",
+    "role": "`explicit_vojta_iff_conditions`: unfolds ExplicitWith and rewrites each piece to its internal twin via `vojta_const_equals_explicit_value`, `jump_equals_explicit_value`, `addition_laws_existence_equivalence_w727006_215422`, `off_cosets_with_diagonal_iff`, `shifted_bound_cosets_uniform_equivalence`, `coset_list_with_shifted_bound_iff`."
+   },
+   {
+    "lean": "w601852.w314313",
+    "claim": "AckermannBounds",
+    "role": "Second component `ackermann_bounds_hold`; `ackermann_bounds_iff_conditions`.mpr ⟨ackermann17_additive_height_bound, ackermann18_additive_height_bound⟩."
+   },
+   {
+    "lean": "w601852.w357693",
+    "claim": "AckermannBounds ↔ (ackermann17_additive_height_bound ∧ ackermann18_additive_height_bound)",
+    "role": "`ackermann_bounds_iff_conditions`: unfolds AckermannBounds and rewrites via `off_cosets_height_bound_equivalence` (OffCosetsWith ↔ height_bound_statement_w765373) and `coset_list_with_iff_height_bound` (CosetListWith ↔ height_bound_main_property)."
+   },
+   {
+    "lean": "w601852.w754360",
+    "claim": "CutOutInWeight",
+    "role": "Third component `effective_faltings_cosets_cut_out_in_weight`; `cut_out_in_weight_iff`.mpr height_bound_with_ackermann."
+   },
+   {
+    "lean": "w601852.w784237",
+    "claim": "CutOutInWeight ↔ (type_of% height_bound_with_ackermann)",
+    "role": "`cut_out_in_weight_iff`: unfolds CutOutInWeight and rewrites via `off_cut_cosets_iff` (OffCutCosetsWith ↔ main_height_bound_property_w877580)."
+   },
+   {
+    "lean": "w601852.w118672",
+    "claim": "Statement ↔ conjunction of the six internal propositions",
+    "role": "`main_statement_iff_all_conditions`: full logical decomposition of Statement via and_congr of explicit_vojta_iff_conditions, ackermann_bounds_iff_conditions, cut_out_in_weight_iff."
+   },
+   {
+    "lean": "w601852.w517735",
+    "claim": "OffCosetsWith a B ↔ height_bound_statement_w765373 a B",
+    "role": "`off_cosets_height_bound_equivalence`: bridge between the public abelian-variety formulation and the internal one, using the structure translations abelian_variety_to_external_w155577/external_to_abelian_variety_w664189 and internal_chart_to_external/external_chart_to_internal."
+   },
+   {
+    "lean": "w601852.cut",
+    "claim": "OffCutCosetsWith a B e ↔ main_height_bound_property_w877580 a B e",
+    "role": "`off_cut_cosets_iff`: same bridge for the cut-out variant."
+   },
+   {
+    "lean": "w601852.list",
+    "claim": "CosetListWith a B ↔ height_bound_main_property a B",
+    "role": "`coset_list_with_iff_height_bound`: bridge for the coset-list statement, using LogForms/GroupLaw translations log_forms_to_external/external_log_forms_to_internal and group_law_to_external/external_group_law_to_internal."
+   },
+   {
+    "lean": "w601852.uniform",
+    "claim": "CosetsUniform a B ↔ height_bound_property_w256949 a B",
+    "role": "`log_cotangent_cosets_uniform_equivalence`: bridge for the uniform coset statement."
+   },
+   {
+    "lean": "w601852.w363207",
+    "claim": "OffCosetsWith a (fun g d => a (g+d)) ↔ height_bound_statement_w765373 a (shifted_bound_function_w300917 a)",
+    "role": "`off_cosets_with_diagonal_iff`: specializes the bridge to the diagonal bound B g d = a (g+d) used in ExplicitWith."
+   },
+   {
+    "lean": "w601852.w895303",
+    "claim": "CosetsUniform a (fun g d => a (g+d)) ↔ height_bound_property_w256949 a (shifted_bound_function_w300917 a)",
+    "role": "`shifted_bound_cosets_uniform_equivalence`: diagonal specialization for CosetsUniform."
+   },
+   {
+    "lean": "w601852.listSum",
+    "claim": "CosetListWith a (fun g d => a (g+d)) ↔ height_bound_main_property a (shifted_bound_function_w300917 a)",
+    "role": "`coset_list_with_shifted_bound_iff`: diagonal specialization for CosetListWith."
+   },
+   {
+    "lean": "w601852.w656226",
+    "claim": "vojtaConst = defined_nat_function_instance",
+    "role": "`vojta_const_equals_explicit_value`: identifies the public explicit bound with its internal twin (via `vojta_bound_equals_explicit_value`, `constant_zero_identified_value`, `block_size_identified_value`)."
+   },
+   {
+    "lean": "w601852.w786824",
+    "claim": "jump = iterated_99_composition",
+    "role": "`jump_equals_explicit_value`: identifies the jump function with its internal twin (rfl)."
+   },
+   {
+    "lean": "w601852.w727006",
+    "claim": "AdditionLawsExist ↔ cone_existence_property_w881658",
+    "role": "`addition_laws_existence_equivalence_w727006_215422`: bridge for the addition-laws existence statement."
+   },
+   {
+    "lean": "w630365.w284056",
+    "claim": "cone_existence_property_w881658",
+    "role": "`cone_existence_property_holds`: proved internal fact supplying AdditionLawsExist; built from `namespace_w155724_holds`, `blowup_cover_main`, `closed_set_finite_polynomial_characterization_restated`, `group_law_structure_exists_w525279`."
+   },
+   {
+    "lean": "w630365.w000626",
+    "claim": "height_bound_statement_w765373 (jump^[5] defined_nat_function_instance) (shifted_bound_function_w300917 (jump^[5] defined_nat_function_instance))",
+    "role": "`height_bound_statement_for_5th_iterate`: proved internal OffCosetsWith at the jump^[5] iterate; supplies the OffCosetsWith component of ExplicitWith."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w159533",
+    "claim": "height_bound_property_w256949 (jump^[4] defined_nat_function_instance) (shifted_bound_function_w300917 (jump^[4] defined_nat_function_instance))",
+    "role": "`height_bound_property_for_4th_iterate`: proved internal CosetsUniform at jump^[4]; via `height_function_bound_w389673` from `height_bound_or_subgroup_for_iterated_function`."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w113449",
+    "claim": "height_bound_main_property (jump^[6] defined_nat_function_instance) (shifted_bound_function_w300917 (jump^[6] defined_nat_function_instance))",
+    "role": "`sixth_iterate_satisfies_height_relation`: proved internal CosetListWith at jump^[6]; a long application of `two_step_hop_full_bound`."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w329724",
+    "claim": "∀ i, Computable (jump^[i] defined_nat_function_instance) ∧ Computable₂ (shifted_bound_function_w300917 (jump^[i] defined_nat_function_instance))",
+    "role": "`iterate_computability`: computability of all iterates; supplies the first component of ExplicitWith (via .1)."
+   },
+   {
+    "lean": "w439130.w884085.w581994",
+    "claim": "∀ j b, jump^[j] defined_nat_function_instance b ≤ ack (12+j) (b+5)",
+    "role": "`iterate_bound_by_ackermann_w581994`: Ackermann domination of the iterates; second component of ExplicitWith."
+   },
+   {
+    "lean": "w630365.w120610",
+    "claim": "height_bound_statement_w765373 (fun g => ack 17 (g+5)) (fun g d => ack 17 (g+d+5))",
+    "role": "`ackermann17_additive_height_bound`: internal OffCosetsWith with Ackermann bounds; first half of AckermannBounds."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w219242",
+    "claim": "height_bound_main_property (fun g => ack 18 (g+5)) (fun g d => ack 18 (g+d+5))",
+    "role": "`ackermann18_additive_height_bound`: internal CosetListWith with Ackermann bounds; second half of AckermannBounds."
+   },
+   {
+    "lean": "w630365.w267846",
+    "claim": "main_height_bound_property_w877580 (fun g => ack 17 (g+5)) (fun g d => ack 17 (g+d+5)) (fun g => (g+2)^(2*(g+2)^2))",
+    "role": "`height_bound_with_ackermann`: internal cut-out statement; supplies CutOutInWeight via `height_bound_with_explicit_exponent` applied to `blowup_cover_main` and `ackermann17_additive_height_bound`."
+   }
+  ],
+  "proof_outline": "The public goal `EffectiveFaltingsCosets.Statement` is by definition the conjunction `ExplicitWith vojtaConst ∧ AckermannBounds ∧ CutOutInWeight`. The final theorem `fueter_polya_rational_case_statement` (w601852.w765667) is simply the triple `⟨vojta_constant_is_explicit, ackermann_bounds_hold, effective_faltings_cosets_cut_out_in_weight⟩`, so the proof reduces to establishing each of the three components, and each is obtained by transporting a proved internal (obfuscated) statement across the public/internal dictionary.\n\n1. **Dictionary layer.** The file first records that all public definitions are definitionally equal to their internal twins: `abelian_setting_identification_bundle` (w601852.w685450) bundles the `rfl` equalities for `Algebraic`, `Ground`, `specMap`, `value`, `jump`, `Bounded`, `Exceptional`, `AlgOfSize`, `Tangent`, `specialise`, `Homogeneous`, `Interior`, `logValue`, `Sized`, `coeffHeight`. The bound-constant tower is matched by `comparison_constant_eq_opaque`, `comparison_constant_diagonal_eq_opaque`, `auxiliary_constant_eq_opaque`, `constant_m_eq_opaque`, `constant_c_eq_opaque`, `constant_h_identified_value`, `derivative_constant_identified_value`, `constant_zero_identified_value`, `constant_tuple_size_eq_opaque`, `norm_form_constant_identified_value`, `primitive_element_constant_identified_value`, `c_rel_constant_identified_value`, `block_size_identified_value`, `base_bound_equals_explicit_value`, `vojta_bound_equals_explicit_value`, and finally `vojta_const_equals_explicit_value` (`vojtaConst = defined_nat_function_instance`). The structure-translation abbreviations `abelian_variety_to_external_w155577`/`external_to_abelian_variety_w664189` (abelian varieties), `internal_chart_to_external`/`external_chart_to_internal` (charts), `log_forms_to_external`/`external_log_forms_to_internal` (log forms) and `group_law_to_external`/`external_group_law_to_internal` (group laws) let the public predicates be re-expressed internally.\n\n2. **Predicate bridges.** `off_cosets_height_bound_equivalence` proves `OffCosetsWith a B ↔ height_bound_statement_w765373 a B`, `off_cut_cosets_iff` proves `OffCutCosetsWith a B e ↔ main_height_bound_property_w877580 a B e`, `coset_list_with_iff_height_bound` proves `CosetListWith a B ↔ height_bound_main_property a B`, `log_cotangent_cosets_uniform_equivalence` proves `CosetsUniform a B ↔ height_bound_property_w256949 a B`, and `addition_laws_existence_equivalence_w727006_215422` proves `AdditionLawsExist ↔ cone_existence_property_w881658`. Each is a direct `constructor` whose two directions just re-apply the hypothesis after transporting the abelian variety / chart / log-form / group-law data through the abbreviations above. The diagonal specializations `off_cosets_with_diagonal_iff`, `shifted_bound_cosets_uniform_equivalence`, `coset_list_with_shifted_bound_iff` (all instantiating `B := fun g d => a (g+d)`, i.e. `shifted_bound_function_w300917 a`) are immediate corollaries.\n\n3. **Component 1: `ExplicitWith vojtaConst` (`vojta_constant_is_explicit`).** `explicit_vojta_iff_conditions` rewrites `ExplicitWith vojtaConst` into the conjunction of six internal propositions: computability of the iterates (from `iterate_computability`, whose first projection gives `Computable (jump^[j] defined_nat_function_instance)`), the Ackermann domination `iterate_bound_by_ackermann_w581994`, the internal addition-laws theorem `cone_existence_property_holds : cone_existence_property_w881658`, the internal `OffCosetsWith` at `jump^[5]` (`height_bound_statement_for_5th_iterate`), the internal `CosetsUniform` at `jump^[4]` (`height_bound_property_for_4th_iterate`, proved from `height_function_bound_w389673`/`height_bound_or_subgroup_for_iterated_function`), and the internal `CosetListWith` at `jump^[6]` (`sixth_iterate_satisfies_height_relation`, a long application of `two_step_hop_full_bound`). The component is `explicit_vojta_iff_conditions.mpr` of the tuple of these six facts.\n\n4. **Component 2: `AckermannBounds` (`ackermann_bounds_hold`).** `ackermann_bounds_iff_conditions` unfolds `AckermannBounds` and rewrites the two halves via `off_cosets_height_bound_equivalence` and `coset_list_with_iff_height_bound`, yielding the equivalence with `ackermann17_additive_height_bound ∧ ackermann18_additive_height_bound`. Both internal theorems are proved by the same master construction (`namespace_w298259_holds`/`two_step_hop_full_bound`) fed with the growth lemmas `iterate_well_founded_relation` (Ackermann domination of iterates) and the size lemmas `iterate_pair_distinct`, `collective_hypotheses_w564485`, etc. The component is `ackermann_bounds_iff_conditions.mpr ⟨ackermann17_additive_height_bound, ackermann18_additive_height_bound⟩`.\n\n5. **Component 3: `CutOutInWeight` (`effective_faltings_cosets_cut_out_in_weight`).** `cut_out_in_weight_iff` unfolds `CutOutInWeight` and rewrites via `off_cut_cosets_iff`, reducing to `height_bound_with_ackermann : main_height_bound_property_w877580 (ack 17 bounds) (cut weight)`. That internal theorem is `height_bound_with_explicit_exponent blowup_cover_main ackermann17_additive_height_bound`: it upgrades the Ackermann-bounded `OffCosetsWith` (`ackermann17_additive_height_bound`) to the cut-out version using the chart presentation `blowup_cover_main : existence_of_triangulating_polynomials` and the group-theoretic cut-out machinery `separating_polynomial_subgroup_extension`. The component is `cut_out_in_weight_iff.mpr height_bound_with_ackermann`.\n\n6. **Assembly.** `fueter_polya_rational_case_statement := ⟨vojta_constant_is_explicit, ackermann_bounds_hold, effective_faltings_cosets_cut_out_in_weight⟩` proves `Statement`. As a sanity check, `main_statement_iff_all_conditions` records the full logical decomposition `Statement ↔ (six internal props) ∧ (two Ackermann props) ∧ (one cut-out prop)` via `and_congr explicit_vojta_iff_conditions (and_congr ackermann_bounds_iff_conditions cut_out_in_weight_iff)`, confirming that every leaf of the proof tree is one of the internal theorems listed above.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The internal master theorems (`namespace_w298259_holds`, `two_step_hop_full_bound`, `height_bound_with_explicit_exponent`, `namespace_w155724_holds`, `closed_set_finite_polynomial_characterization_restated`, `blowup_cover_main`, `height_function_bound_w389673`, `height_bound_or_subgroup_for_iterated_function`, `separating_polynomial_subgroup_extension`, etc.) are only sketched here; their internal proofs are the real mathematical content and were not re-derived.",
+   "Some internal Props (`cone_existence_property_w881658`, `height_bound_statement_w765373`, `main_height_bound_property_w877580`, `height_bound_main_property`, `height_bound_property_w256949`) are shown only as signatures/definitions; their exact statements were inferred from the bridge theorems and the public definitions, which match definitionally.",
+   "The glossary's plain-language statements for `fueter_polya_rational_case_statement` (w601852.w765667) and `fueter_polya_rational_case_conjunction` (w484705.w118672) mention the Fueter–Pólya conjecture, which conflicts with the EffectiveFaltingsCosets reading of `Statement`; the proposed readable names appear to be mislabeled artifacts, and the conjunction theorem also appears under a different namespace (w484705 vs w601852). The logical content used here follows the bridge equivalences, not the glossary prose.",
+   "The `type_of%` wrappers in `main_statement_iff_all_conditions`/`explicit_vojta_iff_conditions`/`ackermann_bounds_iff_conditions`/`cut_out_in_weight_iff` are elaboration artifacts; the underlying propositions are the internal twins named above.",
+   "The glossary describes `height_bound_with_ackermann` as the 'main height bound property with Ackermann parameters' while the outline uses it as the cut-out statement `main_height_bound_property_w877580`; the identification rests on the bridge `off_cut_cosets_iff` and should be checked against the actual signature."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 11783,
+  "total_tokens": 19839,
+  "completion_tokens": 8056,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2005
+  }
+ }
+}

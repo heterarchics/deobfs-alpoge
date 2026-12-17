@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/coeffwise_apply.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/coeffwise_apply.lean (project-07; old path P/M50950.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M50950.lean" data-proposed="Modules/coeffwise_apply.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/coeffwise_apply.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/coeffwise_apply.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M50950.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/coeffwise_apply.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M50950.lean</code> · old module <code>P.M50950</code> · proposed module <code>Modules.coeffwise_apply</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">85 lines</span>
+    <span class="pill">3,354 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-03/P/M50950.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/iterated_deriv_divided_factorial.html">Modules/iterated_deriv_divided_factorial.lean</a> <span class="small muted">old: P/M48012.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/main_theorem_M84528.html">Modules/main_theorem_M84528.lean</a> <span class="small muted">old: P/M84528.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u191691"><span class="mini-kind">def</span> coeffwise_apply</a></li><li><a href="#u191695"><span class="mini-kind">def</span> lift_derivation_to_mvpolynomial_coeffwise_derivation_lift</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u191692"><span class="mini-kind">theorem</span> coeffwise_coeff</a></li><li><a href="#u191693"><span class="mini-kind">theorem</span> coeffwise_commutes_with_map</a></li><li><a href="#u191694"><span class="mini-kind">theorem</span> indexed_coeffwise_commutes_with_map</a></li><li><a href="#u191696"><span class="mini-kind">theorem</span> main_theorem_M50950</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u191691" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u191691">coeffwise_apply</a><code class="decl-old">w387988.w897473.w897914.w084059</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M50950.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">def coeffwise_apply (D : E → E) (p : MvPolynomial M E) : MvPolynomial M E</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w084059 (D : E → E) (p : MvPolynomial M E) : MvPolynomial M E</pre></details><div class="docstring"><p class="stmt">Defines a map on multivariate polynomials that applies D coefficient-wise to each monomial coefficient.</p><p class="mean">Applies a function D to each coefficient of a multivariate polynomial.</p></div><div class="decl-meta small muted">lines 14–16 · proof 70 B · sig 68 B · tags: multivariate-polynomial, coefficient-wise, derivation</div></section><section class="decl" id="u191692" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u191692">coeffwise_coeff</a><code class="decl-old">w387988.w897473.w897914.w740527</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M50950.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coeffwise_coeff (D : E → E) (hD : D 0 = 0) (p : MvPolynomial M E) (β : M →₀ ℕ) :
+    (coeffwise_apply D p).coeff β = D (p.coeff β)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w740527 (D : E → E) (hD : D 0 = 0) (p : MvPolynomial M E) (β : M →₀ ℕ) :
+    (w084059 D p).coeff β = D (p.coeff β)</pre></details><div class="docstring"><p class="stmt">The β-th coefficient of coeffwise_apply D p equals D(p.coeff β), provided D(0) = 0.</p><p class="mean">Coefficient extraction commutes with the coefficient-wise application of D.</p></div><div class="decl-meta small muted">lines 18–28 · proof 213 B · sig 134 B · tags: multivariate-polynomial, coefficient, lemma</div></section><section class="decl" id="u191693" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u191693">coeffwise_commutes_with_map</a><code class="decl-old">w387988.w897473.w897914.w310506</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M50950.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coeffwise_commutes_with_map {E&#x27; : Type} [CommRing E&#x27;] (D : E → E) (D&#x27; : E&#x27; → E&#x27;) (φ : E →+* E&#x27;) (hD : D 0 = 0)
+    (hD&#x27; : D&#x27; 0 = 0) (h : ∀ g, D&#x27; (φ g) = φ (D g)) (p : MvPolynomial M E) :
+    MvPolynomial.map φ (coeffwise_apply D p) = coeffwise_apply D&#x27; (MvPolynomial.map φ p)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w310506 {E&#x27; : Type} [CommRing E&#x27;] (D : E → E) (D&#x27; : E&#x27; → E&#x27;) (φ : E →+* E&#x27;) (hD : D 0 = 0)
+    (hD&#x27; : D&#x27; 0 = 0) (h : ∀ g, D&#x27; (φ g) = φ (D g)) (p : MvPolynomial M E) :
+    MvPolynomial.map φ (w084059 D p) = w084059 D&#x27; (MvPolynomial.map φ p)</pre></details><div class="docstring"><p class="stmt">If D&#x27; ∘ φ = φ ∘ D on coefficients, then mapping φ after coeffwise_apply D equals coeffwise_apply D&#x27; after mapping φ.</p><p class="mean">The coefficient-wise operation commutes with polynomial ring homomorphisms.</p></div><div class="decl-meta small muted">lines 30–35 · proof 102 B · sig 261 B · tags: multivariate-polynomial, ring-homomorphism, commutation</div></section><section class="decl" id="u191694" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u191694">indexed_coeffwise_commutes_with_map</a><code class="decl-old">w387988.w897473.w897914.w720558</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M50950.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem indexed_coeffwise_commutes_with_map [Fintype M] {E&#x27; : Type} [CommRing E&#x27;] (D : M → E → E) (D&#x27; : M → E&#x27; → E&#x27;)
+    (φ : E →+* E&#x27;) (hD : ∀ i, D i 0 = 0) (hD&#x27; : ∀ i, D&#x27; i 0 = 0) (h : ∀ i g, D&#x27; i (φ g) = φ (D i g))
+    (p : MvPolynomial M E) :
+    MvPolynomial.map φ (derivation_lift_to_mv_polynomial D p) = derivation_lift_to_mv_polynomial D&#x27; (MvPolynomial.map φ p)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w720558 [Fintype M] {E&#x27; : Type} [CommRing E&#x27;] (D : M → E → E) (D&#x27; : M → E&#x27; → E&#x27;)
+    (φ : E →+* E&#x27;) (hD : ∀ i, D i 0 = 0) (hD&#x27; : ∀ i, D&#x27; i 0 = 0) (h : ∀ i g, D&#x27; i (φ g) = φ (D i g))
+    (p : MvPolynomial M E) :
+    MvPolynomial.map φ (w669333 D p) = w669333 D&#x27; (MvPolynomial.map φ p)</pre></details><div class="docstring"><p class="stmt">An indexed family of coefficient-wise maps also commutes with polynomial map under compatible ring homomorphisms.</p><p class="mean">Indexed coefficient-wise derivation commutes with polynomial ring homomorphism.</p></div><div class="decl-meta small muted">lines 37–44 · proof 239 B · sig 313 B · tags: multivariate-polynomial, ring-homomorphism, commutation</div></section><section class="decl" id="u191695" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u191695">lift_derivation_to_mvpolynomial_coeffwise_derivation_lift</a><code class="decl-old">w387988.w897473.w897914.w581951</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M50950.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">def lift_derivation_to_mvpolynomial_coeffwise_derivation_lift (D : Derivation ℚ E E) :
+    Derivation ℚ (MvPolynomial M E) (MvPolynomial M E)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w581951 (D : Derivation ℚ E E) :
+    Derivation ℚ (MvPolynomial M E) (MvPolynomial M E)</pre></details><div class="docstring"><p class="stmt">A derivation D on E lifts to a derivation on mv_polynomial.fin_succ_equiv_degree M E via the coefficient-wise construction.</p><p class="mean">Extends a derivation on the base_lift_frame_transfer ring to multivariate polynomials coefficient-wise.</p></div><div class="decl-meta small muted">lines 48–69 · proof 763 B · sig 96 B · tags: derivation, multivariate-polynomial, lift</div></section><section class="decl" id="u191696" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u191696">main_theorem_M50950</a><code class="decl-old">w387988.w897473.w061000</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M50950.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_M50950 : derivation_extension_compatibility_heights_valuations_kahler</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w061000 : w897914</pre></details><div class="docstring"><p class="stmt">The module_canonical_heights derivation_extension_compatibility_heights_valuations_kahler holds_free_lattice_evaluation (i.e., the main result of file M50950 is established).</p><p class="mean">Top-level assertion that the main theorem of this file is proven.</p></div><div class="decl-meta small muted">lines 74–90 · proof 833 B · sig 26 B · tags: main-theorem, top-level</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u191691" data-anchor="u191691">coeffwise_apply</a><a href="#u191695" data-anchor="u191695">lift_derivation_to_mvpolynomial_coeffwise_derivation_lift</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u191692" data-anchor="u191692">coeffwise_coeff</a><a href="#u191693" data-anchor="u191693">coeffwise_commutes_with_map</a><a href="#u191694" data-anchor="u191694">indexed_coeffwise_commutes_with_map</a><a href="#u191696" data-anchor="u191696">main_theorem_M50950</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

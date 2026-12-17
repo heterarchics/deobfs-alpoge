@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/convex_hull_energy_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/convex_hull_energy_bound.lean (project-04; old path P/M59660.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M59660.lean" data-proposed="Modules/convex_hull_energy_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/convex_hull_energy_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/convex_hull_energy_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M59660.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/convex_hull_energy_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M59660.lean</code> · old module <code>P.M59660</code> · proposed module <code>Modules.convex_hull_energy_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">114 lines</span>
+    <span class="pill">7,838 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M59660.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/tensor_power_nonzero_in_good_family.html">Modules/tensor_power_nonzero_in_good_family.lean</a> <span class="small muted">old: P/M36396.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/flat_function_nonvanishing.html">Modules/flat_function_nonvanishing.lean</a> <span class="small muted">old: P/M01965.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u75989"><span class="mini-kind">theorem</span> convex_hull_energy_bound</a></li><li><a href="#u75990"><span class="mini-kind">theorem</span> energy_convex_hull_inequality</a></li><li><a href="#u75991"><span class="mini-kind">theorem</span> main_energy_estimate_tensor_power_convex_hull_bound</a></li><li><a href="#u75992"><span class="mini-kind">theorem</span> energy_surjective_lower_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u75989" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u75989">convex_hull_energy_bound</a><code class="decl-old">w357961.v174784.v317288.w263568</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M59660.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem convex_hull_energy_bound (hR : ∀ b, D.v048733 b ⊆ w349048 y) (N n : ℕ) :
+    bounded_entropy_condition F.tov412880 ((T.w857491 N).w595371 (T.w857491 n)) y D.node D.pos
+      ((N + n) * w389865 F T y fun b =&gt; convexHull ℝ (D.v048733 b)) fun b =&gt; w772680 (D.v048733 b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w263568 (hR : ∀ b, D.v048733 b ⊆ w349048 y) (N n : ℕ) :
+    w952187 F.tov412880 ((T.w857491 N).w595371 (T.w857491 n)) y D.node D.pos
+      ((N + n) * w389865 F T y fun b =&gt; convexHull ℝ (D.v048733 b)) fun b =&gt; w772680 (D.v048733 b)</pre></details><div class="docstring"><p class="stmt">Under containment hypotheses, an energy inequality_vojta_tower_bounds holds_free_lattice_evaluation for convex hulls of vertex sets.</p><p class="mean">Establishes an energy bound via convex hull construction.</p></div><div class="decl-meta small muted">lines 16–28 · proof 702 B · sig 248 B · tags: convex_hull, energy, geometry</div></section><section class="decl" id="u75990" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u75990">energy_convex_hull_inequality</a><code class="decl-old">w357961.v174784.v317288.w781158</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M59660.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem energy_convex_hull_inequality (hγ : 0 &lt; γ₀) {K : B → Set v297605} (hK : admissible_family_condition (w349048 y) K) (w730030 : ∀ b, D.v048733 b ⊆ K b)
+    {δ θ κ : ℝ} (hδ : 0 ≤ δ) (hκ : 0 ≤ κ) (w315482 : κ * ∑ b, w772680 (K b) ≤ θ)
+    (hθ : ∀ K&#x27; : B → Set v297605, admissible_family_condition (w349048 y) K&#x27; → (∀ b, K&#x27; b ⊆ K b) → δ ≤ ∑ b, (w772680 (K b) - w772680 (K&#x27; b)) →
+      w389865 F T y K + θ ≤ w389865 F T y K&#x27;) (t : D.J → ℝ) (ht : ∀ j, t j ∈ Set.Icc (0 : ℝ) 1) :
+    w389865 F T y K - κ * δ + κ * ∑ b, (w772680 (D.v048733 b) - w772680 (D.w268908 t b)) ≤
+      w389865 F T y fun b =&gt; convexHull ℝ (D.w268908 t b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w781158 (hγ : 0 &lt; γ₀) {K : B → Set v297605} (hK : w485098 (w349048 y) K) (w730030 : ∀ b, D.v048733 b ⊆ K b)
+    {δ θ κ : ℝ} (hδ : 0 ≤ δ) (hκ : 0 ≤ κ) (w315482 : κ * ∑ b, w772680 (K b) ≤ θ)
+    (hθ : ∀ K&#x27; : B → Set v297605, w485098 (w349048 y) K&#x27; → (∀ b, K&#x27; b ⊆ K b) → δ ≤ ∑ b, (w772680 (K b) - w772680 (K&#x27; b)) →
+      w389865 F T y K + θ ≤ w389865 F T y K&#x27;) (t : D.J → ℝ) (ht : ∀ j, t j ∈ Set.Icc (0 : ℝ) 1) :
+    w389865 F T y K - κ * δ + κ * ∑ b, (w772680 (D.v048733 b) - w772680 (D.w268908 t b)) ≤
+      w389865 F T y fun b =&gt; convexHull ℝ (D.w268908 t b)</pre></details><div class="docstring"><p class="stmt">A lower bound on energy of convex hulls in terms of κ, δ, and measures of sets.</p><p class="mean">Proves an energy inequality_vojta_tower_bounds involving convex hulls and parameters.</p></div><div class="decl-meta small muted">lines 30–47 · proof 938 B · sig 638 B · tags: energy, convex_hull, inequality, measure</div></section><section class="decl" id="u75991" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u75991">main_energy_estimate_tensor_power_convex_hull_bound</a><code class="decl-old">w357961.v174784.v317288.w753250</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M59660.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_energy_estimate_tensor_power_convex_hull_bound [Nonempty V] (hγ : 0 &lt; γ₀) (hR : ∀ b, D.v048733 b ⊆ w349048 y) {s κ e₀ : ℝ} {q : ℕ}
+    (hq : 0 &lt; q) (hκ : 0 ≤ κ) (w450747 : Flat.w844658 y * Real.log (Fintype.card Z) ≤ κ * q * γ₀)
+    (hs : s + (∑ b, w772680 (D.v048733 b)) * Real.log (Fintype.card W) ≤
+      F.val (mk_valuation_data_entropy_decomposition_determinant (T.weighted_sum_marginalize D.node) (Sum.elim y D.pos)))
+    (he : ∀ t : D.J → ℝ, (∀ j, t j ∈ Set.Icc (0 : ℝ) 1) →
+      e₀ + κ * ∑ b, (w772680 (D.v048733 b) - w772680 (D.w268908 t b)) ≤ w389865 F T y fun b =&gt; convexHull ℝ (D.w268908 t b))
+    {ε&#x27; : ℝ} (hε&#x27; : 0 &lt; ε&#x27;) :
+    s + q * (e₀ - ε&#x27;) ≤ (q + 1) * (w389865 F T y fun b =&gt; convexHull ℝ (D.v048733 b)) +
+      (1 + Fintype.card B) * ε * Real.log (Fintype.card Z)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w753250 [Nonempty V] (hγ : 0 &lt; γ₀) (hR : ∀ b, D.v048733 b ⊆ w349048 y) {s κ e₀ : ℝ} {q : ℕ}
+    (hq : 0 &lt; q) (hκ : 0 ≤ κ) (w450747 : Flat.w844658 y * Real.log (Fintype.card Z) ≤ κ * q * γ₀)
+    (hs : s + (∑ b, w772680 (D.v048733 b)) * Real.log (Fintype.card W) ≤
+      F.val (w156992 (T.v276697 D.node) (Sum.elim y D.pos)))
+    (he : ∀ t : D.J → ℝ, (∀ j, t j ∈ Set.Icc (0 : ℝ) 1) →
+      e₀ + κ * ∑ b, (w772680 (D.v048733 b) - w772680 (D.w268908 t b)) ≤ w389865 F T y fun b =&gt; convexHull ℝ (D.w268908 t b))
+    {ε&#x27; : ℝ} (hε&#x27; : 0 &lt; ε&#x27;) :
+    s + q * (e₀ - ε&#x27;) ≤ (q + 1) * (w389865 F T y fun b =&gt; convexHull ℝ (D.v048733 b)) +
+      (1 + Fintype.card B) * ε * Real.log (Fintype.card Z)</pre></details><div class="docstring"><p class="stmt">A key estimate bounding s + q(e₀ - ε&#x27;) by energy terms and log-cardinality corrections.</p><p class="mean">Central quantitative energy estimate in the main argument.</p></div><div class="decl-meta small muted">lines 49–81 · proof 1619 B · sig 757 B · tags: energy, estimate, bound, geometry</div></section><section class="decl" id="u75992" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u75992">energy_surjective_lower_bound</a><code class="decl-old">w357961.v174784.v317288.w269056</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M59660.lean&amp;line=84">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem energy_surjective_lower_bound [Nonempty V] {s : ℝ}
+    (h : ∀ (A : Type) [Fintype A] [DecidableEq A] (node : A → B) (pos : A → v297605), Function.Surjective node →
+      s + (∑ b, w772680 (v746049 node pos b)) * Real.log (Fintype.card W) ≤
+        F.val (mk_valuation_data_entropy_decomposition_determinant (T.weighted_sum_marginalize node) (Sum.elim y pos))) : s ≤ w389865 F T y fun _ =&gt; w349048 y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w269056 [Nonempty V] {s : ℝ}
+    (h : ∀ (A : Type) [Fintype A] [DecidableEq A] (node : A → B) (pos : A → v297605), Function.Surjective node →
+      s + (∑ b, w772680 (v746049 node pos b)) * Real.log (Fintype.card W) ≤
+        F.val (w156992 (T.v276697 node) (Sum.elim y pos))) : s ≤ w389865 F T y fun _ =&gt; w349048 y</pre></details><div class="docstring"><p class="stmt">If s is a lower bound for all surjective node/pos configurations, then s ≤ energy of the trivial partition.</p><p class="mean">Reduces a universal bound to the trivial partition energy.</p></div><div class="decl-meta small muted">lines 84–117 · proof 2092 B · sig 340 B · tags: energy, surjective, lower_bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u75989" data-anchor="u75989">convex_hull_energy_bound</a><a href="#u75990" data-anchor="u75990">energy_convex_hull_inequality</a><a href="#u75991" data-anchor="u75991">main_energy_estimate_tensor_power_convex_hull_bound</a><a href="#u75992" data-anchor="u75992">energy_surjective_lower_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

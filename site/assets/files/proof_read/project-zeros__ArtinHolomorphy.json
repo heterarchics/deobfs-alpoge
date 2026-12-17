@@ -1,0 +1,202 @@
+{
+ "spine": "project-zeros__ArtinHolomorphy",
+ "project": "project-zeros",
+ "statement": "ArtinHolomorphy",
+ "status": "ok",
+ "prompt_est_tokens": 55089,
+ "result": {
+  "statement_plain": "Artin's holomorphy/convergence conjecture for Artin L-functions, formalized as `ArtinHolomorphy.Statement := ArtinLSeries.ArtinConjecture`. Let K, L be number fields with L/K a finite Galois extension, V a finite-dimensional complex vector space, and ρ : Gal(L/K) → GL(V) a representation that is nontrivial (V ≠ 0, some ρ g ≠ 1) and irreducible (every ρ-invariant subspace is ⊥ or ⊤). Then: (1) for every height-one prime v of 𝓞 K there exists P : ℂ → ℂ which is an Euler factor of ρ at v, i.e. there are a prime ideal Q ⊂ 𝓞 L lying over v (Q.comap (algebraMap (𝓞 K) (𝓞 L)) = v.asIdeal), a Galois element σ satisfying the Frobenius congruence σ • x − x ^ Nat.card (𝓞 K ⧸ v.asIdeal) ∈ Q for all x ∈ 𝓞 L, and an endomorphism A of the inertia-invariant subspace V^{I_Q} acting as ρ σ on it, with P z = det(1 − z • A); and (2) for every choice v ↦ P v of such Euler factors, there is a differentiable f : ℂ → ℂ such that for every s with Re s > 1 the Euler product ∏_v (P v ((N v : ℂ) ^ (−s)))⁻¹ converges (HasProd) to f s.",
+  "proof_sketch": "**Step 0 — unfolding the goal (definitional, not mathematical).** `ArtinHolomorphy.Statement` is a depth-1 def for `ArtinLSeries.ArtinConjecture`, whose body is the conjunction above with the public predicates `IsEulerFactor`, `IsFrobeniusAt`, `inertiaInvariants`. The internal twin `w920300.w305450` is the *same* conjunction with `w969198` in place of `IsEulerFactor`; `w969198`'s displayed body is literally `IsEulerFactor` with `w476782` (= `IsFrobeniusAt`) and `w672454` (= `inertiaInvariants`). Hence any term of type `w305450` discharges `ArtinHolomorphy.Statement` by δ/ι-reduction of defs. This is why the one-line glue theorem `w897157 : ArtinHolomorphy.Statement := w920300.v556251.w562178` typechecks even though `w562178 : w305450`.\n\n**Step 1 — the glue (boilerplate).** `w920300.v556251.w562178 : w305450 := w920300.v527048.w562178 w883580.Field.v690086.w257672 w314569`. So the whole proof is an application of a two-hypothesis theorem to (a) an *algebraic data bundle* `h : w883580.Field.v690086.w568843` (`field_arithmetic_degree_condition`) and (b) an *analytic sieve estimate* `hq : w920300.w850815` (`main_sieve_bound_statement`).\n\n**Step 2 — algebraic input `w257672 : w568843`.** It is an anonymous structure constructor `⟨w579531, w505422.degree, w505422.w727006, w505422.w012600, w883580.Field.w217933 w505422.degree⟩` filling the five fields of `w568843`: `arith : ∃ A : v746865, w230002 A ∧ Field.w347031 A` (sup-preservation + Frobenius compatibility of an arithmetic/matroid object), `degree : ∀ A, Nonempty (v622112 A)` (a degree function with additivity, entropy bound, cut bound), `w727006 : ∀ A d, d.w339979 2000` (degree bound 2000), `w012600 : w356041`, and `baseChange : w370318` (Galois lattice correspondence). `w579531` unwinds a chain `w569298 → .w879574.w347637 → .w457598 → .w912216 → Z.w797954` to produce the matroid `A` with the two properties. `w217933` builds the base-change property by taking the ℚ-basis `Module.Basis.localizationLocalization ℚ (nonZeroDivisors ℤ) L ω`, feeding it with `w493996.v221347 L b A` and the degree data, and repackaging eight fields.\n\n**Step 3 — analytic input `w314569 : w850815`.** `w314569 := w920300.w665743.w953440 w501828 P G C` where the four components are\n- `P : w932320` (`prop_base_construction_existence`) `= w920300.v468098.w784141.w942170 w501828 T`,\n- `T : w920300.v193216.w103517` (`main_complexity_bound_statement`) `= w920300.v193216.w864162 (Filter.filter' w501828) w501828`,\n- `G : w098909` (`prop_iterative_step`) `= w920300.w771498.w293010 w501828 (w920300.w502244.w986831 w501828)`,\n- `C : w226608` (`prop_secondary_construction_existence`) `= w920300.v468098.v426013.w659873 w501828 T (Filter.filter' w501828)`.\nAll four are driven by the *root hypothesis* `w501828 : w883580.w416668` (`uniform_nonempty_property`), itself a pure implication chain from a base fact: `w501828 := w883580.w694777 (w883580.w020674 (w883580.w661193 (w883580.w420295 w883580.w331626)))`, i.e. `w331626 : w903334` ⟶ `w127755` ⟶ `w222413` ⟶ `w202927` ⟶ `w416668`. Note the technical wrapper `Filter.filter' w501828 : w920300.Filter.w603929` used twice to manufacture the `hF` argument.\n\n**Step 4 — the assembly theorem `w953440` (the only substantive analytic work shown).** Given `hH : w416668`, `hP : w932320`, `hG : w098909`, `hC : w226608`, it proves `w850815` by an explicit constant chase: destructure `hP = ⟨w761722, cp, hcp, hP1⟩`, `hC = ⟨w561660, C₃, w821773⟩`; apply the iterative-step property twice via `w135409` (at `max C₃ 0` and at `1`) to get `c₂, cG, c₂'`; extract constants `c₄` from `w075593` and `w833587, cS, c₁` from `w075200 hH`; fix `ce := w761722 + w561660 + cG + w667526 + c₄ + w833587 + 20`; then for each `β₀ ϑ δ A` set `K := 6 * (⌈A⌉₊ + 1)`, `A'`, `h₀ := max (max w878960 w878833) (max (K*(cG+w667526)+1) (2*A'+60))`, `a₄`, `w243174`, and a large `w430135` (a sum of four `1000 *`-type blocks). The sieve estimate is verified by producing eight witnesses `x₁,…,x₈` from the threshold lemmas `w368823` (from `hP1`), `w234689` (from `w221389`), `w592612` (from `w146387`), `w156693`, `w448274`, `w358181`, `w943554`, `w878222`, `w483315`, taking their `max`, and finishing with `w178017.v090508.mono`. The bulk of the body is `obtain`-chains, `max`/`linarith`/`Real.rpow_le_rpow_of_exponent_le` bookkeeping, and `Nat.ceil` estimates — technical, not conceptual.\n\n**Step 5 — the two-hypothesis theorem `w920300.v527048.w562178`.** `w562178 (h : w568843) (hq : w850815) : w305450 := w920300.Classical.w073332 (w883580.Field.v690086.w442776 h) (w920300.v527048.w741371 h hq)`. It converts the bundle into the two inputs of the final assembly:\n- `w442776 h : w883580.w697485` (`generalized_rh_at_half`) `= w085564 (fun L δ hδ => w979540 (w001988 L) hδ hδ.le (w528948 L (w991270 h L) δ hδ))`: for each Galois L/ℚ, `w991270 h L` gives `unbounded_heights_exist L`, `w528948` turns that into the initial-segment sieve inequality `w536640 (arith_frob_density L) (totally_split_primes_set L) δ`, `w979540` upgrades it to `w238839` (arbitrary subset) for `0 < δ ≤ 1/2`, and `w085564` assembles `generalized_rh_at_half` by reducing an arbitrary number field K to a Galois L/ℚ.\n- `w741371 h hq : ∀ L Galois/ℚ, Nonempty (v478720 (arith_frob_density L)) → w285283 (arith_frob_density L)` `= fun L _ _ _ hD => w493943 L (w991270 h L) hq hD`, i.e. the Galois-case analytic input is obtained by transferring the sieve bound `hq` through `w493943` (whose body is `field_extension_property_w616969` plus a fiber-decomposition bound).\n\n**Step 6 — master theorem `w920300.Classical.w073332`.** `w073332 w051453 hQ := w920300.w831666 w246187 v648205.v879065.w931557 v648205.v879065.w797686 v648205.v879065.w302545 w051453 hQ`: four *fixed* auxiliary inputs (`eight_conditions_conjunction`, `Hecke_functional_equation_and_growth`, `dedekind_functional_equation`, `Artin_from_Hecke`) plus the two constructed inputs. `w831666`'s body (not displayed) is where the mathematics of the conjecture lives: the Euler-factor half is `fun v => galois_representation_height_one_spectrum ρ v`, the convergence half comes from `main_result_w934547 hG hH one_point_weighted_sum_w512847 hR …`, and irreducibility plus nontriviality force `Module.finrank ℂ ρ.invariants = 0`, after which `simpa [h0] using hfe` closes the goal.\n\n**Summary.** The displayed spine is a two-hypothesis assembly: an algebraic bundle (`w568843`, built from a matroid/degree/base-change construction) and an analytic sieve bound (`w850815`, built by an explicit threshold chase from a root hypothesis), fed through a reduction to Galois extensions of ℚ and the master theorem `w831666`, whose two conclusion halves are supplied by `galois_representation_height_one_spectrum` (Euler factors) and `main_result_w934547` (convergence).",
+  "key_lemmas": [
+   {
+    "lean": "w897157",
+    "claim": "ArtinHolomorphy.Statement (i.e. ArtinLSeries.ArtinConjecture) holds.",
+    "role": "Top-level glue theorem; a one-line alias `:= w920300.v556251.w562178`, valid because `Statement` unfolds to the same conjunction as `w305450`."
+   },
+   {
+    "lean": "w920300.v556251.w562178",
+    "claim": "w305450 (the unfolded Artin conjecture).",
+    "role": "Alias applying the two-hypothesis theorem to the algebraic bundle `w257672` and the analytic bound `w314569`."
+   },
+   {
+    "lean": "w920300.v527048.w562178",
+    "claim": "field_arithmetic_degree_condition → main_sieve_bound_statement → irreducible_galois_rep_L_function_property.",
+    "role": "Core assembly: converts the bundle via `w442776` and the Galois-over-ℚ family via `w741371`, then applies `w073332`."
+   },
+   {
+    "lean": "w883580.Field.v690086.w257672",
+    "claim": "w568843 (field_arithmetic_degree_condition): existence of an arithmetic object with sup-preservation and Frobenius compatibility, a degree function, degree bound 2000, w356041, and the Galois lattice-correspondence property.",
+    "role": "Algebraic input; anonymous constructor from `w579531`, `w505422`'s fields and `w217933`."
+   },
+   {
+    "lean": "w883580.w579531",
+    "claim": "∃ A : v746865, w230002 A ∧ Field.w347031 A.",
+    "role": "Supplies the `arith` field by unwinding the matroid existence chain `w569298 → … → Z.w797954`."
+   },
+   {
+    "lean": "w883580.Field.w217933",
+    "claim": "(∀ A, Nonempty (v622112 A)) → w370318 (baseChange / Galois lattice correspondence).",
+    "role": "Builds the base-change field using `Module.Basis.localizationLocalization` and `w493996.v221347`."
+   },
+   {
+    "lean": "w920300.w314569",
+    "claim": "w850815 (main_sieve_bound_statement).",
+    "role": "Analytic input; `w953440` applied to the root hypothesis and three components P, G, C."
+   },
+   {
+    "lean": "w920300.w501828",
+    "claim": "w883580.w416668 (uniform_nonempty_property, the root analytic hypothesis H).",
+    "role": "Proved by the implication chain `w694777 ∘ w020674 ∘ w661193 ∘ w420295` applied to the base fact `w331626 : w903334`."
+   },
+   {
+    "lean": "w920300.w665743.w953440",
+    "claim": "uniform_nonempty_property → prop_base_construction_existence → prop_iterative_step → prop_secondary_construction_existence → main_sieve_bound_statement.",
+    "role": "The only substantive analytic proof shown: explicit constant/threshold chase combining eight threshold lemmas into the sieve estimate."
+   },
+   {
+    "lean": "w920300.v193216.w864162",
+    "claim": "w603929 → w416668 → w103517 (main_complexity_bound_statement).",
+    "role": "Component T; from `w214250` gets c₀ and estimates, `w155091` upgrades them, and the Finset 𝓔 witness is built explicitly."
+   },
+   {
+    "lean": "w920300.v468098.w784141.w942170",
+    "claim": "w416668 → w103517 → w932320 (prop_base_construction_existence).",
+    "role": "Component P of the analytic input."
+   },
+   {
+    "lean": "w920300.w502244.w986831",
+    "claim": "w416668 → w583179 hS (iterative_approximation_step).",
+    "role": "Auxiliary iteration step on `v568754` objects, feeding component G."
+   },
+   {
+    "lean": "w920300.w771498.w293010",
+    "claim": "w416668 → w583179 hH → w098909 (prop_iterative_step).",
+    "role": "Component G; converts the approximation step into an iteration step on `main_construction_type` objects."
+   },
+   {
+    "lean": "w920300.v468098.v426013.w659873",
+    "claim": "w416668 → w103517 → w603929 → w226608 (prop_secondary_construction_existence).",
+    "role": "Component C."
+   },
+   {
+    "lean": "w883580.Field.v690086.w442776",
+    "claim": "w568843 → w883580.w697485 (generalized_rh_at_half).",
+    "role": "Converts the bundle: `w085564` applied to `w979540 ∘ w528948 ∘ w991270` per Galois L/ℚ."
+   },
+   {
+    "lean": "w883580.w085564",
+    "claim": "(∀ L Galois/ℚ, ∀ δ ∈ (0,1/2), w238839 (arith_frob_density L) (totally_split_primes_set L) δ) → generalized_rh_at_half.",
+    "role": "Reduces a general number field to a Galois extension of ℚ and assembles the RH nonvanishing statement."
+   },
+   {
+    "lean": "w883580.w979540",
+    "claim": "w909312 sh → w536640 sh 𝒬 δ → w238839 sh 𝒬 δ for 0 < δ ≤ 1/2.",
+    "role": "Upgrades the initial-segment sieve inequality to the arbitrary-subset one."
+   },
+   {
+    "lean": "w883580.Field.v690086.w528948",
+    "claim": "unbounded_heights_exist L → ∀ δ ∈ (0,1/2), w536640 (arith_frob_density L) (totally_split_primes_set L) δ.",
+    "role": "Per-field initial-segment sieve inequality from unbounded heights."
+   },
+   {
+    "lean": "w883580.Field.v690086.w991270",
+    "claim": "w568843 → (L Galois/ℚ) → w135404 L (unbounded_heights_exist).",
+    "role": "Builds unbounded heights from the bundle's arith/degree fields."
+   },
+   {
+    "lean": "w920300.v527048.w741371",
+    "claim": "w568843 → w850815 → ∀ L Galois/ℚ, Nonempty (v478720 (arith_frob_density L)) → w285283 (arith_frob_density L).",
+    "role": "Galois-case analytic family, via `w493943 L (w991270 h L) hq hD`."
+   },
+   {
+    "lean": "w920300.Classical.w073332",
+    "claim": "generalized_rh_at_half → (Galois-case family) → w305450.",
+    "role": "Final assembly: `w831666` fed four fixed auxiliary inputs plus the two constructed inputs."
+   },
+   {
+    "lean": "w920300.w831666",
+    "claim": "eight_conditions_conjunction → Hecke_functional_equation_and_growth → dedekind_functional_equation → Artin_from_Hecke → generalized_rh_at_half → (Galois-case family) → w305450.",
+    "role": "Master theorem; body (not shown) supplies the Euler-factor half via `galois_representation_height_one_spectrum` and the convergence half via `main_result_w934547`."
+   },
+   {
+    "lean": "w920300.w305450",
+    "claim": "The unfolded conjunction: ∀ v, ∃ P, w969198 ρ v P, and ∀ P, (∀ v, w969198 ρ v (P v)) → ∃ f differentiable with HasProd of the Euler product for Re s > 1.",
+    "role": "The real target; definitionally the same as `ArtinLSeries.ArtinConjecture` with `w969198 ≡ IsEulerFactor`."
+   },
+   {
+    "lean": "w920300.w969198",
+    "claim": "∃ Q prime over v, ∃ σ with w476782 v σ Q, ∃ A on w672454 ρ Q with A x = ρ σ x and P z = det (1 - z • A).",
+    "role": "Internal restatement of `IsEulerFactor` (with `w476782 ≡ IsFrobeniusAt`, `w672454 ≡ inertiaInvariants`)."
+   },
+   {
+    "lean": "w920300.w850815",
+    "claim": "∀ β₀ ∈ (0,1/100), ∃ c₁ C > 0, ∀ ϑ δ A, ∃ h₀ > 0, ∀ a, ∃ a' c, ∀ B, ∃ x₀, … ∃ N M f with size bounds, a sieve lower bound c₁*n and an upper bound on the weighted error term involving C*log n + δ*log x, and a final bound x^(-A).",
+    "role": "The analytic sieve estimate consumed by the master theorem."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding of Props: `Statement`/`ArtinConjecture`/`w305450`/`w969198` are all defs whose bodies coincide, so a term of one type checks at another.",
+   "Two-hypothesis assembly: a single theorem `w920300.v527048.w562178` takes an algebraic bundle and an analytic sieve bound and returns the conjecture.",
+   "Reduction of a general number field to a Galois extension of ℚ (`w085564`, `number_field_embeds_in_galois_extension`-style step) to prove generalized RH at 1/2.",
+   "Sieve/density argument: initial-segment inequality upgraded to arbitrary subsets (`w979540`), driven by an unbounded-heights construction (`w991270`, `w528948`).",
+   "Explicit constant/threshold chasing: `w953440` fixes K = 6(⌈A⌉₊+1), h₀, a₄, w430135 as explicit maxima/ceilings and combines eight threshold lemmas with `max` and monotonicity (`w178017.v090508.mono`).",
+   "Master-theorem application with four fixed auxiliary inputs (character-theoretic eight conditions, Hecke and Dedekind functional equations, Artin-from-Hecke).",
+   "Irreducibility + nontriviality forcing `Module.finrank ℂ ρ.invariants = 0` and a `simpa` finish inside the master theorem.",
+   "Chain of implications from a single base fact (`w331626 : w903334`) to manufacture the root hypothesis `w416668`."
+  ],
+  "verbosity_notes": [
+   "`w897157` and `w920300.v556251.w562178` are pure aliases (one-line term proofs); they add no content and could be collapsed.",
+   "`w920300.Classical.w073332` is a pure application of `w831666` to four fixed inputs; it is a term wrapper.",
+   "`w920300.w969198`, `w476782`, `w672454` are verbatim restatements of `IsEulerFactor`, `IsFrobeniusAt`, `inertiaInvariants`; the duplication exists only to give internal names.",
+   "`w920300.w665743.w953440` is a ~200-line explicit term: long `obtain` chains, `obtain ⟨_, rfl⟩` used merely to name constants, nested `max` expressions, and huge numeric constants (10^6, 10^9, 3000000, 1000, 2000). Most of it is arithmetic bookkeeping, not mathematics.",
+   "`w920300.v468098.w784141.w942170` and `w920300.w771498.w293010` are similarly long explicit constructions with dozens of `have` steps and `Real.rpow`/`Nat.ceil` estimates.",
+   "The wrapper `Filter.filter' w501828` is used twice in `w314569` to produce the `w603929` argument; this is a technical coercion, not a mathematical step.",
+   "`w257672` is an anonymous structure constructor whose fields are mostly projections of a single global `w505422`."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w897157",
+    "why": "It is `:= w920300.v556251.w562178`, which is itself `:= w920300.v527048.w562178 …`; the two alias layers can be inlined into a single theorem statement."
+   },
+   {
+    "lean": "w920300.v556251.w562178",
+    "why": "Pure alias; could be deleted and `w897157` stated directly as `w920300.v527048.w562178 w257672 w314569`."
+   },
+   {
+    "lean": "w920300.Classical.w073332",
+    "why": "Term wrapper around `w831666` with four fixed arguments; the arguments could be supplied at the use site or made instances."
+   },
+   {
+    "lean": "w920300.w969198",
+    "why": "Definitionally identical to `ArtinLSeries.ArtinLSeries.IsEulerFactor`; using the public predicate directly would remove a restatement layer (and likewise `w476782`, `w672454`)."
+   },
+   {
+    "lean": "w920300.w314569",
+    "why": "The subterm `(v193216.w864162 (Filter.filter' w501828) w501828)` occurs twice; factoring it into a `have`/`let` would shorten the term and make the dependency on `Filter.filter'` explicit."
+   },
+   {
+    "lean": "w920300.w665743.w953440",
+    "why": "The eight witness extractions (x₁…x₈) and the final `max` combination could be packaged as named auxiliary lemmas, and the `obtain ⟨_, rfl⟩` constant-naming pattern replaced by `set`/`let`, greatly reducing the term's size."
+   }
+  ],
+  "remaining_gaps": [
+   "The body of the master theorem `w920300.w831666` is not displayed; the two conclusion halves are attributed to `galois_representation_height_one_spectrum` (v335278.w499763) and `main_result_w934547` (w920300.w619974), whose statements/bodies are opaque here.",
+   "It is open by a rfl-level check that `w920300.w305450` is definitionally equal to `ArtinLSeries.ArtinConjecture`; the fact that `w897157 : ArtinHolomorphy.Statement` is proved by a term of type `w305450` strongly suggests yes, but the unfolding of `w969198` vs `IsEulerFactor` (and `w476782`/`w672454`) is only supported by the displayed bodies.",
+   "Many predicates are opaque defs with no body shown: `w416668`, `w603929`, `w103517`, `w932320`, `w098909`, `w226608`, `w583179`, `w285283`, `w370318`, `w356041`, `w230002`, `w347031`, `w857495`; their exact content (in particular the sieve sums and error term inside `w850815`) is open.",
+   "`eight_conditions_conjunction` (w920300.w550716) is only described as a conjunction of eight opaque character-theoretic propositions; the components are unidentified.",
+   "The type-correctness of `Filter.filter' w501828 : w920300.Filter.w603929` is open; it is the only place where a `Filter` constructor is used to produce a Prop.",
+   "The role of the anchor `dedekind_zeta_rh` (w883580.w740790) is unclear; it does not appear in the displayed spine although `generalized_rh_at_half` is its natural relative.",
+   "The glossary reading of `galois_field_instance_available` (w920300.w501828) as 'a typeclass instance for Galois number fields' conflicts with its actual type `w883580.w416668`; the source supports the latter (root hypothesis) reading."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 82408,
+  "total_tokens": 96806,
+  "completion_tokens": 14398,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6029
+  }
+ },
+ "finish_reason": "stop"
+}

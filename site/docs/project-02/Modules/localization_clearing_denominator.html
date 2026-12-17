@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/localization_clearing_denominator.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/localization_clearing_denominator.lean (project-02; old path P/M03279.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M03279.lean" data-proposed="Modules/localization_clearing_denominator.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/localization_clearing_denominator.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/localization_clearing_denominator.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M03279.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/localization_clearing_denominator.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M03279.lean</code> · old module <code>P.M03279</code> · proposed module <code>Modules.localization_clearing_denominator</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">135 lines</span>
+    <span class="pill">6,511 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/m58238_main_structure.html">Modules/m58238_main_structure.lean</a> <span class="small muted">old: P/M58238.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/opaque_theorem_652370.html">Modules/opaque_theorem_652370.lean</a> <span class="small muted">old: P/M94525.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u138714"><span class="mini-kind">theorem</span> localization_clearing_denominator</a></li><li><a href="#u138715"><span class="mini-kind">theorem</span> finite_dimensional_bound_from_localization</a></li><li><a href="#u138716"><span class="mini-kind">theorem</span> quasi_finite_decomposition</a></li><li><a href="#u138717"><span class="mini-kind">theorem</span> main_structure_implies_uniform_bounded_fiber_degree</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u138714" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138714">localization_clearing_denominator</a><code class="decl-old">w439130.w285463.v861911.w520304</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03279.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem localization_clearing_denominator {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+    (S&#x27; : Subalgebra R S) (r : S&#x27;)
+    (H : Function.Surjective (Localization.awayMap S&#x27;.val.toRingHom r)) (s : S) :
+    ∃ s&#x27; ∈ S&#x27;, ∃ n k : ℕ, (r : S) ^ k * (s * (r : S) ^ n) = (r : S) ^ k * s&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w520304 {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
+    (S&#x27; : Subalgebra R S) (r : S&#x27;)
+    (H : Function.Surjective (Localization.awayMap S&#x27;.val.toRingHom r)) (s : S) :
+    ∃ s&#x27; ∈ S&#x27;, ∃ n k : ℕ, (r : S) ^ k * (s * (r : S) ^ n) = (r : S) ^ k * s&#x27;</pre></details><div class="docstring"><p class="stmt">If the localization map away from r is surjective, then for any s in S there exist s&#x27; in S&#x27; and naturals n,k_flat_polynomial_setup clearing denominators via powers of r.</p><p class="mean">Denominator clearing in subalgebras via surjectivity of localization maps.</p></div><div class="decl-meta small muted">lines 10–26 · proof 787 B · sig 271 B · tags: localization, subalgebra, denominator</div></section><section class="decl" id="u138715" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138715">finite_dimensional_bound_from_localization</a><code class="decl-old">w439130.w285463.v861911.w450640</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03279.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_dimensional_bound_from_localization {R S M L : Type} [CommRing R] [CommRing S] [Algebra R S]
+    [Field M] [Field L] [Algebra M L] (S&#x27; : Subalgebra R S) (G : Finset S)
+    (hG : ∀ x ∈ S&#x27;, x ∈ Submodule.span R (G : Set S)) (r : S) (hr : r ∈ S&#x27;)
+    (hloc : ∀ s : S, ∃ s&#x27; ∈ S&#x27;, ∃ n k : ℕ, r ^ k * (s * r ^ n) = r ^ k * s&#x27;)
+    (t : R →+* M) (ρ : S →+* L) (hρ : v129616 t ρ) (hρr : ρ r ≠ 0) :
+    FiniteDimensional M L ∧ Module.finrank M L ≤ G.card</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w450640 {R S M L : Type} [CommRing R] [CommRing S] [Algebra R S]
+    [Field M] [Field L] [Algebra M L] (S&#x27; : Subalgebra R S) (G : Finset S)
+    (hG : ∀ x ∈ S&#x27;, x ∈ Submodule.span R (G : Set S)) (r : S) (hr : r ∈ S&#x27;)
+    (hloc : ∀ s : S, ∃ s&#x27; ∈ S&#x27;, ∃ n k : ℕ, r ^ k * (s * r ^ n) = r ^ k * s&#x27;)
+    (t : R →+* M) (ρ : S →+* L) (hρ : v129616 t ρ) (hρr : ρ r ≠ 0) :
+    FiniteDimensional M L ∧ Module.finrank M L ≤ G.card</pre></details><div class="docstring"><p class="stmt">Under localization and spanning conditions, the field_witt_vector_filtration_main extension L/M is finite-dimensional with finrank bounded by the cardinality of a generating set G.</p><p class="mean">Bounds the degree of a field_witt_vector_filtration_main extension using subalgebra generation data.</p></div><div class="decl-meta small muted">lines 28–89 · proof 2643 B · sig 459 B · tags: finite-dimensional, field-extension, localization</div></section><section class="decl" id="u138716" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138716">quasi_finite_decomposition</a><code class="decl-old">w439130.w285463.v861911.w927045</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03279.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem quasi_finite_decomposition (R S : Type) [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] :
+    ∃ (F : Finset S) (N : ℕ), Ideal.span (F : Set S) = ⊤ ∧ ∀ r ∈ F,
+      ∃ (S&#x27; : Subalgebra R S) (G : Finset S), G.card ≤ N ∧
+        (∀ x ∈ S&#x27;, x ∈ Submodule.span R (G : Set S)) ∧ r ∈ S&#x27; ∧
+        ∀ s : S, ∃ s&#x27; ∈ S&#x27;, ∃ n k : ℕ, r ^ k * (s * r ^ n) = r ^ k * s&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w927045 (R S : Type) [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] :
+    ∃ (F : Finset S) (N : ℕ), Ideal.span (F : Set S) = ⊤ ∧ ∀ r ∈ F,
+      ∃ (S&#x27; : Subalgebra R S) (G : Finset S), G.card ≤ N ∧
+        (∀ x ∈ S&#x27;, x ∈ Submodule.span R (G : Set S)) ∧ r ∈ S&#x27; ∧
+        ∀ s : S, ∃ s&#x27; ∈ S&#x27;, ∃ n k : ℕ, r ^ k * (s * r ^ n) = r ^ k * s&#x27;</pre></details><div class="docstring"><p class="stmt">For a quasi-finite algebra extension, there exists a finite generating set of the unit ideal where each generator admits a bounded subalgebra with denominator-clearing property.</p><p class="mean">Structural decomposition_valuation_height_approximation of quasi-finite algebras via bounded subalgebra covers.</p></div><div class="decl-meta small muted">lines 91–121 · proof 1171 B · sig 429 B · tags: quasi-finite, algebra, decomposition</div></section><section class="decl" id="u138717" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138717">main_structure_implies_uniform_bounded_fiber_degree</a><code class="decl-old">w439130.w285463.v861911.w029055</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M03279.lean&amp;line=123">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_structure_implies_uniform_bounded_fiber_degree : m58238_implies_scheme_function_field_main_construction_14</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w029055 : w438676</pre></details><div class="docstring"><p class="stmt">Proves that the main structure implies uniform bounded fiber degree.</p><p class="mean">Establishes a key implication in the main structural theorem.</p></div><div class="decl-meta small muted">lines 123–138 · proof 620 B · sig 26 B · tags: algebraic geometry, fiber degree, structural implication</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u138714" data-anchor="u138714">localization_clearing_denominator</a><a href="#u138715" data-anchor="u138715">finite_dimensional_bound_from_localization</a><a href="#u138716" data-anchor="u138716">quasi_finite_decomposition</a><a href="#u138717" data-anchor="u138717">main_structure_implies_uniform_bounded_fiber_degree</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

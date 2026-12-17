@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/weighted_homogeneous_eval_factorization.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/weighted_homogeneous_eval_factorization.lean (project-05; old path P/M39667.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M39667.lean" data-proposed="Modules/weighted_homogeneous_eval_factorization.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/weighted_homogeneous_eval_factorization.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/weighted_homogeneous_eval_factorization.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M39667.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/weighted_homogeneous_eval_factorization.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M39667.lean</code> · old module <code>P.M39667</code> · proposed module <code>Modules.weighted_homogeneous_eval_factorization</code></p>
+  <div class="module-badges">
+    <span class="pill">17 declarations</span>
+    <span class="pill">542 lines</span>
+    <span class="pill">30,381 bytes</span>
+    <span class="pill">3 internal imports</span>
+    <span class="pill">2 importers</span>
+     <span class="pill">canonical: project-02/P/M39667.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/geometric_fiber_over_algebraic_closure.html">Modules/geometric_fiber_over_algebraic_closure.lean</a> <span class="small muted">old: P/M47555.lean</span></li><li><a href="../../../docs/project-05/Modules/proportional_local_section_condition.html">Modules/proportional_local_section_condition.lean</a> <span class="small muted">old: P/M67869.lean</span></li><li><a href="../../../docs/project-05/Modules/homogeneous_component_vanishing_galois_evaluation_ideal.html">Modules/homogeneous_component_vanishing_galois_evaluation_ideal.lean</a> <span class="small muted">old: P/M75738.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/homogenize_at_variable_k.html">Modules/homogenize_at_variable_k.lean</a> <span class="small muted">old: P/M52677.lean</span></li><li><a href="../../../docs/project-05/Modules/analytic_function_zero_on_preconnected_set.html">Modules/analytic_function_zero_on_preconnected_set.lean</a> <span class="small muted">old: P/M69727.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u156567"><span class="mini-kind">def</span> section_ring_hom_via_spec_iso</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">16</span></h3><ul><li><a href="#u156566"><span class="mini-kind">theorem</span> weighted_homogeneous_eval_factorization</a></li><li><a href="#u156568"><span class="mini-kind">theorem</span> section_eval_equals_ring_hom</a></li><li><a href="#u156569"><span class="mini-kind">theorem</span> naturality_in_scheme_morphism</a></li><li><a href="#u156570"><span class="mini-kind">theorem</span> on_affine_spec</a></li><li><a href="#u156571"><span class="mini-kind">theorem</span> basic_open_nonvanishing_criterion</a></li><li><a href="#u156572"><span class="mini-kind">theorem</span> existence_of_interpolating_section</a></li><li><a href="#u156573"><span class="mini-kind">theorem</span> fibers_of_lft_are_dense</a></li><li><a href="#u156574"><span class="mini-kind">theorem</span> section_vanishing_on_all_points_is_zero</a></li><li><a href="#u156575"><span class="mini-kind">theorem</span> additivity_of_weighted_homogeneous_eval_finite_index</a></li><li><a href="#u156576"><span class="mini-kind">theorem</span> additivity_of_weighted_homogeneous_eval_general_index</a></li><li><a href="#u156577"><span class="mini-kind">theorem</span> zero_set_of_continuous_function_on_compact_is_closed</a></li><li><a href="#u156578"><span class="mini-kind">theorem</span> local_surjectivity_via_neighborhood</a></li><li><a href="#u156579"><span class="mini-kind">theorem</span> monic_poly_derivative_nonzero_at_separated_root</a></li><li><a href="#u156580"><span class="mini-kind">theorem</span> separated_root_gap_bound</a></li><li><a href="#u156581"><span class="mini-kind">theorem</span> construct_polynomial_with_nonvanishing_derivative</a></li><li><a href="#u156582"><span class="mini-kind">theorem</span> clear_denominator_for_polynomial_ratio</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u156566" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156566">weighted_homogeneous_eval_factorization</a><code class="decl-old">w403962.w730781.w765231</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_homogeneous_eval_factorization {R S J σ : Type} [CommRing R] [CommRing S]
+    (e : S →+* R) {π : σ → J}
+    {p : MvPolynomial σ S} {d : J →₀ ℕ}
+    (hp : IsWeightedHomogeneous (fun s =&gt; Finsupp.single (π s) 1) p d) (a : J → R) (z : σ → R) :
+    eval₂ e (fun s =&gt; a (π s) * z s) p = (d.prod fun j n =&gt; a j ^ n) * eval₂ e z p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w765231 {R S J σ : Type} [CommRing R] [CommRing S]
+    (e : S →+* R) {π : σ → J}
+    {p : MvPolynomial σ S} {d : J →₀ ℕ}
+    (hp : IsWeightedHomogeneous (fun s =&gt; Finsupp.single (π s) 1) p d) (a : J → R) (z : σ → R) :
+    eval₂ e (fun s =&gt; a (π s) * z s) p = (d.prod fun j n =&gt; a j ^ n) * eval₂ e z p</pre></details><div class="docstring"><p class="stmt">For a weighted-homogeneous polynomial p of weight d_langlands_T_sequence_bounds, eval₂ with scaled variables factors as (∏ aⱼ^n) times eval₂ with unscaled variables.</p><p class="mean">Shows evaluation of weighted-homogeneous polynomials factors through the weight.</p></div><div class="decl-meta small muted">lines 15–33 · proof 678 B · sig 334 B · tags: polynomial, evaluation, weighted-homogeneous, ring-homomorphism</div></section><section class="decl" id="u156567" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u156567">section_ring_hom_via_spec_iso</a><code class="decl-old">w403962.w730781.v716345</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def section_ring_hom_via_spec_iso (h : ⊤ ≤ P ⁻¹ᵁ V) : Γ(T, V) →+* R</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def v716345 (h : ⊤ ≤ P ⁻¹ᵁ V) : Γ(T, V) →+* R</pre></details><div class="docstring"><p class="stmt">Defines a ring homomorphism Γ(T,V) →+* R by composing the affine scheme&#x27;s appLE map with the Γ-Spec isomorphism inverse.</p><p class="mean">Constructs a canonical ring homomorphism from sections to R via Spec.</p></div><div class="decl-meta small muted">lines 37–39 · proof 63 B · sig 72 B · tags: scheme, ring-homomorphism, sections, Spec</div></section><section class="decl" id="u156568" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156568">section_eval_equals_ring_hom</a><code class="decl-old">w403962.w730781.w261152</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem section_eval_equals_ring_hom (h : ⊤ ≤ P ⁻¹ᵁ V) (s : Γ(T, V)) :
+    section_to_ring_hom_eval P V s = section_ring_hom_via_spec_iso h s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w261152 (h : ⊤ ≤ P ⁻¹ᵁ V) (s : Γ(T, V)) :
+    w331436 P V s = v716345 h s</pre></details><div class="docstring"><p class="stmt">Under the hypothesis that the top point factors through the open, the section-to-ring-hom evaluation equals the explicitly constructed ring homomorphism.</p><p class="mean">Identifies two constructions of a ring homomorphism from a scheme section.</p></div><div class="decl-meta small muted">lines 41–43 · proof 19 B · sig 92 B · tags: algebraic-geometry, schemes, ring-homomorphisms</div></section><section class="decl" id="u156569" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156569">naturality_in_scheme_morphism</a><code class="decl-old">w403962.w730781.w121933</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem naturality_in_scheme_morphism (h : ⊤ ≤ P ⁻¹ᵁ V) (f : T ⟶ Y) {U : Y.Opens} (k : V ≤ f ⁻¹ᵁ U)
+    (s : Γ(Y, U)) :
+    section_to_ring_hom_eval P V (f.appLE U V k s) = section_to_ring_hom_eval (P ≫ f) U s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w121933 (h : ⊤ ≤ P ⁻¹ᵁ V) (f : T ⟶ Y) {U : Y.Opens} (k : V ≤ f ⁻¹ᵁ U)
+    (s : Γ(Y, U)) :
+    w331436 P V (f.appLE U V k s) = w331436 (P ≫ f) U s</pre></details><div class="docstring"><p class="stmt">For a scheme morphism f: T → Y, the map section_to_ring_hom_eval is natural: pulling back along f commutes with section_to_ring_hom_eval.</p><p class="mean">Establishes functoriality of the section-evaluation map under morphisms.</p></div><div class="decl-meta small muted">lines 45–53 · proof 190 B · sig 175 B · tags: scheme, naturality, morphism, sections</div></section><section class="decl" id="u156570" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156570">on_affine_spec</a><code class="decl-old">w403962.w730781.w073788</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem on_affine_spec {S : Type} [CommRing S] (e : S →+* R) (a : S) :
+    section_to_ring_hom_eval (spec_map_of_ring_hom_etale_derivations_galois_spectrum e) ⊤ ((Scheme.ΓSpecIso (.of S)).inv a) = e a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w073788 {S : Type} [CommRing S] (e : S →+* R) (a : S) :
+    w331436 (w894328 e) ⊤ ((Scheme.ΓSpecIso (.of S)).inv a) = e a</pre></details><div class="docstring"><p class="stmt">On Spec of a commutative ring S, the map section_to_ring_hom_eval applied to the inverse of the Γ-Spec isomorphism recovers the ring homomorphism e.</p><p class="mean">Shows section_to_ring_hom_eval is compatible with the ring homomorphism on affine schemes.</p></div><div class="decl-meta small muted">lines 55–61 · proof 297 B · sig 135 B · tags: scheme, Spec, affine, compatibility</div></section><section class="decl" id="u156571" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156571">basic_open_nonvanishing_criterion</a><code class="decl-old">w403962.w730781.w376648</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem basic_open_nonvanishing_criterion {Ω : Type} [Field Ω] {P : Spec (.of Ω) ⟶ T}
+    (h : ⊤ ≤ P ⁻¹ᵁ V) (s : Γ(T, V)) :
+    ⊤ ≤ P ⁻¹ᵁ T.basicOpen s ↔ section_to_ring_hom_eval P V s ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w376648 {Ω : Type} [Field Ω] {P : Spec (.of Ω) ⟶ T}
+    (h : ⊤ ≤ P ⁻¹ᵁ V) (s : Γ(T, V)) :
+    ⊤ ≤ P ⁻¹ᵁ T.basicOpen s ↔ w331436 P V s ≠ 0</pre></details><div class="docstring"><p class="stmt">For P: Spec(Ω) → T, the point P lies in the basic open of s iff section_to_ring_hom_eval P V s ≠ 0.</p><p class="mean">Characterizes basic open sets via nonvanishing of the evaluated section.</p></div><div class="decl-meta small muted">lines 63–72 · proof 390 B · sig 174 B · tags: scheme, basic-open, nonvanishing, Spec</div></section><section class="decl" id="u156572" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156572">existence_of_interpolating_section</a><code class="decl-old">w403962.w730781.w966198</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem existence_of_interpolating_section {L : Type} [Field L] {X : Over (Spec (.of L))}
+    (c : affine_cover_data_galois_evaluation_ideal X ι)
+    (t : T ⟶ Spec (.of alg_closure_Q)) {J : Type} (f : J → (T ⟶ X.left)) (j : J → ι)
+    (hV : ∀ a, V ≤ f a ⁻¹ᵁ c.U (j a)) (p : MvPolynomial (Σ _ : J, ι) alg_closure_Q) :
+    ∃ s : Γ(T, V), ∀ (R : Type) [CommRing R] (e : alg_closure_Q →+* R) (P : Spec (.of R) ⟶ T),
+      P ≫ t = spec_map_of_ring_hom_etale_derivations_galois_spectrum e → ⊤ ≤ P ⁻¹ᵁ V → section_to_ring_hom_eval P V s =
+        eval₂ e (fun s =&gt; section_to_ring_hom_eval (P ≫ f s.1) (c.U (j s.1)) (c.t (j s.1) s.2)) p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w966198 {L : Type} [Field L] {X : Over (Spec (.of L))}
+    (c : w150003 X ι)
+    (t : T ⟶ Spec (.of w456366)) {J : Type} (f : J → (T ⟶ X.left)) (j : J → ι)
+    (hV : ∀ a, V ≤ f a ⁻¹ᵁ c.U (j a)) (p : MvPolynomial (Σ _ : J, ι) w456366) :
+    ∃ s : Γ(T, V), ∀ (R : Type) [CommRing R] (e : w456366 →+* R) (P : Spec (.of R) ⟶ T),
+      P ≫ t = w894328 e → ⊤ ≤ P ⁻¹ᵁ V → w331436 P V s =
+        eval₂ e (fun s =&gt; w331436 (P ≫ f s.1) (c.U (j s.1)) (c.t (j s.1) s.2)) p</pre></details><div class="docstring"><p class="stmt">Given a family of morphisms and a multivariate polynomial, there exists a section s whose evaluations at_matrix_step_filtration_foundations all points reproduce the polynomial evaluation.</p><p class="mean">Proves existence of a global section interpolating prescribed polynomial data.</p></div><div class="decl-meta small muted">lines 74–95 · proof 541 B · sig 519 B · tags: scheme, sections, interpolation, polynomial</div></section><section class="decl" id="u156573" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156573">fibers_of_lft_are_dense</a><code class="decl-old">w403962.w730781.w640884</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=97">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fibers_of_lft_are_dense (t : T ⟶ Spec (.of alg_closure_Q)) [LocallyOfFiniteType t] :
+    scheme_point_density {P : Spec (.of alg_closure_Q) ⟶ T | P ≫ t = 𝟙 _}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w640884 (t : T ⟶ Spec (.of w456366)) [LocallyOfFiniteType t] :
+    w070743 {P : Spec (.of w456366) ⟶ T | P ≫ t = 𝟙 _}</pre></details><div class="docstring"><p class="stmt">For a locally-of-finite-type morphism to an affine scheme over the algebraic closure of ℚ, the fiber set satisfies a scheme-point density condition.</p><p class="mean">Proves fiber density for locally-of-finite-type morphisms over an algebraically closed field.</p></div><div class="decl-meta small muted">lines 97–103 · proof 236 B · sig 135 B · tags: algebraic-geometry, schemes, finite-type</div></section><section class="decl" id="u156574" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156574">section_vanishing_on_all_points_is_zero</a><code class="decl-old">w403962.w730781.w453196</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=105">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem section_vanishing_on_all_points_is_zero (t : T ⟶ Spec (.of alg_closure_Q)) [LocallyOfFiniteType t]
+    [IsReduced T] {s : Γ(T, V)}
+    (h : ∀ P : Spec (.of alg_closure_Q) ⟶ T, P ≫ t = 𝟙 _ → ⊤ ≤ P ⁻¹ᵁ V → section_to_ring_hom_eval P V s = 0) :
+      s = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w453196 (t : T ⟶ Spec (.of w456366)) [LocallyOfFiniteType t]
+    [IsReduced T] {s : Γ(T, V)}
+    (h : ∀ P : Spec (.of w456366) ⟶ T, P ≫ t = 𝟙 _ → ⊤ ≤ P ⁻¹ᵁ V → w331436 P V s = 0) :
+      s = 0</pre></details><div class="docstring"><p class="stmt">If a reduced scheme T has a section s vanishing at_matrix_step_filtration_foundations all Spec(Ω)-points over Spec(Ω), then s = 0.</p><p class="mean">A section vanishing everywhere on a reduced scheme is zero.</p></div><div class="decl-meta small muted">lines 105–117 · proof 448 B · sig 226 B · tags: scheme, reduced, vanishing, sections</div></section><section class="decl" id="u156575" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156575">additivity_of_weighted_homogeneous_eval_finite_index</a><code class="decl-old">w403962.w730781.w328009</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=122">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem additivity_of_weighted_homogeneous_eval_finite_index {I : Type} [Finite I] (c : affine_cover_data_galois_evaluation_ideal A.X I)
+    {x : height_one_spectrum_adic A → I → alg_closure_Q} (hx : ∀ P, c.w511621 P.v036027 (x P))
+    {p : MvPolynomial (Σ _ : Fin 3, I) alg_closure_Q} {d : Fin 3 →₀ ℕ}
+    (hp : IsWeightedHomogeneous (fun s : Σ _ : Fin 3, I =&gt; Finsupp.single s.1 1) p d)
+    (h : ∀ P Q, eval (fun s =&gt; x (![P, Q, P + Q] s.1) s.2) p = 0) (R : Type) [CommRing R]
+    (e : alg_closure_Q →+* R) (P Q : additive_monoid_hom_to_obj A (e.comp (algebraMap K alg_closure_Q))) {y : Fin 3 → I →
+      R}
+    (hy : ∀ j, c.w511621 (![P, Q, P + Q] j).v036027 (y j)) :
+      eval₂ e (fun s =&gt; y s.1 s.2) p = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w328009 {I : Type} [Finite I] (c : w150003 A.X I)
+    {x : w316265 A → I → w456366} (hx : ∀ P, c.w511621 P.v036027 (x P))
+    {p : MvPolynomial (Σ _ : Fin 3, I) w456366} {d : Fin 3 →₀ ℕ}
+    (hp : IsWeightedHomogeneous (fun s : Σ _ : Fin 3, I =&gt; Finsupp.single s.1 1) p d)
+    (h : ∀ P Q, eval (fun s =&gt; x (![P, Q, P + Q] s.1) s.2) p = 0) (R : Type) [CommRing R]
+    (e : w456366 →+* R) (P Q : w765524 A (e.comp (algebraMap K w456366))) {y : Fin 3 → I →
+      R}
+    (hy : ∀ j, c.w511621 (![P, Q, P + Q] j).v036027 (y j)) :
+      eval₂ e (fun s =&gt; y s.1 s.2) p = 0</pre></details><div class="docstring"><p class="stmt">If a weighted-homogeneous polynomial vanishes on all triples (P,Q,P+Q) over a finite index set, then it also vanishes after any ring homomorphism evaluation.</p><p class="mean">Extends polynomial vanishing from a field_witt_vector_filtration_main to arbitrary ring evaluations.</p></div><div class="decl-meta small muted">lines 122–193 · proof 3666 B · sig 599 B · tags: polynomial, additivity, weighted-homogeneous, evaluation</div></section><section class="decl" id="u156576" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156576">additivity_of_weighted_homogeneous_eval_general_index</a><code class="decl-old">w403962.w730781.w896325</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=195">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem additivity_of_weighted_homogeneous_eval_general_index (c : affine_cover_data_galois_evaluation_ideal A.X ι) {x : height_one_spectrum_adic A → ι →
+    alg_closure_Q} (hx : ∀ P, c.w511621 P.v036027 (x P))
+    {p : MvPolynomial (Σ _ : Fin 3, ι) alg_closure_Q} {d : Fin 3 →₀ ℕ}
+    (hp : IsWeightedHomogeneous (fun s : Σ _ : Fin 3, ι =&gt; Finsupp.single s.1 1) p d)
+    (h : ∀ P Q, eval (fun s =&gt; x (![P, Q, P + Q] s.1) s.2) p = 0) (R : Type) [CommRing R]
+    (e : alg_closure_Q →+* R) (P Q : additive_monoid_hom_to_obj A (e.comp (algebraMap K alg_closure_Q))) {y : Fin 3 → ι →
+      R}
+    (hy : ∀ j, c.w511621 (![P, Q, P + Q] j).v036027 (y j)) :
+      eval₂ e (fun s =&gt; y s.1 s.2) p = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w896325 (c : w150003 A.X ι) {x : w316265 A → ι →
+    w456366} (hx : ∀ P, c.w511621 P.v036027 (x P))
+    {p : MvPolynomial (Σ _ : Fin 3, ι) w456366} {d : Fin 3 →₀ ℕ}
+    (hp : IsWeightedHomogeneous (fun s : Σ _ : Fin 3, ι =&gt; Finsupp.single s.1 1) p d)
+    (h : ∀ P Q, eval (fun s =&gt; x (![P, Q, P + Q] s.1) s.2) p = 0) (R : Type) [CommRing R]
+    (e : w456366 →+* R) (P Q : w765524 A (e.comp (algebraMap K w456366))) {y : Fin 3 → ι →
+      R}
+    (hy : ∀ j, c.w511621 (![P, Q, P + Q] j).v036027 (y j)) :
+      eval₂ e (fun s =&gt; y s.1 s.2) p = 0</pre></details><div class="docstring"><p class="stmt">Same additivity-vanishing result as additivity_of_weighted_homogeneous_eval_finite_index but for a general (possibly infinite) index type ι instead of Fin n.</p><p class="mean">Generalizes polynomial vanishing transfer to arbitrary index types.</p></div><div class="decl-meta small muted">lines 195–205 · proof 35 B · sig 582 B · tags: polynomial, additivity, weighted-homogeneous, evaluation</div></section><section class="decl" id="u156577" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156577">zero_set_of_continuous_function_on_compact_is_closed</a><code class="decl-old">w403962.w730781.w967993</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=221">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zero_set_of_continuous_function_on_compact_is_closed {K : Set E} (hK : IsCompact K) (w130284 : ContinuousOn g K)
+    (ne : ∀ k ∈ K, g k ≠ 0) :
+    IsClosed (scaled_value_set K g)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w967993 {K : Set E} (hK : IsCompact K) (w130284 : ContinuousOn g K)
+    (ne : ∀ k ∈ K, g k ≠ 0) :
+    IsClosed (w326691 K g)</pre></details><div class="docstring"><p class="stmt">If g is continuous on a compact set K and nowhere zero on K, then the set where g vanishes intersected with K is closed.</p><p class="mean">The zero locus of a nowhere-vanishing continuous function on a compact set is closed.</p></div><div class="decl-meta small muted">lines 221–240 · proof 993 B · sig 139 B · tags: topology, compactness, continuity, closed-set</div></section><section class="decl" id="u156578" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156578">local_surjectivity_via_neighborhood</a><code class="decl-old">w403962.w730781.w950073</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=243">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem local_surjectivity_via_neighborhood (h : single_function_nonvanishing_structure U g)
+    (h₁ : proportional_local_section_condition U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U)
+    {N : Set (ℂ × E)} (hN : N ∈ 𝓝 (1, u₀)) :
+    ∀ᶠ z in 𝓝 (g u₀), z ∈ scaled_value_set U g → ∃ w ∈ N, w.1 • g w.2 = z</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w950073 (h : w213930 U g)
+    (h₁ : w780272 U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U)
+    {N : Set (ℂ × E)} (hN : N ∈ 𝓝 (1, u₀)) :
+    ∀ᶠ z in 𝓝 (g u₀), z ∈ w326691 U g → ∃ w ∈ N, w.1 • g w.2 = z</pre></details><div class="docstring"><p class="stmt">Under conditions on U and g, near g(u₀) every point z in a certain set is expressible as w.1 • g(w.2) for some w in a neighborhood N of (1,u₀).</p><p class="mean">Local surjectivity of a scaled map near a point.</p></div><div class="decl-meta small muted">lines 243–277 · proof 1896 B · sig 243 B · tags: local_surjectivity, neighborhood, complex_analysis</div></section><section class="decl" id="u156579" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156579">monic_poly_derivative_nonzero_at_separated_root</a><code class="decl-old">w403962.w730781.w831448</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=279">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem monic_poly_derivative_nonzero_at_separated_root {κ : Type} [Fintype κ]
+    {Q : Polynomial (MvPolynomial κ ℂ)} (hQ : Q.Monic)
+    {α : Type} {l : Filter α} {η : α → κ → ℂ} {t : α → ℂ} {p : (κ → ℂ) × ℂ}
+    (h : Tendsto (fun a =&gt; (η a, t a)) l (𝓝 p)) {δ : ℝ} (hδ : 0 &lt; δ)
+    (h₁ : ∃ᶠ a in l, (Q.map (eval (η a))).Separable ∧ Q.eval₂ (eval (η a)) (t a) = 0 ∧
+      ∀ r ≠ t a, Q.eval₂ (eval (η a)) r = 0 → δ ≤ ‖t a - r‖) :
+    Q.derivative.eval₂ (eval p.1) p.2 ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w831448 {κ : Type} [Fintype κ]
+    {Q : Polynomial (MvPolynomial κ ℂ)} (hQ : Q.Monic)
+    {α : Type} {l : Filter α} {η : α → κ → ℂ} {t : α → ℂ} {p : (κ → ℂ) × ℂ}
+    (h : Tendsto (fun a =&gt; (η a, t a)) l (𝓝 p)) {δ : ℝ} (hδ : 0 &lt; δ)
+    (h₁ : ∃ᶠ a in l, (Q.map (eval (η a))).Separable ∧ Q.eval₂ (eval (η a)) (t a) = 0 ∧
+      ∀ r ≠ t a, Q.eval₂ (eval (η a)) r = 0 → δ ≤ ‖t a - r‖) :
+    Q.derivative.eval₂ (eval p.1) p.2 ≠ 0</pre></details><div class="docstring"><p class="stmt">If a monic polynomial Q has roots t(a) that are δ-separated from other roots and Q is separable along a filter limit, then Q&#x27;s derivative evaluated at_matrix_step_filtration_foundations the limit point is nonzero.</p><p class="mean">A separated simple root implies nonzero derivative at_matrix_step_filtration_foundations the limit.</p></div><div class="decl-meta small muted">lines 279–306 · proof 1146 B · sig 503 B · tags: polynomial, separable, monic, derivative, filter_limit</div></section><section class="decl" id="u156580" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156580">separated_root_gap_bound</a><code class="decl-old">w403962.w730781.w933850</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=308">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem separated_root_gap_bound (h : single_function_nonvanishing_structure U g)
+    (h₁ : proportional_local_section_condition U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U) {κ : Type}
+    [Fintype κ] (L : (ι → ℂ) →L[ℂ] κ → ℂ) {Γ : (ℂ × E) ≃L[ℂ] κ → ℂ}
+    (w614768 : HasStrictFDerivAt (fun w : ℂ × E =&gt; L (w.1 • g w.2)) (Γ : ℂ × E →L[ℂ] _) (1, u₀))
+    (k : MvPolynomial ι ℂ) {Q : ι → Polynomial (MvPolynomial κ ℂ)} (w413276 : ∀ i, (Q i).Monic)
+    (w022064 : ∀ i, ∀ z ∈ scaled_value_set U g, (Q i).eval₂ (eval (L z)) (z i) = 0)
+    (t2 : ∀ z ∈ scaled_value_set U g, L z = L (g u₀) → z ≠ g u₀ → eval z k ≠ eval (g u₀) k) :
+    ∃ δ &gt; 0, ∀ᶠ w : ℂ × E in 𝓝 (1, u₀), ∀ z ∈ scaled_value_set U g, L z = L (w.1 • g w.2) →
+      eval z k ≠ eval (w.1 • g w.2) k → δ ≤ ‖eval (w.1 • g w.2) k - eval z k‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w933850 (h : w213930 U g)
+    (h₁ : w780272 U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U) {κ : Type}
+    [Fintype κ] (L : (ι → ℂ) →L[ℂ] κ → ℂ) {Γ : (ℂ × E) ≃L[ℂ] κ → ℂ}
+    (w614768 : HasStrictFDerivAt (fun w : ℂ × E =&gt; L (w.1 • g w.2)) (Γ : ℂ × E →L[ℂ] _) (1, u₀))
+    (k : MvPolynomial ι ℂ) {Q : ι → Polynomial (MvPolynomial κ ℂ)} (w413276 : ∀ i, (Q i).Monic)
+    (w022064 : ∀ i, ∀ z ∈ w326691 U g, (Q i).eval₂ (eval (L z)) (z i) = 0)
+    (t2 : ∀ z ∈ w326691 U g, L z = L (g u₀) → z ≠ g u₀ → eval z k ≠ eval (g u₀) k) :
+    ∃ δ &gt; 0, ∀ᶠ w : ℂ × E in 𝓝 (1, u₀), ∀ z ∈ w326691 U g, L z = L (w.1 • g w.2) →
+      eval z k ≠ eval (w.1 • g w.2) k → δ ≤ ‖eval (w.1 • g w.2) k - eval z k‖</pre></details><div class="docstring"><p class="stmt">Under conditions on U, g, and a linear map L, there exists δ&gt;0 such that near (1,u₀), distinct evaluations of a multivariate polynomial k_flat_polynomial_setup at_matrix_step_filtration_foundations L-images are separated by at_matrix_step_filtration_foundations least δ.</p><p class="mean">Provides a uniform lower bound on gaps between distinct polynomial evaluations.</p></div><div class="decl-meta small muted">lines 308–352 · proof 2165 B · sig 816 B · tags: separation, polynomial_evaluation, bound, neighborhood</div></section><section class="decl" id="u156581" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156581">construct_polynomial_with_nonvanishing_derivative</a><code class="decl-old">w403962.w730781.w663871</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=355">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem construct_polynomial_with_nonvanishing_derivative (h : single_function_nonvanishing_structure U g)
+    (h₁ : proportional_local_section_condition U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U) :
+    ∃ (L : Matrix (Fin (Module.finrank ℂ E + 1)) ι ℂ) (k : MvPolynomial ι ℂ)
+      (j : MvPolynomial (Fin (Module.finrank ℂ E + 1)) ℂ →ₐ[ℂ] MvPolynomial ι ℂ)
+      (P : Polynomial (MvPolynomial (Fin (Module.finrank ℂ E + 1)) ℂ)),
+      (∀ η, ∃ (t : E) (c : ℂ), L.mulVec (fderiv ℂ g u₀ t + c • g u₀) = η) ∧
+      (∀ i, j (X i) = ∑ l, C (L i l) * X l) ∧
+      (∀ z ∈ scaled_value_set U g, eval z (P.eval₂ j.toRingHom k) = 0) ∧
+      eval (g u₀) (P.derivative.eval₂ j.toRingHom k) ≠ 0 ∧
+      ∀ (a b : MvPolynomial ι ℂ) (Q : Polynomial (MvPolynomial ι ℂ)),
+        (∃ z ∈ scaled_value_set U g, eval z b ≠ 0) → Q.Monic →
+        (∀ z ∈ scaled_value_set U g, eval z ((Q.scaleRoots b).eval a) = 0) →
+        ∃ G : Polynomial _, ∀ z ∈ scaled_value_set U g,
+          eval z (a * P.derivative.eval₂ j.toRingHom k - G.eval₂ j.toRingHom k * b) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w663871 (h : w213930 U g)
+    (h₁ : w780272 U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U) :
+    ∃ (L : Matrix (Fin (Module.finrank ℂ E + 1)) ι ℂ) (k : MvPolynomial ι ℂ)
+      (j : MvPolynomial (Fin (Module.finrank ℂ E + 1)) ℂ →ₐ[ℂ] MvPolynomial ι ℂ)
+      (P : Polynomial (MvPolynomial (Fin (Module.finrank ℂ E + 1)) ℂ)),
+      (∀ η, ∃ (t : E) (c : ℂ), L.mulVec (fderiv ℂ g u₀ t + c • g u₀) = η) ∧
+      (∀ i, j (X i) = ∑ l, C (L i l) * X l) ∧
+      (∀ z ∈ w326691 U g, eval z (P.eval₂ j.toRingHom k) = 0) ∧
+      eval (g u₀) (P.derivative.eval₂ j.toRingHom k) ≠ 0 ∧
+      ∀ (a b : MvPolynomial ι ℂ) (Q : Polynomial (MvPolynomial ι ℂ)),
+        (∃ z ∈ w326691 U g, eval z b ≠ 0) → Q.Monic →
+        (∀ z ∈ w326691 U g, eval z ((Q.scaleRoots b).eval a) = 0) →
+        ∃ G : Polynomial _, ∀ z ∈ w326691 U g,
+          eval z (a * P.derivative.eval₂ j.toRingHom k - G.eval₂ j.toRingHom k * b) = 0</pre></details><div class="docstring"><p class="stmt">Given conditions on U and g, there exist a matrix L, multivariate polynomial k_flat_polynomial_setup, algebra homomorphism j, and polynomial P such that P composed with j vanishes on a set, its derivative does not vanish at_matrix_step_filtration_foundations g(u₀), and a divisibility condition holds.</p><p class="mean">Constructs a polynomial system with nonvanishing derivative for implicit function arguments.</p></div><div class="decl-meta small muted">lines 355–533 · proof 9804 B · sig 1009 B · tags: implicit_function, polynomial_construction, nonvanishing_derivative, matrix</div></section><section class="decl" id="u156582" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u156582">clear_denominator_for_polynomial_ratio</a><code class="decl-old">w403962.w730781.w745874</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M39667.lean&amp;line=535">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem clear_denominator_for_polynomial_ratio (h : single_function_nonvanishing_structure U g)
+    (h₁ : proportional_local_section_condition U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U)
+    {a b : MvPolynomial ι ℂ} (hb : ∃ u ∈ U, ∃ c : ℂ, eval (c • g u) b ≠ 0)
+    {Q : Polynomial (MvPolynomial ι ℂ)} (hQ : Q.Monic)
+    (h₂ : ∀ u ∈ U, ∀ c : ℂ, eval (c • g u) b ≠ 0 →
+      Q.eval₂ (eval (c • g u)) (eval (c • g u) a / eval (c • g u) b) = 0) :
+    ∃ a&#x27; b&#x27; : MvPolynomial ι ℂ, eval (g u₀) b&#x27; ≠ 0 ∧
+      ∀ u ∈ U, ∀ c : ℂ, eval (c • g u) (a * b&#x27; - a&#x27; * b) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w745874 (h : w213930 U g)
+    (h₁ : w780272 U fun _ : Unit =&gt; g) {u₀ : E} (hu : u₀ ∈ U)
+    {a b : MvPolynomial ι ℂ} (hb : ∃ u ∈ U, ∃ c : ℂ, eval (c • g u) b ≠ 0)
+    {Q : Polynomial (MvPolynomial ι ℂ)} (hQ : Q.Monic)
+    (h₂ : ∀ u ∈ U, ∀ c : ℂ, eval (c • g u) b ≠ 0 →
+      Q.eval₂ (eval (c • g u)) (eval (c • g u) a / eval (c • g u) b) = 0) :
+    ∃ a&#x27; b&#x27; : MvPolynomial ι ℂ, eval (g u₀) b&#x27; ≠ 0 ∧
+      ∀ u ∈ U, ∀ c : ℂ, eval (c • g u) (a * b&#x27; - a&#x27; * b) = 0</pre></details><div class="docstring"><p class="stmt">Given a monic polynomial Q whose roots are ratios a/b on a set, there exist polynomials a&#x27;, b&#x27; with b&#x27; nonzero at_matrix_step_filtration_foundations g(u₀) such that a*b&#x27; - a&#x27;*b vanishes on the set.</p><p class="mean">Clears denominators to convert a ratio-root condition into a polynomial identity.</p></div><div class="decl-meta small muted">lines 535–556 · proof 687 B · sig 538 B · tags: polynomial, ratio, clearing_denominators, monic</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u156567" data-anchor="u156567">section_ring_hom_via_spec_iso</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u156566" data-anchor="u156566">weighted_homogeneous_eval_factorization</a><a href="#u156568" data-anchor="u156568">section_eval_equals_ring_hom</a><a href="#u156569" data-anchor="u156569">naturality_in_scheme_morphism</a><a href="#u156570" data-anchor="u156570">on_affine_spec</a><a href="#u156571" data-anchor="u156571">basic_open_nonvanishing_criterion</a><a href="#u156572" data-anchor="u156572">existence_of_interpolating_section</a><a href="#u156573" data-anchor="u156573">fibers_of_lft_are_dense</a><a href="#u156574" data-anchor="u156574">section_vanishing_on_all_points_is_zero</a><a href="#u156575" data-anchor="u156575">additivity_of_weighted_homogeneous_eval_finite_index</a><a href="#u156576" data-anchor="u156576">additivity_of_weighted_homogeneous_eval_general_index</a><a href="#u156577" data-anchor="u156577">zero_set_of_continuous_function_on_compact_is_closed</a><a href="#u156578" data-anchor="u156578">local_surjectivity_via_neighborhood</a><a href="#u156579" data-anchor="u156579">monic_poly_derivative_nonzero_at_separated_root</a><a href="#u156580" data-anchor="u156580">separated_root_gap_bound</a><a href="#u156581" data-anchor="u156581">construct_polynomial_with_nonvanishing_derivative</a><a href="#u156582" data-anchor="u156582">clear_denominator_for_polynomial_ratio</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/entropy_difference_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/entropy_difference_identity.lean (project-zeros; old path P/M06778.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M06778.lean" data-proposed="Modules/entropy_difference_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/entropy_difference_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/entropy_difference_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M06778.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/entropy_difference_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M06778.lean</code> · old module <code>P.M06778</code> · proposed module <code>Modules.entropy_difference_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">81 lines</span>
+    <span class="pill">3,349 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/coefficient_function_type_cone_evaluation_bounds_3.html">Modules/coefficient_function_type_cone_evaluation_bounds_3.lean</a> <span class="small muted">old: P/M18644.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_iterative_bound.html">Modules/main_iterative_bound.lean</a> <span class="small muted">old: P/M69342.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u256734"><span class="mini-kind">lemma</span> extension_by_zero_outside_support</a></li><li><a href="#u256735"><span class="mini-kind">lemma</span> smul_indicator_eq_zero_outside</a></li><li><a href="#u256736"><span class="mini-kind">lemma</span> bilinear_form_smul_indicator</a></li><li><a href="#u256737"><span class="mini-kind">lemma</span> bilinear_form_smul_indicator_to_real</a></li><li><a href="#u256738"><span class="mini-kind">theorem</span> entropy_difference_identity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u256734" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u256734">extension_by_zero_outside_support</a><span class="pill private">private</span><code class="decl-old">w920300.w047857.w644876.w723703</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M06778.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma extension_by_zero_outside_support (hUI : U ⊆ open_interval_one_to_p p) {f : ℝ → ℝ≥0} (hf : ∀ μ ∉ U, f μ = 0) :
+    w883580.v036057 p f = f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w723703 (hUI : U ⊆ v383305 p) {f : ℝ → ℝ≥0} (hf : ∀ μ ∉ U, f μ = 0) :
+    w883580.v036057 p f = f</pre></details><div class="docstring"><p class="stmt">If a function f vanishes outside U and U is contained in the domain of p, then extending f by zero via p recovers f.</p><p class="mean">Shows that extension-by-zero is the identity when support is contained.</p></div><div class="decl-meta small muted">lines 16–23 · proof 176 B · sig 128 B · tags: extension, support, function</div></section><section class="decl" id="u256735" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u256735">smul_indicator_eq_zero_outside</a><span class="pill private">private</span><code class="decl-old">w920300.w047857.w644876.w933286</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M06778.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma smul_indicator_eq_zero_outside (x : ℝ≥0) : ∀ μ ∉ U, (x • w868153 U) μ = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w933286 (x : ℝ≥0) : ∀ μ ∉ U, (x • w868153 U) μ = 0</pre></details><div class="docstring"><p class="stmt">For x_algebraic_group_decomposition : ℝ≥0 and any μ not in U, the scalar multiple x_algebraic_group_decomposition • indicator_U evaluated at_matrix_step_filtration_foundations μ equals 0.</p><p class="mean">Scalar multiple of an indicator function vanishes outside the set.</p></div><div class="decl-meta small muted">lines 26–29 · proof 68 B · sig 77 B · tags: indicator, scalar-multiplication, measure, NNReal</div></section><section class="decl" id="u256736" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u256736">bilinear_form_smul_indicator</a><span class="pill private">private</span><code class="decl-old">w920300.w047857.w644876.w982978</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M06778.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma bilinear_form_smul_indicator (hUI : U ⊆ open_interval_one_to_p p) (a b : ℝ≥0) :
+    inner_product_module_map_teichmuller p (w883580.v036057 p (a • w868153 U)) (w883580.v036057 p (b • w868153 U)) =
+      (a : ℝ) * b * inner_product_module_map_teichmuller p (w868153 U) (w868153 U)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w982978 (hUI : U ⊆ v383305 p) (a b : ℝ≥0) :
+    w025060 p (w883580.v036057 p (a • w868153 U)) (w883580.v036057 p (b • w868153 U)) =
+      (a : ℝ) * b * w025060 p (w868153 U) (w868153 U)</pre></details><div class="docstring"><p class="stmt">For U ⊆ support(p), the bilinear form inner_product_module_map_teichmuller applied to a•1_U and b•1_U equals a*b*⟨1_U,1_U⟩.</p><p class="mean">Bilinear form on scaled indicator functions factors as product of scalars.</p></div><div class="decl-meta small muted">lines 31–40 · proof 195 B · sig 212 B · tags: bilinear-form, indicator, scaling, inner-product</div></section><section class="decl" id="u256737" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u256737">bilinear_form_smul_indicator_to_real</a><span class="pill private">private</span><code class="decl-old">w920300.w047857.w644876.w402908</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M06778.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma bilinear_form_smul_indicator_to_real (hUI : U ⊆ open_interval_one_to_p p) (b : ℝ≥0) :
+    inner_product_module_map_teichmuller p (w883580.v036057 p (b • w868153 U)) (w883580.v036057 p fun μ =&gt; μ.toNNReal) =
+      (b : ℝ) * inner_product_module_map_teichmuller p (w868153 U) (w868153 U)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w402908 (hUI : U ⊆ v383305 p) (b : ℝ≥0) :
+    w025060 p (w883580.v036057 p (b • w868153 U)) (w883580.v036057 p fun μ =&gt; μ.toNNReal) =
+      (b : ℝ) * w025060 p (w868153 U) (w868153 U)</pre></details><div class="docstring"><p class="stmt">For U ⊆ support(p), the bilinear form on b•1_U and the all-ones map equals b*⟨1_U,1_U⟩.</p><p class="mean">Bilinear form pairing scaled indicator with constant_polynomial_degree_bound_instances function simplifies.</p></div><div class="decl-meta small muted">lines 42–54 · proof 371 B · sig 210 B · tags: bilinear-form, indicator, scaling, NNReal</div></section><section class="decl" id="u256738" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u256738">entropy_difference_identity</a><code class="decl-old">w920300.w047857.w644876.w066037</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M06778.lean&amp;line=56">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem entropy_difference_identity (hU : MeasurableSet U) (hUI : U ⊆ open_interval_one_to_p p) (hc : antitone_finitely_supported n c) :
+    cone_pairing_sum p n (decreasing_scalar_cone_sequence r n (w868153 U)) (scalar_multiple_of_set_sequence c U) -
+        cone_pairing_sum p n (fun i : Fin (r + 1) =&gt; (i : ℕ) • w883580.Cone.w398937 n (w868153 U)) (scalar_multiple_of_set_sequence c U) =
+      weighted_cone_sum_cone_evaluation_bounds_3 p n (scalar_multiple_of_set_sequence c U)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w066037 (hU : MeasurableSet U) (hUI : U ⊆ v383305 p) (hc : w228431 n c) :
+    w183652 p n (v993865 r n (w868153 U)) (w908345 c U) -
+        w183652 p n (fun i : Fin (r + 1) =&gt; (i : ℕ) • w883580.Cone.w398937 n (w868153 U)) (w908345 c U) =
+      w852782 p n (w908345 c U)</pre></details><div class="docstring"><p class="stmt">The difference of two entropy-like quantities cone_pairing_sum equals weighted_cone_sum_cone_evaluation_bounds_3, under measurability and support conditions.</p><p class="mean">Expresses a difference of entropy terms as a single remainder quantity.</p></div><div class="decl-meta small muted">lines 56–85 · proof 1245 B · sig 284 B · tags: entropy, measure, difference, identity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u256734" data-anchor="u256734">extension_by_zero_outside_support</a><a href="#u256735" data-anchor="u256735">smul_indicator_eq_zero_outside</a><a href="#u256736" data-anchor="u256736">bilinear_form_smul_indicator</a><a href="#u256737" data-anchor="u256737">bilinear_form_smul_indicator_to_real</a><a href="#u256738" data-anchor="u256738">entropy_difference_identity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

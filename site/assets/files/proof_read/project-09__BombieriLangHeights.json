@@ -1,0 +1,161 @@
+{
+ "spine": "project-09__BombieriLangHeights",
+ "project": "project-09",
+ "statement": "BombieriLangHeights",
+ "status": "ok",
+ "prompt_est_tokens": 31281,
+ "result": {
+  "statement_plain": "The theorem proved by the spine is `BombieriLangHeights.ExplicitlyComputed` (theorem `w349047.w765667`), i.e. the proposition `Arithmetic.SearchHeights.HyperbolicAlgorithm`. In ordinary mathematics: there exists a partial recursive function f, taking as input a natural number N, a 'search procedure' w (a signed sum of products of variables, i.e. an integer multivariate polynomial encoded as `List (Bool × List ℕ)`), two lists G, H of search procedures, and a degree d, and outputting a constant C, such that whenever (i) w, viewed as a polynomial in one variable over ℚ, is irreducible, (ii) w vanishes at some θ ∈ ℂ, (iii) the common zero sets zerosOf θ N G and zerosOf θ N H in ℂ^N are closed under scalar multiplication, and (iv) zerosOf θ N G \\ {0} is hyperbolic modulo zerosOf θ N H (any two points joined by arbitrarily short chains of holomorphic disk steps are proportional or both lie in the other set), then for every number field F of degree d over ℚ and every t ∈ F that is a root of w, every point y in zerosOf t N G \\ zerosOf t N H satisfies logHeight y ≤ C · (1 + Real.log |discr F|). Note: the public file also defines `Statement := WithForms ∧ FromEquations ∧ ExplicitlyComputed`, but the spine only proves the `ExplicitlyComputed` conjunct.",
+  "proof_sketch": "## Step 0 — What has to be proved\n`ExplicitlyComputed` is by definition `Arithmetic.SearchHeights.HyperbolicAlgorithm`, an existential statement about a partial recursive (`Partrec`) function producing height bounds. The proof splits into a *transport* half (reconciling the public definitions with the internal ones) and a *construction* half (building the algorithm from seven ingredient packages).\n\n## Step 1 — Definitional identification of the vocabularies (`w349047.w685450`)\n`w685450` is a four-fold conjunction proved by `⟨rfl, rfl, rfl, rfl⟩`: `SearchProcedure = v107705`, `SearchProcedure.val = v107705.val`, `Space = v506607`, and `zerosOf = w410638`. This is pure boilerplate: the public definitions are literally the internal ones, so no mathematical content is needed — it just lets the internal theorem be transported.\n\n## Step 2 — Chain correspondence (`w349047.w872054`)\n`Chain S L p q ↔ w439130.w772194.v887503 S L p q`, proved by `constructor` followed by `induction` on each inductive relation. The `refl` and `step` constructors of the two inductives have literally the same arguments (including the recursive hypothesis `Chain S L p (X 0)`), so each direction is a two-case induction that re-applies the matching constructor. This is the only genuinely inductive step in the transport half.\n\n## Step 3 — HyperbolicModulo correspondence (`w349047.w103298`)\n`HyperbolicModulo S Δ ↔ w910908 S Δ`. Term-mode: both directions are `fun h p hp q hq hc => h p hp q hq fun ε hε => (hc ε hε).imp fun L hL => ⟨hL.1, (w872054 S L p q).? hL.2⟩`, i.e. the only work is rewriting the chain hypothesis inside the `∀ ε > 0, ∃ L < ε` quantifier via `w872054`.\n\n## Step 4 — Reduction to the internal theorem (`w349047.iff`)\n`iff : ExplicitlyComputed ↔ (type_of% @w439130.w824234.w203157)`. Both directions destructure `⟨f, hf, h⟩` and re-apply `h` after converting the `HyperbolicModulo` hypothesis with `(w103298 _ _).1` / `.2`. The `type_of%` wrapper is a technical device to state the equivalence at the level of the theorem's type; mathematically this step says: *the public goal is exactly the internal statement `w846844`*.\n\n## Step 5 — The internal theorem (`w439130.w824234.w203157`)\n`w203157 : w846844 := w157048 w545722 w071427 w590671 w350089 v547797 w284468 w032274`, matching the implication chain `w871674 : w173926 → w200664 → w717639 → w032250 → v587365 → w037448 → w975080 → w846844`. So everything reduces to supplying seven ingredients.\n\n## Step 6 — The seven ingredients\n1. **`w545722 : w173926`** (evaluation is a ring homomorphism): assembled from private lemmas `w887634` (additivity), `v701206` (subtraction), `v939105` (multiplication), `w572598` (commutes with `pderiv`), `w975827` (zero detection via coefficient counting, `w171154`), `w748205` (`p.val x = aeval x (ev p)`), and `v281767` (every `MvPolynomial ℕ ℤ` is represented by a search procedure of length exactly `∑ natAbs coeff`).\n2. **`w071427 : w200664`** (recursively enumerable predicate axioms): a structure instance whose nine fields are separate theorems — `w813258` (comp), `w730882` (and), `w535605` (or), `w751590` (ex), `w574251` (list-all), `w449407` (bounded-all), `w658861` (partial choice, via `Nat.rfindOpt`), `w629623` (total choice), `w390309` (list enumeration). Verbose but essential recursion theory.\n3. **`w590671 : w717639`** := `w912455 w545722 w347299` (closure of arithmetically definable relations, including invariance under `σ : ℂ →+* ℂ`).\n4. **`w350089 : w032250`** := `w897952 w545722 w347299 w590671` (closure of recursion-scheme-definable functions under arithmetic, det, sums/products, bounded quantifiers).\n5. **`v547797 : v587365`** (computable height-bound framework) := `w023045 (w548268.mono w027122.w043856) w835320 w563051 w665327 w263652`, where `w043856` gives the Ackermann(15) growth bound, `w835320` the pair-membership property, `w563051` the derivation basis, `w665327` the determinant evaluation map, `w263652` the differential-form localization.\n6. **`w284468 : w037448`** := `w610871 w054796 w563051 w665327` (number-field property + isomorphism invariance of `w206673`).\n7. **`w032274 : w975080`** := `w816430 w772194.w594052 w284468`, where `w816430` reduces to a number field via `w991367` (adjoin is finite degree) and transports by the ring equivalence `v831783`.\n\n## Step 7 — Construction of the algorithm inside `w157048`\n- From `hDL` (w717639) and `w762939` (w032250), `w682138` shows the *trunc condition* `w289150` (w vanishes at `x 0`; all of G vanishes on `trunc N x`; some procedure of H does not; `x (b+1) = 1`) is representable, yielding a computable `E` and predicate `P`.\n- From `hS` (v587365) obtain the computable cost `c` and certifying predicate `P`.\n- Define `Q` as the bounded-∀ predicate `∀ b < N, P ((N+1, E ((N,w,G,H),b)), s b) ∧ c (s b) d ≤ cost`; show `REPred Q` using `w974015.w453425`, `and`, `comp` with the computable maps `hgd`, `w379370`, and `w696983`.\n- Apply partial choice `w658861` to get a partial recursive `g` returning a witness together with a cost bound; the algorithm is `g` composed with `Prod.snd`.\n- **Correctness.** Given `N w G H θ` with the four hypotheses, `d`, a number field `F` with `finrank ℚ F = d`, `t ∈ F` a root of `w`, and `y ∈ zerosOf t N G \\ zerosOf t N H`:\n  - If `y = 0`, `logHeight_zero` plus `w392457` (`0 ≤ 1 + log |discr F|`) finishes.\n  - Otherwise pick `b` with `y b ≠ 0`. For each `b < N`, `hgen` produces a witness `s b` using `w358638`, which internally uses `w855205` (an automorphism `σ : ℂ ≃+* ℂ` sending `x 0` to `θ`), `hDL.map` to transport `w289150`, the key step `w952614`, and the isomorphism invariance `w037448.2` together with the adjoin equality `w742652 (N+1) (σ ∘ x) = (w742652 (N+1) x).map σ`.\n  - `choose s` and bound the total cost by `∑ b, c (s b) d` via `Finset.single_le_sum`; this shows the input is in the domain of `g` and `g` returns `p = (List.ofFn s, ∑ c (s b) d)`.\n  - Get `σ : F →+* ℂ` with `σ t = θ` from `w252295` (using `w134314` to convert `SearchProcedure.val` into `Polynomial.aeval`, and `w609544` for the minimal polynomial).\n  - Rescale: `y' = Fin.cons t ((y b)⁻¹ • y)`, `zc = (σ (y b))⁻¹ • (σ ∘ y)`, and `x` the complex sequence extending `σ ∘ y'`. Then `trunc N x = v749107 θ zc` by `w343182`, and `e.val (v749107 θ (σ ∘ y)) = σ (e.val (v749107 t y))` by `w428092` (using `v780369` and `hσ`). Hence `zc ∈ w410638 θ N G` (from `hG`) and some `e ∈ H` has `e.val (v749107 θ zc) ≠ 0` (else `hH` plus `map_eq_zero` contradicts `y ∉ zerosOf t N H`). So `w289150 ((N,w,G,H),b) x` holds.\n  - Apply `hPs.1` (the analytic bound from v587365) to get `logHeight (Fin.cons 1 y') ≤ p.2 * (1 + Real.log |discr F|)`.\n  - Final chain: `logHeight y ≤ logHeight (Fin.cons 1 (Fin.cons t ((y b)⁻¹ • y)))` by `w124206` (via `logHeight_smul_eq_logHeight` and `logHeight_comp_le`), `≤ w800715`, `≤ p.2 * (1 + log |discr F|)` by `mul_le_mul_of_nonneg_right` with the cost bound `hcb` and `w392457`.\n\n## Step 8 — Conclusion (`w349047.w765667`)\n`w765667 : ExplicitlyComputed := iff.2 w439130.w824234.w203157`: feed the internal theorem through the transport equivalence.",
+  "key_lemmas": [
+   {
+    "lean": "w349047.w685450",
+    "claim": "SearchProcedure, SearchProcedure.val, Space and zerosOf are definitionally equal (rfl) to the internal v107705, its .val, v506607 and w410638.",
+    "role": "Identifies public and internal vocabularies so the internal theorem can be transported; pure boilerplate."
+   },
+   {
+    "lean": "w349047.w872054",
+    "claim": "Chain S L p q ↔ w439130.w772194.v887503 S L p q, by induction on both inductives (refl/step constructors match).",
+    "role": "Chain-level correspondence between public and internal hyperbolicity."
+   },
+   {
+    "lean": "w349047.w103298",
+    "claim": "HyperbolicModulo S Δ ↔ w910908 S Δ, via w872054 applied inside the ε-L quantifier.",
+    "role": "Transfers the hyperbolicity-modulo hypothesis across the two definitions."
+   },
+   {
+    "lean": "w349047.iff",
+    "claim": "ExplicitlyComputed ↔ (type_of% @w439130.w824234.w203157).",
+    "role": "Reduces the public goal to the internal theorem w203157."
+   },
+   {
+    "lean": "w349047.w765667",
+    "claim": "ExplicitlyComputed := iff.2 w203157.",
+    "role": "Final theorem."
+   },
+   {
+    "lean": "w439130.w824234.w203157",
+    "claim": "w846844 := w157048 w545722 w071427 w590671 w350089 v547797 w284468 w032274.",
+    "role": "Internal theorem: feeds the seven ingredients into the construction."
+   },
+   {
+    "lean": "w439130.w824234.w871674",
+    "claim": "w173926 → w200664 → w717639 → w032250 → v587365 → w037448 → w975080 → w846844.",
+    "role": "The implication chain specifying the seven ingredients."
+   },
+   {
+    "lean": "w439130.V.w052580.w545722",
+    "claim": "w173926: the evaluation map on signed lists is additive/multiplicative, commutes with pderiv, detects zero, agrees with aeval, and represents every polynomial with exact length.",
+    "role": "Ingredient 1: search procedures faithfully encode integer polynomials."
+   },
+   {
+    "lean": "w439130.w824234.w071427",
+    "claim": "w200664: recursively enumerable predicates are closed under comp/and/or/ex/bounded-∀, with partial and total choice and list enumeration.",
+    "role": "Ingredient 2: recursion-theoretic machinery to build the algorithm."
+   },
+   {
+    "lean": "w439130.w824234.w590671",
+    "claim": "w717639: arithmetically definable relations closed under the logical operations and under σ : ℂ →+* ℂ.",
+    "role": "Ingredient 3."
+   },
+   {
+    "lean": "w439130.w824234.w350089",
+    "claim": "w032250: recursion-scheme-definable functions closed under arithmetic, det, sums/products, bounded quantifiers.",
+    "role": "Ingredient 4."
+   },
+   {
+    "lean": "w439130.w824234.v547797",
+    "claim": "v587365: a computable cost function and certifying predicate exist (via w023045).",
+    "role": "Ingredient 5: the computable analytic height bound."
+   },
+   {
+    "lean": "w439130.w824234.w284468",
+    "claim": "w037448: number-field property of w206673 plus invariance under field isomorphism.",
+    "role": "Ingredient 6."
+   },
+   {
+    "lean": "w439130.w824234.w032274",
+    "claim": "w975080: homogeneous-polynomial adjoin condition (via w816430, w991367).",
+    "role": "Ingredient 7."
+   },
+   {
+    "lean": "w439130.w824234.w871674.w157048",
+    "claim": "w871674: builds the partial recursive algorithm via w682138 + choice w658861 and proves correctness using w358638, w252295, w124206, w392457, w343182, v780369.",
+    "role": "The actual construction of the algorithm and its correctness proof."
+   },
+   {
+    "lean": "w439130.w824234.w871674.w358638",
+    "claim": "Under the irreducibility/closure/separation hypotheses and w289150, w206673 (w742652 (N+1) x) holds (via w855205, w952614, isomorphism invariance).",
+    "role": "Converts the hyperbolicity hypothesis into the analytic Schanuel-type conclusion."
+   },
+   {
+    "lean": "w439130.w824234.w871674.w124206",
+    "claim": "logHeight y ≤ logHeight (Fin.cons 1 (Fin.cons t ((y b)⁻¹ • y))).",
+    "role": "Height comparison after rescaling and appending."
+   },
+   {
+    "lean": "w439130.w824234.w871674.w392457",
+    "claim": "0 ≤ 1 + Real.log |(discr F : ℝ)| for any number field F.",
+    "role": "Nonnegativity needed for the final multiplication and the y = 0 case."
+   },
+   {
+    "lean": "w439130.w824234.w871674.w252295",
+    "claim": "For roots t of an irreducible rational polynomial in F and θ in ℂ, there is σ : F →+* ℂ with σ t = θ.",
+    "role": "Embeds the number field into ℂ matching the complex root."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding / rfl identification of public and internal vocabularies",
+   "Induction on two syntactically identical inductive relations (Chain) to transfer hyperbolicity",
+   "Hypothesis transport through an iff (w103298) inside a ∀∃ quantifier",
+   "Recursion theory: partial recursive choice (Nat.rfindOpt), bounded universal quantification over a computable bound, cost aggregation by Finset.sum",
+   "Encoding integer multivariate polynomials as signed lists with exact length control (∑ natAbs coeff)",
+   "Analytic transfer: embedding a number field into ℂ sending a root to a root, rescaling by a nonzero coordinate, and transporting the trunc condition along the embedding",
+   "Height comparison via logHeight_smul and logHeight_comp_le, closed by monotonicity of multiplication with a nonnegative discriminant term"
+  ],
+  "verbosity_notes": [
+   "The public statement file is a large library of definitions (Vojta, ABC Pair, scheme setting, divisorial models, height transfer, Brody cone, logarithmic heights) none of which is used by the final theorem except indirectly; the spine only needs SearchProcedure, .val, Space, Chain, HyperbolicModulo, zerosOf and ExplicitlyComputed.",
+   "w685450 is a four-fold conjunction of rfl equalities — pure boilerplate that could be replaced by `show`/`unfold` at the use sites.",
+   "w872054's two directions are literally the same tactic script (`induction` + re-apply constructor); could be written as `constructor <;> intro h <;> induction h <;> ...`.",
+   "w103298 is a term-mode wrapper around w872054 with `.imp`; a one-liner.",
+   "The `type_of% @w203157` wrapper in `iff` is a technical device to state the equivalence at the type level; the mathematical content is just the hypothesis transport.",
+   "w071427 is a nine-field structure instance, each field a separate theorem (w813258, w730882, w535605, w751590, w574251, w449407, w658861, w629623, w390309) — verbose but genuine recursion-theory bookkeeping.",
+   "Inside w157048, the `choose`/`Finset.single_le_sum` cost aggregation and the `List.ofFn`/`getD` manipulations are boilerplate; the mathematical core is the rescaling + embedding + trunc-condition verification.",
+   "The public file defines `Statement := WithForms ∧ FromEquations ∧ ExplicitlyComputed` but the spine proves only `ExplicitlyComputed`; the other conjuncts are not addressed."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w349047.w685450",
+    "why": "Pure rfl conjunction of definitional equalities; can be deleted and the equalities used inline (or replaced by `unfold`/`show`)."
+   },
+   {
+    "lean": "w349047.w872054",
+    "why": "The two induction directions are identical tactic scripts; merge into one `constructor <;> intro h <;> induction h` proof."
+   },
+   {
+    "lean": "w349047.w103298",
+    "why": "A thin wrapper around w872054; could be inlined into `iff` as a `simp only [w872054]`-style rewrite."
+   },
+   {
+    "lean": "w349047.iff",
+    "why": "Both directions are the same pattern; could be a single `Iff.intro` with the hypothesis transported by `w103298`, avoiding the `type_of%` wrapper if the statement allowed."
+   }
+  ],
+  "remaining_gaps": [
+   "Many predicates remain opaque propositions with only signatures: w502629 (has_transcendence_basis), w612203, w520654, w394570, w892421, w960877, w751228, w997034, w206673, w135607, v922859, w827334, w930427; their internal content is not visible.",
+   "Depth-4 theorems used in the construction (w952614, w855205, w673653, w556256, w055017, w991367, w594052, w043856's helpers) are given only by signature or partial source, so the exact analytic steps inside w358638 and w023045 are inferred from their statements.",
+   "The public `Statement` conjunction (WithForms ∧ FromEquations ∧ ExplicitlyComputed) is not proved by the spine; only the ExplicitlyComputed conjunct is.",
+   "The bodies of the private lemmas inside w023045 (w951798, w954971, w192296, w109872, w664822, w290712, w372815, w909081, w278528, w060208, w959385) are signatures only, so the assembly of v587365 is only partially visible."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 52220,
+  "total_tokens": 61191,
+  "completion_tokens": 8971,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2922
+  }
+ },
+ "finish_reason": "stop"
+}

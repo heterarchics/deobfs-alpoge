@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/valuation_bound_under_base_change.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/valuation_bound_under_base_change.lean (project-08; old path P/M73729.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-08" data-file="P/M73729.lean" data-proposed="Modules/valuation_bound_under_base_change.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-08/index.html">project-08</a><span class="sep">/</span><span class="current">Modules/valuation_bound_under_base_change.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/valuation_bound_under_base_change.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-08&file=P/M73729.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-08/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/valuation_bound_under_base_change.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M73729.lean</code> · old module <code>P.M73729</code> · proposed module <code>Modules.valuation_bound_under_base_change</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">203 lines</span>
+    <span class="pill">10,122 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-08/Modules/weierstrass_curve_j0_t.html">Modules/weierstrass_curve_j0_t.lean</a> <span class="small muted">old: P/M49856.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-08/Modules/implies_prop_implication_chain_c.html">Modules/implies_prop_implication_chain_c.lean</a> <span class="small muted">old: P/M95812.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u223655"><span class="mini-kind">lemma</span> valuation_12_implies_valuation_2_and_3</a></li><li><a href="#u223656"><span class="mini-kind">lemma</span> base_change_preserves_x_coordinate</a></li><li><a href="#u223657"><span class="mini-kind">lemma</span> x_coordinate_zero_determines_x_rep</a></li><li><a href="#u223658"><span class="mini-kind">lemma</span> valuation_bound_under_base_change</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u223655" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u223655">valuation_12_implies_valuation_2_and_3</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w059043</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M73729.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma valuation_12_implies_valuation_2_and_3 {L : Type} [Field L] [NumberField L]
+    (w : HeightOneSpectrum (𝓞 L)) (h12 : w.valuation L 12 = 1) :
+    w.valuation L 2 = 1 ∧ w.valuation L 3 = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w059043 {L : Type} [Field L] [NumberField L]
+    (w : HeightOneSpectrum (𝓞 L)) (h12 : w.valuation L 12 = 1) :
+    w.valuation L 2 = 1 ∧ w.valuation L 3 = 1</pre></details><div class="docstring"><p class="stmt">If a height-one spectrum valuation sends 12 to 1, then it sends both 2 and 3 to 1.</p><p class="mean">Derives individual prime valuations from the valuation of 12.</p></div><div class="decl-meta small muted">lines 14–37 · proof 862 B · sig 175 B · tags: valuation, number_field, height_one_spectrum</div></section><section class="decl" id="u223656" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u223656">base_change_preserves_x_coordinate</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w428505</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M73729.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma base_change_preserves_x_coordinate {L L&#x27; : Type} [Field L] [Field L&#x27;] [Algebra L L&#x27;]
+    (inductive_step_propagation : WeierstrassCurve L) (P : inductive_step_propagation.toAffine.Point) :
+    (Affine.Point.map (W&#x27; := inductive_step_propagation) (Algebra.ofId L L&#x27;)
+      (P : (inductive_step_propagation.baseChange L).toAffine.Point)).xRep 0 =
+      algebraMap L L&#x27; (P.xRep 0)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w428505 {L L&#x27; : Type} [Field L] [Field L&#x27;] [Algebra L L&#x27;]
+    (w234013 : WeierstrassCurve L) (P : w234013.toAffine.Point) :
+    (Affine.Point.map (W&#x27; := w234013) (Algebra.ofId L L&#x27;)
+      (P : (w234013.baseChange L).toAffine.Point)).xRep 0 =
+      algebraMap L L&#x27; (P.xRep 0)</pre></details><div class="docstring"><p class="stmt">The x_algebraic_group_decomposition-coordinate of an affine point on a Weierstrass curve is preserved under base_lift_frame_transfer change via algebraMap.</p><p class="mean">Shows x_algebraic_group_decomposition-coordinates commute with field_witt_vector_filtration_main extension for Weierstrass curve points.</p></div><div class="decl-meta small muted">lines 39–49 · proof 183 B · sig 289 B · tags: weierstrass_curve, base_change, algebra</div></section><section class="decl" id="u223657" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u223657">x_coordinate_zero_determines_x_rep</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w229706</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M73729.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma x_coordinate_zero_determines_x_rep {K : Type} [Field K] {W : WeierstrassCurve K}
+    {P Q : W.toAffine.Point} (hP : P ≠ 0) (hQ : Q ≠ 0) (h : P.xRep 0 = Q.xRep 0) :
+    P.xRep = Q.xRep</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w229706 {K : Type} [Field K] {W : WeierstrassCurve K}
+    {P Q : W.toAffine.Point} (hP : P ≠ 0) (hQ : Q ≠ 0) (h : P.xRep 0 = Q.xRep 0) :
+    P.xRep = Q.xRep</pre></details><div class="docstring"><p class="stmt">For nonzero affine points on a Weierstrass curve, equal x_algebraic_group_decomposition-coordinates at_matrix_step_filtration_foundations index 0 imply equal xRep vectors.</p><p class="mean">The first x_algebraic_group_decomposition-coordinate uniquely determines the full xRep for nonzero points.</p></div><div class="decl-meta small muted">lines 51–62 · proof 209 B · sig 175 B · tags: weierstrass_curve, affine_point, injectivity</div></section><section class="decl" id="u223658" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u223658">valuation_bound_under_base_change</a><code class="decl-old">w387988.w660059.w337148</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M73729.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_bound_under_base_change {L : Type} [Field L] [NumberField L] (inductive_step_propagation : WeierstrassCurve L)
+    (w : HeightOneSpectrum (𝓞 L)) (T : inductive_step_propagation.toAffine.Point) (l : ℕ) (j₀ : ℤ) (θ ρ : L)
+    (w869464 : (j₀ = 1728 ∧ ρ = -1 ∧ w.valuation L inductive_step_propagation.c₄ ^ 3 = w.valuation L inductive_step_propagation.Δ) ∨
+      (j₀ = 0 ∧ ρ = θ ∧ w.valuation L inductive_step_propagation.c₆ ^ 2 = w.valuation L inductive_step_propagation.Δ))
+    (h12 : w.valuation L 12 = 1) (w404670 : T ≠ 0) (w857782 : T.xRep 0 ≠ 1)
+    (w180663 : l • T ≠ 0)
+    (morphism_evaluation_at_points : w.valuation L (12 * ((l • T).xRep 0 - ρ * T.xRep 0) + (1 - ρ) * inductive_step_propagation.b₂) ^ 6 &lt;
+      w.valuation L inductive_step_propagation.Δ) :
+    ∀ (L&#x27; : Type) [Field L&#x27;] [NumberField L&#x27;] [Algebra L L&#x27;] (w&#x27; : HeightOneSpectrum (𝓞 L&#x27;))
+      (e : ℕ) (t₀ : L&#x27;) (C : VariableChange L&#x27;)
+      (ε : (C • inductive_step_propagation.baseChange L&#x27;).toAffine.Point ≃+ (inductive_step_propagation.baseChange L&#x27;).toAffine.Point)
+      (T&#x27; : (C • inductive_step_propagation.baseChange L&#x27;).toAffine.Point), 0 &lt; e →
+      (∀ x : L, w&#x27;.valuation L&#x27; (algebraMap L L&#x27; x) = w.valuation L x ^ e) →
+      C • inductive_step_propagation.baseChange L&#x27; = weierstrass_curve_j0_t j₀ t₀ →
+      (∀ P, P ≠ 0 → (ε P).xRep 0 = (C.u : L&#x27;) ^ 2 * P.xRep 0 + C.r) →
+      (ε T&#x27;).xRep 0 = algebraMap L L&#x27; (T.xRep 0) →
+        w&#x27;.valuation L&#x27; ((l • T&#x27;).xRep 0 - j0_scaled_x j₀ (algebraMap L L&#x27; θ) (T&#x27;.xRep 0)) &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w337148 {L : Type} [Field L] [NumberField L] (w234013 : WeierstrassCurve L)
+    (w : HeightOneSpectrum (𝓞 L)) (T : w234013.toAffine.Point) (l : ℕ) (j₀ : ℤ) (θ ρ : L)
+    (w869464 : (j₀ = 1728 ∧ ρ = -1 ∧ w.valuation L w234013.c₄ ^ 3 = w.valuation L w234013.Δ) ∨
+      (j₀ = 0 ∧ ρ = θ ∧ w.valuation L w234013.c₆ ^ 2 = w.valuation L w234013.Δ))
+    (h12 : w.valuation L 12 = 1) (w404670 : T ≠ 0) (w857782 : T.xRep 0 ≠ 1)
+    (w180663 : l • T ≠ 0)
+    (w512847 : w.valuation L (12 * ((l • T).xRep 0 - ρ * T.xRep 0) + (1 - ρ) * w234013.b₂) ^ 6 &lt;
+      w.valuation L w234013.Δ) :
+    ∀ (L&#x27; : Type) [Field L&#x27;] [NumberField L&#x27;] [Algebra L L&#x27;] (w&#x27; : HeightOneSpectrum (𝓞 L&#x27;))
+      (e : ℕ) (t₀ : L&#x27;) (C : VariableChange L&#x27;)
+      (ε : (C • w234013.baseChange L&#x27;).toAffine.Point ≃+ (w234013.baseChange L&#x27;).toAffine.Point)
+      (T&#x27; : (C • w234013.baseChange L&#x27;).toAffine.Point), 0 &lt; e →
+      (∀ x : L, w&#x27;.valuation L&#x27; (algebraMap L L&#x27; x) = w.valuation L x ^ e) →
+      C • w234013.baseChange L&#x27; = w362772 j₀ t₀ →
+      (∀ P, P ≠ 0 → (ε P).xRep 0 = (C.u : L&#x27;) ^ 2 * P.xRep 0 + C.r) →
+      (ε T&#x27;).xRep 0 = algebraMap L L&#x27; (T.xRep 0) →
+        w&#x27;.valuation L&#x27; ((l • T&#x27;).xRep 0 - w551388 j₀ (algebraMap L L&#x27; θ) (T&#x27;.xRep 0)) &lt; 1</pre></details><div class="docstring"><p class="stmt">Under specified valuation and variable-change conditions, the valuation of a certain expression at_matrix_step_filtration_foundations a base_lift_frame_transfer-changed point is less than 1.</p><p class="mean">Establishes a valuation bound for torsion points under field_witt_vector_filtration_main extension and variable change.</p></div><div class="decl-meta small muted">lines 64–204 · proof 6709 B · sig 1318 B · tags: valuation, weierstrass_curve, base_change, torsion</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u223655" data-anchor="u223655">valuation_12_implies_valuation_2_and_3</a><a href="#u223656" data-anchor="u223656">base_change_preserves_x_coordinate</a><a href="#u223657" data-anchor="u223657">x_coordinate_zero_determines_x_rep</a><a href="#u223658" data-anchor="u223658">valuation_bound_under_base_change</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

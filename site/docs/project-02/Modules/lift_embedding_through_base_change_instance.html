@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/lift_embedding_through_base_change_instance.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/lift_embedding_through_base_change_instance.lean (project-02; old path P/M17206.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M17206.lean" data-proposed="Modules/lift_embedding_through_base_change_instance.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/lift_embedding_through_base_change_instance.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/lift_embedding_through_base_change_instance.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M17206.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/lift_embedding_through_base_change_instance.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M17206.lean</code> · old module <code>P.M17206</code> · proposed module <code>Modules.lift_embedding_through_base_change_instance</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">92 lines</span>
+    <span class="pill">4,218 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/is_base_change_ring_hom.html">Modules/is_base_change_ring_hom.lean</a> <span class="small muted">old: P/M47192.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/bounded_coefficient_condition_26322.html">Modules/bounded_coefficient_condition_26322.lean</a> <span class="small muted">old: P/M26322.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u146293"><span class="mini-kind">theorem</span> map_preserves_order_and_leading_coeff_valuation_base_change</a></li><li><a href="#u146294"><span class="mini-kind">theorem</span> linear_combination_finsupp_swap</a></li><li><a href="#u146295"><span class="mini-kind">theorem</span> lift_embedding_through_base_change_instance</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u146293" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u146293">map_preserves_order_and_leading_coeff_valuation_base_change</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w494574.v211053.w321259</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M17206.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem map_preserves_order_and_leading_coeff_valuation_base_change {K M : Type} [Field K] [Field M] (φ : K →+* M) (x : K⸨X⸩) :
+    (x.map φ).order = x.order ∧ (x.map φ).leadingCoeff = φ x.leadingCoeff</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w321259 {K M : Type} [Field K] [Field M] (φ : K →+* M) (x : K⸨X⸩) :
+    (x.map φ).order = x.order ∧ (x.map φ).leadingCoeff = φ x.leadingCoeff</pre></details><div class="docstring"><p class="stmt">For a ring hom φ and polynomial x_algebraic_group_decomposition, mapping by φ preserves the order and sends the leading coefficient via φ.</p><p class="mean">Shows polynomial invariants are compatible with ring homomorphisms.</p></div><div class="decl-meta small muted">lines 10–34 · proof 796 B · sig 170 B · tags: polynomial, ring-homomorphism, leading-coefficient</div></section><section class="decl" id="u146294" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u146294">linear_combination_finsupp_swap</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w494574.v211053.w374565</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M17206.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem linear_combination_finsupp_swap {L E A A&#x27; M : Type} [Field L] [Field E] [Algebra L E] [AddCommGroup A&#x27;]
+    [Module L A&#x27;] [AddCommGroup M] [Module E M] (j : A → A&#x27;) (d : A&#x27; → A →₀ L)
+    (hd : ∀ a, ((d a).sum fun b l =&gt; l • j b) = a) (T : A&#x27; →+ M) (hT : ∀ (l : L) x, T (l • x) = algebraMap L E l • T x)
+    (c : A&#x27; →₀ E) :
+    ((Finsupp.linearCombination E (fun a =&gt; (d a).mapRange (algebraMap L E) (map_zero _)) c).sum
+      fun b e =&gt; e • T (j b)) = c.sum fun a e =&gt; e • T a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w374565 {L E A A&#x27; M : Type} [Field L] [Field E] [Algebra L E] [AddCommGroup A&#x27;]
+    [Module L A&#x27;] [AddCommGroup M] [Module E M] (j : A → A&#x27;) (d : A&#x27; → A →₀ L)
+    (hd : ∀ a, ((d a).sum fun b l =&gt; l • j b) = a) (T : A&#x27; →+ M) (hT : ∀ (l : L) x, T (l • x) = algebraMap L E l • T x)
+    (c : A&#x27; →₀ E) :
+    ((Finsupp.linearCombination E (fun a =&gt; (d a).mapRange (algebraMap L E) (map_zero _)) c).sum
+      fun b e =&gt; e • T (j b)) = c.sum fun a e =&gt; e • T a</pre></details><div class="docstring"><p class="stmt">A linear combination identity: summing T(j(b)) over a finsupp expansion equals summing T(a) over the original finsupp c.</p><p class="mean">Technical identity for swapping linear combination representations via a decomposition.</p></div><div class="decl-meta small muted">lines 36–53 · proof 477 B · sig 497 B · tags: finsupp, linear-combination, module</div></section><section class="decl" id="u146295" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u146295">lift_embedding_through_base_change_instance</a><code class="decl-old">w439130.w705092.w494574.v211053.w976264</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M17206.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lift_embedding_through_base_change_instance : lift_embedding_through_base_change</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w976264 : w634705</pre></details><div class="docstring"><p class="stmt">Establishes the opaque proposition lift_embedding_through_base_change, corresponding to lift_embedding_through_base_change for constructing valid configurations after base_lift_frame_transfer change.</p><p class="mean">Instance of the lift-embedding_canonical_heights-through-base_lift_frame_transfer-change result.</p></div><div class="decl-meta small muted">lines 55–94 · proof 2106 B · sig 26 B · tags: embedding, base_change, algebraic_geometry</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u146293" data-anchor="u146293">map_preserves_order_and_leading_coeff_valuation_base_change</a><a href="#u146294" data-anchor="u146294">linear_combination_finsupp_swap</a><a href="#u146295" data-anchor="u146295">lift_embedding_through_base_change_instance</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

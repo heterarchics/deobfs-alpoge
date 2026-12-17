@@ -1,0 +1,263 @@
+{
+ "spine": "project-13__AbcInequalityRelative",
+ "project": "project-13",
+ "statement": "AbcInequalityRelative",
+ "status": "ok",
+ "glossary_refs": 82,
+ "result": {
+  "statement_plain": "The public theorem `AbcInequalityRelative.Statement` is the conjunction `RelativeForm ∧ AllDegrees`. `RelativeForm` (an alias of `Arithmetic.FixedDegree.AbcRelativeFixedDegree`, proved by `relative_form_holds` = `w001493.w765667`) asserts: for all natural numbers r, n, the relative ABC inequality `RelativeAt r n C E` holds with the explicit constants C = 2^(2^((r+3)!^160 · (n+2)^2)) and E = 2^((r+3)!^160 · (n+2)^2). Here `RelativeAt r n C E` (internal twin `height_bound_statement_w412950`) says that for any number fields k ⊆ F of relative degree r and any x ∈ F with x ≠ 0, 1, the absolute logarithmic height (`absoluteLogHeight`, twin `normalized_log_height_ht_91226`) of x is at most (1 + 1/(n+1)) · (logarithmicRadical x + log|disc F|/[F:ℚ]) + C · (log|disc k|/[k:ℚ] + (1 + log[k:ℚ])^E), where `logarithmicRadical` (twin `normalized_varying_places_height`) sums log(absNorm v) over height-one places where x or x−1 is a nonunit, divided by [F:ℚ]. `AllDegrees` is the conjunction of the explicit constant-slope families `SlopeTwoExplicit` and `SlopeOneExplicit`. The supplied spine proves only the first conjunct, via the glue theorem `relative_form_holds` (`w001493.w765667`), which transports the internal proof `tower_degree_bound_w343941` (`w439130.w078010.w343941`) across the definitional equality `relative_form_equality` (`w001493.w118672`).",
+  "definitions": [
+   {
+    "lean": "AbcInequalityRelative.AbcStatement.absoluteLogHeight",
+    "proposed_name": "absoluteLogHeight",
+    "meaning": "Absolute logarithmic height of x ∈ F: logHeight₁ x divided by [F : ℚ]; internal twin `normalized_log_height_ht_91226` (w351061.ht), linked by `absolute_log_height_definitional_equality`."
+   },
+   {
+    "lean": "AbcInequalityRelative.AbcStatement.logarithmicRadical",
+    "proposed_name": "logarithmicRadical",
+    "meaning": "Logarithmic radical: sum of log(absNorm v) over height-one places v where x or x−1 is a nonunit, divided by [F : ℚ]; internal twin `normalized_varying_places_height` (w351061.w647290), linked by `logarithmic_radical_statement_eq`."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.RelativeForm.RelativeAt",
+    "proposed_name": "RelativeAt",
+    "meaning": "Relative ABC inequality with slope (1 + 1/(n+1)) for k ⊆ F of degree r with constants C, E; internal twin `height_bound_statement_w412950` (w439130.v274497.w412950), linked by `relative_at_definitional_equality`."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.FixedDegree.AbcRelativeFixedDegree",
+    "proposed_name": "AbcRelativeFixedDegree",
+    "meaning": "∀ r n, RelativeAt r n (2^(2^((r+3)!^160 (n+2)^2)) (2^((r+3)!^160 (n+2)^2)); internal twin `tower_degree_bound_w968224` (w439130.w078010.w968224), linked by `abc_relative_fixed_degree_equality`."
+   },
+   {
+    "lean": "AbcInequalityRelative.RelativeForm",
+    "proposed_name": "RelativeForm",
+    "meaning": "Alias of AbcRelativeFixedDegree; first conjunct of the public Statement, identified with `tower_degree_bound_w968224` by `relative_form_equality` and proved by `relative_form_holds`."
+   },
+   {
+    "lean": "w439130.w078010.w836271",
+    "proposed_name": "main_hypotheses_bundle_w836271",
+    "meaning": "Prop-valued structure bundling ~25 hypotheses (algebra, chain, linear, inverse, normal, decomposition, small, step, w691511, …) needed for the main argument; a second declaration with the same suffix, `polynomial_system_solvability` (w439130.w906888.w487073.w836271), is a local–global solvability statement."
+   },
+   {
+    "lean": "w439130.V.v817492.w575420",
+    "proposed_name": "good_function_property_w575420",
+    "meaning": "Existence of a function satisfying growth, monotonicity, power-bound and domination properties for all parameters."
+   },
+   {
+    "lean": "w439130.V.v817492.w620917",
+    "proposed_name": "growth_hierarchy_axioms_hold",
+    "meaning": "Conjunction of the growth hierarchy axioms (tower domination, iterate bounds, monotonicity, growth inequalities, compatibility); `growth_hierarchy_axioms_instance` (w862930) supplies an instance."
+   },
+   {
+    "lean": "w439130.v262029.w988133.w233111.w031787",
+    "proposed_name": "growth_hierarchy_bundle_construction",
+    "meaning": "From growth hierarchy axioms constructs the bundled structure `main_result_hypotheses_bundle` (w534413) with height, root, kernel, inverse, parameters, factor, generator, model fields."
+   },
+   {
+    "lean": "w439130.w078010.w631774",
+    "proposed_name": "height_bound_monotonicity_implication_chain",
+    "meaning": "A Prop defined as a chain of implications from several hypotheses (height bound monotonicity, good function property, …) to an opaque conclusion; instantiated by `prop_chain_hypotheses_module_instance` (w113920)."
+   },
+   {
+    "lean": "w439130.w078010.w678471",
+    "proposed_name": "main_theorem_implication_chain_4_w678471",
+    "meaning": "Under hypotheses including field-extension and approximation results, the field-extension construction w151413 holds; wrapped by `main_theorem_implication_chain_4_wrapper` (w653428)."
+   },
+   {
+    "lean": "w439130.w078010.w771914",
+    "proposed_name": "small_solution_existence_w771914",
+    "meaning": "Under given bounds on parameters and heights, a small solution to the linear system exists with bound J/k; `satisfies_property_771914` (w785757) derives it from the bundle."
+   },
+   {
+    "lean": "w439130.w078010.w057651",
+    "proposed_name": "main_product",
+    "meaning": "Recursively-defined product of tower terms and recursive calls, building a multiplicative bound used in the height inequality."
+   },
+   {
+    "lean": "w439130.w078010.w631774.w726331",
+    "proposed_name": "tower_double_exponential_bound",
+    "meaning": "For r > 0, the tower `main_product` r n r (r+n+2) is bounded by 2^(2^((r+3)!^160·(n+2)²)) and w799444 by 2^((r+3)!^160·(n+2)²)."
+   },
+   {
+    "lean": "w439130.w078010.w631774.w969211",
+    "proposed_name": "witness_condition_from_contradiction",
+    "meaning": "Given hS and the contradiction statement, the witness condition (height bound with error term) holds."
+   },
+   {
+    "lean": "w439130.w906888.w487073.w067547",
+    "proposed_name": "height_bound_function_w067547",
+    "meaning": "Real-valued function (1 + log(dimension of F))^B plus an opaque constant depending on the number field F."
+   },
+   {
+    "lean": "w439130.V.v817492.w426908",
+    "proposed_name": "induction_scheme_wrapper_w426908",
+    "meaning": "For a predicate P on (ℕ→ℕ)→Prop, if v155653 a G G' holds then P holds for G'."
+   },
+   {
+    "lean": "w439130.V.v817492.w447895",
+    "proposed_name": "successor_preserves_property",
+    "meaning": "If a predicate P holds for a sequence element, it also holds for the next element of the sequence v538031 (threshold_time) applied to a."
+   },
+   {
+    "lean": "w439130.V.v817492.w369167",
+    "proposed_name": "double_successor_property",
+    "meaning": "The property `hilbert_17_extension_property` (w737740) holds at index j+2 of the sequence v538031 applied to a."
+   },
+   {
+    "lean": "w439130.v274497.w106224",
+    "proposed_name": "height_bound_from_framework_w106224",
+    "meaning": "If the framework conditions hold for parameters b, G, G', then the height sum bound (w336088) holds for G'."
+   },
+   {
+    "lean": "w439130.v274497.w842532",
+    "proposed_name": "main_result_hensel_to_dichotomy",
+    "meaning": "Hensel lifting plus monic elimination imply the alternative dichotomy `dichotomy_from_framework` (w342763)."
+   },
+   {
+    "lean": "w439130.v274497.w310451",
+    "proposed_name": "main_result_short_implication",
+    "meaning": "Top-level theorem asserting the short main implication `main_implication_short` (w789465): w634614 ⇒ w633830.v468098."
+   },
+   {
+    "lean": "w439130.v274497.w598832",
+    "proposed_name": "property_of_w056485",
+    "meaning": "For any s of type w056485, the proposition v625783 holds."
+   },
+   {
+    "lean": "w439130.w078010.w652370",
+    "proposed_name": "birational_geometry_bundle_instance_w652370_108167",
+    "meaning": "Constructs an instance of the birational_geometry_bundle structure by providing its finish field (i.e. assembles the ~25 component theorems of `main_hypotheses_bundle_w836271`)."
+   },
+   {
+    "lean": "w439130.w078010.w179407",
+    "proposed_name": "satisfies_property_968224",
+    "meaning": "Every element of type `main_hypotheses_bundle_w836271` satisfies `tower_degree_bound_w968224`."
+   },
+   {
+    "lean": "w439130.w078010.w343941",
+    "proposed_name": "tower_degree_bound_w343941",
+    "meaning": "For all r, n : ℕ, the height bound property holds at the doubly-exponential bound involving (r+3)!^160 · (n+2)^2; proved as `satisfies_property_968224` applied to the bundle instance."
+   },
+   {
+    "lean": "w001493.w765667",
+    "proposed_name": "relative_form_holds",
+    "meaning": "Main theorem: the relative ABC inequality statement (RelativeForm) is true, via Eq.mpr of `relative_form_equality` and `tower_degree_bound_w343941`."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w001493.w394553",
+    "claim": "absoluteLogHeight = normalized_log_height_ht_91226 (w351061.ht) by rfl (`absolute_log_height_definitional_equality`).",
+    "role": "Anchor for the height function."
+   },
+   {
+    "lean": "w001493.w071628",
+    "claim": "logarithmicRadical = normalized_varying_places_height (w351061.w647290) by rfl (`logarithmic_radical_statement_eq`).",
+    "role": "Anchor for the radical function."
+   },
+   {
+    "lean": "w001493.w010118",
+    "claim": "RelativeAt = height_bound_statement_w412950 (w439130.v274497.w412950) by rfl (`relative_at_definitional_equality`).",
+    "role": "Anchor for the relative-inequality predicate."
+   },
+   {
+    "lean": "w001493.w501384",
+    "claim": "AbcRelativeFixedDegree = tower_degree_bound_w968224 (w439130.w078010.w968224) by rfl (`abc_relative_fixed_degree_equality`).",
+    "role": "Anchor for the fixed-degree statement."
+   },
+   {
+    "lean": "w001493.w118672",
+    "claim": "RelativeForm = tower_degree_bound_w968224 (`relative_form_equality`).",
+    "role": "Bridge transporting the internal proof to the public name."
+   },
+   {
+    "lean": "w439130.V.v817492.w620917",
+    "claim": "growth_hierarchy_axioms_hold, with instance growth_hierarchy_axioms_instance (w862930).",
+    "role": "Base input datum (good function property w575420) for the fibre construction."
+   },
+   {
+    "lean": "w439130.v262029.w988133.w233111.w031787",
+    "claim": "growth_hierarchy_bundle_construction: from the axioms builds main_result_hypotheses_bundle (w534413) with height, root, kernel, inverse, parameters, factor, generator, model.",
+    "role": "Builds the fibre object used by the main theorem."
+   },
+   {
+    "lean": "w439130.V.v817492.w447895",
+    "claim": "successor_preserves_property: for any P satisfying induction_scheme_wrapper_w426908, P (v538031 a (j+1)) holds.",
+    "role": "Sequence-membership lemma used in the main derivation."
+   },
+   {
+    "lean": "w439130.V.v817492.w369167",
+    "claim": "double_successor_property: hilbert_17_extension_property a (v538031 a (j+2)) for all j.",
+    "role": "Second-order sequence property used in the main derivation."
+   },
+   {
+    "lean": "w439130.v274497.w106224",
+    "claim": "height_bound_from_framework_w106224: framework conditions for b, G, G' give the height sum bound ∑ ht(a l) + d < G' g · normalized_log_sup_def (v319926) c.",
+    "role": "Auxiliary estimate feeding the main derivation."
+   },
+   {
+    "lean": "w439130.v274497.w842532",
+    "claim": "main_result_hensel_to_dichotomy: Hensel lifting + monic elimination ⇒ dichotomy_from_framework (w342763), i.e. either height_bound_exists_w739731 or a coefficient vector γ with prescribed properties.",
+    "role": "Auxiliary dichotomy used in the main derivation."
+   },
+   {
+    "lean": "w439130.v274497.w310451",
+    "claim": "main_result_short_implication: main_implication_short (w789465) holds.",
+    "role": "Top-level short implication used in the main derivation."
+   },
+   {
+    "lean": "w439130.w078010.w653428",
+    "claim": "main_theorem_implication_chain_4_wrapper proves main_theorem_implication_chain_4_w678471 (the 'step' field) by case analysis on whether a coordinate vanishes, using the fibre, the cut machinery and height bounds.",
+    "role": "The step lemma of the construction."
+   },
+   {
+    "lean": "w439130.w078010.w113920",
+    "claim": "prop_chain_hypotheses_module_instance proves height_bound_monotonicity_implication_chain (w631774): from slope-family hypotheses hS, hF, hN, morphism_evaluation_at_points (w512847), hC, hD and degree parameters r, n, it derives the relative ABC inequality with constants 2^(2^((r+3)!^160 (n+2)^2)) and 2^((r+3)!^160 (n+2)^2), applying witness_condition_from_contradiction (w969211) with generic constant 2·main_product r n r (r+n+2), bounding it by tower_double_exponential_bound (w726331), and rewriting the error term height_bound_function_w067547 as log|disc k|/[k:ℚ] + (1+log[k:ℚ])^E.",
+    "role": "The key step lemma converting slope hypotheses into the fixed-degree inequality."
+   },
+   {
+    "lean": "w439130.w078010.w785757",
+    "claim": "satisfies_property_771914: every s : main_hypotheses_bundle_w836271 satisfies small_solution_existence_w771914, combining s.small, s.chain, s.w758493 (existence_of_encoding_with_bounds), s.w400053 (main_contradiction_w400053), s.algebra, s.wide.",
+    "role": "Auxiliary assembly lemma used inside the main theorem."
+   },
+   {
+    "lean": "w439130.w078010.w652370",
+    "claim": "birational_geometry_bundle_instance_w652370_108167 constructs an instance of main_hypotheses_bundle_w836271 by supplying all ~25 component theorems (w993071, w894406, w359747, w038176, w782421, w766219, w583127, w824519, w942596, w812372, w852494, w550131, w743872, w816879, w511660, w741628, w363349, w195478, w037842, w257411, v440553, w961345, w206113, w653428, w113920).",
+    "role": "Assembles the construction data."
+   },
+   {
+    "lean": "w439130.w078010.w179407",
+    "claim": "satisfies_property_968224: given s : main_hypotheses_bundle_w836271, derives tower_degree_bound_w968224 using the fibre (growth_hierarchy_bundle_construction growth_hierarchy_axioms_hold), s.w691511, s.step, and the auxiliary lemmas height_bound_from_framework_w106224, successor_preserves_property, double_successor_property, main_result_hensel_to_dichotomy, property_of_w056485 (w598832), satisfies_property_771914.",
+    "role": "Main theorem: construction data ⇒ fixed-degree ABC inequality."
+   },
+   {
+    "lean": "w439130.w078010.w343941",
+    "claim": "tower_degree_bound_w343941 : tower_degree_bound_w968224 := satisfies_property_968224 birational_geometry_bundle_instance_w652370_108167.",
+    "role": "Top-level internal proof."
+   },
+   {
+    "lean": "w001493.w765667",
+    "claim": "relative_form_holds : AbcInequalityRelative.RelativeForm := Eq.mpr relative_form_equality tower_degree_bound_w343941.",
+    "role": "Glue theorem: transports the internal proof to the public statement."
+   }
+  ],
+  "proof_outline": "The public goal `AbcInequalityRelative.Statement` is the conjunction `RelativeForm ∧ AllDegrees`; the supplied spine proves the first conjunct.\n\n1. **Anchors.** `absolute_log_height_definitional_equality`, `logarithmic_radical_statement_eq`, `relative_at_definitional_equality` and `abc_relative_fixed_degree_equality` show by `rfl` that the public height, radical, `RelativeAt` and `AbcRelativeFixedDegree` coincide with the internal `normalized_log_height_ht_91226` (w351061.ht), `normalized_varying_places_height` (w351061.w647290), `height_bound_statement_w412950` (w439130.v274497.w412950) and `tower_degree_bound_w968224` (w439130.w078010.w968224). `relative_form_equality` (w001493.w118672) identifies `RelativeForm` with `tower_degree_bound_w968224`, so it suffices to prove the latter internally.\n\n2. **Base datum and fibre.** `growth_hierarchy_axioms_hold` (w439130.V.v817492.w620917, with instance `growth_hierarchy_axioms_instance` w862930) is the base input, expressing the `good_function_property_w575420`. `growth_hierarchy_bundle_construction` (w439130.v262029.w988133.w233111.w031787) turns it into the fibre `main_result_hypotheses_bundle` (w534413) with height, root, kernel, inverse, parameters, factor, generator and model fields.\n\n3. **Construction data.** `birational_geometry_bundle_instance_w652370_108167` (w439130.w078010.w652370) builds an instance of `main_hypotheses_bundle_w836271`, supplying each of its ~25 fields with a separately proved theorem (w993071 witt_filtration_implies_evaluation_vanishing, w894406 vanishing_implies_degree_bound_transfer, w359747 implication_growth_bound_instance, w038176 number_field_reduction_bound, w782421, w766219 final_height_bound_result, w583127, w824519 v697191_instance, w942596, w812372 formal_inverse_function_existence_main, w852494 schwarz_lemma_type_result, w550131 ax_hth_main_step_result, w743872, w816879 ax_hth_with_units_step_w816879, w511660 matrix_coefficient_bound_unconditional, w741628, w363349 growth_bound_from_coefficient_divisibility, w195478 auxiliary_implication_tertiary, w037842, w257411, v440553 galois_invariant_approximation_instance, w961345, w206113 witt_vector_module_instance_w206113, w653428, w113920). Two fields are especially important: `step` (`main_theorem_implication_chain_4_wrapper` w653428 proving `main_theorem_implication_chain_4_w678471`), a large technical estimate proved by splitting on whether a coordinate vanishes and using the fibre and cut machinery; and `w691511` (`prop_chain_hypotheses_module_instance` w113920 proving `height_bound_monotonicity_implication_chain` w631774), which converts slope-family hypotheses into the relative ABC inequality with the explicit constants 2^(2^((r+3)!^160 (n+2)^2)) and 2^((r+3)!^160 (n+2)^2), via `witness_condition_from_contradiction` (w969211), the constant bound `tower_double_exponential_bound` (w726331) applied to `main_product` (w057651), and a rewriting of the error term `height_bound_function_w067547`.\n\n4. **Main derivation.** `satisfies_property_968224` (w439130.w078010.w179407) takes any `s : main_hypotheses_bundle_w836271` and produces `tower_degree_bound_w968224`. It builds the fibre (`growth_hierarchy_bundle_construction growth_hierarchy_axioms_hold`), then invokes `s.w691511` and `s.step` together with the auxiliary lemmas `height_bound_from_framework_w106224` (height-sum bound against `normalized_log_sup_def`), `successor_preserves_property`/`double_successor_property` (sequence properties of `threshold_time` v538031 a), `main_result_hensel_to_dichotomy` (dichotomy), `property_of_w056485` (w598832), and `satisfies_property_771914` (a clearing lemma combining s.small, s.chain, s.w758493, s.w400053, s.algebra, s.wide).\n\n5. **Glue.** `tower_degree_bound_w343941` (w439130.w078010.w343941) is `satisfies_property_968224 birational_geometry_bundle_instance_w652370_108167`. Finally `relative_form_holds` (w001493.w765667) is `Eq.mpr relative_form_equality tower_degree_bound_w343941`, transporting the internal proof across the definitional equality.\n\n6. **Remaining conjunct.** The second conjunct `AllDegrees = SlopeTwoExplicit ∧ SlopeOneExplicit` has no glue theorem or proof anywhere in the supplied spine; its proof is a gap in the material given.",
+  "need": [],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "The second conjunct of Statement, AllDegrees (SlopeTwoExplicit ∧ SlopeOneExplicit), is not addressed by any declaration in the supplied spine; only RelativeForm is proved (relative_form_holds, w001493.w765667).",
+   "Namespace mismatch: the outline cites w001493.w394553 and w001493.w071628 for the height/radical anchors, while the glossary supplies these under w079092.w394553 (absolute_log_height_definitional_equality) and w079092.w071628 (logarithmic_radical_statement_eq); the correct full names are open.",
+   "The statements of the structure-field types (implication_main_to_vanishing w932107, implication_vanishing_to_degree_bound w044297, implication_growth_bound w442511, height_bound_monotonicity_implication_chain w631774, main_theorem_implication_chain_4_w678471, small_solution_existence_w771914, etc.) are only partially described by the glossary; their exact mathematical content is inferred from the proof bodies of w113920, w653428 and w785757.",
+   "The exact role of witness_condition_from_contradiction (w969211) and of the slope hypotheses hS, hF, hN, morphism_evaluation_at_points (w512847), hC, hD is not fully determined; w113920 suggests w631774 is a step lemma deriving the fixed-degree inequality from slope-family hypotheses, but no statement confirms this.",
+   "How the explicit constants 2^(2^((r+3)!^160 (n+2)^2)) arise from the construction (via tower_double_exponential_bound bounding 2·main_product r n r (r+n+2), and the r > 0 side condition) is visible only inside w113920; the surrounding machinery (satisfies_property_968224's use of s.w691511) remains opaque.",
+   "Two distinct declarations share the suffix w836271 (main_hypotheses_bundle_w836271 and polynomial_system_solvability) and two share w652370 (birational_geometry_bundle_instance_w652370_108167 and curried_at_top_filter); which one the spine actually uses is not confirmed."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 11042,
+  "total_tokens": 20999,
+  "completion_tokens": 9957,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3099
+  }
+ }
+}

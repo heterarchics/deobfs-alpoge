@@ -1,0 +1,150 @@
+{
+ "spine": "project-zeros__ExtendedRiemannHypothesis",
+ "project": "project-zeros",
+ "statement": "ExtendedRiemannHypothesis",
+ "status": "ok",
+ "prompt_est_tokens": 11371,
+ "result": {
+  "statement_plain": "Extended Riemann Hypothesis for Dedekind zeta functions: For every number field F, there exists an entire function Z : ℂ → ℂ such that (i) for all s with Re(s) > 1, Z(s) = (s - 1) · ζ_F(s), where ζ_F is the Dedekind zeta function of F, and (ii) every zero of Z with positive real part lies on the critical line Re(s) = 1/2.",
+  "proof_sketch": "## Proof Sketch\n\nThe proof proceeds through four main stages, reducing the public statement to two deep hypotheses and then deriving the conclusion from them.\n\n### Stage 1: Unfolding the goal\n\n**Step 1.1** — `w493061.w118672` proves `ExtendedRiemannHypothesis.Statement = w920300.w740790` by `rfl`. The internal definition `w740790` (dedekind_zeta_rh) is syntactically identical to the public `Statement`: both quantify over number fields K and assert the existence of an entire Z agreeing with (s-1)·ζ_K on Re(s) > 1 with zeros in the right half-plane on the critical line. So proving `w740790` suffices.\n\n### Stage 2: Reduction to two hypotheses\n\n**Step 2.1** — `w920300.w551064` (corollary_from_main_hypotheses) has type `w230043 → w883580.w697485 → w740790`. It reduces the goal to two hypotheses:\n- **Hypothesis 1** (`w230043`, dedekind_functional_equation): For every number field K, there exists an entire ξ : ℂ → ℂ with ξ(1-s) = ξ(s) and ξ(s) = s(s-1)·|discr K|^{s/2}·Γ_ℝ(s)^{r₁}·Γ_ℂ(s)^{r₂}·ζ_K(s) for Re(s) > 1.\n- **Hypothesis 2** (`w883580.w697485`, generalized_rh_at_half): For every number field K, there exists a function analytic on {Re(s) > 1/2}, equal to (s-1)·ζ_K on Re(s) > 1, and zero-free on {Re(s) > 1/2}.\n\n**Step 2.2** — `w920300.w591126.w012975` instantiates this: `w012975 := w551064 v648205.v879065.w797686 w883580.w578280`.\n\n### Stage 3: Proving the two hypotheses\n\n**Step 3.1 — Hypothesis 1 (functional equation).** `v648205.v879065.w797686` delegates to `v648205.w797686`, which in turn calls `v648205.w838313.w961512` (completed_zeta_functional_equation). This constructs ξ explicitly from ideal-class/Epstein zeta data and verifies its differentiability, functional equation ξ(1-s) = ξ(s), and the explicit formula on Re(s) > 1.\n\n**Step 3.2 — Hypothesis 2 (nonvanishing at 1/2).** `w883580.w578280 := w442776 w257672`.\n- `w257672` (field_arithmetic_degree_condition_holds) builds the structure `w568843` from five components: existence of a matroid structure with Frobenius compatibility (`w579531`), degree bounds (`w505422.degree`), a bounded-degree condition (`w505422.w727006`), a lattice-correspondence property (`w505422.w012600`), and a base-change property (`w217933`).\n- `w442776` (trivial_implication_w442776) takes this structure and produces `w697485` via `w085564` (galois_case_implies_main). The key chain:\n  - `w085564` reduces the general case to Galois fields via Galois closure and transfer of Dedekind zeta invariance.\n  - For each Galois field L, `w991270` converts the field condition into `w135404 L` (unbounded heights).\n  - `w528948` (galois_field_density_bound) produces the sieve inequality `w536640` (initial-segment version) for the Frobenius density and totally-split primes.\n  - `w979540` (sieve_density_implication) upgrades the initial-segment sieve inequality to the arbitrary-subset version `w238839`, using valid smoothing weights (`w001988`).\n\n### Stage 4: The derivation in `w920300.w930170.w012975`\n\nThis is the core analytic argument. Fix a number field K. Obtain ξ (entire, with functional equation) from Hypothesis 1 and W (analytic on Re(s) > 1/2, zero-free there, equal to (s-1)ζ_K on Re(s) > 1) from Hypothesis 2.\n\n**(a) Define H(s) = ξ(s) · w470266(K, s)**, where w470266 is the completed Dirichlet series factor: |discr K|^{-(s/2)} · Γ_ℝ(s)^{-(r₁)} · Γ_ℂ(s)^{-(r₂)}. Then:\n- H is entire (`w830699`: product of two entire functions, using `w989352`).\n- H(0) = 0 (`w152520`, since w470266 K 0 = 0 by `w180505`).\n- For s ≠ 0, dslope H 0 s = H(s)/s (`w796781`).\n- dslope H 0 is entire (`w675658`, since H is entire and vanishes at 0).\n\n**(b) Agreement with (s-1)ζ_K on Re(s) > 1** (`w795422`). For Re(s) > 1, substituting the explicit formula for ξ and cancelling the archimedean factor (nonzero because |discr K| ≠ 0 by `w315215`, Γ_ℝ(s) ≠ 0 and Γ_ℂ(s) ≠ 0 for Re(s) > 0) gives dslope H 0 s = (s-1)·ζ_K(s).\n\n**(c) Identity theorem on {Re(s) > 1/2}.** Both dslope H 0 and W are analytic on the convex preconnected set {Re(s) > 1/2} (`w660618`, `w752705`). They agree near s = 2 (both equal (s-1)ζ_K on Re(s) > 1, `w000881`). By the identity theorem (`eqOn_of_preconnected_of_eventuallyEq` on `convex_halfSpace_re_gt(1/2)`), dslope H 0 = W on the whole half-plane (`heq`). Hence dslope H 0 s ≠ 0 for Re(s) > 1/2 (`w713276`, since W is zero-free there).\n\n**(d) Reflection.** If 0 < Re(s) < 1/2 and dslope H 0 s = 0, then H(s) = 0. Since w470266 K s ≠ 0 for Re(s) > 0 (`w271190`), we get ξ(s) = 0. Then ξ(1-s) = ξ(s) = 0 (functional equation), so dslope H 0 (1-s) = 0 (`hrefl`). But Re(1-s) > 1/2, contradicting (c).\n\n**(e) Critical line.** Given 0 < Re(s) with dslope H 0 s = 0, trichotomy on Re(s) vs 1/2:\n- Re(s) < 1/2: forces a zero at 1-s with Re(1-s) > 1/2, contradicting (c).\n- Re(s) > 1/2: contradicts (c).\n- Re(s) = 1/2: done.\n\n**(f) Conclusion.** Z := dslope H 0 is entire, equals (s-1)ζ_K on Re(s) > 1, and has all its Re > 0 zeros on Re(s) = 1/2. This gives `w740790`, transported to the public statement via `w765667`.",
+  "key_lemmas": [
+   {
+    "lean": "w493061.w118672",
+    "claim": "ExtendedRiemannHypothesis.Statement = w920300.w740790 (by rfl)",
+    "role": "Identifies the public goal with the internal twin, allowing the proof to work with w740790."
+   },
+   {
+    "lean": "w920300.w551064",
+    "claim": "w230043 → w883580.w697485 → w740790",
+    "role": "Main combinator reducing the statement to two hypotheses: the functional equation and the nonvanishing at 1/2."
+   },
+   {
+    "lean": "v648205.w838313.w961512",
+    "claim": "For every number field K, ∃ ξ entire with ξ(1-s) = ξ(s) and explicit formula on Re(s) > 1",
+    "role": "Proves Hypothesis 1 (the completed Dedekind zeta function and its functional equation)."
+   },
+   {
+    "lean": "w883580.Field.v690086.w257672",
+    "claim": "field_arithmetic_degree_condition (w568843) holds",
+    "role": "Supplies the bundled arithmetic input needed for the sieve/Galois machinery."
+   },
+   {
+    "lean": "w883580.Field.v690086.w442776",
+    "claim": "w568843 → w697485 (generalized_rh_at_half)",
+    "role": "Combines the arithmetic input with the Galois-case sieve machinery to prove Hypothesis 2."
+   },
+   {
+    "lean": "w883580.w085564",
+    "claim": "Galois-case sieve inequality for all Galois fields implies generalized_rh_at_half",
+    "role": "Galois descent: reduces the general nonvanishing to the Galois case via Galois closure and zeta transfer."
+   },
+   {
+    "lean": "w883580.w979540",
+    "claim": "sieve_inequality_with_initial_segment → sieve_inequality_with_arbitrary_subset",
+    "role": "Upgrades the initial-segment sieve inequality to the arbitrary-subset version."
+   },
+   {
+    "lean": "w883580.Field.v690086.w528948",
+    "claim": "For Galois L with unbounded heights, sieve_inequality_with_initial_segment holds",
+    "role": "Produces the intermediate sieve inequality in the Galois case."
+   },
+   {
+    "lean": "w920300.w930170.w012975",
+    "claim": "From ξ (functional equation) and W (nonvanishing at 1/2), constructs Z = dslope H 0 satisfying the RH statement",
+    "role": "The core analytic derivation: defines H = ξ · completed_factor, shows dslope H 0 is entire, agrees with (s-1)ζ_K on Re(s) > 1, and has zeros on the critical line via reflection and identity theorem."
+   },
+   {
+    "lean": "w920300.w930170.w058724.w470266",
+    "claim": "completed_Dirichlet_series_factor: |discr K|^{-(s/2)} · Γ_ℝ(s)^{-(r₁)} · Γ_ℂ(s)^{-(r₂)}",
+    "role": "The inverse archimedean factor used to cancel the Gamma and discriminant factors in ξ."
+   },
+   {
+    "lean": "w920300.w930170.w058724.w989352",
+    "claim": "w470266 K is differentiable on ℂ",
+    "role": "Ensures H = ξ · w470266 is entire."
+   },
+   {
+    "lean": "w920300.w930170.w058724.w180505",
+    "claim": "w470266 K 0 = 0",
+    "role": "Shows H(0) = 0, enabling the dslope construction."
+   },
+   {
+    "lean": "w920300.w930170.w058724.w271190",
+    "claim": "w470266 K s ≠ 0 for Re(s) > 0",
+    "role": "Used in the reflection argument: if H(s) = 0 and Re(s) > 0, then ξ(s) = 0."
+   },
+   {
+    "lean": "w920300.w930170.w058724.w315215",
+    "claim": "|discr K| ≠ 0",
+    "role": "Ensures the discriminant factor is nonzero, needed for cancellation in step (b)."
+   },
+   {
+    "lean": "w493061.w765667",
+    "claim": "ExtendedRiemannHypothesis.Statement holds",
+    "role": "Final theorem: transports w012975 back to the public statement."
+   }
+  ],
+  "proof_techniques": [
+   "Reduction to two hypotheses (functional equation + nonvanishing at 1/2)",
+   "Explicit construction of the completed Dedekind zeta function from ideal-class/Epstein zeta data",
+   "Galois descent: reducing the general number field case to Galois fields via Galois closure and Dedekind zeta transfer",
+   "Prime sieve inequalities (initial-segment to arbitrary-subset upgrade)",
+   "Identity theorem on convex preconnected sets to extend analytic agreement from a neighborhood to the whole half-plane",
+   "Reflection via the functional equation ξ(1-s) = ξ(s) to relate zeros in the left and right half-strips",
+   "Trichotomy argument on Re(s) vs 1/2 to force all zeros onto the critical line",
+   "dslope (divided difference slope) construction: from an entire H with H(0) = 0, dslope H 0 is entire and equals H(s)/s for s ≠ 0"
+  ],
+  "verbosity_notes": [
+   "w493061.w118672 is a trivial rfl equality — pure boilerplate to connect the public statement to the internal twin.",
+   "w493061.w765667 is a one-line transport — boilerplate.",
+   "w920300.w591126.w012975 is a one-line instantiation of the combinator — boilerplate.",
+   "v648205.v879065.w797686 is a one-line delegation to v648205.w797686 — boilerplate.",
+   "w883580.w578280 is a one-line application of w442776 to w257672 — boilerplate.",
+   "w883580.Field.v690086.w257672 is a structure constructor with five components — mostly boilerplate packaging.",
+   "The core analytic content is concentrated in w920300.w930170.w012975 (about 40 lines of Lean), which is the substantive proof.",
+   "The sieve/Galois machinery (w085564, w442776, w528948, w979540) involves many opaque intermediate types and structures whose exact content is not visible at this depth."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w493061.w118672",
+    "why": "Trivial rfl equality; could be eliminated by working directly with the public statement."
+   },
+   {
+    "lean": "w493061.w765667",
+    "why": "One-line transport; could be replaced by a direct proof of the public statement."
+   },
+   {
+    "lean": "w920300.w591126.w012975",
+    "why": "One-line instantiation; could be inlined."
+   },
+   {
+    "lean": "v648205.v879065.w797686",
+    "why": "One-line delegation; could be inlined."
+   },
+   {
+    "lean": "w883580.w578280",
+    "why": "One-line application; could be inlined."
+   }
+  ],
+  "remaining_gaps": [
+   "The exact parameter lists and error terms of sieve_inequality_with_initial_segment (w536640) and sieve_inequality_with_arbitrary_subset (w238839) are not fully visible.",
+   "The content of main_theorem_hypothesis_bundle (w525077) — the conjunction of six prior properties feeding the sieve result — is opaque.",
+   "The type w135404 L (unbounded_heights_exist) and the exact height functional are opaque.",
+   "The fields of matroid_structure_v746865 (v746865) and entropy_structure (v622112), and the components w505422.w727006 / w505422.w012600, remain opaque.",
+   "The auxiliary analytic steps inside w012975 (w117084, w796781, w675658, w660618, w752705, w000881, w713276, w795422) are named but their exact Lean statements are only partially visible.",
+   "The glossary mentions η_K rather than ζ_K in generalized_rh_half_plane_nonvanishing; the identification is open.",
+   "The exact construction of w470266 (completed_Dirichlet_series_factor) — specifically the Gamma factor exponents and discriminant power — is only partially visible from the definition signature.",
+   "The Galois descent step (w085564) relies on number_field_embeds_in_galois_extension and dedekind_zeta_invariant_under_equiv, whose exact statements are not shown."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 11372,
+  "total_tokens": 16139,
+  "completion_tokens": 4767,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "finish_reason": "stop"
+}

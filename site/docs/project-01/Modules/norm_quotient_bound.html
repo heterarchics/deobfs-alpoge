@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/norm_quotient_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/norm_quotient_bound.lean (project-01; old path P/M37549.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M37549.lean" data-proposed="Modules/norm_quotient_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/norm_quotient_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/norm_quotient_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M37549.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/norm_quotient_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M37549.lean</code> · old module <code>P.M37549</code> · proposed module <code>Modules.norm_quotient_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">92 lines</span>
+    <span class="pill">7,149 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/Q_theta_abelian_variety_heights.html">Modules/Q_theta_abelian_variety_heights.lean</a> <span class="small muted">old: P/M62711.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/polynomial_prop_bundle.html">Modules/polynomial_prop_bundle.lean</a> <span class="small muted">old: P/M70010.lean</span></li><li><a href="../../../docs/project-01/Modules/hypotheses_bundle_poly_hypotheses_bundle_and_main_consequences.html">Modules/hypotheses_bundle_poly_hypotheses_bundle_and_main_consequences.lean</a> <span class="small muted">old: P/M66687.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u47618"><span class="mini-kind">theorem</span> norm_quotient_bound</a></li><li><a href="#u47619"><span class="mini-kind">theorem</span> differentiable_nonvanishing_eventually</a></li><li><a href="#u47620"><span class="mini-kind">theorem</span> divisor_factorization</a></li><li><a href="#u47621"><span class="mini-kind">theorem</span> differentiable_division_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u47618" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47618">norm_quotient_bound</a><code class="decl-old">w249175.P.w285084.w236842</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37549.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_quotient_bound {a b c : ℂ} (h : ‖a‖ ≤ ‖b‖ * ‖c‖) : ‖a * c⁻¹‖ ≤ ‖b‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w236842 {a b c : ℂ} (h : ‖a‖ ≤ ‖b‖ * ‖c‖) : ‖a * c⁻¹‖ ≤ ‖b‖</pre></details><div class="docstring"><p class="stmt">If ‖a‖ ≤ ‖b‖ * ‖c‖ for complex numbers a, b, c, then ‖a * c⁻¹‖ ≤ ‖b‖.</p><p class="mean">A norm inequality_vojta_tower_bounds for complex division.</p></div><div class="decl-meta small muted">lines 8–10 · proof 104 B · sig 97 B · tags: complex, norm, inequality</div></section><section class="decl" id="u47619" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47619">differentiable_nonvanishing_eventually</a><code class="decl-old">w249175.P.w285084.v939934</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37549.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem differentiable_nonvanishing_eventually {G : ℂ → ℂ} (hG : Differentiable ℂ G) (h0 : G 0 ≠ 0) (c : ℂ) : ∀ᶠ z in 𝓝 c, z ≠ c → G z ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v939934 {G : ℂ → ℂ} (hG : Differentiable ℂ G) (h0 : G 0 ≠ 0) (c : ℂ) : ∀ᶠ z in 𝓝 c, z ≠ c → G z ≠ 0</pre></details><div class="docstring"><p class="stmt">If G : ℂ → ℂ is differentiable and G(0) ≠ 0, then G is nonzero in a neighborhood of any point c (excluding c itself).</p><p class="mean">A differentiable function with nonzero value at_matrix_step_filtration_foundations 0 is locally nonzero.</p></div><div class="decl-meta small muted">lines 12–14 · proof 263 B · sig 133 B · tags: complex, differentiable, nonvanishing</div></section><section class="decl" id="u47620" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47620">divisor_factorization</a><code class="decl-old">w249175.P.w285084.v532100</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37549.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem divisor_factorization {F G β : ℂ → ℂ} (hF : Differentiable ℂ F) (hG : Differentiable ℂ G) (h0 : G 0 ≠ 0) (hβ : Continuous β) (h : ∀ t, ‖F t‖ ≤ ‖β t‖ * ‖G t‖) :
+    ∃ ρ : ℂ → ℂ, Differentiable ℂ ρ ∧ ∀ t, F t = ρ t * G t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v532100 {F G β : ℂ → ℂ} (hF : Differentiable ℂ F) (hG : Differentiable ℂ G) (h0 : G 0 ≠ 0) (hβ : Continuous β) (h : ∀ t, ‖F t‖ ≤ ‖β t‖ * ‖G t‖) :
+    ∃ ρ : ℂ → ℂ, Differentiable ℂ ρ ∧ ∀ t, F t = ρ t * G t</pre></details><div class="docstring"><p class="stmt">If F, G are differentiable, G(0) ≠ 0, β is continuous, and ‖F t‖ ≤ ‖β t‖ * ‖G t‖ for all t, then F = ρ * G for some differentiable ρ.</p><p class="mean">A pointwise norm bound yields a differentiable quotient factorization.</p></div><div class="decl-meta small muted">lines 16–37 · proof 1352 B · sig 262 B · tags: complex, differentiable, factorization</div></section><section class="decl" id="u47621" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47621">differentiable_division_holds</a><code class="decl-old">w249175.P.w833144</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37549.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w249175.P.differentiable_division_holds : w249175.w624149</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w249175.P.w833144 : w249175.w624149</pre></details><div class="docstring"><p class="stmt">Proves differentiable_division: if |p|≤|b|·|q| with q nonzero, then p=r·q for differentiable r.</p><p class="mean">Establishes a differentiable factorization from a norm inequality.</p></div><div class="decl-meta small muted">lines 42–96 · proof 4723 B · sig 44 B · tags: differentiability, complex-analysis, division</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u47618" data-anchor="u47618">norm_quotient_bound</a><a href="#u47619" data-anchor="u47619">differentiable_nonvanishing_eventually</a><a href="#u47620" data-anchor="u47620">divisor_factorization</a><a href="#u47621" data-anchor="u47621">differentiable_division_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

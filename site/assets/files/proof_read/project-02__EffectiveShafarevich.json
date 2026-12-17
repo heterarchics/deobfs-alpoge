@@ -1,0 +1,136 @@
+{
+ "spine": "project-02__EffectiveShafarevich",
+ "project": "project-02",
+ "statement": "EffectiveShafarevich",
+ "status": "ok",
+ "prompt_est_tokens": 4333,
+ "result": {
+  "statement_plain": "Let A(b) = ack(28, b+5) be the Ackermann bound. EffectiveShafarevich.Statement asserts: for every number field F, every smooth proper geometrically integral curve C over F (a SmoothCurve F) of genus g ≥ 2, and every finite set S of height-one primes of 𝓞_F such that C has good reduction at every prime outside S, the function field K = C.field admits an effective plane model: there exist z₁, z₂ ∈ K generating K over F, and an irreducible polynomial G ∈ F[X,Y] with G(z₁,z₂) = 0, total degree ≤ 8g − 8, and coefficient-height bound Σ_{m ∈ G.support} logHeight₁(G.coeff m)/[F:ℚ] ≤ A(g + [F:ℚ]) · conductorSize(F,S), where conductorSize(F,S) = 1 + (Σ_{l∈S} log |N(l)|)/[F:ℚ] + log |disc(F)|.",
+  "proof_sketch": "The proof is a chain of term-mode reductions ending in one tactic proof that upgrades an explicit iterated-Ackermann bound to ack 28 (·+5).\n\n1. **Final glue.** `w729630.w765667 : EffectiveShafarevich.Statement` is exactly `w788194.iff.2 w439130.w285463.w276827`: the backward direction of the definitional bridge applied to the internal proof.\n\n2. **Definitional bridge.** `w788194.iff : Statement ↔ w439130.w285463.v176223 (fun b => ack 28 (b+5))`, proved by `small _`. This is pure unfolding: `SmallModel`, `HasPlaneModel`, `conductorSize`, `absoluteLogHeight`, `SmoothCurve`, `genus`, `IsGoodOutside` are definitionally the internal twins `v176223`, `w779398`, `w969218`, `ht`, `w285463`, `w236986`, `w127933`.\n\n3. **Internal goal.** `w439130.w285463.w276827 : v176223 (fun b => ack 28 (b+5))` is the one-liner `w648994 w067306 (fun _ d two => w250956 two d)`: the reduction lemma applied to the master bundle and the Ackermann uniform bound.\n\n4. **Reduction to bundle + uniform bound.** `w439130.w285463.w648994 (T : w798481) (h : ∀ g d, 2 ≤ g → w702303 g d (A (g+d))) : v176223 A`. Proof: given F, curve C with genus ≥ 2 and good reduction outside S, `obtain ⟨L, _, _, _, _, _, _, push, fn, gen, red⟩ := T.v319415 C` extracts the pushout field L of C.field and AlgebraicClosure F together with the pushout, degree, genus and good-reduction-transfer data; then `h _ _ two F rfl _ L push fn gen S (fun l hl => red l (good l hl))` closes the goal, instantiating d := finrank ℚ F (via `rfl`) and converting C's good reduction at l into the internal predicate `w127933`.\n\n5. **The bundle.** `w439130.w285463.w067306 : w798481 := w652370.top w436464`, where `w436464 : w900437 := ⟨w300907, w084354.w025467 w300907, w246480, w922372 w300907 w246480 (w743845 w300907 w246480)⟩` is an anonymous constructor assembling the four fields (closure, slope, regular, w069986) of `w900437` from previously proved theorems. The 17-field bundle `w798481` itself is opaque at this level.\n\n6. **Ackermann uniform bound.** `w439130.w276051.w862420.w250956 {g} (hg : 2 ≤ g) (d) : w702303 g d (ack 28 (g+d+5) : ℕ)`. This is the only tactic proof. It introduces F (with `hd : finrank ℚ F = d`), K, L, the pushout `hp`, the transcendence class `hf`, the genus hypothesis `hgen`, S and `hS`; then `obtain ⟨z, G, h₁, h₂, h₃, h₄, h₅⟩ := w298563 hg d F hd K L hp hf hgen S hS` gives the plane model at the explicit bound `w047045 g d`; finally it refines with the same z, G and upgrades only the height bound via `h₅.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (w680316 (g+d))) ?_)`, discharging the side condition `0 ≤ w969218 F S` by: `1 ≤ |(discr F : ℝ)|` from `Int.one_le_abs (NumberField.discr_ne_zero F)`, hence `Real.log_nonneg`; the sum `∑ Real.log (Ideal.absNorm l)` is nonnegative (`Finset.sum_nonneg` with `Real.log_natCast_nonneg`); and `finrank ℚ F ≥ 0`.\n\n7. **Geometric core.** `w439130.w276051.w862420.w298563 {g} (hg) (d) : w702303 g d (w047045 g d : ℕ) := w593574 w439130.w250134.w618655.w166834.w395376 hg d`. Here `w593574 {G} (h : w436634 G) (hg : 2 ≤ g) (d) : w702303 g d (w126701^[15] G (g+d) : ℕ)` is the iterate engine: for a sequence G satisfying the growth property `w436634`, the 15-fold iterate of `w126701` (iterated_99_composition) applied to g+d satisfies the bounded-relation predicate. The sequence hypothesis `w166834.w395376` is opaque — this is where the actual arithmetic geometry lives.\n\n8. **Ackermann domination.** `w439130.w250134.w618655.w680316 (b) : w126701^[15] (w126701^[8] (w347205 E.w858269 w949398)) b ≤ ack 28 (b+5)`. Proof: `rw [← Function.iterate_add_apply, Nat.add_comm b]` merges the 15 and 8 iterates into `w126701^[23]`; then `(w069405 w113907 23 b).trans (w120644 27 5 b)`: `w113907` shows the base function `w347205 w858269 w949398 ≤ (ack 4)^[5]`, `w069405` lifts this to `w126701^[23] f b ≤ (ack 27)^[5] b`, and `w120644` bounds `(ack 27)^[5] b ≤ ack 28 (5+b)`.\n\nThus the public statement is: definitional unfolding → bundle + uniform bound (pushout transfer) → explicit tower bound → Ackermann comparison.",
+  "key_lemmas": [
+   {
+    "lean": "w729630.w765667",
+    "claim": "EffectiveShafarevich.Statement holds.",
+    "role": "Final glue: w788194.iff.2 applied to w276827."
+   },
+   {
+    "lean": "w788194.iff",
+    "claim": "Statement ↔ w439130.w285463.v176223 (fun b => ack 28 (b+5)).",
+    "role": "Definitional bridge between the public SmallModel formulation and its internal twin; proved by `small _`."
+   },
+   {
+    "lean": "w439130.w285463.w276827",
+    "claim": "v176223 (fun b => ack 28 (b+5)).",
+    "role": "Internal SmallModel property for the Ackermann bound; w648994 applied to the bundle and the uniform bound."
+   },
+   {
+    "lean": "w439130.w285463.w648994",
+    "claim": "Given T : w798481 and h : ∀ g d, 2 ≤ g → w702303 g d (A (g+d)), conclude v176223 A.",
+    "role": "Reduction step: extracts pushout field L via T.v319415 C and transfers good reduction to apply h."
+   },
+   {
+    "lean": "w439130.w285463.w067306",
+    "claim": "w798481 (the 17-field master bundle).",
+    "role": "Supplies T := w652370.top w436464; assembly is opaque."
+   },
+   {
+    "lean": "w439130.w285463.w436464",
+    "claim": "w900437.",
+    "role": "Anonymous-constructor assembly of the four main hypotheses from w300907 et al."
+   },
+   {
+    "lean": "w439130.w276051.w862420.w250956",
+    "claim": "∀ {g} (hg : 2 ≤ g) (d), w702303 g d (ack 28 (g+d+5) : ℕ).",
+    "role": "The uniform bound h: plane model from w298563, upgraded via w680316 and monotonicity, with conductorSize ≥ 0 proved inline."
+   },
+   {
+    "lean": "w439130.w276051.w862420.w298563",
+    "claim": "∀ {g} (hg : 2 ≤ g) (d), w702303 g d (w047045 g d : ℕ).",
+    "role": "Geometric core at the explicit tower bound; w593574 applied to the opaque sequence hypothesis w166834.w395376."
+   },
+   {
+    "lean": "w439130.w250134.w593574",
+    "claim": "For G satisfying w436634, g ≥ 2, d: w702303 g d (w126701^[15] G (g+d) : ℕ).",
+    "role": "Iterate engine producing the plane model with the explicit bound."
+   },
+   {
+    "lean": "w439130.w250134.w618655.w680316",
+    "claim": "w126701^[15] (w126701^[8] (w347205 E.w858269 w949398)) b ≤ ack 28 (b+5).",
+    "role": "Ackermann-domination lemma; iterate_add_apply merges 15+8 = 23 iterates."
+   },
+   {
+    "lean": "w439130.V.w618655.w069405",
+    "claim": "If ∀ b, G b ≤ (ack 4)^[5] b then w126701^[i] G b ≤ (ack (4+i))^[5] b.",
+    "role": "First comparison step inside w680316 (with i = 23)."
+   },
+   {
+    "lean": "w439130.V.w618655.w120644",
+    "claim": "(ack m)^[n] b ≤ ack (m+1) (n+b).",
+    "role": "Second comparison step: (ack 27)^[5] b ≤ ack 28 (5+b)."
+   },
+   {
+    "lean": "w439130.V.w618655.w113907",
+    "claim": "w347205 w858269 w949398 k ≤ (ack 4)^[5] k.",
+    "role": "Base-function bound feeding w069405."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (`small _`) to identify the public statement with its internal twin",
+   "Reduction to a master hypothesis bundle plus a uniform numerical growth bound",
+   "Pushout construction: replacing the curve's function field by a pushout L with AlgebraicClosure F, transferring good reduction",
+   "Iterated-function engine: 15-fold iterate of iterated_99_composition applied to an explicit tower bound",
+   "Ackermann domination via Function.iterate_add_apply (merging 15+8 iterates) and two comparison lemmas",
+   "Monotonicity of multiplication (mul_le_mul_of_nonneg_right) to upgrade the height bound",
+   "Positivity of the conductor bound: 1 ≤ |disc F| (Int.one_le_abs + discr_ne_zero), nonneg logs, Real.log_nonneg"
+  ],
+  "verbosity_notes": [
+   "The whole chain except w250956 is term-mode one-liners (w765667, w276827, w067306, w436464, w298563); only w250956 uses tactics.",
+   "w788194.iff is proved by `small _`, i.e. pure definitional unfolding — it could be `Iff.rfl`.",
+   "The master bundle w798481 has 17 opaque Prop fields; w067306's assembly `w652370.top w436464` hides the actual construction.",
+   "w436464 is an anonymous constructor over four opaque component theorems (w300907, w025467, w246480, w922372/w743845).",
+   "The genuine arithmetic geometry is entirely behind opaque declarations: w166834.w395376 (sequence hypothesis), w436634 (growth property), w047045, w347205, w126701, w858269, w949398, w127933, w523590, w236986.",
+   "The nonnegativity side-condition in w250956 is a hand-rolled add_nonneg/div_nonneg chain that could be a single named lemma."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w788194.iff",
+    "why": "The bridge is definitional; `Iff.rfl` (or `by rfl`) replaces `small _`."
+   },
+   {
+    "lean": "w729630.w765667",
+    "why": "Trivial projection; the theorem could be stated directly as w788194.iff.2 w276827 inline."
+   },
+   {
+    "lean": "w439130.w276051.w862420.w250956",
+    "why": "The inline conductorSize-nonnegativity proof (add_nonneg/div_nonneg/Real.log_nonneg chain) should be extracted as a lemma `conductorSize_nonneg` for readability."
+   },
+   {
+    "lean": "w439130.w250134.w618655.w680316",
+    "why": "The two-step comparison (w069405 then w120644) could be packaged as a single Ackermann-domination lemma, avoiding the manual iterate_add_apply rewrite."
+   },
+   {
+    "lean": "w439130.w285463.w276827",
+    "why": "One-line composition; could be inlined into the final theorem."
+   }
+  ],
+  "remaining_gaps": [
+   "w652370.top is not in the glossary, so the precise assembly of the 17-field bundle w067306 is known only as `w652370.top w436464`.",
+   "The sequence hypothesis w439130.w250134.w618655.w166834.w395376 fed to w593574 is opaque; the actual geometric construction of the plane model is not visible.",
+   "The growth property w436634 G and the definitions of w047045, w347205, w126701, w858269, w949398 are only known at a high level; the Ackermann-domination arithmetic is not fully expanded.",
+   "The good-reduction transfer predicate w127933 and the transcendence class w523590 are opaque, so the content of the pushout step in w648994 cannot be audited.",
+   "The derivation of w436464's components (w300907, w025467, w246480, w922372, w743845) and their relation to the box-twist/admissibility hypotheses is not shown.",
+   "In w250956, `Nat.cast_le.2 (w680316 (g+d))` typechecks only because w047045 g d is definitionally the iterate expression in w680316's statement; this definitional equality is not displayed.",
+   "The use of Real.log_natCast_nonneg for log |N l| implicitly relies on absNorm ≥ 1 (in fact ≥ 2 for height-one primes); the justification is left to the lemma."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 13066,
+  "total_tokens": 24543,
+  "completion_tokens": 11477,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6893
+  }
+ },
+ "finish_reason": "stop"
+}

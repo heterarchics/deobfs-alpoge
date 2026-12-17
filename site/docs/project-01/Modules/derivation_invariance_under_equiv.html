@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/derivation_invariance_under_equiv.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/derivation_invariance_under_equiv.lean (project-01; old path P/M64026.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M64026.lean" data-proposed="Modules/derivation_invariance_under_equiv.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/derivation_invariance_under_equiv.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/derivation_invariance_under_equiv.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M64026.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/derivation_invariance_under_equiv.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M64026.lean</code> · old module <code>P.M64026</code> · proposed module <code>Modules.derivation_invariance_under_equiv</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">64 lines</span>
+    <span class="pill">3,923 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/char_zero_extension.html">Modules/char_zero_extension.lean</a> <span class="small muted">old: P/M19154.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/implication_chain_ideal_saturation_main_theorems_3.html">Modules/implication_chain_ideal_saturation_main_theorems_3.lean</a> <span class="small muted">old: P/M07740.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u81658"><span class="mini-kind">theorem</span> derivation_invariance_under_equiv</a></li><li><a href="#u81659"><span class="mini-kind">theorem</span> valuation_derivation_equiv_transfer</a></li><li><a href="#u81660"><span class="mini-kind">theorem</span> algebra_hom_equiv_invariance</a></li><li><a href="#u81661"><span class="mini-kind">theorem</span> valuation_ring_hom_move</a></li><li><a href="#u81662"><span class="mini-kind">theorem</span> product_valuation_inequality_valuation_equivariance</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u81658" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81658">derivation_invariance_under_equiv</a><code class="decl-old">w675311.w522541.w181614</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64026.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_invariance_under_equiv {z : σ → K} {D : σ → Derivation k K K} (h : w387038 z D) (e : σ&#x27; ≃ σ) : w387038 (z ∘ e) (D ∘ e)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w181614 {z : σ → K} {D : σ → Derivation k K K} (h : w387038 z D) (e : σ&#x27; ≃ σ) : w387038 (z ∘ e) (D ∘ e)</pre></details><div class="docstring"><p class="stmt">If z satisfies property tangent_space_structure with respect to derivations D, then z composed with an equivalence e satisfies it with respect to D composed with e.</p><p class="mean">Shows a derivation-related property is invariant under type equivalences.</p></div><div class="decl-meta small muted">lines 10–12 · proof 85 B · sig 126 B · tags: derivation, invariance, equivalence</div></section><section class="decl" id="u81659" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81659">valuation_derivation_equiv_transfer</a><code class="decl-old">w675311.w522541.w206364</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64026.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_derivation_equiv_transfer {D : σ → Derivation k K K} (e : σ&#x27; ≃ σ) {O : ValuationSubring K} {m : ℕ} {g : K} {γ : O.ValueGroup}
+    (h : w588642 (D ∘ e) O m g γ) : w588642 D O m g γ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w206364 {D : σ → Derivation k K K} (e : σ&#x27; ≃ σ) {O : ValuationSubring K} {m : ℕ} {g : K} {γ : O.ValueGroup}
+    (h : w588642 (D ∘ e) O m g γ) : w588642 D O m g γ</pre></details><div class="docstring"><p class="stmt">If the composed derivations D ∘ e satisfy property bounded_valuation_extension, then the original derivations D also satisfy it.</p><p class="mean">Transfers a valuation-derivation property back through a type equivalence.</p></div><div class="decl-meta small muted">lines 14–24 · proof 257 B · sig 184 B · tags: derivation, valuation, equivalence</div></section><section class="decl" id="u81660" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81660">algebra_hom_equiv_invariance</a><code class="decl-old">w675311.w522541.w407024</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64026.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem algebra_hom_equiv_invariance {Ω R τ κ I I&#x27; : Type} [Field Ω] [Field R] [Algebra Ω R] [Algebra Ω K] [Fintype τ] [DecidableEq τ] [Fintype κ]
+    [DecidableEq κ] [Fintype I] [DecidableEq I] [Fintype I&#x27;] [DecidableEq I&#x27;] {t : τ → Ω} {y : κ → R} {ι : I → R →ₐ[Ω] K} (e : I&#x27; ≃ I)
+    {m c l : ℕ} {b : Fin l → Ω} {g : K} (h : w767388 k t y (ι ∘ e) m c b g) : w767388 k t y ι m c b g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w407024 {Ω R τ κ I I&#x27; : Type} [Field Ω] [Field R] [Algebra Ω R] [Algebra Ω K] [Fintype τ] [DecidableEq τ] [Fintype κ]
+    [DecidableEq κ] [Fintype I] [DecidableEq I] [Fintype I&#x27;] [DecidableEq I&#x27;] {t : τ → Ω} {y : κ → R} {ι : I → R →ₐ[Ω] K} (e : I&#x27; ≃ I)
+    {m c l : ℕ} {b : Fin l → Ω} {g : K} (h : w767388 k t y (ι ∘ e) m c b g) : w767388 k t y ι m c b g</pre></details><div class="docstring"><p class="stmt">If a property holds_free_lattice_evaluation for algebra homomorphisms composed with an equivalence e, it also holds_free_lattice_evaluation for the original family.</p><p class="mean">Shows an algebraic property is invariant under reindexing by equivalence.</p></div><div class="decl-meta small muted">lines 26–32 · proof 261 B · sig 399 B · tags: algebra, invariance, reindexing</div></section><section class="decl" id="u81661" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81661">valuation_ring_hom_move</a><code class="decl-old">w675311.w522541.move</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64026.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem move {A C : Type} [Fintype A] [Fintype C] (f : K →+* L) (O : ValuationSubring L) {p : K} {w : A → K} {z : C → K} {l : ℕ}
+    (h : (O.comap f).valuation p * ht w (O.comap f) ≤ ht z (O.comap f) ^ l) : O.valuation (f p) * ht (f ∘ w) O ≤ ht (f ∘ z) O ^ l</pre><div class="docstring"><p class="stmt">A valuation-height inequality_vojta_tower_bounds is preserved when pushing forward through a ring homomorphism.</p><p class="mean">Transfers valuation-height bounds_semiabelian along a ring homomorphism.</p></div><div class="decl-meta small muted">lines 34–54 · proof 1002 B · sig 275 B · tags: valuation, ring-homomorphism, inequality</div></section><section class="decl" id="u81662" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u81662">product_valuation_inequality_valuation_equivariance</a><code class="decl-old">w675311.w522541.v761359</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64026.lean&amp;line=56">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_valuation_inequality_valuation_equivariance {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {c l κ m : ℕ} {A H h W J : Γ} {p z : Fin (c * l + κ * (l * m)) → Γ}
+    (H0 : 0 &lt; H) (h1 : h ≤ H) (h2 : W ≤ H) (h3 : ∀ ν, p ν * H ≤ z ν ^ l) (h4 : A * ∏ ν, z ν ≤ h ^ c * J ^ m) :
+    A ^ l * (∏ ν, p ν) * (W ^ κ) ^ (l * m) ≤ 1 * J ^ (l * m)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v761359 {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {c l κ m : ℕ} {A H h W J : Γ} {p z : Fin (c * l + κ * (l * m)) → Γ}
+    (H0 : 0 &lt; H) (h1 : h ≤ H) (h2 : W ≤ H) (h3 : ∀ ν, p ν * H ≤ z ν ^ l) (h4 : A * ∏ ν, z ν ≤ h ^ c * J ^ m) :
+    A ^ l * (∏ ν, p ν) * (W ^ κ) ^ (l * m) ≤ 1 * J ^ (l * m)</pre></details><div class="docstring"><p class="stmt">Given product and height bounds_semiabelian on elements of an ordered commutative group, a combined power_smooth_curve_4-product inequality_vojta_tower_bounds holds.</p><p class="mean">Derives a composite inequality_vojta_tower_bounds from product and height constraints in ordered groups.</p></div><div class="decl-meta small muted">lines 56–68 · proof 723 B · sig 336 B · tags: inequality, product, valuation, ordered-group</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u81658" data-anchor="u81658">derivation_invariance_under_equiv</a><a href="#u81659" data-anchor="u81659">valuation_derivation_equiv_transfer</a><a href="#u81660" data-anchor="u81660">algebra_hom_equiv_invariance</a><a href="#u81661" data-anchor="u81661">valuation_ring_hom_move</a><a href="#u81662" data-anchor="u81662">product_valuation_inequality_valuation_equivariance</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

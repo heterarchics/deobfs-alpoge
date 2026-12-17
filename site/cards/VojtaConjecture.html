@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VojtaConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Result card for VojtaConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Heights, Vojta &amp; Bombieri–Lang</span><span class="pill">score 3.09/5 · rank 13</span><span class="pill">outline medium</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-06.html">project-06</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-06__VojtaConjecture.html">project-06__VojtaConjecture</a></p>
+<p class="small"><a href="../glossary.html?q=VojtaConjecture">Glossary search</a> · <a href="../assets/files/statements/VojtaConjecture.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>VojtaConjecture</h1>
+<blockquote>
+<p>Vojta&#39;s explicit inequality (five-exponentials, three-fold) and the big-divisor assembly.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Heights, Vojta &amp; Bombieri–Lang · <strong>Non-triviality:</strong> 3.09/5 (rank 13 of 41) · <strong>Outline confidence:</strong> medium · <strong>Projects:</strong> project-06</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>VojtaConjecture.Statement</code> (proved by <code>vojta_conjecture_proved</code>) is the conjunction of two assertions. (1) The explicit Vojta inequality <code>VojtaExplicitWith fiveExponentials threeFold</code> (internal <code>height_bound_theorem_statement</code> at <code>G = threshold_function_def</code>, <code>T = tower_degree_parameter</code>): for every number field <code>k</code>, every smooth proper integral variety <code>V/k</code>, and divisors <code>K</code> (canonical), <code>D</code> (normal crossings), <code>A</code> (big), there is a size parameter <code>g</code> and an <code>atlas_data_structure</code> (an atlas of affine opens with coordinates, equations κ,h,a for K,D,A, big-divisor data (m,σ), and size/AlgOfSize hypotheses); the exceptional locus <code>exceptional_set_w504989</code> is closed (<code>delta_set_is_closed</code>) and proper (<code>delta_set_not_universal</code>); for every ε&gt;0 and Weil functions for K, D, A there is a modulus … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-06</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-06__VojtaConjecture</code> (medium; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Step 1 — the explicit inequality by assembly. <code>w681323</code> is a one-line term-mode application of the main assembly theorem <code>w844133</code> (growth_condition_implies_height_bound_theorem_statement) to eleven arguments: the atlas, the big-sections chain, the dual-basis predicate, the rank theorem, the canonical-form theorem, the monotonicity of T, the admissibility of G, and the two tower-bound … <em>(condensed)</em></p>
+<p>Step 7 — the both-degrees statement. <code>w334699 := w501210 w681323</code>, where <code>w501210 : w404103 G T → w970003</code>: given the explicit statement, for each r take Z to be the closed set underlying Δ.exceptional(max(G g, T(g + r·[F:ℚ])⌊ε⁻¹⌋₊)) (closed by <code>v468056</code>, proper by <code>v053975</code>, containing the three supports by <code>Set.subset_union_left</code>) … <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 17 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w946862.w765667</code></td>
+<td>VojtaConjecture.Statement holds.</td>
+<td>Top-level theorem: applies the …</td>
+</tr>
+<tr>
+<td><code>w873921.iff</code></td>
+<td>VojtaConjecture.Statement ↔ (w404103 w350872 w544595) ∧ w970003.</td>
+<td>Glue: unfolds the public …</td>
+</tr>
+<tr>
+<td><code>w439130.w197636.w681323</code></td>
+<td>w404103 w350872 w544595 (the explicit Vojta inequality at …</td>
+<td>Proves part 1 by …</td>
+</tr>
+<tr>
+<td><code>w439130.w197636.w844133</code></td>
+<td>From atlas, big sections, dual basis, rank, canonical …</td>
+<td>Main assembly theorem: builds …</td>
+</tr>
+<tr>
+<td><code>w439130.V.w121505.w289463</code></td>
+<td>w732966 = w413179 w350872 ∧ w096485 w350872.</td>
+<td>Number-theoretic input supplying the …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Term-mode assembly of implication chains: the whole proof is a few applications of higher-order …</li>
+<li>Case split on algebraic vs transcendental (w346958): algebraic case builds IsBigBy from sections; transcendental …</li>
+<li>Compactness / finite subcover of affine opens (w918162 via isCompact_univ.elim_finite_subcover).</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 3.09 / 5</strong> (raw 2.372; rank 13 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 0.75 (3.00; tower&gt;=4 / Ackermann 6-17 / iterated exponent / large constant chain)</li>
+<li><code>L</code> 0.64 (3.21; mean outline 5,130 chars)</li>
+<li>Components: L 3.21, S 2.40, N 1.34, D 3.00, C 3.00, P 0.00, X 2.69.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> medium (medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> medium; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 4 in the catalogue, 4 in the proof read. Key items:<ul>
+<li>The bodies of w873921.iff, five_exponentials_eq_ref, and three_fold_eq_ref were not provided; the exact rewrite direction …</li>
+<li>w592649 (parametric_height_bound_multivariable), w914881, w801004, w536890, w854558, w943873, w206788, w660656, w784698, v992012, v038148, w438402, w110534 …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/VojtaConjecture.lean">statements/statements_only/VojtaConjecture.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-06, medium):</strong> <a href="../assets/files/outlines/project-06__VojtaConjecture.json">stage2b/run/outlines_refined/project-06__VojtaConjecture.json</a> · <a href="../assets/files/outlines/project-06__VojtaConjecture.md">.md</a></li>
+<li><strong>Proof read (project-06__VojtaConjecture):</strong> <a href="../proofs/project-06__VojtaConjecture.html">proof_read/project-06__VojtaConjecture.md</a> · <a href="../assets/files/proof_read/project-06__VojtaConjecture.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P2 — Heights, Vojta and Bombieri–Lang)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exterior_power_cons_formula.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exterior_power_cons_formula.lean (project-02; old path P/M05489.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M05489.lean" data-proposed="Modules/exterior_power_cons_formula.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/exterior_power_cons_formula.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exterior_power_cons_formula.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M05489.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exterior_power_cons_formula.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M05489.lean</code> · old module <code>P.M05489</code> · proposed module <code>Modules.exterior_power_cons_formula</code></p>
+  <div class="module-badges">
+    <span class="pill">14 declarations</span>
+    <span class="pill">319 lines</span>
+    <span class="pill">15,109 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/integrability_implies_uniformly_bounded_params.html">Modules/integrability_implies_uniformly_bounded_params.lean</a> <span class="small muted">old: P/M25476.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/monomial_instance.html">Modules/monomial_instance.lean</a> <span class="small muted">old: P/M58971.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">14</span></h3><ul><li><a href="#u139898"><span class="mini-kind">theorem</span> exterior_power_cons_formula</a></li><li><a href="#u139899"><span class="mini-kind">theorem</span> exterior_power_vanishes_if_d_zero</a></li><li><a href="#u139900"><span class="mini-kind">theorem</span> exterior_power_linear_dep</a></li><li><a href="#u139901"><span class="mini-kind">theorem</span> algebraic_implies_d_zero</a></li><li><a href="#u139902"><span class="mini-kind">theorem</span> kaehler_differential_zero_implies_weighted_sum_vanishes</a></li><li><a href="#u139903"><span class="mini-kind">theorem</span> scalar_mul_kaehler_exterior_vandermonde</a></li><li><a href="#u139904"><span class="mini-kind">theorem</span> integral_closure_membership_kaehler_exterior_vandermonde</a></li><li><a href="#u139905"><span class="mini-kind">theorem</span> descends_to_subfield_kaehler_exterior_vandermonde</a></li><li><a href="#u139906"><span class="mini-kind">theorem</span> valuation_subring_transfer_with_root</a></li><li><a href="#u139907"><span class="mini-kind">theorem</span> adjoin_two_elements_nonempty</a></li><li><a href="#u139908"><span class="mini-kind">theorem</span> cons_vandermonde_cancellation</a></li><li><a href="#u139909"><span class="mini-kind">theorem</span> cons_vandermonde_power_substitution</a></li><li><a href="#u139910"><span class="mini-kind">theorem</span> main_vandermonde_vanishing</a></li><li><a href="#u139911"><span class="mini-kind">theorem</span> main_theorem_m05489_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u139898" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139898">exterior_power_cons_formula</a><code class="decl-old">w439130.w691679.w164831.w082483</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exterior_power_cons_formula (p : ℕ) (a : K) (w : Fin p → K) :
+    kaehler_differential_wedge L (p + 1) (Fin.cons a w : Fin (p + 1) → K) =
+      exteriorPower.ιMulti K (p + 1)
+        (Fin.cons (KaehlerDifferential.D L K a) fun i =&gt; KaehlerDifferential.D L K (w i))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w082483 (p : ℕ) (a : K) (w : Fin p → K) :
+    w172914 L (p + 1) (Fin.cons a w : Fin (p + 1) → K) =
+      exteriorPower.ιMulti K (p + 1)
+        (Fin.cons (KaehlerDifferential.D L K a) fun i =&gt; KaehlerDifferential.D L K (w i))</pre></details><div class="docstring"><p class="stmt">The (p+1)-th exterior power_smooth_curve_4 form on Fin.cons a w equals the exterior product of the Kaehler differential of a with the differentials of w.</p><p class="mean">Expresses exterior power_smooth_curve_4 of a cons vector via Kaehler differentials.</p></div><div class="decl-meta small muted">lines 18–26 · proof 81 B · sig 241 B · tags: exterior-power, kaehler-differential, formula</div></section><section class="decl" id="u139899" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139899">exterior_power_vanishes_if_d_zero</a><code class="decl-old">w439130.w691679.w164831.w652963</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exterior_power_vanishes_if_d_zero (p : ℕ) (a : K) (w : Fin p → K) (h : KaehlerDifferential.D L K a = 0) :
+    kaehler_differential_wedge L (p + 1) (Fin.cons a w : Fin (p + 1) → K) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w652963 (p : ℕ) (a : K) (w : Fin p → K) (h : KaehlerDifferential.D L K a = 0) :
+    w172914 L (p + 1) (Fin.cons a w : Fin (p + 1) → K) = 0</pre></details><div class="docstring"><p class="stmt">If the Kaehler differential of a is zero, then the exterior power_smooth_curve_4 form on Fin.cons a w is zero.</p><p class="mean">Shows exterior power_smooth_curve_4 vanishes when the first differential is zero.</p></div><div class="decl-meta small muted">lines 28–32 · proof 83 B · sig 153 B · tags: exterior-power, kaehler-differential, vanishing</div></section><section class="decl" id="u139900" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139900">exterior_power_linear_dep</a><code class="decl-old">w439130.w691679.w164831.w552530</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exterior_power_linear_dep (p : ℕ) (a b e u v : K) (w : Fin p → K)
+    (h : KaehlerDifferential.D L K a =
+      u • KaehlerDifferential.D L K b + v • KaehlerDifferential.D L K e) :
+    kaehler_differential_wedge L (p + 1) (Fin.cons a w : Fin (p + 1) → K) =
+      u • kaehler_differential_wedge L (p + 1) (Fin.cons b w : Fin (p + 1) → K) +
+        v • kaehler_differential_wedge L (p + 1) (Fin.cons e w : Fin (p + 1) → K)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w552530 (p : ℕ) (a b e u v : K) (w : Fin p → K)
+    (h : KaehlerDifferential.D L K a =
+      u • KaehlerDifferential.D L K b + v • KaehlerDifferential.D L K e) :
+    w172914 L (p + 1) (Fin.cons a w : Fin (p + 1) → K) =
+      u • w172914 L (p + 1) (Fin.cons b w : Fin (p + 1) → K) +
+        v • w172914 L (p + 1) (Fin.cons e w : Fin (p + 1) → K)</pre></details><div class="docstring"><p class="stmt">If D(a) is a linear combination of D(b) and D(e), then the exterior power_smooth_curve_4 form on (a,w) is the same combination of forms on (b,w) and (e,w).</p><p class="mean">Shows exterior power_smooth_curve_4 respects linear dependence of differentials.</p></div><div class="decl-meta small muted">lines 34–49 · proof 441 B · sig 371 B · tags: exterior-power, linear-dependence, kaehler-differential</div></section><section class="decl" id="u139901" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139901">algebraic_implies_d_zero</a><code class="decl-old">w439130.w691679.w164831.w997906</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem algebraic_implies_d_zero [CharZero L] {s : K} (hs : IsAlgebraic L s) :
+    KaehlerDifferential.D L K s = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w997906 [CharZero L] {s : K} (hs : IsAlgebraic L s) :
+    KaehlerDifferential.D L K s = 0</pre></details><div class="docstring"><p class="stmt">If s is algebraic over L in characteristic zero, then the Kaehler differential D of s is zero.</p><p class="mean">Algebraic elements have vanishing Kaehler differentials.</p></div><div class="decl-meta small muted">lines 51–58 · proof 287 B · sig 98 B · tags: kaehler-differential, algebraic, char-zero</div></section><section class="decl" id="u139902" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139902">kaehler_differential_zero_implies_weighted_sum_vanishes</a><code class="decl-old">w439130.w691679.w164831.w816136</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem kaehler_differential_zero_implies_weighted_sum_vanishes {p t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (s : K)
+    (h : KaehlerDifferential.D L K s = 0) :
+    v489398 L c (fun a =&gt; (Fin.cons s (y a) : Fin (p + 1) → K)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w816136 {p t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (s : K)
+    (h : KaehlerDifferential.D L K s = 0) :
+    v489398 L c (fun a =&gt; (Fin.cons s (y a) : Fin (p + 1) → K)) = 0</pre></details><div class="docstring"><p class="stmt">If the Kähler differential D(s) equals zero, then the weighted sum evaluation on the extended vector (cons s y) vanishes.</p><p class="mean">Shows D(s)=0 forces a weighted sum to vanish.</p></div><div class="decl-meta small muted">lines 60–65 · proof 101 B · sig 196 B · tags: algebraic-geometry, differential, vanishing</div></section><section class="decl" id="u139903" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139903">scalar_mul_kaehler_exterior_vandermonde</a><code class="decl-old">w439130.w691679.w164831.w097526</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=67">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem scalar_mul_kaehler_exterior_vandermonde {p t : ℕ} (u : K) (c : Fin t → K) (y : Fin t → Fin p → K) :
+    v489398 L (fun a =&gt; u * c a) y = u • v489398 L c y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w097526 {p t : ℕ} (u : K) (c : Fin t → K) (y : Fin t → Fin p → K) :
+    v489398 L (fun a =&gt; u * c a) y = u • v489398 L c y</pre></details><div class="docstring"><p class="stmt">Scaling the coefficient vector c by u scales the form weighted_sum_eval_sieve_bilinear_intersection_axioms_2 by u.</p><p class="mean">Shows weighted_sum_eval_sieve_bilinear_intersection_axioms_2 is linear in the coefficient vector.</p></div><div class="decl-meta small muted">lines 67–70 · proof 51 B · sig 141 B · tags: linearity, scalar-multiplication, exterior-power</div></section><section class="decl" id="u139904" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139904">integral_closure_membership_kaehler_exterior_vandermonde</a><code class="decl-old">w439130.w691679.w164831.v776837</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_closure_membership_kaehler_exterior_vandermonde {K : Type} [Field K] (O : ValuationSubring K) (x : K) (m : ℕ)
+    (h : x ^ (m + 1) ∈ O) : x ∈ O</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v776837 {K : Type} [Field K] (O : ValuationSubring K) (x : K) (m : ℕ)
+    (h : x ^ (m + 1) ∈ O) : x ∈ O</pre></details><div class="docstring"><p class="stmt">If x_algebraic_group_decomposition^(m+1) belongs to the valuation subring O, then x_algebraic_group_decomposition itself belongs to O.</p><p class="mean">An element whose power_smooth_curve_4 lies in O must itself lie in O.</p></div><div class="decl-meta small muted">lines 74–83 · proof 294 B · sig 118 B · tags: valuation-subring, integrality, membership</div></section><section class="decl" id="u139905" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139905">descends_to_subfield_kaehler_exterior_vandermonde</a><code class="decl-old">w439130.w691679.w164831.v478784</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem descends_to_subfield_kaehler_exterior_vandermonde {w763331 K K&#x27; : Type} [Field w763331] [CharZero w763331] [Field K] [Algebra w763331 K] [Field K&#x27;]
+    [Algebra w763331 K&#x27;] [Algebra K K&#x27;] [IsScalarTower w763331 K K&#x27;] [Algebra.IsAlgebraic K K&#x27;]
+    (trdeg : exists_finite_dimensional) (w130779 : wedge_well_defined_property) (dual : Dual) (extend : v651840)
+    (hX : Nonempty (v827334 w763331 K)) {p t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (s : K)
+    (h : v489398 w763331 (fun a =&gt; algebraMap K K&#x27; (c a))
+      (fun a =&gt; (Fin.cons (algebraMap K K&#x27; s) (fun i =&gt; algebraMap K K&#x27; (y a i)) :
+        Fin (p + 1) → K&#x27;)) = 0) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons s (y a) : Fin (p + 1) → K)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v478784 {w763331 K K&#x27; : Type} [Field w763331] [CharZero w763331] [Field K] [Algebra w763331 K] [Field K&#x27;]
+    [Algebra w763331 K&#x27;] [Algebra K K&#x27;] [IsScalarTower w763331 K K&#x27;] [Algebra.IsAlgebraic K K&#x27;]
+    (trdeg : w824050) (w130779 : w521420) (dual : Dual) (extend : v651840)
+    (hX : Nonempty (v827334 w763331 K)) {p t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (s : K)
+    (h : v489398 w763331 (fun a =&gt; algebraMap K K&#x27; (c a))
+      (fun a =&gt; (Fin.cons (algebraMap K K&#x27; s) (fun i =&gt; algebraMap K K&#x27; (y a i)) :
+        Fin (p + 1) → K&#x27;)) = 0) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons s (y a) : Fin (p + 1) → K)) = 0</pre></details><div class="docstring"><p class="stmt">Under algebraic extension and scalar tower hypotheses, if weighted_sum_eval_sieve_bilinear_intersection_axioms_2 vanishes after mapping into K&#x27;, then it vanishes over K.</p><p class="mean">Shows weighted_sum_eval_sieve_bilinear_intersection_axioms_2 vanishing descends along algebraic field_witt_vector_filtration_main extensions.</p></div><div class="decl-meta small muted">lines 91–139 · proof 1741 B · sig 644 B · tags: field-extension, descent, exterior-power, algebraic</div></section><section class="decl" id="u139906" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139906">valuation_subring_transfer_with_root</a><code class="decl-old">w439130.w691679.w164831.w379752</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=141">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_subring_transfer_with_root {w763331 K K&#x27; : Type} [Field w763331] [Field K] [Algebra w763331 K] [Field K&#x27;]
+    [Algebra w763331 K&#x27;] [Algebra K K&#x27;] [IsScalarTower w763331 K K&#x27;] (root : v375591) (transport : v652689)
+    {p m t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (g : K) (u : K&#x27;) (hg : g ≠ 0)
+    (hu : u ^ (m + 1) = algebraMap K K&#x27; g)
+    (w463900 : ∀ O : ValuationSubring K, (∀ a : w763331, algebraMap w763331 K a ∈ O) →
+      integral_element_tensor_product O (v532100 (m + 1) (v489398 w763331 c y) g))
+    (O&#x27; : ValuationSubring K&#x27;) (w494166 : ∀ a : w763331, algebraMap w763331 K&#x27; a ∈ O&#x27;) :
+    w248041 O&#x27; (v489398 w763331 (fun a =&gt; u * algebraMap K K&#x27; (c a))
+      (fun a i =&gt; algebraMap K K&#x27; (y a i)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w379752 {w763331 K K&#x27; : Type} [Field w763331] [Field K] [Algebra w763331 K] [Field K&#x27;]
+    [Algebra w763331 K&#x27;] [Algebra K K&#x27;] [IsScalarTower w763331 K K&#x27;] (root : v375591) (transport : v652689)
+    {p m t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K) (g : K) (u : K&#x27;) (hg : g ≠ 0)
+    (hu : u ^ (m + 1) = algebraMap K K&#x27; g)
+    (w463900 : ∀ O : ValuationSubring K, (∀ a : w763331, algebraMap w763331 K a ∈ O) →
+      w119994 O (v532100 (m + 1) (v489398 w763331 c y) g))
+    (O&#x27; : ValuationSubring K&#x27;) (w494166 : ∀ a : w763331, algebraMap w763331 K&#x27; a ∈ O&#x27;) :
+    w248041 O&#x27; (v489398 w763331 (fun a =&gt; u * algebraMap K K&#x27; (c a))
+      (fun a i =&gt; algebraMap K K&#x27; (y a i)))</pre></details><div class="docstring"><p class="stmt">Given a valuation-subring condition on g in K, the corresponding condition holds_free_lattice_evaluation on u in K&#x27; where u^(m+1) maps to g.</p><p class="mean">Transfers valuation-subring bounds_semiabelian across a field_witt_vector_filtration_main extension via a root.</p></div><div class="decl-meta small muted">lines 141–166 · proof 894 B · sig 702 B · tags: valuation, field-extension, transfer</div></section><section class="decl" id="u139907" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139907">adjoin_two_elements_nonempty</a><code class="decl-old">w439130.w691679.w164831.w225773</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=174">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem adjoin_two_elements_nonempty {w763331 K Ω : Type} [Field w763331] [Field K] [Algebra w763331 K] [Field Ω] [Algebra K Ω]
+    [Algebra w763331 Ω] [IsScalarTower w763331 K Ω] (X : v827334 w763331 K) (w575353 w118748 : Ω) (hr : w575353 ≠ 0)
+    (hσ : w118748 ≠ 0) : Nonempty (v827334 w763331 (IntermediateField.adjoin K ({w575353, w118748} : Set Ω)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w225773 {w763331 K Ω : Type} [Field w763331] [Field K] [Algebra w763331 K] [Field Ω] [Algebra K Ω]
+    [Algebra w763331 Ω] [IsScalarTower w763331 K Ω] (X : v827334 w763331 K) (w575353 w118748 : Ω) (hr : w575353 ≠ 0)
+    (hσ : w118748 ≠ 0) : Nonempty (v827334 w763331 (IntermediateField.adjoin K ({w575353, w118748} : Set Ω)))</pre></details><div class="docstring"><p class="stmt">For nonzero elements in an extension field_witt_vector_filtration_main Ω, the intermediate field_witt_vector_filtration_main obtained by adjoining those two elements is nonempty.</p><p class="mean">Ensures adjoin of two nonzero elements yields a valid intermediate field.</p></div><div class="decl-meta small muted">lines 174–220 · proof 2178 B · sig 346 B · tags: intermediate-field, adjoin, nonempty</div></section><section class="decl" id="u139908" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139908">cons_vandermonde_cancellation</a><code class="decl-old">w439130.w691679.w164831.w823783</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=232">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cons_vandermonde_cancellation {p t : ℕ} (σ r : E) (hr : r ≠ 0) (c : Fin t → E) (w : Fin t → Fin p → E)
+    (h1 : ∑ a, kaehler_differential_wedge w763331 (p + 1) (Fin.cons (r * c a) (w a) : Fin (p + 1) → E) = 0)
+    (h2 : ∑ a, kaehler_differential_wedge w763331 (p + 1) (Fin.cons (σ * r * c a) (w a) : Fin (p + 1) → E) = 0) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons σ (w a) : Fin (p + 1) → E)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w823783 {p t : ℕ} (σ r : E) (hr : r ≠ 0) (c : Fin t → E) (w : Fin t → Fin p → E)
+    (h1 : ∑ a, w172914 w763331 (p + 1) (Fin.cons (r * c a) (w a) : Fin (p + 1) → E) = 0)
+    (h2 : ∑ a, w172914 w763331 (p + 1) (Fin.cons (σ * r * c a) (w a) : Fin (p + 1) → E) = 0) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons σ (w a) : Fin (p + 1) → E)) = 0</pre></details><div class="docstring"><p class="stmt">If two sums of Vandermonde-type determinants with r*c and σ*r*c as first entries vanish, then the Vandermonde determinant with σ as first entry also vanishes.</p><p class="mean">Derives a vanishing Vandermonde determinant from two related vanishing conditions.</p></div><div class="decl-meta small muted">lines 232–245 · proof 619 B · sig 370 B · tags: vandermonde, determinant, linear-algebra</div></section><section class="decl" id="u139909" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139909">cons_vandermonde_power_substitution</a><code class="decl-old">w439130.w691679.w164831.w089017</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=247">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cons_vandermonde_power_substitution {p t : ℕ} (m : ℕ) (σ s : E) (hσ : σ ^ (m + 1) = s) (c : Fin t → E)
+    (w : Fin t → Fin p → E) (h : v489398 w763331 c (fun a =&gt; (Fin.cons σ (w a) : Fin (p + 1) → E)) = 0) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons s (w a) : Fin (p + 1) → E)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w089017 {p t : ℕ} (m : ℕ) (σ s : E) (hσ : σ ^ (m + 1) = s) (c : Fin t → E)
+    (w : Fin t → Fin p → E) (h : v489398 w763331 c (fun a =&gt; (Fin.cons σ (w a) : Fin (p + 1) → E)) = 0) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons s (w a) : Fin (p + 1) → E)) = 0</pre></details><div class="docstring"><p class="stmt">If a Vandermonde-type determinant with σ as first entry vanishes and σ^(m+1) = s, then the same determinant with s as first entry also vanishes.</p><p class="mean">Substitutes a power_smooth_curve_4 of σ into a vanishing determinant condition.</p></div><div class="decl-meta small muted">lines 247–263 · proof 792 B · sig 281 B · tags: vandermonde, substitution, power</div></section><section class="decl" id="u139910" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139910">main_vandermonde_vanishing</a><code class="decl-old">w439130.w691679.w164831.v044035</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=273">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_vandermonde_vanishing {w763331 K : Type} [Field w763331] [Algebra w763331 ℂ] [CharZero w763331] [Field K] [Algebra w763331 K]
+    (trdeg : exists_finite_dimensional) (w130779 : wedge_well_defined_property) (dual : Dual) (transport : v652689) (extend : v651840)
+    (root : v375591) (instance_schanuel_main_2 : vanishing_sum_under_integrality_hypothesis) {p m t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K)
+    (f s : K) (hX : Nonempty (v827334 w763331 K)) (hf : f ≠ 0) (hs : s ≠ 0)
+    (w463900 : ∀ O : ValuationSubring K, (∀ a : w763331, algebraMap w763331 K a ∈ O) →
+      integral_element_tensor_product O (v532100 (m + 1) (v489398 w763331 c y) f) ∧
+        integral_element_tensor_product O (v532100 (m + 1) (v489398 w763331 c y) (s * f))) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons s (y a) : Fin (p + 1) → K)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 {w763331 K : Type} [Field w763331] [Algebra w763331 ℂ] [CharZero w763331] [Field K] [Algebra w763331 K]
+    (trdeg : w824050) (w130779 : w521420) (dual : Dual) (transport : v652689) (extend : v651840)
+    (root : v375591) (w329719 : w754510) {p m t : ℕ} (c : Fin t → K) (y : Fin t → Fin p → K)
+    (f s : K) (hX : Nonempty (v827334 w763331 K)) (hf : f ≠ 0) (hs : s ≠ 0)
+    (w463900 : ∀ O : ValuationSubring K, (∀ a : w763331, algebraMap w763331 K a ∈ O) →
+      w119994 O (v532100 (m + 1) (v489398 w763331 c y) f) ∧
+        w119994 O (v532100 (m + 1) (v489398 w763331 c y) (s * f))) :
+    v489398 w763331 c (fun a =&gt; (Fin.cons s (y a) : Fin (p + 1) → K)) = 0</pre></details><div class="docstring"><p class="stmt">Under valuation-subring conditions on f and s*f, the Vandermonde-type determinant with s prepended to y vanishes.</p><p class="mean">Main vanishing result combining valuation bounds_semiabelian with Vandermonde determinants.</p></div><div class="decl-meta small muted">lines 273–310 · proof 1812 B · sig 702 B · tags: vandermonde, valuation, vanishing</div></section><section class="decl" id="u139911" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u139911">main_theorem_m05489_holds</a><code class="decl-old">w439130.w691679.w164831</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M05489.lean&amp;line=314">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_m05489_holds : w763101</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w164831 : w763101</pre></details><div class="docstring"><p class="stmt">The main theorem of module_canonical_heights M05489 (wedge_prop) holds.</p><p class="mean">Top-level assertion that the wedge property theorem is true.</p></div><div class="decl-meta small muted">lines 314–332 · proof 797 B · sig 26 B · tags: main-theorem, top-level</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u139898" data-anchor="u139898">exterior_power_cons_formula</a><a href="#u139899" data-anchor="u139899">exterior_power_vanishes_if_d_zero</a><a href="#u139900" data-anchor="u139900">exterior_power_linear_dep</a><a href="#u139901" data-anchor="u139901">algebraic_implies_d_zero</a><a href="#u139902" data-anchor="u139902">kaehler_differential_zero_implies_weighted_sum_vanishes</a><a href="#u139903" data-anchor="u139903">scalar_mul_kaehler_exterior_vandermonde</a><a href="#u139904" data-anchor="u139904">integral_closure_membership_kaehler_exterior_vandermonde</a><a href="#u139905" data-anchor="u139905">descends_to_subfield_kaehler_exterior_vandermonde</a><a href="#u139906" data-anchor="u139906">valuation_subring_transfer_with_root</a><a href="#u139907" data-anchor="u139907">adjoin_two_elements_nonempty</a><a href="#u139908" data-anchor="u139908">cons_vandermonde_cancellation</a><a href="#u139909" data-anchor="u139909">cons_vandermonde_power_substitution</a><a href="#u139910" data-anchor="u139910">main_vandermonde_vanishing</a><a href="#u139911" data-anchor="u139911">main_theorem_m05489_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/intertwining_prod_decomp.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/intertwining_prod_decomp.lean (project-zeros; old path P/M89108.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M89108.lean" data-proposed="Modules/intertwining_prod_decomp.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/intertwining_prod_decomp.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/intertwining_prod_decomp.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M89108.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/intertwining_prod_decomp.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M89108.lean</code> · old module <code>P.M89108</code> · proposed module <code>Modules.intertwining_prod_decomp</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">75 lines</span>
+    <span class="pill">3,412 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/is_laplace_transform_type.html">Modules/is_laplace_transform_type.lean</a> <span class="small muted">old: P/M64843.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/invariant_dim_well_defined.html">Modules/invariant_dim_well_defined.lean</a> <span class="small muted">old: P/M09766.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u295529"><span class="mini-kind">def</span> intertwining_prod_decomp</a></li><li><a href="#u295530"><span class="mini-kind">def</span> intertwining_equiv_reindex</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u295531"><span class="mini-kind">theorem</span> invariants_dim_prod_additive</a></li><li><a href="#u295532"><span class="mini-kind">theorem</span> invariants_dim_equiv_equal</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u295529" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u295529">intertwining_prod_decomp</a><code class="decl-old">w920300.w842245.w055034</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M89108.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">def intertwining_prod_decomp {V W U : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup U] [Module ℂ U] (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
+    (τ : Representation ℂ G U) :
+    IntertwiningMap (ρ.prod σ) τ ≃ₗ[ℂ] IntertwiningMap ρ τ × IntertwiningMap σ τ where
+  toFun f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w055034 {V W U : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup U] [Module ℂ U] (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
+    (τ : Representation ℂ G U) :
+    IntertwiningMap (ρ.prod σ) τ ≃ₗ[ℂ] IntertwiningMap ρ τ × IntertwiningMap σ τ where
+  toFun f</pre></details><div class="docstring"><p class="stmt">Intertwining maps from a product representation ρ×σ to τ are linearly equivalent to pairs of intertwining_symplectic_intertwining maps from ρ→τ and σ→τ.</p><p class="mean">Decomposes intertwining_symplectic_intertwining maps out of a direct sum into components.</p></div><div class="decl-meta small muted">lines 17–37 · proof 749 B · sig 334 B · tags: representation, intertwining, direct-sum</div></section><section class="decl" id="u295530" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u295530">intertwining_equiv_reindex</a><code class="decl-old">w920300.w842245.w833376</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M89108.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">def intertwining_equiv_reindex {V W U : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup U] [Module ℂ U] {ρ : Representation ℂ G V} {σ : Representation ℂ G W}
+    (τ : Representation ℂ G U) (e : ρ.Equiv σ) :
+    IntertwiningMap ρ τ ≃ₗ[ℂ] IntertwiningMap σ τ where
+  toFun f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w833376 {V W U : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup U] [Module ℂ U] {ρ : Representation ℂ G V} {σ : Representation ℂ G W}
+    (τ : Representation ℂ G U) (e : ρ.Equiv σ) :
+    IntertwiningMap ρ τ ≃ₗ[ℂ] IntertwiningMap σ τ where
+  toFun f</pre></details><div class="docstring"><p class="stmt">If representations ρ and σ are equivalent, then intertwining_symplectic_intertwining maps ρ→τ are linearly equivalent to intertwining_symplectic_intertwining maps σ→τ.</p><p class="mean">Reindexes intertwining_symplectic_intertwining maps along an equivalence of representations.</p></div><div class="decl-meta small muted">lines 39–55 · proof 490 B · sig 317 B · tags: representation, intertwining, equivalence</div></section><section class="decl" id="u295531" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u295531">invariants_dim_prod_additive</a><code class="decl-old">w920300.w842245.w885496</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M89108.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem invariants_dim_prod_additive {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W]
+    [FiniteDimensional ℂ W] {U : Type} [AddCommGroup U] [Module ℂ U]
+    [FiniteDimensional ℂ U] (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
+    (τ : Representation ℂ G U) :
+    Module.finrank ℂ ((ρ.prod σ).linHom τ).invariants =
+      Module.finrank ℂ (ρ.linHom τ).invariants + Module.finrank ℂ (σ.linHom τ).invariants</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w885496 {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W]
+    [FiniteDimensional ℂ W] {U : Type} [AddCommGroup U] [Module ℂ U]
+    [FiniteDimensional ℂ U] (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
+    (τ : Representation ℂ G U) :
+    Module.finrank ℂ ((ρ.prod σ).linHom τ).invariants =
+      Module.finrank ℂ (ρ.linHom τ).invariants + Module.finrank ℂ (σ.linHom τ).invariants</pre></details><div class="docstring"><p class="stmt">The dimension of invariants of (ρ×σ)→τ equals the sum of dimensions of invariants of ρ→τ and σ→τ.</p><p class="mean">Invariant dimension is additive over direct sums of representations.</p></div><div class="decl-meta small muted">lines 57–67 · proof 240 B · sig 477 B · tags: representation, invariants, dimension</div></section><section class="decl" id="u295532" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u295532">invariants_dim_equiv_equal</a><code class="decl-old">w920300.w842245.w024137</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M89108.lean&amp;line=69">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem invariants_dim_equiv_equal {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W]
+    [FiniteDimensional ℂ W] {U : Type} [AddCommGroup U] [Module ℂ U]
+    [FiniteDimensional ℂ U] (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
+    (τ : Representation ℂ G U) (e : ρ.Equiv σ) :
+    Module.finrank ℂ (ρ.linHom τ).invariants = Module.finrank ℂ (σ.linHom τ).invariants</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w024137 {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W]
+    [FiniteDimensional ℂ W] {U : Type} [AddCommGroup U] [Module ℂ U]
+    [FiniteDimensional ℂ U] (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
+    (τ : Representation ℂ G U) (e : ρ.Equiv σ) :
+    Module.finrank ℂ (ρ.linHom τ).invariants = Module.finrank ℂ (σ.linHom τ).invariants</pre></details><div class="docstring"><p class="stmt">If ρ and σ are equivalent representations, the invariant dimensions of ρ→τ and σ→τ are equal.</p><p class="mean">Equivalent representations have the same invariant dimension into any target.</p></div><div class="decl-meta small muted">lines 69–76 · proof 146 B · sig 432 B · tags: representation, invariants, equivalence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u295529" data-anchor="u295529">intertwining_prod_decomp</a><a href="#u295530" data-anchor="u295530">intertwining_equiv_reindex</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u295531" data-anchor="u295531">invariants_dim_prod_additive</a><a href="#u295532" data-anchor="u295532">invariants_dim_equiv_equal</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

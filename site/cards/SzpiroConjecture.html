@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SzpiroConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Result card for SzpiroConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">abc / Szpiro</span><span class="pill">score 3.93/5 · rank 6</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-05.html">project-05</a> · <a href="../dossiers/project-10.html">project-10</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-05__SzpiroConjecture.html">project-05__SzpiroConjecture</a> · <a href="../proofs/project-10__SzpiroConjecture.html">project-10__SzpiroConjecture</a></p>
+<p class="small"><a href="../glossary.html?q=SzpiroConjecture">Glossary search</a> · <a href="../assets/files/statements/SzpiroConjecture.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>SzpiroConjecture</h1>
+<blockquote>
+<p>Szpiro over number fields: OverField, ConstantComputable and OverRationals.</p>
+</blockquote>
+
+<p><strong>Area:</strong> abc / Szpiro · <strong>Non-triviality:</strong> 3.93/5 (rank 6 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-05, project-10</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>SzpiroConjecture.Statement</code> is the conjunction of three assertions: (1) <code>OverField</code> — the sharp Szpiro-type inequality over number fields: for every number field F of degree d over ℚ and every elliptic curve W/F with nonzero discriminant, logMinDisc W ≤ (6 + 1/(m+1)) * (logTameCond W + log|disc F|/d) + C d m, where C = <code>szpiroFieldSharpConst sharpConstant</code> (C d m = 7 * C&#39; d (36<em>m+40) + 72 via <code>helper_C_seven_times_plus_seventy_two</code>, sharpConstant d n = <code>helper_fn_d_n_alt</code> d n = tower (100</em>(d+1)) (d+n), tower = <code>iterated_power_tower_w719260</code> with tower 0 x = x, tower (h+1) x = 2^tower h x); (2) … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-05</code>, <code>project-10</code> (2 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-05__SzpiroConjecture</code> (high; primary); <code>project-10__SzpiroConjecture</code> (medium)</li>
+<li><strong>Coverage:</strong> project-05&#39;s spine proves <code>OverField</code> and <code>ConstantComputable</code>; project-10&#39;s spine proves <code>OverRationals</code>. Neither proves all three conjuncts together.</li>
+<li><strong>Variants:</strong> 2 alternative outline gloss(es) recorded; they may cover different conjuncts/projects.</li>
+<li>Outlines split conjuncts/projects; not independent proofs.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>The public goal <code>SzpiroConjecture.Statement</code> is <code>OverField ∧ ConstantComputable ∧ OverRationals</code>. The spine establishes the first two conjuncts; the third is missing.</p>
+<ol start="3">
+<li>Transfer from elements to curves. <code>w387988.w670095</code> says: any double sequence C satisfying the growth bound at 1/(t+1) yields the curve-level sharp inequality <code>w482761 (w155440 C)</code> (Faltings-height bound) and the companion <code>w547942 (w155440 C)</code> (conductor-height bound). <em>(condensed)</em></li>
+</ol>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 17 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w307933.w685450</code></td>
+<td>Nine local invariants (DivAt, IntegralAt, IsModelAt, minDiscOrd, condExp …</td>
+<td>Bundle of definitional anchors …</td>
+</tr>
+<tr>
+<td><code>w387988.w766816</code></td>
+<td>w042403: the four hypotheses imply the constant-parametrized bound …</td>
+<td>Main transfer theorem from …</td>
+</tr>
+<tr>
+<td><code>w387988.w115744</code></td>
+<td>Scalar lemma: from (1 − 5/(36x+41))/6 · M …</td>
+<td>Arithmetic core converting the …</td>
+</tr>
+<tr>
+<td><code>w439130.w276051.w141059.w229061</code></td>
+<td>Computable₂ (w155440 w221412) := (w384288 _ w426726.to_comp).2.1.</td>
+<td>Proves ConstantComputable.</td>
+</tr>
+<tr>
+<td><code>w307933.w765667</code></td>
+<td>OverField ∧ ConstantComputable.</td>
+<td>Proves the first two …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding / <code>rfl</code> anchors to identify public definitions with opaque internal twins.</li>
+<li>Transitivity of inequalities (<code>le_trans</code> via <code>.trans</code>) to upgrade an opaque constant to the explicit …</li>
+<li>A key scalar estimate (<code>w115744</code>) converting a bound with factor (1−5/(36x+41))/6 into one with …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 3.93 / 5</strong> (raw 2.843; rank 6 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 1.25 (5.00; jump/iteratedTower/variable-height tower/Ackermann&gt;=26)</li>
+<li><code>L</code> 0.54 (2.72; mean outline 4,346 chars)</li>
+<li>Components: L 2.72, S 1.65, N 0.98, D 4.00, C 5.00, P 1.67, X 2.88.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1, medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 8 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>The third conjunct <code>OverRationals</code> (effective height bound via sizeRoot, integerConstant, conductor) has no declaration …</li>
+<li>The four hypotheses of the implication chain w042403 (constant_bound_derivation, local_bound_inequality, global_height_bounds, degenerate_curve_height_bound) and their …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/SzpiroConjecture.lean">statements/statements_only/SzpiroConjecture.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-05, high):</strong> <a href="../assets/files/outlines/project-05__SzpiroConjecture.json">stage2b/run/outlines_refined/project-05__SzpiroConjecture.json</a> · <a href="../assets/files/outlines/project-05__SzpiroConjecture.md">.md</a></li>
+<li><strong>Outline (project-10, medium):</strong> <a href="../assets/files/outlines/project-10__SzpiroConjecture.json">stage2b/run/outlines_refined/project-10__SzpiroConjecture.json</a> · <a href="../assets/files/outlines/project-10__SzpiroConjecture.md">.md</a></li>
+<li><strong>Proof read (project-05__SzpiroConjecture):</strong> <a href="../proofs/project-05__SzpiroConjecture.html">proof_read/project-05__SzpiroConjecture.md</a> · <a href="../assets/files/proof_read/project-05__SzpiroConjecture.json">.json</a></li>
+<li><strong>Proof read (project-10__SzpiroConjecture):</strong> <a href="../proofs/project-10__SzpiroConjecture.html">proof_read/project-10__SzpiroConjecture.md</a> · <a href="../assets/files/proof_read/project-10__SzpiroConjecture.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P1 — abc and Szpiro: one explicit inequality)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

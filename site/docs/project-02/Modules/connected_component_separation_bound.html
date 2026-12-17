@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/connected_component_separation_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/connected_component_separation_bound.lean (project-02; old path P/M32978.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M32978.lean" data-proposed="Modules/connected_component_separation_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/connected_component_separation_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/connected_component_separation_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M32978.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/connected_component_separation_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M32978.lean</code> · old module <code>P.M32978</code> · proposed module <code>Modules.connected_component_separation_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">152 lines</span>
+    <span class="pill">8,987 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/covering_map_to_braid_monodromy_implication.html">Modules/covering_map_to_braid_monodromy_implication.lean</a> <span class="small muted">old: P/M96740.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/separated_prop_chain_holds.html">Modules/separated_prop_chain_holds.lean</a> <span class="small muted">old: P/M39730.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u153641"><span class="mini-kind">theorem</span> local_root_continuity</a></li><li><a href="#u153642"><span class="mini-kind">theorem</span> connected_component_separation_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u153641" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u153641">local_root_continuity</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.w823593.w756849.w184080</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M32978.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem local_root_continuity (w972456 : w734492) (hk : 0 &lt; k) (u₀ : w209440 k d)
+    (z : ℂ × ℂ) (hsep : (u₀.F z.1).Separable) (w432456 : (u₀.F z.1).IsRoot z.2) :
+    ∃ (g : ℂ → ℂ) (V : Set ℂ), IsOpen V ∧ z.1 ∈ V ∧ ContinuousOn g V ∧ g z.1 = z.2 ∧
+      ∀ T ∈ V, (u₀.F T).IsRoot (g T)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w184080 (w972456 : w734492) (hk : 0 &lt; k) (u₀ : w209440 k d)
+    (z : ℂ × ℂ) (hsep : (u₀.F z.1).Separable) (w432456 : (u₀.F z.1).IsRoot z.2) :
+    ∃ (g : ℂ → ℂ) (V : Set ℂ), IsOpen V ∧ z.1 ∈ V ∧ ContinuousOn g V ∧ g z.1 = z.2 ∧
+      ∀ T ∈ V, (u₀.F T).IsRoot (g T)</pre></details><div class="docstring"><p class="stmt">Near a simple root z₁ of a polynomial family, there is a continuous local selection of roots.</p><p class="mean">Implicit function theorem for roots of separable polynomial families.</p></div><div class="decl-meta small muted">lines 13–37 · proof 1047 B · sig 317 B · tags: implicit_function, root, continuity, separable</div></section><section class="decl" id="u153642" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u153642">connected_component_separation_bound</a><code class="decl-old">w439130.w705092.w823593.w756849.w075322</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M32978.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem connected_component_separation_bound (w972456 : w734492) (w629565 : frame_winding_number_local_connectivity)
+    (S : Frame k d) (u₀ : w209440 k d) (A A&#x27; : ℝ) (B : ℂ) (b₀ : ℂ × ℂ → Fin k → ℂ) (hk : 0 &lt; k)
+    (hB : B.re ∈ Ioo A A&#x27;) (hreg : ∀ T : ℂ, T.re ∈ Icc A A&#x27; → T ≠ B → (u₀.F T).Separable)
+    (hb₀ : ∀ z ∈ u₀.w482450 univ, ContinuousAt b₀ z) (h&#x27; : ℝ) (hh&#x27; : B.im &lt; h&#x27;) (c ρ : ℝ) (hρ : 0 &lt; ρ)
+    (hsep : ∀ x y : ℝ, x ∈ Ioo A A&#x27; → x ≠ B.re → (⟨x, y⟩ : ℂ) ∈ ball B ρ → ∀ j j&#x27;,
+      ¬(S.M u₀ A A&#x27; h&#x27;).SameCycle j j&#x27; →
+        c ≤ ‖b₀ (⟨x, y⟩, S.Y j&#x27; (u₀, x, y)) - b₀ (⟨x, y⟩, S.Y j (u₀, x, y))‖) :
+    ∀ᶠ r in 𝓝[&gt;] (0 : ℝ), ∀ z ∈ u₀.w482450 (ball B r \ {B}), ∀ z&#x27; ∈ u₀.w482450 (ball B r \ {B}),
+      z&#x27;.1 = z.1 → z&#x27; ∉ connectedComponentIn (u₀.w482450 (ball B r \ {B})) z → c ≤ ‖b₀ z&#x27; - b₀ z‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w075322 (w972456 : w734492) (w629565 : v153663)
+    (S : Frame k d) (u₀ : w209440 k d) (A A&#x27; : ℝ) (B : ℂ) (b₀ : ℂ × ℂ → Fin k → ℂ) (hk : 0 &lt; k)
+    (hB : B.re ∈ Ioo A A&#x27;) (hreg : ∀ T : ℂ, T.re ∈ Icc A A&#x27; → T ≠ B → (u₀.F T).Separable)
+    (hb₀ : ∀ z ∈ u₀.w482450 univ, ContinuousAt b₀ z) (h&#x27; : ℝ) (hh&#x27; : B.im &lt; h&#x27;) (c ρ : ℝ) (hρ : 0 &lt; ρ)
+    (hsep : ∀ x y : ℝ, x ∈ Ioo A A&#x27; → x ≠ B.re → (⟨x, y⟩ : ℂ) ∈ ball B ρ → ∀ j j&#x27;,
+      ¬(S.M u₀ A A&#x27; h&#x27;).SameCycle j j&#x27; →
+        c ≤ ‖b₀ (⟨x, y⟩, S.Y j&#x27; (u₀, x, y)) - b₀ (⟨x, y⟩, S.Y j (u₀, x, y))‖) :
+    ∀ᶠ r in 𝓝[&gt;] (0 : ℝ), ∀ z ∈ u₀.w482450 (ball B r \ {B}), ∀ z&#x27; ∈ u₀.w482450 (ball B r \ {B}),
+      z&#x27;.1 = z.1 → z&#x27; ∉ connectedComponentIn (u₀.w482450 (ball B r \ {B})) z → c ≤ ‖b₀ z&#x27; - b₀ z‖</pre></details><div class="docstring"><p class="stmt">Near a point B, points in different connected components of a punctured ball have b₀-values separated by at_matrix_step_filtration_foundations least c.</p><p class="mean">Lower bound on distance between values in distinct connected components.</p></div><div class="decl-meta small muted">lines 39–153 · proof 6495 B · sig 887 B · tags: connected_component, separation, complex_analysis</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u153641" data-anchor="u153641">local_root_continuity</a><a href="#u153642" data-anchor="u153642">connected_component_separation_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

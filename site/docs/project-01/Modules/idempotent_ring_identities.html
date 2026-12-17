@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/idempotent_ring_identities.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/idempotent_ring_identities.lean (project-01; old path P/M55712.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M55712.lean" data-proposed="Modules/idempotent_ring_identities.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/idempotent_ring_identities.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/idempotent_ring_identities.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M55712.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/idempotent_ring_identities.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M55712.lean</code> · old module <code>P.M55712</code> · proposed module <code>Modules.idempotent_ring_identities</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">74 lines</span>
+    <span class="pill">6,156 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/local_invariant_is_global_from_conditions.html">Modules/local_invariant_is_global_from_conditions.lean</a> <span class="small muted">old: P/M02543.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u70927"><span class="mini-kind">theorem</span> idempotent_ring_identities</a></li><li><a href="#u70928"><span class="mini-kind">theorem</span> ring_idempotent_elementary_identity</a></li><li><a href="#u70929"><span class="mini-kind">theorem</span> star_linear_map_is_continuous</a></li><li><a href="#u70930"><span class="mini-kind">theorem</span> local_idempotent_inverse_existence</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u70927" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u70927">idempotent_ring_identities</a><code class="decl-old">w675311.w776185.w029086.v784864</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M55712.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem idempotent_ring_identities {A : Type} [Ring A] {p q w : A} (hp : p * p = p) (hq : q * q = q) (r : (p + q - 1) * w = 1) (l : w * (p + q - 1) = 1) :
+    w * p * q = q ∧ q * (w * p) = w * p ∧ p * (w * p) = p ∧ w * p * p = w * p ∧ (1 - q) * -(w * (1 - q)) = 1 - q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v784864 {A : Type} [Ring A] {p q w : A} (hp : p * p = p) (hq : q * q = q) (r : (p + q - 1) * w = 1) (l : w * (p + q - 1) = 1) :
+    w * p * q = q ∧ q * (w * p) = w * p ∧ p * (w * p) = p ∧ w * p * p = w * p ∧ (1 - q) * -(w * (1 - q)) = 1 - q</pre></details><div class="docstring"><p class="stmt">For idempotents p,q with (p+q-1) invertible, five ring identities hold including w*p*q=q and (1-q)*-(w*(1-q))=1-q.</p><p class="mean">Derives algebraic identities from idempotency and invertibility conditions.</p></div><div class="decl-meta small muted">lines 8–23 · proof 1088 B · sig 257 B · tags: idempotent, ring-theory, invertibility</div></section><section class="decl" id="u70928" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u70928">ring_idempotent_elementary_identity</a><code class="decl-old">w675311.w776185.w029086.w301269</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M55712.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ring_idempotent_elementary_identity {A : Type} [Ring A] {p q q&#x27; w w&#x27; x y : A} (r : (p + q - 1) * w = 1) (l : w&#x27; * (p + q&#x27; - 1) = 1) (g : q * (w * p) = w * p) :
+    w&#x27; * p - w * p - -(w * (1 - q)) * (x * (w * p)) = -(w&#x27; * ((q&#x27; - q - ((1 - q) * x * q + q * y * (1 - q))) * (w * p))) - (w&#x27; - w) * ((1 - q) * (x * (w * p)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w301269 {A : Type} [Ring A] {p q q&#x27; w w&#x27; x y : A} (r : (p + q - 1) * w = 1) (l : w&#x27; * (p + q&#x27; - 1) = 1) (g : q * (w * p) = w * p) :
+    w&#x27; * p - w * p - -(w * (1 - q)) * (x * (w * p)) = -(w&#x27; * ((q&#x27; - q - ((1 - q) * x * q + q * y * (1 - q))) * (w * p))) - (w&#x27; - w) * ((1 - q) * (x * (w * p)))</pre></details><div class="docstring"><p class="stmt">In a ring, given invertibility conditions on (p+q-1) and (p+q&#x27;-1) and q*(w*p)=w*p, a specific algebraic identity holds.</p><p class="mean">Algebraic identity in rings arising from idempotent perturbation theory.</p></div><div class="decl-meta small muted">lines 25–31 · proof 393 B · sig 300 B · tags: ring, idempotent, algebraic-identity, operator-algebra</div></section><section class="decl" id="u70929" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u70929">star_linear_map_is_continuous</a><code class="decl-old">w675311.w776185.w029086.v046139</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M55712.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem star_linear_map_is_continuous (θ&#x27; : B →ₗ⋆[ℂ] A) : Continuous θ&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v046139 (θ&#x27; : B →ₗ⋆[ℂ] A) : Continuous θ&#x27;</pre></details><div class="docstring"><p class="stmt">Any bounded star-linear map between C_construction_and_lipschitz_estimates*-algebras is continuous.</p><p class="mean">Bounded star-linear maps between C_construction_and_lipschitz_estimates*-algebras are automatically continuous.</p></div><div class="decl-meta small muted">lines 34–38 · proof 228 B · sig 60 B · tags: star-algebra, continuity, bounded-operator</div></section><section class="decl" id="u70930" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u70930">local_idempotent_inverse_existence</a><code class="decl-old">w675311.w776185.w029086.v044035</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M55712.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem local_idempotent_inverse_existence [CompleteSpace A] (O : Set B) (P : B → A) (θ : B → B →ₗ[ℂ] A) (θ&#x27; : B → B →ₗ⋆[ℂ] A) (o : IsOpen O) (id : ∀ t ∈ O, P t * P t = P t)
+    (d : ∀ s ∈ O, (fun t =&gt; P t - P s - ((1 - P s) * θ s (t - s) * P s + P s * θ&#x27; s (t - s) * (1 - P s))) =o[𝓝 s] fun t =&gt; t - s) (s : B) (hs : s ∈ O) :
+    ∃ G : B → A, G s = P s ∧ (∀ v, fderiv ℂ G s v = (1 - P s) * θ s v * P s) ∧
+      ∀ᶠ t in 𝓝 s, DifferentiableAt ℂ G t ∧ G t * P t = P t ∧ P t * G t = G t ∧ P s * G t = P s ∧ G t * P s = G t ∧ ∀ v, (1 - P t) * fderiv ℂ G t v = (1 - P t) * θ t v * G t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 [CompleteSpace A] (O : Set B) (P : B → A) (θ : B → B →ₗ[ℂ] A) (θ&#x27; : B → B →ₗ⋆[ℂ] A) (o : IsOpen O) (id : ∀ t ∈ O, P t * P t = P t)
+    (d : ∀ s ∈ O, (fun t =&gt; P t - P s - ((1 - P s) * θ s (t - s) * P s + P s * θ&#x27; s (t - s) * (1 - P s))) =o[𝓝 s] fun t =&gt; t - s) (s : B) (hs : s ∈ O) :
+    ∃ G : B → A, G s = P s ∧ (∀ v, fderiv ℂ G s v = (1 - P s) * θ s v * P s) ∧
+      ∀ᶠ t in 𝓝 s, DifferentiableAt ℂ G t ∧ G t * P t = P t ∧ P t * G t = G t ∧ P s * G t = P s ∧ G t * P s = G t ∧ ∀ v, (1 - P t) * fderiv ℂ G t v = (1 - P t) * θ t v * G t</pre></details><div class="docstring"><p class="stmt">Near an idempotent P in a Banach algebra, there exists a differentiable map G acting as a local inverse satisfying specific algebraic and derivative conditions.</p><p class="mean">Constructs a local inverse to an idempotent-valued function with controlled derivatives.</p></div><div class="decl-meta small muted">lines 40–77 · proof 2933 B · sig 627 B · tags: banach-algebra, idempotent, differentiable, local-inverse</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u70927" data-anchor="u70927">idempotent_ring_identities</a><a href="#u70928" data-anchor="u70928">ring_idempotent_elementary_identity</a><a href="#u70929" data-anchor="u70929">star_linear_map_is_continuous</a><a href="#u70930" data-anchor="u70930">local_idempotent_inverse_existence</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

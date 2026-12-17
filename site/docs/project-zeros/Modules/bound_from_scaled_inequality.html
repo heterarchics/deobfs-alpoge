@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bound_from_scaled_inequality.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bound_from_scaled_inequality.lean (project-zeros; old path P/M61208.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M61208.lean" data-proposed="Modules/bound_from_scaled_inequality.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/bound_from_scaled_inequality.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bound_from_scaled_inequality.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M61208.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bound_from_scaled_inequality.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M61208.lean</code> · old module <code>P.M61208</code> · proposed module <code>Modules.bound_from_scaled_inequality</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">115 lines</span>
+    <span class="pill">7,554 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/ceiling_step_count.html">Modules/ceiling_step_count.lean</a> <span class="small muted">old: P/M75473.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/predicate_implies_scaled_inequality_component_bounds_9823d4e6.html">Modules/predicate_implies_scaled_inequality_component_bounds_9823d4e6.lean</a> <span class="small muted">old: P/M57540.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u282407"><span class="mini-kind">theorem</span> bound_from_scaled_inequality</a></li><li><a href="#u282408"><span class="mini-kind">theorem</span> component_bounds_from_combined</a></li><li><a href="#u282409"><span class="mini-kind">theorem</span> inverse_rho_bound</a></li><li><a href="#u282410"><span class="mini-kind">theorem</span> sqrt_bound_inequality_scaled_inequality_component_bounds</a></li><li><a href="#u282411"><span class="mini-kind">theorem</span> monotone_bound_substitution_scaled_inequality_component_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u282407" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u282407">bound_from_scaled_inequality</a><code class="decl-old">w920300.v468098.w967668.w234237</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M61208.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bound_from_scaled_inequality {ρ W D E a b S : ℝ} (hρ : 1 ≤ ρ) (hW : 0 ≤ W) (hDE : D ≤ E) (hE : 0 ≤ E) (ha : 0 ≤ a)
+    (hb : 0 ≤ b) (hS : 0 ≤ S)
+    (h : (ρ + 1) * (W + 1 + 1) * (W + 4) * E + (ρ + 1) * (W + 1 + 1) * (W + 4) * (a * b) ≤ S / 10 ^ 9) :
+    (W + 1) * D + (W + 1) * a * b ≤ S ∧ (W + 1) * E + (W + 1) * a * b ≤ S / 10 ^ 9 ∧
+      ρ * ((W + 1) * E + (W + 1) * a * b) + a * b + (W + 2) * a * b ≤ S / 10 ^ 9</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w234237 {ρ W D E a b S : ℝ} (hρ : 1 ≤ ρ) (hW : 0 ≤ W) (hDE : D ≤ E) (hE : 0 ≤ E) (ha : 0 ≤ a)
+    (hb : 0 ≤ b) (hS : 0 ≤ S)
+    (h : (ρ + 1) * (W + 1 + 1) * (W + 4) * E + (ρ + 1) * (W + 1 + 1) * (W + 4) * (a * b) ≤ S / 10 ^ 9) :
+    (W + 1) * D + (W + 1) * a * b ≤ S ∧ (W + 1) * E + (W + 1) * a * b ≤ S / 10 ^ 9 ∧
+      ρ * ((W + 1) * E + (W + 1) * a * b) + a * b + (W + 2) * a * b ≤ S / 10 ^ 9</pre></details><div class="docstring"><p class="stmt">Under a polynomial inequality_vojta_tower_bounds in ρ, vojta_zmod_two_field, E, a, b, S, three separate upper bounds_semiabelian on S follow.</p><p class="mean">Derives component-wise bounds_semiabelian from a single combined polynomial inequality.</p></div><div class="decl-meta small muted">lines 11–39 · proof 1526 B · sig 437 B · tags: real-analysis, inequality, bounding</div></section><section class="decl" id="u282408" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u282408">component_bounds_from_combined</a><code class="decl-old">w920300.v468098.w967668.w227126</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M61208.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem component_bounds_from_combined {ρ W rr R δ σ ℓ S₂ : ℝ} (hρ : ρ = W + 2 * rr) (hr : 1 ≤ rr) (hW : 0 ≤ W) (hR : 0 ≤ R)
+    (hδ1 : δ ≤ 1) (hσ : 1 ≤ σ) (hℓ : 0 ≤ ℓ)
+    (hA : ρ * ((W + 1) * (R + 1)) + 1 + 20 * (ρ + 1) * σ * (1 + ℓ) + W + 2 + ρ + σ ≤ S₂) :
+    (W + 1) * (R + 1) ≤ S₂ ∧ (W + 1) * (R + δ) ≤ S₂ ∧ ρ ≤ S₂ ∧ W + 2 * rr ≤ S₂ ∧ σ ≤ S₂ ∧
+      ρ * ((W + 1) * (R + δ)) + δ + 20 * (W + 2 * rr + 1) * σ * (1 + ℓ) + W + 2 ≤ S₂ ∧ ρ⁻¹ ≤ S₂</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w227126 {ρ W rr R δ σ ℓ S₂ : ℝ} (hρ : ρ = W + 2 * rr) (hr : 1 ≤ rr) (hW : 0 ≤ W) (hR : 0 ≤ R)
+    (hδ1 : δ ≤ 1) (hσ : 1 ≤ σ) (hℓ : 0 ≤ ℓ)
+    (hA : ρ * ((W + 1) * (R + 1)) + 1 + 20 * (ρ + 1) * σ * (1 + ℓ) + W + 2 + ρ + σ ≤ S₂) :
+    (W + 1) * (R + 1) ≤ S₂ ∧ (W + 1) * (R + δ) ≤ S₂ ∧ ρ ≤ S₂ ∧ W + 2 * rr ≤ S₂ ∧ σ ≤ S₂ ∧
+      ρ * ((W + 1) * (R + δ)) + δ + 20 * (W + 2 * rr + 1) * σ * (1 + ℓ) + W + 2 ≤ S₂ ∧ ρ⁻¹ ≤ S₂</pre></details><div class="docstring"><p class="stmt">Given ρ = vojta_zmod_two_field + 2rr and a combined bound S₂, each component (ρ, σ, (vojta_zmod_two_field+1)(R+δ), etc.) is ≤ S₂.</p><p class="mean">Extracts individual parameter bounds_semiabelian from a single aggregate inequality.</p></div><div class="decl-meta small muted">lines 41–55 · proof 677 B · sig 518 B · tags: real-analysis, inequality, bounding</div></section><section class="decl" id="u282409" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u282409">inverse_rho_bound</a><code class="decl-old">w920300.v468098.w967668.w159112</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M61208.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem inverse_rho_bound {W rr R δ σ ℓ s L w608293 : ℝ} (hW : 0 ≤ W) (hr : 1 ≤ rr) (hR : 0 ≤ R)
+    (hδ1 : δ ≤ 1) (hσ1 : 1 ≤ σ) (hσ : σ ≤ s * (W + 1)) (w122429 : 0 ≤ ℓ) (hℓ : ℓ ≤ 2 * L) (hL : 1 ≤ L)
+    (hs : 0 ≤ s) (w599816 : 200 * (R + 1 + s * L) * (W + 1) ≤ w608293) :
+    (W + 2 * rr)⁻¹ * ((W + 2 * rr) * ((W + 1) * (R + δ)) + δ + 20 * (W + 2 * rr + 1) * σ * (1 + ℓ) + W + 2)
+      + δ ≤ w608293</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w159112 {W rr R δ σ ℓ s L w608293 : ℝ} (hW : 0 ≤ W) (hr : 1 ≤ rr) (hR : 0 ≤ R)
+    (hδ1 : δ ≤ 1) (hσ1 : 1 ≤ σ) (hσ : σ ≤ s * (W + 1)) (w122429 : 0 ≤ ℓ) (hℓ : ℓ ≤ 2 * L) (hL : 1 ≤ L)
+    (hs : 0 ≤ s) (w599816 : 200 * (R + 1 + s * L) * (W + 1) ≤ w608293) :
+    (W + 2 * rr)⁻¹ * ((W + 2 * rr) * ((W + 1) * (R + δ)) + δ + 20 * (W + 2 * rr + 1) * σ * (1 + ℓ) + W + 2)
+      + δ ≤ w608293</pre></details><div class="docstring"><p class="stmt">Under given constraints, an expression involving (W + 2rr)⁻¹ plus δ is bounded by a real-valued parameter B.</p><p class="mean">Establishes an upper bound involving the inverse of W + 2rr.</p></div><div class="decl-meta small muted">lines 57–89 · proof 1905 B · sig 442 B · tags: real-analysis, inequality, bounding</div></section><section class="decl" id="u282410" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u282410">sqrt_bound_inequality_scaled_inequality_component_bounds</a><code class="decl-old">w920300.v468098.w967668.w979987</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M61208.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sqrt_bound_inequality_scaled_inequality_component_bounds {W rr o δ : ℝ} (hW : 0 ≤ W) (hr : 1 ≤ rr) (ho : 0 ≤ o) (hδ : 0 ≤ δ) :
+    (W + 2 * rr)⁻¹ * ((W + 2 * rr) * (Real.sqrt (W + 1) * o + δ) + δ + (2 * (W + 2 * rr) + W + 3) * δ) + δ ≤
+      200 * (Real.sqrt (W + 1) * (o + δ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w979987 {W rr o δ : ℝ} (hW : 0 ≤ W) (hr : 1 ≤ rr) (ho : 0 ≤ o) (hδ : 0 ≤ δ) :
+    (W + 2 * rr)⁻¹ * ((W + 2 * rr) * (Real.sqrt (W + 1) * o + δ) + δ + (2 * (W + 2 * rr) + W + 3) * δ) + δ ≤
+      200 * (Real.sqrt (W + 1) * (o + δ))</pre></details><div class="docstring"><p class="stmt">An expression involving (vojta_zmod_two_field+2rr)⁻¹ and √(vojta_zmod_two_field+1) is bounded by 200·√(vojta_zmod_two_field+1)·(o+δ).</p><p class="mean">Proves a bound involving square roots and inverse linear terms.</p></div><div class="decl-meta small muted">lines 91–107 · proof 947 B · sig 260 B · tags: real-analysis, inequality, sqrt</div></section><section class="decl" id="u282411" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u282411">monotone_bound_substitution_scaled_inequality_component_bounds</a><code class="decl-old">w920300.v468098.w967668.w010150</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M61208.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem monotone_bound_substitution_scaled_inequality_component_bounds {ρ a b W L R T : ℝ} (hρ : 1 ≤ ρ) (hab : a ≤ b) (ha : 0 ≤ a) (hL : 0 ≤ L)
+    (hR : 0 ≤ R) (hW : 0 ≤ W) (h : 200 * ρ * (R + 1 + b * L) * (W + 1) ≤ T) :
+    200 * (R + 1 + a * L) * (W + 1) ≤ T</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w010150 {ρ a b W L R T : ℝ} (hρ : 1 ≤ ρ) (hab : a ≤ b) (ha : 0 ≤ a) (hL : 0 ≤ L)
+    (hR : 0 ≤ R) (hW : 0 ≤ W) (h : 200 * ρ * (R + 1 + b * L) * (W + 1) ≤ T) :
+    200 * (R + 1 + a * L) * (W + 1) ≤ T</pre></details><div class="docstring"><p class="stmt">If 200ρ(R+1+bL)(vojta_zmod_two_field+1) ≤ T and a ≤ b, then 200(R+1+aL)(vojta_zmod_two_field+1) ≤ T.</p><p class="mean">Shows a bound is preserved when replacing a larger parameter by a smaller one.</p></div><div class="decl-meta small muted">lines 109–119 · proof 470 B · sig 229 B · tags: real-analysis, inequality, monotonicity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u282407" data-anchor="u282407">bound_from_scaled_inequality</a><a href="#u282408" data-anchor="u282408">component_bounds_from_combined</a><a href="#u282409" data-anchor="u282409">inverse_rho_bound</a><a href="#u282410" data-anchor="u282410">sqrt_bound_inequality_scaled_inequality_component_bounds</a><a href="#u282411" data-anchor="u282411">monotone_bound_substitution_scaled_inequality_component_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

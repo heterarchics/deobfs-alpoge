@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/weight_vector_construction.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/weight_vector_construction.lean (project-03; old path P/M31400.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M31400.lean" data-proposed="Modules/weight_vector_construction.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/weight_vector_construction.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/weight_vector_construction.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M31400.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/weight_vector_construction.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M31400.lean</code> · old module <code>P.M31400</code> · proposed module <code>Modules.weight_vector_construction</code></p>
+  <div class="module-badges">
+    <span class="pill">13 declarations</span>
+    <span class="pill">261 lines</span>
+    <span class="pill">14,304 bytes</span>
+    <span class="pill">4 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-02/P/M31400.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/core_extension_data.html">Modules/core_extension_data.lean</a> <span class="small muted">old: P/M98458.lean</span></li><li><a href="../../../docs/project-03/Modules/default_pivot_index.html">Modules/default_pivot_index.lean</a> <span class="small muted">old: P/M56525.lean</span></li><li><a href="../../../docs/project-03/Modules/def_coefficient_extraction.html">Modules/def_coefficient_extraction.lean</a> <span class="small muted">old: P/M41897.lean</span></li><li><a href="../../../docs/project-03/Modules/valuation_eigenfunction_def.html">Modules/valuation_eigenfunction_def.lean</a> <span class="small muted">old: P/M46104.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/coefficient_valuation_property.html">Modules/coefficient_valuation_property.lean</a> <span class="small muted">old: P/M52815.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">3</span></h3><ul><li><a href="#u152960"><span class="mini-kind">def</span> weight_vector_construction</a></li><li><a href="#u152964"><span class="mini-kind">abbrev</span> basis_element_cell_solution_validity</a></li><li><a href="#u152965"><span class="mini-kind">def</span> matrix_column_def</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">10</span></h3><ul><li><a href="#u152961"><span class="mini-kind">theorem</span> weight_vector_sum_bound</a></li><li><a href="#u152962"><span class="mini-kind">theorem</span> prod_single_pow_eq_pow_linear_recurrence_and_polynomial_bounds</a></li><li><a href="#u152963"><span class="mini-kind">theorem</span> trace_mul_scalar</a></li><li><a href="#u152966"><span class="mini-kind">theorem</span> alpha_nonzero</a></li><li><a href="#u152967"><span class="mini-kind">theorem</span> q_alpha_product_eq_one</a></li><li><a href="#u152968"><span class="mini-kind">theorem</span> scale_nonzero</a></li><li><a href="#u152969"><span class="mini-kind">theorem</span> coefficient_extraction_cell_solution_validity</a></li><li><a href="#u152970"><span class="mini-kind">theorem</span> pivot_identity</a></li><li><a href="#u152971"><span class="mini-kind">theorem</span> power_p_coefficient_formula</a></li><li><a href="#u152972"><span class="mini-kind">theorem</span> power_p_sum_formula</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u152960" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u152960">weight_vector_construction</a><code class="decl-old">w439130.w250134.w972627.w613665</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">def cell_data.weight_vector_construction (c : cell_data s φ) (p : ℕ) (f : φ) (l : Fin (fiber_dim_formula s.σ.g 4)) {m : ℕ}
+    (τ : Fin m → Fin (fiber_dim_formula s.σ.g 4)) (i : fiber_index_type s.σ.g) : extended_fiber_index s.σ.g → ℕ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w972627.w613665 (c : w972627 s φ) (p : ℕ) (f : φ) (l : Fin (w406514 s.σ.g 4)) {m : ℕ}
+    (τ : Fin m → Fin (w406514 s.σ.g 4)) (i : w962455 s.σ.g) : w852238 s.σ.g → ℕ</pre></details><div class="docstring"><p class="stmt">Constructs a weight vector as a sum of indicator functions plus a scaled version of c.finsupp_weight_construction_w986759, parameterized by p, f, l, τ, and i.</p><p class="mean">Builds a composite weight vector used in the main approximation_predicate_transfer_bounds argument.</p></div><div class="decl-meta small muted">lines 19–23 · proof 134 B · sig 187 B · tags: weight_vector, construction, combinatorics</div></section><section class="decl" id="u152961" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152961">weight_vector_sum_bound</a><code class="decl-old">w439130.w250134.w972627.w006093</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cell_data.weight_vector_sum_bound (c : cell_data s φ) (p : ℕ) (f : φ) (l : Fin (fiber_dim_formula s.σ.g 4)) {m : ℕ}
+    (τ : Fin m → Fin (fiber_dim_formula s.σ.g 4)) (i : fiber_index_type s.σ.g) :
+    ∑ j, c.weight_vector_construction p f l τ i j ≤ m + 1 + p + p * (Fintype.card (extended_fiber_index s.σ.g) * s.degree_bound_extended_vertex_fiber_types)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w972627.w006093 (c : w972627 s φ) (p : ℕ) (f : φ) (l : Fin (w406514 s.σ.g 4)) {m : ℕ}
+    (τ : Fin m → Fin (w406514 s.σ.g 4)) (i : w962455 s.σ.g) :
+    ∑ j, c.w613665 p f l τ i j ≤ m + 1 + p + p * (Fintype.card (w852238 s.σ.g) * s.w252263)</pre></details><div class="docstring"><p class="stmt">The sum of the weight vector over all indices is bounded by m + 1 + p + p * (card * s.degree_bound_w252263).</p><p class="mean">Provides an upper bound on the total weight used in the approximation_predicate_transfer_bounds argument.</p></div><div class="decl-meta small muted">lines 25–39 · proof 663 B · sig 266 B · tags: weight_bound, sum, combinatorics</div></section><section class="decl" id="u152962" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152962">prod_single_pow_eq_pow_linear_recurrence_and_polynomial_bounds</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w515303</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem prod_single_pow_eq_pow_linear_recurrence_and_polynomial_bounds {ι M : Type} [Fintype ι] [DecidableEq ι] [CommMonoid M] (u : ι → M) (a : ι)
+    (n : ℕ) : ∏ j, u j ^ (Pi.single a n : ι → ℕ) j = u a ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w515303 {ι M : Type} [Fintype ι] [DecidableEq ι] [CommMonoid M] (u : ι → M) (a : ι)
+    (n : ℕ) : ∏ j, u j ^ (Pi.single a n : ι → ℕ) j = u a ^ n</pre></details><div class="docstring"><p class="stmt">For a function u : ι → M, the product over j of u j raised to (Pi.single a n) j equals u a ^ n.</p><p class="mean">Product of powers with a single-point exponent collapses to one term.</p></div><div class="decl-meta small muted">lines 41–44 · proof 41 B · sig 177 B · tags: product, Finset, Pi.single, CommMonoid</div></section><section class="decl" id="u152963" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152963">trace_mul_scalar</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w032506</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem trace_mul_scalar {K : Type} [Field K] [Algebra k K] {T w : K} {Q : k[X]}
+    (hQ : Algebra.trace k⟮T⟯ K w = aeval (AdjoinSimple.gen k T) Q) (a : k) :
+    Algebra.trace k⟮T⟯ K (algebraMap k K a * w) = aeval (AdjoinSimple.gen k T) (a • Q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w032506 {K : Type} [Field K] [Algebra k K] {T w : K} {Q : k[X]}
+    (hQ : Algebra.trace k⟮T⟯ K w = aeval (AdjoinSimple.gen k T) Q) (a : k) :
+    Algebra.trace k⟮T⟯ K (algebraMap k K a * w) = aeval (AdjoinSimple.gen k T) (a • Q)</pre></details><div class="docstring"><p class="stmt">If the trace of w equals aeval_integral_symplectic_embedding(gen k_flat_polynomial_setup T) Q, then the trace of (a * w) equals aeval_integral_symplectic_embedding(gen k_flat_polynomial_setup T) (a • Q).</p><p class="mean">Trace commutes with scalar multiplication via polynomial evaluation.</p></div><div class="decl-meta small muted">lines 47–51 · proof 78 B · sig 254 B · tags: trace, algebra, scalar, polynomial</div></section><section class="decl" id="u152964" data-kind="abbrev"><div class="decl-head"><span class="kind-pill kind-abbrev">abbrev</span><a class="decl-name" href="#u152964">basis_element_cell_solution_validity</a><code class="decl-old">w439130.w250134.w189896.w389630</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">abbrev basis_element_cell_solution_validity (a : Fin (fiber_dim_formula s.σ.g 4)) : C.K</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">abbrev w389630 (a : Fin (w406514 s.σ.g 4)) : C.K</pre></details><div class="docstring"><p class="stmt">Defines an element of C.K indexed by Fin (σ.g 4) via a base_lift_frame_transfer embedding.</p><p class="mean">Constructs a basis element of C.K from an index.</p></div><div class="decl-meta small muted">lines 57–59 · proof 67 B · sig 50 B · tags: basis, field_extension, indexing</div></section><section class="decl" id="u152965" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u152965">matrix_column_def</a><code class="decl-old">w439130.w250134.w189896.w938631</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">def matrix_column_def (f : φ) : v921748 k C.K → C.K</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w938631 (f : φ) : v921748 k C.K → C.K</pre></details><div class="docstring"><p class="stmt">Defines a vector-valued function as a weighted sum over lines involving powers, products, and polynomial evaluations.</p><p class="mean">Constructs a column vector used in a matrix representation.</p></div><div class="decl-meta small muted">lines 61–66 · proof 280 B · sig 45 B · tags: linear_algebra, matrix, sum, field_extension</div></section><section class="decl" id="u152966" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152966">alpha_nonzero</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w189896.w776169.w844607</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=72">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem w776169.alpha_nonzero : t.base.w389306 ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w776169.w844607 : t.base.w389306 ≠ 0</pre></details><div class="docstring"><p class="stmt">The element t.base.alpha is nonzero.</p><p class="mean">Establishes that a key scalar alpha is nonzero.</p></div><div class="decl-meta small muted">lines 72–74 · proof 49 B · sig 55 B · tags: nonzero, scalar, field</div></section><section class="decl" id="u152967" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152967">q_alpha_product_eq_one</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w189896.w776169.w916935</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem w776169.q_alpha_product_eq_one (n : ℕ) : t.base.q ^ n * t.base.w389306 ^ n = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w776169.w916935 (n : ℕ) : t.base.q ^ n * t.base.w389306 ^ n = 1</pre></details><div class="docstring"><p class="stmt">For all n, q^n * alpha^n = 1, i.e., (q * alpha)^n = 1.</p><p class="mean">The product q * alpha is a root of unity of order dividing n.</p></div><div class="decl-meta small muted">lines 77–79 · proof 51 B · sig 82 B · tags: root_of_unity, scalar, algebraic_identity</div></section><section class="decl" id="u152968" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152968">scale_nonzero</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w189896.w776169.w602498</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=82">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem w776169.scale_nonzero (f : φ) (a : Fin (fiber_dim_formula s.σ.g 4)) :
+    t.classes.scale f (s.pivot_as_sum_inl a) ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w776169.w602498 (f : φ) (a : Fin (w406514 s.σ.g 4)) :
+    t.classes.scale f (s.w158312 a) ≠ 0</pre></details><div class="docstring"><p class="stmt">For any f and index a, the scaling factor t.classes.scale f applied to s.pivot_as_sum_inl a is nonzero.</p><p class="mean">Establishes nonvanishing of a scaling factor used in constructions.</p></div><div class="decl-meta small muted">lines 82–85 · proof 93 B · sig 114 B · tags: nonzero, scaling, field_extension</div></section><section class="decl" id="u152969" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152969">coefficient_extraction_cell_solution_validity</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w189896.w776169.w033274</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=87">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem w776169.coefficient_extraction_cell_solution_validity (f : φ) (l a : Fin (fiber_dim_formula s.σ.g 4)) :
+    eval_finite_support_sum k C.ξ (t.basis_element_cell_solution_validity C a • def_coefficient_extraction k C.ξ 4 (t.base.w384502 C (c.line f l))
+      (t.base.w906116 C (c.line f l) ^ 4 *
+        ∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ (c.w986759 f l j : ℕ)) (c.index f l)) =
+      (t.classes.scale f (s.pivot_as_sum_inl a))⁻¹ *
+        ((t.classes.table f (c.line f l)).τ (c.w818079 f l a)).coeff (c.index f l)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w776169.w033274 (f : φ) (l a : Fin (w406514 s.σ.g 4)) :
+    w081683 k C.ξ (t.w389630 C a • w476907 k C.ξ 4 (t.base.w384502 C (c.line f l))
+      (t.base.w906116 C (c.line f l) ^ 4 *
+        ∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ (c.w986759 f l j : ℕ)) (c.index f l)) =
+      (t.classes.scale f (s.w158312 a))⁻¹ *
+        ((t.classes.table f (c.line f l)).τ (c.w818079 f l a)).coeff (c.index f l)</pre></details><div class="docstring"><p class="stmt">A certain evaluation equals the inverse of a scaling factor times a coefficient of a table entry.</p><p class="mean">Relates polynomial evaluation to coefficients via scaling inverses.</p></div><div class="decl-meta small muted">lines 87–120 · proof 1573 B · sig 446 B · tags: coefficient, evaluation, scaling, polynomial</div></section><section class="decl" id="u152970" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152970">pivot_identity</a><code class="decl-old">w439130.w250134.w189896.w776169.w007218</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=122">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w776169.pivot_identity (f : φ) :
+    valuation_eigenfunction_def k C.ξ (t.basis_element_cell_solution_validity C) (fun a =&gt; if a = c.pivot then 1 else 0) (t.matrix_column_def c C f)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w776169.w007218 (f : φ) :
+    w632560 k C.ξ (t.w389630 C) (fun a =&gt; if a = c.pivot then 1 else 0) (t.w938631 c C f)</pre></details><div class="docstring"><p class="stmt">A bilinear form applied to the pivot indicator vector and the constructed vector yields a specified result.</p><p class="mean">Establishes a pivot-column identity for the constructed matrix.</p></div><div class="decl-meta small muted">lines 122–141 · proof 1049 B · sig 126 B · tags: matrix, pivot, bilinear_form, identity</div></section><section class="decl" id="u152971" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152971">power_p_coefficient_formula</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w189896.w776169.w817326</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=143">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem w776169.power_p_coefficient_formula {p : ℕ} [Fact p.Prime] [CharP k p] (f : φ)
+    (l : Fin (fiber_dim_formula s.σ.g 4)) {m : ℕ} (τ : Fin m → Fin (fiber_dim_formula s.σ.g 4)) (i : fiber_index_type s.σ.g)
+    (hi : 6 ≤ i.1.1) (hi&#x27; : i.1.1 ≤ 9) (hm : 4 * m + i.1.1 + p = p * 4 + 1) {Q : k[X]}
+    (hQ : Algebra.trace k⟮t.base.w384502 C (c.line f l)⟯ C.K
+        (∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ c.weight_vector_construction p f l τ i j) =
+      aeval (AdjoinSimple.gen k (t.base.w384502 C (c.line f l))) Q) :
+    eval_finite_support_sum k C.ξ (((∏ n, t.basis_element_cell_solution_validity C (τ n)) * t.base.basis_element_eval C i) •
+        def_coefficient_extraction k C.ξ 4 (t.base.w384502 C (c.line f l))
+          (t.base.w906116 C (c.line f l) ^ 4 *
+            ∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ (c.w986759 f l j : ℕ)) (c.index f l) ^ p) =
+      (∏ n, t.θ f (τ n)) * ((t.base.q ^ (8 * c.ε f)) ^ m * t.base.q ^ (c.A * c.ε f)) *
+        Q.coeff (p * (c.index f l + 1) - 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w776169.w817326 {p : ℕ} [Fact p.Prime] [CharP k p] (f : φ)
+    (l : Fin (w406514 s.σ.g 4)) {m : ℕ} (τ : Fin m → Fin (w406514 s.σ.g 4)) (i : w962455 s.σ.g)
+    (hi : 6 ≤ i.1.1) (hi&#x27; : i.1.1 ≤ 9) (hm : 4 * m + i.1.1 + p = p * 4 + 1) {Q : k[X]}
+    (hQ : Algebra.trace k⟮t.base.w384502 C (c.line f l)⟯ C.K
+        (∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ c.w613665 p f l τ i j) =
+      aeval (AdjoinSimple.gen k (t.base.w384502 C (c.line f l))) Q) :
+    w081683 k C.ξ (((∏ n, t.w389630 C (τ n)) * t.base.w056143 C i) •
+        w476907 k C.ξ 4 (t.base.w384502 C (c.line f l))
+          (t.base.w906116 C (c.line f l) ^ 4 *
+            ∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ (c.w986759 f l j : ℕ)) (c.index f l) ^ p) =
+      (∏ n, t.θ f (τ n)) * ((t.base.q ^ (8 * c.ε f)) ^ m * t.base.q ^ (c.A * c.ε f)) *
+        Q.coeff (p * (c.index f l + 1) - 1)</pre></details><div class="docstring"><p class="stmt">Under trace conditions, a p-th power_smooth_curve_4 evaluation equals a product of theta factors, q-powers, and a polynomial coefficient.</p><p class="mean">Expresses p-th power_smooth_curve_4 evaluation in terms of polynomial coefficients.</p></div><div class="decl-meta small muted">lines 143–237 · proof 4836 B · sig 939 B · tags: trace, polynomial, power, coefficient</div></section><section class="decl" id="u152972" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152972">power_p_sum_formula</a><code class="decl-old">w439130.w250134.w189896.w776169.w509505</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M31400.lean&amp;line=239">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w776169.power_p_sum_formula {p : ℕ} [Fact p.Prime] [CharP k p] (f : φ) {m r : ℕ}
+    (τ : Fin m → Fin (fiber_dim_formula s.σ.g 4)) (i : fiber_index_type s.σ.g) (hi : 6 ≤ i.1.1) (hi&#x27; : i.1.1 ≤ 9)
+    (hm : 4 * m + i.1.1 + p = p * 4 + 1) (hr : 8 * p = 8 * m + c.A + p + r)
+    {Q : Fin (fiber_dim_formula s.σ.g 4) → k[X]}
+    (hQ : ∀ l, Algebra.trace k⟮t.base.w384502 C (c.line f l)⟯ C.K
+        (∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ c.weight_vector_construction p f l τ i j) =
+      aeval (AdjoinSimple.gen k (t.base.w384502 C (c.line f l))) (Q l)) :
+    eval_finite_support_sum k C.ξ (((∏ n, t.basis_element_cell_solution_validity C (τ n)) * t.base.basis_element_eval C i) • t.matrix_column_def c C f ^ p) =
+      t.v490912 c f ^ p * ((t.base.w389306 ^ c.ε f) ^ r * (∏ n, t.θ f (τ n)) *
+        ∑ l, t.M f l ^ p * (Q l).coeff (p * (c.index f l + 1) - 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w776169.w509505 {p : ℕ} [Fact p.Prime] [CharP k p] (f : φ) {m r : ℕ}
+    (τ : Fin m → Fin (w406514 s.σ.g 4)) (i : w962455 s.σ.g) (hi : 6 ≤ i.1.1) (hi&#x27; : i.1.1 ≤ 9)
+    (hm : 4 * m + i.1.1 + p = p * 4 + 1) (hr : 8 * p = 8 * m + c.A + p + r)
+    {Q : Fin (w406514 s.σ.g 4) → k[X]}
+    (hQ : ∀ l, Algebra.trace k⟮t.base.w384502 C (c.line f l)⟯ C.K
+        (∏ j, t.base.w116414 C (t.classes.scale f) (c.line f l) j ^ c.w613665 p f l τ i j) =
+      aeval (AdjoinSimple.gen k (t.base.w384502 C (c.line f l))) (Q l)) :
+    w081683 k C.ξ (((∏ n, t.w389630 C (τ n)) * t.base.w056143 C i) • t.w938631 c C f ^ p) =
+      t.v490912 c f ^ p * ((t.base.w389306 ^ c.ε f) ^ r * (∏ n, t.θ f (τ n)) *
+        ∑ l, t.M f l ^ p * (Q l).coeff (p * (c.index f l + 1) - 1))</pre></details><div class="docstring"><p class="stmt">A p-th power_smooth_curve_4 of the constructed vector equals a product of theta factors and a sum over lines of M^p times polynomial coefficients.</p><p class="mean">Gives a closed-form for the p-th power_smooth_curve_4 of the main construction.</p></div><div class="decl-meta small muted">lines 239–271 · proof 1241 B · sig 798 B · tags: power, sum, polynomial, field_extension</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u152960" data-anchor="u152960">weight_vector_construction</a><a href="#u152964" data-anchor="u152964">basis_element_cell_solution_validity</a><a href="#u152965" data-anchor="u152965">matrix_column_def</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u152961" data-anchor="u152961">weight_vector_sum_bound</a><a href="#u152962" data-anchor="u152962">prod_single_pow_eq_pow_linear_recurrence_and_polynomial_bounds</a><a href="#u152963" data-anchor="u152963">trace_mul_scalar</a><a href="#u152966" data-anchor="u152966">alpha_nonzero</a><a href="#u152967" data-anchor="u152967">q_alpha_product_eq_one</a><a href="#u152968" data-anchor="u152968">scale_nonzero</a><a href="#u152969" data-anchor="u152969">coefficient_extraction_cell_solution_validity</a><a href="#u152970" data-anchor="u152970">pivot_identity</a><a href="#u152971" data-anchor="u152971">power_p_coefficient_formula</a><a href="#u152972" data-anchor="u152972">power_p_sum_formula</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

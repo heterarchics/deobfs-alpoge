@@ -1,0 +1,200 @@
+{
+ "spine": "project-04__BombieriLangHypersurface",
+ "project": "project-04",
+ "statement": "BombieriLangHypersurface",
+ "status": "ok",
+ "prompt_est_tokens": 28453,
+ "result": {
+  "statement_plain": "The public theorem `BombieriLangHypersurface.Statement` is the conjunction `WithForms ∧ FromEquations ∧ SizedDataExist`, where `WithForms = Arithmetic.DivisorialModels.OneHypersurface (fun g => ack 17 (g+5))`, `FromEquations = Arithmetic.ProjectiveHeights.GeneralOver (fun g => ack 19 (g+6)) ∧ Arithmetic.ProjectiveHeights.OneHypersurfaceOver (fun g => ack 19 (g+6))`. In ordinary mathematics: (1) For every number field k, primitive element θ, projective variety V over k (encoded by a prime homogeneous ideal in MvPolynomial (Fin (M+1)) k with a relevant coordinate b), index map T : Fin n → Fin (M+1), functions f, and effective size hypotheses (AlgOfSize/QuotOfSize at level g, BigDivisorial), and for all d, D, there exists a homogeneous integer polynomial Ψ of explicit size 2^(G g+3)^(g+2) + 2^(20(d+1)²(d·G(g+d)(log₂ D+2)+1)) whose image in k[V] is nonzero and which vanishes at every point of V over every number-field extension F of degree ≤ d and |disc F| ≤ D. (2) A Vojta-type alternative: for a point x of V over F, either x b = 0, or the ratios x(T l)/x b are exceptional at level G g, or logHeight x ≤ G(g+finrank F)·(1+log|disc F|) — together with the matching auxiliary-polynomial existence statement (same as (1) but with G(g+d) instead of d·G(g+d)). (3) Every projective variety of general type of dimension n over a number field admits a primitive element θ, a relevant coordinate b, an integer m, an index map T and functions f such that for all g ≥ g₀ the indeterminate values w (coord i/coord b) and t = w ∘ T satisfy all effective size hypotheses and BigDivisorial. The proof is a reconstruction: the public vocabulary is shown definitionally equal to an internal development, the four Props are transferred to internal statements, and each internal statement is discharged by an Ackermann-bounded height-bound engine.",
+  "proof_sketch": "## What is proved\n\n`BombieriLangHypersurface.Statement` is by definition `WithForms ∧ FromEquations ∧ SizedDataExist` (`BombieriLangHypersurface.Statement`). The public file contains no mathematics of its own: it is a two-layer reconstruction. Layer 1 identifies the public definitions with opaque internal twins and translates varieties between two encodings; Layer 2 discharges the four resulting Props by internal theorems whose proofs use Ackermann-bounded Vojta/Schmidt machinery. The final theorem `w702949.w765667` is a one-line application of the assembled equivalence.\n\n### Step 1 — vocabulary identification (`w702949.w685450`)\nClaim: the twelve public definitions (`Bounded`, `Exceptional`, `AlgOfSize`, `QuotOfSize`, `wedgeD`, `PluriForm`, `IsRegularOn`, `HasTrdeg`, `IsDivisorial`, `IndependentRatios`, `IsGeneralType`, `BigDivisorial`) are definitionally equal to their internal twins (`w439130.V.w618655.v992012`, `.w536890`, `.w854558`, `.w913216`, `w439130.V.w052580.w172914`, `.w187923`, `.w818004`, `.w502629`, `.w556954`, `.w816067`, `.w776944`, `.w736076`). Proof: `⟨rfl, …, rfl⟩` — each pair is literally the same term after unfolding.\nRole: none downstream. The final proof never uses it; it is documentation/padding (see verbosity notes).\n\n### Step 2 — variety translation (`w702949.w093495`, `w702949.w885852`, `w702949.inverse`)\n`w093495` copies a public `ProjVariety k` field-by-field into the internal structure `w439130.V.w052580.w475708 k`, and `w885852` does the reverse. `w702949.inverse` states both round trips are the identity, proved by `⟨fun _ => rfl, fun _ => rfl⟩`. These are the only non-`rfl` ingredients of the transfer layer. `inverse` is likewise unused downstream.\n\n### Step 3 — transfer of the four Props (`w218558`, `w981896`, `w040533`, `w947983`)\nEach is a one-line term `⟨fun h g k _ _ θ V => h g k θ (w885852 V), fun h g k _ _ θ V => h g k θ (w093495 V)⟩`: the public and internal statements quantify over different but field-wise identical variety structures, so each direction just re-applies the hypothesis to the translated variety. Claims:\n- `w218558 : OneHypersurface G ↔ w439130.w534333.w484235 G`;\n- `w981896 : GeneralOver G ↔ w439130.w680124.w937632 G`;\n- `w040533 : OneHypersurfaceOver G ↔ w439130.w680124.w692478 G`;\n- `w947983 : SizedDataExist ↔ w439130.V.w052580.w666077`.\n\n### Step 4 — assembly equivalence (`w702949.iff`)\n`and_congr (w218558 _) (and_congr (and_congr (w981896 _) (w040533 _)) w947983)` yields\n`Statement ↔ (type_of% @w800559 ∧ (type_of% @w457810 ∧ type_of% @w521295) ∧ type_of% @w853209)`,\ni.e. `Statement ↔ (w484235 (ack 17 ∘ (+5)) ∧ (w937632 (ack 19 ∘ (+6)) ∧ w692478 (ack 19 ∘ (+6))) ∧ w666077)`. The `type_of%` is a term-level wrapper: the right-hand side is literally the types of the four internal theorems, so no separate statement of the target Props is needed.\n\n### Step 5 — WithForms component (`w439130.w534333.w800559`)\n`w800559 : w484235 (fun g => ack 17 (g+5)) := w069725 (fun _ _ h => ack_mono_right 17 (Nat.add_le_add_right h 5)) w805179`.\n- **Engine `w069725 : Monotone G → w513902 G → w484235 G`.** Given the data, it calls the Schmidt-subspace/auxiliary-polynomial theorem `w847241.w077255 V.M n (G g) d (d * G (g+d) * (Nat.log 2 D + 2)) b T hn`, producing `H ≠ 0`, a homogeneous `Ψ` of degree `e+1`, the size bound, the factorization `aeval x Ψ = x b^(e+1) * aeval (fun l => x (T l)/x b) H` (valid when `x b ≠ 0`, and `aeval x Ψ = 0` when `x b = 0`), and the vanishing clause for small-height/dependent `y`. Ideal-membership `map (Int.castRingHom k) Ψ ∉ V.ideal` is proved by rewriting with `w484235.v583550` (`Q ∈ V.ideal ↔ aeval V.coord Q = 0`) and then `w484235.w323265` (nonvanishing under algebraic independence, using `coord b ≠ 0` from `w867504`-style reasoning). The height side splits on `x b = 0`; otherwise it applies the hypothesis `w513902` and converts the alternative using `w484235.w682944` (`0 ≤ 1 + log|disc F| ≤ Nat.log 2 D + 2`) and `w484235.w838940` (`logHeight₁ (x i / x b) ≤ logHeight x`), with `Monotone G` supplying `G(g) ≤ G(g+finrank F)`.\n- **Input `w805179 : w513902 (fun g => ack 17 (g+5))`.** It takes the bundled conclusion `v940478.1.2.2.2` (from `w439130.w534333.v940478 : w451509 := w507086 w652370`, the \"combined bound conclusion\" with four height-bound variants), lifts the exceptional alternative along the Ackermann bound `w534333.w941856 g : w958404 g ≤ ack 17 (g+5)` (itself `w117275.w197047 3 g : w126701^[3] w958404 g ≤ ack (14+3) (g+5)`) using the monotonicity lemma `w056610.w637777.w211533` (`e ≤ e' → w536890 e t → w536890 e' t`), and bounds the height side using `w056610.w637777.w441119` (`0 ≤ log |disc F|`).\n\n### Step 6 — FromEquations component\n- **GeneralOver: `w439130.w680124.w457810 : w937632 (fun g => ack 19 (g+6)) := w336790 w225906`.**\n  - `w336790 : w535252 G → w937632 (fun g => G (g+1))`. With `G = ack 19 ∘ (+5)` this gives exactly `ack 19 (g+6)`. The proof changes coordinates via `c := (finSuccEquiv _).trans (Equiv.swap none (some b))`, notes `w (c 0) = 1` (using `w161533.w867504 : coord b ≠ 0`), lifts the size hypotheses from level `g` to `g+1` via `w847241.v074912.mono`, and then applies the key estimate `w161533.w483581` (`height_bound_or_special_case`), fed by `w161533.w544594` (`adjoin ℚ (range w) = ⊤`), `w161533.w718380` (general type descends to ℚ), `w161533.w312409` (the point specializes to the ratio tuple), and compares heights with `Height.logHeight_comp_le` and `Height.logHeight_smul_eq_logHeight`.\n  - `w225906 : w206673 := (w846923 v232528).1.1`, where `w206673 = w535252 (fun g => ack 19 (g+5))` is the abstract Vojta alternative (`height_bound_simple`) at Ackermann-19, `v232528 : v405209 (fun n => ack 9 (n+1)) := w258468.Top.w703992`, and `w846923 : v405209 (ack 9 ∘ +1) → (w206673 ∧ w733592 ∧ w772194 ∧ v693855) ∧ w659887 (ack 21 ∘ +5)` bootstraps the Ackermann-9 bound into the five conclusions (its engine is `w680124.w353519`).\n- **OneHypersurfaceOver: `w439130.w680124.w521295 : w692478 (fun g => ack 19 (g+6)) := w943441 (fun _ _ h => ack_mono_right 19 (Nat.add_le_add_right h 6)) w457810`.** `w943441 : Monotone G → w937632 G → w692478 G` mirrors `w069725` almost verbatim: same `w077255` call (with `B = G (g+d) * (Nat.log 2 D + 2)` instead of `d * G (g+d) * …`), same `v583550`/`w323265` ideal-membership argument, same `w682944`/`w838940` height conversion; the only difference is that the alternative comes from `w937632` (which already has the `x b = 0` disjunct) rather than `w513902`.\n\n### Step 7 — SizedDataExist component (`w439130.V.w052580.w853209 : w666077`)\nGiven `k`, `V`, `n` and `IsGeneralType k V.functionField n`:\n1. Destructure general type into a transcendence basis `w416322`, `m`, `ω`, `hω`, `hreg`; pick a relevant coordinate `b` from `V.relevant`.\n2. Pick a primitive element `θ` via `Field.exists_primitive_element ℚ k`.\n3. Reindex the basis: `w935262` (transcendence basis exists from the ideal, using `w172001 : adjoin k (range (coord i / coord b)) = ⊤` and `exists_isTranscendenceBasis_subset`) gives `T : Fin n → Fin (M+1)` with `IsTranscendenceBasis k (w ∘ some ∘ T)`; `w082438` transfers this to ℚ via `Algebra.IsAlgebraic.isTranscendenceBasis_iff`.\n4. Build `f`: `w987132` uses `w183720` (a dual derivation basis with `Matrix.of (D j (t i)) = 1`, built from `KaehlerDifferential.isBaseChange_of_formallyEtale`) and `w665327` (`property_v_evaluation_determinant`: an injective linear evaluation sending `tprod` to determinants, via `w146622`) to pull `ω` back to scalars `f i = ev (ω i)`.\n5. Sizes: `w929589` gives, for each `o`, a bound `ga o` with `AlgOfSize (ga o)` (algebraicity of `w o` over the basis, then `w387994` to bound any polynomial); `w057245` gives, for each `i`, a quotient size `w341874 i` with `QuotOfSize` (using `adjoin ℚ (range w) = ⊤` from `w544594`).\n6. Threshold `g₀ := V.M + m + ∑ o, ga o + ∑ i, w341874 i`; for `g ≥ g₀` the size hypotheses are lifted by the monotonicity lemmas `w298764` (AlgOfSize) and `w647596` (QuotOfSize), both built on `w175792`/`w586498` (size bounds are monotone in `g`).\n\n### Step 8 — final assembly (`w702949.w765667`)\n`w765667 : Statement := iff.2 ⟨w439130.w534333.w800559, ⟨w439130.w680124.w457810, w439130.w680124.w521295⟩, w439130.V.w052580.w853209⟩`. This is the entire public proof: one application of the assembled equivalence to the triple of internal theorems.",
+  "key_lemmas": [
+   {
+    "lean": "w702949.w765667",
+    "claim": "BombieriLangHypersurface.Statement holds.",
+    "role": "Final theorem: `iff.2` applied to the triple of internal theorems."
+   },
+   {
+    "lean": "w702949.iff",
+    "claim": "Statement ↔ (w484235 (ack 17 ∘ +5) ∧ (w937632 (ack 19 ∘ +6) ∧ w692478 (ack 19 ∘ +6)) ∧ w666077), via `and_congr` of the four transfer lemmas; RHS written with `type_of%` of the internal theorems.",
+    "role": "Reduces the public conjunction to the four internal Props."
+   },
+   {
+    "lean": "w702949.w218558",
+    "claim": "OneHypersurface G ↔ w439130.w534333.w484235 G.",
+    "role": "Transfer of the WithForms component by variety translation."
+   },
+   {
+    "lean": "w702949.w981896",
+    "claim": "GeneralOver G ↔ w439130.w680124.w937632 G.",
+    "role": "Transfer of the height-alternative component."
+   },
+   {
+    "lean": "w702949.w040533",
+    "claim": "OneHypersurfaceOver G ↔ w439130.w680124.w692478 G.",
+    "role": "Transfer of the second polynomial-existence component."
+   },
+   {
+    "lean": "w702949.w947983",
+    "claim": "SizedDataExist ↔ w439130.V.w052580.w666077.",
+    "role": "Transfer of the sized-data component."
+   },
+   {
+    "lean": "w702949.w093495",
+    "claim": "Field-wise copy from public ProjVariety to internal w475708.",
+    "role": "Variety translation used by all four transfer lemmas."
+   },
+   {
+    "lean": "w702949.w885852",
+    "claim": "Field-wise copy from internal w475708 to public ProjVariety.",
+    "role": "Inverse variety translation."
+   },
+   {
+    "lean": "w702949.w685450",
+    "claim": "Twelve public definitions are definitionally equal to their internal twins, by `rfl`.",
+    "role": "Vocabulary identification; not used downstream (padding)."
+   },
+   {
+    "lean": "w702949.inverse",
+    "claim": "Both variety round trips are the identity, by `rfl`.",
+    "role": "Consistency of the translation; not used downstream."
+   },
+   {
+    "lean": "w439130.w534333.w800559",
+    "claim": "w484235 (fun g => ack 17 (g+5)).",
+    "role": "Proves WithForms: `w069725` (monotone ack 17) applied to `w805179`."
+   },
+   {
+    "lean": "w439130.w534333.w069725",
+    "claim": "Monotone G → w513902 G → w484235 G.",
+    "role": "Main engine: builds Ψ via Schmidt subspace `w077255`, ideal-membership via `v583550`+`w323265`, height conversion via `w682944`+`w838940`."
+   },
+   {
+    "lean": "w439130.w534333.w805179",
+    "claim": "w513902 (fun g => ack 17 (g+5)).",
+    "role": "Supplies the effective Vojta alternative at ack 17 from `v940478.1.2.2.2`, lifted by `w941856`/`w211533` and `w441119`."
+   },
+   {
+    "lean": "w439130.w680124.w457810",
+    "claim": "w937632 (fun g => ack 19 (g+6)).",
+    "role": "Proves GeneralOver: `w336790` applied to `w225906`."
+   },
+   {
+    "lean": "w439130.w680124.w336790",
+    "claim": "w535252 G → w937632 (G ∘ (+1)).",
+    "role": "Shifts the abstract Vojta alternative via a coordinate swap and `w483581`."
+   },
+   {
+    "lean": "w439130.w680124.w225906",
+    "claim": "w206673 = w535252 (ack 19 ∘ +5), namely `(w846923 v232528).1.1`.",
+    "role": "Abstract Vojta alternative at ack 19, bootstrapped from ack 9."
+   },
+   {
+    "lean": "w439130.w680124.w521295",
+    "claim": "w692478 (fun g => ack 19 (g+6)).",
+    "role": "Proves OneHypersurfaceOver: `w943441` (monotone ack 19) applied to `w457810`."
+   },
+   {
+    "lean": "w439130.w680124.w943441",
+    "claim": "Monotone G → w937632 G → w692478 G.",
+    "role": "Second copy of the Schmidt/ideal/height engine, with B = G(g+d)(log₂ D+2)."
+   },
+   {
+    "lean": "w439130.V.w052580.w853209",
+    "claim": "w666077 (internal SizedDataExist).",
+    "role": "Constructs θ, b, m, T, f, g₀ and lifts the size hypotheses; proves the third conjunct."
+   },
+   {
+    "lean": "w439130.w847241.w077255",
+    "claim": "Schmidt-subspace auxiliary polynomial: H = product of all E-bounded polys times denominator polys; Ψ = X b * Q with the factorization aeval x Ψ = x b^(e+1) * aeval (ratios) H and explicit size bound.",
+    "role": "The constructive core used by both `w069725` and `w943441`."
+   },
+   {
+    "lean": "w439130.w534333.w484235.v583550",
+    "claim": "Q ∈ V.ideal ↔ aeval V.coord Q = 0.",
+    "role": "Ideal-membership criterion used to show Ψ ∉ V.ideal."
+   },
+   {
+    "lean": "w439130.w534333.w484235.w323265",
+    "claim": "Under algebraic independence and the factorization, aeval x (map Ψ) ≠ 0.",
+    "role": "Nonvanishing of Ψ in k[V]."
+   },
+   {
+    "lean": "w439130.w534333.w484235.w682944",
+    "claim": "0 ≤ 1 + log|disc F| ≤ Nat.log 2 D + 2 when |disc F| ≤ D.",
+    "role": "Discriminant-to-log conversion in the height bound."
+   },
+   {
+    "lean": "w439130.w534333.w484235.w838940",
+    "claim": "logHeight₁ (x i / x b) ≤ logHeight x.",
+    "role": "Height comparison for ratios."
+   },
+   {
+    "lean": "w439130.w534333.w941856",
+    "claim": "w958404 g ≤ ack 17 (g+5) (from `w197047 3 g : w126701^[3] w958404 g ≤ ack (14+3) (g+5)`).",
+    "role": "Ackermann-17 growth bound feeding `w805179`."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (`rfl`) to identify duplicated public/internal vocabulary.",
+   "Field-wise structure translation between two encodings of the same projective variety, with `rfl` round-trip.",
+   "`and_congr` to combine componentwise Prop-equivalences into one equivalence for the conjunction.",
+   "Term-level `type_of%` wrapper so the target Props are the types of existing internal theorems.",
+   "Ackermann-function growth bounds: `ack_mono_right`, and `w197047 : w126701^[i] w958404 g ≤ ack (14+i) (g+5)` (at i=3 giving ack 17).",
+   "Schmidt-subspace / auxiliary-polynomial construction (`w077255`): product of all bounded polynomials plus denominator polynomials from `w481558`, lifted to the cone by `X b * Q` (`w729539`), with size arithmetic via `w031856`, `w199786`, `w807457`, `w047009`, `w429675`.",
+   "Ideal membership via evaluation at coordinates (`v583550`) and nonvanishing under algebraic independence (`w323265`).",
+   "Discriminant/logarithm estimates (`w682944`, `w441119`) and height comparison (`Height.logHeight_comp_le`, `Height.logHeight_smul_eq_logHeight`, `w838940`).",
+   "Monotonicity lifting of size bounds in the level parameter (`w175792`, `w586498`, `w211533`, `w298764`, `w647596`).",
+   "Primitive element (`Field.exists_primitive_element`) plus transcendence-basis reindexing (`w935262`, `w172001`).",
+   "Dual derivation basis via Kähler differentials (`w183720`) and injective determinant evaluation (`w665327`, `w146622`) to produce the coefficient functions f.",
+   "Coordinate change `finSuccEquiv.trans (Equiv.swap none (some b))` to normalize `w (c 0) = 1` in the shift lemma."
+  ],
+  "verbosity_notes": [
+   "`w702949.w685450` (twelve `rfl` equalities) and `w702949.inverse` are never used by the final theorem `w765667`; they are documentation/padding.",
+   "The four transfer lemmas (`w218558`, `w981896`, `w040533`, `w947983`) are one-line term wrappers whose only content is the variety translation; they exist solely because the public and internal statements quantify over different structure names.",
+   "The RHS of `w702949.iff` is written with `type_of%` of the internal theorems rather than by stating the Props directly — a term-level wrapper that avoids restating the (huge) internal statements.",
+   "`w069725` and `w943441` are near-duplicates: identical Schmidt/ideal/height machinery, differing only in the choice of B (`d * G(g+d) * (log₂ D+2)` vs `G(g+d) * (log₂ D+2)`) and in which alternative hypothesis is consumed.",
+   "The explicit size bounds in the statements are large tower expressions; the proofs never re-derive them, they only apply `hsize.mono` with `Nat.pow_le_pow_right` and `omega`.",
+   "The whole public file is a reconstruction layer; the actual mathematics lives in the internal `w439130.*` development."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w702949.w685450",
+    "why": "Unused by the final proof; the twelve `rfl` equalities could be deleted or moved to a comment."
+   },
+   {
+    "lean": "w702949.inverse",
+    "why": "Unused; the round-trip fact is not needed by any transfer lemma."
+   },
+   {
+    "lean": "w702949.w218558",
+    "why": "If the public `ProjVariety` were taken to be the internal structure (or the internal statements were stated over `ProjVariety`), all four transfer lemmas and the variety translations would disappear and `iff` would be `Iff.rfl`-like."
+   },
+   {
+    "lean": "w439130.w534333.w069725",
+    "why": "Could be merged with `w439130.w680124.w943441` into a single lemma parameterized by the choice of B, eliminating the duplicated Schmidt/ideal/height argument."
+   },
+   {
+    "lean": "w702949.iff",
+    "why": "The `type_of%` wrapper could be replaced by directly stating the three internal Props, improving readability at no mathematical cost."
+   }
+  ],
+  "remaining_gaps": [
+   "The internal engines `w846923` (bootstrap from `v405209 (ack 9 ∘ +1)`), `w353519`, `w107715`, `w309401`, `v940478 = w507086 w652370`, and `w258468.Top.w703992` are opaque at the given depth; their proofs are not part of the supplied spine.",
+   "The four height-bound variants bundled in `w439130.w534333.w451509` (used as `v940478.1.2.2.2`) are not individually expanded in the supplied material.",
+   "The definition `w439130.w680124.w535252` (`height_bound_simple`) is shown with a free `G`, presumably a section variable; its exact binding is not visible in the spine.",
+   "The relationship between the two `height_bound_simple`-like namespaces (`w439130.w680124.w535252` and the `auxiliary_height_bound_with_ackermann` family) is not expanded.",
+   "The proof of `w077255` is supplied, but its auxiliary inputs (`w037337`, `w729539`, `w654891`, `w199786`) are only signatures; the Schmidt-subspace counting arguments behind them are not elaborated.",
+   "Resolved during reading: the Ackermann index in `w941856` is consistent (`w197047 3 g` gives `ack (14+3) (g+5) = ack 17 (g+5)`), and the monotonicity lemma used in `w805179` is `w056610.w637777.w211533` applied to `w941856 g`."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 44380,
+  "total_tokens": 60027,
+  "completion_tokens": 15647,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7643
+  }
+ },
+ "finish_reason": "stop"
+}

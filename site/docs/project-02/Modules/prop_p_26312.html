@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/prop_p_26312.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/prop_p_26312.lean (project-02; old path P/M26312.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M26312.lean" data-proposed="Modules/prop_p_26312.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/prop_p_26312.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/prop_p_26312.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M26312.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/prop_p_26312.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M26312.lean</code> · old module <code>P.M26312</code> · proposed module <code>Modules.prop_p_26312</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">105 lines</span>
+    <span class="pill">5,157 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/neg_val_definition.html">Modules/neg_val_definition.lean</a> <span class="small muted">old: P/M83051.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/lattice_reduction_axioms_holds.html">Modules/lattice_reduction_axioms_holds.lean</a> <span class="small muted">old: P/M57962.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u150568"><span class="mini-kind">lemma</span> nonzero_element_has_nonvanishing_hom</a></li><li><a href="#u150569"><span class="mini-kind">lemma</span> tensor_product_map_repr_commutes</a></li><li><a href="#u150570"><span class="mini-kind">lemma</span> tensor_product_domain_no_zero_divisors</a></li><li><a href="#u150571"><span class="mini-kind">lemma</span> tensor_lifting_from_subalgebra</a></li><li><a href="#u150572"><span class="mini-kind">theorem</span> prop_p_26312</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u150568" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u150568">nonzero_element_has_nonvanishing_hom</a><span class="pill private">private</span><code class="decl-old">w439130.w902588.w436174</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M26312.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma nonzero_element_has_nonvanishing_hom {k A : Type*} [Field k] [IsAlgClosed k] [CommRing A]
+    [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] {a : A} (ha : a ≠ 0) :
+    ∃ φ : A →ₐ[k] k, φ a ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w436174 {k A : Type*} [Field k] [IsAlgClosed k] [CommRing A]
+    [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] {a : A} (ha : a ≠ 0) :
+    ∃ φ : A →ₐ[k] k, φ a ≠ 0</pre></details><div class="docstring"><p class="stmt">For a nonzero element a in a finite-type domain over an algebraically closed field_witt_vector_filtration_main, there exists a k_flat_polynomial_setup-algebra homomorphism to k_flat_polynomial_setup not vanishing at_matrix_step_filtration_foundations a.</p><p class="mean">Existence of a nonvanishing algebra homomorphism at_matrix_step_filtration_foundations any nonzero element.</p></div><div class="decl-meta small muted">lines 8–31 · proof 1008 B · sig 195 B · tags: algebra, field, homomorphism, existence</div></section><section class="decl" id="u150569" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u150569">tensor_product_map_repr_commutes</a><span class="pill private">private</span><code class="decl-old">w439130.w902588.w883775</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M26312.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma tensor_product_map_repr_commutes {k A B ι : Type*} [Field k] [CommRing A] [Algebra k A]
+    [CommRing B] [Algebra k B] (b : Module.Basis ι k B) (φ : A →ₐ[k] k) (x : A ⊗[k] B) (i : ι) :
+    b.repr (Algebra.TensorProduct.productMap ((Algebra.ofId k B).comp φ) (AlgHom.id k B) x) i =
+      φ ((Algebra.TensorProduct.basis A b).repr x i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w883775 {k A B ι : Type*} [Field k] [CommRing A] [Algebra k A]
+    [CommRing B] [Algebra k B] (b : Module.Basis ι k B) (φ : A →ₐ[k] k) (x : A ⊗[k] B) (i : ι) :
+    b.repr (Algebra.TensorProduct.productMap ((Algebra.ofId k B).comp φ) (AlgHom.id k B) x) i =
+      φ ((Algebra.TensorProduct.basis A b).repr x i)</pre></details><div class="docstring"><p class="stmt">The basis representation of the tensor product map (φ ⊗ id) applied to x_algebraic_group_decomposition equals φ applied to the basis representation of x.</p><p class="mean">Compatibility of tensor product map with basis representation.</p></div><div class="decl-meta small muted">lines 33–41 · proof 195 B · sig 335 B · tags: tensor-product, basis, algebra-homomorphism</div></section><section class="decl" id="u150570" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u150570">tensor_product_domain_no_zero_divisors</a><span class="pill private">private</span><code class="decl-old">w439130.w902588.w630600</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M26312.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma tensor_product_domain_no_zero_divisors {k A B : Type*} [Field k] [IsAlgClosed k]
+    [CommRing A] [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] [CommRing B] [IsDomain B]
+    [Algebra k B] {x y : A ⊗[k] B} (h : x * y = 0) : x = 0 ∨ y = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w630600 {k A B : Type*} [Field k] [IsAlgClosed k]
+    [CommRing A] [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] [CommRing B] [IsDomain B]
+    [Algebra k B] {x y : A ⊗[k] B} (h : x * y = 0) : x = 0 ∨ y = 0</pre></details><div class="docstring"><p class="stmt">If A⊗B is a tensor product of domains over an algebraically closed field_witt_vector_filtration_main and x_algebraic_group_decomposition*y=0, then x_algebraic_group_decomposition=0 or y=0.</p><p class="mean">Tensor product of domains over an algebraically closed field_witt_vector_filtration_main is a domain.</p></div><div class="decl-meta small muted">lines 43–63 · proof 841 B · sig 230 B · tags: tensor-product, domain, zero-divisor, integral-domain</div></section><section class="decl" id="u150571" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u150571">tensor_lifting_from_subalgebra</a><span class="pill private">private</span><code class="decl-old">w439130.w902588.w472623</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M26312.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma tensor_lifting_from_subalgebra {k F ι : Type*} [Field k] [Field F] [Algebra k F]
+    (b : Module.Basis ι k F) (A : Subalgebra k F) (z : F ⊗[k] F)
+    (hz : ∀ i, (Algebra.TensorProduct.basis F b).repr z i ∈ A) :
+    ∃ z&#x27; : A ⊗[k] F, Algebra.TensorProduct.map A.val (AlgHom.id k F) z&#x27; = z</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w472623 {k F ι : Type*} [Field k] [Field F] [Algebra k F]
+    (b : Module.Basis ι k F) (A : Subalgebra k F) (z : F ⊗[k] F)
+    (hz : ∀ i, (Algebra.TensorProduct.basis F b).repr z i ∈ A) :
+    ∃ z&#x27; : A ⊗[k] F, Algebra.TensorProduct.map A.val (AlgHom.id k F) z&#x27; = z</pre></details><div class="docstring"><p class="stmt">If all basis coefficients of z lie in a subalgebra A, then z lifts to an element of A⊗F.</p><p class="mean">Elements with coefficients in a subalgebra lift to the subalgebra tensor product.</p></div><div class="decl-meta small muted">lines 65–75 · proof 371 B · sig 290 B · tags: tensor-product, subalgebra, lifting</div></section><section class="decl" id="u150572" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u150572">prop_p_26312</a><code class="decl-old">w439130.w902588.w219493</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M26312.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prop_p_26312 : prop_p_transcendental_adjoin_implies_tensor_domain</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w219493 : w276250</pre></details><div class="docstring"><p class="stmt">States the opaque proposition prop_p, an implication from one opaque hypothesis.</p><p class="mean">Top-level theorem asserting a key implication in file M26312.</p></div><div class="decl-meta small muted">lines 77–109 · proof 1565 B · sig 26 B · tags: opaque, implication, main-theorem</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u150568" data-anchor="u150568">nonzero_element_has_nonvanishing_hom</a><a href="#u150569" data-anchor="u150569">tensor_product_map_repr_commutes</a><a href="#u150570" data-anchor="u150570">tensor_product_domain_no_zero_divisors</a><a href="#u150571" data-anchor="u150571">tensor_lifting_from_subalgebra</a><a href="#u150572" data-anchor="u150572">prop_p_26312</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

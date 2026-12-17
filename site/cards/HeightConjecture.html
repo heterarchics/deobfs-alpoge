@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeightConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Result card for HeightConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Heights, Vojta &amp; Bombieri–Lang</span><span class="pill">score 4.01/5 · rank 5</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-03__HeightConjecture.html">project-03__HeightConjecture</a></p>
+<p class="small"><a href="../glossary.html?q=HeightConjecture">Glossary search</a> · <a href="../assets/files/statements/HeightConjecture.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>HeightConjecture</h1>
+<blockquote>
+<p>Five abelian-variety height assertions with ack-28 constants: stable heights, Néron heights, degree stability, slope sharpness and the all-varieties form.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Heights, Vojta &amp; Bombieri–Lang · <strong>Non-triviality:</strong> 4.01/5 (rank 5 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-03</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>HeightConjecture.Statement</code> (proved by <code>height_conjecture_proved</code>, w390513.w765667) is a conjunction of five assertions about abelian varieties over number fields, all with the explicit constant C(g,n,d) = ack 28 (g + n + d + 5): (1) <code>StableHeightWith C</code> — for every number field K, abelian variety A over K, finite set S of height-one primes outside which A has good reduction, and every regular top form model m of A, the stable height <code>stableHeight m</code> (= <code>minimal_height_w512736 m</code>, the sInf of the height spectrum set <code>height_spectrum_set m</code>) is the greatest lower bound of <code>bounds m</code> and satisfies `stableHeight m … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-03__HeightConjecture</code> (high; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Step 1 — Component 1, StableHeightWith (<code>w235024</code>). Claim: <code>glb_height_condition C</code>. Given n, K, A, S, m regular, the proof (a term-mode lambda) does two things: (i) it invokes the central uniform bound <code>w637567 : dual_bound_via_lattice C</code>, which says that for the explicit H the degree condition `w249072 m (smoothMultipliers L&#39; … <em>(condensed)</em></p>
+<p>Step 4 — Component 4, SlopeSharp (<code>w244196</code>). Claim: <code>height_lower_bound_existence_w219145</code>. The proof applies the master theorem <code>w616754 : dual_conjecture_implication_chain</code> to nine inputs: the main bound <code>w637567</code>; the family theorem <code>w627143</code>; the stable-height decomposition <code>w021630</code>; the complex integral estimate <code>w089943 : discriminant_integral_growth_bound</code> (∀ ε&gt;0 ∃ C&gt;0 ∀ t&gt;0, <code>curve_discriminant_integral t ≤ C·t^(ε-1)</code> … <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 21 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w390513.w765667</code></td>
+<td>HeightConjecture.Statement holds.</td>
+<td>Top-level theorem: applies the …</td>
+</tr>
+<tr>
+<td><code>w031474.iff</code></td>
+<td>Statement ↔ (glb_height_condition C ∧ dual_bound_via_extension C ∧ …</td>
+<td>Unfolds each public definition …</td>
+</tr>
+<tr>
+<td><code>w439130.w611278.w732448.w154831</code></td>
+<td>good_neron_implies_property → height_bound_equivalence.</td>
+<td>Transfers the top form …</td>
+</tr>
+<tr>
+<td><code>w439130.w611278.w732448.w002568</code></td>
+<td>height_lower_bound_number_field: [K:ℚ]·(−log V/2) ≤ adjusted_height under norm bounds …</td>
+<td>EReal lower bound converting …</td>
+</tr>
+<tr>
+<td><code>w439130.w276051.w395789.w997868</code></td>
+<td>dual_height_bound_statement with complexity ack 23 (t+5).</td>
+<td>Complexity bookkeeping certifying the …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding: a single and_congr equivalence reduces the public conjunction to five internal predicates …</li>
+<li>GLB/sInf argument: nonemptiness of the height-spectrum set (from the uniform bound) plus a lower-bound …</li>
+<li>Compositum transfer: heights and archimedean norms are transported along compositum squares using sum-over-embeddings averaging …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 4.01 / 5</strong> (raw 2.891; rank 5 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 1.25 (5.00; jump/iteratedTower/variable-height tower/Ackermann&gt;=26)</li>
+<li><code>L</code> 0.91 (4.55; mean outline 7,280 chars)</li>
+<li>Components: L 4.55, S 1.50, N 1.79, D 4.00, C 5.00, P 0.00, X 0.38.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 4 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>The connection between good_neron_model_property (w093678 = w727006.1) and the earlier-identified f_is_additive data (w357961.w915910.w727006) is …</li>
+<li>The <code>small</code> placeholder arguments in w627143 and w021630 are not expanded; their exact instances …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/HeightConjecture.lean">statements/statements_only/HeightConjecture.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-03, high):</strong> <a href="../assets/files/outlines/project-03__HeightConjecture.json">stage2b/run/outlines_refined/project-03__HeightConjecture.json</a> · <a href="../assets/files/outlines/project-03__HeightConjecture.md">.md</a></li>
+<li><strong>Proof read (project-03__HeightConjecture):</strong> <a href="../proofs/project-03__HeightConjecture.html">proof_read/project-03__HeightConjecture.md</a> · <a href="../assets/files/proof_read/project-03__HeightConjecture.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P2 — Heights, Vojta and Bombieri–Lang)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+{
+ "spine": "project-02__BogomolovMiyaokaYau",
+ "project": "project-02",
+ "statement": "BogomolovMiyaokaYau",
+ "status": "ok",
+ "glossary_refs": 82,
+ "result": {
+  "statement_plain": "The public theorem `bogomolov_miyaoka_yau_proved` (`w954115.w765667`) proves `BogomolovMiyaokaYau.Statement`, which by `bmy_statement_iff_conjunction` (`w164065.iff`) is equivalent to the conjunction of seven conditions: (1) `computable_height_bound_exists_w749546` — a computable function `A(g,d,n)` giving effective height bounds for every genus `g ≥ 2`, discriminant `d`, and precision `n`; (2) `good_section_axioms` (`w489971`) — injectivity of local sections, characterization of the differential submodule, finite generation, and spanning over the base; (3) `height_comparison_axioms` (`w814609`) — transcendental coordinates, nonvanishing adelic norms, a scaling identity, and the `arithmetic_log_ratio` transformation law; (4) `formal_smoothness_characterization` (`w815387`) — formal smoothness at a point is equivalent to a unique prime-power étale condition, and a certain fiber is finite; (5) `genus_rank_formula` (`w906366`) — for genus ≥ 2 curves the rank of degree-m pieces equals `(2m-1)(g-1)` under properness; (6) `pullback_proper_flat_smooth_char` (`w207938`) — a morphism is a pullback of a proper flat map iff it is formally smooth or has a specific stalk condition at all geometric points; (7) `high_dimensional_fiber_existence` (`w397225`) — there exists a curve over ℚ of dimension ≥ 2 with a scheme and map satisfying a patching condition.",
+  "definitions": [
+   {
+    "lean": "w439130.w285463",
+    "proposed_name": "smooth_proper_integral_curve",
+    "meaning": "Structure bundling a scheme X over Spec F with smooth (relative dimension 1), proper, and geometrically integral morphism data."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w887255",
+    "proposed_name": "nodal_family_structure",
+    "meaning": "A morphism to Spec R is a proper, flat, geometrically reduced nodal family with a pullback condition."
+   },
+   {
+    "lean": "w439130.w893729.w052580.v776336",
+    "proposed_name": "is_good_section_module",
+    "meaning": "A morphism f and map i satisfy a condition involving a base property and local trivialization of tensor powers of differentials over affine opens."
+   },
+   {
+    "lean": "w439130.w893729.w052580.v019152",
+    "proposed_name": "differential_submodule",
+    "meaning": "Defines a submodule of the m-th tensor power of differentials as the span of local sections over all relevant affine opens."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w012146",
+    "proposed_name": "transcendental_coordinate_structure",
+    "meaning": "Packages rank, independence, transcendence, and coordinate conditions for a family of sections."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w559686",
+    "proposed_name": "exterior_power_cokernel_card",
+    "meaning": "Computes the cardinality of the cokernel of the exterior power map sending the standard basis to a tuple of module elements."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w496185",
+    "proposed_name": "adelic_infimum_product",
+    "meaning": "Defines an ENNReal as the infimum over SL_n(ℂ) matrices of products of adelic integral norms raised to m/2."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w885298",
+    "proposed_name": "arithmetic_log_ratio",
+    "meaning": "Computes an arithmetic quantity comparing algebraic and adelic contributions: log exterior-power cokernel cardinality minus a sum of logs of adelic infimum products."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w449565",
+    "proposed_name": "has_local_extension_with_conditions",
+    "meaning": "A derivation δ on an open of 𝒳 extends to a derivation on an ambient affine open satisfying two conditions."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w449344",
+    "proposed_name": "prime_power_etale_condition",
+    "meaning": "Asserts existence of a prime π not in P² such that π^m satisfies the étale quadric lift condition at point y."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w117800",
+    "proposed_name": "height_bound_property_w117800",
+    "meaning": "A property asserting upper bounds on arithmetic invariants κ and δ in terms of genus, discriminant, and local heights."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w944772",
+    "proposed_name": "universal_quantifier_over_curves",
+    "meaning": "A higher-order predicate asserting that a property P holds for all number fields, curves, morphisms, and positive integers satisfying a base condition."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w905337",
+    "proposed_name": "property_for_all_proper_maps",
+    "meaning": "A predicate P holds for all proper maps between curves over number fields satisfying a given condition."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w032377",
+    "proposed_name": "extended_scheme_full_bundle",
+    "meaning": "A Prop-valued structure extending scheme_data with fields for branching, embedding, restriction, and numerous additional conditions."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w260015",
+    "proposed_name": "extended_structure_prop_w260015",
+    "meaning": "A Prop-valued structure extending extended_scheme_full_bundle with fields for lattice, index, wedge, gauge, points, and additional opaque conditions."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w019237",
+    "proposed_name": "bound_implies_height_implication",
+    "meaning": "Assuming finiteness_and_characterization_property (w002254), for genus g ≥ 2 the bound system w901236 implies the height property w117800."
+   },
+   {
+    "lean": "w439130.w893729.w002254",
+    "proposed_name": "finiteness_and_characterization_property",
+    "meaning": "For all number fields F and objects C, the set where the valuation invariant is nonzero is finite, and characterizes when it equals zero."
+   },
+   {
+    "lean": "w439130.w893729.w374723",
+    "proposed_name": "computable_genus_bound_exists",
+    "meaning": "There exists a computable function A such that for curves of genus g over a number field of degree d, certain bounds hold with epsilon = 1/(n+1)."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w749546",
+    "proposed_name": "computable_height_bound_exists_w749546",
+    "meaning": "There exists a computable function A(g,d,n) providing a height bound satisfying the property for all genus g≥2, discriminant d, and precision n."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w489971",
+    "proposed_name": "good_section_axioms",
+    "meaning": "A conjunction of properties: injectivity of local sections, characterization of the differential submodule, finite generation, and spanning over the base field."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w814609",
+    "proposed_name": "height_comparison_axioms",
+    "meaning": "A conjunction asserting existence of transcendental coordinates, nonvanishing of adelic norms, a scaling identity, and a log-ratio transformation law."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w815387",
+    "proposed_name": "formal_smoothness_characterization",
+    "meaning": "Formal smoothness at a point is equivalent to a unique prime-power étale condition, and a certain fiber is finite."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w906366",
+    "proposed_name": "genus_rank_formula",
+    "meaning": "For genus ≥ 2 curves, the rank of degree-m pieces equals (2m-1)(g-1) under a properness condition."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w207938",
+    "proposed_name": "pullback_proper_flat_smooth_char",
+    "meaning": "A morphism is a pullback of a proper flat map iff it is formally smooth or has a specific stalk condition at all geometric points."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w397225",
+    "proposed_name": "high_dimensional_fiber_existence",
+    "meaning": "There exists a curve C over ℚ of dimension ≥ 2 with a scheme 𝒳 and map satisfying a patching condition."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w506314",
+    "proposed_name": "height_inequality_with_log_term",
+    "meaning": "For tuples ξ, scalars s, t, and a > 0, a height function v838020 equals a ratio involving arithmetic_log_ratio plus a log-a term scaled by finrank."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w990102",
+    "proposed_name": "height_one_spectrum_properties",
+    "meaning": "For a curve C and height-one prime l, several equalities and equivalences hold relating v259673, w514118, w735501, and w630664."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w267189",
+    "proposed_name": "height_lower_bound_via_morphism",
+    "meaning": "Given a morphism condition is_good_section_module, any h satisfying w581314 is at least w579827 divided by finrank F E."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w901236",
+    "proposed_name": "genus_height_bound_system",
+    "meaning": "For a curve of genus g over F with discriminant Δ and norm function N, four simultaneous inequalities involving heights and sums over primes hold."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w815941",
+    "proposed_name": "scheme_point_ideal_equivalence",
+    "meaning": "For an affine open U of a scheme over Spec(A), a point condition v599059 is equivalent to the étale lift condition tale_lift_condition on the prime ideal of the point."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w266345",
+    "proposed_name": "tale_lift_condition",
+    "meaning": "There exist étale algebras B' over B and over A(b) making a commuting square, with a prime ideal q' in B' lying over q and mapping generators of the polynomial variables into q'."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w954115.w765667",
+    "claim": "bogomololov_miyaoka_yau_proved : BogomololovMiyaokaYau.Statement",
+    "role": "Final theorem: packages the seven conjuncts via `bmy_statement_iff_conjunction.iff.mpr ⟨...⟩`."
+   },
+   {
+    "lean": "w164065.iff",
+    "claim": "bmy_statement_iff_conjunction : Statement ↔ (w749546 ∧ w489971 ∧ w814609 ∧ w815387 ∧ w906366 ∧ w207938 ∧ w397225)",
+    "role": "The glue equivalence decomposing the public statement into the seven internal conditions."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w784104",
+    "claim": "extended_scheme_structure_main : w032377 (extended_scheme_full_bundle)",
+    "role": "Constructs the master bundle from the `w771794` data; fed to almost every component."
+   },
+   {
+    "lean": "w439130.w893729.w771794.w688782",
+    "claim": "psi_fibre_and_extended_structure_consequences",
+    "role": "Supplies `hb : w625153` (extended_structure_w625153) and `hj : every_presentation_admits_compatible_derivation` used by `has_high_dimensional_fiber`."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w168218",
+    "claim": "computable_bound_exists_w168218 : w749546",
+    "role": "= `computable_bound_existence_from_height_property (lemma_k_prop_f w784104) finiteness_and_characterization_result v785543`; the computable bounds theorem."
+   },
+   {
+    "lean": "w439130.w618655.w168218",
+    "claim": "computable_bound_existence_from_height_property : (s : bound_implies_height_implication) (f : finiteness_and_characterization_property) (h : computable_triple_conjunction) → computable bound",
+    "role": "Builds the computable bound from the three auxiliary propositions using monotonicity `height_bound_monotone_in_epsilon`."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w303862",
+    "claim": "lemma_k_prop_f : bound_implies_height_implication",
+    "role": "= `implies_w019237 (cone_property_4_height_inequality_with_log_term k) (cone_property_5_genus_rank_formula k) (lemma_k_prop_d k) (lemma_k_prop_e k)`; first input to ComputableBounds."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w266525",
+    "claim": "implies_w019237 : height_inequality_with_log_term → genus_rank_formula → height_one_spectrum_properties → height_lower_bound_via_morphism → bound_implies_height_implication",
+    "role": "Derives the bounds implication from RankEq, a discriminant/log-term bound, a height-one spectrum bound, and a node-sum bound."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w395860",
+    "claim": "m16073_conjunction_1 : good_section_axioms ∧ height_comparison_axioms ∧ formal_smoothness_characterization ∧ genus_rank_formula",
+    "role": "Conjunction of SectionIdentities, DegreeIdentities, NodeIdentities, RankEq."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w430965",
+    "claim": "cone_property_2_good_section_axioms : good_section_axioms",
+    "role": "= `(v761359 k).w430965`; extracted from the extended bundle `extended_structure_prop_w260015`."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w210751",
+    "claim": "cone_property_3_height_comparison_axioms : height_comparison_axioms",
+    "role": "= `corollary_or_secondary_result (v761359 k)`; uses frames, adelic norms, and the arithmetic_log_ratio transformation."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w867969",
+    "claim": "lemma_k_prop_b : formal_smoothness_characterization",
+    "role": "= `main_result_m55584 k.v451400 (lift_preserves_integral_alias k) (integral_implies_formal_smoothness_60042 k.v451400 (lift_preserves_integral_alias k)) prop_a7_holds_unconditionally (trivial_proposition_a8 k) main_result_09655`."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w702413",
+    "claim": "cone_property_5_genus_rank_formula : genus_rank_formula",
+    "role": "= `genus_rank_formula_from_extended_structure (v761359 k)`; derives the rank formula from the extended bundle."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w258732",
+    "claim": "pullback_proper_flat_smooth_characterization_w258732 : w207938",
+    "role": "= `pullback_proper_flat_smooth_characterization_w297497 w784104 (lemma_k_prop_b w784104) main_result_09655`; uses NodeIdentities and the chart-characterisation."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w538445",
+    "claim": "high_dimensional_fiber_supplementary : w397225",
+    "role": "= `has_high_dimensional_fiber w784104 psi_fibre_and_extended_structure_consequences.1 psi_fibre_and_extended_structure_consequences.2.1`; explicit genus-≥2 stable model over ℚ."
+   }
+  ],
+  "proof_outline": "The target `BogomololovMiyaokaYau.Statement` is proved by `bogomololov_miyaoka_yau_proved` (`w954115.w765667`) via `bmy_statement_iff_conjunction.iff.mpr ⟨c1,c2,c3,c4,c5,c6,c7⟩`, where `bmy_statement_iff_conjunction` (`w164065.iff`) identifies the public conjunction with the internal tuple `(computable_height_bound_exists_w749546 ∧ good_section_axioms ∧ height_comparison_axioms ∧ formal_smoothness_characterization ∧ genus_rank_formula ∧ pullback_proper_flat_smooth_char ∧ high_dimensional_fiber_existence)`.\n\nThe whole assembly is driven by one master object: `extended_scheme_structure_main` (`w784104 : extended_scheme_full_bundle`), built from the `w771794` construction. A second bundle `psi_fibre_and_extended_structure_consequences` (`w688782`) supplies `hb : extended_structure_w625153` and `hj : every_presentation_admits_compatible_derivation`.\n\n1. **ComputableBounds** (`computable_bound_exists_w168218 : w749546`). It is `computable_bound_existence_from_height_property (lemma_k_prop_f w784104) finiteness_and_characterization_result v785543`. The constructor `computable_bound_existence_from_height_property` takes `(s : bound_implies_height_implication) (f : finiteness_and_characterization_property) (h : computable_triple_conjunction)` and, using the monotonicity lemma `height_bound_monotone_in_epsilon` (which enlarges `ε` while preserving `height_bound_property_w117800`), produces a computable `A` with the height bound for all `g ≥ 2, d, n, ε`. The three inputs are: `s = lemma_k_prop_f w784104` (built by `implies_w019237` from `cone_property_4_height_inequality_with_log_term, cone_property_5_genus_rank_formula, lemma_k_prop_d, lemma_k_prop_e`), `f = finiteness_and_characterization_result` (from `scheme_triple_well_defined` applied to `w688782.1`, `valuation_factorization_holds`, `zero_length_chain_from_property_result`), and `h = v785543 = computable_triple_conjunction.1` (first component of `three_computable_bounds_exist`).\n\n   The proposition `bound_implies_height_implication` is `finiteness_and_characterization_property → ∀ (g d : ℕ) (ε A : ℝ), 2 ≤ g → genus_height_bound_system g d ε A → height_bound_property_w117800 g d ε A`, i.e. given node-finiteness, the effective bounds hold. The theorem `implies_w019237` derives this from four ingredients: `height_inequality_with_log_term`, `genus_rank_formula`, `height_one_spectrum_properties`, and `height_lower_bound_via_morphism`. In its proof, `implies_w019237` uses the rank formula to compare ranks of frames at levels 1 and 2, then applies the log-term and node-sum bounds to establish the four inequalities of `genus_height_bound_system`.\n\n2–5. **SectionIdentities, DegreeIdentities, NodeIdentities, RankEq** are delivered together by `m16073_conjunction_1 : good_section_axioms ∧ height_comparison_axioms ∧ formal_smoothness_characterization ∧ genus_rank_formula := ⟨cone_property_2_good_section_axioms w784104, cone_property_3_height_comparison_axioms w784104, lemma_k_prop_b w784104, cone_property_5_genus_rank_formula w784104⟩`. Here `cone_property_2_good_section_axioms k = (v761359 k).w430965`, `cone_property_3_height_comparison_axioms k = corollary_or_secondary_result (v761359 k)`, and `cone_property_5_genus_rank_formula k = genus_rank_formula_from_extended_structure (v761359 k)` all route through the central constructor `v761359 : extended_scheme_full_bundle → extended_structure_prop_w260015`. The structure `extended_structure_prop_w260015` extends `extended_scheme_full_bundle` with fields for lattice, index, wedge, gauge, points, and SectionIdentities.\n\n   `genus_rank_formula_from_extended_structure` works by: for each `m > 0`, showing `finrank (𝓞 E) (differential_submodule ...) = finrank E (C'.pluriforms ∅ m)` via a frame construction from `existence_derivation_and_module_isomorphism` and a spanning/injectivity argument, then using the extended bundle's rank field to get the explicit formulas `g` and `(2m-1)(g-1)`.\n\n   `corollary_or_secondary_result` (DegreeIdentities) constructs frames from `existence_derivation_and_module_isomorphism`, establishes adelic-norm positivity and finiteness via the bundle's gauge and points fields, and proves the `arithmetic_log_ratio` transformation law via `main_theorem_w421296` (base-change compatibility).\n\n   `lemma_k_prop_b` (NodeIdentities) is a direct combination of `main_result_m55584, lift_preserves_integral_alias, integral_implies_formal_smoothness_60042, prop_a7_holds_unconditionally, trivial_proposition_a8, main_result_09655`. The theorem `main_result_m55584` proves the finiteness of the node set by: extracting charts from the nodal family structure, using compactness of `𝒳` to get a finite subcover, showing each chart contains only finitely many nodes, and combining via `Finite.of_surjective`.\n\n6. **FibreIdentities** (`pullback_proper_flat_smooth_characterization_w258732 : w207938`) is `pullback_proper_flat_smooth_characterization_w297497 w784104 (lemma_k_prop_b w784104) main_result_09655`. The lemma `pullback_proper_flat_smooth_characterization_w297497` converts the nodal family structure into the pullback/proper/flat/formal-smoothness criterion using NodeIdentities (`formal_smoothness_characterization`) and the chart-characterisation `main_result_09655` (which is definitionally `scheme_point_ideal_equivalence`, the equivalence between the point condition and `tale_lift_condition` on affine charts).\n\n7. **GlobalModel** (`high_dimensional_fiber_supplementary : w397225`) is `has_high_dimensional_fiber w784104 psi_fibre_and_extended_structure_consequences.1 psi_fibre_and_extended_structure_consequences.2.1`. The theorem `has_high_dimensional_fiber` constructs an explicit curve over `ℚ` (via `number_field_height_control_main`, `existence_of_abelian_Variety_with_properties`, the squarefree polynomial `H^2 + 4 X^4`, and `rank_bound_for_differentials` to force `3 ≤ genus`), yielding a stable model with `2 ≤ genus`.\n\nThus every conjunct of `Statement` is a theorem applied to the master bundle `extended_scheme_structure_main` (and, for `GlobalModel`, the extra data in `psi_fibre_and_extended_structure_consequences`), and `bogomololov_miyaoka_yau_proved` merely re-packages the seven results into the public conjunction via `bmy_statement_iff_conjunction`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The central constructor `v761359 : extended_scheme_full_bundle → extended_structure_prop_w260015` (used as `(v761359 k).w430965`, `corollary_or_secondary_result (v761359 k)`, `genus_rank_formula_from_extended_structure (v761359 k)`) is not in the supplied glossary; its exact signature and the field names it exposes (e.g. the rank field `w156149`) remain open.",
+   "The anchor list maps both `ComputableBounds` and `BogomololovMiyaokaYau.Statement` to `w439130.w893729.w052580.w749546`; this appears to be an anchor error since `w749546` is definitionally just `computable_height_bound_exists_w749546`, not the full 7-fold conjunction. The structural reading from the proof of `w765667` is taken as authoritative.",
+   "The exact argument list of `scheme_triple_well_defined` (`w133511.w985216`) is unclear: the glossary says it takes `b, d, n` and constructs `w002254`, while the outline applies it to `w688782.1`, `valuation_factorization_holds`, `zero_length_chain_from_property_result`; the two readings are not reconciled.",
+   "Several intermediate Props remain opaque: `w566097` (field of `theorem_placeholder`), `w777837`, `w581314`, `w579827`, `w838020`, `w514118`, `w735501`, `w630664`, `w377546`, `w599059`, `w236986`, `v798222`, `v259673`, `v718286`; their exact mathematical content is inferred from usage context but not directly verified.",
+   "The precise statement of `computable_triple_conjunction` (`w439130.w618655.w836271.v785543`) and which of its three components is `v785543` is not fully pinned down; the outline takes `v785543 = w606162.1` (first component of `three_computable_bounds_exist`)."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 12802,
+  "total_tokens": 21605,
+  "completion_tokens": 8803,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2294
+  }
+ }
+}

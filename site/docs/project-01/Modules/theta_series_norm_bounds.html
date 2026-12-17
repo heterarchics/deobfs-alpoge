@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/theta_series_norm_bounds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/theta_series_norm_bounds.lean (project-01; old path P/M68949.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M68949.lean" data-proposed="Modules/theta_series_norm_bounds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/theta_series_norm_bounds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/theta_series_norm_bounds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M68949.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/theta_series_norm_bounds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M68949.lean</code> · old module <code>P.M68949</code> · proposed module <code>Modules.theta_series_norm_bounds</code></p>
+  <div class="module-badges">
+    <span class="pill">15 declarations</span>
+    <span class="pill">348 lines</span>
+    <span class="pill">17,572 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/bounded_integer_diophantine_approximation.html">Modules/bounded_integer_diophantine_approximation.lean</a> <span class="small muted">old: P/M19553.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/opaque_property_of_doubled_function.html">Modules/opaque_property_of_doubled_function.lean</a> <span class="small muted">old: P/M98173.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u4252"><span class="mini-kind">def</span> shifted_integer_point</a></li><li><a href="#u19582"><span class="mini-kind">def</span> gaussian_sum_term</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">13</span></h3><ul><li><a href="#u4248"><span class="mini-kind">lemma</span> gaussian_summable_over_integers</a></li><li><a href="#u4249"><span class="mini-kind">lemma</span> multidimensional_gaussian_summable</a></li><li><a href="#u4250"><span class="mini-kind">lemma</span> imaginary_part_of_quadratic_form</a></li><li><a href="#u4251"><span class="mini-kind">lemma</span> norm_of_complex_exponential_quadratic</a></li><li><a href="#u19583"><span class="mini-kind">lemma</span> gaussian_sum_series_identity</a></li><li><a href="#u19584"><span class="mini-kind">lemma</span> theta_norm_formula_gaussian_theta_transformations</a></li><li><a href="#u4256"><span class="mini-kind">lemma</span> imag_part_quadratic_form_lower_bound</a></li><li><a href="#u19585"><span class="mini-kind">lemma</span> theta_norm_upper_bound_gaussian_theta_transformations</a></li><li><a href="#u4258"><span class="mini-kind">lemma</span> shifted_rational_square_lower_bound</a></li><li><a href="#u4259"><span class="mini-kind">lemma</span> geometric_sum_roots_of_unity_vanishes</a></li><li><a href="#u19586"><span class="mini-kind">lemma</span> theta_sum_vanishes_mod_M</a></li><li><a href="#u19587"><span class="mini-kind">lemma</span> theta_norm_lower_bound</a></li><li><a href="#u88643"><span class="mini-kind">theorem</span> theta_series_norm_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u4248" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4248">gaussian_summable_over_integers</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w782164</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma gaussian_summable_over_integers {α : ℝ} (hα : 0 &lt; α) (s : ℝ) :
+    Summable fun k : ℤ =&gt; Real.exp (-(α * ((k : ℝ) + s) ^ 2))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w782164 {α : ℝ} (hα : 0 &lt; α) (s : ℝ) :
+    Summable fun k : ℤ =&gt; Real.exp (-(α * ((k : ℝ) + s) ^ 2))</pre></details><div class="docstring"><p class="stmt">For α &gt; 0 and any real shift s, the function k_flat_polynomial_setup ↦ exp(-α(k_flat_polynomial_setup+s)²) is summable over ℤ.</p><p class="mean">Gaussian decay ensures summability over integer shifts.</p></div><div class="decl-meta small muted">lines 13–27 · proof 651 B · sig 127 B · tags: summable, gaussian, decay</div></section><section class="decl" id="u4249" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4249">multidimensional_gaussian_summable</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w698256</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma multidimensional_gaussian_summable {α : ℝ} (hα : 0 &lt; α) :
+    ∀ (g : ℕ) (s : Fin g → ℝ),
+      Summable fun n : Fin g → ℤ =&gt; Real.exp (-(α * ∑ i, ((n i : ℝ) + s i) ^ 2))
+  | 0, _ =&gt; Summable.of_finite
+  | g + 1, s =&gt; by
+    rw [← (Fin.consEquiv fun _ : Fin (g + 1) =&gt; ℤ).summable_iff]
+    have h</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w698256 {α : ℝ} (hα : 0 &lt; α) :
+    ∀ (g : ℕ) (s : Fin g → ℝ),
+      Summable fun n : Fin g → ℤ =&gt; Real.exp (-(α * ∑ i, ((n i : ℝ) + s i) ^ 2))
+  | 0, _ =&gt; Summable.of_finite
+  | g + 1, s =&gt; by
+    rw [← (Fin.consEquiv fun _ : Fin (g + 1) =&gt; ℤ).summable_iff]
+    have h</pre></details><div class="docstring"><p class="stmt">For α &gt; 0, any dimension g, and shifts s, the product of Gaussians over ℤ^g is summable.</p><p class="mean">Extends 1D Gaussian summability to arbitrary finite dimensions.</p></div><div class="decl-meta small muted">lines 29–42 · proof 332 B · sig 309 B · tags: summable, gaussian, multidimensional</div></section><section class="decl" id="u4250" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4250">imaginary_part_of_quadratic_form</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w613475</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma imaginary_part_of_quadratic_form {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (x : Fin g → ℝ) :
+    ((fun j =&gt; (x j : ℂ)) ⬝ᵥ τ *ᵥ fun j =&gt; (x j : ℂ)).im = x ⬝ᵥ τ.map Complex.im *ᵥ x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w613475 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (x : Fin g → ℝ) :
+    ((fun j =&gt; (x j : ℂ)) ⬝ᵥ τ *ᵥ fun j =&gt; (x j : ℂ)).im = x ⬝ᵥ τ.map Complex.im *ᵥ x</pre></details><div class="docstring"><p class="stmt">The imaginary part of x_algebraic_group_decomposition·τ·x_algebraic_group_decomposition (with x_algebraic_group_decomposition real) equals x_algebraic_group_decomposition·(Im τ)·x.</p><p class="mean">Relates the imaginary part of a complex quadratic form to the imaginary part of the matrix.</p></div><div class="decl-meta small muted">lines 44–47 · proof 67 B · sig 192 B · tags: matrix, quadratic-form, imaginary-part</div></section><section class="decl" id="u4251" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4251">norm_of_complex_exponential_quadratic</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w274490</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma norm_of_complex_exponential_quadratic {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (x y : Fin g → ℝ) :
+    ‖cexp (Real.pi * I * ((fun j =&gt; (x j : ℂ)) ⬝ᵥ τ *ᵥ fun j =&gt; (x j : ℂ)) +
+      2 * Real.pi * I * ((fun j =&gt; (x j : ℂ)) ⬝ᵥ fun j =&gt; (y j : ℂ)))‖ =
+      Real.exp (-(Real.pi * (x ⬝ᵥ τ.map Complex.im *ᵥ x)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w274490 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (x y : Fin g → ℝ) :
+    ‖cexp (Real.pi * I * ((fun j =&gt; (x j : ℂ)) ⬝ᵥ τ *ᵥ fun j =&gt; (x j : ℂ)) +
+      2 * Real.pi * I * ((fun j =&gt; (x j : ℂ)) ⬝ᵥ fun j =&gt; (y j : ℂ)))‖ =
+      Real.exp (-(Real.pi * (x ⬝ᵥ τ.map Complex.im *ᵥ x)))</pre></details><div class="docstring"><p class="stmt">The norm of exp(πi·x_algebraic_group_decomposition·τ·x_algebraic_group_decomposition + 2πi·x_algebraic_group_decomposition·y) equals exp(-π·x_algebraic_group_decomposition·(Im τ)·x_algebraic_group_decomposition).</p><p class="mean">Computes the absolute value of a complex exponential involving a quadratic form.</p></div><div class="decl-meta small muted">lines 49–60 · proof 243 B · sig 329 B · tags: complex-exponential, norm, quadratic-form</div></section><section class="decl" id="u4252" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u4252">shifted_integer_point</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w677071</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def shifted_integer_point (M : ℕ) (a : Fin g → Fin M) (n : Fin g → ℤ) : Fin g → ℝ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w677071 (M : ℕ) (a : Fin g → Fin M) (n : Fin g → ℤ) : Fin g → ℝ</pre></details><div class="docstring"><p class="stmt">Defines a real vector by adding fractional offsets a_j/M to integer coordinates n_j.</p><p class="mean">Constructs shifted lattice points used in theta-series or counting arguments.</p></div><div class="decl-meta small muted">lines 64–66 · proof 53 B · sig 88 B · tags: lattice, shift, fractional</div></section><section class="decl" id="u19582" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u19582">gaussian_sum_term</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w013654</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=68">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def gaussian_sum_term (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (ch : w935068 g M)
+    (n : Fin g → ℤ) : ℂ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w013654 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (ch : w935068 g M)
+    (n : Fin g → ℤ) : ℂ</pre></details><div class="docstring"><p class="stmt">Defines a complex-valued term as an exponential involving a quadratic form and a linear phase, parameterized by n.</p><p class="mean">Individual term in a Gaussian sum over lattice points.</p></div><div class="decl-meta small muted">lines 68–74 · proof 253 B · sig 113 B · tags: gaussian-sum, complex, quadratic-form</div></section><section class="decl" id="u19583" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u19583">gaussian_sum_series_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w012759</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=76">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma gaussian_sum_series_identity (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (ch : w935068 g M) : theta_series_zero_linear_term M τ ch = ∑&#x27; n, gaussian_sum_term M τ ch n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w012759 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (ch : w935068 g M) : w667951 M τ ch = ∑&#x27; n, w013654 M τ ch n</pre></details><div class="docstring"><p class="stmt">The Gaussian sum theta_series_zero_linear_term equals the infinite series (tsum) of the individual terms gaussian_sum_term over n.</p><p class="mean">Expresses a Gaussian sum as a series of its constituent terms.</p></div><div class="decl-meta small muted">lines 76–83 · proof 88 B · sig 135 B · tags: gaussian-sum, series, identity</div></section><section class="decl" id="u19584" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u19584">theta_norm_formula_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w198652</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=85">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma theta_norm_formula_gaussian_theta_transformations (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (ch : w935068 g M)
+    (n : Fin g → ℤ) :
+    ‖gaussian_sum_term M τ ch n‖ =
+      Real.exp (-(Real.pi * (shifted_integer_point M ch.1 n ⬝ᵥ τ.map Complex.im *ᵥ shifted_integer_point M ch.1 n)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w198652 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (ch : w935068 g M)
+    (n : Fin g → ℤ) :
+    ‖w013654 M τ ch n‖ =
+      Real.exp (-(Real.pi * (w677071 M ch.1 n ⬝ᵥ τ.map Complex.im *ᵥ w677071 M ch.1 n)))</pre></details><div class="docstring"><p class="stmt">The norm of theta function gaussian_sum_term equals exp(-π * quadratic form in imaginary parts of τ applied to shifted lattice vector).</p><p class="mean">Gives explicit Gaussian expression for the norm of a theta series term.</p></div><div class="decl-meta small muted">lines 85–90 · proof 21 B · sig 237 B · tags: theta function, norm, Gaussian, lattice</div></section><section class="decl" id="u4256" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4256">imag_part_quadratic_form_lower_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w455542</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=92">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma imag_part_quadratic_form_lower_bound {c r : ℝ} (hc : 0 &lt; c) {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : imaginary_part_lower_bound_condition c τ) (x : Fin g → ℝ) (hx : ∀ i, r ≤ x i ^ 2) :
+    c * r / 2 * ∑ i, (τ i i).im + c ^ 2 / 2 * ∑ i, x i ^ 2 ≤ x ⬝ᵥ τ.map Complex.im *ᵥ x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w455542 {c r : ℝ} (hc : 0 &lt; c) {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : w700251 c τ) (x : Fin g → ℝ) (hx : ∀ i, r ≤ x i ^ 2) :
+    c * r / 2 * ∑ i, (τ i i).im + c ^ 2 / 2 * ∑ i, x i ^ 2 ≤ x ⬝ᵥ τ.map Complex.im *ᵥ x</pre></details><div class="docstring"><p class="stmt">For positive c, matrix τ satisfying condition imaginary_part_lower_bound_condition, and x_algebraic_group_decomposition with x_i² ≥ r, a lower bound on the quadratic form x_algebraic_group_decomposition·(Im τ)x_algebraic_group_decomposition is given.</p><p class="mean">Key analytic inequality_vojta_tower_bounds bounding quadratic forms from below using imaginary parts.</p></div><div class="decl-meta small muted">lines 92–105 · proof 429 B · sig 258 B · tags: quadratic-form, inequality, matrix, complex</div></section><section class="decl" id="u19585" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u19585">theta_norm_upper_bound_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w310694</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=107">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma theta_norm_upper_bound_gaussian_theta_transformations {M : ℕ} {c r : ℝ} (hc : 0 &lt; c)
+    {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : imaginary_part_lower_bound_condition c τ) (ch : w935068 g M)
+    (hr : ∀ i (k : ℤ), r ≤ ((k : ℝ) + ((ch.1 i : ℕ) : ℝ) / M) ^ 2) :
+    ‖theta_series_zero_linear_term M τ ch‖ ≤ Real.exp (-(Real.pi * (c * r / 2 * ∑ i, (τ i i).im))) *
+      ∑&#x27; n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 2 *
+        ∑ i, ((n i : ℝ) + ((ch.1 i : ℕ) : ℝ) / M) ^ 2))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w310694 {M : ℕ} {c r : ℝ} (hc : 0 &lt; c)
+    {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : w700251 c τ) (ch : w935068 g M)
+    (hr : ∀ i (k : ℤ), r ≤ ((k : ℝ) + ((ch.1 i : ℕ) : ℝ) / M) ^ 2) :
+    ‖w667951 M τ ch‖ ≤ Real.exp (-(Real.pi * (c * r / 2 * ∑ i, (τ i i).im))) *
+      ∑&#x27; n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 2 *
+        ∑ i, ((n i : ℝ) + ((ch.1 i : ℕ) : ℝ) / M) ^ 2))</pre></details><div class="docstring"><p class="stmt">Under positivity_hilbert_nullstellensatz_core and diagonal-dominance conditions on τ, the norm of theta_series_zero_linear_term is bounded by a product of exponential factors involving c, r, and Im(τ).</p><p class="mean">Provides an upper bound on the theta series norm via Gaussian sums.</p></div><div class="decl-meta small muted">lines 107–129 · proof 874 B · sig 433 B · tags: theta function, bound, Gaussian, estimate</div></section><section class="decl" id="u4258" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4258">shifted_rational_square_lower_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w410398</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=131">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma shifted_rational_square_lower_bound {M : ℕ} (hM : 0 &lt; M) (a : Fin M) (hq : M ∣ 4 * (a : ℕ))
+    (hodd : 4 * (a : ℕ) / M % 2 = 1) (k : ℤ) : 1 / 16 ≤ ((k : ℝ) + ((a : ℕ) : ℝ) / M) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w410398 {M : ℕ} (hM : 0 &lt; M) (a : Fin M) (hq : M ∣ 4 * (a : ℕ))
+    (hodd : 4 * (a : ℕ) / M % 2 = 1) (k : ℤ) : 1 / 16 ≤ ((k : ℝ) + ((a : ℕ) : ℝ) / M) ^ 2</pre></details><div class="docstring"><p class="stmt">For M&gt;0, a with 4a/M odd, and any integer k_flat_polynomial_setup, (k_flat_polynomial_setup + a/M)² ≥ 1/16.</p><p class="mean">Elementary lower bound on squares of shifted rationals with odd numerator condition.</p></div><div class="decl-meta small muted">lines 131–147 · proof 653 B · sig 186 B · tags: rational-approximation, lower-bound, elementary</div></section><section class="decl" id="u4259" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u4259">geometric_sum_roots_of_unity_vanishes</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w597709</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=149">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma geometric_sum_roots_of_unity_vanishes {M : ℕ} (k : ℤ) (hk : ¬ (M : ℤ) ∣ k) :
+    ∑ t : Fin M, cexp (2 * Real.pi * I * k * ((t : ℕ) : ℂ) / M) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w597709 {M : ℕ} (k : ℤ) (hk : ¬ (M : ℤ) ∣ k) :
+    ∑ t : Fin M, cexp (2 * Real.pi * I * k * ((t : ℕ) : ℂ) / M) = 0</pre></details><div class="docstring"><p class="stmt">If M does not divide k_flat_polynomial_setup, the sum of exp(2πik t/M) over t in Fin M equals zero.</p><p class="mean">Standard vanishing of geometric sums of roots of unity.</p></div><div class="decl-meta small muted">lines 149–178 · proof 951 B · sig 144 B · tags: roots-of-unity, geometric-sum, vanishing</div></section><section class="decl" id="u19586" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u19586">theta_sum_vanishes_mod_M</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w626997</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=180">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma theta_sum_vanishes_mod_M {M : ℕ} (hM : 0 &lt; M) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (n : Fin g → ℤ) (j : Fin g) (hj : ¬ (M : ℤ) ∣ n j) :
+    ∑ b : Fin g → Fin M, gaussian_sum_term M τ ((fun _ =&gt; ⟨0, hM⟩), b) n = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w626997 {M : ℕ} (hM : 0 &lt; M) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (n : Fin g → ℤ) (j : Fin g) (hj : ¬ (M : ℤ) ∣ n j) :
+    ∑ b : Fin g → Fin M, w013654 M τ ((fun _ =&gt; ⟨0, hM⟩), b) n = 0</pre></details><div class="docstring"><p class="stmt">If M does not divide n_j for some index j, then the sum over Fin M → Fin M of theta terms is zero.</p><p class="mean">Shows cancellation/vanishing of theta sums when a coordinate is not divisible by M.</p></div><div class="decl-meta small muted">lines 180–199 · proof 835 B · sig 221 B · tags: theta function, vanishing, divisibility, sum</div></section><section class="decl" id="u19587" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u19587">theta_norm_lower_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w518869</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=201">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma theta_norm_lower_bound {c : ℝ} (hc : 0 &lt; c) {M : ℕ} (hM : 0 &lt; M)
+    (w247499 : Real.exp (-(Real.pi * c ^ 2 / 4 * M ^ 2)) *
+      ∑&#x27; n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 4 * ∑ i, (n i : ℝ) ^ 2)) ≤ 1 / 2)
+    {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : imaginary_part_lower_bound_condition c τ) :
+    ∃ ch : w935068 g M, 1 / 2 ≤ ‖theta_series_zero_linear_term M τ ch‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w518869 {c : ℝ} (hc : 0 &lt; c) {M : ℕ} (hM : 0 &lt; M)
+    (w247499 : Real.exp (-(Real.pi * c ^ 2 / 4 * M ^ 2)) *
+      ∑&#x27; n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 4 * ∑ i, (n i : ℝ) ^ 2)) ≤ 1 / 2)
+    {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : w700251 c τ) :
+    ∃ ch : w935068 g M, 1 / 2 ≤ ‖w667951 M τ ch‖</pre></details><div class="docstring"><p class="stmt">Under a smallness condition on a Gaussian sum, there exists a characteristic ch with norm of theta_series_zero_linear_term at_matrix_step_filtration_foundations least 1/2.</p><p class="mean">Establishes existence of a characteristic giving a non-negligible theta norm.</p></div><div class="decl-meta small muted">lines 201–283 · proof 4374 B · sig 346 B · tags: theta function, lower bound, existence, Gaussian</div></section><section class="decl" id="u88643" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u88643">theta_series_norm_bounds</a><code class="decl-old">w439130.w611278.w802759</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M68949.lean&amp;line=285">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem theta_series_norm_bounds (g : ℕ) (c : ℝ) (hc : 0 &lt; c) (M : ℕ) (hM : w960567.theta_bound_formula g c ≤ M) (C0 : ℝ)
+    (w819175 : 1 ≤ C0) (w094850 : ∀ ch : w935068 g M, ∑&#x27; n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 2 *
+      ∑ i, ((n i : ℝ) + ((ch.1 i : ℕ) : ℝ) / M) ^ 2)) ≤ C0) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (hτ : imaginary_part_lower_bound_condition c τ) :
+    (∃ c&#x27; : w935068 g M, min (1 / 2) (Real.pi * c / 32) ≤ ‖theta_series_zero_linear_term M τ c&#x27;‖) ∧
+      (∀ c&#x27; : w935068 g M, ‖theta_series_zero_linear_term M τ c&#x27;‖ ≤ C0) ∧
+      ∀ T : Finset (w935068 g M), good_finset_gaussian_theta_transformations M T → ‖eval (eval_tau_at_c M τ) (product_of_variables_gaussian_theta_transformations T)‖ ≤
+        C0 ^ T.card * Real.exp (-(min (1 / 2) (Real.pi * c / 32) * ∑ i, (τ i i).im))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w802759 (g : ℕ) (c : ℝ) (hc : 0 &lt; c) (M : ℕ) (hM : w960567.w119285 g c ≤ M) (C0 : ℝ)
+    (w819175 : 1 ≤ C0) (w094850 : ∀ ch : w935068 g M, ∑&#x27; n : Fin g → ℤ, Real.exp (-(Real.pi * c ^ 2 / 2 *
+      ∑ i, ((n i : ℝ) + ((ch.1 i : ℕ) : ℝ) / M) ^ 2)) ≤ C0) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (hτ : w700251 c τ) :
+    (∃ c&#x27; : w935068 g M, min (1 / 2) (Real.pi * c / 32) ≤ ‖w667951 M τ c&#x27;‖) ∧
+      (∀ c&#x27; : w935068 g M, ‖w667951 M τ c&#x27;‖ ≤ C0) ∧
+      ∀ T : Finset (w935068 g M), w699993 M T → ‖eval (w453003 M τ) (w787330 T)‖ ≤
+        C0 ^ T.card * Real.exp (-(min (1 / 2) (Real.pi * c / 32) * ∑ i, (τ i i).im))</pre></details><div class="docstring"><p class="stmt">Under Gaussian sum bounds_semiabelian and a matrix condition, there exists a character giving a lower norm bound, all norms are upper-bounded by C0, and evaluation norms satisfy an exponential decay bound.</p><p class="mean">Three-part norm estimate for theta series associated to matrices.</p></div><div class="decl-meta small muted">lines 285–362 · proof 3775 B · sig 684 B · tags: theta-series, norm-bound, gaussian-sum, matrix</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u4252" data-anchor="u4252">shifted_integer_point</a><a href="#u19582" data-anchor="u19582">gaussian_sum_term</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u4248" data-anchor="u4248">gaussian_summable_over_integers</a><a href="#u4249" data-anchor="u4249">multidimensional_gaussian_summable</a><a href="#u4250" data-anchor="u4250">imaginary_part_of_quadratic_form</a><a href="#u4251" data-anchor="u4251">norm_of_complex_exponential_quadratic</a><a href="#u19583" data-anchor="u19583">gaussian_sum_series_identity</a><a href="#u19584" data-anchor="u19584">theta_norm_formula_gaussian_theta_transformations</a><a href="#u4256" data-anchor="u4256">imag_part_quadratic_form_lower_bound</a><a href="#u19585" data-anchor="u19585">theta_norm_upper_bound_gaussian_theta_transformations</a><a href="#u4258" data-anchor="u4258">shifted_rational_square_lower_bound</a><a href="#u4259" data-anchor="u4259">geometric_sum_roots_of_unity_vanishes</a><a href="#u19586" data-anchor="u19586">theta_sum_vanishes_mod_M</a><a href="#u19587" data-anchor="u19587">theta_norm_lower_bound</a><a href="#u88643" data-anchor="u88643">theta_series_norm_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

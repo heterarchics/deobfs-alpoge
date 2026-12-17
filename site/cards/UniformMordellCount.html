@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniformMordellCount · Deobfs Alpöge</title>
+<meta name="description" content="Result card for UniformMordellCount.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Uniformity, torsion &amp; counting</span><span class="pill">score 2.76/5 · rank 19</span><span class="pill">outline medium</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-08.html">project-08</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-08__UniformMordellCount.html">project-08__UniformMordellCount</a></p>
+<p class="small"><a href="../glossary.html?q=UniformMordellCount">Glossary search</a> · <a href="../assets/files/statements/UniformMordellCount.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>UniformMordellCount</h1>
+<blockquote>
+<p>Uniform Mordell count: the iterated jump-and-Ackermann degree bound for rational points on curves.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Uniformity, torsion &amp; counting · <strong>Non-triviality:</strong> 2.76/5 (rank 19 of 41) · <strong>Outline confidence:</strong> medium · <strong>Projects:</strong> project-08</p>
+<h2>Plain statement</h2>
+<p>Let jump be the operator jump G b = G^[G^[99] b] b (iterated_99_composition), and let degreeBound = jump^[16] (fun b =&gt; ack (4*b+21) (b+5)) (iterated_ackermann_composite_w565234). The theorem UniformMordellCount.Statement (uniform_mordell_holds) says that degreeBound is a uniform bound for rational points on smooth proper curves of genus at least 2 over number fields: for every number field F and every smooth proper geometrically integral curve C over F with genus(C) ≥ 2, the number of points of C (encoded as C.Point) is at most degreeBound(genus(C) + [F : ℚ]).</p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-08</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-08__UniformMordellCount</code> (medium; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<ol start="2">
+<li><p>Translate the predicate. <code>w282237.points (G) : UniformPoints G ↔ w190998 G</code> (uniform_points_iff). Both directions are the identity on data: given a local <code>SmoothCurve F</code>, the abbreviations <code>w479329</code> (smooth_curve_to_reference) and <code>w804694</code> (reference_to_smooth_curve) repack the identical fields <code>X, hom, smooth, proper, integral</code> into the reference structure <code>w285463</code> (smooth_proper_integral_curve) and back. <em>(condensed)</em></p>
+</li>
+<li><p>Conclusion. <code>w958279.w765667 : Statement := w118672.mpr w137155</code> (uniform_mordell_holds).</p>
+</li>
+</ol>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 14 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w282237.points</code></td>
+<td>For every G : ℕ → ℕ, UniformPoints …</td>
+<td>Translates the public uniform-points …</td>
+</tr>
+<tr>
+<td><code>w958279.w118672</code></td>
+<td>Statement ↔ type_of% w137155, via unfold + rw …</td>
+<td>Reduces the public goal …</td>
+</tr>
+<tr>
+<td><code>w439130.w285463.w395860</code></td>
+<td>curve_properties_axiom (w731238) holds; proof is w067306.w395860 (opaque).</td>
+<td>Supplies the structural hypothesis …</td>
+</tr>
+<tr>
+<td><code>w958279.w765667</code></td>
+<td>UniformMordellCount.Statement := w118672.mpr w137155.</td>
+<td>Final public theorem.</td>
+</tr>
+<tr>
+<td><code>w439130.w285463.w265778</code></td>
+<td>From a curve C extracts: w030724 F C.field …</td>
+<td>Used inside w424218 to …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding (rfl) to identify the explicit bounding function with its internal twin.</li>
+<li>Predicate translation by structure repacking: two identical curve structures converted by identity-on-fields abbreviations.</li>
+<li>Reduction of the public statement to an internal theorem via an iff chain (unfold …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.76 / 5</strong> (raw 2.185; rank 19 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 1.25 (5.00; jump/iteratedTower/variable-height tower/Ackermann&gt;=26)</li>
+<li><code>L</code> 0.37 (1.83; mean outline 2,922 chars)</li>
+<li>Components: L 1.83, S 0.80, N 0.46, D 3.00, C 5.00, P 0.00, X 2.31.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> medium (medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 5 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>The definitional equality between C.Point (F-rational points) and the reference v294081 (sections), and between …</li>
+<li>The statement of number_field_data_extraction (w265778) is not given; its triple structure (w030724 witness, genus …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/UniformMordellCount.lean">statements/statements_only/UniformMordellCount.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-08, medium):</strong> <a href="../assets/files/outlines/project-08__UniformMordellCount.json">stage2b/run/outlines_refined/project-08__UniformMordellCount.json</a> · <a href="../assets/files/outlines/project-08__UniformMordellCount.md">.md</a></li>
+<li><strong>Proof read (project-08__UniformMordellCount):</strong> <a href="../proofs/project-08__UniformMordellCount.html">proof_read/project-08__UniformMordellCount.md</a> · <a href="../assets/files/proof_read/project-08__UniformMordellCount.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P4 — Uniformity, torsion and counting)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/gauss_norm_from_coefficients.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/gauss_norm_from_coefficients.lean (project-02; old path P/M69116.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M69116.lean" data-proposed="Modules/gauss_norm_from_coefficients.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/gauss_norm_from_coefficients.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/gauss_norm_from_coefficients.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M69116.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/gauss_norm_from_coefficients.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M69116.lean</code> · old module <code>P.M69116</code> · proposed module <code>Modules.gauss_norm_from_coefficients</code></p>
+  <div class="module-badges">
+    <span class="pill">9 declarations</span>
+    <span class="pill">184 lines</span>
+    <span class="pill">10,250 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/p_adic_approximation_property_matrix_quadratic_forms.html">Modules/p_adic_approximation_property_matrix_quadratic_forms.lean</a> <span class="small muted">old: P/M70888.lean</span></li><li><a href="../../../docs/project-02/Modules/ring_aut_extension_structure.html">Modules/ring_aut_extension_structure.lean</a> <span class="small muted">old: P/M84713.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/algebraic_independence_equiv.html">Modules/algebraic_independence_equiv.lean</a> <span class="small muted">old: P/M98535.lean</span></li><li><a href="../../../docs/project-02/Modules/integral_iff_in_add_subgroup_closure_solution_search_encoding_3.html">Modules/integral_iff_in_add_subgroup_closure_solution_search_encoding_3.lean</a> <span class="small muted">old: P/M15424.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">9</span></h3><ul><li><a href="#u170427"><span class="mini-kind">theorem</span> gauss_norm_from_coefficients</a></li><li><a href="#u170428"><span class="mini-kind">theorem</span> sup_of_weighted_sum_equals_product_of_sups</a></li><li><a href="#u170429"><span class="mini-kind">theorem</span> gcd_norm_equals_sup_norm</a></li><li><a href="#u170430"><span class="mini-kind">theorem</span> divisibility_via_p_adic_norms</a></li><li><a href="#u170431"><span class="mini-kind">theorem</span> rational_num_divisibility_iff_p_adic</a></li><li><a href="#u170432"><span class="mini-kind">theorem</span> weighted_coefficient_expansion</a></li><li><a href="#u170433"><span class="mini-kind">theorem</span> p_adic_norm_of_weighted_coefficient</a></li><li><a href="#u170434"><span class="mini-kind">theorem</span> sup_prod_eq_iff_exists_max_nonzero</a></li><li><a href="#u170435"><span class="mini-kind">theorem</span> injective_map_iff_range_condition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u170427" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170427">gauss_norm_from_coefficients</a><code class="decl-old">w595962.w325710.w577650</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem gauss_norm_from_coefficients {α : Type} {P : F[X]} {t : Finset α} {c : α → F} (h₁ : ∀ a ∈ t, ∃ k,
+    P.coeff k = c a)
+    (h₂ : ∀ k, P.coeff k ≠ 0 → ∃ a ∈ t, P.coeff k = c a) :
+    P.gaussNorm (NormedField.toAbsoluteValue F) 1 = (t.sup fun a =&gt; ‖c a‖₊ : NNReal)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w577650 {α : Type} {P : F[X]} {t : Finset α} {c : α → F} (h₁ : ∀ a ∈ t, ∃ k,
+    P.coeff k = c a)
+    (h₂ : ∀ k, P.coeff k ≠ 0 → ∃ a ∈ t, P.coeff k = c a) :
+    P.gaussNorm (NormedField.toAbsoluteValue F) 1 = (t.sup fun a =&gt; ‖c a‖₊ : NNReal)</pre></details><div class="docstring"><p class="stmt">If every nonzero coefficient of P equals some c(a) for a in t, then the Gauss norm of P equals the sup_weight_diagonalizability_3 of ‖c(a)‖.</p><p class="mean">Computes the Gauss norm of a polynomial from its coefficient set.</p></div><div class="decl-meta small muted">lines 13–27 · proof 514 B · sig 281 B · tags: gauss_norm, polynomial, valuation</div></section><section class="decl" id="u170428" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170428">sup_of_weighted_sum_equals_product_of_sups</a><code class="decl-old">w595962.w325710.w478820</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sup_of_weighted_sum_equals_product_of_sups {ρ ι : Type} [Fintype ρ] [DecidableEq ρ] [Fintype ι] {w : ι →
+    ℕ} (hw : Function.Injective w)
+    (c : ρ → ι → F) {N : ℕ} (hN : ∀ i, w i ≤ N) :
+    ((range (Fintype.card ρ * N + 1)).sup fun k =&gt; ‖∑ j : ρ → ι with ∑ r, w (j r) = k, ∏ r,
+      c r (j r)‖₊) =
+      ∏ r, univ.sup fun i =&gt; ‖c r i‖₊</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w478820 {ρ ι : Type} [Fintype ρ] [DecidableEq ρ] [Fintype ι] {w : ι →
+    ℕ} (hw : Function.Injective w)
+    (c : ρ → ι → F) {N : ℕ} (hN : ∀ i, w i ≤ N) :
+    ((range (Fintype.card ρ * N + 1)).sup fun k =&gt; ‖∑ j : ρ → ι with ∑ r, w (j r) = k, ∏ r,
+      c r (j r)‖₊) =
+      ∏ r, univ.sup fun i =&gt; ‖c r i‖₊</pre></details><div class="docstring"><p class="stmt">The sup_weight_diagonalizability_3 over k_flat_polynomial_setup of the norm of the sum of products over degree-k_flat_polynomial_setup terms equals the product of per-variable sup_weight_diagonalizability_3 norms.</p><p class="mean">Generalized ultrametric identity for weighted multivariate sums.</p></div><div class="decl-meta small muted">lines 31–54 · proof 1133 B · sig 361 B · tags: ultrametric, norm, multivariate</div></section><section class="decl" id="u170429" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170429">gcd_norm_equals_sup_norm</a><code class="decl-old">w595962.w325710.w352874</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=56">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem gcd_norm_equals_sup_norm (I : Finset ℕ) (A : ℕ → ℤ) :
+    ‖((I.gcd A : ℤ) : F)‖₊ = I.sup fun l =&gt; ‖(A l : F)‖₊</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w352874 (I : Finset ℕ) (A : ℕ → ℤ) :
+    ‖((I.gcd A : ℤ) : F)‖₊ = I.sup fun l =&gt; ‖(A l : F)‖₊</pre></details><div class="docstring"><p class="stmt">The norm of the GCD of a finite integer-valued family equals the sup_weight_diagonalizability_3 of their norms.</p><p class="mean">Relates the norm of a GCD to the supremum of individual norms.</p></div><div class="decl-meta small muted">lines 56–67 · proof 542 B · sig 124 B · tags: gcd, norm, ultrametric</div></section><section class="decl" id="u170430" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170430">divisibility_via_p_adic_norms</a><code class="decl-old">w595962.w325710.w340573</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem divisibility_via_p_adic_norms {g m : ℤ} :
+    g ∣ m ↔ ∀ (p : ℕ) [Fact p.Prime], ‖(m : PadicAlgCl p)‖₊ ≤ ‖(g : PadicAlgCl p)‖₊</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w340573 {g m : ℤ} :
+    g ∣ m ↔ ∀ (p : ℕ) [Fact p.Prime], ‖(m : PadicAlgCl p)‖₊ ≤ ‖(g : PadicAlgCl p)‖₊</pre></details><div class="docstring"><p class="stmt">g divides m iff for every prime p, the p-adic norm of m is at_matrix_step_filtration_foundations most the p-adic norm of g.</p><p class="mean">Characterizes integer divisibility via p-adic absolute values.</p></div><div class="decl-meta small muted">lines 71–83 · proof 583 B · sig 136 B · tags: divisibility, p_adic, number_theory</div></section><section class="decl" id="u170431" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170431">rational_num_divisibility_iff_p_adic</a><code class="decl-old">w595962.w325710.w486655</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=85">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rational_num_divisibility_iff_p_adic (I : Finset ℕ) (a a&#x27; : ℕ → ℚ) : (∀ k ∈ I,
+    (I.gcd fun l =&gt; ((∏ k ∈ I, (a k).den * (a&#x27; k).den : ℚ) * a l).num) ∣
+      ((∏ k ∈ I, (a k).den * (a&#x27; k).den : ℚ) * a&#x27; k).num) ↔ ∀ (p : ℕ) [Fact p.Prime],
+        (I.sup fun k =&gt; ‖(a&#x27; k : PadicAlgCl p)‖₊) ≤ I.sup fun k =&gt; ‖(a k : PadicAlgCl p)‖₊</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w486655 (I : Finset ℕ) (a a&#x27; : ℕ → ℚ) : (∀ k ∈ I,
+    (I.gcd fun l =&gt; ((∏ k ∈ I, (a k).den * (a&#x27; k).den : ℚ) * a l).num) ∣
+      ((∏ k ∈ I, (a k).den * (a&#x27; k).den : ℚ) * a&#x27; k).num) ↔ ∀ (p : ℕ) [Fact p.Prime],
+        (I.sup fun k =&gt; ‖(a&#x27; k : PadicAlgCl p)‖₊) ≤ I.sup fun k =&gt; ‖(a k : PadicAlgCl p)‖₊</pre></details><div class="docstring"><p class="stmt">A divisibility condition on numerators of rationals is equivalent to a pointwise p-adic norm inequality_vojta_tower_bounds on suprema.</p><p class="mean">Translates a rational numerator divisibility into p-adic norm bounds.</p></div><div class="decl-meta small muted">lines 85–108 · proof 1182 B · sig 354 B · tags: rationals, p_adic, divisibility</div></section><section class="decl" id="u170432" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170432">weighted_coefficient_expansion</a><code class="decl-old">w595962.w325710.w200862.w110120</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=114">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w200862.weighted_coefficient_expansion (h : w200862 Z φ) (w : ι → ℕ) (z : ι → w507421 f) (k : ℕ) :
+    (weighted_sum_over_index_functions Z w z k : w687479) = ∑ j : Z → ι with ∑ r, w (j r) = k, ∏ r : Z,
+      φ (v251235 r (z (j r)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w200862.w110120 (h : w200862 Z φ) (w : ι → ℕ) (z : ι → w507421 f) (k : ℕ) :
+    (w158369 Z w z k : w687479) = ∑ j : Z → ι with ∑ r, w (j r) = k, ∏ r : Z,
+      φ (v251235 r (z (j r)))</pre></details><div class="docstring"><p class="stmt">The weighted_sum_over_index_functions coefficient equals a sum over index assignments of degree k_flat_polynomial_setup of products of φ applied to z-components.</p><p class="mean">Expands a weighted coefficient as a sum of products via a ring homomorphism.</p></div><div class="decl-meta small muted">lines 114–138 · proof 1396 B · sig 213 B · tags: expansion, weighted_sum, algebraic_identity</div></section><section class="decl" id="u170433" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170433">p_adic_norm_of_weighted_coefficient</a><code class="decl-old">w595962.w325710.w200862.w388814</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=140">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w200862.p_adic_norm_of_weighted_coefficient (h : w200862 Z φ) (hw : Function.Injective w) (z : ι →
+    w507421 f) {N p : ℕ}
+    (hN : ∀ i, w i ≤ N) [Fact p.Prime] (e : w687479 →+* PadicAlgCl p) :
+    ((range (#Z * N + 1)).sup fun k =&gt; ‖(weighted_sum_over_index_functions Z w z k : PadicAlgCl p)‖₊) =
+      ∏ r : Z, univ.sup fun i =&gt; ‖e (φ (v251235 r (z i)))‖₊</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w200862.w388814 (h : w200862 Z φ) (hw : Function.Injective w) (z : ι →
+    w507421 f) {N p : ℕ}
+    (hN : ∀ i, w i ≤ N) [Fact p.Prime] (e : w687479 →+* PadicAlgCl p) :
+    ((range (#Z * N + 1)).sup fun k =&gt; ‖(w158369 Z w z k : PadicAlgCl p)‖₊) =
+      ∏ r : Z, univ.sup fun i =&gt; ‖e (φ (v251235 r (z i)))‖₊</pre></details><div class="docstring"><p class="stmt">The sup_weight_diagonalizability_3 of p-adic norms of weighted coefficients equals the product of per-variable sup_weight_diagonalizability_3 norms under a ring homomorphism.</p><p class="mean">Computes p-adic Gauss norm of a weighted polynomial expansion.</p></div><div class="decl-meta small muted">lines 140–147 · proof 112 B · sig 341 B · tags: p_adic, norm, weighted_polynomial</div></section><section class="decl" id="u170434" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170434">sup_prod_eq_iff_exists_max_nonzero</a><code class="decl-old">w595962.w325710.w393198</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=149">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sup_prod_eq_iff_exists_max_nonzero {ρ : Type} [Fintype ρ] {c : ρ → Option ι → NNReal} {i : ι} (h : ∀ r,
+    c r i ≠ 0) :
+    ∏ r, univ.sup (c r) ≤ ∏ r, univ.sup (fun i : ι =&gt; c r i) ↔ ∀ r, ∃ j : ι, c r j ≠ 0 ∧
+      c r none ≤ c r j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w393198 {ρ : Type} [Fintype ρ] {c : ρ → Option ι → NNReal} {i : ι} (h : ∀ r,
+    c r i ≠ 0) :
+    ∏ r, univ.sup (c r) ≤ ∏ r, univ.sup (fun i : ι =&gt; c r i) ↔ ∀ r, ∃ j : ι, c r j ≠ 0 ∧
+      c r none ≤ c r j</pre></details><div class="docstring"><p class="stmt">For c : ρ → Option ι → NNReal with c r i ≠ 0 for all r, the product of suprema over univ equals the product of suprema over ι iff each row has a nonzero entry dominating the none-entry.</p><p class="mean">Characterizes when replacing Option ι suprema with ι suprema preserves the product.</p></div><div class="decl-meta small muted">lines 149–164 · proof 716 B · sig 247 B · tags: product, supremum, NNReal, Option</div></section><section class="decl" id="u170435" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u170435">injective_map_iff_range_condition</a><code class="decl-old">w595962.w325710.w200862.w528871</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M69116.lean&amp;line=166">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w200862.injective_map_iff_range_condition (h : w200862 Z φ) (hw : Function.Injective w) :
+    w098372 Z w z u ↔ p_adic_approximation_property_matrix_quadratic_forms 1 (φ u) (Set.range fun i =&gt; φ (z i))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w200862.w528871 (h : w200862 Z φ) (hw : Function.Injective w) :
+    w098372 Z w z u ↔ w500549 1 (φ u) (Set.range fun i =&gt; φ (z i))</pre></details><div class="docstring"><p class="stmt">Under injective w and hypothesis scheme_covering_condition Z φ, the predicate quadratic_form_leq Z w z u is equivalent to p_adic_approximation_property_matrix_quadratic_forms 1 (φ u) (range of φ ∘ z).</p><p class="mean">Relates a predicate on tuples to a range-membership condition via an injective map.</p></div><div class="decl-meta small muted">lines 166–192 · proof 1471 B · sig 144 B · tags: injective, range, predicate-equivalence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u170427" data-anchor="u170427">gauss_norm_from_coefficients</a><a href="#u170428" data-anchor="u170428">sup_of_weighted_sum_equals_product_of_sups</a><a href="#u170429" data-anchor="u170429">gcd_norm_equals_sup_norm</a><a href="#u170430" data-anchor="u170430">divisibility_via_p_adic_norms</a><a href="#u170431" data-anchor="u170431">rational_num_divisibility_iff_p_adic</a><a href="#u170432" data-anchor="u170432">weighted_coefficient_expansion</a><a href="#u170433" data-anchor="u170433">p_adic_norm_of_weighted_coefficient</a><a href="#u170434" data-anchor="u170434">sup_prod_eq_iff_exists_max_nonzero</a><a href="#u170435" data-anchor="u170435">injective_map_iff_range_condition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/lattice_embedding_structure.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/lattice_embedding_structure.lean (project-zeros; old path P/M75538.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M75538.lean" data-proposed="Modules/lattice_embedding_structure.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/lattice_embedding_structure.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/lattice_embedding_structure.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M75538.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/lattice_embedding_structure.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M75538.lean</code> · old module <code>P.M75538</code> · proposed module <code>Modules.lattice_embedding_structure</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">34 lines</span>
+    <span class="pill">1,666 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/relative_measure.html">Modules/relative_measure.lean</a> <span class="small muted">old: P/M54340.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/basis_card_nonzero.html">Modules/basis_card_nonzero.lean</a> <span class="small muted">old: P/M35139.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u289331"><span class="mini-kind">structure</span> lattice_embedding_structure</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">1</span></h3><ul><li><a href="#u289332"><span class="mini-kind">theorem</span> lattice_embedding_exists</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u289331" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u289331">lattice_embedding_structure</a><code class="decl-old">w883580.Field.w861949</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75538.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure lattice_embedding_structure (L : Type) [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
+    (b : Module.Basis D ℚ L) (A : matroid_structure_entropy_decomposition_determinant_3) where
+  M : finite_strict_complete_distance.{0} L
+  mass : M.v296260 = 1
+  e : ∀ (κ : Type) [Fintype κ], BoundedLatticeHom (M.Sub κ) (A.M.Sub (κ × D))
+  e_inj : ∀ (κ : Type) [Fintype κ], Function.Injective (e κ)
+  w878645 : ∀ {κ : Type} [Fintype κ] (S : M.Sub κ), finite_strict_complete_distance.w553964 (e κ S) = Fintype.card D * finite_strict_complete_distance.w553964 S
+  e_map : ∀ {κ κ&#x27; : Type} [Fintype κ] [Fintype κ&#x27;] (t : Matrix κ&#x27; κ L) (S : M.Sub κ),
+    e κ&#x27; (S.map t) = (e κ S).map (v675756 b t)
+  w578560 : ∀ {κ κ&#x27; : Type} [Fintype κ] [Fintype κ&#x27;] (t : Matrix κ&#x27; κ L) (S : M.Sub κ&#x27;),
+    e κ (S.v663963 t) = (e κ&#x27; S).v663963 (v675756 b t)
+  w975706 : ∀ {κ : Type} [Fintype κ] [DecidableEq κ] (S : M.Sub κ), v240138 b A (e κ S)
+  w100757 : ∀ {κ : Type} [Fintype κ] [DecidableEq κ] (S : A.M.Sub (κ × D)), v240138 b A S → ∃ S&#x27;, e κ S&#x27; = S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w861949 (L : Type) [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
+    (b : Module.Basis D ℚ L) (A : v746865) where
+  M : w322504.{0} L
+  mass : M.v296260 = 1
+  e : ∀ (κ : Type) [Fintype κ], BoundedLatticeHom (M.Sub κ) (A.M.Sub (κ × D))
+  e_inj : ∀ (κ : Type) [Fintype κ], Function.Injective (e κ)
+  w878645 : ∀ {κ : Type} [Fintype κ] (S : M.Sub κ), w322504.w553964 (e κ S) = Fintype.card D * w322504.w553964 S
+  e_map : ∀ {κ κ&#x27; : Type} [Fintype κ] [Fintype κ&#x27;] (t : Matrix κ&#x27; κ L) (S : M.Sub κ),
+    e κ&#x27; (S.map t) = (e κ S).map (v675756 b t)
+  w578560 : ∀ {κ κ&#x27; : Type} [Fintype κ] [Fintype κ&#x27;] (t : Matrix κ&#x27; κ L) (S : M.Sub κ&#x27;),
+    e κ (S.v663963 t) = (e κ&#x27; S).v663963 (v675756 b t)
+  w975706 : ∀ {κ : Type} [Fintype κ] [DecidableEq κ] (S : M.Sub κ), v240138 b A (e κ S)
+  w100757 : ∀ {κ : Type} [Fintype κ] [DecidableEq κ] (S : A.M.Sub (κ × D)), v240138 b A S → ∃ S&#x27;, e κ S&#x27; = S</pre></details><div class="docstring"><p class="stmt">Defines a structure for a mass-1 module_canonical_heights M with an injective, cardinality-scaling, map-compatible embedding_canonical_heights into A.M over a basis b.</p><p class="mean">Encodes a lattice embedding_canonical_heights with preservation of cardinality and linear-map compatibility.</p></div><div class="decl-meta small muted">lines 13–26 · sig 974 B · tags: lattice, embedding, module, structure</div></section><section class="decl" id="u289332" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289332">lattice_embedding_exists</a><code class="decl-old">w883580.Field.w861949.v221347</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75538.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lattice_embedding_structure.lattice_embedding_exists (L : Type) [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
+    (b : Module.Basis D ℚ L) (A : matroid_structure_entropy_decomposition_determinant_3) : Nonempty (lattice_embedding_structure L b A)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w861949.v221347 (L : Type) [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
+    (b : Module.Basis D ℚ L) (A : v746865) : Nonempty (w861949 L b A)</pre></details><div class="docstring"><p class="stmt">For any number field_witt_vector_filtration_main L with basis b and object A, there exists a lattice embedding_canonical_heights structure lattice_embedding_structure.</p><p class="mean">Proves existence of the lattice embedding_canonical_heights defined in the structure above.</p></div><div class="decl-meta small muted">lines 28–35 · proof 319 B · sig 172 B · tags: existence, lattice, number-field</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u289331" data-anchor="u289331">lattice_embedding_structure</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u289332" data-anchor="u289332">lattice_embedding_exists</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

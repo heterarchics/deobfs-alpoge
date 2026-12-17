@@ -1,0 +1,169 @@
+{
+ "spine": "project-01__LangSilvermanConjecture",
+ "project": "project-01",
+ "statement": "LangSilvermanConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 19761,
+ "result": {
+  "statement_plain": "The theorem `LangSilvermanConjecture.Statement` asserts the conjunction of three uniform polynomial-bound statements, quantified over all number fields K inside a fixed algebraic closure of ℚ, all abelian varieties A over K, and all 'embeddings' c (finite affine covers of A with transition sections) of some dimension m, with the explicit constant B = (2·[K:ℚ])^(32·dim A): (1) LangSilverman: if dim A ≠ 0 and a rational point P generates A(K) (some nonzero multiple of P meets every nonempty open), then `Below A (B·ĥ(c,P))` holds — bad reduction is confined to a finite set of places of total log-conductor ≤ B·ĥ, every regular top form has its smooth multipliers degree-bounded (eventually over compositum towers), its relative Faltings height is ≤ [K:ℚ]·B·ĥ, and Neron-model multipliers are likewise bounded; (2) OverGround: the same B yields the stronger `Over` bound for single generators, for the set of points of canonical height ≤ t, and for r linearly independent generators with bound (B·r)^r·reg(c,P); (3) HeightGap: points not of finite order have canonical height ≥ 1/B, and any rank-r subgroup Γ of A(K) has at most B·((B·T)^{1/2}+1)^r points of canonical height ≤ T.",
+  "proof_sketch": "The goal `LangSilvermanConjecture.Statement` is the conjunction `LangSilverman ∧ OverGround ∧ HeightGap`. The proof (`w189314.w765667`) is a two-layer reduction: first the public statement is transported, componentwise, to three internal propositions; then each internal proposition is discharged by a deep library theorem. All mathematical content lives in the internal layer; the public layer is pure definitional plumbing.\n\n**Step 1 — Definitional identification (boilerplate, documentation only).** `w189314.w685450` proves by `rfl` that all 13 public AbelianHeights building blocks (`placeOrder`, `IsAbovePlace`, `normalizedLogAbs`, `InLogLattice`, `specOver`, `sectionValue`, `IsInertiaAt`, `IsCompositum`, `RegularOn`, `IsSmoothPlace`, `smoothMultipliers`, `Eventually`, `Ground`) are definitionally equal to their canonical counterparts in the `w439130.w611278.*` / `w249175.*` namespaces. This is not used by the final proof term; it certifies that the bridges below are field-wise copies rather than new mathematics.\n\n**Step 2 — Structure bridges (boilerplate).** Field-wise record copies are built in both directions: `toA`/`w095575` (abelian varieties ↔ `w864268`), `toM`/`ofM` (top-form models ↔ `w219925`), `toN`/`w127709` (Neron smooth models ↔ `w611878`), `toE`/`w220504` (embeddings ↔ `v106995`). `w189314.inverse` shows `toA` and `w095575` are mutually inverse by `rfl`. Each bridge just re-assigns the seven (or six) fields; no proof content.\n\n**Step 3 — Predicate transfer (mechanical, essential for the reduction).**\n- `w189314.w710103`: `Below A H ↔ w249175.w098372 (toA A) H`. The proof splits the conjunctions componentwise; the quantifier over top-form models is transported with `toM`/`ofM`, the quantifier over Neron models with `toN`/`w127709`, and the finite bad-place set and Faltings-height bound transfer directly.\n- `w189314.w569360`: `Over A H ↔ Poly.Over (toA A) H`, same pattern.\n- `w189314.w091736`: `LangSilverman ↔ w249175.Poly.w662277`, obtained by applying `w710103` in both directions to the output of `h` (resp. feeding `h` the bridged `w095575 A` and `w220504 c`).\n- `w189314.w968367`: `OverGround ↔ Poly.w674139`, via `w569360`.\n- `w189314.w051418`: `HeightGap ↔ Poly.w551207`, a direct field-wise translation (the bodies are literally the same up to the bridges).\n- `w189314.iff`: combines the three with `and_congr`, giving `Statement ↔ (w662277 ∧ w674139 ∧ w551207)` (wrapped with `type_of%` term wrappers).\n\n**Step 4 — The shared data bundle (deep input, opaque internals).** `w249175.Poly.w413949` assembles an instance of the 24-condition bundle `w328335` from ~24 named theorems spanning the `Dual`, `w439130.w276051`, `w872523`, and `w249175.P` namespaces. `w872523.w196243 : v227629` is `w484720 w433116`. `w249175.Poly.w926195` combines these into the 12-component master bundle `w772755` (components: `w211960 i`, `a`, `w570314 i`, `w466581 i`, `w002171`, `w763837 i`, `w414180 i`, `w266261`, `w815783`, `w382422`, `w477995`, `w885608`).\n\n**Step 5 — LangSilverman.** `w310353.w794066 := w249175.Poly.w794066 := w310231 (w926195 w413949 w872523.w196243)`. `w310231` (the main theorem of M31624(b)) applies the threshold theorem `w835481` (M31624(a)) to the bound instance produced by the finiteness-transfer component `o.w822188` at t = 1: the generation hypothesis is reduced to a singleton by rewriting `one_smul` and `Set.mem_singleton_iff` and using `AddSubgroup.subset_closure`.\n\n**Step 6 — HeightGap.** `w310353.w938749 := w249175.Poly.w938749 := w514071 (w926195 w413949 w872523.w196243)`. Contrary to the glossary's 'trivial proposition' description, the source shows `w514071` is a genuine derivation: it extracts the second component `q` of `w270791` (the number-field coefficient property), obtains two bounds `u, v` from `o.w361913` applied to `q` and `o.w312980 o.w670872`, then weakens them arithmetically — `a^3 ≤ (2d)^32` via `Nat.le_self_pow` and `omega`, and the counting bound via monotonicity of `Nat.sqrt` and `Nat.pow_le_pow_left`.\n\n**Step 7 — OverGround.** `w310353.w013952 := w249175.Poly.w013952 := w900509 w413949 (fun … => c.w200652 w519636 g r s) Poly.w938749`. The supporting relation theorem is `w249175.w265480.w900509`, which derives the main relation property `w243048` from the bundle by applying `w249175.P.rel` (`main_relation_theorem`) to ~18 components extracted from `i : w328335` (`w232732 i`, `w994610 i`, `w723786 i`, `w570314 i`, `w763837 i`, `i.w356048`, …) plus global theorems (`w648178`, `w002171`, `w382422`, `w885608`, `w266261`, `w330121`, `w815783`, `w270537`, `w530906`, `w502385`, `w416904`). The OverGround statement then combines this lattice relation with `w519636` (`combined_properties_conjunction_holds_w519636_69944`, supplying `w200652`) and the HeightGap result `Poly.w938749` — so OverGround depends on HeightGap.\n\n**Step 8 — Conclusion.** `w189314.w765667 := iff.2 ⟨w310353.w794066, w310353.w013952, w310353.w938749⟩`, yielding `Statement`.\n\nEssential mathematical steps: the three deep inputs (Steps 5–7) and the predicate transfers (Step 3). Everything else — the bridges, the `rfl` identification, the aliases `w310353.*`, the `type_of%` wrappers — is padding that exists only to reconcile the public and internal namespaces.",
+  "key_lemmas": [
+   {
+    "lean": "w189314.w765667",
+    "claim": "LangSilvermanConjecture.Statement holds.",
+    "role": "Final theorem: applies iff.2 to the triple of deep inputs."
+   },
+   {
+    "lean": "w189314.iff",
+    "claim": "Statement ↔ (w662277 ∧ w674139 ∧ w551207), via and_congr of the three transfers.",
+    "role": "Reduces the public conjunction to the internal one."
+   },
+   {
+    "lean": "w189314.w091736",
+    "claim": "LangSilverman ↔ w249175.Poly.w662277.",
+    "role": "First conjunct transfer; uses w710103 and the bridges."
+   },
+   {
+    "lean": "w189314.w968367",
+    "claim": "OverGround ↔ w249175.Poly.w674139.",
+    "role": "Second conjunct transfer; uses w569360."
+   },
+   {
+    "lean": "w189314.w051418",
+    "claim": "HeightGap ↔ w249175.Poly.w551207.",
+    "role": "Third conjunct transfer; direct field-wise translation."
+   },
+   {
+    "lean": "w189314.w710103",
+    "claim": "Below A H ↔ w249175.w098372 (toA A) H.",
+    "role": "Predicate-level transfer of the height-bound condition."
+   },
+   {
+    "lean": "w189314.w569360",
+    "claim": "Over A H ↔ w249175.Poly.Over (toA A) H.",
+    "role": "Predicate-level transfer of the stronger Over condition."
+   },
+   {
+    "lean": "w189314.w685450",
+    "claim": "All 13 public AbelianHeights definitions are rfl-equal to their canonical counterparts.",
+    "role": "Documentation that the bridges are definitional; unused in the final term."
+   },
+   {
+    "lean": "w189314.inverse",
+    "claim": "toA and w095575 are mutually inverse (rfl).",
+    "role": "Sanity check that the abelian-variety bridge is an equivalence; unused downstream."
+   },
+   {
+    "lean": "w249175.Poly.w794066",
+    "claim": "w662277 holds, via w310231 applied to the bundle w926195 w413949 w872523.w196243.",
+    "role": "Deep input: LangSilverman bound."
+   },
+   {
+    "lean": "w249175.Poly.w310231",
+    "claim": "Derives w662277 from the threshold theorem w835481 using the finiteness-transfer component o.w822188 at t = 1, reducing generation to a singleton.",
+    "role": "Main theorem of M31624(b)."
+   },
+   {
+    "lean": "w249175.Poly.w938749",
+    "claim": "w551207 holds, via w514071 applied to the same bundle.",
+    "role": "Deep input: HeightGap bound."
+   },
+   {
+    "lean": "w249175.Poly.w514071",
+    "claim": "Derives w551207 by extracting bounds u, v from w270791 (via o.w361913) and weakening them arithmetically (omega, sqrt/pow monotonicity).",
+    "role": "Genuine derivation; contradicts the 'trivial proposition' glossary entry."
+   },
+   {
+    "lean": "w249175.Poly.w013952",
+    "claim": "w674139 holds, via w900509 w413949 (fun … => c.w200652 w519636 g r s) Poly.w938749.",
+    "role": "Deep input: OverGround bound; depends on HeightGap."
+   },
+   {
+    "lean": "w249175.w265480.w900509",
+    "claim": "From i : w328335 derives the main relation property w243048 by applying w249175.P.rel to ~18 bundle components plus global theorems.",
+    "role": "Central relation theorem feeding the OverGround pipeline."
+   },
+   {
+    "lean": "w249175.Poly.w926195",
+    "claim": "From i : w328335 and a : v227629 assembles the 12-component bundle w772755.",
+    "role": "Common engine feeding all three deep inputs."
+   },
+   {
+    "lean": "w249175.Poly.w413949",
+    "claim": "Constructs the 24-condition bundle w328335 from ~24 named theorems.",
+    "role": "Supplies the bulk of the mathematical data."
+   },
+   {
+    "lean": "w872523.w196243",
+    "claim": "v227629 holds, via w484720 w433116.",
+    "role": "Second input to the master bundle."
+   },
+   {
+    "lean": "w439130.w276051.w031391.w519636",
+    "claim": "combined_properties_conjunction (w997902) holds, supplying w200652 used in the OverGround proof.",
+    "role": "Feeds the enriched data used by OverGround."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional identification: 13 rfl-equalities (w685450) certify that public and canonical definitions coincide.",
+   "Structure transport: field-wise record copies (toA/w095575, toM/ofM, toN/w127709, toE/w220504) with rfl round-trips.",
+   "Predicate transfer via anonymous-constructor term-mode proofs (w710103, w569360), then and_congr (iff).",
+   "Threshold instantiation: the master threshold theorem w835481 is applied at t = 1, with the generation hypothesis reduced to a singleton by one_smul/Set.mem_singleton_iff rewriting.",
+   "Arithmetic weakening: Nat.le_self_pow, omega, Nat.sqrt monotonicity, Nat.pow_le_pow_left to pass from coefficient-property bounds to the explicit (2d)^32 constant.",
+   "Bundle assembly: a 24-field Prop structure (w328335) and a 12-field structure (w772755) package the hypotheses consumed by the deep theorems.",
+   "Dependency chaining: OverGround is derived from the lattice relation theorem plus the HeightGap result."
+  ],
+  "verbosity_notes": [
+   "The bridges toA, w095575, toM, ofM, toN, w127709, toE, w220504 are pure field-wise copies; they exist only because public and canonical structures are separate declarations.",
+   "w710103 and w569360 are long term-mode anonymous-constructor proofs that merely re-pair identical components — mechanical padding.",
+   "w310353.w794066 / w013952 / w938749 are one-line aliases of w249175.Poly.* theorems.",
+   "The `type_of% @…` wrappers in w189314.iff are term wrappers around the three deep theorems.",
+   "w514071's proof uses generalize + omega for arithmetic weakening — boilerplate on top of a real derivation.",
+   "w685450 and w189314.inverse are documentation; neither appears in the final proof term of w765667.",
+   "The 24-field w413949 and 12-field w926195 bundles are large but each field is a single named-theorem application; the depth lies in the opaque named theorems, not the assembly."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w189314.inverse",
+    "why": "Not used by any transfer or by the final theorem; it is a round-trip sanity check and can be dropped or marked as a remark."
+   },
+   {
+    "lean": "w189314.w685450",
+    "why": "Documentation only; the final proof term never references it. Could be removed or replaced by a comment."
+   },
+   {
+    "lean": "w310353.w794066",
+    "why": "Pure alias of w249175.Poly.w794066; inline it."
+   },
+   {
+    "lean": "w310353.w013952",
+    "why": "Pure alias of w249175.Poly.w013952; inline it."
+   },
+   {
+    "lean": "w310353.w938749",
+    "why": "Pure alias of w249175.Poly.w938749; inline it."
+   },
+   {
+    "lean": "w189314.toM",
+    "why": "Could be made reducible or replaced by a structure-map instance, since the underlying definitions are rfl-equal (w685450)."
+   }
+  ],
+  "remaining_gaps": [
+   "Application mismatch: w013952 applies w900509 to three arguments, but the displayed signature of w249175.w265480.w900509 takes one explicit argument (i : w328335) and returns w243048; presumably w243048 unfolds to a Pi-type or there are implicit arguments. The exact typing is not visible.",
+   "The anonymous `o` in w310231 and w514071 (with fields o.w822188, o.w361913, o.w312980, o.w670872, o.num) is presumably the w772755 bundle passed implicitly, but its binding is not visible in the provided source.",
+   "The master theorems w835481 (threshold), w270791 (coefficient property), w249175.P.rel (main relation), and the structures w328335, w772755, v227629, w997902, w243048 are opaque; the actual height/point-counting mathematics lies deeper in the library.",
+   "Whether w243048 is definitionally equal to w674139 (needed for w013952's typecheck) is not confirmed by the provided material.",
+   "The glossary describes w514071 as a trivial unconditional proposition, but its source shows a genuine derivation from w270791; we follow the source, yet the role of the anonymous `o` in that derivation remains untraced."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 38276,
+  "total_tokens": 50044,
+  "completion_tokens": 11768,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6562
+  }
+ },
+ "finish_reason": "stop"
+}

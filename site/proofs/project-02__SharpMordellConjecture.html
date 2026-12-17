@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-02__SharpMordellConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-02__SharpMordellConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-02__SharpMordellConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-02.html">project-02</a> ·
+<strong>Statement:</strong> <a href="../cards/SharpMordellConjecture.html">SharpMordellConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-02__SharpMordellConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-02__SharpMordellConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-02__SharpMordellConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-02__SharpMordellConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>The public goal is <code>SharpMordellConjecture.Statement</code>, defined as the conjunction of eight packages: (1) ExplicitInequalities — the explicit sharp inequality <code>discHeight F P ≤ (1+ε)·P.conductor + ack 19 (s+5)</code> together with the explicit psi-height bound at the same Ackermann constant; (2) SharpInequality — existence and uniqueness-up-to-bounded-error of the canonical psi-height, the asymptotic <code>(1+ε)·conductor + C</code> bound for every psi-height, and finiteness of the bad-prime locus; (3) Comparisons — completeness of Weil families, comparability of any two Weil heights, transfer of the uniform-approximation predicate to the bounded-height-by-presentation predicate, and the explicit bound at the 24-fold iterated Ackermann composite; (4) ExplicitConstantsForm — the canonical disc height <code>sInf {h | P.DiscLe h}</code> is a psi-height, obeys the explicit bound at <code>nestedBound 24</code>, satisfies the exact height shift, and is the GLB of the disc-height bounds; (5) AckermannBounds — the full bundle of Ackermann-bounded height inequalities (line, point, pair, pole, canonical, divisor forms); (6) AuxiliaryInequalities — the additive error bound, the base-case (γ=0, n=4) approximation, and the bounded approximation conjecture; (7) Families — the pointed-height bound conjecture for all <code>2 &lt; 2g+n</code>, the divisor-forms property, and pair splitting/uniqueness; (8) Rings — computability of <code>nestedBound 22</code>/<code>nestedBound 23</code> together with the two diagonal ring-theoretic height bounds. In ordinary mathematics this is a sharp Mordell/Lang-type height inequality for pairs (smooth curve, point, divisor) over number fields, with explicit Ackermann-function constants, a canonical height unique up to bounded error, and finiteness/computability side conditions.</p>
+<h2>Proof sketch</h2>
+<p><strong>Step 0 — glue layer (boilerplate).</strong> The final theorem <code>w256726.w765667</code> is <code>w118672.mpr ⟨22-tuple⟩</code>. <code>w256726.w118672</code> (<code>statement_iff_conjunction_of_all_components</code>) rewrites <code>Statement</code> into a flat conjunction of 22 internal propositions by a nested <code>and_congr</code> chain built from the eight translation lemmas <code>w888971.w297038</code> (ExplicitInequalities), <code>w919388</code> (SharpInequality), <code>w047254</code> (Comparisons), <code>w462809</code> (ExplicitConstantsForm), <code>w357693</code> (AckermannBounds), <code>w724987</code> (AuxiliaryInequalities), <code>w258880</code> (Families), <code>w088338</code> (Rings). These translations use <code>w888971.w937818 : nestedBound = w705092.w906611</code> (iterated Ackermann composite) and the definitional unfoldings of the public predicates. No mathematics happens here; it is pure <code>and_congr</code>/<code>Iff.of_eq</code> plumbing.</p>
+<p><strong>Step 1 — the master hypothesis.</strong> <code>w439130.v240138.w803362 : condition_level_9_with_descend</code> is built as <code>⟨w553554, w355717 w553554⟩</code>. <code>w553554 : condition_level_8</code> is <code>⟨w383839, w711634 w383839⟩</code> (base geometry data plus a transcendental-image property). The <code>descend</code> field <code>w355717 : condition_level_8 → subgroup_polynomial_coefficient_avoidance</code> is proved using <code>w578598</code> (pair extension existence) and a base-change compatibility result. Everything downstream is driven by this single inhabitant.</p>
+<p><strong>Step 2 — three geometric pillars from the master hypothesis.</strong> (a) <code>w439130.v240138.w163696</code> turns the master hypothesis into <code>uniform_bounded_presentation_exists</code> (<code>v875870</code>, i.e. <code>Complete</code>): for each <code>2 &lt; 2g+m</code> it extracts a finite family <code>Φ : Fin N → WeilFamily</code> from <code>h.w630204</code> and the <code>descend</code> field; packaged as <code>w439130.w285463.v452909</code>. (b) <code>w439130.v240138.w307320</code> gives <code>height_comparison_between_forms</code> (<code>v497744</code>, i.e. <code>Comparable</code>) via a ~25-step structure ladder <code>w674407 → w440375 → … → w424773</code> through the <code>w478512</code>/<code>w692647</code> condition levels; packaged as <code>w932023</code>. (c) <code>w439130.v240138.w031855</code> gives <code>exact_height_shift_w376205</code> (<code>DiscsOfWeil</code>) via a similar ~30-step ladder; packaged as <code>w397653</code>.</p>
+<p><strong>Step 3 — the analytic pillar.</strong> <code>w439130.w285463.w438591 : additive_error_bound</code> (<code>w871506</code>) is a single large term: it builds the cell/slope data <code>b := v296206.w519636 v861911.w652370 w049560</code> (a 78-field structure assembled in <code>w519636</code>), then feeds <code>w901442</code>, <code>w437801</code>, <code>w836470</code>, <code>w517061</code>, <code>w446248 (w779122 w459908)</code>, <code>w234255</code>, <code>w915202</code>, <code>w188880</code> into the master analytic theorem. Mathematically: cells, slopes, convergence and mass estimates yield a constant <code>c</code> with <code>w ≤ h + c</code> whenever the pair satisfies the height predicate at <code>h</code>.</p>
+<p><strong>Step 4 — splitting/uniqueness.</strong> <code>w439130.w285463.w578598 : pair_extension_existence</code> (<code>w665982</code>) is <code>v296206.w261441 w049560 (w563771 v480369 (w025514 v480369))</code>: every pair has a unique maximal <code>n</code> for which it extends, and the extension exists over a tower of number fields. This also feeds the <code>descend</code> field of Step 1.</p>
+<p><strong>Step 5 — Ackermann-bounded inductive hypotheses.</strong> <code>w670620 : inductive_hypothesis_bundle_w680429</code> is <code>w721169 w705092.v178587 w526077 w216525</code>, assembling line/point/pair/pole bounds with constants <code>ack 16 (s+5)</code>, <code>ack 19 (s+5)</code>, <code>ack 19 (s+5) + 4s</code>. Its projections give <code>w285260 : CanonicalAckermannBounds</code> (<code>w128231</code>) and <code>w211664 : DivisorAckermannBounds</code> (<code>w456057</code>).</p>
+<p><strong>Step 6 — finite bad locus.</strong> <code>w318829 : finite_bad_locus_property_w679749</code> is <code>w604772 w647942.2 w510766.w430693 w510766.w052117 w067306.w109672</code>: for genus 0 it uses line/polynomial data and reduction statements; for <code>g &gt; 0</code> it uses the finite bad set from <code>w647942</code>.</p>
+<p><strong>Step 7 — the Ackermann-constant disc bounds.</strong> <code>w267157 : height_upper_bound_with_growth (ack 19 ∘ +5)</code> and <code>w878990 : height_upper_bound_with_growth (nestedBound 24)</code> are both instances of <code>w693962</code>, which converts the finite-bad-locus property, line bounds and pair bounds into <code>P.DiscLe ((1+1/(s+1))·conductor + G s)</code>; the constant comparison uses <code>w014367</code> (monotonicity of <code>bound</code>) and <code>ack_mono_left</code>. <code>w580392 : w075803</code> (the nestedBound-constant version of the inductive bundle) is <code>w963095 w067306 w510766</code>, built from the Rings theorems <code>w097608</code>/<code>w754460</code>.</p>
+<p><strong>Step 8 — Rings.</strong> <code>w705092.w097608 : computability_and_bound_for_iter22</code> rewrites <code>nestedBound 22 = jump^[22] …</code> via <code>w595772</code> and proves computability by iterating <code>Cone.w101212</code> (computability of <code>jump^[20]</code>) plus the diagonal height bound from <code>w541206.w006659</code>. <code>w705092.w754460 : bounded_growth_computable</code> does the same at iterate 23 using <code>Cone.w289661.w126701.w126701</code> and <code>w867106</code>.</p>
+<p><strong>Step 9 — assembling the eight packages.</strong> <em>ExplicitInequalities</em>: <code>w215705 = w248856 w267157</code> (upgrade disc bound to the explicit sharp inequality) and <code>w188566 = w860556 v452909 w438591 w267157</code> (explicit psi bound). <em>SharpInequality</em>: <code>w074223 = w984395 v452909 w932023 w578598</code> (psi-height existence/uniqueness), <code>w328907 = w775429 w137915</code> (drop explicit constant to arbitrary C), <code>w318829</code>. <em>Comparisons</em>: <code>v452909</code>, <code>w932023</code>, <code>w039976 = w818305 w932023 w578598</code>, <code>w137915 = w860556 v452909 w438591 w878990</code>. <em>ExplicitConstantsForm</em>: <code>w098485 = w619867 w438591 w397653</code> (canonical height is a psi-height), <code>w755491 = w484908 v452909 w438591 w878990</code> (explicit bound via <code>csInf_le</code>), <code>w397653</code>, and <code>w871127 : Least</code> proved directly by <code>isGLB_csInf</code> from <code>v452909</code>, <code>w438591</code>, <code>w397653</code>. <em>AckermannBounds</em>: <code>w639321 = w961551 w438591 w267157</code>, <code>w267157</code>, <code>w670620</code>, <code>w285260</code>, <code>w211664</code>. <em>AuxiliaryInequalities</em>: <code>w438591</code>, <code>w227862 = w527658 w049560 v861911.w652370 w578598</code> (base case γ=0,n=4), <code>w069825 = w628244 w318829 w987453</code> (bounded approximation from finite bad locus + height bound conjecture). <em>Families</em>: <code>w987453 : ∀ g n, height_bound_conjecture_w569122</code> is <code>w394149 w411197 w153940 w884584 w355731 w007694 w580392 w276827 w924706</code> — a case split on <code>g = 0</code>, <code>g = 1</code>, <code>g ≥ 2</code> using the line bounds, the Ackermann bundle, and the genus-specific theorems; <code>w975502 = w673116 w153940 w884584 w580392</code>; <code>w578598</code>. <em>Rings</em>: <code>w097608</code>, <code>w754460</code>.</p>
+<p><strong>Step 10 — conclusion.</strong> <code>w765667</code> applies <code>w118672.mpr</code> to the assembled 22-tuple of the above theorems, yielding <code>Statement</code>.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w256726.w118672</code> — Statement ↔ flat conjunction of 22 internal propositions, via nested and_congr of the eight translation lemmas. <em>(Glue: reduces the public goal to internal components.)</em></li>
+<li><code>w256726.w765667</code> — Statement, by w118672.mpr applied to the assembled tuple. <em>(Final public theorem.)</em></li>
+<li><code>w439130.v240138.w803362</code> — condition_level_9_with_descend := ⟨w553554, w355717 w553554⟩. <em>(Root hypothesis driving the whole proof.)</em></li>
+<li><code>w439130.v240138.w553554</code> — condition_level_8 := ⟨w383839, w711634 w383839⟩. <em>(Base geometry data.)</em></li>
+<li><code>w439130.v240138.w355717</code> — condition_level_8 → subgroup_polynomial_coefficient_avoidance (the descend field), using pair_extension_existence. <em>(Completes the master hypothesis.)</em></li>
+<li><code>w439130.v240138.w163696</code> — master hypothesis → uniform_bounded_presentation_exists. <em>(Pillar 1 (Complete).)</em></li>
+<li><code>w439130.v240138.w307320</code> — master hypothesis → height_comparison_between_forms, via a structure ladder. <em>(Pillar 2 (Comparable).)</em></li>
+<li><code>w439130.v240138.w031855</code> — master hypothesis → exact_height_shift_w376205, via a structure ladder. <em>(Pillar 3 (DiscsOfWeil).)</em></li>
+<li><code>w439130.w285463.v452909</code> — uniform_bounded_presentation_exists = w163696 w803362. <em>(Feeds uniqueness, explicit bounds, GLB.)</em></li>
+<li><code>w439130.w285463.w932023</code> — height_comparison_between_forms = w307320 w803362. <em>(Feeds predicate transfer and uniqueness.)</em></li>
+<li><code>w439130.w285463.w397653</code> — exact_height_shift_w376205 = w031855 w803362. <em>(Feeds psi-height property and GLB.)</em></li>
+<li><code>w439130.w285463.w438591</code> — additive_error_bound (w871506), a large analytic term. <em>(Key analytic input; feeds psi property, explicit bounds, Ackermann bundle.)</em></li>
+<li><code>w439130.w285463.w578598</code> — pair_extension_existence (w665982). <em>(Splitting/uniqueness of degree; feeds descend, uniqueness, transfer.)</em></li>
+<li><code>w439130.w285463.w670620</code> — inductive_hypothesis_bundle_w680429 with Ackermann constants. <em>(All Ackermann-bounded height inequalities at once.)</em></li>
+<li><code>w439130.w285463.w318829</code> — finite_bad_locus_property_w679749. <em>(Finiteness of bad primes; feeds Ackermann disc bounds.)</em></li>
+<li><code>w439130.w285463.w267157</code> — height_upper_bound_with_growth (ack 19 ∘ +5) via w693962. <em>(Disc bound with Ackermann constant.)</em></li>
+<li><code>w439130.w285463.w878990</code> — height_upper_bound_with_growth (nestedBound 24) via w693962 and w580392. <em>(Disc bound with nested-jump constant.)</em></li>
+<li><code>w439130.w285463.w580392</code> — w075803 (nestedBound-constant inductive bundle) = w963095 w067306 w510766. <em>(Bridges Rings theorems into the Families/Ackermann chain.)</em></li>
+<li><code>w439130.w285463.w098485</code> — uniform_bound_property_w328296 = w619867 w438591 w397653. <em>(Canonical disc height is a psi-height.)</em></li>
+<li><code>w439130.w285463.w755491</code> — growth_bound_with_error_function (nestedBound 24) = w484908 v452909 w438591 w878990. <em>(Explicit bound on the canonical height.)</em></li>
+<li><code>w439130.w285463.w871127</code> — Least: canonical height is the GLB of {h | P.DiscLe h}, via isGLB_csInf. <em>(Fourth component of ExplicitConstantsForm.)</em></li>
+<li><code>w439130.w285463.w137915</code> — height_bound_with_error_function (nestedBound 24) = w860556 v452909 w438591 w878990. <em>(Fourth component of Comparisons.)</em></li>
+<li><code>w439130.w285463.w188566</code> — height_bound_with_error_function (ack 19 ∘ +5) = w860556 v452909 w438591 w267157. <em>(Second component of ExplicitInequalities.)</em></li>
+<li><code>w439130.w285463.w215705</code> — bounded_height_approximation_property (ack 19 ∘ +5) = w248856 w267157. <em>(First component of ExplicitInequalities.)</em></li>
+<li><code>w439130.w285463.w328907</code> — height_asymptotic_bound_w083630 = w775429 w137915. <em>(Second component of SharpInequality.)</em></li>
+<li><code>w439130.w285463.w074223</code> — height_function_uniqueness = w984395 v452909 w932023 w578598. <em>(First component of SharpInequality.)</em></li>
+<li><code>w439130.w285463.w039976</code> — height_predicate_implication = w818305 w932023 w578598. <em>(Third component of Comparisons.)</em></li>
+<li><code>w439130.w285463.w639321</code> — height_approximation_with_error (ack) = w961551 w438591 w267157. <em>(First component of AckermannBounds.)</em></li>
+<li><code>w439130.w285463.w227862</code> — base_case_approximation_w106897 = w527658 w049560 v861911.w652370 w578598. <em>(Second component of AuxiliaryInequalities.)</em></li>
+<li><code>w439130.w285463.w069825</code> — bounded_approximation_conjecture = w628244 w318829 w987453. <em>(Third component of AuxiliaryInequalities.)</em></li>
+<li><code>w439130.w285463.w987453</code> — ∀ g n, 2 &lt; 2g+n → height_bound_conjecture_w569122, via w394149 and the genus case split. <em>(First component of Families.)</em></li>
+<li><code>w439130.w285463.w975502</code> — diophantine_approximation_property_w110312 = w673116 w153940 w884584 w580392. <em>(Second component of Families.)</em></li>
+<li><code>w439130.w705092.w097608</code> — computability_and_bound_for_iter22 (Rings 1). <em>(First component of Rings; feeds w580392.)</em></li>
+<li><code>w439130.w705092.w754460</code> — bounded_growth_computable (Rings 2). <em>(Second component of Rings; feeds w580392.)</em></li>
+<li><code>w888971.w937818</code> — nestedBound = w705092.w906611 (iterated Ackermann composite). <em>(Identifies the public constants with the internal ones.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Propositional glue: nested <code>and_congr</code> / <code>Iff.of_eq</code> to reduce a public conjunction to internal twins (w118672, w888971.*).</li>
+<li>Single master hypothesis (condition_level_9_with_descend) from which three geometric pillars are derived by structure-ladder induction.</li>
+<li>Structure-ladder induction: long chains of <code>have</code> steps through the w478512/w692647 condition levels (w307320, w031855).</li>
+<li>Analytic Diophantine approximation: cells, slopes, convergence and mass estimates assembled into additive_error_bound (w438591).</li>
+<li>csInf / isGLB_csInf to identify the canonical height as the greatest lower bound of disc-height bounds (w871127, w484908, w619867).</li>
+<li>Ackermann monotonicity and growth comparisons (w014367, ack_mono_left) to transfer bounds between constants.</li>
+<li>Hyperfilter/ultraproduct arguments in the transcendence and comparison sub-proofs (w356049, w142980).</li>
+<li>Computability of iterated Ackermann functions via Cone.w101212 and iterate_succ rewriting (w097608, w754460).</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w256726.w118672 and w256726.w765667 are pure boilerplate: an <code>and_congr</code> chain and a <code>.mpr</code> application of a 22-tuple; no mathematical content.</li>
+<li>w439130.v240138.w307320 and w031855 are ~25–30-step <code>have</code> ladders through opaque condition levels; each step is a one-line structure wrapper, so the proof is extremely verbose relative to its content.</li>
+<li>w439130.w285463.w438591 is a single huge term with deeply nested applications; the individual sub-theorems (w901442, w234255, w915202, w188880, …) carry the real content but are only partially visible.</li>
+<li>w439130.w285463.v296206.w519636 assembles a 78-field structure by listing every field; this is mechanical padding.</li>
+<li>w267157 and w878990 both instantiate the same converter w693962 with different constants; the constant-comparison arguments (w014367, ack_mono_left) are repeated boilerplate.</li>
+<li>w871127 is a short tactic proof (obtain + isGLB_csInf) and is the least padded of the ExplicitConstantsForm components.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w256726.w118672</code> — The nested and_congr chain could be replaced by a single <code>simp only</code>/<code>constructor</code>-style proof using the eight translation lemmas, or the public Statement could be defined directly as the internal conjunction.</li>
+<li><code>w439130.v240138.w307320</code> — The 25-step structure ladder is a repetitive induction; a single recursive lemma over the condition levels would compress it.</li>
+<li><code>w439130.v240138.w031855</code> — Same ladder pattern as w307320; the two ladders share most steps and could be factored into one common induction.</li>
+<li><code>w439130.w285463.v296206.w519636</code> — The 78-field structure assembly is mechanical; structure instance notation or a tactic would shorten it.</li>
+<li><code>w439130.w285463.w267157</code> — The constant-transfer argument duplicates w878990; a single parametrized lemma with the constant as a variable would remove the repetition.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The bodies of w383839 (condition_level_7_with_reduce) and the extra field of condition_level_8 are not visible; the content of the master hypothesis is known only through its structure signature and field uses.</li>
+<li>Many internal predicates (w341530, w212658, w685212, w199020, w036227, w944474, w261524, w820005, w265161, w075803, etc.) are only partially glossed; their meanings are inferred from the public definitions and translation lemmas.</li>
+<li>The internal proof of w438591 (additive_error_bound) relies on depth-3/4 sub-theorems (w901442, w234255, w915202, w188880, w446248, w779122, …) whose full statements are only partially visible.</li>
+<li>The Ackermann-bound chain w670620 ← w721169/v178587/w526077/w216525 and the Rings theorems rely on depth-3 declarations (Cone.<em>, w494574.v211053.</em>) whose bodies were not requested.</li>
+<li>The exact feeding chain of w580392 (w075803) into w987453 is recorded but the identity of some sieve/filtration parameters remains unresolved.</li>
+<li>The genus case split inside w394149 (g=0, g=1, g≥2) uses several opaque theorems (w153940, w884584, w355731, w007694, w276827, w924706) whose statements are only partially known.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

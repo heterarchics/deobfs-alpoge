@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/content_one_polynomial_lifting_ba7d0e1f.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/content_one_polynomial_lifting_ba7d0e1f.lean (project-05; old path P/M66989.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M66989.lean" data-proposed="Modules/content_one_polynomial_lifting_ba7d0e1f.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/content_one_polynomial_lifting_ba7d0e1f.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/content_one_polynomial_lifting_ba7d0e1f.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M66989.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/content_one_polynomial_lifting_ba7d0e1f.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M66989.lean</code> · old module <code>P.M66989</code> · proposed module <code>Modules.content_one_polynomial_lifting_ba7d0e1f</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">110 lines</span>
+    <span class="pill">5,541 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/content_one_polynomials.html">Modules/content_one_polynomials.lean</a> <span class="small muted">old: P/M61311.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/polynomial_lower_bound_implies_power_divisibility.html">Modules/polynomial_lower_bound_implies_power_divisibility.lean</a> <span class="small muted">old: P/M67425.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u212266"><span class="mini-kind">theorem</span> common_factor_from_non_trivial_ideal</a></li><li><a href="#u212267"><span class="mini-kind">theorem</span> finSuccEquiv_rename_succ_eq_C</a></li><li><a href="#u212268"><span class="mini-kind">theorem</span> content_one_polynomial_lifting</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u212266" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u212266">common_factor_from_non_trivial_ideal</a><span class="pill private">private</span><code class="decl-old">w387988.w445641</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M66989.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem common_factor_from_non_trivial_ideal {A K : Type*} [CommRing A] [IsDomain A]
+    [IsGCDMonoid A] [Field K] [Algebra A K] [IsFractionRing A K] {s : ℕ} (f : Fin s → A[X])
+    (hf : ∃ i, f i ≠ 0)
+    (w477261 : Ideal.span (Set.range fun i =&gt; (f i).map (algebraMap A K)) ≠ ⊤) :
+    ∃ p : A[X], 0 &lt; p.natDegree ∧ ∀ i, p ∣ f i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w445641 {A K : Type*} [CommRing A] [IsDomain A]
+    [IsGCDMonoid A] [Field K] [Algebra A K] [IsFractionRing A K] {s : ℕ} (f : Fin s → A[X])
+    (hf : ∃ i, f i ≠ 0)
+    (w477261 : Ideal.span (Set.range fun i =&gt; (f i).map (algebraMap A K)) ≠ ⊤) :
+    ∃ p : A[X], 0 &lt; p.natDegree ∧ ∀ i, p ∣ f i</pre></details><div class="docstring"><p class="stmt">Given polynomials over a GCD domain A, if their images in K[X] span a proper ideal, then there exists a common polynomial factor of positive degree.</p><p class="mean">Derives a common factor from the ideal spanned by mapped polynomials being proper.</p></div><div class="decl-meta small muted">lines 14–48 · proof 1674 B · sig 328 B · tags: GCD-domain, polynomial, common-factor, ideal</div></section><section class="decl" id="u212267" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u212267">finSuccEquiv_rename_succ_eq_C</a><span class="pill private">private</span><code class="decl-old">w387988.w840867</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M66989.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem finSuccEquiv_rename_succ_eq_C {n : ℕ} (r : MvPolynomial (Fin n) ℤ) :
+    MvPolynomial.finSuccEquiv ℤ n (MvPolynomial.rename Fin.succ r) = Polynomial.C r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w840867 {n : ℕ} (r : MvPolynomial (Fin n) ℤ) :
+    MvPolynomial.finSuccEquiv ℤ n (MvPolynomial.rename Fin.succ r) = Polynomial.C r</pre></details><div class="docstring"><p class="stmt">The finSuccEquiv applied to the renaming of a multivariate polynomial r by Fin.succ equals the constant_polynomial_degree_bound_instances polynomial C_construction_and_lipschitz_estimates r.</p><p class="mean">Identifies finSuccEquiv with constant_polynomial_degree_bound_instances embedding_canonical_heights after renaming variables.</p></div><div class="decl-meta small muted">lines 50–56 · proof 173 B · sig 153 B · tags: multivariate-polynomial, finSuccEquiv, renaming</div></section><section class="decl" id="u212268" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u212268">content_one_polynomial_lifting</a><code class="decl-old">w387988.w796143</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M66989.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem content_one_polynomial_lifting : lifting_to_renamed_polynomial</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w796143 : w102348</pre></details><div class="docstring"><p class="stmt">Content-one polynomials in n+1 variables can be expressed via a nonzero polynomial in n variables after renaming.</p><p class="mean">Lifting result for content-one polynomials across variable counts.</p></div><div class="decl-meta small muted">lines 58–112 · proof 3068 B · sig 26 B · tags: polynomial, lifting, algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u212266" data-anchor="u212266">common_factor_from_non_trivial_ideal</a><a href="#u212267" data-anchor="u212267">finSuccEquiv_rename_succ_eq_C</a><a href="#u212268" data-anchor="u212268">content_one_polynomial_lifting</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

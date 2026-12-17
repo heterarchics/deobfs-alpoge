@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-zeros__DedekindConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-zeros__DedekindConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-zeros__DedekindConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-zeros.html">project-zeros</a> ·
+<strong>Statement:</strong> <a href="../cards/DedekindConjecture.html">DedekindConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-zeros__DedekindConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-zeros__DedekindConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-zeros__DedekindConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-zeros__DedekindConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>Dedekind&#39;s conjecture as formalized here is the conjunction <code>DedekindConjecture.Statement := Quotient ∧ Compositum</code> of two assertions about the Dedekind zeta function <code>dedekindZeta</code>. (Quotient) For every extension k ⊆ K of number fields, there exists a differentiable function g : ℂ → ℂ such that for every s with 1 &lt; s.re, g s * dedekindZeta k s = dedekindZeta K s. (Compositum) For number fields K, M inside AlgebraicClosure ℚ (with K ⊔ M and K ⊓ M also number fields), there exists a differentiable g : ℂ → ℂ such that for every s with 1 &lt; s.re, g s * (dedekindZeta K s * dedekindZeta M s) = dedekindZeta ↥(K ⊔ M) s * dedekindZeta ↥(K ⊓ M) s. The spine proves the two conjuncts as independent theorems w257247.w765667 (Quotient) and w638770.w765667 (Compositum); the final <code>And.intro</code> glue is not among the shown declarations.</p>
+<h2>Proof sketch</h2>
+<h2>Statement in ordinary mathematics</h2>
+<p><code>DedekindConjecture.Statement</code> is by definition <code>Quotient ∧ Compositum</code>. Quotient says that for any number-field extension k ⊆ K, the ratio ζ_K(s)/ζ_k(s) is given by a differentiable function g on the half-plane Re(s) &gt; 1. Compositum says that for number fields K, M in a fixed algebraic closure, the product ζ_{K⊔M}(s)·ζ_{K⊓M}(s) differs from ζ_K(s)·ζ_M(s) by a differentiable factor on Re(s) &gt; 1.</p>
+<h2>Quotient half: <code>w257247.w765667 : DedekindConjecture.Quotient</code></h2>
+<p>The proof is a <code>first</code> block with three branches; the first branch does the following (the other branches only permute arguments or fall back to <code>exact w920300.w696083.w715011</code>):</p>
+<ol>
+<li><code>obtain ⟨g, hg, h⟩ := w920300.w696083.w715011 k K</code>. The external input <code>w715011 : w552363</code> is the same quotient property with the equality oriented as <code>dedekindZeta K s = f s * dedekindZeta k s</code> (definition <code>w920300.w552363</code>).</li>
+<li><code>refine ⟨g, hg, fun s hs =&gt; ?_⟩</code>; from <code>h s hs</code> the goal <code>g s * dedekindZeta k s = dedekindZeta K s</code> is closed by one of <code>exact e</code>, <code>exact e.symm</code>, <code>linear_combination ±e</code>, or <code>simpa [mul_comm, mul_left_comm, mul_assoc] using e(±symm)</code>. This is pure orientation juggling — the only real content is step 1.</li>
+<li><code>w715011</code> is the one-line wrapper <code>w620515.w778041 v556251.w750324</code>, so the real work is in <code>w920300.w620515.w778041 (h : w165825) : w552363</code>:<ul>
+<li>Given number fields K ⊆ L, <code>w134787.w070653 K L</code> (exists_galois_compositum) produces a field M that is Galois over both K and L (and over ℚ); <code>IsGalois.tower_top_of_isGalois</code> gives <code>IsGalois L M</code>.</li>
+<li><code>w404332</code> (discriminant_tower_inequality) gives the subgroup inclusion <code>w229611 L M ≤ w229611 K M</code> (decomposition subgroups fixing L pointwise inside Gal(M/ℚ) is contained in those fixing K).</li>
+<li><code>w224306</code> (induced_char_difference_has_no_invariants) applied to that inclusion yields a finite-dimensional ℂ-representation ρ of Gal(M/ℚ) whose character <code>w682963 ρ</code> equals <code>w376962 (w229611 L M) (fun _ =&gt; 1) − w376962 (w229611 K M) (fun _ =&gt; 1)</code> (difference of induced trivial characters) and whose invariant space has <code>Module.finrank ℂ ρ.invariants = 0</code>.</li>
+<li><code>w621281</code> (artin_l_series_exponent_is_differentiable) applied to the core hypothesis <code>h : w165825</code> and ρ yields a differentiable f : ℂ → ℂ with <code>Complex.exp (w258296 (w682963 ρ) s) = f s</code> for Re(s) &gt; 1.</li>
+<li>The goal <code>dedekindZeta L s = f s * dedekindZeta K s</code> is then proved by: rewriting both zeta values via <code>w579001</code> (dedekind_zeta_as_artin_l_series: ζ_K = exp(L_function_series of the induced trivial character from <code>w229611 K M</code>)); rewriting <code>← hfe s hs</code> to replace <code>f s</code> by <code>exp (L (char ρ) s)</code>; merging the right-hand side with <code>← Complex.exp_add</code>; <code>congr 1</code> reduces to an identity of L-series arguments; the character identity <code>hc</code> (from <code>hχ</code>) rewrites <code>w682963 ρ</code> as the difference of induced characters; <code>w091917</code> (artin_l_series_subtraction) splits the L-series of the difference; <code>ring</code> finishes.</li>
+</ul>
+</li>
+</ol>
+<h2>Compositum half: <code>w638770.w765667 : DedekindConjecture.Compositum</code></h2>
+<p>This is a <code>first</code> block with eight branches. Every branch feeds the external input <code>w920300.w696083.w353361 : w158968</code> (= <code>w620515.w233032 v556251.w750324</code>), which is the compositum identity oriented as <code>ζ_{K₁⊔K₂}·ζ_{K₁⊓K₂} = f s * (ζ_{K₁}·ζ_{K₂})</code> (definition <code>w920300.w158968</code>), and then reconciles orientation with the same <code>exact/symm/linear_combination/simpa [mul_comm]</code> toolkit. The branches differ only in the reduction ladder used:</p>
+<ol>
+<li><strong>First branch (the essential one): <code>w638770.w600904</code> (compositum_from_galois_intermediate_fields).</strong> Given arbitrary K, M, pass to the normal closure <code>N = normalClosure ℚ ↥(K ⊔ M)</code> inside <code>AlgebraicClosure ℚ</code>, which is Galois over ℚ (<code>Normal</code>, <code>IsGalois</code> instances from <code>normalClosure.normal</code>). Apply the Galois-case hypothesis <code>H N (restrict hK) (restrict hM)</code> to get g and the identity for the lifted fields. Then transport all four zeta values back to K, M, K ⊔ M, K ⊓ M using <code>w638770.w145054</code> (dedekind_zeta_ring_equiv_invariant) together with the lifting identities <code>lift_sup</code>, <code>lift_inf</code>, <code>lift_restrict</code> (<code>hs1 : lift (restrict hK ⊔ restrict hM) = K ⊔ M</code>, etc.).</li>
+<li><strong>Alternative branches:</strong> <code>w638770.w893639</code> (compositum_from_galois_subfields) reduces IntermediateField hypotheses to <code>Subfield</code> hypotheses via <code>RingEquiv.subfieldCongr (sup_toSubfield K M)</code> / <code>(inf_toSubfield K M)</code> and <code>w145054</code>; <code>w638770.w692599</code> (compositum_from_complex_intermediate_fields) reduces to <code>IntermediateField ℚ ℂ</code> using <code>IsAlgClosed.lift</code> and <code>NumberField.of_ringEquiv</code>, again transporting all four zeta values with <code>w145054</code>. These are only used in the fallback branches.</li>
+<li><strong>The engine <code>w920300.w620515.w233032 (h : w165825) : w158968</code>:</strong><ul>
+<li>Given M₀ and intermediate fields K₁, K₂, <code>w134787.w070653 ℚ M₀</code> gives a Galois closure M.</li>
+<li><code>w237447</code> (mollifier_lattice_identity_no_invariants) applied to the subgroups <code>w898837 K₁ M</code>, <code>w898837 K₂ M</code> of Gal(M/ℚ) yields a representation ρ whose character is the inclusion–exclusion combination <code>(χ_{H₁∩H₂} + χ_{H₁∪H₂}) − (χ_{H₁} + χ_{H₂})</code> of induced trivial characters, with <code>finrank ℂ ρ.invariants = 0</code>. (Its body builds the representation from the regular representation on <code>G → ℂ</code> via <code>w807072</code>, using the trace identity <code>w863648 : trace_{U⊔V} + trace_{U⊓V} = trace_U + trace_V</code>, the identification <code>w279930 : trace of w001676 g on w905217 H = w376962 H 1 g</code>, and the lattice identity <code>w578551 : w905217 H₁ ⊓ w905217 H₂ = w905217 (H₁ ⊔ H₂)</code>.)</li>
+<li><code>w621281 h ρ h0</code> gives the differentiable f with <code>exp (L (char ρ) s) = f s</code>.</li>
+<li>The four zeta values are rewritten via <code>w903744</code> (dedekind_zeta_intermediate_field_artin: ζ_K = exp(L of the induced trivial character from <code>w898837 K M</code>)); the Galois-correspondence identities <code>w568400</code> (galois_group_sup_is_inf: <code>w898837 (K₁ ⊔ K₂) M = w898837 K₁ M ⊓ w898837 K₂ M</code>) and <code>w373810</code> (galois_group_inf_is_sup: <code>w898837 (K₁ ⊓ K₂) M = w898837 K₁ M ⊔ w898837 K₂ M</code>) align the subgroup arguments; <code>← hfe</code> and three <code>← Complex.exp_add</code> merge the exponentials; <code>congr 1</code> plus the character identity <code>hc</code>, the linearity lemmas <code>w091917</code> (subtraction) and <code>w539098</code> (addition), and <code>ring</code> close the computation.</li>
+</ul>
+</li>
+</ol>
+<h2>The common analytic engine</h2>
+<p>Both <code>w778041</code> and <code>w233032</code> consume the same hypothesis <code>w165825</code> (automorphic L-function existence for every Galois representation), supplied by <code>w920300.v556251.w750324 : w165825 := w920300.v527048.w750324 w883580.Field.v690086.w257672 w314569</code>. Unfolding: <code>w750324 (h : w568843) (hq : w850815) : w165825 := w920300.Classical.w068442 (w883580.Field.v690086.w442776 h) (w741371 h hq)</code>. That is, <code>w068442</code> (galois_L_function_property_from_generalized_rh) combines generalized RH at 1/2 (<code>w697485</code>, obtained from the field-arithmetic-degree condition <code>w568843</code> via <code>w442776</code>) with a Galois-case property (<code>w741371</code>, obtained from <code>w568843</code> and the main sieve bound <code>w850815</code>) to produce <code>w165825</code>. The two opaque inputs are <code>w257672 : w568843</code> (field_arithmetic_degree_condition holds, assembled from <code>w579531</code> and degree/base-change data) and <code>w314569 : w850815</code> (main sieve bound holds, assembled from <code>w953440</code> and its dependencies).</p>
+<p>Inside <code>w621281</code> the hypothesis is used as follows: <code>h ℚ M W ρ</code> produces <code>⟨hex, hP⟩</code> where <code>hex</code> asserts existence of local factors <code>P : HeightOneSpectrum (𝓞 ℚ) → ℂ → ℂ</code> satisfying <code>w969198 ρ v (P v)</code> (local Frobenius data); <code>choose P w403388</code> extracts them; <code>hP P w403388</code> yields a differentiable f and an Euler-product identity; rewriting <code>h0 : finrank ℂ ρ.invariants = 0</code> (so <code>pow_zero</code>, <code>div_one</code>) turns that identity into <code>HasProd ... (f s)</code>, and uniqueness of the limit against <code>w434123</code> (artin_l_function_euler_product_convergence: the Euler product has limit <code>exp (L (char ρ) s)</code>) gives <code>exp (L (char ρ) s) = f s</code>.</p>
+<h2>Assembly</h2>
+<p><code>DedekindConjecture.Statement = Quotient ∧ Compositum</code> follows by <code>And.intro w257247.w765667 w638770.w765667</code>; the glue theorem itself is not in the shown material. The anchor <code>dedekind_zeta_rh</code> (RH for Dedekind zeta functions) does not appear in the spine and is used by neither conjunct.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w257247.w765667</code> — DedekindConjecture.Quotient holds. <em>(Depth-0 proof of the Quotient conjunct; a <code>first</code> block that obtains ⟨g, hg, h⟩ from w920300.w696083.w715011 and reconciles the orientation of the equality.)</em></li>
+<li><code>w638770.w765667</code> — DedekindConjecture.Compositum holds. <em>(Depth-0 proof of the Compositum conjunct; a <code>first</code> block reducing through w600904/w893639/w692599 and feeding w920300.w696083.w353361.)</em></li>
+<li><code>w638770.w145054</code> — If A ≃+* B are number fields then dedekindZeta A s = dedekindZeta B s. <em>(Ring-equivalence invariance of ζ (bijection on ideals preserving absNorm via Nat.card_congr); used by all Compositum reductions to transport zeta values.)</em></li>
+<li><code>w638770.w600904</code> — A Galois-case compositum statement for IntermediateFields implies DedekindConjecture.Compositum. <em>(Main reduction: passes to the normal closure N = normalClosure ℚ (K ⊔ M), uses lift_sup/lift_inf/lift_restrict and w145054.)</em></li>
+<li><code>w638770.w893639</code> — A Subfield-version Galois statement implies DedekindConjecture.Compositum. <em>(Fallback reduction via RingEquiv.subfieldCongr and w145054.)</em></li>
+<li><code>w638770.w692599</code> — A compositum statement for IntermediateField ℚ ℂ implies DedekindConjecture.Compositum. <em>(Fallback reduction to the algebraically-closed setting via IsAlgClosed.lift and NumberField.of_ringEquiv.)</em></li>
+<li><code>w920300.w696083.w715011</code> — w552363 (quotient identity, oriented ζ_L = f s * ζ_K). <em>(External input for Quotient; wrapper <code>w620515.w778041 v556251.w750324</code>.)</em></li>
+<li><code>w920300.w696083.w353361</code> — w158968 (compositum identity, oriented ζ_{⊔}ζ_{⊓} = f s * (ζ₁ζ₂)). <em>(External input for Compositum; wrapper <code>w620515.w233032 v556251.w750324</code>.)</em></li>
+<li><code>w920300.w620515.w778041</code> — w165825 → w552363. <em>(Quotient engine: Galois closure M (w070653), representation ρ with character = difference of induced trivial characters and zero invariants (w224306 + w404332), differentiable f (w621281), zeta rewriting (w579001), subtraction linearity (w091917), ring.)</em></li>
+<li><code>w920300.w620515.w233032</code> — w165825 → w158968. <em>(Compositum engine: Galois closure M, mollifier representation ρ with inclusion–exclusion character and zero invariants (w237447), differentiable f (w621281), four zeta rewrites (w903744), subgroup identities (w568400, w373810), add/sub linearity (w539098, w091917), ring.)</em></li>
+<li><code>w920300.v556251.w750324</code> — w165825 (automorphic L-function existence for all Galois representations). <em>(The common analytic engine; wrapper <code>w920300.v527048.w750324 w883580.Field.v690086.w257672 w314569</code>.)</em></li>
+<li><code>w920300.v527048.w750324</code> — w568843 → w850815 → w165825. <em>(Combines generalized RH (via w442776) and the Galois-case property (via w741371) inside w920300.Classical.w068442 to produce w165825.)</em></li>
+<li><code>w920300.w620515.w621281</code> — From ρ with finrank of invariants = 0, produce differentiable f with exp(L_function_series (rep_character_value ρ) s) = f s for Re(s) &gt; 1. <em>(Bridge from the core hypothesis to the analytic function g: extracts local factors, applies the Euler-product identity, simplifies (s-1)^0 = 1, and uses uniqueness of limits (w434123).)</em></li>
+<li><code>w920300.w620515.w224306</code> — For H ≤ H&#39; in a finite group G, a ℂ-representation ρ with character χ_H − χ_{H&#39;} and zero invariants exists. <em>(Produces the representation for the Quotient case.)</em></li>
+<li><code>w920300.w620515.w237447</code> — For H₁, H₂ in a finite group G, a ℂ-representation ρ with character (χ_{H₁∩H₂} + χ_{H₁∪H₂}) − (χ_{H₁} + χ_{H₂}) and zero invariants exists. <em>(Produces the mollifier representation for the Compositum case.)</em></li>
+<li><code>w920300.w134787.w070653</code> — For number fields K ⊆ L there is M Galois over K, L and ℚ. <em>(Provides the common Galois closure used by both engines.)</em></li>
+<li><code>w920300.w620515.w579001</code> — For K ⊆ M Galois over ℚ, dedekindZeta K s = exp(L_function_series (induced trivial character from w229611 K M) s) for Re(s) &gt; 1. <em>(Expresses ζ_K as an Artin L-series exponential in the Quotient case (via w298242 and w677200).)</em></li>
+<li><code>w920300.w620515.w903744</code> — For K an IntermediateField of M₀ with M Galois over ℚ, dedekindZeta K s = exp(L_function_series (induced trivial character from w898837 K M) s). <em>(Expresses ζ_K in the Compositum case (via w579001 and w044374).)</em></li>
+<li><code>w920300.w620515.w568400</code> — w898837 (K₁ ⊔ K₂) M = w898837 K₁ M ⊓ w898837 K₂ M. <em>(Galois-correspondence identity aligning the compositum with an intersection of subgroups.)</em></li>
+<li><code>w920300.w620515.w373810</code> — w898837 (K₁ ⊓ K₂) M = w898837 K₁ M ⊔ w898837 K₂ M. <em>(Galois-correspondence identity aligning the intersection with a join of subgroups.)</em></li>
+<li><code>w920300.w620515.w091917</code> — L_function_series (φ − ψ, s) = L_function_series φ s − L_function_series ψ s for Re(s) &gt; 1. <em>(Subtraction linearity of the Artin L-series; used in both engines&#39; final algebra.)</em></li>
+<li><code>w920300.w620515.w539098</code> — L_function_series (φ + ψ, s) = L_function_series φ s + L_function_series ψ s for Re(s) &gt; 1. <em>(Addition linearity; used in the Compositum engine.)</em></li>
+<li><code>w920300.v335278.w434123</code> — The Euler product ∏_v (P v (|v|^{-s}))^{-1} has limit exp(L_function_series (rep_character_value ρ) s) for Re(s) &gt; 1. <em>(Uniqueness/convergence result used inside w621281 to identify f with the exponential of the Artin L-series.)</em></li>
+<li><code>w883580.Field.v690086.w257672</code> — w568843 (field_arithmetic_degree_condition holds). <em>(Opaque input supplying the arithmetic/degree hypotheses.)</em></li>
+<li><code>w920300.w314569</code> — w850815 (main sieve bound holds). <em>(Opaque input supplying the sieve estimate; feeds w741371.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Reduction to the Galois case via normal closures (w134787.w070653 for fields, normalClosure + lift identities in w638770.w600904).</li>
+<li>Transport of Dedekind zeta across ring isomorphisms (w638770.w145054, proved via absNorm-preserving bijection on ideals and Nat.card_congr).</li>
+<li>Artin L-function representation theory: induced trivial characters (w376962), characters as traces (w682963), and construction of representations with prescribed characters and zero invariants (w807072, w224306, w237447).</li>
+<li>Linearity of the Artin L-series under addition and subtraction (w539098, w091917), reducing the zeta identities to <code>ring</code>.</li>
+<li>Euler-product convergence and uniqueness of limits (w434123) to convert the automorphic-L-function hypothesis into an explicit differentiable function.</li>
+<li>Galois-correspondence subgroup identities (w568400, w373810) translating K ⊔ M and K ⊓ M into ⊓ and ⊔ of fixing subgroups.</li>
+<li>Defensive <code>first</code> tactic blocks absorbing orientation mismatches and argument-shape variations between the internal Props (w552363, w158968) and the public Props (Quotient, Compositum).</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w257247.w765667 and w638770.w765667 are heavily padded: each is a <code>first</code> block with 3 and 8 branches respectively, and every branch repeats the same <code>obtain ⟨g, hg, h⟩ ... refine ⟨g, hg, fun s hs =&gt; ?_⟩ ... first | exact e | exact e.symm | linear_combination ±e | simpa [mul_comm, mul_left_comm, mul_assoc]</code> orientation juggling. Mathematically one branch suffices; the rest is defensive boilerplate.</li>
+<li>The orientation mismatch is the only reason for the juggling: w920300.w552363 states <code>dedekindZeta L s = f s * dedekindZeta K s</code> while Quotient wants <code>g s * dedekindZeta k s = dedekindZeta K s</code>; similarly w158968 vs Compositum. A single <code>simpa [mul_comm] using (h s hs).symm</code> would replace the whole block.</li>
+<li>w920300.w696083.w715011, w920300.w696083.w353361, and w920300.v556251.w750324 are one-line restatement wrappers (<code>theorem ... := ...</code>) that add no content.</li>
+<li>w638770.w893639 and w638770.w692599 are only exercised by fallback branches of the <code>first</code> block; the first branch (w638770.w600904 + w920300.w696083.w353361) already proves Compositum, so these reductions are redundant in the successful path.</li>
+<li>w638770.w145054 is moderately verbose (explicit Ideal.map/comap equivalence, absNorm computation via Submodule.cardQuot and Nat.card_congr) but is essential mathematics, not padding.</li>
+<li>The final assembly <code>And.intro w257247.w765667 w638770.w765667</code> is trivial and was not shown; the anchor dedekind_zeta_rh is unused by the spine.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w257247.w765667</code> — Replace the 3-branch <code>first</code> block by a direct term: intro k K, obtain from w920300.w696083.w715011, and close with <code>simpa [mul_comm] using (h s hs).symm</code> (or <code>linear_combination</code>).</li>
+<li><code>w638770.w765667</code> — Keep only the first branch: <code>refine w638770.w600904 fun L _ _ _ K M =&gt; ...</code> with w920300.w696083.w353361 and one orientation fix; the other seven branches are redundant.</li>
+<li><code>w920300.w696083.w715011</code> — One-line wrapper around w920300.w620515.w778041 v556251.w750324; can be inlined at its use sites.</li>
+<li><code>w920300.w696083.w353361</code> — One-line wrapper around w920300.w620515.w233032 v556251.w750324; can be inlined.</li>
+<li><code>w920300.v556251.w750324</code> — One-line wrapper around w920300.v527048.w750324 w883580.Field.v690086.w257672 w314569; can be inlined.</li>
+<li><code>w638770.w893639</code> — Only used by fallback <code>first</code> branches; the w638770.w600904 reduction already suffices, so this lemma (and similarly w638770.w692599) is removable from the successful proof path.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The glue theorem assembling <code>DedekindConjecture.Statement = Quotient ∧ Compositum</code> (presumably <code>And.intro w257247.w765667 w638770.w765667</code>) is not among the shown declarations.</li>
+<li>The bodies of the core-hypothesis chain are signature-only: w920300.Classical.w068442, w920300.v527048.w741371, w883580.Field.v690086.w442776, the fields of w568843, w850815, w015809, w258296, w905217, w001676, w800957, w969198, w303974, and the sieve-side declarations (w416668, w932320, w098909, w226608, w103517, w583179, w603929, w230002, w347031, w370318, w356041, v622112, w339979). The truth of w165825 ultimately rests on the opaque inputs w257672 (field_arithmetic_degree_condition) and w314569 (main sieve bound).</li>
+<li>The representation-construction lemmas w807072, w863648, w279930, w578551, w300955, w721273, w470657 are signature-only; their internal proofs (the trace/lattice machinery behind w224306 and w237447) are not visible.</li>
+<li>Which branch of each <code>first</code> block actually succeeds is not determined from the source alone, though all branches feed the same external inputs w920300.w696083.w715011 / w920300.w696083.w353361.</li>
+<li>The definitions of dedekindZeta, w258296 (L_function_series), w376962 (induced_function), w682963 (rep_character_value), w229611 / w898837 (decomposition / fixing subgroups) are visible, but the analytic content of w015809 (automorphic_L_function_existence) and w969198 (local_factor_frobenius_data) is signature-only and inferred from usage.</li>
+<li>The anchor dedekind_zeta_rh (v648205.w740790, RH for Dedekind zeta functions) does not appear in the spine and is not used by either conjunct.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

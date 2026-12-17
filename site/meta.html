@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta · Deobfs Alpöge</title>
+<meta name="description" content="Methodology, replication and FOSS software for Deobfs Alpöge by Heterarchic.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="index.html">Info</a><a href="meta.html" class="active" aria-current="page">Meta</a><a href="hl.html">HL</a><a href="docs/index.html">Docstr</a><a href="source.html">Srcexp</a><a href="glossary.html">Glossary</a><a href="search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+
+<h1>Meta — methodology and replication</h1>
+<p class="lead">Deobfs Alpöge is a deobfuscation, documentation and reading edition of the Alpöge Lean 4 proof library. The deobfuscation work is by <strong>Heterarchic</strong>.</p>
+
+<h2 id="methodology">Methodology</h2>
+<p>The source library comprises 15 interdependent Lean 4 projects with 100,481 modules, 14,588,931 lines, 1,143,834 declaration occurrences and 358,842 distinct declaration bodies. The released proof files were naming-obfuscated: declaration identifiers were renamed to opaque <code>wNNNNNN</code>/<code>vNNNNNN</code> names, namespaces were scrambled, and the files were split into small modules.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>Work</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td><strong>Stage 0</strong></td><td>Parsed the library: modules, declaration ranges, signatures, bodies, imports, references, anchors and targets.</td><td>100,481 files; 1,143,834 declarations; 358,842 unique bodies; 4,734,789 dependency edges; 288,122 imports; 272,117 resolved import edges; 649 anchors; 383 targets.</td></tr>
+<tr><td><strong>Stage 2</strong></td><td>Built refined proof outlines for every statement spine from the statements and the structured corpus.</td><td>53 outline files covering 41 statements across 15 projects.</td></tr>
+<tr><td><strong>Stage 2b</strong></td><td>De-obfuscated identifiers, namespaces, statements and meanings in batched LLM-assisted passes, with repair and refinement passes.</td><td>358,842 glossary bodies with readable names, plain statements, meanings and tags; 11,631 namespaces; 1,143,834 rename entries; 648 of 649 public-to-internal anchors matched; 0 opaque leftovers at word boundaries; 29,943 recorded model exchanges. Bulk annotation used Qwen4-35B-A3B.</td></tr>
+<tr><td><strong>Stage 3</strong></td><td>Inserted docstrings, produced proof readings, verbosity and simplification analysis, dependency-graph exports, a merge/dedupe manifest, a dataset, paperization and the reading artifacts.</td><td>1,143,834 docstrings in 100,481 files; 53 proof readings (1,048 key lemmas, 398 technique notes, 316 verbosity notes, 271 simplification candidates, 287 gap lines); 358,842-node / 1,644,784-edge collapsed graph; 7-config dataset (3,890,556 rows); 41 cards and 15 project dossiers.</td></tr>
+</tbody></table></div>
+<p>The resulting reading edition provides module documentation, a source explorer, a glossary mapping, file/module mappings, dependency graphs and search over the deobfuscated material.</p>
+
+<h2 id="foss">Free and open-source software</h2>
+<p>All of our work runs on free and open-source software. The software used is: Lean 4, Mathlib, Python 3, Node.js, marked, Cytoscape.js, vLLM, LaTeX (TeX Live / pdflatex), Linux, GNU Bash and coreutils, gzip and tar, Git, rsync and OpenSSH.</p>
+
+<h2 id="verification">Verification and replication</h2>
+<ul>
+  <li><strong>Lean toolchain:</strong> Lean 4.34.1 with Mathlib commit <code>d13f23b7</code>.</li>
+  <li><strong>Builds:</strong> 15/15 projects built (<code>BUILD_EXIT=0</code>, 234,349 build jobs).</li>
+  <li><strong>Per-file target checks:</strong> 56/56 check files exited 0, covering 383 target declarations (1,522 output lines).</li>
+  <li><strong>Axiom audit:</strong> 372 axiom lines, all in <code>{propext, Classical.choice, Quot.sound}</code> combinations; no <code>sorryAx</code> and no custom axioms.</li>
+  <li><strong>Replication:</strong> use the named Lean/Mathlib revisions, run <code>lake build</code> in each of the 15 projects, and run the 56 per-file target checks with <code>lake env lean</code>.</li>
+</ul>
+<p>The source library, the docstring-augmented source and the reading artifacts are available through the <a href="docs/index.html">Docstr</a>, <a href="source.html">Srcexp</a>, <a href="hl.html">HL</a> and <a href="glossary.html">Glossary</a> tabs.</p>
+
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

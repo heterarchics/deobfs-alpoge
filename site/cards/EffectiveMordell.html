@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffectiveMordell · Deobfs Alpöge</title>
+<meta name="description" content="Result card for EffectiveMordell.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Mordell–Faltings–Shafarevich</span><span class="pill">score 2.86/5 · rank 18</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-03__EffectiveMordell.html">project-03__EffectiveMordell</a></p>
+<p class="small"><a href="../glossary.html?q=EffectiveMordell">Glossary search</a> · <a href="../assets/files/statements/EffectiveMordell.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>EffectiveMordell</h1>
+<blockquote>
+<p>Effective Mordell: explicit height bounds for K-points on bivariate curves, plus the genus characterization.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Mordell–Faltings–Shafarevich · <strong>Non-triviality:</strong> 2.86/5 (rank 18 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-03</p>
+<h2>Plain statement</h2>
+<p>The public target is <code>EffectiveMordell.Statement</code>, the conjunction of: (i) <code>Arithmetic.CurveHeights.Plane</code> (internal twin <code>w439130.w180618.w209440</code>, <code>height_bound_bivariate_coefficient</code>) — an effective Mordell-type bound: for every number field K of degree d over ℚ, every bivariate polynomial G over K of total degree δ whose image under K → algebraic closure has large height, and every real bound H on the absolute logarithmic heights of G&#39;s coefficients, every K-point P = (P₀,P₁) of G satisfies, for each coordinate j, absoluteLogHeight(P j) ≤ (15δd)^(2·10^9·d)·(1 + H + log|disc K|) + (15δd)^(4·10^16·d); and (ii) <code>Arithmetic.SmoothCurve.PlaneGenus</code> (internal twin <code>w439130.w285463.w878431</code>, <code>irreducibility_criterion_prop</code>) — a bivariate polynomial G over the algebraic … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-03__EffectiveMordell</code> (high; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Half 1: the height bound (<code>w439130.w180618.w284285</code> : <code>w209440</code>, definitionally the public <code>Plane</code>). 1. Introduce all quantifiers (d, δ, K, i, G, H, hd : finrank ℚ K = d, hG : totalDegree ≤ δ, w534596 : HasLargeHeight (map i G), hH : coefficient-height bound, P, hP : eval P G … <em>(condensed)</em></p>
+<p>Assembly. 8. <code>w739354.w118672</code> (<code>statement_decomposition_w118672</code>): <code>Statement ↔ (type_of% w284285 ∧ type_of% w924706)</code> via <code>and_congr (Iff.of_eq w822756.w685450.2.2.2.2.2.1) w924706</code> — the Plane component is identified by the 6th rfl anchor, the PlaneGenus component by step 7. 9. <code>w739354.w765667</code> (<code>effective_mordell_statement_proved</code>): <code>Statement := w118672.mpr ⟨w284285, w924706⟩</code>. 10. <code>w822756.row</code> (<code>row_from_statement</code>): <code>Statement → JointStatement</code>. <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 21 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w439130.w577750.w415927</code></td>
+<td>w632277 (factorization_bound_statement): for a bivariate G with bounded …</td>
+<td>Decomposition step of the …</td>
+</tr>
+<tr>
+<td><code>w439130.w180618.w238596</code></td>
+<td>v406768 (diophantine_approximation_bound_v406768): ∀ a N d, w371349 a …</td>
+<td>The analytic core of …</td>
+</tr>
+<tr>
+<td><code>w439130.w180618.w166170</code></td>
+<td>number_field_smoothness_bound_existence: w763284 d (Fin 5) (Fin 2) 2 …</td>
+<td>Supplies the combinatorial data …</td>
+</tr>
+<tr>
+<td><code>w439130.w285463.w141246</code></td>
+<td>frame_dimension_equivalence: w541206 Ω g ↔ w563048.V.w541206 w340002 Ω …</td>
+<td>Identifies the two genus …</td>
+</tr>
+<tr>
+<td><code>w739354.row</code></td>
+<td>effective_mordell_joint_statement_proved: EffectiveMordell.JointStatement := w822756.row w765667.</td>
+<td>The final proved theorem.</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional anchoring: a bundle of rfl equalities (w822756.w685450) identifies public definitions with internal twins …</li>
+<li>Hypothesis rewriting: the only difference between Statement and JointStatement is HasLargeHeight vs HasModel; the …</li>
+<li>Decomposition theorem: w415927 reduces the large-height hypothesis to a univariate G&#39;, coefficients, a size …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.86 / 5</strong> (raw 2.240; rank 18 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>L</code> 0.71 (3.55; mean outline 5,677 chars)</li>
+<li><code>C</code> 0.50 (2.00; explicit exponential / tower height 2-3)</li>
+<li>Components: L 3.55, S 2.30, N 1.94, D 2.50, C 2.00, P 0.00, X 2.69.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 5 in the catalogue, 6 in the proof read. Key items:<ul>
+<li>The bodies of w652370.top (not in the glossary) and w436464 (opaque_composition_as_main_hypothesis, whose body is …</li>
+<li>Glossary/role mismatches: the glossary meaning of w439130.w180618.w284285 (filtration_pair_element_well_defined, a ZMod-scalar well-definedness statement) does not …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/EffectiveMordell.lean">statements/statements_only/EffectiveMordell.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-03, high):</strong> <a href="../assets/files/outlines/project-03__EffectiveMordell.json">stage2b/run/outlines_refined/project-03__EffectiveMordell.json</a> · <a href="../assets/files/outlines/project-03__EffectiveMordell.md">.md</a></li>
+<li><strong>Proof read (project-03__EffectiveMordell):</strong> <a href="../proofs/project-03__EffectiveMordell.html">proof_read/project-03__EffectiveMordell.md</a> · <a href="../assets/files/proof_read/project-03__EffectiveMordell.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P3 — Effective Mordell, Faltings and Shafarevich)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

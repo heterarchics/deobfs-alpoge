@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/cyclic_group_power_in_subgroup.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/cyclic_group_power_in_subgroup.lean (project-11; old path P/M71140.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M71140.lean" data-proposed="Modules/cyclic_group_power_in_subgroup.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/cyclic_group_power_in_subgroup.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/cyclic_group_power_in_subgroup.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M71140.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/cyclic_group_power_in_subgroup.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M71140.lean</code> · old module <code>P.M71140</code> · proposed module <code>Modules.cyclic_group_power_in_subgroup</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">133 lines</span>
+    <span class="pill">6,712 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/galois_valuation_existence.html">Modules/galois_valuation_existence.lean</a> <span class="small muted">old: P/M66992.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/valuation_prime_uniqueness.html">Modules/valuation_prime_uniqueness.lean</a> <span class="small muted">old: P/M51018.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u104539"><span class="mini-kind">theorem</span> cyclic_group_power_in_subgroup</a></li><li><a href="#u234278"><span class="mini-kind">theorem</span> inertia_group_membership_iff</a></li><li><a href="#u234279"><span class="mini-kind">theorem</span> valuation_of_prime_eq_ramification_index</a></li><li><a href="#u234280"><span class="mini-kind">theorem</span> field_embedding_valuation_transfer_proof</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u104539" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u104539">cyclic_group_power_in_subgroup</a><code class="decl-old">w439130.w966260.w930355.w625822.w029456</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M71140.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cyclic_group_power_in_subgroup {G : Type*} [Group G] {I J : Subgroup G} {γ : G} (hγ : γ ∈ I)
+    (hI : I ≤ Subgroup.zpowers γ) (hJI : J ≤ I) {k : ℕ} (hk : Nat.card I = k * Nat.card J)
+    (w513829 : Nat.card J ≠ 0) : γ ^ k ∈ J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w029456 {G : Type*} [Group G] {I J : Subgroup G} {γ : G} (hγ : γ ∈ I)
+    (hI : I ≤ Subgroup.zpowers γ) (hJI : J ≤ I) {k : ℕ} (hk : Nat.card I = k * Nat.card J)
+    (w513829 : Nat.card J ≠ 0) : γ ^ k ∈ J</pre></details><div class="docstring"><p class="stmt">If I is generated by γ, J_universal_polynomial_resultant_and_growth_bounds ≤ I, |I| = k_flat_polynomial_setup*|J_universal_polynomial_resultant_and_growth_bounds| with |J_universal_polynomial_resultant_and_growth_bounds| ≠ 0, then γ^k_flat_polynomial_setup ∈ J.</p><p class="mean">In a cyclic group, a power_smooth_curve_4 of the generator lies in a subgroup of given index.</p></div><div class="decl-meta small muted">lines 13–32 · proof 832 B · sig 229 B · tags: group-theory, cyclic-group, subgroup, order</div></section><section class="decl" id="u234278" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u234278">inertia_group_membership_iff</a><code class="decl-old">w403962.w820376.w262670.w703763.w341986</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M71140.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem inertia_group_membership_iff (w : w759676.height_one_spectrum_number_field_height_closure L) (g : L ≃ₐ[ℚ] L) :
+    w759676.isometry_condition_number_field_height_closure w g ↔ g ∈ w.asIdeal.inertia (L ≃ₐ[ℚ] L)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w341986 (w : w759676.w897378 L) (g : L ≃ₐ[ℚ] L) :
+    w759676.w073460 w g ↔ g ∈ w.asIdeal.inertia (L ≃ₐ[ℚ] L)</pre></details><div class="docstring"><p class="stmt">For a place w of L and Galois automorphism g, g fixes w iff g lies in the inertia subgroup of w.</p><p class="mean">Characterizes the inertia group via fixed places under Galois action.</p></div><div class="decl-meta small muted">lines 36–64 · proof 1485 B · sig 134 B · tags: inertia, galois, place, number_field</div></section><section class="decl" id="u234279" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u234279">valuation_of_prime_eq_ramification_index</a><code class="decl-old">w403962.w820376.w262670.w703763.w451696</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M71140.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_of_prime_eq_ramification_index {F : Type} [Field F] [NumberField F] (P : w759676.height_one_spectrum_number_field_height_closure F) {q : ℕ}
+    (hq : q.Prime)
+    (w681560 : (q : 𝓞 F) ∈ P.asIdeal) : w759676.height_one_valuation_log P (q : F) = (P.asIdeal.ramificationIdx ℤ :
+        ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w451696 {F : Type} [Field F] [NumberField F] (P : w759676.w897378 F) {q : ℕ}
+    (hq : q.Prime)
+    (w681560 : (q : 𝓞 F) ∈ P.asIdeal) : w759676.w481559 P (q : F) = (P.asIdeal.ramificationIdx ℤ :
+        ℤ)</pre></details><div class="docstring"><p class="stmt">For a prime q in the ideal of place P, the valuation of q equals the ramification index of P.</p><p class="mean">Connects the valuation of a rational prime to the ramification index.</p></div><div class="decl-meta small muted">lines 66–85 · proof 1027 B · sig 225 B · tags: valuation, ramification, prime, number_field</div></section><section class="decl" id="u234280" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u234280">field_embedding_valuation_transfer_proof</a><code class="decl-old">w403962.w820376.w262670.w531579</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M71140.lean&amp;line=90">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem field_embedding_valuation_transfer_proof : w759676.field_embedding_valuation_transfer</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w531579 : w759676.w173050</pre></details><div class="docstring"><p class="stmt">Proves the field_witt_vector_filtration_main embedding_canonical_heights valuation transfer: given a ring homomorphism σ:F→L preserving valuations, a fixed γ fixes σ(y) under a power_smooth_curve_4 determined by P.</p><p class="mean">Establishes valuation transfer along field_witt_vector_filtration_main embeddings.</p></div><div class="decl-meta small muted">lines 90–136 · proof 2505 B · sig 34 B · tags: valuation, field-embedding, algebraic-number-theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u104539" data-anchor="u104539">cyclic_group_power_in_subgroup</a><a href="#u234278" data-anchor="u234278">inertia_group_membership_iff</a><a href="#u234279" data-anchor="u234279">valuation_of_prime_eq_ramification_index</a><a href="#u234280" data-anchor="u234280">field_embedding_valuation_transfer_proof</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

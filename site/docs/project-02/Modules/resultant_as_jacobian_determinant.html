@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/resultant_as_jacobian_determinant.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/resultant_as_jacobian_determinant.lean (project-02; old path P/M90481.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M90481.lean" data-proposed="Modules/resultant_as_jacobian_determinant.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/resultant_as_jacobian_determinant.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/resultant_as_jacobian_determinant.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M90481.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/resultant_as_jacobian_determinant.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M90481.lean</code> · old module <code>P.M90481</code> · proposed module <code>Modules.resultant_as_jacobian_determinant</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">70 lines</span>
+    <span class="pill">2,657 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/m58238_main_structure.html">Modules/m58238_main_structure.lean</a> <span class="small muted">old: P/M58238.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/opaque_theorem_652370.html">Modules/opaque_theorem_652370.lean</a> <span class="small muted">old: P/M94525.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u180991"><span class="mini-kind">theorem</span> resultant_as_jacobian_determinant</a></li><li><a href="#u180992"><span class="mini-kind">theorem</span> finite_injective_embedding_extension</a></li><li><a href="#u180993"><span class="mini-kind">theorem</span> coordinate_ring_property_assertion</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u180991" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u180991">resultant_as_jacobian_determinant</a><code class="decl-old">w439130.w285463.v861911.w715147.w193376</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M90481.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem resultant_as_jacobian_determinant {A : Type} [CommRing A] {n : ℕ}
+    (f : Fin n → MvPolynomial (Fin (n + 1)) A) :
+    jacobian_determinant_field_extension_valuation f (MvPolynomial.X 0) = (Matrix.of fun i j : Fin n =&gt; pderiv j.succ (f i)).det</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w193376 {A : Type} [CommRing A] {n : ℕ}
+    (f : Fin n → MvPolynomial (Fin (n + 1)) A) :
+    w094155 f (MvPolynomial.X 0) = (Matrix.of fun i j : Fin n =&gt; pderiv j.succ (f i)).det</pre></details><div class="docstring"><p class="stmt">The resultant of f with respect to X₀ equals the determinant of the Jacobian matrix of partial derivatives of f.</p><p class="mean">Expresses resultant as a Jacobian determinant.</p></div><div class="decl-meta small muted">lines 14–20 · proof 129 B · sig 191 B · tags: resultant, Jacobian, determinant</div></section><section class="decl" id="u180992" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u180992">finite_injective_embedding_extension</a><code class="decl-old">w439130.w285463.v861911.w715147.w867373</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M90481.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_injective_embedding_extension {ι σ : Type} [Finite ι] [Finite σ] (m : σ → ι)
+    (hm : Function.Injective m) (hc : Nat.card ι = Nat.card σ + 1) :
+    ∃ e : Fin (Nat.card σ + 1) ≃ ι,
+      ∀ j, e j.succ = m ((Finite.equivFin σ).symm j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w867373 {ι σ : Type} [Finite ι] [Finite σ] (m : σ → ι)
+    (hm : Function.Injective m) (hc : Nat.card ι = Nat.card σ + 1) :
+    ∃ e : Fin (Nat.card σ + 1) ≃ ι,
+      ∀ j, e j.succ = m ((Finite.equivFin σ).symm j)</pre></details><div class="docstring"><p class="stmt">For finite types ι, σ with |ι| = |σ|+1 and injective m:σ→ι, there exists an equivalence Fin(|σ|+1)≃ι extending m on the successor indices.</p><p class="mean">Extends an injective map on finite types to a full equivalence.</p></div><div class="decl-meta small muted">lines 22–45 · proof 818 B · sig 240 B · tags: finite type, equivalence, embedding</div></section><section class="decl" id="u180993" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u180993">coordinate_ring_property_assertion</a><code class="decl-old">w439130.w285463.v861911.w330323</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M90481.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coordinate_ring_property_assertion : m58238_implies_scheme_function_field_main_construction_11</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w330323 : w299730</pre></details><div class="docstring"><p class="stmt">States that the opaque proposition coordinate_ring_property holds_free_lattice_evaluation, derived from the main structure and compatible derivation assumptions.</p><p class="mean">Asserts a key coordinate ring property in the formalization.</p></div><div class="decl-meta small muted">lines 49–72 · proof 1097 B · sig 26 B · tags: algebra, ring-theory, property</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u180991" data-anchor="u180991">resultant_as_jacobian_determinant</a><a href="#u180992" data-anchor="u180992">finite_injective_embedding_extension</a><a href="#u180993" data-anchor="u180993">coordinate_ring_property_assertion</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

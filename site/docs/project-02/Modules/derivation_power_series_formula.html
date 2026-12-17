@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/derivation_power_series_formula.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/derivation_power_series_formula.lean (project-02; old path P/M75620.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M75620.lean" data-proposed="Modules/derivation_power_series_formula.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/derivation_power_series_formula.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/derivation_power_series_formula.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M75620.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/derivation_power_series_formula.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M75620.lean</code> · old module <code>P.M75620</code> · proposed module <code>Modules.derivation_power_series_formula</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">206 lines</span>
+    <span class="pill">9,693 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/predicate_preserved_under_partial_derivative.html">Modules/predicate_preserved_under_partial_derivative.lean</a> <span class="small muted">old: P/M84166.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/mv_power_series_is_domain_derivations_and_power_series_independence.html">Modules/mv_power_series_is_domain_derivations_and_power_series_independence.lean</a> <span class="small muted">old: P/M30960.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u173651"><span class="mini-kind">def</span> mk_power_series_element</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u173652"><span class="mini-kind">theorem</span> aeval_power_series_coeq</a></li><li><a href="#u173653"><span class="mini-kind">theorem</span> derivation_commutes_with_alg_hom</a></li><li><a href="#u173654"><span class="mini-kind">theorem</span> derivation_power_series_formula</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u173651" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u173651">mk_power_series_element</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w771753</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M75620.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def mk_power_series_element {ι T F : Type} [Field F] (x : ι → F) (w : ι → MvPowerSeries T F) (i : ι) :
+    w787058 x w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w771753 {ι T F : Type} [Field F] (x : ι → F) (w : ι → MvPowerSeries T F) (i : ι) :
+    w787058 x w</pre></details><div class="docstring"><p class="stmt">Constructs an element of the subalgebra convergent_power_series_subalgebra from the i-th multivariate power_smooth_curve_4 series w i.</p><p class="mean">Packages a power_smooth_curve_4 series into the subalgebra generated by power_smooth_curve_4 series.</p></div><div class="decl-meta small muted">lines 11–14 · proof 27 B · sig 119 B · tags: power-series, subalgebra, constructor</div></section><section class="decl" id="u173652" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u173652">aeval_power_series_coeq</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w605285</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M75620.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem aeval_power_series_coeq {ι T F : Type} [Field F] {x : ι → F}
+    {w : ι → MvPowerSeries T F} (P : MvPolynomial ι F) :
+    ((aeval (mk_power_series_element x w) P : w787058 x w) : MvPowerSeries T F) = aeval w P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w605285 {ι T F : Type} [Field F] {x : ι → F}
+    {w : ι → MvPowerSeries T F} (P : MvPolynomial ι F) :
+    ((aeval (w771753 x w) P : w787058 x w) : MvPowerSeries T F) = aeval w P</pre></details><div class="docstring"><p class="stmt">Evaluating a multivariate polynomial P at_matrix_step_filtration_foundations the packaged power_smooth_curve_4 series and coercing back equals evaluating P at_matrix_step_filtration_foundations the power_smooth_curve_4 series directly.</p><p class="mean">Coherence of aeval_integral_symplectic_embedding with coercion from subalgebra to power_smooth_curve_4 series.</p></div><div class="decl-meta small muted">lines 16–23 · proof 146 B · sig 202 B · tags: power-series, aeval, coercion</div></section><section class="decl" id="u173653" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u173653">derivation_commutes_with_alg_hom</a><span class="pill private">private</span><code class="decl-old">w387988.w607049.w075381</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M75620.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_commutes_with_alg_hom {σ R B : Type} [Fintype σ] [CommRing R] [CommRing B]
+    [Algebra R B] (φ : MvPolynomial σ R →ₐ[R] B) (d : Derivation R B B) (P : MvPolynomial σ R) :
+    d (φ P) = ∑ l, φ (MvPolynomial.pderiv l P) * d (φ (X l))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w075381 {σ R B : Type} [Fintype σ] [CommRing R] [CommRing B]
+    [Algebra R B] (φ : MvPolynomial σ R →ₐ[R] B) (d : Derivation R B B) (P : MvPolynomial σ R) :
+    d (φ P) = ∑ l, φ (MvPolynomial.pderiv l P) * d (φ (X l))</pre></details><div class="docstring"><p class="stmt">For an R-algebra homomorphism φ and derivation d_langlands_T_sequence_bounds, d_langlands_T_sequence_bounds(φ(P)) equals the sum over variables of φ(partial P) times d_langlands_T_sequence_bounds(φ(X_l)).</p><p class="mean">Expresses the derivation of an algebra-homomorphism image via partial derivatives.</p></div><div class="decl-meta small muted">lines 25–46 · proof 703 B · sig 249 B · tags: derivation, algebra-homomorphism, partial-derivative</div></section><section class="decl" id="u173654" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u173654">derivation_power_series_formula</a><code class="decl-old">w387988.w607049.w047968</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M75620.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_power_series_formula {ι F L : Type} [Fintype ι] [Field F] [Field L]
+    [Algebra F L] {T : Finset ι} {w528699 : ι → MvPolynomial ι ℤ} {x : ι → F}
+    (hx : w439130.V.w618655.jacobian_nondegeneracy_algebraic_independence_bounding T w528699 x) {w : ι → MvPowerSeries T F}
+    (hw0 : ∀ i, MvPowerSeries.constantCoeff (w i) = x i)
+    (w738511 : ∀ t : T, w t = algebraMap F (MvPowerSeries T F) (x t) + MvPowerSeries.X t)
+    (hw : ∀ i ∉ T, aeval w (w528699 i) = 0)
+    (ψ : w787058 x w →ₐ[F] L) (D : Derivation F L L) (f : w787058 x w) :
+    D (ψ f) = ∑ t : T, D (ψ ⟨w t, valuation_on_variables (t : ι)⟩) *
+      ψ ⟨MvPowerSeries.pderiv t (f : MvPowerSeries T F),
+        (mem_convergent_power_series_subalgebra.mp f.2).v282541 hx hw0 w738511 hw t⟩</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w047968 {ι F L : Type} [Fintype ι] [Field F] [Field L]
+    [Algebra F L] {T : Finset ι} {w528699 : ι → MvPolynomial ι ℤ} {x : ι → F}
+    (hx : w439130.V.w618655.w991101 T w528699 x) {w : ι → MvPowerSeries T F}
+    (hw0 : ∀ i, MvPowerSeries.constantCoeff (w i) = x i)
+    (w738511 : ∀ t : T, w t = algebraMap F (MvPowerSeries T F) (x t) + MvPowerSeries.X t)
+    (hw : ∀ i ∉ T, aeval w (w528699 i) = 0)
+    (ψ : w787058 x w →ₐ[F] L) (D : Derivation F L L) (f : w787058 x w) :
+    D (ψ f) = ∑ t : T, D (ψ ⟨w t, w907635 (t : ι)⟩) *
+      ψ ⟨MvPowerSeries.pderiv t (f : MvPowerSeries T F),
+        (w531138.mp f.2).v282541 hx hw0 w738511 hw t⟩</pre></details><div class="docstring"><p class="stmt">A derivation D applied to ψ(f) equals a sum over T of D(ψ(w t)) times ψ of the partial derivative of f with respect to t.</p><p class="mean">Chain-rule formula for derivations on power_smooth_curve_4 series subalgebra elements.</p></div><div class="decl-meta small muted">lines 48–209 · proof 7388 B · sig 689 B · tags: derivation, power-series, chain-rule</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u173651" data-anchor="u173651">mk_power_series_element</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u173652" data-anchor="u173652">aeval_power_series_coeq</a><a href="#u173653" data-anchor="u173653">derivation_commutes_with_alg_hom</a><a href="#u173654" data-anchor="u173654">derivation_power_series_formula</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

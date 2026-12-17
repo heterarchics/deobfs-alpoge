@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/rel_finrank_scaled_transcendental.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/rel_finrank_scaled_transcendental.lean (project-04; old path P/M44992.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M44992.lean" data-proposed="Modules/rel_finrank_scaled_transcendental.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/rel_finrank_scaled_transcendental.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/rel_finrank_scaled_transcendental.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M44992.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/rel_finrank_scaled_transcendental.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M44992.lean</code> · old module <code>P.M44992</code> · proposed module <code>Modules.rel_finrank_scaled_transcendental</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">72 lines</span>
+    <span class="pill">4,673 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M44992.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/trdeg_tower_formula.html">Modules/trdeg_tower_formula.lean</a> <span class="small muted">old: P/M29726.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/iterate_commutes_with_alg_hom_tower_derivations.html">Modules/iterate_commutes_with_alg_hom_tower_derivations.lean</a> <span class="small muted">old: P/M24064.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u56697"><span class="mini-kind">theorem</span> rel_finrank_scaled_transcendental</a></li><li><a href="#u56698"><span class="mini-kind">theorem</span> rel_finrank_adjoin_algebraic</a></li><li><a href="#u56699"><span class="mini-kind">theorem</span> rel_finrank_intermediate_field</a></li><li><a href="#u56700"><span class="mini-kind">theorem</span> integral_adjoin_finite_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u56697" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u56697">rel_finrank_scaled_transcendental</a><code class="decl-old">w955610.J.w146653</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M44992.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rel_finrank_scaled_transcendental (x : Ω) (hx : Transcendental F x) (c : F) (hc : c ≠ 0) (D : ℕ) :
+    (F⟮algebraMap F Ω c * x ^ D⟯).relfinrank F⟮x⟯ = D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w146653 (x : Ω) (hx : Transcendental F x) (c : F) (hc : c ≠ 0) (D : ℕ) :
+    (F⟮algebraMap F Ω c * x ^ D⟯).relfinrank F⟮x⟯ = D</pre></details><div class="docstring"><p class="stmt">For transcendental x_algebraic_group_decomposition over F and nonzero c in F, the relative rank of F(cx^D) over F(x_algebraic_group_decomposition) equals D.</p><p class="mean">Computes relative field_witt_vector_filtration_main extension degree for a scaled transcendental element.</p></div><div class="decl-meta small muted">lines 12–23 · proof 765 B · sig 149 B · tags: field extension, transcendental, relative rank</div></section><section class="decl" id="u56698" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u56698">rel_finrank_adjoin_algebraic</a><code class="decl-old">w955610.J.w151979</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M44992.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rel_finrank_adjoin_algebraic [Algebra F F&#x27;] [Algebra F&#x27; Ω] [IsScalarTower F F&#x27; Ω] [Algebra.IsAlgebraic F F&#x27;] (x : Ω)
+    (hx : Transcendental F&#x27; x) : (adjoin F {x}).relfinrank ((adjoin F&#x27; {x}).restrictScalars F) = Module.finrank F F&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w151979 [Algebra F F&#x27;] [Algebra F&#x27; Ω] [IsScalarTower F F&#x27; Ω] [Algebra.IsAlgebraic F F&#x27;] (x : Ω)
+    (hx : Transcendental F&#x27; x) : (adjoin F {x}).relfinrank ((adjoin F&#x27; {x}).restrictScalars F) = Module.finrank F F&#x27;</pre></details><div class="docstring"><p class="stmt">If x_algebraic_group_decomposition is transcendental over F&#x27; and F&#x27;/F is algebraic, then the relative rank of adjoin F {x_algebraic_group_decomposition} over adjoin F&#x27; {x_algebraic_group_decomposition} equals finrank F F&#x27;.</p><p class="mean">Relates relative degrees when extending scalars through an algebraic extension.</p></div><div class="decl-meta small muted">lines 27–40 · proof 939 B · sig 224 B · tags: field extension, transcendental, relative rank</div></section><section class="decl" id="u56699" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u56699">rel_finrank_intermediate_field</a><code class="decl-old">w955610.J.w494693</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M44992.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rel_finrank_intermediate_field {Φ Φ&#x27; : IntermediateField F Ω} (h : Φ ≤ Φ&#x27;) {t : ℕ} (h1 : Algebra.trdeg F Φ = t)
+    (h2 : Algebra.trdeg F Φ&#x27; = t) (x : Ω) (hx : Transcendental Φ&#x27; x) (c : Ω) (hc : c ∈ Φ&#x27;) (h0 : c ≠ 0) (D : ℕ)
+    (hD : 0 &lt; D) : (Φ ⊔ F⟮c * x ^ D⟯).relfinrank (Φ&#x27; ⊔ F⟮x⟯) = D * Φ.relfinrank Φ&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w494693 {Φ Φ&#x27; : IntermediateField F Ω} (h : Φ ≤ Φ&#x27;) {t : ℕ} (h1 : Algebra.trdeg F Φ = t)
+    (h2 : Algebra.trdeg F Φ&#x27; = t) (x : Ω) (hx : Transcendental Φ&#x27; x) (c : Ω) (hc : c ∈ Φ&#x27;) (h0 : c ≠ 0) (D : ℕ)
+    (hD : 0 &lt; D) : (Φ ⊔ F⟮c * x ^ D⟯).relfinrank (Φ&#x27; ⊔ F⟮x⟯) = D * Φ.relfinrank Φ&#x27;</pre></details><div class="docstring"><p class="stmt">Under equal transcendence degrees and transcendental x_algebraic_group_decomposition, the relative rank of Φ∪F(cx^D) over Φ&#x27;∪F(x_algebraic_group_decomposition) equals D times the rank of Φ over Φ&#x27;.</p><p class="mean">Computes relative degree in towers of intermediate fields with transcendental generators.</p></div><div class="decl-meta small muted">lines 42–61 · proof 1074 B · sig 329 B · tags: field extension, transcendental, relative rank</div></section><section class="decl" id="u56700" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u56700">integral_adjoin_finite_bound</a><code class="decl-old">w955610.J.w242273</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M44992.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_adjoin_finite_bound [CharZero F] {ι : Type} [Finite ι] (w : ι → Ω) (hw : ∀ i, IsIntegral F (w i)) [Algebra F F&#x27;] [IsAlgClosed F&#x27;]
+    (s : Set (ι → F&#x27;)) (hs : s.Finite)
+    (h : ∀ φ : adjoin F (Set.range w) →ₐ[F] F&#x27;, (fun i =&gt; φ ⟨w i, subset_adjoin _ _ ⟨i, rfl⟩⟩) ∈ s) :
+    0 &lt; Module.finrank F (adjoin F (Set.range w)) ∧ Module.finrank F (adjoin F (Set.range w)) ≤ s.ncard</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w242273 [CharZero F] {ι : Type} [Finite ι] (w : ι → Ω) (hw : ∀ i, IsIntegral F (w i)) [Algebra F F&#x27;] [IsAlgClosed F&#x27;]
+    (s : Set (ι → F&#x27;)) (hs : s.Finite)
+    (h : ∀ φ : adjoin F (Set.range w) →ₐ[F] F&#x27;, (fun i =&gt; φ ⟨w i, subset_adjoin _ _ ⟨i, rfl⟩⟩) ∈ s) :
+    0 &lt; Module.finrank F (adjoin F (Set.range w)) ∧ Module.finrank F (adjoin F (Set.range w)) ≤ s.ncard</pre></details><div class="docstring"><p class="stmt">If w_i are integral over F and embeddings into an algebraically closed field_witt_vector_filtration_main form a finite set s, then the adjoin has positive finite rank bounded by |s|.</p><p class="mean">Bounds the degree of a finitely generated integral extension by the number of embeddings.</p></div><div class="decl-meta small muted">lines 63–74 · proof 467 B · sig 404 B · tags: integral extension, finite rank, algebraically closed</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u56697" data-anchor="u56697">rel_finrank_scaled_transcendental</a><a href="#u56698" data-anchor="u56698">rel_finrank_adjoin_algebraic</a><a href="#u56699" data-anchor="u56699">rel_finrank_intermediate_field</a><a href="#u56700" data-anchor="u56700">integral_adjoin_finite_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

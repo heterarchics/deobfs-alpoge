@@ -1,0 +1,149 @@
+{
+ "spine": "project-02__BogomolovMiyaokaYau",
+ "project": "project-02",
+ "statement": "BogomolovMiyaokaYau",
+ "status": "ok",
+ "prompt_est_tokens": 41014,
+ "result": {
+  "statement_plain": "BogomolovMiyaokaYau.Statement is the conjunction of seven conditions in Parshin's arithmetic-geometric approach to the Bogomolov–Miyaoka–Yau inequality for curves: (1) ComputableBounds — there is a computable function A(g,d,n) such that for every genus g ≥ 2, base degree d and precision n, the effective bound system BoundsWith g d (1/(n+1)) (A (g,d,n)) holds, i.e. explicit upper bounds for the arithmetic invariants κ (difference of normalized arithmetic log-ratios detDegree) and δ (normalized node sum nodeSum) in terms of the discriminant Δ = log|discr F| and local heights N l = log|N l|; (2) SectionIdentities — on any nodal model (IsModel), restriction of sections to affine opens is injective and admits a unique compatible generator ϑ of Ω[C.field/E], the module GlobalSections of global m-th plurisections equals the 𝓞 E-span of local generator sections (both locally and pointwise), is finite over 𝓞 E, and spans the pluriforms over E; (3) DegreeIdentities — for every transcendental coordinate t a frame (full-rank independent ξ with ξ j = s j • power m (D t)) exists, the exterior-power index wedgeIndex is nonzero and equals the cokernel cardinality, adelic integrals integral are positive and finite, integral at σ of E-rational coefficients equals a · mass, and detDegree transforms by finrank ℚ E · (n·m/2 · log a) when the adelic scale a changes; (4) NodeIdentities — formal smoothness fails at y exactly when there is a unique m and a prime π ∉ P² with an étale quadric lift at π^m, and the total node set Σ P, Node f P is finite; (5) RankEq — for a genus ≥ 2 curve, finrank 𝓞 E (GlobalSections · 1) = g and for m ≥ 2 it equals (2m−1)(g−1); (6) FibreIdentities — f is a nodal model iff it is a pullback, proper, flat, and at every geometric point of every geometric fibre the stalk map is formally smooth or a node; (7) GlobalModel — some curve over ℚ of genus ≥ 2 admits a stable model.",
+  "proof_sketch": "## Overview\n\nThe target `BogomolovMiyaokaYau.Statement` is by definition the conjunction `ComputableBounds ∧ SectionIdentities ∧ DegreeIdentities ∧ NodeIdentities ∧ RankEq ∧ FibreIdentities ∧ GlobalModel`. The final theorem `w954115.w765667` is a single term: `w164065.iff.mpr ⟨w168218, w395860.1, w395860.2.1, w395860.2.2.1, w395860.2.2.2, w258732, w538445⟩`. The glue `w164065.iff` (source not supplied) identifies the public conjunction with the internal conjunction `w749546 ∧ w489971 ∧ w814609 ∧ w815387 ∧ w906366 ∧ w207938 ∧ w397225`; each internal Prop is definitionally the corresponding public one after unfolding (e.g. `w749546` is literally `ComputableBounds` with `BoundsWith` replaced by its unfolding `w117800`; `w489971`/`w814609` are `SectionIdentities`/`DegreeIdentities` written with `w944772`/`w887255`/`v243971`/`v019152`/`w153433`/`w012146`/`w559686`/`w496185`/`v950772`/`w885298` in place of `ForModels`/`IsModel`/`restrict`/`GlobalSections`/`IsGenerator`/`IsFrame`/`wedgeIndex`/`wedgeNorm`/`integral`/`detDegree`; similarly for the rest). Everything is driven by one master object.\n\n## Step 0 — The master bundle\n\n`w439130.w893729.w052580.w784104 : w032377` (the `extended_scheme_full_bundle`) is assembled by a large anonymous-constructor term from the master construction `w771794`: its scheme data `w771794.w593544 : Scheme.w123865`, its curve bundle `w771794.w537204.w482450 : w902588.w325526`, and ~16 further derived fields (`a.w885677`, `b.w364208`, `s.w424957 b`, `u`, `v`, …) built from `w285463.w605230`, `w285463.w763659`, `w705092.v746865.w470330` (the height-scaling identity `logHeight (ι ∘ x) = finrank F E · logHeight x`, proved via `mulHeight` and finite/infinite place products). This bundle `w784104` is the single input to almost every component.\n\n## Step 1 — The central constructor\n\n`w439130.w893729.w052580.v761359 (k : w032377) : w260015` upgrades the bundle to the extended structure `extended_structure_prop_w260015` (which carries the fields `w430965`, `w156149`, `gauge`, `points`, …). Its proof is a term combining `w154988 k` (integrality/well-definedness of the model), `w680973 k`, `w171084 k`, `w654307 k`, `w034720 k`, `w330918 k`, `w680604`, `w738982 k`, `w309371 k`. Three of the four identities are direct projections/applications of this object.\n\n## Step 2 — SectionIdentities, DegreeIdentities, NodeIdentities, RankEq\n\n`w439130.w893729.w052580.w395860 : w489971 ∧ w814609 ∧ w815387 ∧ w906366 := ⟨w430965 w784104, w210751 w784104, w867969 w784104, w702413 w784104⟩`.\n\n- **SectionIdentities** `w430965 k = (v761359 k).w430965`: a pure projection of the extended structure.\n- **DegreeIdentities** `w210751 k = w680951 (v761359 k)`. `w680951` proves: (i) frame existence — for transcendental `t`, `w630211 k hf hm ht` supplies a derivation `d` with `d t = 1`, `D u = d u • D t`, and a linear equivalence `M ≃ₗ[𝓞 E] GlobalSections`, then `exists_linearIndependent_of_le_finrank` picks a basis of size `n = finrank`; (ii) the index identities — `v761929 k hf hm h` gives `index M s ≠ 0`, `wedgeIndex ξ = index M s = Nat.card (GlobalSections ⧸ span (range ξ))`; (iii) adelic positivity/finiteness via the bundle's `gauge`/`points` fields and ENNReal lemmas (`w812545`, `w094242`); (iv) the scaling identity via `k.points` and `k.w144733`; (v) the transformation law `detDegree 1 ξ' s' t' = detDegree a ξ s t + finrank ℚ E * (n*m/2 * log a)` by applying the base-change theorem `w421296 k` to both frames (using `IsPullback.id_horiz` for the trivial base change).\n- **NodeIdentities** `w867969 k = w949403 k.v451400 (w154988 k) (w429407 k.v451400 (w154988 k)) w614923 (w844756 k) w896796`. The core `w949403` proves the equivalence (¬FormallySmooth ↔ ∃! m, IsThick) chart-by-chart from the nodal structure, and the finiteness of `Σ P, Node f P` by: choosing charts `U δ` from `hM.nodes`; using properness to get `CompactSpace 𝒳` (`QuasiCompact.compactSpace_of_compactSpace f`) and a finite subcover `t` (`isCompact_univ.elim_finite_subcover`); showing each node's closed point lands in some chart and that the map node ↦ point is injective on each chart (using uniqueness of the thickness exponent); bounding the primes containing the chart constant `c x` via `Ideal.finite_factors`; and concluding with `Finite.of_surjective`.\n- **RankEq** `w702413 k = w153102 (v761359 k)`. For each `m > 0`, `w153102` shows `finrank (𝓞 E) (GlobalSections C' f i m) = finrank E (C'.pluriforms ∅ m)` by building a frame (via `w680951` and `v761929`) and using `w147235.w485950` (span/cardinality) and `w147235.v754893` (injectivity); then the bundle's rank field `k.w156149 E C' hg` supplies the explicit values `g` (m = 1) and `(2m−1)(g−1)` (m ≥ 2).\n\n## Step 3 — FibreIdentities\n\n`w258732 : w207938 := w297497 w784104 (w867969 w784104) w896796`. `w297497 (k) (hN : w815387) (w377546 : w815941)` proves the iff: forward, from `IsModel` extract `fibre/proper/flat` and apply the `forward` direction of `hN` (NodeIdentities) to get the geometric-point disjunction; backward, from pullback + proper + flat + point condition, rebuild `IsModel` using `v455937 f h4` (geometric reducedness) and `w961102 k h1 h4` (the nodes condition). `w961102` is a substantive argument: it picks an affine open around `y`, localizes at a prime avoiding the bad locus (`w414660`, `w189907`, `v022429`), transfers the chart derivation along `IsLocalization.algEquiv` via `transfer`, and produces the required chart on `𝒳.basicOpen g`. The third input `w896796 : w580259 = w815941` is the affine-chart equivalence `v599059 f y b ↔ w266345 (primeIdealOf y).asIdeal b`, proved by a long explicit two-way translation between scheme-theoretic and ring-theoretic étale lifts (`exists_isAffineOpen_mem_and_subset`, `Spec.map_injective`, `HasRingHomProperty.Spec_iff`, `PrimeSpectrum.ext`, `w504215`).\n\n## Step 4 — GlobalModel\n\n`w538445 : w397225 := w540738 w784104 w771794.w688782.1 w771794.w688782.2.1`. `w540738` constructs an explicit curve over ℚ: `w909324 hb _ w064614 (w734984 ℚ).2` produces a number field `K` and `x, y ∈ K` with `y² = H(x)² + 4x⁴` (the explicit squarefree degree-8 polynomial, squarefreeness `w064614` certified by explicit Bézout coefficients, monic/degree via `w734984`), together with three ℚ-linearly independent differentials `x^i/y • D x`. Then `v847804` (a long construction: integral closure `v911682 O x`, properness/geometric reducedness via `w468206`, pullback pasting, derivation gluing `w189907`, and the stability criterion `w649625`) yields the curve `C` over ℚ with a stable model; `w897117` upgrades the genus bound from the three independent differentials to `3 ≤ C.genus`, hence `2 ≤ C.genus`.\n\n## Step 5 — ComputableBounds\n\n`w168218 : w749546 := w618655.w168218 (w303862 w784104) w985216 v785543`, where `w618655.w168218 (s : w019237) (f : w002254) (h : w374723) : w749546` works as follows: `h` (the computable triple conjunction, `v785543 = w606162.1`) supplies a computable `A` with `v798222 C g (1/(n+1)) (A (g,d,n))` for every curve of genus `g` over a degree-`d` number field; the four fields of `v798222` are exactly the four inequalities of the bound system `w901236 g d (1/(n+1)) (A (g,d,n))`; `s f` (the implication `bound_implies_height_implication`) converts this to `w117800 g d (1/(n+1)) (A (g,d,n))`; finally the monotonicity lemma `w558570` (`height_bound_monotone_in_epsilon`, proved by `gcongr` using `0 ≤ Δ` and `0 ≤ N l`) upgrades the ε = 1/(n+1) bound to every ε ≥ 1/(n+1).\n\nThe implication `s = w303862 w784104 = w266525 (w679156 w784104) (w702413 w784104) (w874288 w784104) (w543346 w784104)` is proved by `w266525`: given the data, `hD` (the log-term inequality `w506314 = w421296 (v761359 k)`) yields the transformation of `detDegree` at scales 2 and 1, giving `hk : κ ≤ v838020 C 2 − v838020 C 1`; the rank formula `hR` forces `n₁ ≤ n₂` (since `n₁ = g` and `n₂ = 3(g−1) ≥ g` for `g ≥ 2`), which with `Real.log_nonneg` controls the log-a correction; `hL` (`w990102`, height-one spectrum properties) rewrites the node-sum terms; and the four inequalities are assembled as `⟨(hF F C).1, hk.trans w747348, hδ … w583709, hk.trans w462446, hδ … w810668⟩`, where `hF : w002254` supplies the finiteness of `{l | nu C l ≠ 0}`.\n\nThe finiteness/characterization input `w985216 : w002254 := w133511.w985216 w688782.1 Scheme.w054894 w629437` proves, for each height-one prime `l`, `nu C l = 0 ↔ C.v718286 (valuationSubring l)` (forward via a case split `w184962` and `v392561`; backward via `iInf₂_le`), and finiteness via `w820286 C b`.\n\n## Conclusion\n\nAll seven conjuncts are theorems applied to the master bundle `w784104` (plus, for GlobalModel, the extra data `w688782.1`, `w688782.2.1`), and `w765667` merely re-packages them through `w164065.iff`.",
+  "key_lemmas": [
+   {
+    "lean": "w954115.w765667",
+    "claim": "BogomolovMiyaokaYau.Statement",
+    "role": "Final theorem: packages the seven components via w164065.iff.mpr ⟨w168218, w395860.1, w395860.2.1, w395860.2.2.1, w395860.2.2.2, w258732, w538445⟩."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w784104",
+    "claim": "w032377 (extended_scheme_full_bundle)",
+    "role": "Master bundle assembled from w771794 data; the single input to nearly every component."
+   },
+   {
+    "lean": "w439130.w893729.w052580.v761359",
+    "claim": "w032377 → w260015 (extended structure with fields w430965, w156149, gauge, points, …)",
+    "role": "Central constructor feeding SectionIdentities, DegreeIdentities, RankEq and the bounds chain."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w430965",
+    "claim": "w489971 (SectionIdentities)",
+    "role": "= (v761359 k).w430965, a direct projection."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w680951",
+    "claim": "w814609 (DegreeIdentities)",
+    "role": "Frame existence via w630211; index/cokernel identities via v761929; adelic positivity via gauge/points; transformation law via base change w421296."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w949403",
+    "claim": "w777837 (core of NodeIdentities)",
+    "role": "Formal-smoothness/thickness equivalence plus finiteness of the node set via compactness, finite subcover, Ideal.finite_factors and Finite.of_surjective."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w867969",
+    "claim": "w815387 (NodeIdentities)",
+    "role": "= w949403 k.v451400 (w154988 k) (w429407 …) w614923 (w844756 k) w896796."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w153102",
+    "claim": "w906366 (RankEq)",
+    "role": "Reduces finrank of GlobalSections to finrank of pluriforms via frames, then applies the bundle's rank field w156149."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w297497",
+    "claim": "w207938 (FibreIdentities)",
+    "role": "Iff between IsModel and pullback+proper+flat+pointwise smooth-or-node; backward direction uses v455937 and w961102."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w896796",
+    "claim": "w815941 (affine chart equivalence v599059 ↔ w266345)",
+    "role": "Explicit two-way translation between scheme-theoretic and ring-theoretic étale lifts; input to w297497."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w540738",
+    "claim": "w397225 (GlobalModel)",
+    "role": "Explicit curve over ℚ from y² = H(x)² + 4x⁴; constructs the stable model via v847804 and proves 3 ≤ genus via w897117."
+   },
+   {
+    "lean": "w439130.w618655.w168218",
+    "claim": "w019237 → w002254 → w374723 → w749546 (ComputableBounds)",
+    "role": "Combines the computable triple conjunction with the bounds implication and ε-monotonicity w558570."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w266525",
+    "claim": "w506314 → w906366 → w990102 → w267189 → w019237",
+    "role": "Derives the height bounds from the log-term inequality, rank formula, height-one spectrum properties and node-sum bound; key step hk : κ ≤ v838020 C 2 − v838020 C 1."
+   },
+   {
+    "lean": "w439130.w893729.w133511.w985216",
+    "claim": "w002254 (finiteness and characterization of nu)",
+    "role": "Proves nu C l = 0 ↔ v718286 and finiteness of the nonzero locus; the w002254 input to ComputableBounds."
+   },
+   {
+    "lean": "w439130.w618655.w558570",
+    "claim": "ε ≤ ε' → w117800 g d ε A → w117800 g d ε' A",
+    "role": "Monotonicity in ε, used to upgrade the ε = 1/(n+1) bound to arbitrary ε ≥ 1/(n+1)."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w746832.v847804",
+    "claim": "explicit stable model over O for a transcendental x with y² = aeval x (H² + 4X⁴)",
+    "role": "The heavy construction inside GlobalModel: integral closure, properness, reducedness, pullback pasting, derivation gluing, stability criterion w649625."
+   }
+  ],
+  "proof_techniques": [
+   "Term-mode assembly of a master Prop-valued bundle (w784104) and a central constructor (v761359); all identities are projections or applications of these.",
+   "Compactness/finite-subcover argument (isCompact_univ.elim_finite_subcover) plus Ideal.finite_factors and Finite.of_surjective to prove finiteness of the node set.",
+   "Rank comparison: frame transformation law (w421296 base change) plus rank formula to compare n₁ and n₂ and control the log-a correction.",
+   "ε-monotonicity (w558570) via gcongr with nonnegativity of Δ and local heights, upgrading a bound at ε = 1/(n+1) to all larger ε.",
+   "Explicit algebraic-number-theoretic construction over ℚ: squarefree polynomial H² + 4X⁴ certified by explicit Bézout coefficients (w064614), integral closure of 𝓞[X], derivation gluing, and a stability criterion.",
+   "Étale-lift translation between scheme and ring categories using Spec.map_injective, HasRingHomProperty.Spec_iff and PrimeSpectrum.ext.",
+   "Adelic analysis: ENNReal positivity/finiteness via gauge/points fields, rpow and mul_pos/mul_lt_top manipulations."
+  ],
+  "verbosity_notes": [
+   "The final theorem w765667 is a one-line term; the glue w164065.iff is a pure restatement identifying public names with obfuscated internal names (its source was not supplied, but the seven internal Props are definitionally equal to the public ones by unfolding).",
+   "w395860 is just a conjunction packaging of four already-proved theorems; w538445, w258732, w168218 are one-line term wrappers.",
+   "v785543 : w374723 := w606162.1 and w580259 := w815941 are trivial projection/abbreviation wrappers.",
+   "The structures w032377, w836271 (~70 fields), w325526 (~65 fields) and the record w652370 are enormous bundles; most fields are never used on the main path and could be replaced by targeted lemmas.",
+   "w784104's proof is a single anonymous-constructor term with ~18 fields drawn from w771794 — verbose but essentially a data aggregation.",
+   "Names are heavily obfuscated (w…, v…); the mathematical content is only recoverable from the public statement file's definitions, which match the internal ones by unfolding."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w954115.w765667",
+    "why": "Since Statement is by definition the conjunction and the internal Props are definitionally equal to the public ones, the theorem could be stated directly as ⟨w168218, w395860.1, …⟩ without the w164065.iff restatement layer."
+   },
+   {
+    "lean": "w439130.w893729.v785543",
+    "why": "Pure projection wrapper w606162.1; inline it."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w580259",
+    "why": "Definitional alias w815941; remove the extra name."
+   },
+   {
+    "lean": "w439130.w893729.w052580.w395860",
+    "why": "Conjunction packaging of four theorems; the four components could be stated separately."
+   },
+   {
+    "lean": "w439130.w285463.v861911.w652370",
+    "why": "Giant ~70-field record of field assignments; only a handful of fields are used downstream, so it could be split into the few needed lemmas."
+   }
+  ],
+  "remaining_gaps": [
+   "w164065.iff (the glue equivalence) is not in the supplied source; its exact statement is taken from the outline, though the definitional matching of the seven Props is verifiable from the given definitions.",
+   "w901236 (genus_height_bound_system) is referenced but its definition is not supplied; its four-fold conjunction shape is inferred from the exact ⟨nodal, w408426, w717044, w814668⟩ in w168218 and the conclusion of w266525.",
+   "Several intermediate Props remain opaque: w625153, w506314, w990102, w267189, w260015's field list (only w430965 and w156149 are visible in use), v838020, w581314, w579827, v259673, v718286, w266345, w094155, w455937; their content is inferred from usage.",
+   "The full argument list of w606162 (the computable triple conjunction) and of w421296/w630211/v761929/w147235 is only partially visible; the proof of w168218 pins down how they are used but not their exact statements.",
+   "The definitional equality between public and internal Props was checked by hand from the statement file, not machine-verified here."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 64858,
+  "total_tokens": 85348,
+  "completion_tokens": 20490,
+  "completion_tokens_details": {
+   "reasoning_tokens": 13162
+  }
+ },
+ "finish_reason": "stop"
+}

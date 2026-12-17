@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/homogeneous_poly_coeff_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/homogeneous_poly_coeff_bound.lean (project-03; old path P/M67592.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M67592.lean" data-proposed="Modules/homogeneous_poly_coeff_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/homogeneous_poly_coeff_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/homogeneous_poly_coeff_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M67592.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/homogeneous_poly_coeff_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M67592.lean</code> · old module <code>P.M67592</code> · proposed module <code>Modules.homogeneous_poly_coeff_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">130 lines</span>
+    <span class="pill">7,354 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M67592.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/product_over_places_equals_product_over_embeddings.html">Modules/product_over_places_equals_product_over_embeddings.lean</a> <span class="small muted">old: P/M31320.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/schmidt_subspace_height_bound_complex_coeffs.html">Modules/schmidt_subspace_height_bound_complex_coeffs.lean</a> <span class="small muted">old: P/M13733.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u86584"><span class="mini-kind">theorem</span> homogeneous_poly_coeff_bound</a></li><li><a href="#u86585"><span class="mini-kind">theorem</span> log_height_bound_system</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u86584" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86584">homogeneous_poly_coeff_bound</a><code class="decl-old">w277889.w406734</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M67592.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_poly_coeff_bound {K κ : Type} [Field K] [Fintype κ] (v : AbsoluteValue K ℝ) {P : MvPolynomial (Option κ) K}
+    {n : ℕ} (hP : P.IsHomogeneous n) {u : K} {w : κ → K} (h : eval (fun o =&gt; o.elim u w) P = 0) {b l : ℝ}
+    (hb : ∀ d, v (P.coeff d) ≤ b) (hl : 1 ≤ l) (boolean_component_weight : ∀ s ⊆ P.support, ∀ (x : (Option κ →₀ ℕ) → K) (r : ℝ), 0 ≤ r →
+      (∀ d ∈ s, v (x d) ≤ r) → v (∑ d ∈ s, x d) ≤ l * r) :
+    v (P.coeff (Finsupp.single none n)) * v u ≤ l * b * ⨆ i, v (w i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w406734 {K κ : Type} [Field K] [Fintype κ] (v : AbsoluteValue K ℝ) {P : MvPolynomial (Option κ) K}
+    {n : ℕ} (hP : P.IsHomogeneous n) {u : K} {w : κ → K} (h : eval (fun o =&gt; o.elim u w) P = 0) {b l : ℝ}
+    (hb : ∀ d, v (P.coeff d) ≤ b) (hl : 1 ≤ l) (w573381 : ∀ s ⊆ P.support, ∀ (x : (Option κ →₀ ℕ) → K) (r : ℝ), 0 ≤ r →
+      (∀ d ∈ s, v (x d) ≤ r) → v (∑ d ∈ s, x d) ≤ l * r) :
+    v (P.coeff (Finsupp.single none n)) * v u ≤ l * b * ⨆ i, v (w i)</pre></details><div class="docstring"><p class="stmt">For a homogeneous multivariate polynomial vanishing at_matrix_step_filtration_foundations a point, the coefficient at_matrix_step_filtration_foundations the distinguished variable times v(u) is bounded by l*b*sup_weight_diagonalizability_3(v(w_i)).</p><p class="mean">Bounds a specific coefficient of a homogeneous polynomial via absolute values.</p></div><div class="decl-meta small muted">lines 8–60 · proof 2471 B · sig 518 B · tags: polynomial, absolute_value, bound, homogeneous</div></section><section class="decl" id="u86585" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86585">log_height_bound_system</a><code class="decl-old">w277889.w209817</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M67592.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_height_bound_system {K κ J : Type} [Field K] [NumberField K] [Fintype κ] [Fintype J]
+    {P : J → MvPolynomial (Option κ) K} {n l b B : ℕ} (w513829 : Fintype.card J ≤ B) (hP : ∀ j, (P j).IsHomogeneous n)
+    (hn : ∀ j, (P j).coeff (Finsupp.single none n) ≠ 0) (hl : ∀ j, (P j).support.card ≤ l)
+    (hb : ∀ (v : AbsoluteValue K ℝ) j d, v ((P j).coeff d) ≤ b ∧ (IsNonarchimedean v → v ((P j).coeff d) ≤ 1))
+    {u : J → K} {w : κ → K} (h : ∀ j, eval (fun o =&gt; o.elim (u j) w) (P j) = 0) :
+    logHeight u ≤ logHeight w + (l + b * B : ℕ) * finrank ℚ K</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w209817 {K κ J : Type} [Field K] [NumberField K] [Fintype κ] [Fintype J]
+    {P : J → MvPolynomial (Option κ) K} {n l b B : ℕ} (w513829 : Fintype.card J ≤ B) (hP : ∀ j, (P j).IsHomogeneous n)
+    (hn : ∀ j, (P j).coeff (Finsupp.single none n) ≠ 0) (hl : ∀ j, (P j).support.card ≤ l)
+    (hb : ∀ (v : AbsoluteValue K ℝ) j d, v ((P j).coeff d) ≤ b ∧ (IsNonarchimedean v → v ((P j).coeff d) ≤ 1))
+    {u : J → K} {w : κ → K} (h : ∀ j, eval (fun o =&gt; o.elim (u j) w) (P j) = 0) :
+    logHeight u ≤ logHeight w + (l + b * B : ℕ) * finrank ℚ K</pre></details><div class="docstring"><p class="stmt">For a system of homogeneous polynomials over a number field_witt_vector_filtration_main vanishing at_matrix_step_filtration_foundations a point, logHeight(u) ≤ logHeight(w) + (l + b*B)*finrank(ℚ,K).</p><p class="mean">Bounds the logarithmic height of a solution to a polynomial system.</p></div><div class="decl-meta small muted">lines 62–131 · proof 3694 B · sig 590 B · tags: height, number_field, polynomial, system</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u86584" data-anchor="u86584">homogeneous_poly_coeff_bound</a><a href="#u86585" data-anchor="u86585">log_height_bound_system</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

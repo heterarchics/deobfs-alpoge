@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sum_integral_indicator_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sum_integral_indicator_bound.lean (project-zeros; old path P/M84118.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M84118.lean" data-proposed="Modules/sum_integral_indicator_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/sum_integral_indicator_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sum_integral_indicator_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M84118.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sum_integral_indicator_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M84118.lean</code> · old module <code>P.M84118</code> · proposed module <code>Modules.sum_integral_indicator_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">149 lines</span>
+    <span class="pill">9,979 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/integrable_inv_on_Icc.html">Modules/integrable_inv_on_Icc.lean</a> <span class="small muted">old: P/M96760.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/exponential_sum_estimate.html">Modules/exponential_sum_estimate.lean</a> <span class="small muted">old: P/M59428.lean</span></li><li><a href="../../../docs/project-zeros/Modules/sum_discrepancy_bounded_by_two_intervals.html">Modules/sum_discrepancy_bounded_by_two_intervals.lean</a> <span class="small muted">old: P/M46582.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u293330"><span class="mini-kind">theorem</span> sum_integral_indicator_bound</a></li><li><a href="#u293331"><span class="mini-kind">theorem</span> integral_bound_by_total_length</a></li><li><a href="#u293332"><span class="mini-kind">theorem</span> exp_approximation_bounds</a></li><li><a href="#u293333"><span class="mini-kind">theorem</span> log_mul_exp_simplify</a></li><li><a href="#u293334"><span class="mini-kind">theorem</span> log_ratio_bound_by_exp</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u293330" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293330">sum_integral_indicator_bound</a><code class="decl-old">w883580.w742362.w705560</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M84118.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sum_integral_indicator_bound {S : Set ℝ} (hS : MeasurableSet S) {A : ℕ} (f : ℕ → ℝ → ℝ)
+    (hf : ∀ α, Measurable (f α)) {P₁ Q₁ P₂ Q₂ : ℝ} (u U v V : ℕ → ℝ) (hP₁ : 0 &lt; P₁) (hP₂ : 0 &lt; P₂)
+    (w740920 : P₁ ≤ Q₁) (w501043 : P₂ ≤ Q₂) (hu : ∀ α &lt; A, 0 &lt; u α ∧ u α ≤ U α)
+    (boolean_component_weight : ∀ α &lt; A, 0 &lt; v α ∧ v α ≤ V α)
+    (hnn : ∀ α &lt; A, ∀ μ ∈ S, 0 ≤ f α μ)
+    (h1 : ∀ α &lt; A, ∀ μ ∈ S, f α μ ≤ (Set.Icc P₁ Q₁).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc P₂ Q₂).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc (u α) (U α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc (v α) (V α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ)
+    (h2 : ∀ μ ∈ S, ∑ α ∈ Finset.range A, f α μ ≤ (Set.Icc P₁ Q₁).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc P₂ Q₂).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      ∑ α ∈ Finset.range A, ((Set.Icc (u α) (U α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+        (Set.Icc (v α) (V α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ)) :
+    ∑ α ∈ Finset.range A, ∫ μ in S, f α μ ≤ (Real.log Q₁ - Real.log P₁) + (Real.log Q₂ - Real.log P₂) +
+      ∑ α ∈ Finset.range A, ((Real.log (U α) - Real.log (u α)) + (Real.log (V α) - Real.log (v α)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w705560 {S : Set ℝ} (hS : MeasurableSet S) {A : ℕ} (f : ℕ → ℝ → ℝ)
+    (hf : ∀ α, Measurable (f α)) {P₁ Q₁ P₂ Q₂ : ℝ} (u U v V : ℕ → ℝ) (hP₁ : 0 &lt; P₁) (hP₂ : 0 &lt; P₂)
+    (w740920 : P₁ ≤ Q₁) (w501043 : P₂ ≤ Q₂) (hu : ∀ α &lt; A, 0 &lt; u α ∧ u α ≤ U α)
+    (w573381 : ∀ α &lt; A, 0 &lt; v α ∧ v α ≤ V α)
+    (hnn : ∀ α &lt; A, ∀ μ ∈ S, 0 ≤ f α μ)
+    (h1 : ∀ α &lt; A, ∀ μ ∈ S, f α μ ≤ (Set.Icc P₁ Q₁).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc P₂ Q₂).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc (u α) (U α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc (v α) (V α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ)
+    (h2 : ∀ μ ∈ S, ∑ α ∈ Finset.range A, f α μ ≤ (Set.Icc P₁ Q₁).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      (Set.Icc P₂ Q₂).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+      ∑ α ∈ Finset.range A, ((Set.Icc (u α) (U α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ +
+        (Set.Icc (v α) (V α)).indicator (fun μ : ℝ =&gt; 1 / μ) μ)) :
+    ∑ α ∈ Finset.range A, ∫ μ in S, f α μ ≤ (Real.log Q₁ - Real.log P₁) + (Real.log Q₂ - Real.log P₂) +
+      ∑ α ∈ Finset.range A, ((Real.log (U α) - Real.log (u α)) + (Real.log (V α) - Real.log (v α)))</pre></details><div class="docstring"><p class="stmt">The sum of integrals of measurable functions f_α over S is bounded by sums of log-differences from indicator intervals of 1/μ.</p><p class="mean">Integral estimate using indicator functions of reciprocal on intervals.</p></div><div class="decl-meta small muted">lines 13–96 · proof 5216 B · sig 1332 B · tags: integral, measure, bound, indicator</div></section><section class="decl" id="u293331" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293331">integral_bound_by_total_length</a><code class="decl-old">w883580.w742362.w601288</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M84118.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_bound_by_total_length {A : ℕ} (φ : ℝ → ℝ) (hφ : ∀ μ, 0 ≤ φ μ) (V : ℕ → ℝ) {W : ℝ}
+    (hV : ∀ α &lt; A, 0 ≤ V α) (hW : 0 ≤ W)
+    (h : ∀ μ, A * φ μ ≤ ∑ α ∈ Finset.range A, (Set.Icc 0 (V α)).indicator (fun _ : ℝ =&gt; (1 : ℝ)) μ +
+      (Set.Icc 0 W).indicator (fun _ : ℝ =&gt; (1 : ℝ)) μ) :
+    A * ∫ μ in Set.Ioi (0 : ℝ), φ μ ≤ ∑ α ∈ Finset.range A, V α + W</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w601288 {A : ℕ} (φ : ℝ → ℝ) (hφ : ∀ μ, 0 ≤ φ μ) (V : ℕ → ℝ) {W : ℝ}
+    (hV : ∀ α &lt; A, 0 ≤ V α) (hW : 0 ≤ W)
+    (h : ∀ μ, A * φ μ ≤ ∑ α ∈ Finset.range A, (Set.Icc 0 (V α)).indicator (fun _ : ℝ =&gt; (1 : ℝ)) μ +
+      (Set.Icc 0 W).indicator (fun _ : ℝ =&gt; (1 : ℝ)) μ) :
+    A * ∫ μ in Set.Ioi (0 : ℝ), φ μ ≤ ∑ α ∈ Finset.range A, V α + W</pre></details><div class="docstring"><p class="stmt">If A·φ(μ) is dominated by the sum of indicator functions of intervals [0,V_α] and [0,vojta_zmod_two_field], then A times the integral of φ over (0,∞) is at_matrix_step_filtration_foundations most the sum of V_α plus W.</p><p class="mean">Converts a pointwise domination bound into an integral bound.</p></div><div class="decl-meta small muted">lines 98–128 · proof 1877 B · sig 415 B · tags: integral, bound, measure, indicator</div></section><section class="decl" id="u293332" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293332">exp_approximation_bounds</a><code class="decl-old">w883580.w742362.w451281</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M84118.lean&amp;line=130">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exp_approximation_bounds {β&#x27; L s X : ℝ} (hβ&#x27; : 0 &lt; β&#x27;) (hX : β&#x27; * Real.exp L = X) (h1 : L - 1 / 10 ≤ s)
+    (h2 : s ≤ L + 1 / 10) : 9 / 10 * X ≤ β&#x27; * Real.exp s ∧ β&#x27; * Real.exp s ≤ 10 / 9 * X</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w451281 {β&#x27; L s X : ℝ} (hβ&#x27; : 0 &lt; β&#x27;) (hX : β&#x27; * Real.exp L = X) (h1 : L - 1 / 10 ≤ s)
+    (h2 : s ≤ L + 1 / 10) : 9 / 10 * X ≤ β&#x27; * Real.exp s ∧ β&#x27; * Real.exp s ≤ 10 / 9 * X</pre></details><div class="docstring"><p class="stmt">If β&#x27;·exp(L)=X and s is within 1/10 of L, then β&#x27;·exp(s) is between (9/10)X and (10/9)X.</p><p class="mean">Multiplicative approximation_predicate_transfer_bounds of exp when the exponent is slightly perturbed.</p></div><div class="decl-meta small muted">lines 130–141 · proof 339 B · sig 201 B · tags: exponential, approximation, bound</div></section><section class="decl" id="u293333" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293333">log_mul_exp_simplify</a><code class="decl-old">w883580.w742362.w226119</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M84118.lean&amp;line=143">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_mul_exp_simplify {β&#x27; : ℝ} (hβ&#x27; : 0 &lt; β&#x27;) (s : ℝ) : Real.log (β&#x27; * Real.exp s) = Real.log β&#x27; + s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w226119 {β&#x27; : ℝ} (hβ&#x27; : 0 &lt; β&#x27;) (s : ℝ) : Real.log (β&#x27; * Real.exp s) = Real.log β&#x27; + s</pre></details><div class="docstring"><p class="stmt">For β&#x27;&gt;0, log(β&#x27;·exp(s)) = log(β&#x27;) + s.</p><p class="mean">Simplifies the logarithm of a product of a constant_polynomial_degree_bound_instances and an exponential.</p></div><div class="decl-meta small muted">lines 143–145 · proof 71 B · sig 104 B · tags: logarithm, exponential, identity</div></section><section class="decl" id="u293334" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293334">log_ratio_bound_by_exp</a><code class="decl-old">w883580.w742362.w607482</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M84118.lean&amp;line=147">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_ratio_bound_by_exp {x y η : ℝ} (hx : 0 &lt; x) (hy : 0 &lt; y) (h : y &lt; x * Real.exp η) :
+    Real.log y - Real.log x ≤ η</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w607482 {x y η : ℝ} (hx : 0 &lt; x) (hy : 0 &lt; y) (h : y &lt; x * Real.exp η) :
+    Real.log y - Real.log x ≤ η</pre></details><div class="docstring"><p class="stmt">If y &lt; x_algebraic_group_decomposition·exp(η) with x_algebraic_group_decomposition,y&gt;0, then log(y) - log(x_algebraic_group_decomposition) ≤ η.</p><p class="mean">Converts a multiplicative upper bound into an additive logarithmic bound.</p></div><div class="decl-meta small muted">lines 147–152 · proof 120 B · sig 120 B · tags: logarithm, inequality, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u293330" data-anchor="u293330">sum_integral_indicator_bound</a><a href="#u293331" data-anchor="u293331">integral_bound_by_total_length</a><a href="#u293332" data-anchor="u293332">exp_approximation_bounds</a><a href="#u293333" data-anchor="u293333">log_mul_exp_simplify</a><a href="#u293334" data-anchor="u293334">log_ratio_bound_by_exp</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

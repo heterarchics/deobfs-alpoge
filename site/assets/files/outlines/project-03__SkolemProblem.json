@@ -1,0 +1,706 @@
+{
+ "spine": "project-03__SkolemProblem",
+ "project": "project-03",
+ "statement": "SkolemProblem",
+ "status": "ok",
+ "glossary_refs": 98,
+ "result": {
+  "statement_plain": "The public theorem `SkolemProblem.Statement` is a conjunction of seven assertions about integer linear-recurrence sequences. (1) `SkolemDecidable`: the predicate \"does the list-recurrence `recSeqList c u0` ever hit 0?\" is computable (`list_recurrence_zero_decidable`). (2) `SkolemZeroSet`: the zero set of `recSeqList` is described by a finite list of exceptional indices together with finitely many arithmetic progressions covering all zeros beyond a bound (`recurrence_zero_set_characterization`). (3) `skolemBound_explicit`: `skolemExplicit N M` (the auxiliary parameter `T(N,M)`) is an explicit Skolem bound, i.e. every zero of `recSeq N c u0` occurs at an index `≤ skolemExplicit N M` (`bounded_hitting_time`). (4) `computable_skolemExplicit`: `skolemExplicit` is computable in `(N,M)`. (5) `positivityDecision`: positivity `∀ m, 0 ≤ listRecurrence a init m` of a simple list-recurrence is decided by a computable Boolean function (`exists_computable_nonnegativity_checker`). (6) `skolemZerosPeriodic_explicit`: the zeros of `recSeq N c u0` are eventually periodic with period `skolemPeriod N` and threshold `skolemExplicit N M` (`bounded_solution_existence`). (7) `positivity_explicit`: `signsExplicit` (the iterated doubling bound `w494064`) is simultaneously a positivity threshold (`eventual_nonnegativity_property`) and a positivity finite-check bound (`finite_nonnegativity_property`).",
+  "definitions": [
+   {
+    "lean": "SkolemProblem.AbcStatement.tower",
+    "proposed_name": "tower",
+    "meaning": "Iterated power-of-two tower: `tower 0 x = x`, `tower (h+1) x = 2 ^ tower h x`; used inside `skolemExplicit`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.recStep",
+    "proposed_name": "recStep",
+    "meaning": "One step of the Skolem recurrence on `Fin N → ℤ`: shift forward, or at the end take the linear combination `∑ c i * s (rev i)`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.recSeq",
+    "proposed_name": "recSeq",
+    "meaning": "The `k`-th term of the Skolem recurrence started from `u0`, obtained by iterating `recStep` `k` times."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.SkolemBound",
+    "proposed_name": "SkolemBound",
+    "meaning": "`B` is a Skolem bound if every zero of `recSeq N c u0` occurs at some index `≤ B N M`; glossary name `bounded_hitting_time` (`w859300`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.recSeqList",
+    "proposed_name": "recSeqList",
+    "meaning": "List-encoded version of `recSeq`, reading coefficients from a `List ℤ`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.SkolemDecidable",
+    "proposed_name": "SkolemDecidable",
+    "meaning": "Computability of the predicate `∃ k, recSeqList c u0 k = 0`; glossary name `list_recurrence_zero_decidable` (`w903774`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.SkolemZeroSet",
+    "proposed_name": "SkolemZeroSet",
+    "meaning": "Existence of a computable description of the zero set as a finite list plus finitely many arithmetic progressions; glossary name `recurrence_zero_set_characterization` (`w328611`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.IsLinearRecurrence",
+    "proposed_name": "IsLinearRecurrence",
+    "meaning": "`u (m+k) = ∑ a i * u (m+i)` for all `m`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.recurrenceCharPoly",
+    "proposed_name": "recurrenceCharPoly",
+    "meaning": "Characteristic polynomial `X^k - ∑ C(a i) X^i` over `ℚ`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.IsSimpleRecurrence",
+    "proposed_name": "IsSimpleRecurrence",
+    "meaning": "Linear recurrence with separable characteristic polynomial, nonzero constant term, and coefficient/initial-data bounded by `H`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.torsionBound",
+    "proposed_name": "torsionBound",
+    "meaning": "`(2d)^(d+1)`, a torsion/order bound used in `skolemPeriod` and in the positivity bounds `sup_bound_A_C_k_H`/`sup_bound_A_C_k_H_with_extra`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.ZerosPeriodicFrom",
+    "proposed_name": "ZerosPeriodicFrom",
+    "meaning": "Beyond index `B`, `f k = 0` depends only on `k % L`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.skolemPeriod",
+    "proposed_name": "skolemPeriod",
+    "meaning": "`(torsionBound N!)!`, the eventual period of the zero set; glossary name `double_factorial_bound_w558593` (`w558593`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.SkolemZerosPeriodic",
+    "proposed_name": "SkolemZerosPeriodic",
+    "meaning": "Zeros of `recSeq` are eventually periodic with period `P N` and threshold `B N M`; glossary name `bounded_solution_existence_w619953` (`w619953`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.skolemExplicit",
+    "proposed_name": "skolemExplicit",
+    "meaning": "The explicit Skolem bound built from `N!`, `((2N!)^(N!+1))!`, a tower term, and polynomial factors; glossary name `auxiliary_parameter_T` (`w490258`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.PositivityThresholdWith",
+    "proposed_name": "PositivityThresholdWith",
+    "meaning": "If `u` is eventually nonnegative and `N k H ≤ m`, then `0 ≤ u m`; glossary name `eventual_nonnegativity_property` (`w438141`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.PositivityFiniteWith",
+    "proposed_name": "PositivityFiniteWith",
+    "meaning": "If `0 ≤ u m` for all `m ≤ N k H`, then `0 ≤ u m` for all `m`; glossary name `finite_nonnegativity_property` (`w682054`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.recurrenceStep",
+    "proposed_name": "recurrenceStep",
+    "meaning": "List step: drop the head and append the linear combination `∑ a i * w i`."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.listRecurrence",
+    "proposed_name": "listRecurrence",
+    "meaning": "`m`-th term of the list recurrence, head of the `m`-fold iterate; glossary name `iterate_head_value` (`w875853`)."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.IsSimpleList",
+    "proposed_name": "IsSimpleList",
+    "meaning": "List version of `IsSimpleRecurrence`: matching lengths, separable char. poly, nonzero constant term."
+   },
+   {
+    "lean": "SkolemProblem.Arithmetic.Roth.Subspace.signsExplicit",
+    "proposed_name": "signsExplicit",
+    "meaning": "Seven-fold iterated `2^x` applied to `k! + H + 490`; glossary name `iterated_doubling_bound` (`w494064`)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w339044",
+    "proposed_name": "vanishing_sum_bound",
+    "meaning": "If a weighted polynomial-evaluation sum vanishes at integer `k` with some nonzero term, then `|k|` is bounded by `A n e d * (1 + Mahler-type term + log |disc K|)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w548476",
+    "proposed_name": "discriminant_bound_by_height_w548476",
+    "meaning": "For a degree-`d` number field generated by `Fin n → F`, `log |disc F| ≤ C n d * (1 + Mahler measure of α)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w308392",
+    "proposed_name": "infinite_place_lower_bound_w308392",
+    "meaning": "For `k` above a logarithmic threshold, at each infinite place the sum of polynomial evaluations times powers of `α` is bounded below by `α_i^k` times an exponential factor; the key positivity input."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w707927",
+    "proposed_name": "sup_bound_A_C_k_H",
+    "meaning": "`sup_{d ≤ k!} torsionBound d * (sup_{n ≤ k} bound_A_n_d_h_D A n d (bound_k_H_d k H d) (C k d * (1 + k*H)) + 1)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w114975",
+    "proposed_name": "sup_bound_A_C_k_H_with_extra",
+    "meaning": "Same as `sup_bound_A_C_k_H` but with an extra additive term `bound_n_d_h n d (bound_k_H_d k H d)` inside the inner supremum."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w795934",
+    "proposed_name": "main_threshold",
+    "meaning": "`threshold_bound_formula_w357055 (sup_rank_bound A n d t) (sup_range_function R n e d) + 1`, the abstract bound used in the positivity assembly `main_result_infinite_place_uniform_bound`."
+   },
+   {
+    "lean": "SkolemProblem.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The conjunction of the seven public assertions proved by the spine."
+   },
+   {
+    "lean": "w106464.w765667",
+    "proposed_name": "skolem_statement_holds",
+    "meaning": "The Skolem problem statement is true (proven)."
+   },
+   {
+    "lean": "w106464.w118672",
+    "proposed_name": "skolem_statement_decomposition",
+    "meaning": "`Statement` equals a conjunction of seven type-membership conditions involving recurrence, decidability, and positivity properties."
+   },
+   {
+    "lean": "w106464.w685450",
+    "proposed_name": "skolem_problem_definitions_equivalence",
+    "meaning": "All definitions in the `SkolemProblem` namespace are definitionally equal to their counterparts in the proved version."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w633003",
+    "proposed_name": "list_recurrence_zero_decidable_w633003",
+    "meaning": "The opaque proposition `list_recurrence_zero_decidable` holds for the list-based recurrence."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w569129",
+    "proposed_name": "complexity_from_computability_result",
+    "meaning": "Given computability of the recurrence solver, any computable bound function yields a complexity bound for `list_recurrence_zero_decidable`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w376756",
+    "proposed_name": "complexity_from_computability",
+    "meaning": "Given computability of the recurrence solver, any computable bound function `B` yields a complexity bound `w903774`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w094446",
+    "proposed_name": "recurrence_zero_set_characterization_w094446",
+    "meaning": "The opaque proposition `recurrence_zero_set_characterization` holds, characterizing the zero-hit set."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w933520",
+    "proposed_name": "computable_skolem_conjecture_restatement",
+    "meaning": "The main result restates the computable Skolem conjecture under computability and bounded-solution hypotheses."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w934514",
+    "proposed_name": "computable_skolem_conjecture",
+    "meaning": "Under hypothesis `w092997`, for all computable `P`, `B` satisfying `w619953`, property `w328611` holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w433524",
+    "proposed_name": "bounded_hitting_time_holds_for_auxiliary_T",
+    "meaning": "The bounded hitting time property holds when instantiated with the auxiliary parameter `T(N, M)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w129356",
+    "proposed_name": "property_w091193_of_A_C",
+    "meaning": "For any functions `A : ℕ → ℕ → ℕ → ℕ` and `C : ℕ → ℕ → ℕ`, property `w091193` (`alternative_bound_property`) holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w091193",
+    "proposed_name": "alternative_bound_property",
+    "meaning": "Given properties of `A` and `C`, the composed function `final_bound_acn A C` satisfies `bounded_hitting_time`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w215774",
+    "proposed_name": "computable_sub_w215774",
+    "meaning": "The binary subtraction function (`w490258`, i.e. `auxiliary_parameter_T`) is computable in two arguments."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w826278",
+    "proposed_name": "primrec_sub",
+    "meaning": "The binary subtraction function (`w490258`) is primitive recursive in two arguments; `.to_comp` gives `Computable₂`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w351699",
+    "proposed_name": "exists_computable_nonnegativity_checker",
+    "meaning": "There exists a computable function on pairs of integer lists that decides whether all values of a function are nonnegative."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w395580",
+    "proposed_name": "decidability_with_computable_oracle_w395580",
+    "meaning": "Assuming a computable oracle, a computable Boolean predicate decides nonnegativity of the iterated sequence."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w457890",
+    "proposed_name": "decidability_with_computable_oracle_w457890",
+    "meaning": "Assuming a certain oracle, there exists a computable Boolean predicate deciding nonnegativity of the iterated sequence."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w695144",
+    "proposed_name": "bounded_solution_existence_composition",
+    "meaning": "Bounded solution existence holds for the double-factorial bound and auxiliary parameter `T` constructions."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w197150",
+    "proposed_name": "property_w809945_of_A_C",
+    "meaning": "For any functions `A : ℕ → ℕ → ℕ → ℕ` and `C : ℕ → ℕ → ℕ`, property `w809945` (`combined_bound_property_w809945`) holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w809945",
+    "proposed_name": "combined_bound_property_w809945",
+    "meaning": "Given properties of `A` and `C`, the composed bound function `cumulative_bound_sum A C` satisfies `bounded_solution_existence`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w994191",
+    "proposed_name": "w494064_is_fast_growing_and_regularity",
+    "meaning": "`w438141 w494064` and `w682054 w494064` both hold, i.e. `signsExplicit` satisfies both positivity properties."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w843925",
+    "proposed_name": "theorem_w571622",
+    "meaning": "For any 4-ary function `A` and binary function `C` on naturals, `w571622 A C` (`combined_threshold_property`) holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w571622",
+    "proposed_name": "combined_threshold_property",
+    "meaning": "Given `A` and `C` satisfying certain properties, the combined thresholds satisfy both eventual and finite nonnegativity."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w462195",
+    "proposed_name": "w114975_le_w494064",
+    "meaning": "Under growth-bound hypotheses on `S` and `R`, `sup_bound_A_C_k_H_with_extra (main_threshold S R doubled_count_formula) dim_bound_base k H ≤ iterated_doubling_bound k H`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w556316",
+    "proposed_name": "w707927_le_w114975",
+    "meaning": "For any functions `A`, `C` and naturals `k`, `H`, `sup_bound_A_C_k_H A C k H ≤ sup_bound_A_C_k_H_with_extra A C k H`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w425465",
+    "proposed_name": "final_bound_le_auxiliary_parameter",
+    "meaning": "The final composite bound (`final_bound_acn`) at `(N, M)` is bounded above by the auxiliary parameter `T(N, M)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w490258",
+    "proposed_name": "auxiliary_parameter_T",
+    "meaning": "Defines a natural number `T(N,M)` built from factorials, powers, and nested arithmetic expressions in `N` and `M`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w859300",
+    "proposed_name": "bounded_hitting_time",
+    "meaning": "Asserts existence of a bound `B(N,M)` on the number of steps for the recurrence to reach zero, given bounded inputs."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w619953",
+    "proposed_name": "bounded_solution_existence_w619953",
+    "meaning": "For all `N`, `M`, coefficient vector `c`, and initial vector `u0` bounded by `M`, `P(N) > 0` and a certain bound `B(N,M)` holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w315025",
+    "proposed_name": "cumulative_bound_sum",
+    "meaning": "Sum over `N'` in `[0,N]` of `double_factorial_bound(N')*(w822122(A,C,N',M)+1)` plus `N`, accumulating bounds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w692589",
+    "proposed_name": "final_bound_acn",
+    "meaning": "Adds `double_factorial_bound(N)` to `cumulative_bound_sum(A,C,N,M)` to produce the final composite bound."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w558593",
+    "proposed_name": "double_factorial_bound_w558593",
+    "meaning": "Defines the double-factorial bound as `(N!)!` computed via the helper `power_2d_d_plus_1` applied twice to `N!`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w903774",
+    "proposed_name": "list_recurrence_zero_decidable_w903774",
+    "meaning": "The predicate checking whether the list-based recurrence ever reaches zero is computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w328611",
+    "proposed_name": "recurrence_zero_set_characterization_w328611",
+    "meaning": "The set of `k` where the recurrence hits zero is characterized by a finite list and periodicity data, computably."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w438141",
+    "proposed_name": "eventual_nonnegativity_property",
+    "meaning": "`N k H` is an eventual-nonnegativity threshold: if `u` is eventually nonneg, then `u m ≥ 0` for all `m ≥ N k H`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w682054",
+    "proposed_name": "finite_nonnegativity_property",
+    "meaning": "`N k H` is a finite-nonnegativity threshold: if `u m ≥ 0` for all `m ≤ N k H`, then `u m ≥ 0` for all `m`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w494064",
+    "proposed_name": "iterated_doubling_bound",
+    "meaning": "Defines a natural number as 7-fold iteration of `x ↦ 2^x` applied to `k! + H + 490`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w955737",
+    "proposed_name": "vanishing_bound_uniform",
+    "meaning": "A function `A(n,e,d)` provides a uniform constant for the vanishing-sum bound for all `n, e, d`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w937905",
+    "proposed_name": "uniform_discriminant_bound_w937905",
+    "meaning": "A function `C(n,d)` provides a discriminant bound for all `n,d`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w283715",
+    "proposed_name": "infinite_place_bound_uniform",
+    "meaning": "A function `A(n,e,d,t)` provides a uniform constant for the infinite-place lower bound for all parameters with `n≥2`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w797821",
+    "proposed_name": "infinite_place_bound_computable",
+    "meaning": "There exists a computable function `A(n,e,d,t)` giving a uniform constant for the infinite-place lower bound."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w425891",
+    "proposed_name": "double_exponential_tower_bound",
+    "meaning": "Defines a double-exponential bound `2^(2^(iterated_power_tower 4 (n+e+d+440)))` in parameters `n, e, d`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w645293",
+    "proposed_name": "dim_bound_base",
+    "meaning": "Defines `2*N + r + 1` as a natural-number quantity parameterized by `N` and `r`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w464577",
+    "proposed_name": "vanishing_bound_uniform_instance",
+    "meaning": "A specific opaque function satisfies the uniform vanishing-sum bound property for all `n, e, d`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w555761",
+    "proposed_name": "relation_property_instance",
+    "meaning": "An opaque binary relation holds between two opaque objects from the discriminant-bound construction."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w623125",
+    "proposed_name": "computability_of_recurrence_solver_w623125",
+    "meaning": "The proposition `computability_of_recurrence_solver` holds: the function solving the recurrence problem from integer lists and a natural index is computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w746035",
+    "proposed_name": "defined_function_is_computable",
+    "meaning": "The opaque object `defined_natural_function` is a computable function of two arguments."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w553258",
+    "proposed_name": "opaque_relation_holds_for_defined_function",
+    "meaning": "An opaque predicate `bounded_hitting_time` holds for the opaque object `defined_natural_function`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w981212",
+    "proposed_name": "defined_natural_function_composite",
+    "meaning": "A noncomputable function of two naturals defined via composition of opaque operations including cumulative bounds and explicit constants."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w969478",
+    "proposed_name": "computability_of_key_bound_functions",
+    "meaning": "If functions `A` and `C` are computable, then the key bound functions (double-factorial bound, cumulative sum, final bound) are all computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w644945",
+    "proposed_name": "computability_of_key_functions",
+    "meaning": "If the functions `A` and `C` are computable, then three key functions (`w558593`, `w315025`, `w692589`) are also computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w217561",
+    "proposed_name": "computability_of_triple_function",
+    "meaning": "The function composing `bound_A_shifted`, `m21545_construction_b_abbrev`, and `doubled_count_formula` on a triple of naturals is computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w076162",
+    "proposed_name": "computable_pair_function_private",
+    "meaning": "The function mapping a pair of naturals to an opaque function applied to those components is computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w873792",
+    "proposed_name": "opaque_composition_applies_to_arguments",
+    "meaning": "An opaque predicate holds for a composition of several opaque functions applied to opaque arguments."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w547858",
+    "proposed_name": "infinite_place_bound_computability",
+    "meaning": "The infinite-place lower bound admits a computable uniform constant function `A(n,e,d,t)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w636341",
+    "proposed_name": "computability_of_opaque_fn",
+    "meaning": "The function `dim_bound_base` (taking a pair of naturals) is computable."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w473443",
+    "proposed_name": "exists_zero_up_to_n",
+    "meaning": "Defines a recursive `Bool` function checking whether `w242764 p.1 p.2 k = 0` for some `k ≤ n`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w999818",
+    "proposed_name": "exists_zero_up_to_n_iff",
+    "meaning": "`exists_zero_up_to_n p n = true` iff there exists `k ≤ n` with `w242764 p.1 p.2 k = 0`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w384521",
+    "proposed_name": "compute_zero_pattern",
+    "meaning": "Computes a pair of lists: indices where a predicate vanishes, and offset-length pairs from another range."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w921269",
+    "proposed_name": "zero_pattern_characterization",
+    "meaning": "A predicate vanishes at `k` iff `k` is in the zero list or congruent mod some offset-length pair to a zero."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w019465",
+    "proposed_name": "main_result_infinite_place_uniform_bound",
+    "meaning": "Under hypotheses on uniform height bound, rank function, growth, and auxiliary conditions, the constructed object satisfies the infinite-place uniform bound."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w934842",
+    "proposed_name": "main_result_variant_three",
+    "meaning": "Under numerous hypotheses, a property `w571622` holds for parameters `A` and `C`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w795934",
+    "proposed_name": "main_threshold",
+    "meaning": "Defines the main threshold as the sum of `threshold_bound_formula_w357055` applied to `sup_rank_bound` and `sup_range_function R`, plus one."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w001774",
+    "proposed_name": "theorem_m27427",
+    "meaning": "Given hypotheses `w143279` and `w161348`, concludes `w457890`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w539070",
+    "proposed_name": "decidability_with_computable_pair_w539070",
+    "meaning": "Given a computable 2-argument function with a certain property, there exists a computable predicate deciding sequence nonnegativity."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w476052",
+    "proposed_name": "computable_thresholds_existence_w476052",
+    "meaning": "Under a hypothesis, two computable threshold functions satisfying nonnegativity properties exist."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w710467",
+    "proposed_name": "explicit_constant_formula_w710467",
+    "meaning": "Defines a natural number constant from parameters `A`, `w809109`, `n`, `e`, `d` via an explicit arithmetic formula."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w407521",
+    "proposed_name": "m21545_construction_b_abbrev",
+    "meaning": "A noncomputable abbreviation composing helper functions and parameters into a single constructed function, serving as construction B."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w331184",
+    "proposed_name": "doubled_count_formula",
+    "meaning": "Defines `doubled_count_formula(d) = 2 * d * count_formula(d)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w645805",
+    "proposed_name": "bound_A_shifted",
+    "meaning": "Computes a bound by evaluating `A` at a shifted argument plus a quadratic term."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w582772",
+    "proposed_name": "uniform_height_bound_via_composition",
+    "meaning": "The uniform height bound property holds for a composition of helper and five-argument functions with explicit parameters."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w116961",
+    "proposed_name": "vanishing_bound_via_nested_composition",
+    "meaning": "The vanishing-sum uniform bound holds for a nested composition of helper and five-argument functions."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w011300",
+    "proposed_name": "main_result_m09757",
+    "meaning": "The main theorem relating `multiplicative_order_height_bound` and `doubled_count_formula`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w383989",
+    "proposed_name": "infinite_place_height_inequality_holds",
+    "meaning": "The opaque proposition `w678496` holds, corresponding to the infinite place height inequality."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w710639",
+    "proposed_name": "schmidt_subspace_main_result",
+    "meaning": "The Schmidt subspace main property holds, asserting a height-bound condition on polynomial evaluations at a point."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w542696",
+    "proposed_name": "auxiliary_height_estimate_main",
+    "meaning": "Establishes height, place, and degree bounds for polynomial evaluations over number fields."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w333685",
+    "proposed_name": "key_inequality_main_w333685",
+    "meaning": "Main theorem establishing a key inequality: given threshold bounds on parameters, a binomial-coefficient inequality with a strict bound on `s*` is derived."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w818462",
+    "proposed_name": "alternative_bound_property_from_main_hypotheses",
+    "meaning": "Under 14 hypotheses and functions `A`, `C`, the alternative bound property `A C` holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w834879",
+    "proposed_name": "combined_bound_property_from_main_hypotheses",
+    "meaning": "Under 13 hypotheses and functions `A`, `C`, the combined bound property `A C` holds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w426400",
+    "proposed_name": "helper_satisfies_property",
+    "meaning": "Under listed hypotheses, the helper function `w662709` satisfies property `w634511`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w952266",
+    "proposed_name": "computable_property_of_doubled_count_shifted",
+    "meaning": "Given `A` satisfying the structural hypothesis, an opaque property holds for the composition of `explicit_constant_formula` and `bound_A_shifted` applied to `A` at the doubled count formula."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w933479",
+    "proposed_name": "monotone_composition_vanishing_bound",
+    "meaning": "An opaque predicate holds on the composition of two opaque functions, establishing a monotone composition property for the vanishing-sum bound."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w774009",
+    "proposed_name": "existence_computable_infinite_place_bound",
+    "meaning": "Given a computable uniform height bound and auxiliary conditions, there exists a computable function giving the infinite-place lower bound."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w493020",
+    "proposed_name": "bound_A_n_d_h_D",
+    "meaning": "Defines a sup-based bound involving a function `A`, with parameters `n, d, h, D`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w684830",
+    "proposed_name": "bound_k_H_d",
+    "meaning": "Defines `k*(bound_k_H k H + power_2d_d_plus_1 d * H + 1)`, a bound combining cubic and exponential terms."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w748694",
+    "proposed_name": "bound_n_d_h",
+    "meaning": "Defines a complex nested bound in `n, d, h` using several auxiliary quantities."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w357055",
+    "proposed_name": "threshold_bound_formula_w357055",
+    "meaning": "Computes a combinatorial threshold as a polynomial expression in parameters `s, c, n, e, d, t`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w458515",
+    "proposed_name": "sup_rank_bound",
+    "meaning": "Defines the supremum of `A m d (4*d*(t+1))` over `m` in the range `0` to `n`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w769352",
+    "proposed_name": "sup_range_function",
+    "meaning": "Defines `R'(n,e,d)` as the supremum of `R(n',e,d)` over all `n' ≤ n`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w875853",
+    "proposed_name": "iterate_head_value",
+    "meaning": "Returns the head of the list obtained by applying `iterate_step` `m` times to `init`; the `m`-th value of the generated sequence."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w106464.w765667",
+    "claim": "`skolem_statement_holds : SkolemProblem.Statement`",
+    "role": "Final theorem: assembles the seven component proofs into the conjunction."
+   },
+   {
+    "lean": "w106464.w118672",
+    "claim": "`skolem_statement_decomposition : Statement = (type_of% w633003 ∧ ... ∧ type_of% w994191)`",
+    "role": "Rfl bridge showing the public `Statement` unfolds to the conjunction of the seven internal component types."
+   },
+   {
+    "lean": "w106464.w685450",
+    "claim": "`skolem_problem_definitions_equivalence`: anchor equalities between public names and internal twins",
+    "role": "Rfl list identifying every public definition with its internal counterpart."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w633003",
+    "claim": "`list_recurrence_zero_decidable_w633003` (SkolemDecidable)",
+    "role": "Component 1: `complexity_from_computability_result computability_of_recurrence_solver_w623125 _ defined_function_is_computable opaque_relation_holds_for_defined_function` — a computable Skolem bound yields decidability."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w569129",
+    "claim": "`complexity_from_computability_result : complexity_from_computability` = `computability_of_recurrence_solver_w092997 → ∀ B, Computable₂ B → bounded_hitting_time B → list_recurrence_zero_decidable`",
+    "role": "General principle: computability of `recSeqList` plus a computable Skolem bound `B` yields `SkolemDecidable` (via the Boolean search `exists_zero_up_to_n` and `exists_zero_up_to_n_iff`)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w094446",
+    "claim": "`recurrence_zero_set_characterization_w094446` (SkolemZeroSet)",
+    "role": "Component 2: uses `computability_of_key_bound_functions : computability_of_key_functions` and `computable_skolem_conjecture_restatement : computable_skolem_conjecture` with `opaque_composition_applies_to_arguments`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w933520",
+    "claim": "`computable_skolem_conjecture_restatement : computable_skolem_conjecture` = `computability_of_recurrence_solver_w092997 → ∀ P B, Computable P → Computable₂ B → bounded_solution_existence_w619953 P B → recurrence_zero_set_characterization`",
+    "role": "From periodicity + computability, build the finite-list-plus-progressions zero-set description via `compute_zero_pattern`/`zero_pattern_characterization`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w433524",
+    "claim": "`bounded_hitting_time_holds_for_auxiliary_T : bounded_hitting_time auxiliary_parameter_T` (skolemBound_explicit)",
+    "role": "Component 3: `property_w091193_of_A_C` gives a zero `≤ final_bound_acn double_exponential_tower_bound dim_bound_base N M`; `final_bound_le_auxiliary_parameter` compares it to `auxiliary_parameter_T N M`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w129356",
+    "claim": "`property_w091193_of_A_C : alternative_bound_property` = `vanishing_bound_uniform double_exponential_tower_bound → uniform_discriminant_bound_w937905 dim_bound_base → bounded_hitting_time (final_bound_acn ...)`",
+    "role": "Skolem-bound theorem for the explicit coefficient/initial-data bounds `double_exponential_tower_bound`, `dim_bound_base`; its hypotheses are the number-theoretic height bound `vanishing_sum_bound` and discriminant bound `discriminant_bound_by_height_w548476`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w215774",
+    "claim": "`computable_sub_w215774 : Computable₂ auxiliary_parameter_T` (computable_skolemExplicit)",
+    "role": "Component 4: `primrec_sub.to_comp`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w351699",
+    "claim": "`exists_computable_nonnegativity_checker : ∃ f, Computable f ∧ (f (a,init)=true ↔ ∀ m, 0 ≤ iterate_head_value a init m)` (positivityDecision)",
+    "role": "Component 5: `decidability_with_computable_oracle_w395580 infinite_place_bound_computability _ computability_of_opaque_fn relation_property_instance`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w395580",
+    "claim": "`decidability_with_computable_oracle_w395580 : decidability_with_computable_oracle_w457890` = `infinite_place_bound_computable → ∀ C, Computable C → uniform_discriminant_bound_w937905 C → positivityDecision`",
+    "role": "Positivity-decision theorem assembled from `theorem_m27427 computable_thresholds_existence_w476052 decidability_with_computable_pair_w539070`; `infinite_place_bound_computable` supplies a computable `A` with the positivity property `infinite_place_bound_uniform`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w695144",
+    "claim": "`bounded_solution_existence_composition : bounded_solution_existence_w619953 double_factorial_bound_w558593 auxiliary_parameter_T` (skolemZerosPeriodic_explicit)",
+    "role": "Component 6: `property_w809945_of_A_C` gives periodicity with bound `cumulative_bound_sum ...`; `final_bound_le_auxiliary_parameter` upgrades the threshold to `auxiliary_parameter_T`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w197150",
+    "claim": "`property_w809945_of_A_C : combined_bound_property_w809945` = `vanishing_bound_uniform double_exponential_tower_bound → uniform_discriminant_bound_w937905 dim_bound_base → bounded_solution_existence_w619953 double_factorial_bound_w558593 (cumulative_bound_sum double_exponential_tower_bound dim_bound_base)`",
+    "role": "Periodicity theorem for the explicit bounds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w994191",
+    "claim": "`w494064_is_fast_growing_and_regularity : eventual_nonnegativity_property iterated_doubling_bound ∧ finite_nonnegativity_property iterated_doubling_bound` (positivity_explicit)",
+    "role": "Component 7: `theorem_w571622` (with `main_result_infinite_place_uniform_bound`) gives positivity for the abstract bounds `sup_bound_A_C_k_H`/`sup_bound_A_C_k_H_with_extra`; `w114975_le_w494064` compares them to `signsExplicit = iterated_doubling_bound`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w843925",
+    "claim": "`theorem_w571622 : combined_threshold_property` = `infinite_place_bound_uniform A → uniform_discriminant_bound_w937905 C → eventual_nonnegativity_property (sup_bound_A_C_k_H A C) ∧ finite_nonnegativity_property (sup_bound_A_C_k_H_with_extra A C)`",
+    "role": "Positivity theorem assembled from `main_result_variant_three` and the deep number-theoretic input `main_result_infinite_place_uniform_bound : infinite_place_bound_uniform (main_threshold ...)`."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w462195",
+    "claim": "`w114975_le_w494064 : sup_bound_A_C_k_H_with_extra (main_threshold S R doubled_count_formula) dim_bound_base k H ≤ iterated_doubling_bound k H`",
+    "role": "Bound comparison transferring positivity from the abstract bound to `signsExplicit`."
+   }
+  ],
+  "proof_outline": "The public goal `SkolemProblem.Statement` is a seven-fold conjunction. The glue theorem `skolem_statement_holds` (`w106464.w765667`) proves it by supplying seven terms, and `skolem_statement_decomposition` (`w106464.w118672`, by `rfl`) records that `Statement` is definitionally equal to the conjunction of the types of those seven internal theorems; `skolem_problem_definitions_equivalence` (`w106464.w685450`) records the public↔internal identifications.\n\n**Step 1 — SkolemDecidable (`list_recurrence_zero_decidable`).** `list_recurrence_zero_decidable_w633003` is `complexity_from_computability_result computability_of_recurrence_solver_w623125 _ defined_function_is_computable opaque_relation_holds_for_defined_function`. Here `complexity_from_computability_result : complexity_from_computability`, whose body is `computability_of_recurrence_solver_w092997 → ∀ B, Computable₂ B → bounded_hitting_time B → list_recurrence_zero_decidable`: computability of `recSeqList` plus a computable Skolem bound `B` yields decidability of `∃ k, recSeqList c u0 k = 0` (its proof builds the Boolean search `exists_zero_up_to_n` and uses `exists_zero_up_to_n_iff`). The concrete bound is `defined_natural_function_composite` (`w981212`), with `defined_function_is_computable : Computable₂ w981212` and `opaque_relation_holds_for_defined_function : bounded_hitting_time w981212`.\n\n**Step 2 — SkolemZeroSet (`recurrence_zero_set_characterization`).** `recurrence_zero_set_characterization_w094446` first obtains a computability triple via `computability_of_key_bound_functions : computability_of_key_functions` (which, given computable `A`, `C`, produces `Computable double_factorial_bound_w558593 ∧ Computable₂ (cumulative_bound_sum A C) ∧ Computable₂ (final_bound_acn A C)`) applied to `computability_of_triple_function`, `computable_pair_function_private`, then applies `computable_skolem_conjecture_restatement : computable_skolem_conjecture` — whose body is `computability_of_recurrence_solver_w092997 → ∀ P B, Computable P → Computable₂ B → bounded_solution_existence_w619953 P B → recurrence_zero_set_characterization` — to `computability_of_recurrence_solver_w623125`, the computability components `hc.1`, `hc.2.1`, and the periodicity theorem `opaque_composition_applies_to_arguments : bounded_solution_existence_w619953 double_factorial_bound_w558593 (cumulative_bound_sum (explicit_constant_formula_w710467 (m21545_construction_b_abbrev (bound_A_shifted doubled_count_formula)) doubled_count_formula) dim_bound_base)`.\n\n**Step 3 — skolemBound_explicit (`bounded_hitting_time auxiliary_parameter_T`).** `bounded_hitting_time_holds_for_auxiliary_T` takes `N M c u0 hc hu hz` and uses `property_w091193_of_A_C : alternative_bound_property`, whose body is `vanishing_bound_uniform double_exponential_tower_bound → uniform_discriminant_bound_w937905 dim_bound_base → bounded_hitting_time (final_bound_acn double_exponential_tower_bound dim_bound_base)`. The hypotheses are discharged by `vanishing_bound_uniform_instance : vanishing_bound_uniform double_exponential_tower_bound` (the height/nonvanishing bound `vanishing_sum_bound` for the explicit `A = double_exponential_tower_bound`) and `relation_property_instance : uniform_discriminant_bound_w937905 dim_bound_base` (the discriminant bound `discriminant_bound_by_height_w548476` for `C = dim_bound_base`), producing a zero at some `k ≤ final_bound_acn double_exponential_tower_bound dim_bound_base N M`. The comparison `final_bound_le_auxiliary_parameter : final_bound_acn ... N M ≤ auxiliary_parameter_T N M` then gives `k ≤ skolemExplicit N M`.\n\n**Step 4 — computable_skolemExplicit.** `computable_sub_w215774 : Computable₂ auxiliary_parameter_T` is simply `primrec_sub.to_comp` (binary subtraction is primitive recursive).\n\n**Step 5 — positivityDecision.** `exists_computable_nonnegativity_checker` is `decidability_with_computable_oracle_w395580 infinite_place_bound_computability _ computability_of_opaque_fn relation_property_instance`, where `decidability_with_computable_oracle_w395580 : decidability_with_computable_oracle_w457890`, whose body is `infinite_place_bound_computable → ∀ C, Computable C → uniform_discriminant_bound_w937905 C → positivityDecision` (built from `theorem_m27427 computable_thresholds_existence_w476052 decidability_with_computable_pair_w539070`). Here `infinite_place_bound_computability : infinite_place_bound_computable` supplies a computable `A` with the positivity property `infinite_place_bound_uniform`, `computability_of_opaque_fn : Computable dim_bound_base`, and `relation_property_instance : uniform_discriminant_bound_w937905 dim_bound_base`.\n\n**Step 6 — skolemZerosPeriodic_explicit (`bounded_solution_existence_w619953 double_factorial_bound_w558593 auxiliary_parameter_T`).** `bounded_solution_existence_composition` uses `property_w809945_of_A_C : combined_bound_property_w809945`, whose body is `vanishing_bound_uniform double_exponential_tower_bound → uniform_discriminant_bound_w937905 dim_bound_base → bounded_solution_existence_w619953 double_factorial_bound_w558593 (cumulative_bound_sum double_exponential_tower_bound dim_bound_base)`, to get `0 < skolemPeriod N` and periodicity with threshold `cumulative_bound_sum double_exponential_tower_bound dim_bound_base N M`; then `final_bound_le_auxiliary_parameter` (unfolded to `final_bound_acn`) upgrades the threshold to `auxiliary_parameter_T N M` via `Nat.le_add_right`.\n\n**Step 7 — positivity_explicit (`eventual_nonnegativity_property iterated_doubling_bound ∧ finite_nonnegativity_property iterated_doubling_bound`).** `w494064_is_fast_growing_and_regularity` obtains `⟨threshold, finite⟩` from `theorem_w571622 : combined_threshold_property`, whose body is `infinite_place_bound_uniform A → uniform_discriminant_bound_w937905 C → eventual_nonnegativity_property (sup_bound_A_C_k_H A C) ∧ finite_nonnegativity_property (sup_bound_A_C_k_H_with_extra A C)`. The deep input is `main_result_infinite_place_uniform_bound : infinite_place_bound_uniform (main_threshold ...)` (assembled from `uniform_height_bound_via_composition`, `vanishing_bound_via_nested_composition`, `main_result_m09757`, `infinite_place_height_inequality_holds`, `schmidt_subspace_main_result`, `auxiliary_height_estimate_main`, `key_inequality_main_w333685`), together with `relation_property_instance : uniform_discriminant_bound_w937905 dim_bound_base`. The bound comparison `w114975_le_w494064` (whose inputs are the arithmetic-comparison theorems `extended_params_level4_380_bound` and `nested_exponent_level4_420_bound`) shows the abstract positivity bounds `sup_bound_A_C_k_H`/`sup_bound_A_C_k_H_with_extra` — defined as suprema of `torsionBound d` times `bound_A_n_d_h_D`-type terms — are `≤ signsExplicit = iterated_doubling_bound`, and `w494064_is_fast_growing_and_regularity` transfers `threshold`/`finite` along this inequality (using `w707927_le_w114975` and `Nat.zero_le`).\n\nFinally `skolem_statement_holds` packages the seven components into `SkolemProblem.Statement`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The top-level structure is fully grounded and now readable: every component of `Statement` is produced by a depth-1 theorem whose hypotheses are discharged by the displayed depth-2 declarations.",
+   "The innermost number-theoretic machinery (the bodies of `alternative_bound_property_from_main_hypotheses`, `combined_bound_property_from_main_hypotheses`, `main_result_variant_three`, `theorem_m27427`, `existence_computable_infinite_place_bound`, `helper_satisfies_property`, `computable_property_of_doubled_count_shifted`, `monotone_composition_vanishing_bound`, and the auxiliary bounds `bound_A_n_d_h_D`, `bound_k_H_d`, `bound_n_d_h`, `threshold_bound_formula_w357055`, `sup_rank_bound`, `sup_range_function`) remains signature-only; it is not needed to trace the top-level proof structure but would be required to verify the mathematical content of the hypotheses `vanishing_bound_uniform`, `uniform_discriminant_bound_w937905`, `infinite_place_bound_uniform`, `infinite_place_bound_computable`.",
+   "The exact relationship between `defined_natural_function_composite` (`w981212`, used in `SkolemDecidable`) and `auxiliary_parameter_T` (`w490258` = `skolemExplicit`) is still not stated in the supplied material; `opaque_relation_holds_for_defined_function : bounded_hitting_time w981212` and `defined_function_is_computable : Computable₂ w981212` indicate `w981212` is an auxiliary bound, but its definition is not shown.",
+   "Several predicates remain genuinely opaque even after renaming: `opaque_composition_applies_to_arguments` (the periodicity instance used in Step 2), `relation_property_instance` (the discriminant-bound relation), and `w242764` inside `exists_zero_up_to_n`; their exact statements are not given."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 15784,
+  "total_tokens": 44452,
+  "completion_tokens": 28668,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2109
+  }
+ }
+}

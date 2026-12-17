@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/coefficient_bound_by_grid.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/coefficient_bound_by_grid.lean (project-zeros; old path P/M75122.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M75122.lean" data-proposed="Modules/coefficient_bound_by_grid.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/coefficient_bound_by_grid.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/coefficient_bound_by_grid.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M75122.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/coefficient_bound_by_grid.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M75122.lean</code> · old module <code>P.M75122</code> · proposed module <code>Modules.coefficient_bound_by_grid</code></p>
+  <div class="module-badges">
+    <span class="pill">9 declarations</span>
+    <span class="pill">249 lines</span>
+    <span class="pill">14,018 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/ceiling_step_count.html">Modules/ceiling_step_count.lean</a> <span class="small muted">old: P/M75473.lean</span></li><li><a href="../../../docs/project-zeros/Modules/modal_closure_inductive.html">Modules/modal_closure_inductive.lean</a> <span class="small muted">old: P/M19487.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/normalized_difference_bound.html">Modules/normalized_difference_bound.lean</a> <span class="small muted">old: P/M64885.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">9</span></h3><ul><li><a href="#u289078"><span class="mini-kind">theorem</span> exp_grid_bracketing</a></li><li><a href="#u289079"><span class="mini-kind">theorem</span> exp_eta_le_one_plus_two_eta</a></li><li><a href="#u289080"><span class="mini-kind">theorem</span> mem_geometric_grid</a></li><li><a href="#u289081"><span class="mini-kind">theorem</span> grid_index_bounds</a></li><li><a href="#u289082"><span class="mini-kind">theorem</span> cost_function_inequality</a></li><li><a href="#u289083"><span class="mini-kind">theorem</span> min_term_bound</a></li><li><a href="#u289084"><span class="mini-kind">theorem</span> cost_bound_with_beta</a></li><li><a href="#u289085"><span class="mini-kind">theorem</span> trivial_cost_bound</a></li><li><a href="#u289086"><span class="mini-kind">theorem</span> coefficient_bound_by_grid</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u289078" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289078">exp_grid_bracketing</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w973802</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem exp_grid_bracketing {h η μ : ℝ} (hh : 0 &lt; h) (hη : 0 &lt; η) (hμ : 0 &lt; μ) :
+    h * Real.exp (((⌈Real.log (μ / h) / η⌉ - 1 : ℤ) : ℝ) * η) &lt; μ ∧
+      μ ≤ h * Real.exp ((((⌈Real.log (μ / h) / η⌉ - 1 : ℤ) : ℝ) + 1) * η)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w973802 {h η μ : ℝ} (hh : 0 &lt; h) (hη : 0 &lt; η) (hμ : 0 &lt; μ) :
+    h * Real.exp (((⌈Real.log (μ / h) / η⌉ - 1 : ℤ) : ℝ) * η) &lt; μ ∧
+      μ ≤ h * Real.exp ((((⌈Real.log (μ / h) / η⌉ - 1 : ℤ) : ℝ) + 1) * η)</pre></details><div class="docstring"><p class="stmt">For positive h_step_submodule_rank_defects, η, μ, there exists an integer k_flat_polynomial_setup = ⌈log(μ/h_step_submodule_rank_defects)/η⌉ - 1 such that h_step_submodule_rank_defects·exp(k_flat_polynomial_setupη) &lt; μ ≤ h_step_submodule_rank_defects·exp((k_flat_polynomial_setup+1)η).</p><p class="mean">Establishes that μ lies in a geometric grid defined by step size η.</p></div><div class="decl-meta small muted">lines 20–35 · proof 725 B · sig 255 B · tags: exponential, grid, real analysis, bracketing</div></section><section class="decl" id="u289079" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289079">exp_eta_le_one_plus_two_eta</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w218935</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem exp_eta_le_one_plus_two_eta {η : ℝ} (hη : 0 &lt; η) (w387727 : η ≤ 1) : Real.exp η ≤ 1 + 2 * η</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w218935 {η : ℝ} (hη : 0 &lt; η) (w387727 : η ≤ 1) : Real.exp η ≤ 1 + 2 * η</pre></details><div class="docstring"><p class="stmt">For 0 &lt; η ≤ 1, exp(η) ≤ 1 + 2η.</p><p class="mean">Simple exponential upper bound for small arguments.</p></div><div class="decl-meta small muted">lines 37–41 · proof 164 B · sig 100 B · tags: exponential, inequality, real analysis</div></section><section class="decl" id="u289080" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289080">mem_geometric_grid</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w164950</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem mem_geometric_grid {h η μ : ℝ} {k₀ k : ℤ} (hh : 0 &lt; h) (hη : 0 &lt; η) (hk₀ : k₀ ≤ k)
+    (w029414 : k + 1 ≤ log_two_over_eta_ceil η) (t1 : h * Real.exp (k * η) &lt; μ) (t2 : μ ≤ h * Real.exp ((k + 1) * η)) :
+    μ ∈ exponential_interval_set h η k₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w164950 {h η μ : ℝ} {k₀ k : ℤ} (hh : 0 &lt; h) (hη : 0 &lt; η) (hk₀ : k₀ ≤ k)
+    (w029414 : k + 1 ≤ w517947 η) (t1 : h * Real.exp (k * η) &lt; μ) (t2 : μ ≤ h * Real.exp ((k + 1) * η)) :
+    μ ∈ w851890 h η k₀</pre></details><div class="docstring"><p class="stmt">If h_step_submodule_rank_defects·exp(k_flat_polynomial_setupη) &lt; μ ≤ h_step_submodule_rank_defects·exp((k_flat_polynomial_setup+1)η) and k_flat_polynomial_setup+1 ≤ ⌈1/η⌉, then μ belongs to the set exponential_interval_set h_step_submodule_rank_defects η k_flat_polynomial_setup₀.</p><p class="mean">Shows μ is a member of a geometric grid set given bracketing conditions.</p></div><div class="decl-meta small muted">lines 43–51 · proof 395 B · sig 248 B · tags: grid, membership, real analysis</div></section><section class="decl" id="u289081" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289081">grid_index_bounds</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w454012</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem grid_index_bounds {h η β : ℝ} {k : ℤ} (hh : 0 &lt; h) (hη : 0 &lt; η) (hβ : 0 &lt; β) (w195375 : β ≤ 1 / 20)
+    (w754444 : exponential_in_beta_band h η β k) : 0 ≤ k ∧ k + 1 ≤ log_two_over_eta_ceil η</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w454012 {h η β : ℝ} {k : ℤ} (hh : 0 &lt; h) (hη : 0 &lt; η) (hβ : 0 &lt; β) (w195375 : β ≤ 1 / 20)
+    (w754444 : w185362 h η β k) : 0 ≤ k ∧ k + 1 ≤ w517947 η</pre></details><div class="docstring"><p class="stmt">Under hypotheses h_step_submodule_rank_defects, η, β, k_flat_polynomial_setup with β ≤ 1/20 and exponential_in_beta_band h_step_submodule_rank_defects η β k_flat_polynomial_setup, we have 0 ≤ k_flat_polynomial_setup and k_flat_polynomial_setup+1 ≤ ⌈1/η⌉.</p><p class="mean">Establishes bounds_semiabelian on the grid index k_flat_polynomial_setup given constraints on β and η.</p></div><div class="decl-meta small muted">lines 53–71 · proof 819 B · sig 188 B · tags: grid, index, bounds, real analysis</div></section><section class="decl" id="u289082" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289082">cost_function_inequality</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w280611</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=73">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem cost_function_inequality {a b c μ ν R l ρ η : ℝ} (ha : 0 &lt; a) (hR : 0 &lt; R) (hρ : R ≤ ρ) (w308160 : 0 ≤ l)
+    (w633280 : l ≤ R) (hμν : μ ≤ ν) (hν : ν - μ ≤ 2 * η * μ) (w434817 : μ ≤ 3 * a) (hη : 0 ≤ η) :
+    3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) * (R / 2 - l) ≤
+      max (3 * a * ρ) 0 *
+          max ((3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) ν - 3 * a * b - 2 * ν) * (R / 2 - l)) /
+            (3 * a * ρ)) 0 +
+        max (30 * a * ρ * η) 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w280611 {a b c μ ν R l ρ η : ℝ} (ha : 0 &lt; a) (hR : 0 &lt; R) (hρ : R ≤ ρ) (w308160 : 0 ≤ l)
+    (w633280 : l ≤ R) (hμν : μ ≤ ν) (hν : ν - μ ≤ 2 * η * μ) (w434817 : μ ≤ 3 * a) (hη : 0 ≤ η) :
+    3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) * (R / 2 - l) ≤
+      max (3 * a * ρ) 0 *
+          max ((3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) ν - 3 * a * b - 2 * ν) * (R / 2 - l)) /
+            (3 * a * ρ)) 0 +
+        max (30 * a * ρ * η) 0</pre></details><div class="docstring"><p class="stmt">A complex inequality_vojta_tower_bounds involving max, min, and linear terms in a, b, c, μ, ν, R, l, ρ, η holds_free_lattice_evaluation under positivity_hilbert_nullstellensatz_core and ordering hypotheses.</p><p class="mean">Key inequality_vojta_tower_bounds relating cost-like expressions with perturbation parameter η.</p></div><div class="decl-meta small muted">lines 73–116 · proof 1938 B · sig 530 B · tags: inequality, real analysis, optimization</div></section><section class="decl" id="u289083" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289083">min_term_bound</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w430626</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=118">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem min_term_bound {a b hE e em μ β η : ℝ} (ha : 0 &lt; a) (hb : b = 1) (hee : e * em = 1)
+    (he : e ≤ 1 + 2 * η) (hem : 1 - η ≤ em) (w304012 : 0 &lt; em) (hβ : 0 &lt; β) (w195375 : β ≤ 1 / 20)
+    (hη : 0 &lt; η) (w333829 : η ≤ β / 100) (t1 : hE &lt; μ) (t2 : μ ≤ hE * e)
+    (hoff : hE &lt; a * (1 - β) ∨ a * (1 + β) &lt; hE * e) :
+    max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) ≤ a * (1 - 2 * β + 4 * η)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w430626 {a b hE e em μ β η : ℝ} (ha : 0 &lt; a) (hb : b = 1) (hee : e * em = 1)
+    (he : e ≤ 1 + 2 * η) (hem : 1 - η ≤ em) (w304012 : 0 &lt; em) (hβ : 0 &lt; β) (w195375 : β ≤ 1 / 20)
+    (hη : 0 &lt; η) (w333829 : η ≤ β / 100) (t1 : hE &lt; μ) (t2 : μ ≤ hE * e)
+    (hoff : hE &lt; a * (1 - β) ∨ a * (1 + β) &lt; hE * e) :
+    max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) ≤ a * (1 - 2 * β + 4 * η)</pre></details><div class="docstring"><p class="stmt">Under hypotheses including b=1, e·em=1, and bracketing hE &lt; μ ≤ hE·e, max 0 (6·min(ab,μ) - 3ab - 2μ) ≤ a(1 - 2β + 4η).</p><p class="mean">Bounds a min-based expression by a linear function of β and η.</p></div><div class="decl-meta small muted">lines 118–141 · proof 954 B · sig 432 B · tags: inequality, bound, real analysis</div></section><section class="decl" id="u289084" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289084">cost_bound_with_beta</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w228044</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=143">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem cost_bound_with_beta {a b c μ R l ρ r η β : ℝ} (ha : 0 &lt; a) (hb : b = 1) (hR : 0 &lt; R) (hρ : R ≤ ρ)
+    (w308160 : 0 ≤ l) (hc : c ≤ 2 * r) (hβ : 0 &lt; β) (w333829 : η ≤ β / 100)
+    (w668084 : 60 * r ≤ β * R) (hg : max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) ≤ a * (1 - 2 * β + 4 * η)) :
+    3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) * (R / 2 - l) ≤
+      max (3 * a * ρ) 0 * max ((2 - 4 / 5 * β) * R / (3 * ρ)) 0 + max (30 * a * ρ * η) 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w228044 {a b c μ R l ρ r η β : ℝ} (ha : 0 &lt; a) (hb : b = 1) (hR : 0 &lt; R) (hρ : R ≤ ρ)
+    (w308160 : 0 ≤ l) (hc : c ≤ 2 * r) (hβ : 0 &lt; β) (w333829 : η ≤ β / 100)
+    (w668084 : 60 * r ≤ β * R) (hg : max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) ≤ a * (1 - 2 * β + 4 * η)) :
+    3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) * (R / 2 - l) ≤
+      max (3 * a * ρ) 0 * max ((2 - 4 / 5 * β) * R / (3 * ρ)) 0 + max (30 * a * ρ * η) 0</pre></details><div class="docstring"><p class="stmt">Under hypotheses including b=1, c ≤ 2r, 60r ≤ βR, and the bound from sqrt_expression_bound_by_negative_power, a cost inequality_vojta_tower_bounds holds_free_lattice_evaluation with explicit β-dependent right-hand side.</p><p class="mean">Refines cost bound using β-approximation_predicate_transfer_bounds and grid parameters.</p></div><div class="decl-meta small muted">lines 143–167 · proof 1215 B · sig 509 B · tags: inequality, optimization, bound</div></section><section class="decl" id="u289085" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289085">trivial_cost_bound</a><span class="pill private">private</span><code class="decl-old">w920300.v468098.w350457.w225649</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=169">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem trivial_cost_bound {a R t μ : ℝ} (X : ℝ≥0) (hμ : 0 &lt; μ) :
+    3 * a * (((0 : ℝ≥0) : ℝ) + R * ((0 : ℝ≥0) : ℝ) / 2) +
+      max 0 (6 * min (a * ((0 : ℝ≥0) : ℝ)) μ - 3 * a * ((0 : ℝ≥0) : ℝ) - 2 * μ) * t ≤ (X : ℝ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w225649 {a R t μ : ℝ} (X : ℝ≥0) (hμ : 0 &lt; μ) :
+    3 * a * (((0 : ℝ≥0) : ℝ) + R * ((0 : ℝ≥0) : ℝ) / 2) +
+      max 0 (6 * min (a * ((0 : ℝ≥0) : ℝ)) μ - 3 * a * ((0 : ℝ≥0) : ℝ) - 2 * μ) * t ≤ (X : ℝ)</pre></details><div class="docstring"><p class="stmt">With b and c set to 0, a cost expression involving a, R, t, μ is bounded by X cast to ℝ.</p><p class="mean">Special case bound when certain parameters vanish.</p></div><div class="decl-meta small muted">lines 169–178 · proof 360 B · sig 254 B · tags: inequality, bound, special case</div></section><section class="decl" id="u289086" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u289086">coefficient_bound_by_grid</a><code class="decl-old">w920300.v468098.w350457.w612725</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M75122.lean&amp;line=180">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coefficient_bound_by_grid (hN : v037641 h η β r k₀) (i : ℕ) (l : Fin (ceiling_step_count β r + 1)) (j : ℕ) {μ : ℝ}
+    (hμ : μ ∈ large_mu_set (scaled_height h)) :
+    tensor_entry_construction (ceiling_step_count β r) (scaled_height h) ((conditional_selector h η β r k₀ (zero_defect_set.w929785 r η k₀ i)).w321324 h η)
+            ((conditional_weight_function h η β r k₀ (zero_defect_set.w929785 r η k₀ i)).w321324 h η) l j μ ≤ (Real.toNNReal (3 * scaled_height h * total_step_count β r) * (conditional_transform h η β r k₀ (zero_defect_set.w929785 r η k₀ i) l).w321324 h η j μ +
+            (if j &lt; r then (exponential_interval_set h η k₀).indicator (fun _ =&gt; Real.toNNReal (30 * scaled_height h * total_step_count β r * η)) μ else 0))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w612725 (hN : v037641 h η β r k₀) (i : ℕ) (l : Fin (w021946 β r + 1)) (j : ℕ) {μ : ℝ}
+    (hμ : μ ∈ w118222 (w841399 h)) :
+    w186447 (w021946 β r) (w841399 h) ((w858668 h η β r k₀ (v599355.w929785 r η k₀ i)).w321324 h η)
+            ((w593578 h η β r k₀ (v599355.w929785 r η k₀ i)).w321324 h η) l j μ ≤ (Real.toNNReal (3 * w841399 h * w288658 β r) * (w728383 h η β r k₀ (v599355.w929785 r η k₀ i) l).w321324 h η j μ +
+            (if j &lt; r then (w851890 h η k₀).indicator (fun _ =&gt; Real.toNNReal (30 * w841399 h * w288658 β r * η)) μ else 0))</pre></details><div class="docstring"><p class="stmt">Under hypotheses parameter_constraints_main_sieve_estimate, a coefficient tensor_entry_construction is bounded by a sum of a scaled term and an indicator-function term.</p><p class="mean">Bounds polynomial coefficients by grid-based quantities in an approximation_predicate_transfer_bounds scheme.</p></div><div class="decl-meta small muted">lines 180–257 · proof 3949 B · sig 605 B · tags: bound, coefficients, approximation, grid</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u289078" data-anchor="u289078">exp_grid_bracketing</a><a href="#u289079" data-anchor="u289079">exp_eta_le_one_plus_two_eta</a><a href="#u289080" data-anchor="u289080">mem_geometric_grid</a><a href="#u289081" data-anchor="u289081">grid_index_bounds</a><a href="#u289082" data-anchor="u289082">cost_function_inequality</a><a href="#u289083" data-anchor="u289083">min_term_bound</a><a href="#u289084" data-anchor="u289084">cost_bound_with_beta</a><a href="#u289085" data-anchor="u289085">trivial_cost_bound</a><a href="#u289086" data-anchor="u289086">coefficient_bound_by_grid</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

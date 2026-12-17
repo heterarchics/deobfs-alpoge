@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ErdosSzemeredi · Deobfs Alpöge</title>
+<meta name="description" content="Result card for ErdosSzemeredi.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Effective approximation (Roth–Ridout–Schmidt–Subspace)</span><span class="pill">score 2.73/5 · rank 22</span><span class="pill">outline medium</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-03__ErdosSzemeredi.html">project-03__ErdosSzemeredi</a></p>
+<p class="small"><a href="../glossary.html?q=ErdosSzemeredi">Glossary search</a> · <a href="../assets/files/statements/ErdosSzemeredi.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>ErdosSzemeredi</h1>
+<blockquote>
+<p>Explicit-constant sum-product bounds: ThreeSets and ManyTerms with tower-9 thresholds.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Effective approximation (Roth–Ridout–Schmidt–Subspace) · <strong>Non-triviality:</strong> 2.73/5 (rank 22 of 41) · <strong>Outline confidence:</strong> medium · <strong>Projects:</strong> project-03</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>ErdosSzemeredi.Statement</code> (proved by <code>erdos_szemeredi_proved</code>) is the conjunction of two explicit-constants assertions. (1) ThreeSets (<code>specific_sum_product_conjecture</code> at the explicit threshold): for all d, n, every number field F with finrank ℚ F ≤ d, and all nonempty finite A, B, C ⊆ F not containing 0 with #A, #B, #C ≤ N, if N ≥ tower 9 (10^9 * (n+1)^2 + d) then either (#A * #B) * N^(-1/(n+1)) &lt; #(A+B) or (#A * #C) * N^(-1/(n+1)) &lt; #(A*C) (as reals). (2) ManyTerms (<code>specific_moment_bound_conjecture</code>): for all h ≥ 2, d, n, number field F with finrank ℚ F ≤ … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-03__ErdosSzemeredi</code> (medium; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<ol start="3">
+<li><p>Master glue <code>w846923</code> (telescope_growth_bound). It destructures <code>w071617 : w988133</code> (entropy_method_data) into <code>⟨mono, self, three, many⟩</code> and proves the conjunction: - ThreeSets (<code>w159041</code>) by contradiction. Assume the sum-product conclusion fails for given d, n, F, A, B, C, N. <em>(condensed)</em></p>
+</li>
+<li><p>Conclusion. <code>w097985 := w067306.1</code> and <code>w165977 := w067306.2</code> are the two projections; <code>w765667</code> transports the pair through <code>w118672.mpr</code> to obtain <code>ErdosSzemeredi.Statement</code>.</p>
+</li>
+</ol>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 20 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w387988.w898504.w363232.w067306</code></td>
+<td>w159041 ∧ w906684, proved as w846923 applied to …</td>
+<td>Core content: assembles the …</td>
+</tr>
+<tr>
+<td><code>w387988.w898504.w363232.w846923</code></td>
+<td>From left : v141759, w071617 : w988133, telescope …</td>
+<td>Master assembly theorem.</td>
+</tr>
+<tr>
+<td><code>w387988.w898504.w363232.w851440</code></td>
+<td>w711341: from the height bound w193884 and the …</td>
+<td>Assembles the fourth argument …</td>
+</tr>
+<tr>
+<td><code>w387988.w898504.w363232.w506289</code></td>
+<td>main_nonexistence_result: under explicit numerical and structural hypotheses on …</td>
+<td>Final nonexistence engine invoked …</td>
+</tr>
+<tr>
+<td><code>w574923.w765667</code></td>
+<td>ErdosSzemeredi.Statement := w118672.mpr ⟨w097985, w165977⟩.</td>
+<td>The public theorem.</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding (rfl) to transport between public and internal vocabulary.</li>
+<li>Proof by contradiction with explicit tower parameters: instantiate u = tower 3 (3·10^8·(n+1)^2+d), g …</li>
+<li>Iterated-exponential tower arithmetic: monotonicity (w834081), x ≤ tower j x (w742445), and explicit comparisons …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.73 / 5</strong> (raw 2.164; rank 22 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 0.75 (3.00; tower&gt;=4 / Ackermann 6-17 / iterated exponent / large constant chain)</li>
+<li><code>L</code> 0.57 (2.86; mean outline 4,571 chars)</li>
+<li>Components: L 2.86, S 1.20, N 1.46, D 3.50, C 3.00, P 0.00, X 2.69.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> medium (medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> medium; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 5 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>In w067306 the application of w851440 contains an inferred instance argument written <code>_</code> (likely …</li>
+<li>The opaque predicates v581810, v502187, w795867, w006004, w620573, w988133, v152670, w998884, w711341, w077733, w838012 …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/ErdosSzemeredi.lean">statements/statements_only/ErdosSzemeredi.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-03, medium):</strong> <a href="../assets/files/outlines/project-03__ErdosSzemeredi.json">stage2b/run/outlines_refined/project-03__ErdosSzemeredi.json</a> · <a href="../assets/files/outlines/project-03__ErdosSzemeredi.md">.md</a></li>
+<li><strong>Proof read (project-03__ErdosSzemeredi):</strong> <a href="../proofs/project-03__ErdosSzemeredi.html">proof_read/project-03__ErdosSzemeredi.md</a> · <a href="../assets/files/proof_read/project-03__ErdosSzemeredi.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P7 — Effective approximation and its consequences)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

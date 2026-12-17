@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exists_integer_polynomial_representation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exists_integer_polynomial_representation.lean (project-09; old path P/M79664.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-09" data-file="P/M79664.lean" data-proposed="Modules/exists_integer_polynomial_representation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-09/index.html">project-09</a><span class="sep">/</span><span class="current">Modules/exists_integer_polynomial_representation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exists_integer_polynomial_representation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-09&file=P/M79664.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-09/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exists_integer_polynomial_representation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M79664.lean</code> · old module <code>P.M79664</code> · proposed module <code>Modules.exists_integer_polynomial_representation</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">145 lines</span>
+    <span class="pill">8,428 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-09/Modules/search_state_type.html">Modules/search_state_type.lean</a> <span class="small muted">old: P/M27574.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-09/Modules/computable_polynomial_axioms_holds.html">Modules/computable_polynomial_axioms_holds.lean</a> <span class="small muted">old: P/M73376.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u224896"><span class="mini-kind">lemma</span> exists_integer_polynomial_representation</a></li><li><a href="#u224897"><span class="mini-kind">lemma</span> ev_nil_is_zero</a></li><li><a href="#u224898"><span class="mini-kind">lemma</span> ev_empty_list_eq_one</a></li><li><a href="#u224899"><span class="mini-kind">lemma</span> sound_computable_witness_evaluation</a></li><li><a href="#u224900"><span class="mini-kind">lemma</span> existence_of_witness_computable_witness_evaluation</a></li><li><a href="#u224901"><span class="mini-kind">theorem</span> main_prop_implication_g</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u224896" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u224896">exists_integer_polynomial_representation</a><code class="decl-old">w439130.w824234.w124432.w318755</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M79664.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma exists_integer_polynomial_representation (hC : eval_ring_homomorphism_properties) {N : ℕ} (f : MvPolynomial (Fin N) ℤ) :
+    ∃ U : signed_nat_list, ∀ η, ev N U η = aeval (fun i : Fin N =&gt; η i) f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w318755 (hC : w173926) {N : ℕ} (f : MvPolynomial (Fin N) ℤ) :
+    ∃ U : v107705, ∀ η, ev N U η = aeval (fun i : Fin N =&gt; η i) f</pre></details><div class="docstring"><p class="stmt">For any multivariate polynomial f over ℤ, there exists an object U such that ev N U η equals aeval_integral_symplectic_embedding of f at_matrix_step_filtration_foundations η for all η.</p><p class="mean">Every integer multivariate polynomial is representable via the ev evaluation.</p></div><div class="decl-meta small muted">lines 12–19 · proof 314 B · sig 145 B · tags: representation, polynomial, integer</div></section><section class="decl" id="u224897" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u224897">ev_nil_is_zero</a><code class="decl-old">w439130.w824234.w124432.w198184</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M79664.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma ev_nil_is_zero (N : ℕ) (η : ℕ → ℂ) : ev N [] η = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w198184 (N : ℕ) (η : ℕ → ℂ) : ev N [] η = 0</pre></details><div class="docstring"><p class="stmt">The evaluation ev N [] η of the empty list of polynomials is zero.</p><p class="mean">Evaluating an empty list of polynomials yields zero.</p></div><div class="decl-meta small muted">lines 21–22 · proof 30 B · sig 60 B · tags: evaluation, empty-list, base-case</div></section><section class="decl" id="u224898" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u224898">ev_empty_list_eq_one</a><code class="decl-old">w439130.w824234.w124432.w328476</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M79664.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma ev_empty_list_eq_one (N : ℕ) (η : ℕ → ℂ) : ev N [(false, [])] η = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w328476 (N : ℕ) (η : ℕ → ℂ) : ev N [(false, [])] η = 1</pre></details><div class="docstring"><p class="stmt">The evaluation function `ev` applied to an empty edge list with no vertices returns 1.</p><p class="mean">Base case: evaluation on empty configuration equals the multiplicative identity.</p></div><div class="decl-meta small muted">lines 24–25 · proof 30 B · sig 71 B · tags: evaluation, base-case, polynomial</div></section><section class="decl" id="u224899" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u224899">sound_computable_witness_evaluation</a><code class="decl-old">w439130.w824234.w124432.sound</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M79664.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma sound (w742565 : computable_polynomial_axioms) (hB : bounded_poly_closure_properties) (w415612 : extension_with_nodup_and_vanishing) {σ : List ℕ × w838412 → ℕ}
+    (hσ : ∀ G : ℕ → ℕ, auxiliary_height_bound_computable_polynomial_axioms_and_schanuel G → ∀ N T c η x s, (∀ i ∈ T, i &lt; N) → w597018 T η →
+      w838412.v225906 c N T η → w098372 N η x → σ (T, c) ≤ s →
+        indexed_height_bound (G s + s) T x ∨ w135607 (fun d =&gt; d * G (s + d)) N x)
+    {N : ℕ} {E : List signed_nat_list} {T : List ℕ} {Q : List signed_nat_list} {s : ℕ} (hT : ∀ i ∈ T, i &lt; N) {w : witness_data_type_computable_witness_evaluation}
+    (hw : w895908 σ ((((N, E), T, Q), s), w)) (G : ℕ → ℕ) (hG : auxiliary_height_bound_computable_polynomial_axioms_and_schanuel G) (hnd : T.Nodup) (x : ℕ → ℂ)
+    (hx : satisfiable_by_interleave E x) (hr : covers_indices_or_vanishes N T Q x) : indexed_height_bound (G s + s) T x ∨ w135607 (fun d =&gt; d * G (s + d)) N x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma sound (w742565 : w323431) (hB : w450958) (w415612 : w324644) {σ : List ℕ × w838412 → ℕ}
+    (hσ : ∀ G : ℕ → ℕ, w751228 G → ∀ N T c η x s, (∀ i ∈ T, i &lt; N) → w597018 T η →
+      w838412.v225906 c N T η → w098372 N η x → σ (T, c) ≤ s →
+        w371575 (G s + s) T x ∨ w135607 (fun d =&gt; d * G (s + d)) N x)
+    {N : ℕ} {E : List v107705} {T : List ℕ} {Q : List v107705} {s : ℕ} (hT : ∀ i ∈ T, i &lt; N) {w : w755983}
+    (hw : w895908 σ ((((N, E), T, Q), s), w)) (G : ℕ → ℕ) (hG : w751228 G) (hnd : T.Nodup) (x : ℕ → ℂ)
+    (hx : v922859 E x) (hr : v352400 N T Q x) : w371575 (G s + s) T x ∨ w135607 (fun d =&gt; d * G (s + d)) N x</pre></details><div class="docstring"><p class="stmt">Under hypotheses on a strategy σ, parameters N, E, T, Q, s, and a function G, either a growth condition or a divisibility condition holds.</p><p class="mean">Main soundness lemma guaranteeing a disjunction under given constraints.</p></div><div class="decl-meta small muted">lines 27–50 · proof 915 B · sig 698 B · tags: soundness, strategy, number-theory</div></section><section class="decl" id="u224900" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u224900">existence_of_witness_computable_witness_evaluation</a><code class="decl-old">w439130.w824234.w124432.v452909</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M79664.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma existence_of_witness_computable_witness_evaluation (hC : eval_ring_homomorphism_properties) (hD : arithmetically_definable_relation_axioms) (hT : recursion_scheme_axioms) (w005232 : v462320) (hV : conjunction_two_universal_props)
+    (w601425 : existence_of_covering_object_computable_polynomial_axioms_and_schanuel) (w833363 : w657308) (σ : List ℕ × w838412 → ℕ) {N : ℕ} {E : List signed_nat_list} {T : List ℕ}
+    {Q : List signed_nat_list} (hT&#x27; : ∀ i ∈ T, i &lt; N) (w713276 : T ≠ []) (hgen : ∀ x, satisfiable_by_interleave E x → schanuel_condition (adjoin_initial_segment N x)) :
+    ∃ w : witness_data_type_computable_witness_evaluation, ∀ s, (w.1.map fun c =&gt; σ (T, c)).sum + size w.2.2 ≤ s → w895908 σ ((((N, E), T, Q), s), w)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma v452909 (hC : w173926) (hD : w717639) (hT : w032250) (w005232 : v462320) (hV : w839236)
+    (w601425 : w646857) (w833363 : w657308) (σ : List ℕ × w838412 → ℕ) {N : ℕ} {E : List v107705} {T : List ℕ}
+    {Q : List v107705} (hT&#x27; : ∀ i ∈ T, i &lt; N) (w713276 : T ≠ []) (hgen : ∀ x, v922859 E x → w206673 (w742652 N x)) :
+    ∃ w : w755983, ∀ s, (w.1.map fun c =&gt; σ (T, c)).sum + size w.2.2 ≤ s → w895908 σ ((((N, E), T, Q), s), w)</pre></details><div class="docstring"><p class="stmt">Given generation and non-emptiness hypotheses, there exists a witness w such that for all s, a sum-plus-size bound implies a predicate holds.</p><p class="mean">Constructive existence of a witness satisfying a bounded predicate.</p></div><div class="decl-meta small muted">lines 52–136 · proof 4961 B · sig 464 B · tags: existence, witness, bound</div></section><section class="decl" id="u224901" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u224901">main_prop_implication_g</a><code class="decl-old">w439130.w824234.w192296</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M79664.lean&amp;line=141">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_prop_implication_g : repeating_predicate_eventual_stabilization_computable_polynomial_axioms_and_schanuel_3</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w192296 : w124432</pre></details><div class="docstring"><p class="stmt">The main theorem establishing the implication prop_implication_g.</p><p class="mean">Top-level result proving an implication involving eventual stabilization.</p></div><div class="decl-meta small muted">lines 141–150 · proof 540 B · sig 26 B · tags: logic, implication, stabilization</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u224896" data-anchor="u224896">exists_integer_polynomial_representation</a><a href="#u224897" data-anchor="u224897">ev_nil_is_zero</a><a href="#u224898" data-anchor="u224898">ev_empty_list_eq_one</a><a href="#u224899" data-anchor="u224899">sound_computable_witness_evaluation</a><a href="#u224900" data-anchor="u224900">existence_of_witness_computable_witness_evaluation</a><a href="#u224901" data-anchor="u224901">main_prop_implication_g</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

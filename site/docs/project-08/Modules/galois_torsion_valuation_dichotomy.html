@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/galois_torsion_valuation_dichotomy.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/galois_torsion_valuation_dichotomy.lean (project-08; old path P/M26579.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-08" data-file="P/M26579.lean" data-proposed="Modules/galois_torsion_valuation_dichotomy.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-08/index.html">project-08</a><span class="sep">/</span><span class="current">Modules/galois_torsion_valuation_dichotomy.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/galois_torsion_valuation_dichotomy.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-08&file=P/M26579.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-08/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/galois_torsion_valuation_dichotomy.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M26579.lean</code> · old module <code>P.M26579</code> · proposed module <code>Modules.galois_torsion_valuation_dichotomy</code></p>
+  <div class="module-badges">
+    <span class="pill">8 declarations</span>
+    <span class="pill">304 lines</span>
+    <span class="pill">17,442 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-08/Modules/valuation_six_p_eq_one_decompose.html">Modules/valuation_six_p_eq_one_decompose.lean</a> <span class="small muted">old: P/M61855.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-08/Modules/implies_prop_implication_chain_c.html">Modules/implies_prop_implication_chain_c.lean</a> <span class="small muted">old: P/M95812.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">8</span></h3><ul><li><a href="#u222001"><span class="mini-kind">lemma</span> valuation_product_lt_one_implies_factor_lt_one</a></li><li><a href="#u222002"><span class="mini-kind">lemma</span> valuation_linear_combination_bound_elliptic_torsion_valuation</a></li><li><a href="#u222003"><span class="mini-kind">lemma</span> valuation_eigenvalue_fixed_point</a></li><li><a href="#u222004"><span class="mini-kind">lemma</span> valuation_unit_cancellation_elliptic_torsion_valuation</a></li><li><a href="#u222005"><span class="mini-kind">lemma</span> valuation_sum_difference_bound_elliptic_torsion_valuation</a></li><li><a href="#u222006"><span class="mini-kind">lemma</span> reduction_mod_p_contradiction</a></li><li><a href="#u222007"><span class="mini-kind">lemma</span> galois_action_valuation_dichotomy</a></li><li><a href="#u222008"><span class="mini-kind">lemma</span> galois_torsion_valuation_dichotomy</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u222001" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222001">valuation_product_lt_one_implies_factor_lt_one</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w781217</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma valuation_product_lt_one_implies_factor_lt_one {a b : L} (ha : w.valuation L a ≤ 1) (hb : w.valuation L b ≤ 1)
+    (h : w.valuation L (a * b) &lt; 1) : w.valuation L a &lt; 1 ∨ w.valuation L b &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w781217 {a b : L} (ha : w.valuation L a ≤ 1) (hb : w.valuation L b ≤ 1)
+    (h : w.valuation L (a * b) &lt; 1) : w.valuation L a &lt; 1 ∨ w.valuation L b &lt; 1</pre></details><div class="docstring"><p class="stmt">If valuations of a and b are ≤ 1 and val(a·b) &lt; 1, then val(a) &lt; 1 or val(b) &lt; 1.</p><p class="mean">A product having valuation strictly below 1 forces a factor to do so.</p></div><div class="decl-meta small muted">lines 20–28 · proof 182 B · sig 172 B · tags: valuation, product, height-one</div></section><section class="decl" id="u222002" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222002">valuation_linear_combination_bound_elliptic_torsion_valuation</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w503970</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma valuation_linear_combination_bound_elliptic_torsion_valuation {a b c r s : L} (h1 : w.valuation L (c - r * a) &lt; w.valuation L b)
+    (h2 : w.valuation L (r - s) &lt; 1) (ha : w.valuation L a ≤ w.valuation L b)
+    (hb : w.valuation L b ≠ 0) : w.valuation L (c - s * a) &lt; w.valuation L b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w503970 {a b c r s : L} (h1 : w.valuation L (c - r * a) &lt; w.valuation L b)
+    (h2 : w.valuation L (r - s) &lt; 1) (ha : w.valuation L a ≤ w.valuation L b)
+    (hb : w.valuation L b ≠ 0) : w.valuation L (c - s * a) &lt; w.valuation L b</pre></details><div class="docstring"><p class="stmt">If v(c-ra)&lt;v(b), v(r-s)&lt;1, v(a)≤v(b), and v(b)≠0, then v(c-sa)&lt;v(b).</p><p class="mean">Valuation bound for a linear combination under perturbation.</p></div><div class="decl-meta small muted">lines 31–42 · proof 367 B · sig 248 B · tags: valuation, inequality, algebra</div></section><section class="decl" id="u222003" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222003">valuation_eigenvalue_fixed_point</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w015212</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma valuation_eigenvalue_fixed_point {σ : L ≃ₐ[F] L} (hσ : galois_fixed_valuation w σ) {z r : L}
+    (hz : w.valuation L z ≤ 1) (hr : σ z = r * z) : w.valuation L (z * (r - 1)) &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w015212 {σ : L ≃ₐ[F] L} (hσ : w908950 w σ) {z r : L}
+    (hz : w.valuation L z ≤ 1) (hr : σ z = r * z) : w.valuation L (z * (r - 1)) &lt; 1</pre></details><div class="docstring"><p class="stmt">If v(z)≤1 and σ(z)=r*z for a valuation-respecting automorphism σ, then v(z*(r-1))&lt;1.</p><p class="mean">Eigenvalue deviation from 1 has small valuation.</p></div><div class="decl-meta small muted">lines 44–48 · proof 83 B · sig 161 B · tags: valuation, galois, eigenvalue</div></section><section class="decl" id="u222004" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222004">valuation_unit_cancellation_elliptic_torsion_valuation</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w154829</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma valuation_unit_cancellation_elliptic_torsion_valuation {u a : L} (hu : w.valuation L u = 1)
+    (h : w.valuation L (u * a) &lt; 1) : w.valuation L a &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w154829 {u a : L} (hu : w.valuation L u = 1)
+    (h : w.valuation L (u * a) &lt; 1) : w.valuation L a &lt; 1</pre></details><div class="docstring"><p class="stmt">If v(u)=1 and v(u*a)&lt;1, then v(a)&lt;1.</p><p class="mean">Multiplying by a unit preserves strict valuation inequality.</p></div><div class="decl-meta small muted">lines 51–54 · proof 41 B · sig 117 B · tags: valuation, unit, inequality</div></section><section class="decl" id="u222005" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222005">valuation_sum_difference_bound_elliptic_torsion_valuation</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w695962</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma valuation_sum_difference_bound_elliptic_torsion_valuation {a b : L} (ha : w.valuation L a ≤ 1) (hb : w.valuation L b ≤ 1) :
+    w.valuation L (a - b) ≤ 1 ∧ w.valuation L (a + b) ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w695962 {a b : L} (ha : w.valuation L a ≤ 1) (hb : w.valuation L b ≤ 1) :
+    w.valuation L (a - b) ≤ 1 ∧ w.valuation L (a + b) ≤ 1</pre></details><div class="docstring"><p class="stmt">If v(a)≤1 and v(b)≤1, then v(a-b)≤1 and v(a+b)≤1.</p><p class="mean">Valuation is bounded on sums and differences of integral elements.</p></div><div class="decl-meta small muted">lines 57–61 · proof 117 B · sig 156 B · tags: valuation, triangle_inequality, integral</div></section><section class="decl" id="u222006" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222006">reduction_mod_p_contradiction</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w760207</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma reduction_mod_p_contradiction (hI : torsion_point_valuation_bound_valuation_height_bounds_5) (w513829 : torsion_point_injectivity)
+    (hG : torsion_valuation_hypotheses w (W.baseChange L) p) {σ : L ≃ₐ[F] L} (hσ : galois_fixed_valuation w σ)
+    (P₀ : (W.baseChange L).toAffine.Point) (hP₀ : p • P₀ = 0) (w634209 : P₀ ≠ 0)
+    (w640087 : w.valuation L (w987397 _ P₀) ^ 6 = w.valuation L (W.baseChange L).Δ)
+    (S : (W.baseChange L).toAffine.Point) (hS : p • S = 0) (w268958 : (galois_action_on_affine_points W σ S).xRep ≠ S.xRep)
+    (h1 : w.valuation L (w987397 _ (galois_action_on_affine_points W σ P₀) / w987397 _ P₀ - 1) &lt; 1)
+    (hχ : w.valuation L (y_plus_a1x_a3 _ (galois_action_on_affine_points W σ P₀) / y_plus_a1x_a3 _ P₀ - 1) &lt; 1 ∨
+      w.valuation L (y_plus_a1x_a3 _ (galois_action_on_affine_points W σ P₀) / y_plus_a1x_a3 _ P₀ + 1) &lt; 1) : False</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w760207 (hI : w358920) (w513829 : w553833)
+    (hG : w652785 w (W.baseChange L) p) {σ : L ≃ₐ[F] L} (hσ : w908950 w σ)
+    (P₀ : (W.baseChange L).toAffine.Point) (hP₀ : p • P₀ = 0) (w634209 : P₀ ≠ 0)
+    (w640087 : w.valuation L (w987397 _ P₀) ^ 6 = w.valuation L (W.baseChange L).Δ)
+    (S : (W.baseChange L).toAffine.Point) (hS : p • S = 0) (w268958 : (w063193 W σ S).xRep ≠ S.xRep)
+    (h1 : w.valuation L (w987397 _ (w063193 W σ P₀) / w987397 _ P₀ - 1) &lt; 1)
+    (hχ : w.valuation L (w284548 _ (w063193 W σ P₀) / w284548 _ P₀ - 1) &lt; 1 ∨
+      w.valuation L (w284548 _ (w063193 W σ P₀) / w284548 _ P₀ + 1) &lt; 1) : False</pre></details><div class="docstring"><p class="stmt">Under the given hypotheses on an elliptic curve over L with a p-torsion point and Galois action, a contradiction is derived.</p><p class="mean">Derives False from incompatible valuation conditions on torsion points.</p></div><div class="decl-meta small muted">lines 63–112 · proof 2637 B · sig 679 B · tags: elliptic_curve, reduction, valuation, contradiction</div></section><section class="decl" id="u222007" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222007">galois_action_valuation_dichotomy</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w057165</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=121">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma galois_action_valuation_dichotomy (hG : torsion_valuation_hypotheses w (W.baseChange L) p) {σ : L ≃ₐ[F] L}
+    (hσ : galois_fixed_valuation w σ) {w545084 η α χ : L} (w218222 : w545084 ≠ 0) (w458178 : η ≠ 0)
+    (w640087 : w.valuation L w545084 ^ 6 = w.valuation L (W.baseChange L).Δ)
+    (w896554 : w.valuation L η ^ 4 = w.valuation L (W.baseChange L).Δ)
+    (w786965 : σ w545084 = α * w545084) (w079547 : σ η = χ * η)
+    (w527694 : w.valuation L (α - 1) &lt; 1 →
+      (w.valuation L (χ - 1) &lt; 1 ∨ w.valuation L (χ + 1) &lt; 1) → False)
+    (ξ : L) (hξ : IsPrimitiveRoot ξ 12) :
+    (w.valuation L (α + 1) &lt; 1 ∧ w.valuation L (χ ^ 2 + 1) &lt; 1 ∧
+      w.valuation L (W.baseChange L).c₄ ^ 3 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (j_invariant_variant (W.baseChange L) - 1728) &lt; 1) ∨
+    (∃ θ : L, θ ^ 2 + θ + 1 = 0 ∧ w.valuation L (α - θ) &lt; 1 ∧
+      (w.valuation L (χ - 1) &lt; 1 ∨ w.valuation L (χ + 1) &lt; 1) ∧
+      w.valuation L (W.baseChange L).c₆ ^ 2 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (j_invariant_variant (W.baseChange L)) &lt; 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w057165 (hG : w652785 w (W.baseChange L) p) {σ : L ≃ₐ[F] L}
+    (hσ : w908950 w σ) {w545084 η α χ : L} (w218222 : w545084 ≠ 0) (w458178 : η ≠ 0)
+    (w640087 : w.valuation L w545084 ^ 6 = w.valuation L (W.baseChange L).Δ)
+    (w896554 : w.valuation L η ^ 4 = w.valuation L (W.baseChange L).Δ)
+    (w786965 : σ w545084 = α * w545084) (w079547 : σ η = χ * η)
+    (w527694 : w.valuation L (α - 1) &lt; 1 →
+      (w.valuation L (χ - 1) &lt; 1 ∨ w.valuation L (χ + 1) &lt; 1) → False)
+    (ξ : L) (hξ : IsPrimitiveRoot ξ 12) :
+    (w.valuation L (α + 1) &lt; 1 ∧ w.valuation L (χ ^ 2 + 1) &lt; 1 ∧
+      w.valuation L (W.baseChange L).c₄ ^ 3 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (w420111 (W.baseChange L) - 1728) &lt; 1) ∨
+    (∃ θ : L, θ ^ 2 + θ + 1 = 0 ∧ w.valuation L (α - θ) &lt; 1 ∧
+      (w.valuation L (χ - 1) &lt; 1 ∨ w.valuation L (χ + 1) &lt; 1) ∧
+      w.valuation L (W.baseChange L).c₆ ^ 2 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (w420111 (W.baseChange L)) &lt; 1)</pre></details><div class="docstring"><p class="stmt">Given Galois eigenvalue conditions and a primitive 12th root of unity, a disjunction of valuation and curve invariant conditions holds.</p><p class="mean">Classifies Galois action via valuation conditions on curve invariants.</p></div><div class="decl-meta small muted">lines 121–279 · proof 8896 B · sig 1064 B · tags: galois, valuation, elliptic_curve, dichotomy</div></section><section class="decl" id="u222008" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222008">galois_torsion_valuation_dichotomy</a><code class="decl-old">w387988.w660059.w791451</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M26579.lean&amp;line=281">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma galois_torsion_valuation_dichotomy (hI : torsion_point_valuation_bound_valuation_height_bounds_5) (w513829 : torsion_point_injectivity)
+    (hG : torsion_valuation_hypotheses w (W.baseChange L) p) {σ : L ≃ₐ[F] L} (hσ : galois_fixed_valuation w σ)
+    (P₀ : (W.baseChange L).toAffine.Point) (hP₀ : p • P₀ = 0) (w634209 : P₀ ≠ 0)
+    (w640087 : w.valuation L (w987397 _ P₀) ^ 6 = w.valuation L (W.baseChange L).Δ)
+    (S : (W.baseChange L).toAffine.Point) (hS : p • S = 0) (w268958 : (galois_action_on_affine_points W σ S).xRep ≠ S.xRep)
+    (ξ : L) (hξ : IsPrimitiveRoot ξ 12) :
+    (w.valuation L (w987397 _ (galois_action_on_affine_points W σ P₀) / w987397 _ P₀ + 1) &lt; 1 ∧
+      w.valuation L ((y_plus_a1x_a3 _ (galois_action_on_affine_points W σ P₀) / y_plus_a1x_a3 _ P₀) ^ 2 + 1) &lt; 1 ∧
+      w.valuation L (W.baseChange L).c₄ ^ 3 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (j_invariant_variant (W.baseChange L) - 1728) &lt; 1) ∨
+    (∃ θ : L, θ ^ 2 + θ + 1 = 0 ∧
+      w.valuation L (w987397 _ (galois_action_on_affine_points W σ P₀) / w987397 _ P₀ - θ) &lt; 1 ∧
+      (w.valuation L (y_plus_a1x_a3 _ (galois_action_on_affine_points W σ P₀) / y_plus_a1x_a3 _ P₀ - 1) &lt; 1 ∨
+        w.valuation L (y_plus_a1x_a3 _ (galois_action_on_affine_points W σ P₀) / y_plus_a1x_a3 _ P₀ + 1) &lt; 1) ∧
+      w.valuation L (W.baseChange L).c₆ ^ 2 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (j_invariant_variant (W.baseChange L)) &lt; 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w791451 (hI : w358920) (w513829 : w553833)
+    (hG : w652785 w (W.baseChange L) p) {σ : L ≃ₐ[F] L} (hσ : w908950 w σ)
+    (P₀ : (W.baseChange L).toAffine.Point) (hP₀ : p • P₀ = 0) (w634209 : P₀ ≠ 0)
+    (w640087 : w.valuation L (w987397 _ P₀) ^ 6 = w.valuation L (W.baseChange L).Δ)
+    (S : (W.baseChange L).toAffine.Point) (hS : p • S = 0) (w268958 : (w063193 W σ S).xRep ≠ S.xRep)
+    (ξ : L) (hξ : IsPrimitiveRoot ξ 12) :
+    (w.valuation L (w987397 _ (w063193 W σ P₀) / w987397 _ P₀ + 1) &lt; 1 ∧
+      w.valuation L ((w284548 _ (w063193 W σ P₀) / w284548 _ P₀) ^ 2 + 1) &lt; 1 ∧
+      w.valuation L (W.baseChange L).c₄ ^ 3 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (w420111 (W.baseChange L) - 1728) &lt; 1) ∨
+    (∃ θ : L, θ ^ 2 + θ + 1 = 0 ∧
+      w.valuation L (w987397 _ (w063193 W σ P₀) / w987397 _ P₀ - θ) &lt; 1 ∧
+      (w.valuation L (w284548 _ (w063193 W σ P₀) / w284548 _ P₀ - 1) &lt; 1 ∨
+        w.valuation L (w284548 _ (w063193 W σ P₀) / w284548 _ P₀ + 1) &lt; 1) ∧
+      w.valuation L (W.baseChange L).c₆ ^ 2 = w.valuation L (W.baseChange L).Δ ∧
+      w.valuation L (w420111 (W.baseChange L)) &lt; 1)</pre></details><div class="docstring"><p class="stmt">Under the given hypotheses, a disjunction of valuation conditions on ratios of torsion invariants and curve coefficients holds.</p><p class="mean">Establishes a valuation dichotomy for Galois-twisted torsion points.</p></div><div class="decl-meta small muted">lines 281–307 · proof 685 B · sig 1205 B · tags: galois, valuation, elliptic_curve, torsion</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u222001" data-anchor="u222001">valuation_product_lt_one_implies_factor_lt_one</a><a href="#u222002" data-anchor="u222002">valuation_linear_combination_bound_elliptic_torsion_valuation</a><a href="#u222003" data-anchor="u222003">valuation_eigenvalue_fixed_point</a><a href="#u222004" data-anchor="u222004">valuation_unit_cancellation_elliptic_torsion_valuation</a><a href="#u222005" data-anchor="u222005">valuation_sum_difference_bound_elliptic_torsion_valuation</a><a href="#u222006" data-anchor="u222006">reduction_mod_p_contradiction</a><a href="#u222007" data-anchor="u222007">galois_action_valuation_dichotomy</a><a href="#u222008" data-anchor="u222008">galois_torsion_valuation_dichotomy</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

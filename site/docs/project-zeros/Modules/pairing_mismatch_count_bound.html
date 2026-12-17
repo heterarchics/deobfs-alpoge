@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/pairing_mismatch_count_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/pairing_mismatch_count_bound.lean (project-zeros; old path P/M59787.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M59787.lean" data-proposed="Modules/pairing_mismatch_count_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/pairing_mismatch_count_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/pairing_mismatch_count_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M59787.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/pairing_mismatch_count_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M59787.lean</code> · old module <code>P.M59787</code> · proposed module <code>Modules.pairing_mismatch_count_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">147 lines</span>
+    <span class="pill">8,012 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/index_type_sieve_approximation_main_theorems.html">Modules/index_type_sieve_approximation_main_theorems.lean</a> <span class="small muted">old: P/M24467.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/uniform_le_bound_with_constants.html">Modules/uniform_le_bound_with_constants.lean</a> <span class="small muted">old: P/M02168.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u281787"><span class="mini-kind">theorem</span> zmod_shift_carry_bound</a></li><li><a href="#u281788"><span class="mini-kind">theorem</span> zmod_equiv_cocycle_bound</a></li><li><a href="#u281789"><span class="mini-kind">theorem</span> pairing_shift_commute</a></li><li><a href="#u281790"><span class="mini-kind">theorem</span> pairing_mismatch_count_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u281787" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u281787">zmod_shift_carry_bound</a><span class="pill private">private</span><code class="decl-old">w920300.v193216.w056180.w043525</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M59787.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem zmod_shift_carry_bound {n : ℕ} [NeZero n] (a : ZMod n) (w : ℕ) :
+    (Finset.univ.filter fun c : ZMod n =&gt; n ≤ (a + c).val + w).card ≤ w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w043525 {n : ℕ} [NeZero n] (a : ZMod n) (w : ℕ) :
+    (Finset.univ.filter fun c : ZMod n =&gt; n ≤ (a + c).val + w).card ≤ w</pre></details><div class="docstring"><p class="stmt">For a in zmod_gauss_sum n, the number of c such that n ≤ (a+c).val + w is at_matrix_step_filtration_foundations most w.</p><p class="mean">Counts carry-over elements when shifting by elements of zmod_gauss_sum n.</p></div><div class="decl-meta small muted">lines 16–43 · proof 888 B · sig 146 B · tags: zmod, counting, carry, bound</div></section><section class="decl" id="u281788" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u281788">zmod_equiv_cocycle_bound</a><span class="pill private">private</span><code class="decl-old">w920300.v193216.w056180.w710974</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M59787.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem zmod_equiv_cocycle_bound {X : Type*} [Fintype X] {n : ℕ} [NeZero n] (e : ZMod n → X ≃ X)
+    (φ : X → ZMod n) (v : X → ℕ) (V : ℕ) (hφ : ∀ c x, φ (e c x) = φ x + c)
+    (boolean_component_weight : ∀ c x, v (e c x) = v x) (hV : ∀ x, v x ≤ V) :
+    n * (Finset.univ.filter fun x =&gt; n ≤ (φ x).val + v x).card ≤ V * Fintype.card X</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w710974 {X : Type*} [Fintype X] {n : ℕ} [NeZero n] (e : ZMod n → X ≃ X)
+    (φ : X → ZMod n) (v : X → ℕ) (V : ℕ) (hφ : ∀ c x, φ (e c x) = φ x + c)
+    (w573381 : ∀ c x, v (e c x) = v x) (hV : ∀ x, v x ≤ V) :
+    n * (Finset.univ.filter fun x =&gt; n ≤ (φ x).val + v x).card ≤ V * Fintype.card X</pre></details><div class="docstring"><p class="stmt">Under a zmod_gauss_sum-equivariant map with bounded fiber weight, a filtered count is bounded by V times the cardinality of X.</p><p class="mean">Bound on carry counts for equivariant maps with bounded weights.</p></div><div class="decl-meta small muted">lines 45–72 · proof 1070 B · sig 339 B · tags: zmod, equivariant, counting, bound</div></section><section class="decl" id="u281789" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u281789">pairing_shift_commute</a><span class="pill private">private</span><code class="decl-old">w920300.v193216.w056180.w117845</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M59787.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem pairing_shift_commute {κ m k N w990750 N₁ : ℕ} [NeZero w990750] (𝓔 : Finset (w536022 κ m → ℤ))
+    (w563352 : Finset (w536022 κ k → ℤ)) (x : lifted_state 𝓔 N) (γ : lifted_state w563352 w990750) (D : w536022 κ k → ZMod N₁)
+    (h : ∀ β, (γ.2 β).val + (D β).val &lt; w990750) :
+    add_residue_contribution 𝓔 N w563352 w990750 (w275601 (k := k) 𝓔 N x D) γ =
+      add_residue_contribution 𝓔 N w563352 w990750 x (shift_modular (𝓔 := w563352) (N₁ := N₁) γ D)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w117845 {κ m k N w990750 N₁ : ℕ} [NeZero w990750] (𝓔 : Finset (w536022 κ m → ℤ))
+    (w563352 : Finset (w536022 κ k → ℤ)) (x : w799124 𝓔 N) (γ : w799124 w563352 w990750) (D : w536022 κ k → ZMod N₁)
+    (h : ∀ β, (γ.2 β).val + (D β).val &lt; w990750) :
+    w897904 𝓔 N w563352 w990750 (w275601 (k := k) 𝓔 N x D) γ =
+      w897904 𝓔 N w563352 w990750 x (w137588 (𝓔 := w563352) (N₁ := N₁) γ D)</pre></details><div class="docstring"><p class="stmt">A pairing operation commutes with a shift-and-modify transformation on pairs.</p><p class="mean">Algebraic commutation identity for a pairing with modular shift.</p></div><div class="decl-meta small muted">lines 74–92 · proof 653 B · sig 455 B · tags: pairing, commutation, modular_arithmetic</div></section><section class="decl" id="u281790" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u281790">pairing_mismatch_count_bound</a><code class="decl-old">w920300.v193216.w056180.w250805</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M59787.lean&amp;line=95">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem pairing_mismatch_count_bound {κ m k N w990750 N₁ : ℕ} [NeZero N] [NeZero w990750] [NeZero N₁] (𝓔 : Finset (w536022 κ m → ℤ))
+    (w563352 : Finset (w536022 κ k → ℤ)) {τ : ℝ} (hτ : ((κ * (k + 1) * N₁ : ℕ) : ℝ) ≤ τ * w990750) :
+    ((Finset.univ.filter fun p : lifted_state 𝓔 N × lifted_state w563352 w990750 × (w536022 κ k → ZMod N₁) =&gt;
+        add_residue_contribution 𝓔 N w563352 w990750 (w275601 (k := k) 𝓔 N p.1 p.2.2) p.2.1 ≠
+          add_residue_contribution 𝓔 N w563352 w990750 p.1 (shift_modular (𝓔 := w563352) (N₁ := N₁) p.2.1 p.2.2)).card : ℝ) ≤
+      τ * (Fintype.card (lifted_state 𝓔 N) * Fintype.card (lifted_state w563352 w990750) * Fintype.card (w536022 κ k → ZMod N₁))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w250805 {κ m k N w990750 N₁ : ℕ} [NeZero N] [NeZero w990750] [NeZero N₁] (𝓔 : Finset (w536022 κ m → ℤ))
+    (w563352 : Finset (w536022 κ k → ℤ)) {τ : ℝ} (hτ : ((κ * (k + 1) * N₁ : ℕ) : ℝ) ≤ τ * w990750) :
+    ((Finset.univ.filter fun p : w799124 𝓔 N × w799124 w563352 w990750 × (w536022 κ k → ZMod N₁) =&gt;
+        w897904 𝓔 N w563352 w990750 (w275601 (k := k) 𝓔 N p.1 p.2.2) p.2.1 ≠
+          w897904 𝓔 N w563352 w990750 p.1 (w137588 (𝓔 := w563352) (N₁ := N₁) p.2.1 p.2.2)).card : ℝ) ≤
+      τ * (Fintype.card (w799124 𝓔 N) * Fintype.card (w799124 w563352 w990750) * Fintype.card (w536022 κ k → ZMod N₁))</pre></details><div class="docstring"><p class="stmt">The number of triples where the pairing fails to commute with the shift is at_matrix_step_filtration_foundations most τ times the total number of triples.</p><p class="mean">Upper bound on mismatch count for pairing-shift commutation.</p></div><div class="decl-meta small muted">lines 95–150 · proof 3484 B · sig 687 B · tags: pairing, counting, bound, modular_arithmetic</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u281787" data-anchor="u281787">zmod_shift_carry_bound</a><a href="#u281788" data-anchor="u281788">zmod_equiv_cocycle_bound</a><a href="#u281789" data-anchor="u281789">pairing_shift_commute</a><a href="#u281790" data-anchor="u281790">pairing_mismatch_count_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

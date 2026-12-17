@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/composition_invariance.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/composition_invariance.lean (project-06; old path P/M51183.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M51183.lean" data-proposed="Modules/composition_invariance.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/composition_invariance.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/composition_invariance.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M51183.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/composition_invariance.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M51183.lean</code> · old module <code>P.M51183</code> · proposed module <code>Modules.composition_invariance</code></p>
+  <div class="module-badges">
+    <span class="pill">8 declarations</span>
+    <span class="pill">133 lines</span>
+    <span class="pill">5,970 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M51183.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/smallness_condition.html">Modules/smallness_condition.lean</a> <span class="small muted">old: P/M95733.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/iterated_exp_properties_hold.html">Modules/iterated_exp_properties_hold.lean</a> <span class="small muted">old: P/M59587.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">8</span></h3><ul><li><a href="#u65407"><span class="mini-kind">theorem</span> composition_invariance</a></li><li><a href="#u65408"><span class="mini-kind">theorem</span> weighted_norm_multiplicative_weighted_norm_abs_val_transfer</a></li><li><a href="#u65409"><span class="mini-kind">theorem</span> weighted_norm_positive_nonzero</a></li><li><a href="#u65410"><span class="mini-kind">theorem</span> weighted_norm_at_one</a></li><li><a href="#u65411"><span class="mini-kind">theorem</span> abs_val_transfer_inequality</a></li><li><a href="#u65412"><span class="mini-kind">theorem</span> abs_val_trivial_matrix_iff</a></li><li><a href="#u65413"><span class="mini-kind">theorem</span> abs_val_swap_identity</a></li><li><a href="#u65414"><span class="mini-kind">theorem</span> abs_val_main_result</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u65407" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65407">composition_invariance</a><code class="decl-old">w439130.V.w121505.w253994.w680944</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem composition_invariance {ι ι&#x27; : Type} {w : Option Nat.Primes} {ε : ℝ} {x u : ι&#x27; → ℚ} (j : ι → ι&#x27;)
+    (h : w403795 w ε x u) : w403795 w ε (x ∘ j) (u ∘ j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w680944 {ι ι&#x27; : Type} {w : Option Nat.Primes} {ε : ℝ} {x u : ι&#x27; → ℚ} (j : ι → ι&#x27;)
+    (h : w403795 w ε x u) : w403795 w ε (x ∘ j) (u ∘ j)</pre></details><div class="docstring"><p class="stmt">The property witt_coefficient_filter_condition is preserved under precomposition of x_algebraic_group_decomposition and u with a map j.</p><p class="mean">witt_coefficient_filter_condition is stable under reindexing via a function j.</p></div><div class="decl-meta small muted">lines 13–20 · proof 144 B · sig 166 B · tags: invariance, reindexing, composition</div></section><section class="decl" id="u65408" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65408">weighted_norm_multiplicative_weighted_norm_abs_val_transfer</a><code class="decl-old">w439130.V.w121505.w253994.w307759</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_norm_multiplicative_weighted_norm_abs_val_transfer (w727006 : special_torsion_structure.w110534) (w : Option Nat.Primes) (a b : ℚ) :
+    weighted_norm_adelic_transcendence_setup w (a * b) = weighted_norm_adelic_transcendence_setup w a * weighted_norm_adelic_transcendence_setup w b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w307759 (w727006 : v131027.w110534) (w : Option Nat.Primes) (a b : ℚ) :
+    w440787 w (a * b) = w440787 w a * w440787 w b</pre></details><div class="docstring"><p class="stmt">The weighted norm (absolute value or p-adic norm) is multiplicative: weight(w, a*b) = weight(w, a) * weight(w, b) for all rationals a, b.</p><p class="mean">Multiplicativity of the weighted norm function.</p></div><div class="decl-meta small muted">lines 22–25 · proof 67 B · sig 132 B · tags: valuation, multiplicativity, number theory</div></section><section class="decl" id="u65409" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65409">weighted_norm_positive_nonzero</a><code class="decl-old">w439130.V.w121505.w253994.w997271</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_norm_positive_nonzero (w727006 : special_torsion_structure.w110534) (w : Option Nat.Primes) {a : ℚ} (ha : a ≠ 0) : 0 &lt; weighted_norm_adelic_transcendence_setup w a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w997271 (w727006 : v131027.w110534) (w : Option Nat.Primes) {a : ℚ} (ha : a ≠ 0) : 0 &lt; w440787 w a</pre></details><div class="docstring"><p class="stmt">For any nonzero rational a and any place w (archimedean or p-adic), the weighted norm of a is strictly positive.</p><p class="mean">Positivity of the weighted norm at_matrix_step_filtration_foundations nonzero arguments.</p></div><div class="decl-meta small muted">lines 27–30 · proof 63 B · sig 111 B · tags: valuation, positivity, number theory</div></section><section class="decl" id="u65410" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65410">weighted_norm_at_one</a><code class="decl-old">w439130.V.w121505.w253994.w089404</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_norm_at_one (w : Option Nat.Primes) : weighted_norm_adelic_transcendence_setup w 1 = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w089404 (w : Option Nat.Primes) : w440787 w 1 = 1</pre></details><div class="docstring"><p class="stmt">The weighted norm evaluated at_matrix_step_filtration_foundations 1 equals 1, for any choice of place (archimedean or p-adic).</p><p class="mean">Normalization of the weighted norm at_matrix_step_filtration_foundations unity.</p></div><div class="decl-meta small muted">lines 32–34 · proof 36 B · sig 58 B · tags: valuation, normalization, number theory</div></section><section class="decl" id="u65411" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65411">abs_val_transfer_inequality</a><code class="decl-old">w439130.V.w121505.w253994.w310677</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abs_val_transfer_inequality (w727006 : special_torsion_structure.w110534) {ι ι&#x27; κ κ&#x27; β β&#x27; : Type} [Fintype κ] [Fintype κ&#x27;] [Fintype β]
+    [Fintype β&#x27;] [DecidableEq β] [DecidableEq β&#x27;] (x&#x27; : ι&#x27; → ℚ) (j : ι → ι&#x27;) (V : Matrix κ ι ℚ)
+    (U : Matrix β ι ℚ) (V&#x27; : Matrix κ&#x27; ι&#x27; ℚ) (U&#x27; : Matrix β&#x27; ι&#x27; ℚ) (P : Matrix κ&#x27; κ ℚ) (Q : Matrix β&#x27; κ ℚ)
+    (R : Matrix β&#x27; β&#x27; ℚ) (e : β&#x27; ≃ β) {G G&#x27; : ℝ} (hG : G&#x27; ≤ G) (hV : V&#x27;.submatrix id j = P * V)
+    (hU : U&#x27;.submatrix id j = Q * V + R * U.submatrix e id) (hR : R.det ≠ 0) (h : w950587 (x&#x27; ∘ j) V U G) :
+    w950587 x&#x27; V&#x27; U&#x27; G&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w310677 (w727006 : v131027.w110534) {ι ι&#x27; κ κ&#x27; β β&#x27; : Type} [Fintype κ] [Fintype κ&#x27;] [Fintype β]
+    [Fintype β&#x27;] [DecidableEq β] [DecidableEq β&#x27;] (x&#x27; : ι&#x27; → ℚ) (j : ι → ι&#x27;) (V : Matrix κ ι ℚ)
+    (U : Matrix β ι ℚ) (V&#x27; : Matrix κ&#x27; ι&#x27; ℚ) (U&#x27; : Matrix β&#x27; ι&#x27; ℚ) (P : Matrix κ&#x27; κ ℚ) (Q : Matrix β&#x27; κ ℚ)
+    (R : Matrix β&#x27; β&#x27; ℚ) (e : β&#x27; ≃ β) {G G&#x27; : ℝ} (hG : G&#x27; ≤ G) (hV : V&#x27;.submatrix id j = P * V)
+    (hU : U&#x27;.submatrix id j = Q * V + R * U.submatrix e id) (hR : R.det ≠ 0) (h : w950587 (x&#x27; ∘ j) V U G) :
+    w950587 x&#x27; V&#x27; U&#x27; G&#x27;</pre></details><div class="docstring"><p class="stmt">Under matrix relations V&#x27;=P*V, U&#x27;=Q*V+R*U∘e with det_growth_bound_algebra R≠0 and G&#x27;≤G, a bound on x&#x27;∘j transfers to x&#x27;.</p><p class="mean">Transfers an inequality_vojta_tower_bounds bound through matrix change-of-basis and reindexing.</p></div><div class="decl-meta small muted">lines 36–75 · proof 1601 B · sig 597 B · tags: matrix, inequality, transfer, linear algebra</div></section><section class="decl" id="u65412" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65412">abs_val_trivial_matrix_iff</a><code class="decl-old">w439130.V.w121505.w253994.w569287</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abs_val_trivial_matrix_iff {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι → ℚ) (V : Matrix κ ι ℚ) (G : ℝ) :
+    w950587 x V (empty_index_matrix ι) G ↔ G ≤ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w569287 {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι → ℚ) (V : Matrix κ ι ℚ) (G : ℝ) :
+    w950587 x V (w217348 ι) G ↔ G ≤ 0</pre></details><div class="docstring"><p class="stmt">The predicate computable_height_bound_exists_matrix_quadratic_forms_2 holds_free_lattice_evaluation for x_algebraic_group_decomposition, V, and the identity matrix empty_index_matrix ι iff G ≤ 0.</p><p class="mean">Characterizes when a bound holds_free_lattice_evaluation with the identity matrix as one argument.</p></div><div class="decl-meta small muted">lines 77–91 · proof 471 B · sig 156 B · tags: matrix, identity, characterization, inequality</div></section><section class="decl" id="u65413" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65413">abs_val_swap_identity</a><code class="decl-old">w439130.V.w121505.w253994.w476201</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=93">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abs_val_swap_identity {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι → ℚ) (V : Matrix κ ι ℚ) (G : ℝ)
+    (h : w950587 x (empty_index_matrix ι) V G) : w360535 x V G</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w476201 {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι → ℚ) (V : Matrix κ ι ℚ) (G : ℝ)
+    (h : w950587 x (w217348 ι) V G) : w360535 x V G</pre></details><div class="docstring"><p class="stmt">If computable_height_bound_exists_matrix_quadratic_forms_2 holds_free_lattice_evaluation with the identity matrix as the first matrix argument, then green_function_bound holds_free_lattice_evaluation with swapped matrix arguments.</p><p class="mean">Relates two predicates by swapping the identity matrix between matrix slots.</p></div><div class="decl-meta small muted">lines 93–130 · proof 1714 B · sig 164 B · tags: matrix, predicate, swap</div></section><section class="decl" id="u65414" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65414">abs_val_main_result</a><code class="decl-old">w439130.V.w121505.w896319</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M51183.lean&amp;line=135">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abs_val_main_result : main_hypothesis_implies_submatrix_bound</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w896319 : w253994</pre></details><div class="docstring"><p class="stmt">The namespace-level theorem main_hypothesis_implies_submatrix_bound is established (top-level assembly of the absolute value results).</p><p class="mean">Top-level theorem assembling the absolute value development.</p></div><div class="decl-meta small muted">lines 135–140 · proof 244 B · sig 26 B · tags: absolute value, main result</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u65407" data-anchor="u65407">composition_invariance</a><a href="#u65408" data-anchor="u65408">weighted_norm_multiplicative_weighted_norm_abs_val_transfer</a><a href="#u65409" data-anchor="u65409">weighted_norm_positive_nonzero</a><a href="#u65410" data-anchor="u65410">weighted_norm_at_one</a><a href="#u65411" data-anchor="u65411">abs_val_transfer_inequality</a><a href="#u65412" data-anchor="u65412">abs_val_trivial_matrix_iff</a><a href="#u65413" data-anchor="u65413">abs_val_swap_identity</a><a href="#u65414" data-anchor="u65414">abs_val_main_result</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

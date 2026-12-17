@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/truncation_validity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/truncation_validity.lean (project-zeros; old path P/M15658.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M15658.lean" data-proposed="Modules/truncation_validity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/truncation_validity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/truncation_validity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M15658.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/truncation_validity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M15658.lean</code> · old module <code>P.M15658</code> · proposed module <code>Modules.truncation_validity</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">67 lines</span>
+    <span class="pill">2,836 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/truncation_construction_additive_combinatorics_sieve.html">Modules/truncation_construction_additive_combinatorics_sieve.lean</a> <span class="small muted">old: P/M63914.lean</span></li><li><a href="../../../docs/project-zeros/Modules/indep_finset_family.html">Modules/indep_finset_family.lean</a> <span class="small muted">old: P/M74183.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/sum_zero_is_zero_additive_combinatorics_sieve.html">Modules/sum_zero_is_zero_additive_combinatorics_sieve.lean</a> <span class="small muted">old: P/M61436.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u260938"><span class="mini-kind">def</span> truncated_structure</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u260937"><span class="mini-kind">theorem</span> truncation_validity</a></li><li><a href="#u260939"><span class="mini-kind">theorem</span> truncated_preserves_property</a></li><li><a href="#u260940"><span class="mini-kind">theorem</span> component_validity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u260937" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260937">truncation_validity</a><code class="decl-old">w883580.w169977.w627600</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M15658.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem truncation_validity (j : ℕ) (hj : j &lt; L.N) :
+    uniform_random_variable fun ω =&gt; ((fun k : Fin L.n =&gt; L.X k ω), L.Z ω, L.w007812 j ω, fun i : Fin 0 =&gt; (L.w007812 i ω, L.w065886 i ω))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w627600 (j : ℕ) (hj : j &lt; L.N) :
+    w369767 fun ω =&gt; ((fun k : Fin L.n =&gt; L.X k ω), L.Z ω, L.w007812 j ω, fun i : Fin 0 =&gt; (L.w007812 i ω, L.w065886 i ω))</pre></details><div class="docstring"><p class="stmt">For each j &lt; L.N, a tuple built from L&#x27;s components satisfies the validity predicate uniform_random_variable.</p><p class="mean">Constructs a valid truncated configuration from a larger one.</p></div><div class="decl-meta small muted">lines 15–35 · proof 1100 B · sig 172 B · tags: truncation, validity, construction</div></section><section class="decl" id="u260938" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u260938">truncated_structure</a><code class="decl-old">w883580.w169977.w466712</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M15658.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">def w466712 (j : ℕ) (hj : j &lt; L.N) : modular_data_structure where
+  q₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w466712 (j : ℕ) (hj : j &lt; L.N) : w169977 where
+  q₀</pre></details><div class="docstring"><p class="stmt">Defines a new modular_data_structure by truncating L&#x27;s N to 0 and setting R to L&#x27;s R-function evaluated at j.</p><p class="mean">Builds a truncated version of the main structure with zero-length sequence.</p></div><div class="decl-meta small muted">lines 37–54 · proof 283 B · sig 60 B · tags: truncation, structure, construction</div></section><section class="decl" id="u260939" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260939">truncated_preserves_property</a><code class="decl-old">w883580.w169977.w077896.w466712</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M15658.lean&amp;line=56">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w077896.w466712 {L : modular_data_structure} {c : ℕ} {sc : sieve_parameter_context} {g : w566519} {Lp : ℕ} {t : v298554 g Lp} {G₀ e₀ ε₀ : ℝ}
+    (h : L.w077896 c sc g t G₀ e₀ ε₀) (j : ℕ) (hj : j &lt; L.N) : (L.w466712 j hj).w077896 c sc g t G₀ e₀ ε₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w077896.w466712 {L : w169977} {c : ℕ} {sc : w816080} {g : w566519} {Lp : ℕ} {t : v298554 g Lp} {G₀ e₀ ε₀ : ℝ}
+    (h : L.w077896 c sc g t G₀ e₀ ε₀) (j : ℕ) (hj : j &lt; L.N) : (L.w466712 j hj).w077896 c sc g t G₀ e₀ ε₀</pre></details><div class="docstring"><p class="stmt">If L satisfies property valid_divisor_condition, then its truncation L.truncated_structure also satisfies the same property.</p><p class="mean">The valid_divisor_condition property is preserved under the truncation operation.</p></div><div class="decl-meta small muted">lines 56–60 · proof 197 B · sig 253 B · tags: truncation, preservation, property</div></section><section class="decl" id="u260940" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260940">component_validity</a><code class="decl-old">w883580.w169977.w032374</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M15658.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem component_validity {k : ℕ} (hk : k &lt; L.n) : uniform_random_variable (L.X k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w032374 {k : ℕ} (hk : k &lt; L.n) : w369767 (L.X k)</pre></details><div class="docstring"><p class="stmt">For each k_flat_polynomial_setup &lt; L.n, the k_flat_polynomial_setup-th component L.X k_flat_polynomial_setup satisfies the validity predicate uniform_random_variable.</p><p class="mean">Each indexed component of the structure is individually valid.</p></div><div class="decl-meta small muted">lines 62–69 · proof 469 B · sig 59 B · tags: validity, component, index</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u260938" data-anchor="u260938">truncated_structure</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u260937" data-anchor="u260937">truncation_validity</a><a href="#u260939" data-anchor="u260939">truncated_preserves_property</a><a href="#u260940" data-anchor="u260940">component_validity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

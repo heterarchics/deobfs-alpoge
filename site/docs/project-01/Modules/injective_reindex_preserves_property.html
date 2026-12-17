@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/injective_reindex_preserves_property.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/injective_reindex_preserves_property.lean (project-01; old path P/M41067.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M41067.lean" data-proposed="Modules/injective_reindex_preserves_property.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/injective_reindex_preserves_property.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/injective_reindex_preserves_property.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M41067.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/injective_reindex_preserves_property.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M41067.lean</code> · old module <code>P.M41067</code> · proposed module <code>Modules.injective_reindex_preserves_property</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">93 lines</span>
+    <span class="pill">7,291 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/pairwise_element_selection.html">Modules/pairwise_element_selection.lean</a> <span class="small muted">old: P/M24009.lean</span></li><li><a href="../../../docs/project-01/Modules/bounded_degree_representation_bounded_degree_dependence.html">Modules/bounded_degree_representation_bounded_degree_dependence.lean</a> <span class="small muted">old: P/M60878.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/primes_finite_and_algebra_homomorphisms_finite.html">Modules/primes_finite_and_algebra_homomorphisms_finite.lean</a> <span class="small muted">old: P/M49365.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u51876"><span class="mini-kind">theorem</span> injective_reindex_preserves_property</a></li><li><a href="#u51877"><span class="mini-kind">theorem</span> bounded_degree_ratio_representation_injective_reindex_bounded_degree</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u51876" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51876">injective_reindex_preserves_property</a><code class="decl-old">w258468.w475470.w876644</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M41067.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem injective_reindex_preserves_property {L μ ν : Type} [Field L] {C : ℕ} {y : ν → L} {e : μ → ν} (he : Function.Injective e) {x : μ → L} (h : y ∘ e = x) {t : L} (v : w098129 C x t) : w098129 C y t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w876644 {L μ ν : Type} [Field L] {C : ℕ} {y : ν → L} {e : μ → ν} (he : Function.Injective e) {x : μ → L} (h : y ∘ e = x) {t : L} (v : w098129 C x t) : w098129 C y t</pre></details><div class="docstring"><p class="stmt">If e:μ→ν is injective and y∘e = x_algebraic_group_decomposition, then property quotient_space_type C_construction_and_lipschitz_estimates x_algebraic_group_decomposition t implies quotient_space_type C_construction_and_lipschitz_estimates y t.</p><p class="mean">Injective reindexing preserves an opaque property on sequences.</p></div><div class="decl-meta small muted">lines 10–19 · proof 344 B · sig 189 B · tags: injective, reindexing, property-transfer</div></section><section class="decl" id="u51877" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u51877">bounded_degree_ratio_representation_injective_reindex_bounded_degree</a><code class="decl-old">w258468.w475470.w036081</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M41067.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_degree_ratio_representation_injective_reindex_bounded_degree (rel : w258468.w243048) (valuation_derivation_vanishing : w258468.w989175) (irreducibility_preservation_implies_prime_ideal_consequence : w258468.implies_not) (w676138 : w803620.w846000) (height_function_diameter_properties_from_analyticity : w803620.height_function_diameter_properties_derivation_approximation_framework) (wd : w341306.w618655.bounded_coefficient_characterization) (w791763 : w258468.bounded_degree_representation_transcendence_main_conjectures) : w258468.nontrivial_extension_property</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w036081 (rel : w258468.w243048) (w413370 : w258468.w989175) (w045350 : w258468.w550765) (w676138 : w803620.w846000) (w840570 : w803620.w931621) (wd : w341306.w618655.w903617) (w791763 : w258468.w943917) : w258468.w897396</pre></details><div class="docstring"><p class="stmt">Under multiple algebraic hypotheses including bounded-degree conditions, the nontrivial extension property holds_free_lattice_evaluation for bounded-degree polynomial ratio representations.</p><p class="mean">Main theorem connecting bounded-degree polynomial representations to extension properties.</p></div><div class="decl-meta small muted">lines 22–94 · proof 6314 B · sig 229 B · tags: valuation-theory, polynomials, extensions</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u51876" data-anchor="u51876">injective_reindex_preserves_property</a><a href="#u51877" data-anchor="u51877">bounded_degree_ratio_representation_injective_reindex_bounded_degree</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

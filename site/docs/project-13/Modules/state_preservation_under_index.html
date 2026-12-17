@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/state_preservation_under_index.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/state_preservation_under_index.lean (project-13; old path P/M12642.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-13" data-file="P/M12642.lean" data-proposed="Modules/state_preservation_under_index.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-13/index.html">project-13</a><span class="sep">/</span><span class="current">Modules/state_preservation_under_index.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/state_preservation_under_index.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-13&file=P/M12642.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-13/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/state_preservation_under_index.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M12642.lean</code> · old module <code>P.M12642</code> · proposed module <code>Modules.state_preservation_under_index</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">125 lines</span>
+    <span class="pill">8,013 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M12642.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-13/Modules/index_pair_type_dyadic_decoding.html">Modules/index_pair_type_dyadic_decoding.lean</a> <span class="small muted">old: P/M44394.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-13/Modules/consistency_condition_circuit_complexity_encoding.html">Modules/consistency_condition_circuit_complexity_encoding.lean</a> <span class="small muted">old: P/M75134.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u15323"><span class="mini-kind">lemma</span> state_preservation_under_index</a></li><li><a href="#u15324"><span class="mini-kind">lemma</span> state_preservation_under_operation</a></li><li><a href="#u15325"><span class="mini-kind">lemma</span> state_preservation_under_sum_injection</a></li><li><a href="#u15326"><span class="mini-kind">lemma</span> state_preservation_with_embedding</a></li><li><a href="#u15327"><span class="mini-kind">lemma</span> cardinality_bound_for_construction</a></li><li><a href="#u15328"><span class="mini-kind">lemma</span> encoding_existence_lemma</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u15323" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u15323">state_preservation_under_index</a><code class="decl-old">w357961.v810778.w733118.w639788</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M12642.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma state_preservation_under_index (hst : ∀ v i, computable_with_card_bound m (2 ^ m) (st v i)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (v : X) (i : Λ) (g : Option (Option T) → F) :
+    expressible_with_equality_constraint s fun κ (_ : Unit) =&gt; g (st v i κ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w639788 (hst : ∀ v i, w603024 m (2 ^ m) (st v i)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (v : X) (i : Λ) (g : Option (Option T) → F) :
+    w523590 s fun κ (_ : Unit) =&gt; g (st v i κ)</pre></details><div class="docstring"><p class="stmt">Given state transition preservation and a size bound on s, constructs a expressible_with_equality_constraint object from st v i applied via g.</p><p class="mean">Shows state transitions preserve a certain property under indexing.</p></div><div class="decl-meta small muted">lines 22–26 · proof 84 B · sig 236 B · tags: state transition, preservation, bounded construction</div></section><section class="decl" id="u15324" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u15324">state_preservation_under_operation</a><code class="decl-old">w357961.v810778.w733118.w090134</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M12642.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma state_preservation_under_operation (hst : ∀ v i, computable_with_card_bound m (2 ^ m) (st v i)) (w825371 : ∀ v c, computable_with_card_bound m (2 ^ m) (op v c)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (v : X) (c : C)
+    (sl : ((Λ → w689164 l) → w654877) → Option Λ) (g : ((Λ → w689164 l) → w654877) → Option (Option (Option T)) → F) :
+    expressible_with_equality_constraint s fun κ (_ : Unit) =&gt; g (op v c κ) ((sl (op v c κ)).map (st v · κ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w090134 (hst : ∀ v i, w603024 m (2 ^ m) (st v i)) (w825371 : ∀ v c, w603024 m (2 ^ m) (op v c)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (v : X) (c : C)
+    (sl : ((Λ → w689164 l) → w654877) → Option Λ) (g : ((Λ → w689164 l) → w654877) → Option (Option (Option T)) → F) :
+    w523590 s fun κ (_ : Unit) =&gt; g (op v c κ) ((sl (op v c κ)).map (st v · κ))</pre></details><div class="docstring"><p class="stmt">Given state and operation preservation with size bound, constructs a expressible_with_equality_constraint object involving op v c and a selector sl.</p><p class="mean">Extends state preservation to operations with selector functions.</p></div><div class="decl-meta small muted">lines 28–33 · proof 62 B · sig 423 B · tags: state transition, operation, preservation</div></section><section class="decl" id="u15325" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u15325">state_preservation_under_sum_injection</a><code class="decl-old">w357961.v810778.w733118.w157505</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M12642.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma state_preservation_under_sum_injection (hst : ∀ v i, computable_with_card_bound m (2 ^ m) (st v i)) (w825371 : ∀ v c, computable_with_card_bound m (2 ^ m) (op v c)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (v : X) (b : Bool) (j : C ⊕ Λ) :
+    expressible_with_equality_constraint s fun κ (_ : Unit) =&gt; v777704 (state_operation_predicate (st · · κ) (op · · κ) v b j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w157505 (hst : ∀ v i, w603024 m (2 ^ m) (st v i)) (w825371 : ∀ v c, w603024 m (2 ^ m) (op v c)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (v : X) (b : Bool) (j : C ⊕ Λ) :
+    w523590 s fun κ (_ : Unit) =&gt; v777704 (w345438 (st · · κ) (op · · κ) v b j)</pre></details><div class="docstring"><p class="stmt">Given state and operation preservation with size bound, constructs a expressible_with_equality_constraint object for sum-type injections with boolean parameter.</p><p class="mean">Handles state preservation for sum-type indexed constructions.</p></div><div class="decl-meta small muted">lines 35–43 · proof 363 B · sig 309 B · tags: state transition, sum type, preservation</div></section><section class="decl" id="u15326" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u15326">state_preservation_with_embedding</a><code class="decl-old">w357961.v810778.w733118.w279282</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M12642.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma state_preservation_with_embedding (hst : ∀ v i, computable_with_card_bound m (2 ^ m) (st v i)) (w825371 : ∀ v c, computable_with_card_bound m (2 ^ m) (op v c)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (cl : Option Λ ↪ (Fin J → F))
+    (w566004 : Option T → U → F) (v : X) (j : C ⊕ Λ) (k : index_type_sum_product w091031 l (a + 1) J ⊕ U) :
+    expressible_with_equality_constraint s fun κ (_ : Unit) =&gt; Sum.elim (evaluate_component_dyadic_decoding e cd (st v · κ) (op v · κ) cl j) (w566004 (state_join_map (st v · κ) j)) k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w279282 (hst : ∀ v i, w603024 m (2 ^ m) (st v i)) (w825371 : ∀ v c, w603024 m (2 ^ m) (op v c)) {s : ℕ}
+    (hs : (card Λ + 1) * (2 * (m + 2 ^ m) + 16 * (2 ^ m) ^ 2) ≤ s) (cl : Option Λ ↪ (Fin J → F))
+    (w566004 : Option T → U → F) (v : X) (j : C ⊕ Λ) (k : w508236 w091031 l (a + 1) J ⊕ U) :
+    w523590 s fun κ (_ : Unit) =&gt; Sum.elim (w653717 e cd (st v · κ) (op v · κ) cl j) (w566004 (w591572 (st v · κ) j)) k</pre></details><div class="docstring"><p class="stmt">Given state/operation preservation and an embedding_canonical_heights cl, constructs a expressible_with_equality_constraint object using Sum.elim with embedding_canonical_heights-based mapping.</p><p class="mean">Combines state preservation with an embedding_canonical_heights for complex constructions.</p></div><div class="decl-meta small muted">lines 45–58 · proof 631 B · sig 450 B · tags: state transition, embedding, preservation</div></section><section class="decl" id="u15327" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u15327">cardinality_bound_for_construction</a><code class="decl-old">w357961.v810778.w733118.w803802</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M12642.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma cardinality_bound_for_construction [Fact (2 ≤ q)] {S : Type} [Fintype S] (hγ : 1 ≤ γ) (h3 : card source_index_type * 2 ^ M ≤ N) (h5 : 2 ^ J * γ + 1 ≤ q)
+    (w911673 : card S + card U ≤ q) :
+    card ((Σ j, w793557 source_index_type J M j) × Bool × Fin (2 ^ J * γ + 1) × (S ⊕ U)) + (N * (q ^ 10) ^ 100 +
+      card (source_index_type × ((sigma_index_type J M × Bool × Fin (2 ^ J * γ + 1) × S) ⊕ sigma_pair_index_type J M × U)) * (16 * 2 ^ card Unit)) ≤
+      N * q ^ 1020</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w803802 [Fact (2 ≤ q)] {S : Type} [Fintype S] (hγ : 1 ≤ γ) (h3 : card w236689 * 2 ^ M ≤ N) (h5 : 2 ^ J * γ + 1 ≤ q)
+    (w911673 : card S + card U ≤ q) :
+    card ((Σ j, w793557 w236689 J M j) × Bool × Fin (2 ^ J * γ + 1) × (S ⊕ U)) + (N * (q ^ 10) ^ 100 +
+      card (w236689 × ((w626942 J M × Bool × Fin (2 ^ J * γ + 1) × S) ⊕ w250880 J M × U)) * (16 * 2 ^ card Unit)) ≤
+      N * q ^ 1020</pre></details><div class="docstring"><p class="stmt">Under field_witt_vector_filtration_main size and cardinality hypotheses, bounds_semiabelian a complex sum of cardinalities by N * q^1020.</p><p class="mean">Provides a key cardinality bound needed for the main construction.</p></div><div class="decl-meta small muted">lines 60–89 · proof 1569 B · sig 428 B · tags: cardinality bound, finite field, construction</div></section><section class="decl" id="u15328" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u15328">encoding_existence_lemma</a><code class="decl-old">w357961.v810778.w733118.w856266</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M12642.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma encoding_existence_lemma (hst : ∀ v i, computable_with_card_bound m (2 ^ m) (st v i)) (w825371 : ∀ v c, computable_with_card_bound m (2 ^ m) (op v c)) (w513829 : J = m + 1)
+    (hΛ : card Λ ≤ 2 ^ m) (hC : card C ≤ 2 ^ m) (cl : Option Λ ↪ (Fin J → F)) {w566004 : Option T → U → F}
+    (hd : w566004 none = 0) (hγ : 1 ≤ γ) (hM : J ≤ M) (h3 : card source_index_type * 2 ^ M ≤ N) (h4 : card X ≤ N)
+    (h5 : 2 ^ J * γ + 1 ≤ q) (w911673 : card (index_type_sum_product w091031 l (a + 1) J) + card U ≤ q) (h7 : σ ≤ q) (w376869 : 10 ^ 5 ≤ q)
+    (w004267 : 2 * N ≤ 2 ^ σ) (w754179 : 2 * (2 ^ J * γ + 1) ≤ 2 ^ σ) :
+    expressible_with_equality_constraint (N * q ^ 1020) fun κ (y : source_index_type × (w014574 J M γ w091031 l (a + 1) ⊕ sigma_pair_index_type J M × U)) =&gt;
+      y.2.elim (eval_left_branch e cd γ (st · · κ) (op · · κ) cl y.1) fun z =&gt; w566004 (decode_pair_dyadic_decoding γ (st · · κ) (op · · κ) y.1 z.1) z.2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w856266 (hst : ∀ v i, w603024 m (2 ^ m) (st v i)) (w825371 : ∀ v c, w603024 m (2 ^ m) (op v c)) (w513829 : J = m + 1)
+    (hΛ : card Λ ≤ 2 ^ m) (hC : card C ≤ 2 ^ m) (cl : Option Λ ↪ (Fin J → F)) {w566004 : Option T → U → F}
+    (hd : w566004 none = 0) (hγ : 1 ≤ γ) (hM : J ≤ M) (h3 : card w236689 * 2 ^ M ≤ N) (h4 : card X ≤ N)
+    (h5 : 2 ^ J * γ + 1 ≤ q) (w911673 : card (w508236 w091031 l (a + 1) J) + card U ≤ q) (h7 : σ ≤ q) (w376869 : 10 ^ 5 ≤ q)
+    (w004267 : 2 * N ≤ 2 ^ σ) (w754179 : 2 * (2 ^ J * γ + 1) ≤ 2 ^ σ) :
+    w523590 (N * q ^ 1020) fun κ (y : w236689 × (w014574 J M γ w091031 l (a + 1) ⊕ w250880 J M × U)) =&gt;
+      y.2.elim (w223229 e cd γ (st · · κ) (op · · κ) cl y.1) fun z =&gt; w566004 (w464543 γ (st · · κ) (op · · κ) y.1 z.1) z.2</pre></details><div class="docstring"><p class="stmt">Under cardinality, embedding_canonical_heights, and arithmetic constraints, a certain encoding function expressible_with_equality_constraint exists for parameters N, q, M, J_universal_polynomial_resultant_and_growth_bounds, gamma.</p><p class="mean">Main existence lemma for an encoding scheme in a combinatorial construction.</p></div><div class="decl-meta small muted">lines 91–129 · proof 1902 B · sig 826 B · tags: encoding, combinatorics, cardinality, construction</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u15323" data-anchor="u15323">state_preservation_under_index</a><a href="#u15324" data-anchor="u15324">state_preservation_under_operation</a><a href="#u15325" data-anchor="u15325">state_preservation_under_sum_injection</a><a href="#u15326" data-anchor="u15326">state_preservation_with_embedding</a><a href="#u15327" data-anchor="u15327">cardinality_bound_for_construction</a><a href="#u15328" data-anchor="u15328">encoding_existence_lemma</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

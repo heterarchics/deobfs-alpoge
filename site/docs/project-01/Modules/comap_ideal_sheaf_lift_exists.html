@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/comap_ideal_sheaf_lift_exists.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/comap_ideal_sheaf_lift_exists.lean (project-01; old path R/M33221.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="R/M33221.lean" data-proposed="Modules/comap_ideal_sheaf_lift_exists.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/comap_ideal_sheaf_lift_exists.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/comap_ideal_sheaf_lift_exists.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=R/M33221.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/comap_ideal_sheaf_lift_exists.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>R/M33221.lean</code> · old module <code>R.M33221</code> · proposed module <code>Modules.comap_ideal_sheaf_lift_exists</code></p>
+  <div class="module-badges">
+    <span class="pill">18 declarations</span>
+    <span class="pill">309 lines</span>
+    <span class="pill">14,900 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/ideal_data_of_open_subscheme.html">Modules/ideal_data_of_open_subscheme.lean</a> <span class="small muted">old: R/M38065.lean</span></li><li><a href="../../../docs/project-01/Modules/ideal_sheaf_data_restrict.html">Modules/ideal_sheaf_data_restrict.lean</a> <span class="small muted">old: R/M97060.lean</span></li></ul><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/boundary_connected_component_irreducible.html">Modules/boundary_connected_component_irreducible.lean</a> <span class="small muted">old: R/M00479.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u131510"><span class="mini-kind">def</span> comap_ideal_sheaf_lift</a></li><li><a href="#u131514"><span class="mini-kind">instance</span> flat_comap_ideal_sheaf_data</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">16</span></h3><ul><li><a href="#u131509"><span class="mini-kind">theorem</span> comap_ideal_sheaf_lift_exists</a></li><li><a href="#u131511"><span class="mini-kind">theorem</span> comap_ideal_sheaf_lift_commutes</a></li><li><a href="#u131512"><span class="mini-kind">theorem</span> comap_ideal_sheaf_lift_flat_of_pullback</a></li><li><a href="#u131513"><span class="mini-kind">theorem</span> comap_ideal_sheaf_lift_flat</a></li><li><a href="#u131515"><span class="mini-kind">theorem</span> comap_subscheme_base_commutes</a></li><li><a href="#u131516"><span class="mini-kind">theorem</span> flat_comap_specialization_lift</a></li><li><a href="#u131517"><span class="mini-kind">theorem</span> connected_component_transitive_specialization</a></li><li><a href="#u131518"><span class="mini-kind">theorem</span> ideal_sheaf_data_local_agreement_ideal_sheaf_smooth_resolution_2</a></li><li><a href="#u131519"><span class="mini-kind">theorem</span> ideal_span_top_from_basic_open_cover</a></li><li><a href="#u131520"><span class="mini-kind">theorem</span> ideal_local_agreement_power_membership</a></li><li><a href="#u131521"><span class="mini-kind">theorem</span> ideal_sheaf_data_local_inclusion</a></li><li><a href="#u131522"><span class="mini-kind">theorem</span> ideal_sheaf_data_ext_local</a></li><li><a href="#u131523"><span class="mini-kind">theorem</span> comap_subscheme_open_preimage</a></li><li><a href="#u131524"><span class="mini-kind">theorem</span> flat_comap_subscheme_open_image</a></li><li><a href="#u131525"><span class="mini-kind">theorem</span> comap_ideal_sheaf_data_restrict</a></li><li><a href="#u131526"><span class="mini-kind">theorem</span> flat_comap_closed_subscheme_comap</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u131509" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131509">comap_ideal_sheaf_lift_exists</a><code class="decl-old">w947660.w942484</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comap_ideal_sheaf_lift_exists {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData) :
+    ∃ q : (Z.comap g).subscheme ⟶ Z.subscheme,
+      q ≫ Z.subschemeι = (Z.comap g).subschemeι ≫ g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w942484 {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData) :
+    ∃ q : (Z.comap g).subscheme ⟶ Z.subscheme,
+      q ≫ Z.subschemeι = (Z.comap g).subschemeι ≫ g</pre></details><div class="docstring"><p class="stmt">For a scheme morphism g: Y→X and ideal sheaf data Z on X, there exists a morphism from the comap subscheme to Z&#x27;s subscheme commuting with the inclusions.</p><p class="mean">Existence of a canonical lift for the comap of an ideal sheaf subscheme.</p></div><div class="decl-meta small muted">lines 14–25 · proof 536 B · sig 183 B · tags: scheme, ideal-sheaf, comap, subscheme</div></section><section class="decl" id="u131510" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u131510">comap_ideal_sheaf_lift</a><code class="decl-old">w947660.w088664</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">def comap_ideal_sheaf_lift {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData) :
+    (Z.comap g).subscheme ⟶ Z.subscheme</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w088664 {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData) :
+    (Z.comap g).subscheme ⟶ Z.subscheme</pre></details><div class="docstring"><p class="stmt">Chooses the canonical morphism from the comap subscheme to the original subscheme for an ideal sheaf.</p><p class="mean">Defines the canonical lift morphism via Classical.choose from the existence result.</p></div><div class="decl-meta small muted">lines 27–30 · proof 27 B · sig 112 B · tags: scheme, ideal-sheaf, comap, subscheme</div></section><section class="decl" id="u131511" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131511">comap_ideal_sheaf_lift_commutes</a><code class="decl-old">w947660.w484143</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comap_ideal_sheaf_lift_commutes {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData) :
+    comap_ideal_sheaf_lift g Z ≫ Z.subschemeι = (Z.comap g).subschemeι ≫ g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w484143 {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData) :
+    w088664 g Z ≫ Z.subschemeι = (Z.comap g).subschemeι ≫ g</pre></details><div class="docstring"><p class="stmt">The canonical lift morphism composed with the subscheme inclusion equals the comap inclusion composed with g.</p><p class="mean">The lift morphism makes the expected triangle commute.</p></div><div class="decl-meta small muted">lines 33–36 · proof 32 B · sig 140 B · tags: scheme, ideal-sheaf, comap, commutative-square</div></section><section class="decl" id="u131512" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131512">comap_ideal_sheaf_lift_flat_of_pullback</a><span class="pill private">private</span><code class="decl-old">w947660.w646764</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_ideal_sheaf_lift_flat_of_pullback {X Y : Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    (Z : X.IdealSheafData)
+    (e : (Z.comap g).subscheme ≅ Limits.pullback g Z.subschemeι)
+    (he : e.hom ≫ Limits.pullback.fst g Z.subschemeι = (Z.comap g).subschemeι)
+    (q : (Z.comap g).subscheme ⟶ Z.subscheme)
+    (hq : q ≫ Z.subschemeι = (Z.comap g).subschemeι ≫ g) :
+    AlgebraicGeometry.Flat q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w646764 {X Y : Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    (Z : X.IdealSheafData)
+    (e : (Z.comap g).subscheme ≅ Limits.pullback g Z.subschemeι)
+    (he : e.hom ≫ Limits.pullback.fst g Z.subschemeι = (Z.comap g).subschemeι)
+    (q : (Z.comap g).subscheme ⟶ Z.subscheme)
+    (hq : q ≫ Z.subschemeι = (Z.comap g).subschemeι ≫ g) :
+    AlgebraicGeometry.Flat q</pre></details><div class="docstring"><p class="stmt">If g is flat and the comap subscheme is isomorphic to the pullback_predicate_transfer_bounds, then the canonical lift morphism is flat.</p><p class="mean">Flatness of the comap lift follows from flatness of g via pullback_predicate_transfer_bounds characterization.</p></div><div class="decl-meta small muted">lines 38–50 · proof 224 B · sig 404 B · tags: scheme, flat, ideal-sheaf, pullback</div></section><section class="decl" id="u131513" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131513">comap_ideal_sheaf_lift_flat</a><code class="decl-old">w947660.w023330</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comap_ideal_sheaf_lift_flat {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData) :
+    AlgebraicGeometry.Flat (comap_ideal_sheaf_lift g Z)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w023330 {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData) :
+    AlgebraicGeometry.Flat (w088664 g Z)</pre></details><div class="docstring"><p class="stmt">If g: Y→X is flat, then the canonical lift morphism for the comap of an ideal sheaf is flat.</p><p class="mean">The comap lift morphism inherits flatness from g.</p></div><div class="decl-meta small muted">lines 52–58 · proof 137 B · sig 146 B · tags: scheme, flat, ideal-sheaf, comap</div></section><section class="decl" id="u131514" data-kind="instance"><div class="decl-head"><span class="kind-pill kind-instance">instance</span><a class="decl-name" href="#u131514">flat_comap_ideal_sheaf_data</a><code class="decl-old">w947660.w188320</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">instance flat_comap_ideal_sheaf_data {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData) :
+    AlgebraicGeometry.Flat (comap_ideal_sheaf_lift g Z)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">instance w188320 {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData) :
+    AlgebraicGeometry.Flat (w088664 g Z)</pre></details><div class="docstring"><p class="stmt">If g : Y → X is a flat morphism of schemes and Z is ideal sheaf data on X, then the pullback_predicate_transfer_bounds (comap) of Z along g is flat.</p><p class="mean">Flatness is preserved under pullback_predicate_transfer_bounds of ideal sheaf data.</p></div><div class="decl-meta small muted">lines 60–64 · proof 18 B · sig 147 B · tags: flat, ideal-sheaf-data, pullback, scheme</div></section><section class="decl" id="u131515" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131515">comap_subscheme_base_commutes</a><code class="decl-old">w947660.w862414</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comap_subscheme_base_commutes {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData)
+    (y : (Z.comap g).subscheme) :
+    Z.subschemeι.base ((comap_ideal_sheaf_lift g Z).base y) =
+      g.base ((Z.comap g).subschemeι.base y)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w862414 {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData)
+    (y : (Z.comap g).subscheme) :
+    Z.subschemeι.base ((w088664 g Z).base y) =
+      g.base ((Z.comap g).subschemeι.base y)</pre></details><div class="docstring"><p class="stmt">For a morphism g : Y → X, ideal sheaf data Z on X, and a point y in the pullback_predicate_transfer_bounds subscheme, the base_lift_frame_transfer map of the subscheme inclusion commutes with g.base.</p><p class="mean">The subscheme inclusion base_lift_frame_transfer map commutes with the underlying morphism.</p></div><div class="decl-meta small muted">lines 66–74 · proof 159 B · sig 200 B · tags: subscheme, comap, base-map, commutativity</div></section><section class="decl" id="u131516" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131516">flat_comap_specialization_lift</a><code class="decl-old">w947660.w188882</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=76">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem flat_comap_specialization_lift {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData)
+    (y : (Z.comap g).subscheme) (x : Z.subscheme)
+    (hx : x ⤳ (comap_ideal_sheaf_lift g Z).base y) :
+    ∃ y&#x27; : (Z.comap g).subscheme, y&#x27; ⤳ y ∧ (comap_ideal_sheaf_lift g Z).base y&#x27; = x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w188882 {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData)
+    (y : (Z.comap g).subscheme) (x : Z.subscheme)
+    (hx : x ⤳ (w088664 g Z).base y) :
+    ∃ y&#x27; : (Z.comap g).subscheme, y&#x27; ⤳ y ∧ (w088664 g Z).base y&#x27; = x</pre></details><div class="docstring"><p class="stmt">If g is flat, y is in the pullback_predicate_transfer_bounds subscheme, and x_algebraic_group_decomposition is a specialization of the image of y, then x_algebraic_group_decomposition lifts to a specialization of y in the pullback_predicate_transfer_bounds subscheme.</p><p class="mean">Flat morphisms allow lifting specializations through pullback_predicate_transfer_bounds subschemes.</p></div><div class="decl-meta small muted">lines 76–82 · proof 71 B · sig 268 B · tags: flat, specialization, subscheme, lifting</div></section><section class="decl" id="u131517" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131517">connected_component_transitive_specialization</a><code class="decl-old">w947660.w208787</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=84">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem connected_component_transitive_specialization {α : Type*} [TopologicalSpace α] {x y z : α}
+    (hy : y ∈ connectedComponent x) (h : y ⤳ z) : z ∈ connectedComponent x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w208787 {α : Type*} [TopologicalSpace α] {x y z : α}
+    (hy : y ∈ connectedComponent x) (h : y ⤳ z) : z ∈ connectedComponent x</pre></details><div class="docstring"><p class="stmt">In a topological space, if y is in the connected component of x_algebraic_group_decomposition and y specializes to z, then z is also in the connected component of x.</p><p class="mean">Connected components are closed under specialization.</p></div><div class="decl-meta small muted">lines 84–93 · proof 458 B · sig 145 B · tags: topology, connected-component, specialization</div></section><section class="decl" id="u131518" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131518">ideal_sheaf_data_local_agreement_ideal_sheaf_smooth_resolution_2</a><span class="pill private">private</span><code class="decl-old">w947660.w670666</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=95">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_sheaf_data_local_agreement_ideal_sheaf_smooth_resolution_2 {X : Scheme.{u}} (I J : X.IdealSheafData)
+    (V : X.Opens) (hV : IsAffineOpen V) (hIJ : I.comap V.ι = J.comap V.ι) :
+    I.ideal ⟨V, hV⟩ = J.ideal ⟨V, hV⟩</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w670666 {X : Scheme.{u}} (I J : X.IdealSheafData)
+    (V : X.Opens) (hV : IsAffineOpen V) (hIJ : I.comap V.ι = J.comap V.ι) :
+    I.ideal ⟨V, hV⟩ = J.ideal ⟨V, hV⟩</pre></details><div class="docstring"><p class="stmt">If two ideal sheaf data I, J_universal_polynomial_resultant_and_growth_bounds on X agree on the restriction to an affine open V, then their ideals at_matrix_step_filtration_foundations V are equal.</p><p class="mean">Agreement of ideal sheaf data on an affine open implies equality of ideals there.</p></div><div class="decl-meta small muted">lines 95–120 · proof 1286 B · sig 190 B · tags: ideal-sheaf-data, affine-open, local-agreement</div></section><section class="decl" id="u131519" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131519">ideal_span_top_from_basic_open_cover</a><span class="pill private">private</span><code class="decl-old">w947660.w902080</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=122">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_span_top_from_basic_open_cover {X : Scheme.{u}} (W : X.affineOpens)
+    (S : Set Γ(X, (W : X.Opens)))
+    (hcov : ∀ x ∈ (W : X.Opens), ∃ f ∈ S, x ∈ X.basicOpen f) :
+    Ideal.span S = ⊤</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w902080 {X : Scheme.{u}} (W : X.affineOpens)
+    (S : Set Γ(X, (W : X.Opens)))
+    (hcov : ∀ x ∈ (W : X.Opens), ∃ f ∈ S, x ∈ X.basicOpen f) :
+    Ideal.span S = ⊤</pre></details><div class="docstring"><p class="stmt">If a set S of sections of an affine open vojta_zmod_two_field covers vojta_zmod_two_field via basic opens, then the ideal spanned by S is the whole ring.</p><p class="mean">A cover by basic opens implies the ideal is the unit ideal.</p></div><div class="decl-meta small muted">lines 122–132 · proof 285 B · sig 192 B · tags: ideal, span, basic-open, affine</div></section><section class="decl" id="u131520" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131520">ideal_local_agreement_power_membership</a><span class="pill private">private</span><code class="decl-old">w947660.w462467</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=134">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_local_agreement_power_membership {X : Scheme.{u}}
+    (A B : X.IdealSheafData) (W : X.affineOpens)
+    (f : Γ(X, (W : X.Opens)))
+    (hf : A.ideal (X.affineBasicOpen f) = B.ideal (X.affineBasicOpen f))
+    (s : Γ(X, (W : X.Opens))) (hs : s ∈ A.ideal W) :
+    ∃ n : ℕ, f ^ n * s ∈ B.ideal W</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w462467 {X : Scheme.{u}}
+    (A B : X.IdealSheafData) (W : X.affineOpens)
+    (f : Γ(X, (W : X.Opens)))
+    (hf : A.ideal (X.affineBasicOpen f) = B.ideal (X.affineBasicOpen f))
+    (s : Γ(X, (W : X.Opens))) (hs : s ∈ A.ideal W) :
+    ∃ n : ℕ, f ^ n * s ∈ B.ideal W</pre></details><div class="docstring"><p class="stmt">If ideals of A and B agree on a basic open D(f) and s ∈ A.ideal(vojta_zmod_two_field), then some power_smooth_curve_4 f^n times s lies in B.ideal(vojta_zmod_two_field).</p><p class="mean">Local ideal agreement on D(f) gives power_smooth_curve_4-torsion membership.</p></div><div class="decl-meta small muted">lines 134–163 · proof 1208 B · sig 291 B · tags: ideal, localization, power, agreement</div></section><section class="decl" id="u131521" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131521">ideal_sheaf_data_local_inclusion</a><span class="pill private">private</span><code class="decl-old">w947660.w800950</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=165">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_sheaf_data_local_inclusion {X : Scheme.{u}} (A B : X.IdealSheafData)
+    (W : X.affineOpens)
+    (hcov : ∀ x ∈ (W : X.Opens), ∃ f : Γ(X, (W : X.Opens)), x ∈ X.basicOpen f ∧
+      A.ideal (X.affineBasicOpen f) = B.ideal (X.affineBasicOpen f)) :
+    A.ideal W ≤ B.ideal W</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w800950 {X : Scheme.{u}} (A B : X.IdealSheafData)
+    (W : X.affineOpens)
+    (hcov : ∀ x ∈ (W : X.Opens), ∃ f : Γ(X, (W : X.Opens)), x ∈ X.basicOpen f ∧
+      A.ideal (X.affineBasicOpen f) = B.ideal (X.affineBasicOpen f)) :
+    A.ideal W ≤ B.ideal W</pre></details><div class="docstring"><p class="stmt">If on each point of affine open vojta_zmod_two_field there is a basic open D(f) where A and B agree, then A.ideal(vojta_zmod_two_field) is contained in B.ideal(vojta_zmod_two_field).</p><p class="mean">Pointwise local ideal agreement implies ideal inclusion.</p></div><div class="decl-meta small muted">lines 165–180 · proof 443 B · sig 280 B · tags: ideal, inclusion, local, cover</div></section><section class="decl" id="u131522" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131522">ideal_sheaf_data_ext_local</a><code class="decl-old">w947660.w465317</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=182">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_sheaf_data_ext_local {X : Scheme.{u}} (I J : X.IdealSheafData)
+    (h : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ideal_sheaf_data_restrict I U = ideal_sheaf_data_restrict J U) : I = J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w465317 {X : Scheme.{u}} (I J : X.IdealSheafData)
+    (h : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ w360251 I U = w360251 J U) : I = J</pre></details><div class="docstring"><p class="stmt">Two ideal sheaf data I, J_universal_polynomial_resultant_and_growth_bounds on X are equal if they agree on some open neighborhood of every point.</p><p class="mean">ideal sheaf data are determined by local agreement.</p></div><div class="decl-meta small muted">lines 182–201 · proof 880 B · sig 142 B · tags: ideal-sheaf-data, extensionality, local</div></section><section class="decl" id="u131523" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131523">comap_subscheme_open_preimage</a><code class="decl-old">w947660.w772781</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=203">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comap_subscheme_open_preimage {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData)
+    (A : Set X) (W : Z.subscheme.Opens) (W&#x27; : (Z.comap g).subscheme.Opens)
+    (hW : (W : Set Z.subscheme) = {w | connectedComponent w ⊆ ⇑Z.subschemeι.base ⁻¹&#x27; A})
+    (hW&#x27; : (W&#x27; : Set (Z.comap g).subscheme) =
+      {w | connectedComponent w ⊆ ⇑(Z.comap g).subschemeι.base ⁻¹&#x27; (⇑g.base ⁻¹&#x27; A)})
+    (y : (Z.comap g).subscheme) (hy : (comap_ideal_sheaf_lift g Z).base y ∈ W) : y ∈ W&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w772781 {X Y : Scheme.{u}} (g : Y ⟶ X) (Z : X.IdealSheafData)
+    (A : Set X) (W : Z.subscheme.Opens) (W&#x27; : (Z.comap g).subscheme.Opens)
+    (hW : (W : Set Z.subscheme) = {w | connectedComponent w ⊆ ⇑Z.subschemeι.base ⁻¹&#x27; A})
+    (hW&#x27; : (W&#x27; : Set (Z.comap g).subscheme) =
+      {w | connectedComponent w ⊆ ⇑(Z.comap g).subschemeι.base ⁻¹&#x27; (⇑g.base ⁻¹&#x27; A)})
+    (y : (Z.comap g).subscheme) (hy : (w088664 g Z).base y ∈ W) : y ∈ W&#x27;</pre></details><div class="docstring"><p class="stmt">For a morphism g, ideal sheaf data Z, and sets defined via connected components pulling back a set A, points of the pullback_predicate_transfer_bounds subscheme mapping into vojta_zmod_two_field lie in W&#x27;.</p><p class="mean">Connected-component-defined opens pull back compatibly under comap.</p></div><div class="decl-meta small muted">lines 203–229 · proof 904 B · sig 465 B · tags: subscheme, comap, connected-component, open-set</div></section><section class="decl" id="u131524" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131524">flat_comap_subscheme_open_image</a><code class="decl-old">w947660.w090288</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=231">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem flat_comap_subscheme_open_image {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData)
+    (A : Set X) (hA : IsClosed A) (W : Z.subscheme.Opens) (W&#x27; : (Z.comap g).subscheme.Opens)
+    (hW : (W : Set Z.subscheme) = {w | connectedComponent w ⊆ ⇑Z.subschemeι.base ⁻¹&#x27; A})
+    (hW&#x27; : (W&#x27; : Set (Z.comap g).subscheme) =
+      {w | connectedComponent w ⊆ ⇑(Z.comap g).subschemeι.base ⁻¹&#x27; (⇑g.base ⁻¹&#x27; A)})
+    (hirr : ∀ w : Z.subscheme, IsIrreducible (connectedComponent w))
+    (y : (Z.comap g).subscheme) (hy : y ∈ W&#x27;) : (comap_ideal_sheaf_lift g Z).base y ∈ W</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w090288 {X Y : Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] (Z : X.IdealSheafData)
+    (A : Set X) (hA : IsClosed A) (W : Z.subscheme.Opens) (W&#x27; : (Z.comap g).subscheme.Opens)
+    (hW : (W : Set Z.subscheme) = {w | connectedComponent w ⊆ ⇑Z.subschemeι.base ⁻¹&#x27; A})
+    (hW&#x27; : (W&#x27; : Set (Z.comap g).subscheme) =
+      {w | connectedComponent w ⊆ ⇑(Z.comap g).subschemeι.base ⁻¹&#x27; (⇑g.base ⁻¹&#x27; A)})
+    (hirr : ∀ w : Z.subscheme, IsIrreducible (connectedComponent w))
+    (y : (Z.comap g).subscheme) (hy : y ∈ W&#x27;) : (w088664 g Z).base y ∈ W</pre></details><div class="docstring"><p class="stmt">Under flatness and irreducibility of connected components, if y is in W&#x27; (defined via pullback_predicate_transfer_bounds of A), then its image lies in vojta_zmod_two_field (defined via A).</p><p class="mean">Flat morphisms preserve membership in connected-component-defined opens.</p></div><div class="decl-meta small muted">lines 231–271 · proof 1688 B · sig 585 B · tags: flat, subscheme, connected-component, open-set</div></section><section class="decl" id="u131525" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131525">comap_ideal_sheaf_data_restrict</a><span class="pill private">private</span><code class="decl-old">w947660.w586114</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=273">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_ideal_sheaf_data_restrict {X Y : Scheme.{u}} (g : Y ⟶ X)
+    (I : X.IdealSheafData) (U : X.Opens) :
+    ideal_sheaf_data_restrict (I.comap g) (g ⁻¹ᵁ U) = (ideal_sheaf_data_restrict I U).comap (g ∣_ U)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w586114 {X Y : Scheme.{u}} (g : Y ⟶ X)
+    (I : X.IdealSheafData) (U : X.Opens) :
+    w360251 (I.comap g) (g ⁻¹ᵁ U) = (w360251 I U).comap (g ∣_ U)</pre></details><div class="docstring"><p class="stmt">The restriction of the pullback_predicate_transfer_bounds ideal sheaf data I.comap g to g⁻¹(U) equals the pullback_predicate_transfer_bounds of I restricted to U along g restricted to U.</p><p class="mean">Pullback and restriction of ideal sheaf data commute.</p></div><div class="decl-meta small muted">lines 273–278 · proof 132 B · sig 172 B · tags: ideal-sheaf-data, comap, restriction, commutativity</div></section><section class="decl" id="u131526" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131526">flat_comap_closed_subscheme_comap</a><code class="decl-old">w947660.w413110</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=R/M33221.lean&amp;line=280">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem flat_comap_closed_subscheme_comap {X Y : Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    (Z : X.IdealSheafData) (A : Set X) (hA : IsClosed A)
+    (W : Z.subscheme.Opens) (W&#x27; : (Z.comap g).subscheme.Opens)
+    (hW : (W : Set Z.subscheme) = {w | connectedComponent w ⊆ ⇑Z.subschemeι.base ⁻¹&#x27; A})
+    (hW&#x27; : (W&#x27; : Set (Z.comap g).subscheme) =
+      {w | connectedComponent w ⊆ ⇑(Z.comap g).subschemeι.base ⁻¹&#x27; (⇑g.base ⁻¹&#x27; A)})
+    (w292249 : IsClosed (W : Set Z.subscheme))
+    (w908827 : IsClosed (W&#x27; : Set (Z.comap g).subscheme))
+    (hirr : ∀ w : Z.subscheme, IsIrreducible (connectedComponent w)) :
+    ideal_data_of_open_subscheme (Z.comap g) W&#x27; = (ideal_data_of_open_subscheme Z W).comap g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w413110 {X Y : Scheme.{u}} (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    (Z : X.IdealSheafData) (A : Set X) (hA : IsClosed A)
+    (W : Z.subscheme.Opens) (W&#x27; : (Z.comap g).subscheme.Opens)
+    (hW : (W : Set Z.subscheme) = {w | connectedComponent w ⊆ ⇑Z.subschemeι.base ⁻¹&#x27; A})
+    (hW&#x27; : (W&#x27; : Set (Z.comap g).subscheme) =
+      {w | connectedComponent w ⊆ ⇑(Z.comap g).subschemeι.base ⁻¹&#x27; (⇑g.base ⁻¹&#x27; A)})
+    (w292249 : IsClosed (W : Set Z.subscheme))
+    (w908827 : IsClosed (W&#x27; : Set (Z.comap g).subscheme))
+    (hirr : ∀ w : Z.subscheme, IsIrreducible (connectedComponent w)) :
+    w507003 (Z.comap g) W&#x27; = (w507003 Z W).comap g</pre></details><div class="docstring"><p class="stmt">Under flatness and irreducibility conditions, the closed subscheme associated to W&#x27; on the pullback_predicate_transfer_bounds equals the pullback_predicate_transfer_bounds of the closed subscheme associated to W.</p><p class="mean">Closed subscheme construction commutes with flat pullback.</p></div><div class="decl-meta small muted">lines 280–324 · proof 1498 B · sig 666 B · tags: flat, closed-subscheme, comap, connected-component</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u131510" data-anchor="u131510">comap_ideal_sheaf_lift</a><a href="#u131514" data-anchor="u131514">flat_comap_ideal_sheaf_data</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u131509" data-anchor="u131509">comap_ideal_sheaf_lift_exists</a><a href="#u131511" data-anchor="u131511">comap_ideal_sheaf_lift_commutes</a><a href="#u131512" data-anchor="u131512">comap_ideal_sheaf_lift_flat_of_pullback</a><a href="#u131513" data-anchor="u131513">comap_ideal_sheaf_lift_flat</a><a href="#u131515" data-anchor="u131515">comap_subscheme_base_commutes</a><a href="#u131516" data-anchor="u131516">flat_comap_specialization_lift</a><a href="#u131517" data-anchor="u131517">connected_component_transitive_specialization</a><a href="#u131518" data-anchor="u131518">ideal_sheaf_data_local_agreement_ideal_sheaf_smooth_resolution_2</a><a href="#u131519" data-anchor="u131519">ideal_span_top_from_basic_open_cover</a><a href="#u131520" data-anchor="u131520">ideal_local_agreement_power_membership</a><a href="#u131521" data-anchor="u131521">ideal_sheaf_data_local_inclusion</a><a href="#u131522" data-anchor="u131522">ideal_sheaf_data_ext_local</a><a href="#u131523" data-anchor="u131523">comap_subscheme_open_preimage</a><a href="#u131524" data-anchor="u131524">flat_comap_subscheme_open_image</a><a href="#u131525" data-anchor="u131525">comap_ideal_sheaf_data_restrict</a><a href="#u131526" data-anchor="u131526">flat_comap_closed_subscheme_comap</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

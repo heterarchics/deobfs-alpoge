@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/zmod_val_add_int.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/zmod_val_add_int.lean (project-zeros; old path P/M30793.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M30793.lean" data-proposed="Modules/zmod_val_add_int.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/zmod_val_add_int.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/zmod_val_add_int.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M30793.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/zmod_val_add_int.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M30793.lean</code> · old module <code>P.M30793</code> · proposed module <code>Modules.zmod_val_add_int</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">160 lines</span>
+    <span class="pill">8,796 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/zmod_crt_lift.html">Modules/zmod_crt_lift.lean</a> <span class="small muted">old: P/M82504.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_convexity_lemma.html">Modules/main_convexity_lemma.lean</a> <span class="small muted">old: P/M15499.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u268109"><span class="mini-kind">theorem</span> zmod_val_add_int</a></li><li><a href="#u268110"><span class="mini-kind">theorem</span> zmod_trunc_add_int</a></li><li><a href="#u268111"><span class="mini-kind">theorem</span> filter_composition_identity</a></li><li><a href="#u268112"><span class="mini-kind">theorem</span> zmod_shift_cardinality_bound</a></li><li><a href="#u268113"><span class="mini-kind">theorem</span> filter_product_cardinality_scaling</a></li><li><a href="#u268114"><span class="mini-kind">theorem</span> filter_mismatch_cardinality_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u268109" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u268109">zmod_val_add_int</a><code class="decl-old">w920300.Filter.w578975.w429065.w990853</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M30793.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zmod_val_add_int {n : ℕ} (a : ZMod (2 ^ n)) (t : ℤ) (h0 : 0 ≤ (a.val : ℤ) + t)
+    (h1 : (a.val : ℤ) + t &lt; 2 ^ n) : ((a + (t : ZMod (2 ^ n))).val : ℤ) = a.val + t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w990853 {n : ℕ} (a : ZMod (2 ^ n)) (t : ℤ) (h0 : 0 ≤ (a.val : ℤ) + t)
+    (h1 : (a.val : ℤ) + t &lt; 2 ^ n) : ((a + (t : ZMod (2 ^ n))).val : ℤ) = a.val + t</pre></details><div class="docstring"><p class="stmt">For a in zmod_gauss_sum(2^n) and integer t with 0 ≤ a.val + t &lt; 2^n, the representative of a + t equals a.val + t.</p><p class="mean">Addition by a small integer preserves the canonical representative in ZMod.</p></div><div class="decl-meta small muted">lines 18–25 · proof 218 B · sig 174 B · tags: zmod, representative, integer_addition</div></section><section class="decl" id="u268110" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u268110">zmod_trunc_add_int</a><code class="decl-old">w920300.Filter.w578975.w429065.w131399</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M30793.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zmod_trunc_add_int {n j : ℕ} (a : ZMod (2 ^ n)) (h : ZMod (2 ^ (j - n))) (t : ℤ)
+    (h0 : 0 ≤ (a.val : ℤ) + t) (h1 : (a.val : ℤ) + t &lt; 2 ^ n) :
+    v769418 n j (a + (t : ZMod (2 ^ n)), h) = v769418 n j (a, h) + ((1 * t : ℤ) : ZMod (2 ^ j))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w131399 {n j : ℕ} (a : ZMod (2 ^ n)) (h : ZMod (2 ^ (j - n))) (t : ℤ)
+    (h0 : 0 ≤ (a.val : ℤ) + t) (h1 : (a.val : ℤ) + t &lt; 2 ^ n) :
+    v769418 n j (a + (t : ZMod (2 ^ n)), h) = v769418 n j (a, h) + ((1 * t : ℤ) : ZMod (2 ^ j))</pre></details><div class="docstring"><p class="stmt">Under the same bounds_semiabelian, truncating a + t to level j equals truncating a to level j plus t mod 2^j.</p><p class="mean">Truncation commutes with addition of a small integer in ZMod.</p></div><div class="decl-meta small muted">lines 27–44 · proof 655 B · sig 250 B · tags: zmod, truncation, integer_addition</div></section><section class="decl" id="u268111" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u268111">filter_composition_identity</a><code class="decl-old">w920300.Filter.w578975.w429065.w932314</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M30793.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem filter_composition_identity {κ m N n : ℕ} {k : Fin (m + 1) → ℕ} (hk : ∀ i, n ≤ k i)
+    {𝓔 : Finset (w536022 κ m → ℤ)} (p : w135607 κ m n × Top κ m k n) (x : lifted_state 𝓔 N)
+    (h : ∀ α, 0 ≤ ((p.1 α).val : ℤ) + lifted_eval 𝓔 N x α ∧ ((p.1 α).val : ℤ) + lifted_eval 𝓔 N x α &lt; 2 ^ n) :
+    shift_by_error 𝓔 N p x = (prod_equiv_pi_zmod hk).symm (shift_by_integer_modulus 1 (prod_equiv_pi_zmod hk p) x)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w932314 {κ m N n : ℕ} {k : Fin (m + 1) → ℕ} (hk : ∀ i, n ≤ k i)
+    {𝓔 : Finset (w536022 κ m → ℤ)} (p : w135607 κ m n × Top κ m k n) (x : w799124 𝓔 N)
+    (h : ∀ α, 0 ≤ ((p.1 α).val : ℤ) + w877402 𝓔 N x α ∧ ((p.1 α).val : ℤ) + w877402 𝓔 N x α &lt; 2 ^ n) :
+    w893619 𝓔 N p x = (w771594 hk).symm (w345773 1 (w771594 hk p) x)</pre></details><div class="docstring"><p class="stmt">Under a range hypothesis on p and x_algebraic_group_decomposition, the function shift_by_error equals the composition_multivariate_poly_family_3 of prod_equiv_pi_zmod inverse with shift_by_integer_modulus applied to p and x.</p><p class="mean">Establishes an identity between two composed maps in a filtering argument.</p></div><div class="decl-meta small muted">lines 46–55 · proof 240 B · sig 380 B · tags: filter, composition, identity, finite-sets</div></section><section class="decl" id="u268112" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u268112">zmod_shift_cardinality_bound</a><code class="decl-old">w920300.Filter.w578975.w429065.w308131</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M30793.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zmod_shift_cardinality_bound {n : ℕ} (t : ℤ) :
+    ((Finset.univ.filter fun a : ZMod (2 ^ n) =&gt;
+        ¬ (0 ≤ (a.val : ℤ) + t ∧ (a.val : ℤ) + t &lt; 2 ^ n)).card : ℤ) ≤ |t|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w308131 {n : ℕ} (t : ℤ) :
+    ((Finset.univ.filter fun a : ZMod (2 ^ n) =&gt;
+        ¬ (0 ≤ (a.val : ℤ) + t ∧ (a.val : ℤ) + t &lt; 2 ^ n)).card : ℤ) ≤ |t|</pre></details><div class="docstring"><p class="stmt">The number of elements a in zmod_gauss_sum(2^n) where a.val + t falls outside [0, 2^n) is at_matrix_step_filtration_foundations most |t|.</p><p class="mean">Bounds the count of zmod_gauss_sum elements shifted out of range by an integer t.</p></div><div class="decl-meta small muted">lines 57–89 · proof 1773 B · sig 175 B · tags: zmod, cardinality, bound, modular-arithmetic</div></section><section class="decl" id="u268113" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u268113">filter_product_cardinality_scaling</a><code class="decl-old">w920300.Filter.w578975.w429065.w999614</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M30793.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem filter_product_cardinality_scaling {ι T : Type*} [Fintype ι] [DecidableEq ι] [Fintype T] {M : ℕ} [NeZero M]
+    (i : ι) (Q : ZMod M → Prop) [DecidablePred Q] :
+    (Finset.univ.filter fun p : (ι → ZMod M) × T =&gt; Q (p.1 i)).card * M =
+      (Finset.univ.filter Q).card * Fintype.card ((ι → ZMod M) × T)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w999614 {ι T : Type*} [Fintype ι] [DecidableEq ι] [Fintype T] {M : ℕ} [NeZero M]
+    (i : ι) (Q : ZMod M → Prop) [DecidablePred Q] :
+    (Finset.univ.filter fun p : (ι → ZMod M) × T =&gt; Q (p.1 i)).card * M =
+      (Finset.univ.filter Q).card * Fintype.card ((ι → ZMod M) × T)</pre></details><div class="docstring"><p class="stmt">The count of pairs (f, t) satisfying Q(f(i)) times M equals the count of pairs satisfying Q times the total number of pairs.</p><p class="mean">Relates filtered cardinality to total cardinality via a scaling identity.</p></div><div class="decl-meta small muted">lines 91–104 · proof 623 B · sig 299 B · tags: cardinality, product-type, filter, counting</div></section><section class="decl" id="u268114" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u268114">filter_mismatch_cardinality_bound</a><code class="decl-old">w920300.Filter.w578975.w372724</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M30793.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem filter_mismatch_cardinality_bound {κ m N n : ℕ} [NeZero N] {k : Fin (m + 1) → ℕ} (hk : ∀ i, n ≤ k i)
+    {𝓔 : Finset (w536022 κ m → ℤ)} {w223642 : ℝ} (hR : ∀ x α, |(lifted_eval 𝓔 N x α : ℝ)| ≤ w223642) :
+    ((Finset.univ.filter fun p : (w135607 κ m n × Top κ m k n) × lifted_state 𝓔 N =&gt;
+        shift_by_error 𝓔 N p.1 p.2 ≠ (prod_equiv_pi_zmod hk).symm (shift_by_integer_modulus 1 (prod_equiv_pi_zmod hk p.1) p.2)).card : ℝ) ≤
+      Fintype.card (w536022 κ m) * max w223642 0 / 2 ^ n *
+        (Fintype.card (w135607 κ m n × Top κ m k n) * Fintype.card (lifted_state 𝓔 N))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w372724 {κ m N n : ℕ} [NeZero N] {k : Fin (m + 1) → ℕ} (hk : ∀ i, n ≤ k i)
+    {𝓔 : Finset (w536022 κ m → ℤ)} {w223642 : ℝ} (hR : ∀ x α, |(w877402 𝓔 N x α : ℝ)| ≤ w223642) :
+    ((Finset.univ.filter fun p : (w135607 κ m n × Top κ m k n) × w799124 𝓔 N =&gt;
+        w893619 𝓔 N p.1 p.2 ≠ (w771594 hk).symm (w345773 1 (w771594 hk p.1) p.2)).card : ℝ) ≤
+      Fintype.card (w536022 κ m) * max w223642 0 / 2 ^ n *
+        (Fintype.card (w135607 κ m n × Top κ m k n) * Fintype.card (w799124 𝓔 N))</pre></details><div class="docstring"><p class="stmt">The number of pairs where shift_by_error differs from the composed map is bounded by a fraction involving max of a bound and 2^n.</p><p class="mean">Bounds the count of mismatches between two maps in a filtering scheme.</p></div><div class="decl-meta small muted">lines 109–165 · proof 3217 B · sig 552 B · tags: filter, bound, cardinality, finite-sets</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u268109" data-anchor="u268109">zmod_val_add_int</a><a href="#u268110" data-anchor="u268110">zmod_trunc_add_int</a><a href="#u268111" data-anchor="u268111">filter_composition_identity</a><a href="#u268112" data-anchor="u268112">zmod_shift_cardinality_bound</a><a href="#u268113" data-anchor="u268113">filter_product_cardinality_scaling</a><a href="#u268114" data-anchor="u268114">filter_mismatch_cardinality_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

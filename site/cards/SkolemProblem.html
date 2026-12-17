@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkolemProblem · Deobfs Alpöge</title>
+<meta name="description" content="Result card for SkolemProblem.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Polynomial values &amp; decidability</span><span class="pill">score 3.31/5 · rank 10</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-03__SkolemProblem.html">project-03__SkolemProblem</a></p>
+<p class="small"><a href="../glossary.html?q=SkolemProblem">Glossary search</a> · <a href="../assets/files/statements/SkolemProblem.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>SkolemProblem</h1>
+<blockquote>
+<p>Skolem problem: decidability of zero-hitting for list recurrences and a characterization of the zero set.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Polynomial values &amp; decidability · <strong>Non-triviality:</strong> 3.31/5 (rank 10 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-03</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>SkolemProblem.Statement</code> is a conjunction of seven assertions about integer linear-recurrence sequences. (1) <code>SkolemDecidable</code>: the predicate &quot;does the list-recurrence <code>recSeqList c u0</code> ever hit 0?&quot; is computable (<code>list_recurrence_zero_decidable</code>). (2) <code>SkolemZeroSet</code>: the zero set of <code>recSeqList</code> is described by a finite list of exceptional indices together with finitely many arithmetic progressions covering all zeros beyond a bound (<code>recurrence_zero_set_characterization</code>). (3) <code>skolemBound_explicit</code>: <code>skolemExplicit N M</code> (the auxiliary parameter <code>T(N,M)</code>) is an explicit Skolem bound, i.e. every zero of <code>recSeq N c u0</code> occurs at an index <code>≤ skolemExplicit N M</code> (<code>bounded_hitting_time</code>). (4) <code>computable_skolemExplicit</code>: <code>skolemExplicit</code> is computable in <code>(N,M)</code>. <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-03__SkolemProblem</code> (high; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Step 1 — SkolemDecidable (<code>w633003 : w903774</code>). <code>w633003 := w569129 w623125 _ w746035 w553258</code>. The general principle <code>w569129 : w376756</code> (complexity_from_computability) says: given computability of the recurrence solver (<code>w092997</code>), a computable bound <code>B</code> (<code>Computable₂ B</code>) and a Skolem bound property <code>w859300 B</code>, the zero-hit predicate is computable. <em>(condensed)</em></p>
+<p>Step 7 — positivity_explicit (<code>w994191 : w438141 w494064 ∧ w682054 w494064</code>). <code>w994191</code> obtains <code>⟨threshold, finite⟩</code> from <code>w843925 _ _ (w019465 …) w555761</code>, where <code>w843925 : w571622 A C</code> (combined_threshold_property) gives <code>w438141 (w707927 A C) ∧ w682054 (w114975 A C)</code> — positivity for the abstract supremum-based bounds. <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 16 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w106464.w765667</code></td>
+<td>SkolemProblem.Statement holds.</td>
+<td>Final theorem: anonymous-constructor assembly …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v804606.w933520</code></td>
+<td>Periodicity + computability ⇒ zero set = finite …</td>
+<td>Builds w384521 (compute_zero_pattern), proves …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v804606.w994191</code></td>
+<td>w438141 w494064 ∧ w682054 w494064 (both positivity properties …</td>
+<td>Component 7: w843925 with …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v804606.w019465</code></td>
+<td>infinite_place_bound_uniform w283715 (w795934 A R w809109).</td>
+<td>Deep number-theoretic input to …</td>
+</tr>
+<tr>
+<td><code>w439130.v447140.v804606.w921269</code></td>
+<td>zero_pattern_characterization: w242764 p.1 p.2 k = 0 ↔ …</td>
+<td>Core of Step 2 …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Conjunction assembly: the goal is a 7-fold ∧, proved by an anonymous constructor of …</li>
+<li>Bounded Boolean search for decidability: w473443 recursively ORs decide-tests; correctness by induction (w999818); computability …</li>
+<li>Periodicity transfer: zeros beyond a threshold depend only on k mod L; the zero-set …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 3.31 / 5</strong> (raw 2.494; rank 10 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>L</code> 0.88 (4.38; mean outline 7,011 chars)</li>
+<li><code>C</code> 0.75 (3.00; tower&gt;=4 / Ackermann 6-17 / iterated exponent / large constant chain)</li>
+<li>Components: L 4.38, S 1.70, N 2.07, D 4.50, C 3.00, P 0.00, X 0.77.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 4 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>The bodies of the opaque predicates w092997, w619953, w283715, w937905, w678496, w646801, w218162, w755536 …</li>
+<li>The relationship between w981212 (used in SkolemDecidable) and w490258 (skolemExplicit) is only indirect: w981212 …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/SkolemProblem.lean">statements/statements_only/SkolemProblem.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-03, high):</strong> <a href="../assets/files/outlines/project-03__SkolemProblem.json">stage2b/run/outlines_refined/project-03__SkolemProblem.json</a> · <a href="../assets/files/outlines/project-03__SkolemProblem.md">.md</a></li>
+<li><strong>Proof read (project-03__SkolemProblem):</strong> <a href="../proofs/project-03__SkolemProblem.html">proof_read/project-03__SkolemProblem.md</a> · <a href="../assets/files/proof_read/project-03__SkolemProblem.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P7 — Effective approximation and its consequences)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/root_bound_valuation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/root_bound_valuation.lean (project-01; old path P/M18182.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M18182.lean" data-proposed="Modules/root_bound_valuation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/root_bound_valuation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/root_bound_valuation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M18182.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/root_bound_valuation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M18182.lean</code> · old module <code>P.M18182</code> · proposed module <code>Modules.root_bound_valuation</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">45 lines</span>
+    <span class="pill">3,036 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/unit_indexed_set_family.html">Modules/unit_indexed_set_family.lean</a> <span class="small muted">old: P/M45289.lean</span></li><li><a href="../../../docs/project-01/Modules/abs_value_linear_form_bound.html">Modules/abs_value_linear_form_bound.lean</a> <span class="small muted">old: P/M95846.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/instance_main_implication_chain_5.html">Modules/instance_main_implication_chain_5.lean</a> <span class="small muted">old: P/M40145.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u22090"><span class="mini-kind">theorem</span> root_bound_valuation</a></li><li><a href="#u22091"><span class="mini-kind">theorem</span> implication_chain_main_implication_chain_5_3</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u22090" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u22090">root_bound_valuation</a><code class="decl-old">w675311.E.w961996.val</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M18182.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w961996.val {K ι : Type} [Field K] [Fintype ι] {b : ℕ} {y : ι → K} {t : K} (h : w341306.w618655.Val b y t) (v : AbsoluteValue K ℝ) :
+    v t ≤ ((Fintype.card ι + 1) ^ b * b : ℕ) * (∏ a, max (v (y a)) 1) ^ b ∧ (IsNonarchimedean v → v t ≤ (∏ a, max (v (y a)) 1) ^ b)</pre><div class="docstring"><p class="stmt">For a root t of a polynomial with coefficients y, the absolute value v(t) is bounded by a binomial-type factor times the product of max(v(y_i),1) raised to power_smooth_curve_4 b, with a sharper nonarchimedean bound.</p><p class="mean">Provides valuation bounds_semiabelian on polynomial roots (Cauchy-type estimate).</p></div><div class="decl-meta small muted">lines 10–29 · proof 1197 B · sig 297 B · tags: valuation, polynomial root, nonarchimedean, bound</div></section><section class="decl" id="u22091" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u22091">implication_chain_main_implication_chain_5_3</a><code class="decl-old">w675311.E.w585538</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M18182.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem implication_chain_main_implication_chain_5_3 : v119115 → environment_bundle → number_field_height_bound_main_implication_chain_5</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w585538 : v119115 → w990209 → w356908</pre></details><div class="docstring"><p class="stmt">States that property auxiliary_data_spectral_sl2_analytic implies environment_bundle implies number_field_height_bound_w356908.</p><p class="mean">Chains two implications between opaque algebraic properties.</p></div><div class="decl-meta small muted">lines 31–46 · proof 1338 B · sig 50 B · tags: implication, algebra, opaque</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u22090" data-anchor="u22090">root_bound_valuation</a><a href="#u22091" data-anchor="u22091">implication_chain_main_implication_chain_5_3</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

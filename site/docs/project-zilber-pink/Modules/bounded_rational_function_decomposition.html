@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bounded_rational_function_decomposition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bounded_rational_function_decomposition.lean (project-zilber-pink; old path P/M85547.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M85547.lean" data-proposed="Modules/bounded_rational_function_decomposition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/bounded_rational_function_decomposition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bounded_rational_function_decomposition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M85547.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bounded_rational_function_decomposition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M85547.lean</code> · old module <code>P.M85547</code> · proposed module <code>Modules.bounded_rational_function_decomposition</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">155 lines</span>
+    <span class="pill">13,943 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/big_o_degree_bound.html">Modules/big_o_degree_bound.lean</a> <span class="small muted">old: P/M98056.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/condition_B_from_opaque_hypotheses.html">Modules/condition_B_from_opaque_hypotheses.lean</a> <span class="small muted">old: P/M22842.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u350640"><span class="mini-kind">theorem</span> bounded_rational_function_decomposition</a></li><li><a href="#u350641"><span class="mini-kind">theorem</span> bounded_decomposition_mod_prime_ideal</a></li><li><a href="#u350642"><span class="mini-kind">theorem</span> bounded_decomposition_over_complex_span</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u350640" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u350640">bounded_rational_function_decomposition</a><code class="decl-old">w399838.Z.w342249.v537254</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M85547.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_rational_function_decomposition {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E L] (K : Type) [Field K] [Algebra (MvPolynomial σ E) K]
+    [IsFractionRing (MvPolynomial σ E) K] [Algebra K L] [IsScalarTower (MvPolynomial σ E) K L] [CharZero K] {y : κ → L}
+    (hI : ∀ p : MvPolynomial σ E, aeval y (rename I p) = algebraMap _ L p) (top : ∀ z : L, ∃ p q : MvPolynomial κ E, aeval y p / aeval y q = z)
+    (Q : κ → Polynomial (MvPolynomial σ E)) (q : ∀ j, Q j ≠ 0 ∧ (Q j).natDegree ≤ R ∧ (∀ i, ((Q j).coeff i).totalDegree ≤ R) ∧
+      Polynomial.aeval (y j) (Q j) = 0) {ω : L} {c : ℝ} (g : ∀ τ : L →ₐ[E] ℂ, ‖τ ω‖ ≤ c * (1 + ‖τ ∘ y‖) ^ R) :
+    ∃ a b : MvPolynomial κ E, a.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
+      aeval y b ≠ 0 ∧ ω * aeval y b = aeval y a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v537254 {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E L] (K : Type) [Field K] [Algebra (MvPolynomial σ E) K]
+    [IsFractionRing (MvPolynomial σ E) K] [Algebra K L] [IsScalarTower (MvPolynomial σ E) K L] [CharZero K] {y : κ → L}
+    (hI : ∀ p : MvPolynomial σ E, aeval y (rename I p) = algebraMap _ L p) (top : ∀ z : L, ∃ p q : MvPolynomial κ E, aeval y p / aeval y q = z)
+    (Q : κ → Polynomial (MvPolynomial σ E)) (q : ∀ j, Q j ≠ 0 ∧ (Q j).natDegree ≤ R ∧ (∀ i, ((Q j).coeff i).totalDegree ≤ R) ∧
+      Polynomial.aeval (y j) (Q j) = 0) {ω : L} {c : ℝ} (g : ∀ τ : L →ₐ[E] ℂ, ‖τ ω‖ ≤ c * (1 + ‖τ ∘ y‖) ^ R) :
+    ∃ a b : MvPolynomial κ E, a.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
+      aeval y b ≠ 0 ∧ ω * aeval y b = aeval y a</pre></details><div class="docstring"><p class="stmt">Given a bounded ratio ‖τω‖ ≤ c(1+‖τ∘y‖)^R, there exist multivariate polynomials a,b of bounded degree with b(y)≠0 and ω·b(y)=a(y).</p><p class="mean">Expresses a bounded element as a quotient of bounded-degree polynomials evaluated at_matrix_step_filtration_foundations y.</p></div><div class="decl-meta small muted">lines 11–95 · proof 6886 B · sig 888 B · tags: Nullstellensatz, degree bound, algebraic geometry</div></section><section class="decl" id="u350641" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u350641">bounded_decomposition_mod_prime_ideal</a><code class="decl-old">w399838.Z.w342249.w972899</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M85547.lean&amp;line=97">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_decomposition_mod_prime_ideal (P : Ideal (MvPolynomial κ E)) [P.IsPrime] (i : ∀ p, rename I p ∈ P → p = 0) (q : ∀ j, ∃ Q : MvPolynomial (Option σ) E, Q ≠ 0 ∧
+      Q.totalDegree ≤ R ∧ rename (·.elim j I) Q ∈ P) {a b : MvPolynomial κ E} {c : ℝ} (o : b ∉ P)
+    (g : ∀ x : κ → ℂ, (∀ p ∈ P, aeval x p = 0) → aeval x b ≠ 0 → ‖aeval x a / aeval x b‖ ≤ c * (1 + ‖x‖) ^ R) :
+    ∃ a&#x27; b&#x27; : MvPolynomial κ E, a&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
+      b&#x27; ∉ P ∧ a * b&#x27; - a&#x27; * b ∈ P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w972899 (P : Ideal (MvPolynomial κ E)) [P.IsPrime] (i : ∀ p, rename I p ∈ P → p = 0) (q : ∀ j, ∃ Q : MvPolynomial (Option σ) E, Q ≠ 0 ∧
+      Q.totalDegree ≤ R ∧ rename (·.elim j I) Q ∈ P) {a b : MvPolynomial κ E} {c : ℝ} (o : b ∉ P)
+    (g : ∀ x : κ → ℂ, (∀ p ∈ P, aeval x p = 0) → aeval x b ≠ 0 → ‖aeval x a / aeval x b‖ ≤ c * (1 + ‖x‖) ^ R) :
+    ∃ a&#x27; b&#x27; : MvPolynomial κ E, a&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
+      b&#x27; ∉ P ∧ a * b&#x27; - a&#x27; * b ∈ P</pre></details><div class="docstring"><p class="stmt">Given a prime ideal P and a bounded ratio on its zero locus, there exist a&#x27;,b&#x27; of bounded degree with b&#x27;∉P and a·b&#x27;−a&#x27;·b∈P.</p><p class="mean">Provides a bounded-degree decomposition_valuation_height_approximation modulo a prime ideal on the zero locus.</p></div><div class="decl-meta small muted">lines 97–127 · proof 2191 B · sig 591 B · tags: Nullstellensatz, prime ideal, degree bound</div></section><section class="decl" id="u350642" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u350642">bounded_decomposition_over_complex_span</a><code class="decl-old">w399838.Z.w342249.v343061</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M85547.lean&amp;line=130">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_decomposition_over_complex_span {G : Set (MvPolynomial κ ℂ)} [(Ideal.span G).IsPrime] {S : Set ℂ} (s : S.Countable) (h : ∀ P ∈ G, ∀ m, P.coeff m ∈ S)
+    (ex : ∀ E : Subfield ℂ, Countable E → ∃ t : σ → ℂ, AlgebraicIndependent E t)
+    (mv : ∀ t, AlgebraicIndependent ℚ t → ∃ x ∈ zeroLocus ℂ (.span G), x ∘ I = t) (q : ∀ j, ∃ Q : MvPolynomial (Option σ) ℤ, Q ≠ 0 ∧
+      Q.totalDegree ≤ R ∧ map (Int.castRingHom ℂ) (rename (·.elim j I) Q) ∈ G) {a b} {c : ℝ} (o : b ∉ Ideal.span G)
+    (g : ∀ x ∈ zeroLocus ℂ (.span G), eval x b ≠ 0 → ‖eval x a / eval x b‖ ≤ c * (1 + ‖x‖) ^ R) :
+    ∃ a&#x27; b&#x27; : MvPolynomial κ ℂ, a&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
+      b&#x27; ∉ Ideal.span G ∧ a * b&#x27; - a&#x27; * b ∈ Ideal.span G</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v343061 {G : Set (MvPolynomial κ ℂ)} [(Ideal.span G).IsPrime] {S : Set ℂ} (s : S.Countable) (h : ∀ P ∈ G, ∀ m, P.coeff m ∈ S)
+    (ex : ∀ E : Subfield ℂ, Countable E → ∃ t : σ → ℂ, AlgebraicIndependent E t)
+    (mv : ∀ t, AlgebraicIndependent ℚ t → ∃ x ∈ zeroLocus ℂ (.span G), x ∘ I = t) (q : ∀ j, ∃ Q : MvPolynomial (Option σ) ℤ, Q ≠ 0 ∧
+      Q.totalDegree ≤ R ∧ map (Int.castRingHom ℂ) (rename (·.elim j I) Q) ∈ G) {a b} {c : ℝ} (o : b ∉ Ideal.span G)
+    (g : ∀ x ∈ zeroLocus ℂ (.span G), eval x b ≠ 0 → ‖eval x a / eval x b‖ ≤ c * (1 + ‖x‖) ^ R) :
+    ∃ a&#x27; b&#x27; : MvPolynomial κ ℂ, a&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b&#x27;.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
+      b&#x27; ∉ Ideal.span G ∧ a * b&#x27; - a&#x27; * b ∈ Ideal.span G</pre></details><div class="docstring"><p class="stmt">Over a prime ideal spanned by G with countable coefficients, a bounded ratio on the zero locus yields bounded-degree a&#x27;,b&#x27; with b&#x27;∉span(G) and a·b&#x27;−a&#x27;·b∈span(G).</p><p class="mean">Complex-coefficient version of bounded decomposition_valuation_height_approximation modulo a prime ideal.</p></div><div class="decl-meta small muted">lines 130–157 · proof 2119 B · sig 852 B · tags: Nullstellensatz, complex, prime ideal, degree bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u350640" data-anchor="u350640">bounded_rational_function_decomposition</a><a href="#u350641" data-anchor="u350641">bounded_decomposition_mod_prime_ideal</a><a href="#u350642" data-anchor="u350642">bounded_decomposition_over_complex_span</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

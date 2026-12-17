@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/norm_squared_det_formula.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/norm_squared_det_formula.lean (project-01; old path P/M26987.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M26987.lean" data-proposed="Modules/norm_squared_det_formula.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/norm_squared_det_formula.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/norm_squared_det_formula.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M26987.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/norm_squared_det_formula.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M26987.lean</code> · old module <code>P.M26987</code> · proposed module <code>Modules.norm_squared_det_formula</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">106 lines</span>
+    <span class="pill">6,010 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/complex_differentiability_characterization.html">Modules/complex_differentiability_characterization.lean</a> <span class="small muted">old: P/M62199.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/opaque_type_implication.html">Modules/opaque_type_implication.lean</a> <span class="small muted">old: P/M00064.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u33832"><span class="mini-kind">theorem</span> norm_squared_det_formula</a></li><li><a href="#u33833"><span class="mini-kind">theorem</span> norm_det_ratio_invariance</a></li><li><a href="#u33834"><span class="mini-kind">theorem</span> norm_det_ratio_continuous</a></li><li><a href="#u33835"><span class="mini-kind">theorem</span> chart_preimage_measurable</a></li><li><a href="#u33836"><span class="mini-kind">theorem</span> chart_image_preimage</a></li><li><a href="#u33837"><span class="mini-kind">theorem</span> chart_integral_bound</a></li><li><a href="#u33838"><span class="mini-kind">theorem</span> global_integral_bound_cover</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u33832" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33832">norm_squared_det_formula</a><code class="decl-old">w675311.w776185.w969087.v728589</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_squared_det_formula (C : v285448) {Z : compact_riemannian_manifold_data n} (Ω : Z.M → ℂ) {c : w289150 n Z.M} (hc : complex_differentiable_chart c) {x : Z.M} (hx : x ∈ c.source) :
+    ‖pullback_scalar_scaled Ω c (c x)‖ ^ 2 = (toP c (c x)).det * ‖Ω x‖ ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v728589 (C : v285448) {Z : w990568 n} (Ω : Z.M → ℂ) {c : w289150 n Z.M} (hc : w660551 c) {x : Z.M} (hx : x ∈ c.source) :
+    ‖w229792 Ω c (c x)‖ ^ 2 = (toP c (c x)).det * ‖Ω x‖ ^ 2</pre></details><div class="docstring"><p class="stmt">The squared norm of a transformed function at_matrix_step_filtration_foundations c(x_algebraic_group_decomposition) equals det_growth_bound_algebra(toP c (c x_algebraic_group_decomposition)) times ‖Ω x_algebraic_group_decomposition‖².</p><p class="mean">Relates squared norm under a chart map to a determinant factor.</p></div><div class="decl-meta small muted">lines 12–16 · proof 141 B · sig 206 B · tags: norm, determinant, chart, complex analysis</div></section><section class="decl" id="u33833" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33833">norm_det_ratio_invariance</a><code class="decl-old">w675311.w776185.w969087.w972899</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_det_ratio_invariance (C : v285448) {Z : compact_riemannian_manifold_data n} (Ω : Z.M → ℂ) {c : w289150 n Z.M} (hc : complex_differentiable_chart c) {x : Z.M} (hx : x ∈ c.source) :
+    ‖pullback_scalar_scaled Ω c (c x)‖ ^ 2 / (pull_map Z.g c (c x)).det.re = ‖Ω x‖ ^ 2 / (Z.g x).det.re</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w972899 (C : v285448) {Z : w990568 n} (Ω : Z.M → ℂ) {c : w289150 n Z.M} (hc : w660551 c) {x : Z.M} (hx : x ∈ c.source) :
+    ‖w229792 Ω c (c x)‖ ^ 2 / (w646849 Z.g c (c x)).det.re = ‖Ω x‖ ^ 2 / (Z.g x).det.re</pre></details><div class="docstring"><p class="stmt">The ratio ‖transformed Ω‖²/det_growth_bound_algebra(g) is invariant under chart transitions.</p><p class="mean">A normalized squared norm is preserved across coordinate charts.</p></div><div class="decl-meta small muted">lines 18–23 · proof 331 B · sig 234 B · tags: norm, determinant, chart invariance, complex analysis</div></section><section class="decl" id="u33834" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33834">norm_det_ratio_continuous</a><code class="decl-old">w675311.w776185.w969087.v046139</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_det_ratio_continuous (C : v285448) {Z : compact_riemannian_manifold_data n} {Ω : Z.M → ℂ} (h : v256876 (n := n) Ω) :
+    Continuous fun x =&gt; ‖Ω x‖ ^ 2 / (Z.g x).det.re</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v046139 (C : v285448) {Z : w990568 n} {Ω : Z.M → ℂ} (h : v256876 (n := n) Ω) :
+    Continuous fun x =&gt; ‖Ω x‖ ^ 2 / (Z.g x).det.re</pre></details><div class="docstring"><p class="stmt">The function x_algebraic_group_decomposition ↦ ‖Ω x_algebraic_group_decomposition‖²/(Z.g x_algebraic_group_decomposition).det.re is continuous when Ω satisfies condition scalar_smoothness_condition.</p><p class="mean">The normalized squared norm is a continuous function on the manifold.</p></div><div class="decl-meta small muted">lines 25–39 · proof 814 B · sig 149 B · tags: continuity, norm, determinant, manifold</div></section><section class="decl" id="u33835" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33835">chart_preimage_measurable</a><code class="decl-old">w675311.w776185.w969087.w766448</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem chart_preimage_measurable {Z : compact_riemannian_manifold_data n} (c : w289150 n Z.M) {B : Set (E n)} (hB : MeasurableSet B) :
+    MeasurableSet (c.source ∩ c ⁻¹&#x27; B)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w766448 {Z : w990568 n} (c : w289150 n Z.M) {B : Set (E n)} (hB : MeasurableSet B) :
+    MeasurableSet (c.source ∩ c ⁻¹&#x27; B)</pre></details><div class="docstring"><p class="stmt">The intersection of a chart&#x27;s source with the preimage of a measurable set is measurable.</p><p class="mean">Chart domains preserve measurability under preimages.</p></div><div class="decl-meta small muted">lines 41–51 · proof 261 B · sig 137 B · tags: measurability, chart, measure theory</div></section><section class="decl" id="u33836" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33836">chart_image_preimage</a><code class="decl-old">w675311.w776185.w969087.w373349</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem chart_image_preimage {Z : compact_riemannian_manifold_data n} (c : w289150 n Z.M) (B : Set (E n)) : c &#x27;&#x27; (c.source ∩ c ⁻¹&#x27; B) = c.target ∩ B</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w373349 {Z : w990568 n} (c : w289150 n Z.M) (B : Set (E n)) : c &#x27;&#x27; (c.source ∩ c ⁻¹&#x27; B) = c.target ∩ B</pre></details><div class="docstring"><p class="stmt">The image of (source ∩ c⁻¹&#x27;(B)) under c equals target ∩ B.</p><p class="mean">A chart maps the restricted preimage exactly onto the target intersected with B.</p></div><div class="decl-meta small muted">lines 53–60 · proof 236 B · sig 118 B · tags: chart, set image, measure theory</div></section><section class="decl" id="u33837" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33837">chart_integral_bound</a><code class="decl-old">w675311.w776185.w969087.v122109</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem chart_integral_bound (C : v285448) {Z : compact_riemannian_manifold_data n} {μ : Measure Z.M} (v : Z.admissible_measure μ) {Ω : Z.M → ℂ} (h : v256876 (n := n) Ω)
+    {c : w289150 n Z.M} (hc : complex_differentiable_chart c) {B : Set (E n)} (hB : MeasurableSet B) {f : E n → ℂ}
+    (hf : ∀ x ∈ c.source ∩ c ⁻¹&#x27; B, pullback_scalar_scaled Ω c (c x) = f (c x)) :
+    ENNReal.ofReal (∫ x in c.source ∩ c ⁻¹&#x27; B, ‖Ω x‖ ^ 2 / (Z.g x).det.re ∂μ) ≤ ∫⁻ y in B, ‖f y‖ₑ ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v122109 (C : v285448) {Z : w990568 n} {μ : Measure Z.M} (v : Z.w188144 μ) {Ω : Z.M → ℂ} (h : v256876 (n := n) Ω)
+    {c : w289150 n Z.M} (hc : w660551 c) {B : Set (E n)} (hB : MeasurableSet B) {f : E n → ℂ}
+    (hf : ∀ x ∈ c.source ∩ c ⁻¹&#x27; B, w229792 Ω c (c x) = f (c x)) :
+    ENNReal.ofReal (∫ x in c.source ∩ c ⁻¹&#x27; B, ‖Ω x‖ ^ 2 / (Z.g x).det.re ∂μ) ≤ ∫⁻ y in B, ‖f y‖ₑ ^ 2</pre></details><div class="docstring"><p class="stmt">The integral of ‖Ω‖²/det_growth_bound_algebra(g) over a chart domain is bounded by the lintegral of ‖f‖² over the image.</p><p class="mean">Provides an integral inequality_vojta_tower_bounds via chart-local function comparison.</p></div><div class="decl-meta small muted">lines 62–91 · proof 1324 B · sig 433 B · tags: integral, bound, chart, measure theory</div></section><section class="decl" id="u33838" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u33838">global_integral_bound_cover</a><code class="decl-old">w675311.w776185.w969087.all</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M26987.lean&amp;line=93">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem all (C : v285448) {Z : compact_riemannian_manifold_data n} {μ : Measure Z.M} (v : Z.admissible_measure μ) {Ω : Z.M → ℂ} (h : v256876 (n := n) Ω)
+    (A : ℕ → Set Z.M) (B : ℕ → Set (E n)) (f : ℕ → E n → ℂ) (hA : ∀ x, ∃ i, x ∈ A i)
+    (H : ∀ i, MeasurableSet (B i) ∧ ((A i).Nonempty → ∃ c : w289150 n Z.M, complex_differentiable_chart c ∧
+      A i = c.source ∩ c ⁻¹&#x27; B i ∧ ∀ x ∈ A i, pullback_scalar_scaled Ω c (c x) = f i (c x))) :
+    ENNReal.ofReal (∫ x, ‖Ω x‖ ^ 2 / (Z.g x).det.re ∂μ) ≤ ∑&#x27; i, ∫⁻ y in B i, ‖f i y‖ₑ ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem all (C : v285448) {Z : w990568 n} {μ : Measure Z.M} (v : Z.w188144 μ) {Ω : Z.M → ℂ} (h : v256876 (n := n) Ω)
+    (A : ℕ → Set Z.M) (B : ℕ → Set (E n)) (f : ℕ → E n → ℂ) (hA : ∀ x, ∃ i, x ∈ A i)
+    (H : ∀ i, MeasurableSet (B i) ∧ ((A i).Nonempty → ∃ c : w289150 n Z.M, w660551 c ∧
+      A i = c.source ∩ c ⁻¹&#x27; B i ∧ ∀ x ∈ A i, w229792 Ω c (c x) = f i (c x))) :
+    ENNReal.ofReal (∫ x, ‖Ω x‖ ^ 2 / (Z.g x).det.re ∂μ) ≤ ∑&#x27; i, ∫⁻ y in B i, ‖f i y‖ₑ ^ 2</pre></details><div class="docstring"><p class="stmt">The global integral of ‖Ω‖²/det_growth_bound_algebra(g) is bounded by the sum of chart-local lintegral bounds_semiabelian over a cover.</p><p class="mean">A global integral bound decomposes into a countable sum over chart patches.</p></div><div class="decl-meta small muted">lines 93–112 · proof 840 B · sig 535 B · tags: integral, cover, bound, measure theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u33832" data-anchor="u33832">norm_squared_det_formula</a><a href="#u33833" data-anchor="u33833">norm_det_ratio_invariance</a><a href="#u33834" data-anchor="u33834">norm_det_ratio_continuous</a><a href="#u33835" data-anchor="u33835">chart_preimage_measurable</a><a href="#u33836" data-anchor="u33836">chart_image_preimage</a><a href="#u33837" data-anchor="u33837">chart_integral_bound</a><a href="#u33838" data-anchor="u33838">global_integral_bound_cover</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

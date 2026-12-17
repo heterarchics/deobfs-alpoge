@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/valuation_subring_refinement.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/valuation_subring_refinement.lean (project-01; old path P/M42522.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M42522.lean" data-proposed="Modules/valuation_subring_refinement.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/valuation_subring_refinement.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/valuation_subring_refinement.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M42522.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/valuation_subring_refinement.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M42522.lean</code> · old module <code>P.M42522</code> · proposed module <code>Modules.valuation_subring_refinement</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">109 lines</span>
+    <span class="pill">7,310 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/comap_valuation_lt_one_iff_valuation_gauss_sum_transcendence.html">Modules/comap_valuation_lt_one_iff_valuation_gauss_sum_transcendence.lean</a> <span class="small muted">old: P/M87648.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/integral_closure_subring_valuation_gauss_sum_transcendence.html">Modules/integral_closure_subring_valuation_gauss_sum_transcendence.lean</a> <span class="small muted">old: P/M98623.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u53436"><span class="mini-kind">lemma</span> valuation_subring_refinement</a></li><li><a href="#u53437"><span class="mini-kind">lemma</span> valuation_order_preserving_valuation_gauss_sum_transcendence</a></li><li><a href="#u53438"><span class="mini-kind">lemma</span> valuation_unit_in_ring</a></li><li><a href="#u53439"><span class="mini-kind">lemma</span> valuation_power_representation</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u53436" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u53436">valuation_subring_refinement</a><code class="decl-old">w810138.w557246.w234834</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M42522.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_subring_refinement (R : Subring F) [IsLocalRing R] (O : ValuationSubring F) (h : R ≤ O.toSubring) :
+    ∃ V : ValuationSubring F, R ≤ V.toSubring ∧ V ≤ O ∧ ∀ f ∈ R, f⁻¹ ∈ V → f⁻¹ ∈ R</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w234834 (R : Subring F) [IsLocalRing R] (O : ValuationSubring F) (h : R ≤ O.toSubring) :
+    ∃ V : ValuationSubring F, R ≤ V.toSubring ∧ V ≤ O ∧ ∀ f ∈ R, f⁻¹ ∈ V → f⁻¹ ∈ R</pre></details><div class="docstring"><p class="stmt">Given a local subring R and valuation subring O containing R, there exists a valuation subring V between R and O such that elements of R with inverses in V already lie in R.</p><p class="mean">Constructs an intermediate valuation subring with integrality control.</p></div><div class="decl-meta small muted">lines 11–48 · proof 2178 B · sig 206 B · tags: valuation, local ring, subring</div></section><section class="decl" id="u53437" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u53437">valuation_order_preserving_valuation_gauss_sum_transcendence</a><code class="decl-old">w810138.w557246.w956983</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M42522.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_order_preserving_valuation_gauss_sum_transcendence {V O : ValuationSubring F} (h : V ≤ O) {x y : F} (e : V.valuation x ≤ V.valuation y) :
+    O.valuation x ≤ O.valuation y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w956983 {V O : ValuationSubring F} (h : V ≤ O) {x y : F} (e : V.valuation x ≤ V.valuation y) :
+    O.valuation x ≤ O.valuation y</pre></details><div class="docstring"><p class="stmt">If V ≤ O as valuation subrings and V.valuation x_algebraic_group_decomposition ≤ V.valuation y, then O.valuation x_algebraic_group_decomposition ≤ O.valuation y.</p><p class="mean">Valuation ordering is preserved when passing to a larger valuation subring.</p></div><div class="decl-meta small muted">lines 50–53 · proof 119 B · sig 141 B · tags: valuation, order, monotonicity</div></section><section class="decl" id="u53438" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u53438">valuation_unit_in_ring</a><code class="decl-old">w810138.w557246.w314426</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M42522.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_unit_in_ring (O : ValuationSubring F) {x y : F} (hx : x ∈ O) (hy : y ∈ O) (e : x * y = 1) : O.valuation x = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w314426 (O : ValuationSubring F) {x y : F} (hx : x ∈ O) (hy : y ∈ O) (e : x * y = 1) : O.valuation x = 1</pre></details><div class="docstring"><p class="stmt">If x_algebraic_group_decomposition and y are in a valuation subring O and x_algebraic_group_decomposition*y = 1, then O.valuation x_algebraic_group_decomposition = 1.</p><p class="mean">Units in a valuation subring have trivial valuation.</p></div><div class="decl-meta small muted">lines 55–60 · proof 199 B · sig 115 B · tags: valuation, unit, multiplicative</div></section><section class="decl" id="u53439" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u53439">valuation_power_representation</a><code class="decl-old">w810138.w557246.w973498</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M42522.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_power_representation {l : ℤ} {ζ : ℤ → F} {u : v574918 g → F} (S : w911996 (2 * l) ζ u) (H : w070671 (2 * l) u) (hl : Odd l)
+    (R : Subring F) [IsLocalRing R] (h2 : (2 : F) ≠ 0) (h2&#x27; : (2 : F)⁻¹ ∈ R) {z : F} (z0 : z ≠ 0) {e : ℕ}
+    (e0 : 0 &lt; e) (hu : ∀ a, u a ∈ R) (hc : ∀ V : ValuationSubring F, R ≤ V.toSubring → ∀ c, u (l • c) ≠ 0 →
+      ∃ n : ℤ, V.valuation (u (l • c)) ^ e = V.valuation z ^ n)
+    {ι : Type} [Finite ι] [Nonempty ι] (O : ι → ValuationSubring F) (hO : ∀ i, R ≤ (O i).toSubring)
+    (hz : ∀ i, (O i).valuation z &lt; 1) (hR : ∀ (f : F) (k : ℕ), z ^ k * f ∈ R → (∀ i, f ∈ O i) → f ∈ R) (a : v574918 g) :
+    ∃ (m : v574918 g) (D k : ℕ), 0 &lt; D ∧ ∃ f ∈ R, f⁻¹ ∈ R ∧ f ≠ 0 ∧ f * z ^ k = u (a + (2 * l) • m) ^ D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w973498 {l : ℤ} {ζ : ℤ → F} {u : v574918 g → F} (S : w911996 (2 * l) ζ u) (H : w070671 (2 * l) u) (hl : Odd l)
+    (R : Subring F) [IsLocalRing R] (h2 : (2 : F) ≠ 0) (h2&#x27; : (2 : F)⁻¹ ∈ R) {z : F} (z0 : z ≠ 0) {e : ℕ}
+    (e0 : 0 &lt; e) (hu : ∀ a, u a ∈ R) (hc : ∀ V : ValuationSubring F, R ≤ V.toSubring → ∀ c, u (l • c) ≠ 0 →
+      ∃ n : ℤ, V.valuation (u (l • c)) ^ e = V.valuation z ^ n)
+    {ι : Type} [Finite ι] [Nonempty ι] (O : ι → ValuationSubring F) (hO : ∀ i, R ≤ (O i).toSubring)
+    (hz : ∀ i, (O i).valuation z &lt; 1) (hR : ∀ (f : F) (k : ℕ), z ^ k * f ∈ R → (∀ i, f ∈ O i) → f ∈ R) (a : v574918 g) :
+    ∃ (m : v574918 g) (D k : ℕ), 0 &lt; D ∧ ∃ f ∈ R, f⁻¹ ∈ R ∧ f ≠ 0 ∧ f * z ^ k = u (a + (2 * l) • m) ^ D</pre></details><div class="docstring"><p class="stmt">Under valuation-theoretic hypotheses on a sequence u and element z, there exist D, k_flat_polynomial_setup, and a unit f in R such that f * z^k_flat_polynomial_setup equals a D-th power_smooth_curve_4 of a shifted value of u.</p><p class="mean">Produces a power_smooth_curve_4 representation linking z and the sequence u via units.</p></div><div class="decl-meta small muted">lines 62–112 · proof 3358 B · sig 816 B · tags: valuation, power, representation, number theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u53436" data-anchor="u53436">valuation_subring_refinement</a><a href="#u53437" data-anchor="u53437">valuation_order_preserving_valuation_gauss_sum_transcendence</a><a href="#u53438" data-anchor="u53438">valuation_unit_in_ring</a><a href="#u53439" data-anchor="u53439">valuation_power_representation</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

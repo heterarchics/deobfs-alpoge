@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/derivation_frobenius_defect.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/derivation_frobenius_defect.lean (project-02; old path P/M76905.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M76905.lean" data-proposed="Modules/derivation_frobenius_defect.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/derivation_frobenius_defect.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/derivation_frobenius_defect.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M76905.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/derivation_frobenius_defect.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M76905.lean</code> · old module <code>P.M76905</code> · proposed module <code>Modules.derivation_frobenius_defect</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">41 lines</span>
+    <span class="pill">1,877 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/truncated_witt_vector_2.html">Modules/truncated_witt_vector_2.lean</a> <span class="small muted">old: P/M29027.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/lift_expression_property.html">Modules/lift_expression_property.lean</a> <span class="small muted">old: P/M99957.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u174402"><span class="mini-kind">theorem</span> derivation_aeval_two_var</a></li><li><a href="#u174403"><span class="mini-kind">theorem</span> pderiv_frobenius_defect_poly</a></li><li><a href="#u174404"><span class="mini-kind">theorem</span> derivation_frobenius_defect</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u174402" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u174402">derivation_aeval_two_var</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w936188</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M76905.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_aeval_two_var (d : Derivation k K K) (v : Fin 2 → K) (q : MvPolynomial (Fin 2) ℤ) :
+    d (aeval v q) = ∑ i, aeval v (pderiv i q) * d (v i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w936188 (d : Derivation k K K) (v : Fin 2 → K) (q : MvPolynomial (Fin 2) ℤ) :
+    d (aeval v q) = ∑ i, aeval v (pderiv i q) * d (v i)</pre></details><div class="docstring"><p class="stmt">For a derivation d_langlands_T_sequence_bounds on K and two-variable polynomial q evaluated at_matrix_step_filtration_foundations v, d_langlands_T_sequence_bounds(aeval_integral_symplectic_embedding v q) equals the sum of partial derivatives times d_langlands_T_sequence_bounds(v_i).</p><p class="mean">Chain rule for derivations applied to multivariate polynomial evaluation.</p></div><div class="decl-meta small muted">lines 12–21 · proof 333 B · sig 156 B · tags: derivation, multivariate-polynomial, chain-rule, partial-derivative</div></section><section class="decl" id="u174403" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u174403">pderiv_frobenius_defect_poly</a><span class="pill private">private</span><code class="decl-old">w439130.w250134.w894359</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M76905.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem pderiv_frobenius_defect_poly (i : Fin 2) : pderiv i (v978183 p (X 0 : MvPolynomial (Fin 2) ℤ) (X 1)) =
+    X i ^ (p - 1) - (X 0 + X 1) ^ (p - 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w894359 (i : Fin 2) : pderiv i (v978183 p (X 0 : MvPolynomial (Fin 2) ℤ) (X 1)) =
+    X i ^ (p - 1) - (X 0 + X 1) ^ (p - 1)</pre></details><div class="docstring"><p class="stmt">The partial derivative w.r.t. variable i of the polynomial X_0^(p-1) - (X_0+X_1)^(p-1) equals X_i^(p-1) - (X_0+X_1)^(p-1).</p><p class="mean">Computes partial derivatives of a Frobenius-defect polynomial in two variables.</p></div><div class="decl-meta small muted">lines 24–33 · proof 422 B · sig 142 B · tags: partial-derivative, frobenius, multivariate-polynomial, char-p</div></section><section class="decl" id="u174404" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u174404">derivation_frobenius_defect</a><code class="decl-old">w439130.w250134.w924375</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M76905.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_frobenius_defect (d : Derivation k K K) (a b : K) :
+    d (v978183 p a b) = a ^ (p - 1) * d a + b ^ (p - 1) * d b - (a + b) ^ (p - 1) * d (a + b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w924375 (d : Derivation k K K) (a b : K) :
+    d (v978183 p a b) = a ^ (p - 1) * d a + b ^ (p - 1) * d b - (a + b) ^ (p - 1) * d (a + b)</pre></details><div class="docstring"><p class="stmt">For a derivation d_langlands_T_sequence_bounds and elements a, b, d_langlands_T_sequence_bounds(a^(p-1) - (a+b)^(p-1)) expands as a^(p-1)*d_langlands_T_sequence_bounds(a) + b^(p-1)*d_langlands_T_sequence_bounds(b) - (a+b)^(p-1)*d_langlands_T_sequence_bounds(a+b).</p><p class="mean">derivation_localization applied to a Frobenius-type expression in characteristic p.</p></div><div class="decl-meta small muted">lines 35–43 · proof 423 B · sig 145 B · tags: derivation, frobenius, char-p, algebraic-identity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u174402" data-anchor="u174402">derivation_aeval_two_var</a><a href="#u174403" data-anchor="u174403">pderiv_frobenius_defect_poly</a><a href="#u174404" data-anchor="u174404">derivation_frobenius_defect</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/prime_squared_divides_progression_term.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/prime_squared_divides_progression_term.lean (project-05; old path P/M70379.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M70379.lean" data-proposed="Modules/prime_squared_divides_progression_term.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/prime_squared_divides_progression_term.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/prime_squared_divides_progression_term.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M70379.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/prime_squared_divides_progression_term.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M70379.lean</code> · old module <code>P.M70379</code> · proposed module <code>Modules.prime_squared_divides_progression_term</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">62 lines</span>
+    <span class="pill">2,742 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/arithmetic_progression_product.html">Modules/arithmetic_progression_product.lean</a> <span class="small muted">old: P/M18343.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/cubic_bound_under_hF.html">Modules/cubic_bound_under_hF.lean</a> <span class="small muted">old: P/M81852.lean</span></li><li><a href="../../../docs/project-05/Modules/divisibility_main_76914.html">Modules/divisibility_main_76914.lean</a> <span class="small muted">old: P/M76914.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u212639"><span class="mini-kind">theorem</span> no_two_arithmetic_progression_roots_mod_p</a></li><li><a href="#u212640"><span class="mini-kind">theorem</span> prime_squared_divides_progression_term</a></li><li><a href="#u212641"><span class="mini-kind">theorem</span> prime_does_not_divide_discriminant</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u212639" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u212639">no_two_arithmetic_progression_roots_mod_p</a><span class="pill private">private</span><code class="decl-old">w387988.w940360</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M70379.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem no_two_arithmetic_progression_roots_mod_p {n d k p a b : ℕ} (hp : p.Prime) (hkp : k ≤ p) (hpd : ¬ p ∣ d)
+    (hab : a &lt; b) (w051119 : b &lt; k) (ha : p ∣ n + a * d) (hb : p ∣ n + b * d) : False</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w940360 {n d k p a b : ℕ} (hp : p.Prime) (hkp : k ≤ p) (hpd : ¬ p ∣ d)
+    (hab : a &lt; b) (w051119 : b &lt; k) (ha : p ∣ n + a * d) (hb : p ∣ n + b * d) : False</pre></details><div class="docstring"><p class="stmt">A prime p ≤ k_flat_polynomial_setup cannot divide both n + a*d_langlands_T_sequence_bounds and n + b*d_langlands_T_sequence_bounds for distinct a, b &lt; k.</p><p class="mean">An arithmetic progression has at_matrix_step_filtration_foundations most one root modulo a prime less than its length.</p></div><div class="decl-meta small muted">lines 9–18 · proof 302 B · sig 184 B · tags: number_theory, prime, arithmetic_progression, divisibility</div></section><section class="decl" id="u212640" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u212640">prime_squared_divides_progression_term</a><code class="decl-old">w387988.w463703</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M70379.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prime_squared_divides_progression_term {n d k y l p i : ℕ} (h : ap_product_is_perfect_power n d k y l) (hp : p.Prime) (hkp : k ≤ p)
+    (hi : i &lt; k) (hpi : p ∣ n + i * d) : p ^ 2 ∣ n + i * d</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w463703 {n d k y l p i : ℕ} (h : w572863 n d k y l) (hp : p.Prime) (hkp : k ≤ p)
+    (hi : i &lt; k) (hpi : p ∣ n + i * d) : p ^ 2 ∣ n + i * d</pre></details><div class="docstring"><p class="stmt">Under condition ap_product_is_perfect_power, if prime p ≤ k_flat_polynomial_setup divides n + i*d_langlands_T_sequence_bounds for i &lt; k_flat_polynomial_setup, then p² also divides n + i*d.</p><p class="mean">Shows that certain primes dividing progression terms must divide their squares.</p></div><div class="decl-meta small muted">lines 20–45 · proof 1129 B · sig 156 B · tags: number_theory, prime, divisibility, arithmetic_progression</div></section><section class="decl" id="u212641" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u212641">prime_does_not_divide_discriminant</a><code class="decl-old">w387988.w039365</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M70379.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prime_does_not_divide_discriminant {n d k y l p : ℕ} (h : ap_product_is_perfect_power n d k y l) (hp : p.Prime) (hkp : k ≤ p)
+    (hH : arithmetic_progression_last_term n d k * arithmetic_progression_last_term n d k &lt; k ^ 3) : ¬ p ∣ arithmetic_progression_product n d k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w039365 {n d k y l p : ℕ} (h : w572863 n d k y l) (hp : p.Prime) (hkp : k ≤ p)
+    (hH : w122886 n d k * w122886 n d k &lt; k ^ 3) : ¬ p ∣ w674551 n d k</pre></details><div class="docstring"><p class="stmt">Under condition ap_product_is_perfect_power with a smallness hypothesis on arithmetic_progression_last_term, no prime p ≤ k_flat_polynomial_setup divides arithmetic_progression_product n d_langlands_T_sequence_bounds k.</p><p class="mean">A prime bounded by k_flat_polynomial_setup cannot divide a specific discriminant-like quantity.</p></div><div class="decl-meta small muted">lines 47–64 · proof 718 B · sig 165 B · tags: number_theory, prime, divisibility, discriminant</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u212639" data-anchor="u212639">no_two_arithmetic_progression_roots_mod_p</a><a href="#u212640" data-anchor="u212640">prime_squared_divides_progression_term</a><a href="#u212641" data-anchor="u212641">prime_does_not_divide_discriminant</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

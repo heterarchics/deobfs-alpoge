@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/diophantine_eighth_power_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/diophantine_eighth_power_identity.lean (project-12; old path P/M54879.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-12" data-file="P/M54879.lean" data-proposed="Modules/diophantine_eighth_power_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-12/index.html">project-12</a><span class="sep">/</span><span class="current">Modules/diophantine_eighth_power_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/diophantine_eighth_power_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-12&file=P/M54879.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-12/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/diophantine_eighth_power_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M54879.lean</code> · old module <code>P.M54879</code> · proposed module <code>Modules.diophantine_eighth_power_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">172 lines</span>
+    <span class="pill">12,681 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-12/Modules/single_function_approximation.html">Modules/single_function_approximation.lean</a> <span class="small muted">old: P/M16281.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-12/Modules/normed_element_in_base_field.html">Modules/normed_element_in_base_field.lean</a> <span class="small muted">old: P/M76983.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u243618"><span class="mini-kind">theorem</span> diophantine_eighth_power_identity</a></li><li><a href="#u243619"><span class="mini-kind">theorem</span> field_structure_coefficient_extraction</a></li><li><a href="#u243620"><span class="mini-kind">theorem</span> valuation_of_shifted_quadratic</a></li><li><a href="#u243621"><span class="mini-kind">theorem</span> valuation_decomposition_with_order_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u243618" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u243618">diophantine_eighth_power_identity</a><code class="decl-old">w439130.w208215.w586249</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M54879.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem diophantine_eighth_power_identity {B : Type} [CommRing B] (m e f v s t : B) (h : 2 = m ^ 4 * (e * f) ^ 8) : ∃ w,
+    (v * (1 + t) + e * s) ^ 8 + (e * f) ^ 8 * (v * (1 + t) + e * s) ^ 4 =
+      e ^ 8 * (s ^ 8 + f ^ 8 * v ^ 4 * (1 + m ^ 4 * v ^ 4) * t ^ 4) + v ^ 8 * t ^ 8 + (v ^ 8 + (e * f) ^ 8 * v ^ 4) +
+        e ^ 8 * (e * f * w)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w586249 {B : Type} [CommRing B] (m e f v s t : B) (h : 2 = m ^ 4 * (e * f) ^ 8) : ∃ w,
+    (v * (1 + t) + e * s) ^ 8 + (e * f) ^ 8 * (v * (1 + t) + e * s) ^ 4 =
+      e ^ 8 * (s ^ 8 + f ^ 8 * v ^ 4 * (1 + m ^ 4 * v ^ 4) * t ^ 4) + v ^ 8 * t ^ 8 + (v ^ 8 + (e * f) ^ 8 * v ^ 4) +
+        e ^ 8 * (e * f * w)</pre></details><div class="docstring"><p class="stmt">Given 2 = m^4*(e*f)^8 in a commutative ring, there exists w making a specific eighth-power_smooth_curve_4 polynomial identity hold.</p><p class="mean">Constructs a witness w for an algebraic identity involving eighth powers.</p></div><div class="decl-meta small muted">lines 8–20 · proof 673 B · sig 317 B · tags: diophantine, ring-identity, number-theory</div></section><section class="decl" id="u243619" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u243619">field_structure_coefficient_extraction</a><code class="decl-old">w439130.w208215.w265480.v122109</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M54879.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w265480.v122109 {κ : Type} [Field κ] {G : w265480 κ} {t e f c n k₀ s d y y&#x27; u u&#x27; : κ} (ht : t ∉ G.C) (hf : f ∈ G.C)
+    (hc : c ∈ G.C) (hn : n ∈ G.C) (hk₀ : k₀ ∈ G.C) (hs : G.H t 1 s) (hy : G.H t 3 y) (hy&#x27; : G.H t 3 y&#x27;)
+    (hu : G.H t 3 u) (hu&#x27; : G.H t 3 u&#x27;) (w160708 : e * f = 0) (exists_z_n_satisfying_condition : d ^ 2 = (c ^ 2 * (1 + t) + e * s) * (1 + t))
+    (e1 : (s * (1 + t) + f * d * (t + n * (1 + t))) ^ 4 * ((t + n * (1 + t)) * (1 + n * (1 + t))) = t ^ 7 * y + y&#x27;)
+    (e2 : (s ^ 8 + k₀ * t ^ 4) * ((t + n * (1 + t)) * (1 + n * (1 + t))) = t ^ 7 * u + u&#x27;) :
+    ∃ k ∈ G.C, ∃ k&#x27; ∈ G.C, (s + f * c * (t + n * (1 + t))) ^ 4 = k * t * (t + (n + n ^ 2) * (1 + t) ^ 2) + k&#x27; * (1 + t) ^ 4 ∧
+      y = k * (1 + (n + n ^ 2) ^ 2 * t ^ 2) + k&#x27; * t * (t + (n + n ^ 2) * (1 + t) ^ 2) ∧
+      k₀ = k ^ 2 ∧ k ^ 2 * (n + n ^ 2) ^ 3 = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w265480.v122109 {κ : Type} [Field κ] {G : w265480 κ} {t e f c n k₀ s d y y&#x27; u u&#x27; : κ} (ht : t ∉ G.C) (hf : f ∈ G.C)
+    (hc : c ∈ G.C) (hn : n ∈ G.C) (hk₀ : k₀ ∈ G.C) (hs : G.H t 1 s) (hy : G.H t 3 y) (hy&#x27; : G.H t 3 y&#x27;)
+    (hu : G.H t 3 u) (hu&#x27; : G.H t 3 u&#x27;) (w160708 : e * f = 0) (w644468 : d ^ 2 = (c ^ 2 * (1 + t) + e * s) * (1 + t))
+    (e1 : (s * (1 + t) + f * d * (t + n * (1 + t))) ^ 4 * ((t + n * (1 + t)) * (1 + n * (1 + t))) = t ^ 7 * y + y&#x27;)
+    (e2 : (s ^ 8 + k₀ * t ^ 4) * ((t + n * (1 + t)) * (1 + n * (1 + t))) = t ^ 7 * u + u&#x27;) :
+    ∃ k ∈ G.C, ∃ k&#x27; ∈ G.C, (s + f * c * (t + n * (1 + t))) ^ 4 = k * t * (t + (n + n ^ 2) * (1 + t) ^ 2) + k&#x27; * (1 + t) ^ 4 ∧
+      y = k * (1 + (n + n ^ 2) ^ 2 * t ^ 2) + k&#x27; * t * (t + (n + n ^ 2) * (1 + t) ^ 2) ∧
+      k₀ = k ^ 2 ∧ k ^ 2 * (n + n ^ 2) ^ 3 = 0</pre></details><div class="docstring"><p class="stmt">Under valuation and coprimality conditions in a structured field_witt_vector_filtration_main, extracts coefficients k_flat_polynomial_setup, k&#x27; satisfying polynomial relations.</p><p class="mean">Extracts key coefficients from valuation-theoretic constraints in a field.</p></div><div class="decl-meta small muted">lines 22–47 · proof 1484 B · sig 855 B · tags: valuation, field-theory, coefficient-extraction</div></section><section class="decl" id="u243620" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u243620">valuation_of_shifted_quadratic</a><code class="decl-old">w439130.w208215.w265480.w897242</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M54879.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w265480.valuation_of_shifted_quadratic {κ : Type} [Field κ] {G : w265480 κ} {t m : κ} (hm : m ∈ G.C) (d : G.D) (h : G.v d (1 + t) &lt; 1) :
+    G.v d (t * (t + m * (1 + t) ^ 2)) = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w265480.w897242 {κ : Type} [Field κ] {G : w265480 κ} {t m : κ} (hm : m ∈ G.C) (d : G.D) (h : G.v d (1 + t) &lt; 1) :
+    G.v d (t * (t + m * (1 + t) ^ 2)) = 1</pre></details><div class="docstring"><p class="stmt">If the valuation of d_langlands_T_sequence_bounds at_matrix_step_filtration_foundations (1+t) is less than 1, then the valuation of d_langlands_T_sequence_bounds at_matrix_step_filtration_foundations t*(t+m*(1+t)^2) equals 1.</p><p class="mean">Computes a specific valuation under a boundedness hypothesis.</p></div><div class="decl-meta small muted">lines 49–57 · proof 413 B · sig 170 B · tags: valuation, field-theory</div></section><section class="decl" id="u243621" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u243621">valuation_decomposition_with_order_bound</a><code class="decl-old">w439130.w208215.w536022.v122109</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M54879.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w536022.v122109 {C : v479324 K t} {μ φ a δ n : unit_ball_subring_valuation_derivation_core K t} (N : w536022 C μ φ a δ) (hφ : o153732 φ &lt; 1) (ha : ¬ o153732 a &lt; 1) (hn : w915899 n)
+    (hσ : o153732 (μ * a - n * (1 + T)) &lt; 1) (h : n = 0 ∧ o153732 μ &lt; 1 ∨ o153732 n = 1 ∧ o153732 (1 + n) = 1) : o153732 μ &lt; 1 ∧ ∃ v c g s, w915899 v ∧
+      w915899 c ∧ w915899 g ∧ o153732 v = 1 ∧ a = (v - φ * (c + g)) * T + (v - φ * g) + φ * s ∧ o153732 (s ^ 2 - v * T) &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w536022.v122109 {C : v479324 K t} {μ φ a δ n : w321541 K t} (N : w536022 C μ φ a δ) (hφ : o153732 φ &lt; 1) (ha : ¬ o153732 a &lt; 1) (hn : w915899 n)
+    (hσ : o153732 (μ * a - n * (1 + T)) &lt; 1) (h : n = 0 ∧ o153732 μ &lt; 1 ∨ o153732 n = 1 ∧ o153732 (1 + n) = 1) : o153732 μ &lt; 1 ∧ ∃ v c g s, w915899 v ∧
+      w915899 c ∧ w915899 g ∧ o153732 v = 1 ∧ a = (v - φ * (c + g)) * T + (v - φ * g) + φ * s ∧ o153732 (s ^ 2 - v * T) &lt; 1</pre></details><div class="docstring"><p class="stmt">Under order and valuation constraints, decomposes a into a structured form involving units and elements of small order.</p><p class="mean">Provides a structural decomposition_valuation_height_approximation under valuation-order hypotheses.</p></div><div class="decl-meta small muted">lines 61–175 · proof 8028 B · sig 465 B · tags: valuation, decomposition, order-theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u243618" data-anchor="u243618">diophantine_eighth_power_identity</a><a href="#u243619" data-anchor="u243619">field_structure_coefficient_extraction</a><a href="#u243620" data-anchor="u243620">valuation_of_shifted_quadratic</a><a href="#u243621" data-anchor="u243621">valuation_decomposition_with_order_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

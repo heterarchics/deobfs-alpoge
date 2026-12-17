@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-12__FourTermEquation · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-12__FourTermEquation.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-12__FourTermEquation</code> · <strong>Project:</strong> <a href="../dossiers/project-12.html">project-12</a> ·
+<strong>Statement:</strong> <a href="../cards/FourTermEquation.html">FourTermEquation</a></p>
+<p class="small"><a href="../assets/files/outlines/project-12__FourTermEquation.md">Outline MD</a> · <a href="../assets/files/outlines/project-12__FourTermEquation.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-12__FourTermEquation.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-12__FourTermEquation — proof reading</h1>
+<h2>Statement</h2>
+<p>Let F be a number field with ring of integers 𝓞 F, and let N be a natural number with 7 ≤ N and N ≠ 8. For any vectors c, x : Fin 4 → F such that (i) every c i is nonzero, (ii) ∑ i, c i * x i ^ N = 0, and (iii) no pairwise sum c i * x i ^ N + c j * x j ^ N (i ≠ j) vanishes, the height bound HeightLe 29 N c x holds, i.e. N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * (sum of Real.log (Ideal.absNorm v) over height-one primes v of 𝓞 F at which some c i is a non-unit) + ack(13, finrank ℚ F + 29) * (1 + Real.log |discr F|). The public goal FourTermEquation.Bound is by definition this statement (Arithmetic.PlaneOctic.OffLines).</p>
+<h2>Proof sketch</h2>
+<ol>
+<li><p><strong>Definitional anchors.</strong> The public statement is a chain of definitions: <code>FourTermEquation.Bound</code> is by definition <code>Arithmetic.PlaneOctic.OffLines</code>, whose body is literally the internal proposition <code>w439130.w242815.w356692</code> (the same quantified statement with <code>w493557</code> in place of <code>HeightLe</code> and <code>v655071</code> in place of <code>count</code>). The anchor <code>w532850.w118672 : FourTermEquation.Bound = w439130.w242815.w356692</code> records this equality by <code>rfl</code> (likewise <code>w071628</code> for <code>HeightLe = w493557</code> and <code>w394553</code> for <code>count = v655071</code>). The top theorem <code>w532850.w765667 : FourTermEquation.Bound</code> is then just <code>Eq.mpr w118672 w646867</code>, i.e. the internal result <code>w646867 : w356692</code> transported along the definitional equality. So everything reduces to proving <code>w356692</code>.</p>
+</li>
+<li><p><strong>Assembly of the internal result.</strong> <code>w439130.w242815.w646867 : w356692 := w502001 v211985</code> applies the reduction theorem <code>w502001 : w863832</code> (which is definitionally <code>v810778 → w356692</code>, i.e. power_conjecture → weighted_sum_power_log_height_bound) to the packaged core bound <code>v211985 : v810778</code>.</p>
+</li>
+<li><p><strong>Packaging the core bound.</strong> <code>v211985</code> is a one-line lambda forwarding its arguments to <code>w439130.v817492.w973136</code> (log_height_bound_for_power_sum). <code>v810778</code> (power_conjecture) is the universally quantified form: for N ≥ 7, N ≠ 8, and c, x with <code>v774258 (fun i =&gt; c i * x i ^ N)</code> (good_four_tuple: sum zero, all entries nonzero, no two entries summing to zero), the bound <code>w493557 28 N c x</code> holds — the same inequality as the goal but with <code>ack(13, finrank ℚ F + 28)</code> instead of <code>+29</code>.</p>
+</li>
+<li><p><strong>Core bound at n = 28 (<code>w973136</code>).</strong> Given <code>p : v774258 (fun i =&gt; c i * x i ^ N)</code>, first note each <code>c i * x i ^ N ≠ 0</code> via <code>left_ne_zero_of_mul (p.2.1 i)</code>, giving <code>c0</code>. Rewrite <code>logHeight x ^ N</code> using <code>← logHeight_pow</code> and the identity <code>x ^ N = c⁻¹ * fun i =&gt; c i * x i ^ N</code> (pointwise <code>inv_mul_cancel_left₀ (c0 i)</code>). Then <code>logHeight_mul_le</code> splits the height, leaving the first factor as <code>logHeight c⁻¹</code> and the second factor bounded by <code>w920736</code> (log_height_ackermann_bound): <code>logHeight s ≤ ack 13 28 * count(· ∈ S) + ack 13 (finrank ℚ F + 28) * (1 + log |discr F|)</code>. Its hypotheses are supplied by <code>w900915 c0</code> (the set <code>{v | ∃ i, v.valuation F (c i) ≠ 1}</code> is finite) and <code>p</code>, with the valuation side conditions discharged by <code>v455516</code> (growth_factor): for each height-one prime v not in S and each k, the ratio valuations <code>v(c j * x j^N / (c k * x k^N))</code> satisfy <code>y = 1 ∨ y ≤ exp(-7)</code> and <code>y = exp(-8) → N = 8</code>. The hypothesis <code>N ≠ 8</code> enters exactly through <code>mt (g 0).2 w376869</code>, ruling out the <code>exp(-8)</code> case; the rest is <code>(g j).1</code>.</p>
+</li>
+<li><p><strong>Reduction theorem (<code>w502001 : w863832</code>).</strong> Given <code>hD : v810778</code>, split on whether all <code>x i</code> are nonzero. (a) If <code>∀ i, x i ≠ 0</code>, then <code>hD F N hN w393059 c x ⟨hsum, fun i =&gt; mul_ne_zero (hc i) (pow_ne_zero _ (h0 i)), w286148⟩</code> gives the n = 28 bound; unfold <code>w493557</code> and upgrade to n = 29: <code>ack_mono_right 13</code> gives <code>ack(13, finrank+28) ≤ ack(13, finrank+29)</code>, and <code>0 ≤ 1 + Real.log |discr F|</code> follows from <code>1 ≤ |discr F|</code> via <code>Int.one_le_abs (discr_ne_zero F)</code> and <code>Real.log_nonneg</code>; <code>nlinarith</code> closes the inequality. (b) If some <code>x i = 0</code>, the off-lines hypothesis <code>w286148</code> forces the other three terms nonzero: for <code>j ≠ i</code>, if <code>c j * x j ^ N = 0</code> then <code>c j * x j^N + c i * x i^N = 0</code> (using <code>zero_pow</code> with <code>N ≠ 0</code> from omega), contradiction. Then <code>Fin.sum_univ_four</code> and <code>fin_cases i</code> reduce the sum to three terms, and <code>v918387</code> is applied with the three surviving indices, its sum side condition verified by <code>linear_combination hsum</code> and the coverage/nonvanishing side conditions by <code>fin_cases</code>/<code>simp</code>.</p>
+</li>
+<li><p><strong>Three-term degenerate case (<code>v918387</code>).</strong> With three surviving indices p, q, r and terms summing to zero, case-split on whether two of the terms are equal: if <code>c p * x p^N = c q * x q^N</code>, delegate to <code>v537254</code> (main_estimate_theorem_v537254, a three-term bound that also consumes <code>hD</code>) with the reordered indices (r, p, q), verifying the required sum and non-equality side conditions by <code>linear_combination</code> combinations of <code>hs</code> and <code>hpq</code>; similarly for <code>c p * x p^N = c r * x r^N</code>; otherwise apply <code>v537254</code> directly with the distinctness hypotheses <code>hpq</code>, <code>hpr</code>.</p>
+</li>
+<li><p><strong>Conclusion.</strong> <code>w646867 = w502001 v211985</code> proves <code>w356692</code>, and <code>w765667 = Eq.mpr w118672 w646867</code> proves the public <code>FourTermEquation.Bound</code>.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w532850.w118672</code> — FourTermEquation.Bound = w439130.w242815.w356692 (by rfl). <em>(Definitional anchor identifying the public statement with the internal weighted_sum_power_log_height_bound; used by the top theorem via Eq.mpr.)</em></li>
+<li><code>w532850.w765667</code> — FourTermEquation.Bound := Eq.mpr w118672 w646867. <em>(Top-level theorem: transports the internal result along the rfl anchor.)</em></li>
+<li><code>w439130.w242815.w646867</code> — w356692 := w502001 v211985. <em>(Main internal result: reduction theorem applied to the packaged core bound.)</em></li>
+<li><code>w439130.w242815.w502001</code> — w863832, i.e. v810778 → w356692. <em>(Reduction theorem: case split on whether all x i are nonzero; upgrades the n = 28 bound to n = 29 via ack_mono_right and nonnegativity of 1 + log |discr F|; degenerate branch handled by v918387.)</em></li>
+<li><code>w439130.w242815.v211985</code> — v810778 (power_conjecture) := lambda forwarding to w973136. <em>(Packaging of the core bound into the hypothesis consumed by the reduction theorem.)</em></li>
+<li><code>w439130.v817492.w973136</code> — For N ≥ 7, N ≠ 8 and p : v774258 (fun i =&gt; c i * x i^N), N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * count{v : ∃ i, v.valuation F (c i) ≠ 1} + ack(13, finrank ℚ F + 28) * (1 + log |discr F|). <em>(Deepest mathematical input (core bound at n = 28): rewrites x^N = c⁻¹ * (c·x^N), applies logHeight_mul_le, and bounds the second factor via w920736 with valuation estimates from v455516; N ≠ 8 used through mt (g 0).2.)</em></li>
+<li><code>w439130.v817492.w920736</code> — Under valuation conditions on s (good_four_tuple) and a finite set S, logHeight s ≤ ack(13,28) * count(· ∈ S) + ack(13, finrank ℚ F + 28) * (1 + log |discr F|). <em>(Ackermann-form height bound consumed by w973136.)</em></li>
+<li><code>w439130.v817492.w900915</code> — For nonzero c, {v : ∃ i, v.valuation F (c i) ≠ 1} is finite. <em>(Finiteness of the count set, needed for the finsum in w973136.)</em></li>
+<li><code>w439130.v817492.v455516</code> — For N ≥ 7, ratio valuations y of c·x^N terms satisfy y = 1 ∨ y ≤ exp(-7), and y = exp(-8) → N = 8. <em>(Valuation comparison supplying the side conditions of w920736; the N ≠ 8 hypothesis enters via mt (g 0).2.)</em></li>
+<li><code>w439130.w242815.w502001.v918387</code> — Given hD, N ≥ 7, N ≠ 8, nonzero c, three indices p q r covering the nonzero x&#39;s, nonzero terms summing to zero, conclude w493557 29 N c x. <em>(Degenerate (one coordinate zero) branch: case-splits on equality of two terms and delegates to v537254.)</em></li>
+<li><code>w439130.w242815.w502001.v537254</code> — Three-term version: given hD, N ≥ 7, N ≠ 8, nonzero c, indices a b e with coverage, nonzero terms, sum zero, and distinctness hab, hae, conclude w493557 29 N c x. <em>(Three-term bound consuming the core hypothesis hD; invoked by v918387 in all three branches.)</em></li>
+<li><code>FourTermEquation.Arithmetic.PlaneOctic.HeightLe</code> — The bound N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * count{...} + ack(13, finrank ℚ F + n) * (1 + log |discr F|). <em>(Public form of the scaled log-height bound (w493557).)</em></li>
+<li><code>FourTermEquation.Arithmetic.LevelSeven.NumberFieldForm.count</code> — ∑ᶠ over height-one primes satisfying P of Real.log (Ideal.absNorm v.asIdeal). <em>(Public form of the selective log-norm sum (v655071).)</em></li>
+<li><code>w439130.w559789.v774258</code> — good_four_tuple: a 4-tuple sums to zero, all entries nonzero, no two entries sum to zero. <em>(Hypothesis package matching the public conditions (ii)+(iii) applied to c·x^N.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding and Eq.mpr transport along rfl anchors (Bound = OffLines = w356692).</li>
+<li>Case split on whether all coordinates x i are nonzero (by_cases h0).</li>
+<li>Ackermann monotonicity (ack_mono_right) plus nonnegativity of 1 + log |discr F| (from 1 ≤ |discr F| via discr_ne_zero) to upgrade n = 28 to n = 29, closed by nlinarith.</li>
+<li>Finite case analysis: Fin.sum_univ_four + fin_cases on the vanishing index and on the auxiliary index.</li>
+<li>linear_combination to verify sum and non-equality side conditions in the three-term reduction.</li>
+<li>Valuation-theoretic estimates: logHeight_mul_le, inv_mul_cancel_left₀, left_ne_zero_of_mul, and the growth-factor lemma v455516 where N ≠ 8 excludes the exp(-8) valuation case via mt.</li>
+<li>Finiteness of the count set (w900915) to make the finsum well-defined.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The anchors w118672, w071628, w394553, w010118 are pure rfl restatements of definitional equalities; they add no mathematical content.</li>
+<li>w765667 is a one-line Eq.mpr wrapper; since Bound, OffLines, and w356692 are definitionally equal, the theorem could simply be <code>theorem w765667 : FourTermEquation.Bound := w646867</code> (Lean unfolds the defs).</li>
+<li>v211985 is a lambda wrapper forwarding to w973136, and w646867 is a one-line application <code>w502001 v211985</code>; both are pure plumbing.</li>
+<li>In w502001, the four fin_cases branches are near-identical boilerplate differing only in the choice of the three surviving indices; they could be unified by a helper lemma taking the vanishing index as a variable.</li>
+<li>In v918387, the three branches (hpq, hpr, neither) are structurally identical applications of v537254 with permuted indices and linear_combination side conditions; the proof is repetitive but each branch is short.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w532850.w765667</code> — The Eq.mpr transport is unnecessary: Bound is definitionally w356692, so <code>exact w646867</code> (or just <code>:= w646867</code>) closes the goal directly.</li>
+<li><code>w439130.w242815.v211985</code> — A trivial lambda wrapper around w973136; could be inlined or replaced by an eta-expanded alias.</li>
+<li><code>w439130.w242815.w646867</code> — A one-line composition <code>w502001 v211985</code>; could be inlined into w765667.</li>
+<li><code>w439130.w242815.w502001</code> — The four fin_cases branches duplicate the same argument with permuted indices; a single lemma parameterized by the vanishing index would remove the repetition.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The proof body of v537254 (main_estimate_theorem_v537254) is not provided (signature only); its internal derivation of w493557 29 N c x from hD and the three-term data is not visible, though its role as the three-term bound consuming hD is clear from its signature and usage.</li>
+<li>The body of v774258 (good_four_tuple) is not shown (signature only); its meaning (sum zero, entries nonzero, no two summing to zero) is inferred from usage in w502001 and w973136 (p.2.1, p.2.2 projections).</li>
+<li>The hypothesis <code>h</code> of w920736 is only partially visible; the exact valuation conditions and how v455516 supplies them are reconstructed from the call site in w973136.</li>
+<li>The glossary describes v455516 as the rational growth factor (1 + η/2)/(1 − η/4), but its actual statement is a valuation dichotomy; the glossary description does not match the Lean signature and was not relied upon.</li>
+<li>Exact full namespaces of the deeper helpers (w573381, S in w920736, c0 in w900915) are not fully visible from the given source.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

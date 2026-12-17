@@ -1,0 +1,192 @@
+{
+ "spine": "project-11__AbcInequalityRationals",
+ "project": "project-11",
+ "statement": "AbcInequalityRationals",
+ "status": "ok",
+ "prompt_est_tokens": 31998,
+ "result": {
+  "statement_plain": "The public proposition AbcInequalityRationals.Statement is an explicit, very weak form of the abc conjecture over the natural numbers: for every n : ℕ, with K_n = tower 3 (12*n+90) = 2^(2^(2^(12*n+90))) and rad(m) = ∏ p ∈ m.primeFactors, p (the product of the distinct prime factors of m), the following holds: for all positive natural numbers a, b with a.Coprime b and a + b = c, one has (c : ℝ) ≤ K_n * (rad(a*b*c) : ℝ)^(1 + 1/(n+1)). Because K_n is an iterated power tower of 2's, this is a far weaker inequality than the true abc conjecture (which would require K independent of ε), and it is what the formal proof actually establishes.",
+  "proof_sketch": "## Step-by-step reconstruction of the formal proof\n\n**1. Unfold the public statement (boilerplate glue).** `AbcInequalityRationals.Statement` is by definition `AbcStatement.AbcInequality`, i.e. `∀ n : ℕ, NaturalInequalityAt (1/(n+1)) (tower 3 (12*n+90))`. The glue theorem `w072955.w685450` records that the four public definitions (`naturalRadical`, `NaturalInequalityAt`, `tower`, `AbcInequality`) are definitionally equal (`⟨rfl,rfl,rfl,rfl⟩`) to their root-namespace counterparts `w351061.w856042`, `w351061.w481361`, `w351061.w719260`, `w351061.w773498`. The glue theorem `w072955.w118672` records `Statement = type_of% w439130.w398142` by `rfl`. These are pure bookkeeping; mathematically one just reads the statement as the ∀n proposition above.\n\n**2. Final theorem is a one-line projection.** `w072955.w765667 : AbcInequalityRationals.Statement := w439130.w398142`, and `w439130.w398142 : w351061.w773498 := w873140.v942309.1`. So everything reduces to the first conjunct of the conjunction proved in `w439130.w873140.v942309`.\n\n**3. The conjunction theorem.** `w873140.v942309 : w351061.w773498 ∧ w351061.w704086` is obtained by applying the engine `w439130.w873140.w053171` (`inductive_two_properties_conclusion`) to: (i) a conditional hypothesis `w570589 : ∀ B, multisorted_complexity_property polynomial_smoothness B → ∀ j, 2 ≤ j → log_product_lower_bound_w252312 j (eval_with_offset B j)`; (ii) `size : size_exponential_bound`; (iii) `nat : diophantine_approximation_property_w590723`; (iv) `h : main_implication_log_bound`; plus two extra arguments `@w439130.w873140.w457980` and `@w439130.E.w969710.w323943` whose role is not visible from the shown signature (gap).\n\n**4. The conditional hypothesis (the heavy engine output).** `w570589` is built by `w403962.w233010.w854193.w014220 : main_hypothesis_bundle_implication_w754598`, which converts four hypotheses into the conditional statement. Its four inputs are all proved unconditionally: `w950292 : logarithmic_bound_predicate` (a real-analytic estimate: with y = exp(-log 2/4), T = 20t/log 2, it bounds `h·log 2 + 0.5693 ≤ harmonic(2^h)` and `y^10 ≤ 0.17683` and finishes by `nlinarith`); `v929803 : conjunction_of_bounds` (a bundle of computed inequalities for j ≥ 2, discharged by `nlinarith`/`omega`); `(w473868 w199459 w846084.elim) : main_conjecture_statement_w834351` (weight-bound + homogeneous-fiber properties imply the main conjecture; `w473868` is a short `Submodule.span_le` argument); and `(w378110 w814634 (w970533 w533247) (w483675 w439643 (w441499 w439643 (w591879 w121350 w026491)))) : main_implication_statement_w466079`. The last term is a deep chain: `w378110` proves the implication by contradiction, reducing to the private lemma `w986210` (a valuation/Witt-vector argument splitting on `a ≤ b`); `w814634` supplies degree/valuation bounds for the constructed polynomials; `w970533` is the core three-variable construction (choose `x = ![a,b,c]`, use `choose W U hWU` to split each `x v` as `W v * ∏_e U v e^(e+1)`, build weights `τ`, and verify the weighted log inequality via `Finset.sum_le_sum`, `Real.log` manipulations, and `nlinarith`); `w483675` is the homogeneous-component elimination using `w088942`/`w542028` (writing `(X 1*(X 0+X 1))^(2κ+1) = h*q₁ + ℓ^(3κ+2)*q₂`); `w441499`, `w591879`, `w121350`, `w026491` are the supporting valuation/filter properties; `w439643` is a trivial pair wrapper. Mathematically this whole block is the opaque machinery that produces the key hypothesis `log_product_lower_bound_w252312 j B`: for coprime a,b with a+b=c and B ≤ log c, `log(rad(a*b*c)) ≥ (1 - 1/j)·log c`.\n\n**5. The side conditions.**\n- `w403962.w233010.w854193.w336478 : size_exponential_bound`: for j ≥ 2, `size j ≤ 2^(48*j*(depth j+1))`. Proof: unfold the explicit formula for `size j` and `depth j = 2^(linear_index j)`, generalize, and chain power inequalities `(600j+2)^3*(N+1) ≤ 2^(6L+47) ≤ 2^((4L+19)(2·2^L+1)) ≤ 2^(48j(2^L+1))` using `Nat.pow_le_pow_*` and `nlinarith`.\n- `w403962.w233010.w854193.w430051 : diophantine_approximation_property_w590723`: the actual abc step (see step 7).\n- `w403962.w233010.w854193.w293536 : main_implication_log_bound`: for positive A, C, if for every j ≥ 2 there is B ≤ tower 2 (A*j+C) with the log-product property, then `log c - log(rad(a*b*c)) ≤ A·log c/(log₂(log₂(log₂ c)) - C)`. Proof: set `x = logb 2 (logb 2 (logb 2 c))`, `j = ⌊(x-C-1)/A⌋₊`; if `j < 2` the bound is trivial (`nlinarith`); otherwise apply the hypothesis at j, use the private lemma `w984481` (`tower 2 n ≤ log c` when `n+1 ≤ logb₂(logb₂(log₂ c))`) to get `B ≤ log c`, and finish with `nlinarith`.\n\n**6. The engine's first conjunct.** Inside `w053171`, `above := w570589 _ (w586686 @w622782 @lifts)`, where `w586686 : multisorted_complexity_property polynomial_smoothness (lifted_function_w761092 exponential_growth_bound_w257939)` supplies the certificate for the specific B. The first conjunct is `w070138 above (w410714 size w086910) nat`: `w410714` converts `size_exponential_bound` into `size_bound_implies_iterated_bound_w085908_15075` (via `w086910 : depth_bound_estimate_holds`), and `w070138` (`approximation_from_hypotheses_w070138_15077`) then proves `∀ n, NaturalInequalityAt (1/(n+1)) (tower 3 (12*n+90))` by instantiating `nat` at `x = 12*(n+2)+65` and `B = tower 2 x`, using `w570589` at `j = n+2` to obtain `log_product_lower_bound_w252312 (n+2) B`. Since `x+1 = 12*n+90`, this is exactly the goal.\n\n**7. The core number-theoretic step (`w430051`).** Given `B ≤ tower 2 x` and the hypothesis `log(rad(a*b*c)) ≥ (1-1/j)·log c` (available whenever `B ≤ log c`), prove `c ≤ K·rad(abc)^(1+1/(n+1))` with `K = tower 3 (x+1)`. Case split on `Real.log c < B` vs `B ≤ Real.log c`:\n- Small case: `c < exp B`, and the private lemma `w721781` gives `4^B ≤ tower 3 (x+1) = K`, so `c ≤ K` and the inequality follows since `rad(abc)^(1+ε) ≥ 1` (`Real.one_le_rpow`).\n- Large case: from the hypothesis, `log c ≤ (1-1/(n+2))·log rad(abc)`; the exponent identity `(1+1/(n+1))*(1-1/(n+2)) = 1` (field_simp/ring) converts this into `log c ≤ (1+1/(n+1))·log rad(abc)`, and `Real.log_le_log_iff`/`Real.log_rpow` give `c ≤ rad(abc)^(1+1/(n+1)) ≤ K·rad(abc)^(1+1/(n+1))`.\n\n**8. Second conjunct (not needed publicly).** The second component of `w053171` proves the companion `coprime_log_inequality_w704086` via `w489035` (`log_bound_from_main_at_12_78`), which instantiates `h : main_implication_log_bound` at A=12, C=78, wrapped in `simpa`. This is discarded by the `.1` projection in `w398142`.\n\n**9. Conclusion.** Projecting the first component of `v942309` gives `w398142`, hence `w072955.w765667`, hence `AbcInequalityRationals.Statement`.",
+  "key_lemmas": [
+   {
+    "lean": "w072955.w685450",
+    "claim": "The four public definitions (naturalRadical, NaturalInequalityAt, tower, AbcInequality) are definitionally equal to the root-namespace versions w351061.w856042, w351061.w481361, w351061.w719260, w351061.w773498.",
+    "role": "Boilerplate glue identifying the public statement with the internal proposition; proved by ⟨rfl,rfl,rfl,rfl⟩."
+   },
+   {
+    "lean": "w072955.w118672",
+    "claim": "AbcInequalityRationals.Statement = type_of% w439130.w398142, by rfl.",
+    "role": "Boilerplate glue tying the public statement to the internal proof term."
+   },
+   {
+    "lean": "w072955.w765667",
+    "claim": "AbcInequalityRationals.Statement holds.",
+    "role": "Final public theorem; its proof is just w439130.w398142."
+   },
+   {
+    "lean": "w439130.w398142",
+    "claim": "w351061.w773498 (∀ n, NaturalInequalityAt (1/(n+1)) (tower 3 (12n+90))).",
+    "role": "Main internal theorem; defined as the first projection (.1) of the conjunction v942309."
+   },
+   {
+    "lean": "w439130.w873140.v942309",
+    "claim": "w351061.w773498 ∧ w351061.w704086.",
+    "role": "Applies the engine w053171 to the conditional hypothesis (built by w014220 from four unconditional inputs), the three side conditions w336478, w430051, w293536, and two extra opaque arguments."
+   },
+   {
+    "lean": "w439130.w873140.w053171",
+    "claim": "From w570589 (conditional hypothesis), size, nat, h, concludes w351061.w773498 ∧ w351061.w704086.",
+    "role": "Mathematical core: forms above := w570589 _ (w586686 ...), proves the first conjunct via w070138 and the second via w489035."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w014220",
+    "claim": "main_hypothesis_bundle_implication_w754598: four hypotheses yield ∀ B, multisorted_complexity_property polynomial_smoothness B → ∀ j ≥ 2, log_product_lower_bound_w252312 j (eval_with_offset B j).",
+    "role": "Builds the conditional hypothesis w570589 from w950292, v929803, (w473868 w199459 w846084.elim), and the w378110 chain."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w950292",
+    "claim": "logarithmic_bound_predicate: for h and t ≥ 1000, an explicit real inequality involving harmonic(2^h), exp(-log 2/4), and powers of 2 holds.",
+    "role": "Unconditional analytic input to the bundle; proved by explicit estimates (y^10 ≤ 0.17683, -T·log(1-y) ≤ 160t/3) and nlinarith."
+   },
+   {
+    "lean": "w403962.w233010.w854193.v929803",
+    "claim": "conjunction_of_bounds: for j ≥ 2, several computed bounds hold simultaneously.",
+    "role": "Second unconditional input; discharged by nlinarith/omega after unfolding the explicit size/depth/linear_index functions."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w473868",
+    "claim": "weight_bound_to_main_conjecture_implication: weight-bound and homogeneous-fiber properties imply main_conjecture_statement_w834351.",
+    "role": "Third input, applied to w199459 and w846084.elim; short Submodule.span_le argument."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w378110",
+    "claim": "valuation_divisibility_to_main_implication: under the listed hypotheses, log_product_lower_bound holds; proved by contradiction via w986210.",
+    "role": "Fourth input; the deep valuation/Witt-vector machinery, split on a ≤ b."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w970533",
+    "claim": "main_conjecture_statement_w834351 instance: for coprime a,b,c the three-variable construction with weights τ satisfies the required log inequality.",
+    "role": "Core construction inside the fourth input: splits x = ![a,b,c] via choose W U, builds w366591, verifies the weighted sum bound by Finset.sum_le_sum and nlinarith."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w336478",
+    "claim": "size_exponential_bound: for j ≥ 2, size j ≤ 2^(48*j*(depth j+1)).",
+    "role": "Supplies the `size` hypothesis of w053171; pure power-arithmetic calc chain."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w430051",
+    "claim": "diophantine_approximation_property_w590723: given B ≤ tower 2 x and the log-product hypothesis, NaturalInequalityAt (1/(n+1)) (tower 3 (x+1)) holds.",
+    "role": "Supplies the `nat` hypothesis; THE actual abc step: case split on log c < B vs B ≤ log c, using w721781 (4^B ≤ tower 3 (x+1)) and the exponent identity (1+1/(n+1))(1-1/(n+2)) = 1."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w293536",
+    "claim": "main_implication_log_bound: the iterated-log bound with parameters A, C.",
+    "role": "Supplies the `h` hypothesis; proof sets j = ⌊(x-C-1)/A⌋₊, splits j < 2 vs j ≥ 2, uses w984481 (tower 2 n ≤ log c) and nlinarith."
+   },
+   {
+    "lean": "w439130.w873140.w070138",
+    "claim": "approximation_from_hypotheses_w070138_15077: from above, the iterated bound, and nat, proves ∀ n, NaturalInequalityAt (1/(n+1)) (tower 3 (12n+90)).",
+    "role": "First conjunct of the engine; instantiates nat at x = 12*(n+2)+65, B = tower 2 x, and w570589 at j = n+2; x+1 = 12n+90 matches the goal."
+   },
+   {
+    "lean": "w439130.w873140.w586686",
+    "claim": "multisorted_complexity_property polynomial_smoothness (lifted_function_w761092 exponential_growth_bound_w257939).",
+    "role": "Certificate hypothesis fed to w570589 inside w053171 to produce `above`."
+   },
+   {
+    "lean": "w439130.w873140.w410714",
+    "claim": "size_bound_implies_iterated_bound_w085908_15075 (an opaque equality/implication instance).",
+    "role": "Converts size_exponential_bound into the iterated-bound hypothesis required by w070138; exact statement not shown."
+   },
+   {
+    "lean": "w439130.w873140.w489035",
+    "claim": "log_bound_from_main_at_12_78: from h, proves log_inequality_bound_w451474 12 78.",
+    "role": "Used only for the second (discarded) conjunct of w053171."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w721781",
+    "claim": "For B ≤ tower 2 x, 4^B ≤ tower 3 (x+1).",
+    "role": "Private lemma powering the small-log case of w430051."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w984481",
+    "claim": "If 4 ≤ c and n+1 ≤ logb₂(logb₂(log₂ c)), then (tower 2 n : ℝ) ≤ log c.",
+    "role": "Private lemma powering the large-j case of w293536."
+   },
+   {
+    "lean": "w439130.w873140.w457980",
+    "claim": "sieve_function_property error_bound_expression_w885786.",
+    "role": "Extra argument passed to w053171 inside v942309; role not visible from the shown signature (gap)."
+   },
+   {
+    "lean": "w439130.E.w969710.w323943",
+    "claim": "main_approximation_hypothesis (w734085), proved by a long chain of opaque applications ending in w554582.",
+    "role": "Second extra argument passed to w053171; role not visible (gap)."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (rfl glue) to identify the public statement with the internal proposition w351061.w773498.",
+   "Conjunction packaging and projection: prove a stronger conjunction (abc inequality + companion log bound) and take .1.",
+   "Axiom/lemma-instantiation pipeline: a conditional hypothesis w570589 is built from four unconditional theorems and then instantiated at a specific B via a certificate (w586686).",
+   "Case split on Real.log c < B vs B ≤ Real.log c (w430051), the standard abc-style dichotomy between 'c is small' and 'the radical bound applies'.",
+   "Exponent arithmetic identity (1+1/(n+1))*(1-1/(n+2)) = 1 to convert the log-product lower bound into the required rpow bound.",
+   "Floor-function parameter selection j = ⌊(x-C-1)/A⌋₊ with a trivial small case (w293536).",
+   "Power-tower inequalities via Nat.pow_le_pow_left/right, Nat.mul_le_mul, and explicit calc chains (w336478).",
+   "Real-analytic estimates with explicit decimal constants (log_two_gt_d9, y^10 ≤ 0.17683) closed by nlinarith (w950292).",
+   "Deep algebraic-number-theory machinery (Witt vectors, MvPolynomial homogeneous decompositions, Submodule membership) behind the opaque log_product_lower_bound hypothesis.",
+   "Proof by contradiction with a symmetry split a ≤ b vs b ≤ a (w378110 → w986210)."
+  ],
+  "verbosity_notes": [
+   "w072955.w685450 and w072955.w118672 are pure rfl glue; they add no mathematical content and could be deleted if the public definitions were made reducible or the statement stated directly.",
+   "w439130.w398142 is a one-line projection wrapper (.1) around v942309; v942309 itself proves a conjunction whose second component (the coprime log bound, via w489035 and simpa) is entirely unused by the public statement.",
+   "The two extra arguments @w439130.w873140.w457980 and @w439130.E.w969710.w323943 passed to w053171 inside v942309 do not appear in the shown signature of w053171 — likely instance arguments or a truncated signature; this is padding/opaque plumbing.",
+   "w439130.E.w969710.w323943 and w439130.w873140.w457980 are huge opaque constant chains (dozens of applications of unnamed propositions w922211, w826989, etc.); their internal content is invisible and they function as black-box certificates.",
+   "w439643 is a trivial pair wrapper ⟨w899353, w562632⟩; w199459 is a one-line projection v357201.1.",
+   "The real mathematical content is concentrated in w430051 (the abc step), w293536 (floor argument), w336478 (size bound), and the opaque engine output w014220; everything else is packaging."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w072955.w685450",
+    "why": "Pure definitional glue (four rfl's); unnecessary if the public definitions are unfolded by reducibility or the theorem is stated in terms of the root-namespace definitions."
+   },
+   {
+    "lean": "w072955.w118672",
+    "why": "One-line rfl type equality; bookkeeping only."
+   },
+   {
+    "lean": "w439130.w398142",
+    "why": "One-line projection wrapper; could be inlined into w072955.w765667."
+   },
+   {
+    "lean": "w439130.w873140.v942309",
+    "why": "Proves a conjunction but only the first component is used; a direct theorem for w351061.w773498 would avoid the unused second conjunct and the simpa wrapper around w489035."
+   },
+   {
+    "lean": "w403962.w233010.w854193.w439643",
+    "why": "Trivial anonymous-constructor wrapper around two existing theorems."
+   },
+   {
+    "lean": "w439130.w286904.w199459",
+    "why": "One-line projection v357201.1; could be inlined at its use site."
+   }
+  ],
+  "remaining_gaps": [
+   "The exact statements of the instance-level arguments w014220, w950292, v929803, w473868, w378110, w814634, w970533, w533247, w483675, w441499, w591879, w121350, w026491 are only known through their root-namespace glossary meanings; the precise binder structure of the opaque propositions (w336799, w925924, w265599, w001040, w881079, w232470, w475321, w257367, w167634, w650546, w596553, w141026) is not shown.",
+   "The exact binder structure and proof body of w439130.w873140.w070138 (approximation_from_hypotheses_w070138_15077) and w439130.w873140.w489035 (log_bound_from_main_at_12_78) are described only at the glossary level; the instantiation x = 12*(n+2)+65, B = tower 2 x is inferred from the outline, open from source.",
+   "The roles of the extra arguments @w439130.w873140.w457980 and @w439130.E.w969710.w323943 passed to w053171 inside v942309 are not visible from the shown signature of w053171 (which takes only four explicit arguments).",
+   "The constants @w622782, @lifts, depth, size, w506519, and the exact equality statement of w439130.w873140.w410714 (opaque_equality_234577_instance) are not provided; w410714 is only known to have type w085908.",
+   "The statements of w540815 (used in the small-log case of w430051), w474646, w672256, w100910, w846084.w858573, and the private lemma w986210 are only partially visible; the full valuation-theoretic contradiction argument behind w378110 is not reconstructed here.",
+   "The proof of w586686 (specific_property_instance) is not shown; only its type is known."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 48020,
+  "total_tokens": 57120,
+  "completion_tokens": 9100,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1729
+  }
+ },
+ "finish_reason": "stop"
+}

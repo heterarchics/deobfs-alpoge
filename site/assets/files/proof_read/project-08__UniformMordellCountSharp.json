@@ -1,0 +1,158 @@
+{
+ "spine": "project-08__UniformMordellCountSharp",
+ "project": "project-08",
+ "statement": "UniformMordellCountSharp",
+ "status": "ok",
+ "prompt_est_tokens": 8102,
+ "result": {
+  "statement_plain": "The public goal `UniformMordellCountSharp.Statement` is the conjunction `Count ∧ Model`. `Count` says: for every number field F and every smooth proper geometrically integral curve C/F of genus ≥ 2, the number of F-rational points of C is at most `ack 11 (genus + [F:ℚ] + 5)`. `Model` says: with the Ackermann-type bound `strongBound g = ack 18 (g + 5)`, whenever such a curve C/F of genus ≥ 2 has more than `strongBound(genus)` rational points, there exist a bivariate polynomial P over F[X] and elements t, y of the function field of C such that P(t,y)=0, t is transcendental over ℚ, ℚ⟮t,y⟯ is the whole function field, natDegree P = finrank ℚ⟮t⟯ K > 0, P has degree ≤ strongBound(genus) in each variable, and the sum of absolute logarithmic heights of the coefficients of P is at most `strongBound(genus + [F:ℚ]) * (1 + log |disc(F)|)`. The supplied spine proves only the `Model` half, via `w138221.w765667 : UniformMordellCountSharp.Model`; the `Count` half and the conjunction `Statement` are not proved in the given material.",
+  "proof_sketch": "The spine's final theorem is `w138221.w765667 : UniformMordellCountSharp.Model := w118672.mpr _root_.w439130.w285463.w856920`. The proof proceeds by (a) definitional anchoring of the public definitions to internal twins, (b) translating curve objects and predicates between the public and internal libraries, (c) reducing the uniform-model statement to an abstract hypothesis package plus a bound property, and (d) discharging those hypotheses at the Ackermann bound `ack 18 (g+5)`.\n\n1. **Definitional anchors.** `w138221.w395860` proves, by `⟨rfl, rfl, rfl, rfl⟩`, that `absoluteLogHeight = w351061.ht`, `DegreeLe = w387988.w897473.w027929`, `height = w387988.w897473.v319926`, and `strongBound = w439130.w839823.w451595` (all definitionally equal). Likewise `w138221.w685450` shows `formsOn`, `constants`, `localRing` are definitionally the internal `w285463.w334086`, `.v996365`, `.w461946`. These let the public `Model` be rewritten into the internal vocabulary.\n\n2. **Object-level translation.** The abbreviations `w138221.w479329` (public `SmoothCurve F` → internal `w439130.w285463 F`) and `w138221.w804694` (the reverse) just repackage the same fields `X, hom, smooth, proper, integral`. `w138221.inverse` proves they are mutually inverse and preserve genus (`(w479329 C).w236986 = C.genus`), both by `rfl`.\n\n3. **Predicate transfer.** `w138221.w218559` shows `IsModel G t y ↔ w887255 G t y` (the structures have identical fields, so the proof is just anonymous-constructor wrappers in both directions). `w138221.model` then shows `UniformModel G ↔ w439130.w285463.w396448 G`: given the public statement, apply it to the translated curve `w804694 C` (or `w479329 C` in the reverse direction) and rewrap the existential with `w218559`. (`w138221.points` does the analogous transfer for `UniformPoints ↔ w190998`, but it is not used by the final theorem.)\n\n4. **Reformulating the goal.** `w138221.w118672 : Model ↔ (type_of% w439130.w285463.w856920)` is proved by `unfold Model; rw [w395860.2.2.2]; exact model _`: unfold `Model = UniformModel strongBound`, rewrite `strongBound` to `w451595` using the anchor, and apply the transfer lemma `w138221.model`. So proving `Model` reduces to supplying a term of the internal type `w396448 w451595`.\n\n5. **The internal theorem.** `w439130.w285463.w856920 : w396448 w451595 := w324932 w395860 w915614`. Here `w324932` is the reduction step: from the geometric hypothesis package `w731238` (`curve_properties_axiom`: for every perfect field F and curve C, the function field is purely transcendental, the Kähler submodule equals `w097822`, a growth condition holds, and points correspond to local rings via an equivalence) and a function G satisfying `w669514 G` (`polynomial_factorization_bound` over field extensions satisfying `w030724`), it derives `w396448 G`. Its proof: for each curve C, `w.w265778 C` extracts genus and point-count data (`number_field_data_extraction`), rewrites the hypotheses, and applies `h F _ w482450`.\n\n6. **Discharging the hypotheses.** The geometric package is supplied by `w439130.w285463.w395860 : w731238 := w067306.w395860`. The bound property at the Ackermann function is `w439130.w839823.w915614 : w669514 w451595 := w856445 w806237 w536695`, where:\n   - `w856445` converts a five-parameter relation `v383889 5 G B` plus `w054166 G` (an unconditional height bound for G) into `w669514 B`, via `(w671944 _ _ h).1 fibre` — the opaque engine `w671944 : w602133` is the main theorem whose statement is not visible;\n   - `w806237 : v383889 5 w593288 w451595 := w067410 w992591 (by norm_num)`, where `w992591 : w451595 = fun g => ack 18 (g+5)` and `w067410` says any `B = fun g => ack m (g+5)` with `m = 4 + (k+8) + 1` satisfies `v383889 k w593288 B`; with k = 5 this gives m = 18, discharged by `norm_num`;\n   - `w536695 : w054166 w593288` is proved by `w837130` (a transfer lemma: a level-1 relation plus a frame property yields `w054166`), applied to the level-1 instance `⟨w355839, fun b => …⟩` and the frame property obtained from `w832602.w595178`.\n\n7. **Conclusion.** `w138221.w765667` applies `w118672.mpr` to `w856920`, giving `UniformMordellCountSharp.Model`. The `Count` half (`UniformPoints (fun b => ack 11 (b+5))`) and the full conjunction `Statement` are absent from the spine.",
+  "key_lemmas": [
+   {
+    "lean": "w138221.w395860",
+    "claim": "absoluteLogHeight, DegreeLe, height, strongBound are definitionally equal to the internal twins w351061.ht, w387988.w897473.w027929, w387988.w897473.v319926, w439130.w839823.w451595 (all rfl).",
+    "role": "Definitional anchor allowing the public Model to be rewritten in internal vocabulary."
+   },
+   {
+    "lean": "w138221.w685450",
+    "claim": "formsOn, constants, localRing are definitionally equal to the internal w285463.w334086, .v996365, .w461946 (all rfl).",
+    "role": "Auxiliary definitional bridge for the curve structure."
+   },
+   {
+    "lean": "w138221.w479329",
+    "claim": "Every public SmoothCurve F repackages as internal w439130.w285463 F by reusing the same fields.",
+    "role": "Object translation public → internal."
+   },
+   {
+    "lean": "w138221.w804694",
+    "claim": "Every internal w439130.w285463 F repackages as a public SmoothCurve F.",
+    "role": "Object translation internal → public."
+   },
+   {
+    "lean": "w138221.inverse",
+    "claim": "The two translations are mutually inverse and preserve genus (both by rfl).",
+    "role": "Ensures predicates agree under translation."
+   },
+   {
+    "lean": "w138221.w218559",
+    "claim": "IsModel G t y ↔ w887255 G t y (identical structure fields).",
+    "role": "Bridge for the model predicate inside the UniformModel transfer."
+   },
+   {
+    "lean": "w138221.model",
+    "claim": "UniformModel G ↔ w439130.w285463.w396448 G.",
+    "role": "Main bridge converting the public uniform-model statement into the internal one."
+   },
+   {
+    "lean": "w138221.points",
+    "claim": "UniformPoints G ↔ w439130.w285463.w190998 G.",
+    "role": "Bridge for the Count half; not used by the supplied final theorem."
+   },
+   {
+    "lean": "w138221.w118672",
+    "claim": "Model ↔ (type_of% w439130.w285463.w856920), by unfolding Model, rewriting with the strongBound anchor, and applying w138221.model.",
+    "role": "Reformulates the goal into the internal theorem."
+   },
+   {
+    "lean": "w439130.w285463.w856920",
+    "claim": "w396448 w451595, proved as w324932 w395860 w915614.",
+    "role": "The internal uniform-model theorem at the Ackermann bound."
+   },
+   {
+    "lean": "w439130.w285463.w324932",
+    "claim": "From curve_properties_axiom (w731238) and w669514 G one derives w396448 G, extracting genus/point data via w.w265778 C.",
+    "role": "Reduction step: abstract hypothesis package implies the uniform model statement."
+   },
+   {
+    "lean": "w439130.w285463.w395860",
+    "claim": "w731238 holds (itself w067306.w395860).",
+    "role": "Supplies the geometric hypothesis package."
+   },
+   {
+    "lean": "w439130.w839823.w915614",
+    "claim": "w669514 w451595, proved as w856445 w806237 w536695.",
+    "role": "Supplies the bound property at G = ackermann_18_shifted."
+   },
+   {
+    "lean": "w439130.w839823.w856445",
+    "claim": "From v383889 5 G B and w054166 G one gets w669514 B, via (w671944 _ _ h).1 fibre.",
+    "role": "Converts the five-parameter relation into the needed bound property."
+   },
+   {
+    "lean": "w439130.w839823.w806237",
+    "claim": "v383889 5 w593288 w451595, proved as w067410 w992591 (by norm_num).",
+    "role": "Provides the level-5 relation with B = ack 18 (g+5)."
+   },
+   {
+    "lean": "w439130.w506851.w067410",
+    "claim": "If B = fun g => ack m (g+5) and m = 4+(k+8)+1, then v383889 k w593288 B.",
+    "role": "Ackermann arithmetic engine; with k=5 gives m=18."
+   },
+   {
+    "lean": "w439130.w839823.w992591",
+    "claim": "w451595 = fun g => ack 18 (g+5).",
+    "role": "Unfolding lemma feeding w067410."
+   },
+   {
+    "lean": "w387988.w233111.w536695",
+    "claim": "w054166 w593288, via w837130 applied to a level-1 relation instance and a frame property from w832602.w595178.",
+    "role": "Provides the unconditional height bound hypothesis."
+   },
+   {
+    "lean": "w138221.w765667",
+    "claim": "UniformMordellCountSharp.Model := w118672.mpr w439130.w285463.w856920.",
+    "role": "Final theorem of the supplied spine."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding / rfl anchoring of public definitions to internal twins",
+   "Structure repackaging via mutually inverse abbreviations (w479329 / w804694) with genus preservation by rfl",
+   "Predicate transfer through iff lemmas (w218559, w138221.model, w138221.points) using anonymous-constructor wrappers",
+   "Reduction from an abstract geometric hypothesis package (w731238) plus a bound property (w669514) to the uniform-model statement (w324932)",
+   "Opaque engine lemmas (w671944 : w602133, w837130, w067410) converting level relations and frame properties into the needed bounds",
+   "Ackermann arithmetic discharged by norm_num after unfolding w451595"
+  ],
+  "verbosity_notes": [
+   "w138221.w218559 and w138221.model are pure anonymous-constructor wrappers around structurally identical definitions; w218559 could be `Iff.rfl` and w138221.model could be a direct `⟨…⟩` with `simp`-style rewriting.",
+   "w138221.w395860 and w138221.w685450 are conjunctions of `rfl` equalities; they are boilerplate bridges that could be replaced by `@[reducible]`/`@[simp]` attributes or `unfold` tactics.",
+   "w138221.w118672 is a three-line wrapper (unfold, rw, exact) and w138221.w765667 is a one-line `.mpr` application; the real content lives in w856920 and its dependencies.",
+   "The Ackermann arithmetic (m = 4+(5+8)+1 = 18) is hidden behind the opaque lemma w067410 plus `norm_num`; the visible arithmetic is trivial.",
+   "The w357961.* declarations in the spine are unrelated to the public statement (shuffled-module noise) and play no role."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w138221.w218559",
+    "why": "The two structures have identical fields, so the iff is provable by `Iff.rfl` instead of two anonymous-constructor wrappers."
+   },
+   {
+    "lean": "w138221.w395860",
+    "why": "A conjunction of four `rfl` equalities; could be replaced by reducibility attributes or direct unfolding at use sites."
+   },
+   {
+    "lean": "w138221.w118672",
+    "why": "The unfold/rw/exact chain could be compressed into a single `simp only [Model, w395860.2.2.2, w138221.model]`-style step."
+   },
+   {
+    "lean": "w138221.model",
+    "why": "The nested `.elim` chains are just existential rewrapping; a `constructor` + `obtain`/`exact` proof or `tauto`-style automation would be shorter."
+   }
+  ],
+  "remaining_gaps": [
+   "The `Count` component of `Statement` (UniformPoints at `fun b => ack 11 (b+5)`) and any theorem assembling `Count ∧ Model` are not in the supplied material; only `Model` is proved.",
+   "Bodies of the key opaque predicates — `v383889` (level_relation), `w054166` (unconditional_height_bound), `w030724`, `w199692`, `w782387`, `w602133`, `w097822`, `w566686`, `w236986`, `w593288`, `w048771`, `w300917`, `w811703` — are not visible, so steps 5–6 are grounded only at the level of types and the given proof terms.",
+   "The engine theorem `w671944 : w602133` (used by w856445) has an opaque statement; its exact content is unknown.",
+   "The role of `w.w265778` (number_field_data_extraction) inside w324932 is inferred from its use, not from a fully expanded statement.",
+   "The glossary describes w067410 as producing a level-k relation; the spine instantiates it at k=5 with m=18 via `norm_num`, but the internal iteration/unfolding of `v383889` is not visible."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 16354,
+  "total_tokens": 22460,
+  "completion_tokens": 6106,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1581
+  }
+ },
+ "finish_reason": "stop"
+}

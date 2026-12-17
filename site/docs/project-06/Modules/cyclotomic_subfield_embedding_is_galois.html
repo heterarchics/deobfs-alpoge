@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/cyclotomic_subfield_embedding_is_galois.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/cyclotomic_subfield_embedding_is_galois.lean (project-06; old path P/M93285.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M93285.lean" data-proposed="Modules/cyclotomic_subfield_embedding_is_galois.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/cyclotomic_subfield_embedding_is_galois.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/cyclotomic_subfield_embedding_is_galois.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M93285.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/cyclotomic_subfield_embedding_is_galois.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M93285.lean</code> · old module <code>P.M93285</code> · proposed module <code>Modules.cyclotomic_subfield_embedding_is_galois</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">73 lines</span>
+    <span class="pill">3,160 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/prime_gt_one_props.html">Modules/prime_gt_one_props.lean</a> <span class="small muted">old: P/M78551.lean</span></li><li><a href="../../../docs/project-06/Modules/weight_k_invariance_under_sl2z.html">Modules/weight_k_invariance_under_sl2z.lean</a> <span class="small muted">old: P/M29212.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/unit_nonzero_weierstrass_lattice_galois.html">Modules/unit_nonzero_weierstrass_lattice_galois.lean</a> <span class="small muted">old: P/M67653.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u218467"><span class="mini-kind">theorem</span> zmod_additive_character_is_primitive_root</a></li><li><a href="#u218468"><span class="mini-kind">theorem</span> cyclotomic_subfield_embedding_is_galois</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u218467" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218467">zmod_additive_character_is_primitive_root</a><span class="pill private">private</span><code class="decl-old">w387988.v752461.w781534</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M93285.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem zmod_additive_character_is_primitive_root (p : ℕ) [Fact (1 &lt; p)] :
+    IsPrimitiveRoot (ZMod.stdAddChar (1 : ZMod p) : ℂ) p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w781534 (p : ℕ) [Fact (1 &lt; p)] :
+    IsPrimitiveRoot (ZMod.stdAddChar (1 : ZMod p) : ℂ) p</pre></details><div class="docstring"><p class="stmt">The standard additive character of zmod_gauss_sum p evaluated at_matrix_step_filtration_foundations 1, viewed in ℂ, is a primitive p-th root of unity.</p><p class="mean">Establishes that the additive character gives a primitive root of unity in ℂ.</p></div><div class="decl-meta small muted">lines 13–23 · proof 469 B · sig 110 B · tags: roots of unity, ZMod, character</div></section><section class="decl" id="u218468" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218468">cyclotomic_subfield_embedding_is_galois</a><code class="decl-old">w387988.v752461.w271300</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M93285.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cyclotomic_subfield_embedding_is_galois {p : ℕ} [Fact (1 &lt; p)] (E : Subfield ℂ)
+    (hE : ∀ x ∈ w012249 p, x ∈ E) (s : E →+* ℂ) :
+    ∃ σ : w012249 p ≃+* w012249 p,
+      ∀ x (hx : x ∈ w012249 p), s ⟨x, hE x hx⟩ = σ ⟨x, hx⟩</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w271300 {p : ℕ} [Fact (1 &lt; p)] (E : Subfield ℂ)
+    (hE : ∀ x ∈ w012249 p, x ∈ E) (s : E →+* ℂ) :
+    ∃ σ : w012249 p ≃+* w012249 p,
+      ∀ x (hx : x ∈ w012249 p), s ⟨x, hE x hx⟩ = σ ⟨x, hx⟩</pre></details><div class="docstring"><p class="stmt">Any ring homomorphism from a subfield of ℂ containing the p-th cyclotomic field_witt_vector_filtration_main to ℂ restricts to a Galois automorphism of that cyclotomic field.</p><p class="mean">Embeddings of cyclotomic fields into ℂ are restrictions of Galois automorphisms.</p></div><div class="decl-meta small muted">lines 25–74 · proof 2164 B · sig 232 B · tags: Galois theory, cyclotomic field, embedding</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u218467" data-anchor="u218467">zmod_additive_character_is_primitive_root</a><a href="#u218468" data-anchor="u218468">cyclotomic_subfield_embedding_is_galois</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

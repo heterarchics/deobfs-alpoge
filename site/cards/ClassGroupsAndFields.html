@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassGroupsAndFields · Deobfs Alpöge</title>
+<meta name="description" content="Result card for ClassGroupsAndFields.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Uniformity, torsion &amp; counting</span><span class="pill">score 2.43/5 · rank 30</span><span class="pill">outline medium</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-11.html">project-11</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-11__ClassGroupsAndFields.html">project-11__ClassGroupsAndFields</a></p>
+<p class="small"><a href="../glossary.html?q=ClassGroupsAndFields">Glossary search</a> · <a href="../assets/files/statements/ClassGroupsAndFields.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>ClassGroupsAndFields</h1>
+<blockquote>
+<p>Explicit tower-constant counts for number fields: five counting bounds with tower 5, plus the six-exponential CountingFields variant.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Uniformity, torsion &amp; counting · <strong>Non-triviality:</strong> 2.43/5 (rank 30 of 41) · <strong>Outline confidence:</strong> medium · <strong>Projects:</strong> project-11</p>
+<h2>Plain statement</h2>
+<p>The public theorem <code>ClassGroupsAndFields.Statement</code> is the conjunction of two explicit counting results for number fields. (1) <code>CountsFiveExponentials</code> (glossary: <code>bound_properties_conjunction</code> instantiated at <code>bound_function_d_g</code>): with the constant <code>fiveExponentialsConstant d g = tower 5 (2^(7*(d+4)^4) * (g+1)^6)</code> (where <code>tower h x</code> is the h-fold iterated exponential <code>x ↦ 2^x</code>), the five counting bounds hold: fields of degree d unramified outside primes dividing m, fields of degree d with discriminant of absolute value D, fields of degree d with |discriminant| ≤ X, fields of degree d with |discriminant| ≤ X and index values 0 or ≥ a (Malle), and a class-group torsion bound (with … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-11</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-11__ClassGroupsAndFields</code> (medium; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Step 2 (final theorem). <code>w193900.w765667 : Statement := w193900.w118672.mpr ⟨w915776, w379400⟩</code>. So everything reduces to the two component theorems.</p>
+<p>Step 5 (the five-exponential assembly). <code>w093942 (k : w997902) (s : w836271) (w208618 : w885023) : w756217</code> proceeds in three moves: (i) <code>w152134 := s.w152134 k.w727006 k.short (s.frames s.cut (s.step s.w215121 (s.w464261 k.w473136) k.mono s.height w208618))</code> — here the deep hypothesis <code>w885023</code> is consumed for the first time, through the … <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 18 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w193900.w118672</code></td>
+<td>Statement = (type_of% @w915776) ∧ (type_of% @w379400), by …</td>
+<td>Definitional unfolding of the …</td>
+</tr>
+<tr>
+<td><code>w193900.w765667</code></td>
+<td>ClassGroupsAndFields.Statement.</td>
+<td>Final theorem: w193900.w118672.mpr ⟨w915776 …</td>
+</tr>
+<tr>
+<td><code>w403962.w179356.v298554.w093942</code></td>
+<td>(k : w997902) → (s : w836271) → …</td>
+<td>Main five-exponential assembly: derives …</td>
+</tr>
+<tr>
+<td><code>w403962.w179356.v298554.w528772</code></td>
+<td>(k : w997902) → (count : w915357.w765722 w663581) …</td>
+<td>Final opaque step of …</td>
+</tr>
+<tr>
+<td><code>w403962.w179356.v298554.w020073</code></td>
+<td>(k : w997902) → (s : w836271) → …</td>
+<td>Final opaque step of …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding (rfl) of the public statement into internal twin propositions, then .mpr to …</li>
+<li>Term-mode composition of one-line wrappers (w522555, w735992, w106857) over a shared deep hypothesis.</li>
+<li>Anonymous-constructor / structure-literal assembly of large opaque hypothesis bundles (w997902 with ~20 constants, w836271 …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.43 / 5</strong> (raw 1.996; rank 30 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 0.75 (3.00; tower&gt;=4 / Ackermann 6-17 / iterated exponent / large constant chain)</li>
+<li><code>L</code> 0.46 (2.28; mean outline 3,649 chars)</li>
+<li>Components: L 2.28, S 1.40, N 1.07, D 3.00, C 3.00, P 0.00, X 2.69.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> medium (medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> medium; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 6 in the catalogue, 7 in the proof read. Key items:<ul>
+<li>The bridge from the deep hypothesis w885023 (a uniform multivariate-polynomial height bound, per the …</li>
+<li>w106857 ascribes type w932337 w352827 to a term of type w367739; the definitional equality …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/ClassGroupsAndFields.lean">statements/statements_only/ClassGroupsAndFields.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-11, medium):</strong> <a href="../assets/files/outlines/project-11__ClassGroupsAndFields.json">stage2b/run/outlines_refined/project-11__ClassGroupsAndFields.json</a> · <a href="../assets/files/outlines/project-11__ClassGroupsAndFields.md">.md</a></li>
+<li><strong>Proof read (project-11__ClassGroupsAndFields):</strong> <a href="../proofs/project-11__ClassGroupsAndFields.html">proof_read/project-11__ClassGroupsAndFields.md</a> · <a href="../assets/files/proof_read/project-11__ClassGroupsAndFields.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P4 — Uniformity, torsion and counting)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

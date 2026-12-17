@@ -1,0 +1,290 @@
+{
+ "spine": "project-06__VojtaConjecture",
+ "project": "project-06",
+ "statement": "VojtaConjecture",
+ "status": "ok",
+ "glossary_refs": 98,
+ "result": {
+  "statement_plain": "The public theorem `VojtaConjecture.Statement` (proved by `vojta_conjecture_proved`) is the conjunction of two assertions. (1) The explicit Vojta inequality `VojtaExplicitWith fiveExponentials threeFold` (internal `height_bound_theorem_statement` at `G = threshold_function_def`, `T = tower_degree_parameter`): for every number field `k`, every smooth proper integral variety `V/k`, and divisors `K` (canonical), `D` (normal crossings), `A` (big), there is a size parameter `g` and an `atlas_data_structure` (an atlas of affine opens with coordinates, equations κ,h,a for K,D,A, big-divisor data (m,σ), and size/AlgOfSize hypotheses); the exceptional locus `exceptional_set_w504989` is closed (`delta_set_is_closed`) and proper (`delta_set_not_universal`); for every ε>0 and Weil functions for K, D, A there is a modulus `N` (parameter `G g = fiveExponentials g = iterated_power_tower 5 (10^16 (g+1)^5)`), and for every number field F, point P outside the exceptional locus and every B: if B = T(g + r·[F:ℚ])⌊1/ε⌋₊ (T = threeFold, T(b,j) = iterated_power_tower 3 ((j+2)^(2^(2·10^15 (b+1)^5)))) then h_K(P)/[F:ℚ] + h_D(P)/[F:ℚ] ≤ truncatedCount(P,S)/[F:ℚ] + ε·h_A(P)/[F:ℚ] + (logRoot F + (B + weilTerm S ε N)); and if B = T(g,⌊1/ε⌋₊) then the same inequality holds with error 2^B·(B + weilTerm S ε N)·log(2[F:ℚ])^B·(1 + logRoot F). (2) `uniform_bounded_height_approximation_w970003` (internal `VojtaBothDegrees`): the same inequality, for every ε>0, holds off a proper closed Zariski subset containing supp K ∪ supp D ∪ supp A, both with error logRoot F + C restricted to points of degree ≤ r (for each r), and unconditionally with error C·log(2[F:ℚ])^B·(1 + logRoot F) for some closed subset and some B.",
+  "definitions": [
+   {
+    "lean": "w351061.w719260",
+    "proposed_name": "iterated_power_tower_w719260",
+    "meaning": "Public `AbcStatement.tower`: tower 0 x = x, tower (h+1) x = 2^(tower h x); the iterated-exponential growth function used in the explicit error terms."
+   },
+   {
+    "lean": "w439130.V.w121505.w350872",
+    "proposed_name": "threshold_function_def",
+    "meaning": "Public `SharpForm.fiveExponentials`: G(b) = tower 5 (10^16 (b+1)^5), the modulus parameter in the explicit Vojta statement."
+   },
+   {
+    "lean": "w439130.V.w121505.w544595",
+    "proposed_name": "tower_degree_parameter",
+    "meaning": "Public `SharpForm.threeFold`: T(b,j) = tower 3 ((j+2)^(2^(2·10^15 (b+1)^5))), the error-term parameter in the explicit Vojta statement."
+   },
+   {
+    "lean": "w439130.w197636.w404103",
+    "proposed_name": "height_bound_theorem_statement",
+    "meaning": "Internal form of `VojtaExplicitWith G T`: the explicit Vojta inequality with modulus parameter G and error parameter T (atlas, Data, exceptional locus, modulus, and the two error bounds)."
+   },
+   {
+    "lean": "w439130.w197636.w970003",
+    "proposed_name": "uniform_bounded_height_approximation_w970003",
+    "meaning": "Internal form of `VojtaBothDegrees`: the degree-bounded and unconditional versions of the Vojta inequality off proper closed subsets."
+   },
+   {
+    "lean": "w439130.w197636.v999155",
+    "proposed_name": "atlas_data_structure",
+    "meaning": "Internal `Data K D A g`: the atlas (q,s), equations κ,h,a for K,D,A, big-divisor data (m,σ), and size/AlgOfSize hypotheses."
+   },
+   {
+    "lean": "w439130.w197636.v999155.w504989",
+    "proposed_name": "exceptional_set_w504989",
+    "meaning": "Internal exceptional locus: supports of K, D, A plus points off the atlas, where σ0 is not a unit, or where a bounded polynomial vanishes."
+   },
+   {
+    "lean": "w439130.w197636.v999155.w556194",
+    "proposed_name": "height_bound_condition_w556194",
+    "meaning": "Internal modulus condition: HasModulus for the equations of K, D, A at parameter factorial(e), plus the ε-bound on h_A off the exceptional locus."
+   },
+   {
+    "lean": "w439130.w197636.w714041",
+    "proposed_name": "height_comparison_inequality_w714041",
+    "meaning": "Internal `Inequality`: h_K(P)/[F:ℚ] + h_D(P)/[F:ℚ] ≤ truncatedCount(P,S)/[F:ℚ] + ε·(h_A(P)/[F:ℚ]) + err."
+   },
+   {
+    "lean": "w439130.w197636.w766765",
+    "proposed_name": "normalized_log_discriminant_w766765",
+    "meaning": "Public `logRoot F = Real.log |disc F| / [F:ℚ]`, the root-discriminant term in the error bounds."
+   },
+   {
+    "lean": "w439130.w197636.w225197",
+    "proposed_name": "error_budget_w225197",
+    "meaning": "Public `weilTerm S ε N = (8+ε)·log N + 2·(log 2 + Σ_{v∈S} logNorm v)`, the Weil-function correction term."
+   },
+   {
+    "lean": "w439130.w197636.w534514",
+    "proposed_name": "main_inequality_statement_w534514",
+    "meaning": "Internal predicate `w534514 G e err`: given all the Data hypotheses and a point P in every atlas open off all three supports, either P.value∘τ is exceptional at G g or at e g j [F:ℚ], or the Vojta inequality holds with error err g j [F:ℚ] (log|disc F|)/[F:ℚ] plus finrank ℚ k·(8 log N + 2 log R)."
+   },
+   {
+    "lean": "w439130.v875870.w096485",
+    "proposed_name": "simplified_dichotomy",
+    "meaning": "Internal predicate `w096485 G`: for every atlas of size g and every point P lying in all atlas opens, either P.value∘τ is Exceptional at G g, or the coordinate norms are bounded at factorial(G g)."
+   },
+   {
+    "lean": "w439130.V.w052580.w572412",
+    "proposed_name": "existence_of_integral_covering",
+    "meaning": "Internal atlas predicate: for any charZero field K, algebraically independent Y : Fin a ⊕ Fin n → K and ϑ algebraic over ℚ(Y) with ℚ(Y,ϑ) = K, there exist J and a matrix A of `implicit_function_data_structure`-type data satisfying `integral_covering_property` (the coordinate/regularity property used to build atlases)."
+   },
+   {
+    "lean": "w439130.v875870.w725322",
+    "proposed_name": "ampleness_implies_effective_property",
+    "meaning": "Internal predicate: every big divisor A has sections, i.e. ∃ m σ, A.IsBigBy m σ."
+   },
+   {
+    "lean": "w439130.v875870.w945519",
+    "proposed_name": "derivations_existence_statement",
+    "meaning": "Internal predicate: for algebraically independent τ : Fin dim → K, every f has some AlgOfSize g τ f, and there is a basis of derivations Derivation ℚ K K dual to τ."
+   },
+   {
+    "lean": "w439130.v875870.w893318",
+    "proposed_name": "module_rank_equals_dimension",
+    "meaning": "Internal predicate: Module.rank K Ω[K/k] = V.dim for every smooth proper integral V/k."
+   },
+   {
+    "lean": "w439130.V.w052580.w179014",
+    "proposed_name": "derivations_injective_exterior_pairing_w179014",
+    "meaning": "Internal predicate: if rank K Ω[K/k] = n, then for every basis of derivations there is an injective linear map ⋀^n Ω[K/k] →ₗ[K] K (a nonzero canonical top form)."
+   },
+   {
+    "lean": "w439130.v875870.w370858",
+    "proposed_name": "implication_chain_b_w370858",
+    "meaning": "Internal predicate `w370858 = w801004 → w572412 → w945519 → w478902 → w725322`: the implication chain producing big-divisor sections from denominator bounds, coordinate existence, dual bases, and valuation-ring points."
+   },
+   {
+    "lean": "w439130.v875870.w101337",
+    "proposed_name": "implication_chain_a_w101337",
+    "meaning": "Internal predicate `w101337 = w125597 → w686008 → w138085 → w914881 → w572412`: the implication chain producing atlases from primitive elements, finite generation, regularity, and coordinate existence."
+   },
+   {
+    "lean": "w439130.V.w052580.w125597",
+    "proposed_name": "primitive_element_exists_w125597",
+    "meaning": "Internal predicate: every number field k has a nonzero integral primitive element θ with ℚ⟮θ⟯ = k."
+   },
+   {
+    "lean": "w439130.v875870.w686008",
+    "proposed_name": "affine_open_finite_coordinate_cover",
+    "meaning": "Internal predicate: every nonempty affine open U of V has finitely many coordinates t : Fin s → V.K with the coordinate property `affine_open_spanning U t`."
+   },
+   {
+    "lean": "w439130.v875870.w138085",
+    "proposed_name": "local_fraction_decomposition",
+    "meaning": "Internal predicate: a function regular at x on an affine open U can be written as a/b with a,b regular on U and b a unit at x."
+   },
+   {
+    "lean": "w439130.v875870.w478902",
+    "proposed_name": "valuation_subring_nonvanishing_w478902",
+    "meaning": "Internal predicate: every valuation subring of V.K containing k contains the value of some point x ∈ V."
+   },
+   {
+    "lean": "w439130.V.w121505.w732966",
+    "proposed_name": "threshold_hypothesis_conjunction",
+    "meaning": "Internal predicate `w732966 = w413179 fiveExponentials ∧ w096485 fiveExponentials`: the two number-theoretic properties of the modulus parameter needed by the tower-bound machinery."
+   },
+   {
+    "lean": "w439130.v875870.w877358",
+    "proposed_name": "place_type_w877358",
+    "meaning": "Public `Place F = InfinitePlace F ⊕ FinitePlace F`, with norm, logNorm, bound and LiesOver as in the statement file."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w946862.w765667",
+    "claim": "VojtaConjecture.Statement (`vojta_conjecture_proved`)",
+    "role": "Top-level theorem: applies the equivalence `vojta_statement_iff` to the pair ⟨specific_growth_condition_holds, uniform_bounded_height_approximation_w334699⟩."
+   },
+   {
+    "lean": "w873921.iff",
+    "claim": "VojtaConjecture.Statement ↔ (type_of% w681323) ∧ (type_of% w334699) (`vojta_statement_iff`)",
+    "role": "Glue: unfolds the public statement and rewrites with `five_exponentials_eq_ref` and `three_fold_eq_ref`, then converts between internal and public forms via `vojta_explicit_implies_tower_bounds`/`.both` and `explicit_implies_vojta_explicit`/`.both`."
+   },
+   {
+    "lean": "w439130.w197636.w681323",
+    "claim": "VojtaExplicitWith fiveExponentials threeFold (`specific_growth_condition_holds`)",
+    "role": "Proves the explicit Vojta inequality by assembling the atlas and tower-bound data and feeding them to `growth_condition_implies_w404103`."
+   },
+   {
+    "lean": "w439130.w197636.w334699",
+    "claim": "VojtaBothDegrees (`uniform_bounded_height_approximation_w334699`)",
+    "role": "Derives the both-degrees statement from the explicit one via `w404103_implies_w970003`."
+   },
+   {
+    "lean": "w439130.w197636.w501210",
+    "claim": "VojtaExplicitWith G T → VojtaBothDegrees (`w404103_implies_w970003`)",
+    "role": "Converts the explicit statement into the both-degrees statement by taking Z = the exceptional locus at B = T(...) and extracting the two error bounds."
+   },
+   {
+    "lean": "w439130.w197636.w844133",
+    "claim": "From atlas (`existence_of_integral_covering`), big sections (`ampleness_implies_effective_property`), dual basis (`derivations_existence_statement`), rank (`module_rank_equals_dimension`), canonical form (`derivations_injective_exterior_pairing_w179014`), monotonicity of T, admissibility of G (`simplified_dichotomy`), and two tower-bound instances (`main_inequality_statement_w534514`), conclude VojtaExplicitWith G T (`growth_condition_implies_w404103`)",
+    "role": "The main assembly theorem: builds the Data structure via `exists_nonempty_configuration` and derives the two error inequalities via `main_estimate_from_bounds`, `algebraic_inequality_bound_w063107`, `w225197_nonneg`."
+   },
+   {
+    "lean": "w439130.w197636.w662444",
+    "claim": "∃ g, Nonempty (Data K D A g) from atlas, big sections, dual basis, rank, canonical form, hK, hA (`exists_nonempty_configuration`)",
+    "role": "Constructs the Data structure explicitly: obtains m,σ from big sections, q,s,𝒜 from the atlas, equations f, φ from rank/dual/form, sizes from the dual basis, and bounds all relevant functions by a common b."
+   },
+   {
+    "lean": "w439130.w197636.v999155.w930757",
+    "claim": "From tower bound `main_inequality_statement_w534514` G e err, modulus hN, off-exceptional P, and bounds on e/err, conclude Inequality (`main_estimate_from_bounds`)",
+    "role": "Applies the tower bound to the Data structure, resolves the exceptional disjunctions, and converts the resulting estimate into the public Inequality form."
+   },
+   {
+    "lean": "w439130.w197636.w013982",
+    "claim": "From `simplified_dichotomy` G and `parametric_height_bound_multivariable` e err, conclude `main_inequality_statement_w534514` G e err (`growth_bound_implies_main_w013982`)",
+    "role": "Generic tower-bound constructor used by `additive_threshold_functional_identity` and `bound_with_log_factor`; combines the admissibility of G with the abstract bound `parametric_height_bound_multivariable`."
+   },
+   {
+    "lean": "w439130.v875870.w918162",
+    "claim": "Atlas existence (`primitive_element_and_kahler_differential_chain`), from `primitive_element_exists_w125597`, `affine_open_finite_coordinate_cover`, `local_fraction_decomposition`, `kaehler_differential_span_on_affine_open`, `existence_of_integral_covering`",
+    "role": "Constructs the affine-open atlas with coordinates covering V, using a finite subcover of standard affine opens and the coordinate-existence predicate."
+   },
+   {
+    "lean": "w439130.v875870.w346958",
+    "claim": "`implication_chain_b_w370858` = `linear_independence_bound_w801004` → `existence_of_integral_covering` → `derivations_existence_statement` → `valuation_subring_nonvanishing_w478902` → `ampleness_implies_effective_property` (`implication_chain_b_main_result`)",
+    "role": "Produces big-divisor sections (`ampleness_implies_effective_property`) from the denominator-bound chain, the atlas, the dual basis, and the valuation-ring point lemma."
+   },
+   {
+    "lean": "w439130.v875870.w855691",
+    "claim": "Denominator bound (`linear_independence_bound_w801004`) via `implication_a_to_c_via_trace`",
+    "role": "Bounds the common denominator c of trace expressions by d·(c+1)^n, feeding the tower estimates; supplies `linear_independence_bound_w801004`."
+   },
+   {
+    "lean": "w439130.v875870.w673138",
+    "claim": "Integral multiples (`transcendence_basis_mult_property_holds`)",
+    "role": "Clears denominators using integral multiples over the adjoin of the coordinates."
+   },
+   {
+    "lean": "w439130.v875870.w831452",
+    "claim": "Trace/degree bound (`trace_polynomial_representation_holds`)",
+    "role": "Shows trace of f lies in the adjoin and bounds degrees via valuation-subring arguments."
+   },
+   {
+    "lean": "w439130.v875870.w618598",
+    "claim": "Rank of Ω[K/k] equals dim (`module_rank_equals_dimension`) (`main_theorem_instance_w618598`)",
+    "role": "Via standard smoothness at the generic point and `module_rank_of_kappa_standard_smooth`."
+   },
+   {
+    "lean": "w439130.V.w052580.w052696",
+    "claim": "Canonical form exists (`derivations_injective_exterior_pairing_w179014`)",
+    "role": "Uses a basis of derivations and exteriorPower.alternatingMapLinearEquiv to produce an injective ⋀^n Ω → K."
+   },
+   {
+    "lean": "w439130.v875870.w868899",
+    "claim": "Valuation-ring points (`valuation_subring_nonvanishing_w478902`) (`w478902_instance`)",
+    "role": "Every valuation subring of the function field of a proper integral V/k contains a point of V."
+   },
+   {
+    "lean": "w439130.w197636.w822680",
+    "claim": "threeFold is monotone in both arguments (`w544595_monotone`)",
+    "role": "Supplies the `mono` hypothesis of `growth_condition_implies_w404103` by induction on the tower height."
+   },
+   {
+    "lean": "w439130.w197636.w571057",
+    "claim": "Tower-bound instance for err(g,j,d) = d + T(g+d,j) (`additive_threshold_functional_identity`)",
+    "role": "First `main_inequality_statement_w534514` instance used in the degree-bounded error estimate."
+   },
+   {
+    "lean": "w439130.w197636.w620065",
+    "claim": "Tower-bound instance for err(g,j,d) = T(g,j)·(d·(1+log d)^T(g,j) + L) (`bound_with_log_factor`)",
+    "role": "Second `main_inequality_statement_w534514` instance used in the unconditional error estimate."
+   },
+   {
+    "lean": "w439130.V.w121505.w289463",
+    "claim": "`threshold_hypothesis_conjunction` (second component of `main_combined_conclusion`)",
+    "role": "Auxiliary number-theoretic input supplying the admissibility `simplified_dichotomy fiveExponentials` (via `threshold_hypothesis.2`)."
+   },
+   {
+    "lean": "w439130.V.w121505.w413909",
+    "claim": "`explicit_diophantine_bound_w182471` ∧ `threshold_hypothesis_conjunction` from t,k,k',s,h (`main_combined_conclusion`)",
+    "role": "Produces the two number-theoretic properties of fiveExponentials used in the tower-bound machinery."
+   },
+   {
+    "lean": "w439130.w197636.w167665",
+    "claim": "`height_bound_multivariable_instance_w690470`",
+    "role": "One of the abstract bound instances fed to `growth_bound_implies_main_w013982` to build `additive_threshold_functional_identity`."
+   },
+   {
+    "lean": "w439130.w197636.w721005",
+    "claim": "`multivariable_height_bound_instance_v3_holds`",
+    "role": "The other abstract bound instance fed to `growth_bound_implies_main_w013982` to build `bound_with_log_factor`."
+   }
+  ],
+  "proof_outline": "The public goal `VojtaConjecture.Statement` is the conjunction of `vojtaExplicit` and `vojtaBothDegrees`. The top theorem `vojta_conjecture_proved` (`w946862.w765667`) proves it by applying the equivalence `vojta_statement_iff` (`w873921.iff`) to the pair `⟨specific_growth_condition_holds, uniform_bounded_height_approximation_w334699⟩`. The body of `vojta_statement_iff` unfolds the public statement and rewrites with `five_exponentials_eq_ref` (`w873921.w894859`) and `three_fold_eq_ref` (`w873921.w673578`), then converts between the internal and public forms using `vojta_explicit_implies_tower_bounds`/`.both` and `explicit_implies_vojta_explicit`/`.both`.\n\n**Step 1 — the explicit inequality.** `specific_growth_condition_holds` (`w439130.w197636.w681323`) proves `VojtaExplicitWith fiveExponentials threeFold` (internally `height_bound_theorem_statement` at `threshold_function_def` and `tower_degree_parameter`). Its body first builds the geometric atlas: `primitive_element_and_kahler_differential_chain` (`w918162`) proves the internal atlas-existence implication `implication_chain_a_w101337 = primitive_element_exists_w125597 → affine_open_finite_coordinate_cover → local_fraction_decomposition → kaehler_differential_span_on_affine_open → existence_of_integral_covering`, and is applied to the primitive-element theorem `primitive_element_exists_w934060`, the finite-generation theorem `germ_to_function_field_statement` (`w157202`), the regularity theorem `w138085_holds` (`w021581`), and the coordinate theorem `auxiliary_implication_instance` (`w496060 w021581`, feeding `kaehler_differential_span_on_affine_open`/`existence_of_integral_covering`). The result is an atlas `𝒜` covering `V` with coordinates `t i`, a base selection, and `generatedField (t 0) = ⊤`.\n\n**Step 2 — big-divisor sections.** `implication_chain_b_main_result` (`w346958`) proves `implication_chain_b_w370858 = linear_independence_bound_w801004 → existence_of_integral_covering → derivations_existence_statement → valuation_subring_nonvanishing_w478902 → ampleness_implies_effective_property`, i.e. the implication chain producing `∃ m σ, A.IsBigBy m σ`. It is applied to the denominator-bound chain `implication_a_to_c_via_trace` (`w855691`) built from `transcendence_basis_mult_property_holds` (`w673138`) and `trace_polynomial_representation_holds` (`w831452`) (supplying `linear_independence_bound_w801004`), the atlas, the dual derivation basis `dual_hypotheses_structure_instance` (`w401161.dual`), and the valuation-ring point lemma `w478902_instance` (`w868899`).\n\n**Step 3 — assembling the explicit statement.** The atlas and the big-sections data are fed into the main assembly theorem `growth_condition_implies_w404103` (`w844133`), whose conclusion is `height_bound_theorem_statement G T`. Its hypotheses are supplied in order: `atlas : existence_of_integral_covering`; `implication_chain_b_main_result (...) : ampleness_implies_effective_property`; `dual_hypotheses_structure_instance.dual : derivations_existence_statement`; `main_theorem_instance_w618598 : module_rank_equals_dimension` (rank of Ω equals dim); `derivations_injective_exterior_pairing_w052696 : derivations_injective_exterior_pairing_w179014` (injective canonical top form); `w544595_monotone` (monotonicity of `T = tower_degree_parameter`, by induction on the tower height); `threshold_hypothesis.2 : simplified_dichotomy fiveExponentials` (admissibility of the modulus parameter); and the two tower-bound instances `additive_threshold_functional_identity` (error `d + T(g+d,j)`) and `bound_with_log_factor` (error `T(g,j)·(d(1+log d)^{T(g,j)} + L)`), both obtained from `growth_bound_implies_main_w013982` using `parametric_height_bound_multivariable` together with `height_bound_multivariable_instance_w690470` and `multivariable_height_bound_instance_v3_holds`. Inside `growth_condition_implies_w404103`, the Data structure is produced by `exists_nonempty_configuration`, which explicitly obtains m,σ from the big-sections predicate, q,s,𝒜 from the atlas, equations f and φ from the rank/dual/form data, sizes from the dual basis, and bounds all relevant functions by a common b. The exceptional locus is closed and proper by `delta_set_is_closed`/`delta_set_not_universal`, the modulus exists by `exists_bound_under_growth` (`w114238`), and the two error inequalities are derived by `main_estimate_from_bounds` using the tower bounds, with the final real-analytic comparisons `algebraic_inequality_bound_w063107` and `w225197_nonneg`.\n\n**Step 4 — the both-degrees statement.** `uniform_bounded_height_approximation_w334699` is simply `w404103_implies_w970003 specific_growth_condition_holds`: the theorem `w404103_implies_w970003` converts any `VojtaExplicitWith G T` into `uniform_bounded_height_approximation_w970003` (`VojtaBothDegrees`) by taking the closed proper subsets `Z` to be the exceptional loci at `B = T(g + r·[F:ℚ])⌊ε⁻¹⌋₊` and `B = T g ⌊ε⁻¹⌋₊` and extracting the two error bounds from the explicit statement.\n\n**Step 5 — glue.** `vojta_conjecture_proved` combines the two via `vojta_statement_iff.mpr` to obtain `VojtaConjecture.Statement`.",
+  "need": [
+   "w873921.w894859",
+   "w873921.w673578",
+   "w439130.w197636.w592649",
+   "w439130.w197636.w690470",
+   "w439130.w197636.w508842",
+   "w439130.V.w121505.w413179",
+   "w439130.V.w052580.w914881",
+   "w439130.v875870.w801004"
+  ],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "The bodies of `five_exponentials_eq_ref` (`w873921.w894859`) and `three_fold_eq_ref` (`w873921.w673578`) were not provided; the glossary confirms they identify the internal and public forms of the two growth functions, but the exact rewrite direction still needs checking.",
+   "The abstract bound predicates `parametric_height_bound_multivariable` (`w592649`), `height_bound_multivariable_instance_w690470`, `height_bound_multivariable_instance_v3` (`w508842`), and `estimate_with_error_G` (`w413179`) now have glossary meanings but their full bodies remain open; in particular the exact error schedules used in `additive_threshold_functional_identity` and `bound_with_log_factor` must be confirmed.",
+   "The internal predicates `linear_independence_bound_w801004`, `kaehler_differential_span_on_affine_open`, `implicit_function_data_structure` (`w624375`), `integral_covering_property` (`v028727`), `optimal_coprime_pair` (`w912014`), `local_height_comparison` (`w438402`), `bounded_algebraic_dependence` (`w536890`), `bounded_dependence_with_constant` (`w854558`), `height_bound_condition_w556194` (HasModulus), `exceptional_set_w504989` (Exceptional), the height/truncatedCount definitions, `auxiliary_sequence_condition` (`w206788`), `good_kahler_form` (`w943873`), `stalk_condition_at_closed_points` (`w417471`), `exists_good_kahler_form` (`w487496`), `polynomial_growth_condition_w898903`, `ratio_regular_on_affine` (`w660656`), `polynomial_factorization_property_w884518`, and `val_condition` (`v074912`) are referenced with glossary meanings but their full names/bodies were not given; the mapping to public names is inferred from structure fields.",
+   "The number-theoretic content of `threshold_hypothesis_conjunction` and of the admissibility `simplified_dichotomy fiveExponentials` (via `threshold_hypothesis.2`) remains to be confirmed from the bodies of `main_combined_conclusion`, `iterated_exp_properties_hold`, `main_hypotheses_structure_is_inhabited`, `dual_hypotheses_structure_instance`, `conclusion_hypotheses_structure`, and `main_height_bound_theorem_w901751`."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 15423,
+  "total_tokens": 26014,
+  "completion_tokens": 10591,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2857
+  }
+ }
+}

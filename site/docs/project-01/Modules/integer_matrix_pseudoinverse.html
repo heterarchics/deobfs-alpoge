@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/integer_matrix_pseudoinverse.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/integer_matrix_pseudoinverse.lean (project-01; old path P/M67270.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M67270.lean" data-proposed="Modules/integer_matrix_pseudoinverse.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/integer_matrix_pseudoinverse.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/integer_matrix_pseudoinverse.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M67270.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/integer_matrix_pseudoinverse.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M67270.lean</code> · old module <code>P.M67270</code> · proposed module <code>Modules.integer_matrix_pseudoinverse</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">139 lines</span>
+    <span class="pill">12,843 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/theta_existence_condition.html">Modules/theta_existence_condition.lean</a> <span class="small muted">old: P/M42459.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/implication.html">Modules/implication.lean</a> <span class="small muted">old: P/M80297.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u86084"><span class="mini-kind">theorem</span> integer_matrix_pseudoinverse</a></li><li><a href="#u86085"><span class="mini-kind">theorem</span> lattice_preserving_map_structure</a></li><li><a href="#u86086"><span class="mini-kind">theorem</span> hermitian_form_imaginary_integer</a></li><li><a href="#u86087"><span class="mini-kind">theorem</span> hermitian_form_scaling_existence</a></li><li><a href="#u86088"><span class="mini-kind">theorem</span> hermitian_form_uniqueness</a></li><li><a href="#u86089"><span class="mini-kind">theorem</span> compose_homomorphism_commutes</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u86084" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86084">integer_matrix_pseudoinverse</a><code class="decl-old">w249175.P.w838246.w067874</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M67270.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integer_matrix_pseudoinverse {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℤ) : ∃ n ≠ (0 : ℕ), ∃ S : Matrix ι ι ℤ, M * S * M = n • M</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w067874 {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℤ) : ∃ n ≠ (0 : ℕ), ∃ S : Matrix ι ι ℤ, M * S * M = n • M</pre></details><div class="docstring"><p class="stmt">For any integer matrix M, there exists nonzero n and integer matrix S such that M S M = n M.</p><p class="mean">Existence of an integer matrix pseudo-inverse up to scaling.</p></div><div class="decl-meta small muted">lines 8–22 · proof 1383 B · sig 150 B · tags: matrix, integer, linear_algebra</div></section><section class="decl" id="u86085" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86085">lattice_preserving_map_structure</a><code class="decl-old">w249175.P.w838246.v343061</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M67270.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lattice_preserving_map_structure {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] (T : E →ₗ[ℝ] E) (h : ∀ l ∈ L, T l ∈ L) :
+    (∀ v, T v = 0 → v ∈ span ℝ {l | T l = 0 ∧ l ∈ L}) ∧ ∃ n ≠ (0 : ℕ), ∀ v, T v ∈ L → ∃ l ∈ L, T (n • v - l) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v343061 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] (T : E →ₗ[ℝ] E) (h : ∀ l ∈ L, T l ∈ L) :
+    (∀ v, T v = 0 → v ∈ span ℝ {l | T l = 0 ∧ l ∈ L}) ∧ ∃ n ≠ (0 : ℕ), ∀ v, T v ∈ L → ∃ l ∈ L, T (n • v - l) = 0</pre></details><div class="docstring"><p class="stmt">A real linear map preserving a lattice has kernel in the lattice span and a scaling n such that Tv in L implies n v differs from a lattice element by a kernel element.</p><p class="mean">Structural properties of linear maps preserving integer lattices.</p></div><div class="decl-meta small muted">lines 24–48 · proof 1797 B · sig 356 B · tags: lattice, linear_map, kernel</div></section><section class="decl" id="u86086" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86086">hermitian_form_imaginary_integer</a><code class="decl-old">w249175.P.w838246.int</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M67270.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem int [Fintype I] {ϑ : (Fin g → ℂ) → I → ℂ} (t : theta_function_transformation_theta_function_analytic_lattice Λ H ϑ) (n : ϑ 0 ≠ 0) {l l&#x27; : Fin g → ℂ} (a : l ∈ Λ) (b : l&#x27; ∈ Λ) : ∃ k : ℤ, (v229546 H l l&#x27;).im = k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem int [Fintype I] {ϑ : (Fin g → ℂ) → I → ℂ} (t : w292459 Λ H ϑ) (n : ϑ 0 ≠ 0) {l l&#x27; : Fin g → ℂ} (a : l ∈ Λ) (b : l&#x27; ∈ Λ) : ∃ k : ℤ, (v229546 H l l&#x27;).im = k</pre></details><div class="docstring"><p class="stmt">Under the given conditions, the imaginary part of the Hermitian form evaluated at_matrix_step_filtration_foundations lattice elements is an integer.</p><p class="mean">Integrality of the imaginary part of a Hermitian pairing on a lattice.</p></div><div class="decl-meta small muted">lines 51–63 · proof 868 B · sig 193 B · tags: hermitian, lattice, integrality</div></section><section class="decl" id="u86087" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86087">hermitian_form_scaling_existence</a><code class="decl-old">w249175.P.w838246.w713764</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M67270.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem hermitian_form_scaling_existence (la : ∀ a, w443008 W a ∈ Λ ↔ a ∈ w433119 g) (w590779 : ∀ a b, (v229546 H (w443008 W a) (w443008 W b)).im = 16 * sym a b) (h : ∀ l ∈ Λ, ∀ l&#x27; ∈ Λ, ∃ k : ℤ, (v229546 H&#x27; l l&#x27;).im = k) :
+    ∃ A : Matrix (Fin g) (Fin g) ℂ, H * A = 16 • H&#x27; ∧ ∀ l ∈ Λ, A *ᵥ l ∈ Λ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w713764 (la : ∀ a, w443008 W a ∈ Λ ↔ a ∈ w433119 g) (w590779 : ∀ a b, (v229546 H (w443008 W a) (w443008 W b)).im = 16 * sym a b) (h : ∀ l ∈ Λ, ∀ l&#x27; ∈ Λ, ∃ k : ℤ, (v229546 H&#x27; l l&#x27;).im = k) :
+    ∃ A : Matrix (Fin g) (Fin g) ℂ, H * A = 16 • H&#x27; ∧ ∀ l ∈ Λ, A *ᵥ l ∈ Λ</pre></details><div class="docstring"><p class="stmt">Given compatibility conditions, there exists a complex matrix A with H A = 16 H&#x27; that preserves the lattice.</p><p class="mean">Existence of a lattice-preserving matrix relating two Hermitian forms by a factor of 16.</p></div><div class="decl-meta small muted">lines 65–90 · proof 2029 B · sig 315 B · tags: hermitian, matrix, lattice</div></section><section class="decl" id="u86088" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86088">hermitian_form_uniqueness</a><code class="decl-old">w249175.P.w838246.v044035</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M67270.lean&amp;line=92">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem hermitian_form_uniqueness {R : Matrix (Fin g) (Fin g) ℂ → (G → ℝ) → Prop} {q q&#x27; : G → ℝ} {Γ : AddSubgroup G} (w925231 : Base Λ u) (h : H.IsHermitian) (h&#x27; : H&#x27;.IsHermitian)
+    (w145165 : ∀ {K a b}, R K a → R K b → a = b) (ad : ∀ {K K&#x27; a b}, R K a → R K&#x27; b → R (K + K&#x27;) (a + b)) (r : R H q) (r&#x27; : R H&#x27; q&#x27;) (pr : quadratic_form_property q)
+    (pl : ∀ N : Matrix (Fin g) (Fin g) ℂ, (∀ l ∈ Λ, N *ᵥ l ∈ Λ) → ∃ f : G →+ G, (∀ z a, (z, a) ∈ u → (N *ᵥ z, f a) ∈ u) ∧ R (Nᴴ * H * N) (q ∘ f))
+    (en : ∃ A : Matrix (Fin g) (Fin g) ℂ, H * A = 16 • H&#x27; ∧ ∀ l ∈ Λ, A *ᵥ l ∈ Λ)
+    (st : ∀ N : Matrix (Fin g) (Fin g) ℂ, (∀ l ∈ Λ, N *ᵥ l ∈ Λ) → ∀ z, ∀ a ∈ Γ, (z, a) ∈ u → ∃ a&#x27; ∈ Γ, (N *ᵥ z, a&#x27;) ∈ u) (w379032 : {a ∈ Γ | q a = 0}.Finite) (e : ∀ a ∈ Γ, q&#x27; a = q a)
+    (w582664 : ∀ (U : Submodule ℂ (Fin g → ℂ)) (n : ℕ), n ≠ 0 → (∀ z ∈ U, z ∈ span ℝ (U ∩ Λ : Set _)) → (∀ a ∈ Γ, ∃ z, ∃ l ∈ Λ, (z, a) ∈ u ∧ n • z - l ∈ U) → U = ⊤) : H&#x27; = H</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 {R : Matrix (Fin g) (Fin g) ℂ → (G → ℝ) → Prop} {q q&#x27; : G → ℝ} {Γ : AddSubgroup G} (w925231 : Base Λ u) (h : H.IsHermitian) (h&#x27; : H&#x27;.IsHermitian)
+    (w145165 : ∀ {K a b}, R K a → R K b → a = b) (ad : ∀ {K K&#x27; a b}, R K a → R K&#x27; b → R (K + K&#x27;) (a + b)) (r : R H q) (r&#x27; : R H&#x27; q&#x27;) (pr : w217499 q)
+    (pl : ∀ N : Matrix (Fin g) (Fin g) ℂ, (∀ l ∈ Λ, N *ᵥ l ∈ Λ) → ∃ f : G →+ G, (∀ z a, (z, a) ∈ u → (N *ᵥ z, f a) ∈ u) ∧ R (Nᴴ * H * N) (q ∘ f))
+    (en : ∃ A : Matrix (Fin g) (Fin g) ℂ, H * A = 16 • H&#x27; ∧ ∀ l ∈ Λ, A *ᵥ l ∈ Λ)
+    (st : ∀ N : Matrix (Fin g) (Fin g) ℂ, (∀ l ∈ Λ, N *ᵥ l ∈ Λ) → ∀ z, ∀ a ∈ Γ, (z, a) ∈ u → ∃ a&#x27; ∈ Γ, (N *ᵥ z, a&#x27;) ∈ u) (w379032 : {a ∈ Γ | q a = 0}.Finite) (e : ∀ a ∈ Γ, q&#x27; a = q a)
+    (w582664 : ∀ (U : Submodule ℂ (Fin g → ℂ)) (n : ℕ), n ≠ 0 → (∀ z ∈ U, z ∈ span ℝ (U ∩ Λ : Set _)) → (∀ a ∈ Γ, ∃ z, ∃ l ∈ Λ, (z, a) ∈ u ∧ n • z - l ∈ U) → U = ⊤) : H&#x27; = H</pre></details><div class="docstring"><p class="stmt">Under extensive compatibility and finiteness conditions, two Hermitian forms H and H&#x27; satisfying the given relation must be equal.</p><p class="mean">Uniqueness of a Hermitian form determined by lattice and quadratic data.</p></div><div class="decl-meta small muted">lines 92–142 · proof 4180 B · sig 1074 B · tags: hermitian, uniqueness, lattice</div></section><section class="decl" id="u86089" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u86089">compose_homomorphism_commutes</a><code class="decl-old">w249175.P.w838246.w009259</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M67270.lean&amp;line=144">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem compose_homomorphism_commutes (h : G → ℝ) (f : G →+ G) : w626589 h ∘ f = w626589 (h ∘ f)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w009259 (h : G → ℝ) (f : G →+ G) : w626589 h ∘ f = w626589 (h ∘ f)</pre></details><div class="docstring"><p class="stmt">Composing a function h_step_submodule_rank_defects with a group homomorphism f commutes with the operation quadratic_limit_function.</p><p class="mean">Functoriality or naturality of the operation quadratic_limit_function under group homomorphisms.</p></div><div class="decl-meta small muted">lines 144–144 · proof 74 B · sig 85 B · tags: group_homomorphism, composition, naturality</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u86084" data-anchor="u86084">integer_matrix_pseudoinverse</a><a href="#u86085" data-anchor="u86085">lattice_preserving_map_structure</a><a href="#u86086" data-anchor="u86086">hermitian_form_imaginary_integer</a><a href="#u86087" data-anchor="u86087">hermitian_form_scaling_existence</a><a href="#u86088" data-anchor="u86088">hermitian_form_uniqueness</a><a href="#u86089" data-anchor="u86089">compose_homomorphism_commutes</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

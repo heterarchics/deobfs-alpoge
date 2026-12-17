@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/matrix_norm_class.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/matrix_norm_class.lean (project-zeros; old path P/M42488.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M42488.lean" data-proposed="Modules/matrix_norm_class.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/matrix_norm_class.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/matrix_norm_class.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M42488.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/matrix_norm_class.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M42488.lean</code> · old module <code>P.M42488</code> · proposed module <code>Modules.matrix_norm_class</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">81 lines</span>
+    <span class="pill">4,186 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/matrix_support_dominance.html">Modules/matrix_support_dominance.lean</a> <span class="small muted">old: P/M56010.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/norm_difference.html">Modules/norm_difference.lean</a> <span class="small muted">old: P/M86502.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u273344"><span class="mini-kind">structure</span> matrix_norm_class</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u273345"><span class="mini-kind">theorem</span> norm_row_monotone</a></li><li><a href="#u273346"><span class="mini-kind">theorem</span> norm_invariant_under_inverse</a></li><li><a href="#u273347"><span class="mini-kind">theorem</span> norm_from_rows_zero_prefix</a></li><li><a href="#u273348"><span class="mini-kind">theorem</span> norm_from_rows_row_op_invariance</a></li><li><a href="#u273349"><span class="mini-kind">theorem</span> norm_from_rows_change_of_basis_inequality</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u273344" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u273344">matrix_norm_class</a><code class="decl-old">w357961.w573529.w911336</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42488.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure matrix_norm_class (R T : Type) [CommRing R] [Preorder T] where
+  N : ∀ {ι κ : Type} [Fintype ι] [Fintype κ], (ι → T) → Matrix κ ι R → ℝ
+  zero : ∀ {ι κ} [Fintype ι] [Fintype κ] (a : ι → T), N a (0 : Matrix κ ι R) = 0
+  row : ∀ {ι κ μ} [Fintype ι] [Fintype κ] [Fintype μ] (a : ι → T) (s : Matrix μ κ R)
+    (t : Matrix κ ι R),
+    N a (s * t) ≤ N a t
+  col : ∀ {ι κ μ} [Fintype ι] [Fintype κ] [Fintype μ] (b : κ → T) (a : ι → T) (s : Matrix μ κ R)
+    (t : Matrix κ ι R), matrix_support_dominance b a t → N a (s * t) ≤ N b s
+  diag : ∀ {ι ι&#x27; κ κ&#x27;} [Fintype ι] [Fintype ι&#x27;] [Fintype κ] [Fintype κ&#x27;] (a : ι → T) (a&#x27; : ι&#x27; → T)
+    (t : Matrix κ ι R) (t&#x27; : Matrix κ&#x27; ι&#x27; R),
+    N (Sum.elim a a&#x27;) (fromBlocks t 0 0 t&#x27;) ≤ N a t + N a&#x27; t&#x27;
+  w881442 : ∀ {ι ι&#x27; κ κ&#x27;} [Fintype ι] [Fintype ι&#x27;] [Fintype κ] [Fintype κ&#x27;] (a : ι → T) (a&#x27; : ι&#x27; → T)
+    (t : Matrix κ ι R) (t&#x27; : Matrix κ&#x27; ι&#x27; R) (w : Matrix κ ι&#x27; R),
+    N a t + N a&#x27; t&#x27; ≤ N (Sum.elim a a&#x27;) (fromBlocks t w 0 t&#x27;)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w911336 (R T : Type) [CommRing R] [Preorder T] where
+  N : ∀ {ι κ : Type} [Fintype ι] [Fintype κ], (ι → T) → Matrix κ ι R → ℝ
+  zero : ∀ {ι κ} [Fintype ι] [Fintype κ] (a : ι → T), N a (0 : Matrix κ ι R) = 0
+  row : ∀ {ι κ μ} [Fintype ι] [Fintype κ] [Fintype μ] (a : ι → T) (s : Matrix μ κ R)
+    (t : Matrix κ ι R),
+    N a (s * t) ≤ N a t
+  col : ∀ {ι κ μ} [Fintype ι] [Fintype κ] [Fintype μ] (b : κ → T) (a : ι → T) (s : Matrix μ κ R)
+    (t : Matrix κ ι R), w216235 b a t → N a (s * t) ≤ N b s
+  diag : ∀ {ι ι&#x27; κ κ&#x27;} [Fintype ι] [Fintype ι&#x27;] [Fintype κ] [Fintype κ&#x27;] (a : ι → T) (a&#x27; : ι&#x27; → T)
+    (t : Matrix κ ι R) (t&#x27; : Matrix κ&#x27; ι&#x27; R),
+    N (Sum.elim a a&#x27;) (fromBlocks t 0 0 t&#x27;) ≤ N a t + N a&#x27; t&#x27;
+  w881442 : ∀ {ι ι&#x27; κ κ&#x27;} [Fintype ι] [Fintype ι&#x27;] [Fintype κ] [Fintype κ&#x27;] (a : ι → T) (a&#x27; : ι&#x27; → T)
+    (t : Matrix κ ι R) (t&#x27; : Matrix κ&#x27; ι&#x27; R) (w : Matrix κ ι&#x27; R),
+    N a t + N a&#x27; t&#x27; ≤ N (Sum.elim a a&#x27;) (fromBlocks t w 0 t&#x27;)</pre></details><div class="docstring"><p class="stmt">A structure defining a matrix norm N(a,t) valued in ℝ with axioms: zero, row-submultiplicativity, column-submultiplicativity, block-diagonal subadditivity, and block-diagonal superadditivity.</p><p class="mean">Abstracts a weighted matrix norm with submultiplicative and block-decomposition_valuation_height_approximation properties.</p></div><div class="decl-meta small muted">lines 12–26 · sig 1058 B · tags: matrix-norm, structure, submultiplicative, block-matrix</div></section><section class="decl" id="u273345" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273345">norm_row_monotone</a><code class="decl-old">w357961.w573529.w911336.w571914</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42488.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_row_monotone (a : ν → T) {t : Matrix κ ν R} {t&#x27; : Matrix μ ν R} (s : Matrix μ κ R)
+    (h : s * t = t&#x27;) :
+    r.N a t&#x27; ≤ r.N a t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w571914 (a : ν → T) {t : Matrix κ ν R} {t&#x27; : Matrix μ ν R} (s : Matrix μ κ R)
+    (h : s * t = t&#x27;) :
+    r.N a t&#x27; ≤ r.N a t</pre></details><div class="docstring"><p class="stmt">If s*t = t&#x27;, then the norm of t&#x27; is at_matrix_step_filtration_foundations most the norm of t.</p><p class="mean">Left-multiplication does not increase the matrix norm.</p></div><div class="decl-meta small muted">lines 33–37 · proof 24 B · sig 143 B · tags: matrix-norm, monotonicity, linear-algebra</div></section><section class="decl" id="u273346" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273346">norm_invariant_under_inverse</a><span class="pill private">private</span><code class="decl-old">w357961.w573529.w911336.w876213</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42488.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem norm_invariant_under_inverse (a : ν → T) {t : Matrix κ ν R} {t&#x27; : Matrix μ ν R} (s : Matrix μ κ R)
+    (s&#x27; : Matrix κ μ R) (h : s * t = t&#x27;) (h&#x27; : s&#x27; * t&#x27; = t) : r.N a t&#x27; = r.N a t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w876213 (a : ν → T) {t : Matrix κ ν R} {t&#x27; : Matrix μ ν R} (s : Matrix μ κ R)
+    (s&#x27; : Matrix κ μ R) (h : s * t = t&#x27;) (h&#x27; : s&#x27; * t&#x27; = t) : r.N a t&#x27; = r.N a t</pre></details><div class="docstring"><p class="stmt">If s*t = t&#x27; and s&#x27;*t&#x27; = t (mutually invertible), then the norms of t and t&#x27; are equal.</p><p class="mean">Matrix norms are invariant under invertible left-multiplication.</p></div><div class="decl-meta small muted">lines 39–42 · proof 56 B · sig 186 B · tags: matrix-norm, invertibility, equality</div></section><section class="decl" id="u273347" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273347">norm_from_rows_zero_prefix</a><code class="decl-old">w357961.w573529.w911336.v470245</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42488.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_from_rows_zero_prefix (a : ν → T) (p : Matrix ι ν R) :
+    r.N a (fromRows (0 : Matrix μ ν R) p) = r.N a p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v470245 (a : ν → T) (p : Matrix ι ν R) :
+    r.N a (fromRows (0 : Matrix μ ν R) p) = r.N a p</pre></details><div class="docstring"><p class="stmt">Prepending zero rows to a matrix p does not change its norm.</p><p class="mean">Adding zero rows to a matrix preserves the matrix norm.</p></div><div class="decl-meta small muted">lines 44–49 · proof 170 B · sig 108 B · tags: matrix-norm, zero-rows, invariance</div></section><section class="decl" id="u273348" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273348">norm_from_rows_row_op_invariance</a><code class="decl-old">w357961.w573529.w911336.w239179</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42488.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_from_rows_row_op_invariance (a : ν → T) (k : Matrix μ ν R) (p : Matrix ι ν R) (t : Matrix κ ι R) :
+    r.N a (fromRows (fromRows k (t * p)) p) = r.N a (fromRows k p)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w239179 (a : ν → T) (k : Matrix μ ν R) (p : Matrix ι ν R) (t : Matrix κ ι R) :
+    r.N a (fromRows (fromRows k (t * p)) p) = r.N a (fromRows k p)</pre></details><div class="docstring"><p class="stmt">The norm of fromRows(fromRows k_flat_polynomial_setup (t*p), p) equals the norm of fromRows k_flat_polynomial_setup p.</p><p class="mean">A certain row-operation on a stacked matrix preserves its norm.</p></div><div class="decl-meta small muted">lines 51–60 · proof 376 B · sig 163 B · tags: matrix-norm, row-operations, invariance</div></section><section class="decl" id="u273349" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273349">norm_from_rows_change_of_basis_inequality</a><code class="decl-old">w357961.w573529.w911336.w315646</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42488.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_from_rows_change_of_basis_inequality {a : ν → T} {a&#x27; : ν&#x27; → T} {k : Matrix μ ν R} {k&#x27; : Matrix μ&#x27; ν&#x27; R} {p : Matrix ι ν R}
+    {p&#x27; : Matrix ι ν&#x27; R} {θ : Matrix ν&#x27; ν R} (hθ : matrix_support_dominance a&#x27; a θ) {l : Matrix μ&#x27; μ R}
+    {l&#x27; : Matrix ι μ R}
+    (hk : k&#x27; * θ = l * k) (hp : p&#x27; * θ = p + l&#x27; * k) :
+    r.N a (fromRows k p) - r.N a k ≤ r.N a&#x27; (fromRows k&#x27; p&#x27;) - r.N a&#x27; k&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w315646 {a : ν → T} {a&#x27; : ν&#x27; → T} {k : Matrix μ ν R} {k&#x27; : Matrix μ&#x27; ν&#x27; R} {p : Matrix ι ν R}
+    {p&#x27; : Matrix ι ν&#x27; R} {θ : Matrix ν&#x27; ν R} (hθ : w216235 a&#x27; a θ) {l : Matrix μ&#x27; μ R}
+    {l&#x27; : Matrix ι μ R}
+    (hk : k&#x27; * θ = l * k) (hp : p&#x27; * θ = p + l&#x27; * k) :
+    r.N a (fromRows k p) - r.N a k ≤ r.N a&#x27; (fromRows k&#x27; p&#x27;) - r.N a&#x27; k&#x27;</pre></details><div class="docstring"><p class="stmt">Under a change-of-basis relation θ and compatibility conditions, the reduced norm of one presentation is at_matrix_step_filtration_foundations most that of another.</p><p class="mean">Compares reduced norms of two matrix presentations related by a change of basis.</p></div><div class="decl-meta small muted">lines 62–85 · proof 1185 B · sig 368 B · tags: matrix-norm, change-of-basis, inequality</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u273344" data-anchor="u273344">matrix_norm_class</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u273345" data-anchor="u273345">norm_row_monotone</a><a href="#u273346" data-anchor="u273346">norm_invariant_under_inverse</a><a href="#u273347" data-anchor="u273347">norm_from_rows_zero_prefix</a><a href="#u273348" data-anchor="u273348">norm_from_rows_row_op_invariance</a><a href="#u273349" data-anchor="u273349">norm_from_rows_change_of_basis_inequality</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/lift_structure_probabilistic_independence_bounds_2.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/lift_structure_probabilistic_independence_bounds_2.lean (project-13; old path P/M21783.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-13" data-file="P/M21783.lean" data-proposed="Modules/lift_structure_probabilistic_independence_bounds_2.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-13/index.html">project-13</a><span class="sep">/</span><span class="current">Modules/lift_structure_probabilistic_independence_bounds_2.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/lift_structure_probabilistic_independence_bounds_2.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-13&file=P/M21783.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-13/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/lift_structure_probabilistic_independence_bounds_2.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M21783.lean</code> · old module <code>P.M21783</code> · proposed module <code>Modules.lift_structure_probabilistic_independence_bounds_2</code></p>
+  <div class="module-badges">
+    <span class="pill">1 declarations</span>
+    <span class="pill">22 lines</span>
+    <span class="pill">826 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M21783.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-13/Modules/nonempty_extension_exists_probabilistic_independence_bounds.html">Modules/nonempty_extension_exists_probabilistic_independence_bounds.lean</a> <span class="small muted">old: P/M88106.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-13/Modules/smul_second_arg.html">Modules/smul_second_arg.lean</a> <span class="small muted">old: P/M48326.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u27385"><span class="mini-kind">structure</span> lift_structure_probabilistic_independence_bounds_2</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u27385" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u27385">lift_structure_probabilistic_independence_bounds_2</a><code class="decl-old">w357961.w080701.w787681.Lift</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M21783.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure valuation_lift_structure.Lift (O : valuation_lift_structure D η l G) (ϱ : ℝ≥0) (γ : ℝ → ℝ≥0) (q : modular_function_space W (j + 1)) : Prop where
+  w740982 : measurable_bdd_above_condition p γ
+  w228972 : eqv_and_measurable_structure q
+  le : Le q fun E =&gt; ϱ • kernel_quotient_path_construction W E
+  w552201 : ∀ L, uniform_random_variable L → inner_product_form (q L) (G.up (j + 1) L) = ϱ * (j * v489123 η)
+  w779923 : O.w779923 (q (lift_to_zmod_p_pow (single_finsupp_probabilistic_independence_bounds 0))) = ϱ • O.G&#x27; (single_finsupp_probabilistic_independence_bounds 0) ⊞₂ O.Z.F γ (Finsupp.single 0 1)
+  w305471 : ∀ L, uniform_random_variable L → w623087 (taylor_expand_map W (j + 1) L) (q L) (v201174 D η l j ϱ γ L)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w787681.Lift (O : w787681 D η l G) (ϱ : ℝ≥0) (γ : ℝ → ℝ≥0) (q : w583508 W (j + 1)) : Prop where
+  w740982 : w485894 p γ
+  w228972 : w762319 q
+  le : Le q fun E =&gt; ϱ • w851296 W E
+  w552201 : ∀ L, w369767 L → w530770 (q L) (G.up (j + 1) L) = ϱ * (j * v489123 η)
+  w779923 : O.w779923 (q (w864189 (v663444 0))) = ϱ • O.G&#x27; (v663444 0) ⊞₂ O.Z.F γ (Finsupp.single 0 1)
+  w305471 : ∀ L, w369767 L → w623087 (w532075 W (j + 1) L) (q L) (v201174 D η l j ϱ γ L)</pre></details><div class="docstring"><p class="stmt">A structure encoding a lift: given data O, ϱ, γ, q, it requires compatibility conditions on scaling, evaluation at_matrix_step_filtration_foundations G.up, and a relation approximate_low_rank_exists.</p><p class="mean">Defines a lift object in a tower of algebraic or geometric constructions.</p></div><div class="decl-meta small muted">lines 15–22 · sig 504 B · tags: lift, structure, tower</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u27385" data-anchor="u27385">lift_structure_probabilistic_independence_bounds_2</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

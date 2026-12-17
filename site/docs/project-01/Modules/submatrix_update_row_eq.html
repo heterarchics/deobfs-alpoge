@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/submatrix_update_row_eq.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/submatrix_update_row_eq.lean (project-01; old path P/M64583.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M64583.lean" data-proposed="Modules/submatrix_update_row_eq.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/submatrix_update_row_eq.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/submatrix_update_row_eq.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M64583.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/submatrix_update_row_eq.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M64583.lean</code> · old module <code>P.M64583</code> · proposed module <code>Modules.submatrix_update_row_eq</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">51 lines</span>
+    <span class="pill">1,949 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/matrix_submatrix_truncation.html">Modules/matrix_submatrix_truncation.lean</a> <span class="small muted">old: P/M13966.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/matrix_vec_mul_valuation_bound_iff.html">Modules/matrix_vec_mul_valuation_bound_iff.lean</a> <span class="small muted">old: P/M00733.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u82730"><span class="mini-kind">theorem</span> submatrix_update_row_eq</a></li><li><a href="#u82731"><span class="mini-kind">theorem</span> cramer_submatrix_det</a></li><li><a href="#u82732"><span class="mini-kind">theorem</span> cramer_expansion_formula</a></li><li><a href="#u82733"><span class="mini-kind">theorem</span> maximal_determinant_submatrix_exists_witt_vector_valuation_filtration_3_3</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u82730" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u82730">submatrix_update_row_eq</a><code class="decl-old">w439130.w078010.w952857.w740436</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64583.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem submatrix_update_row_eq (M : Matrix ι (Fin n) L) (τ : Fin n → ι) (r : Fin n) (l : ι) :
+    (M.submatrix τ id).updateRow r (M l) = M.submatrix (Function.update τ r l) id</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w740436 (M : Matrix ι (Fin n) L) (τ : Fin n → ι) (r : Fin n) (l : ι) :
+    (M.submatrix τ id).updateRow r (M l) = M.submatrix (Function.update τ r l) id</pre></details><div class="docstring"><p class="stmt">Updating row r of M.submatrix τ id with row l of M equals M.submatrix with τ updated at_matrix_step_filtration_foundations r to l.</p><p class="mean">Commutativity of submatrix extraction and row update operations.</p></div><div class="decl-meta small muted">lines 12–18 · proof 88 B · sig 169 B · tags: matrix, submatrix, row-update</div></section><section class="decl" id="u82731" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u82731">cramer_submatrix_det</a><code class="decl-old">w439130.w078010.w952857.w838292</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64583.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cramer_submatrix_det [Field L] (M : Matrix ι (Fin n) L) (τ : Fin n → ι) (l : ι) (r : Fin n) :
+    cramer (M.submatrix τ id)ᵀ (M l) r = (M.submatrix (Function.update τ r l) id).det</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w838292 [Field L] (M : Matrix ι (Fin n) L) (τ : Fin n → ι) (l : ι) (r : Fin n) :
+    cramer (M.submatrix τ id)ᵀ (M l) r = (M.submatrix (Function.update τ r l) id).det</pre></details><div class="docstring"><p class="stmt">For a field_witt_vector_filtration_main L, the Cramer&#x27;s rule determinant of the transposed submatrix with column M l at_matrix_step_filtration_foundations row r equals the determinant of the updated submatrix.</p><p class="mean">Relates Cramer&#x27;s rule computation to a determinant of a modified submatrix.</p></div><div class="decl-meta small muted">lines 20–23 · proof 72 B · sig 185 B · tags: cramer, determinant, matrix, field</div></section><section class="decl" id="u82732" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u82732">cramer_expansion_formula</a><code class="decl-old">w439130.w078010.w952857.w216980</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64583.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cramer_expansion_formula [Field L] (M : Matrix ι (Fin n) L) (τ : Fin n → ι) (h : (M.submatrix τ id).det ≠ 0)
+    (l : ι) (k : Fin n) :
+    M l k = ∑ r, (M.submatrix (Function.update τ r l) id).det / (M.submatrix τ id).det *
+      M (τ r) k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w216980 [Field L] (M : Matrix ι (Fin n) L) (τ : Fin n → ι) (h : (M.submatrix τ id).det ≠ 0)
+    (l : ι) (k : Fin n) :
+    M l k = ∑ r, (M.submatrix (Function.update τ r l) id).det / (M.submatrix τ id).det *
+      M (τ r) k</pre></details><div class="docstring"><p class="stmt">Expresses each entry M l k_flat_polynomial_setup as a sum of determinants of row-updated submatrices divided by the original determinant, times entries.</p><p class="mean">Cramer&#x27;s rule expansion formula for matrix entries in terms of determinants.</p></div><div class="decl-meta small muted">lines 25–37 · proof 373 B · sig 245 B · tags: cramer, determinant, expansion, linear-algebra</div></section><section class="decl" id="u82733" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u82733">maximal_determinant_submatrix_exists_witt_vector_valuation_filtration_3_3</a><code class="decl-old">w439130.w078010.w727181</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M64583.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem maximal_determinant_submatrix_exists_witt_vector_valuation_filtration_3_3 : maximal_determinant_submatrix_exists_witt_vector_valuation_filtration_3_2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w727181 : w952857</pre></details><div class="docstring"><p class="stmt">Given a full-rank submatrix and an absolute value, there exists a submatrix maximizing the determinant with a coefficient expansion property.</p><p class="mean">Guarantees existence of a determinant-maximizing submatrix with expansion bounds.</p></div><div class="decl-meta small muted">lines 41–54 · proof 627 B · sig 26 B · tags: linear-algebra, determinant, existence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u82730" data-anchor="u82730">submatrix_update_row_eq</a><a href="#u82731" data-anchor="u82731">cramer_submatrix_det</a><a href="#u82732" data-anchor="u82732">cramer_expansion_formula</a><a href="#u82733" data-anchor="u82733">maximal_determinant_submatrix_exists_witt_vector_valuation_filtration_3_3</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

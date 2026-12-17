@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/derivation_sum_mod_ideal.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/derivation_sum_mod_ideal.lean (project-06; old path P/M05264.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M05264.lean" data-proposed="Modules/derivation_sum_mod_ideal.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/derivation_sum_mod_ideal.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/derivation_sum_mod_ideal.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M05264.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/derivation_sum_mod_ideal.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M05264.lean</code> · old module <code>P.M05264</code> · proposed module <code>Modules.derivation_sum_mod_ideal</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">92 lines</span>
+    <span class="pill">4,131 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M05264.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/iterated_derivation.html">Modules/iterated_derivation.lean</a> <span class="small muted">old: P/M69096.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/main_hypotheses_structure_is_inhabited.html">Modules/main_hypotheses_structure_is_inhabited.lean</a> <span class="small muted">old: P/M80866.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u6494"><span class="mini-kind">theorem</span> derivation_sum_mod_ideal</a></li><li><a href="#u6495"><span class="mini-kind">theorem</span> unit_matrix_membership_ideal</a></li><li><a href="#u6496"><span class="mini-kind">theorem</span> row_independent_implies_nonsingular_submatrix</a></li><li><a href="#u6497"><span class="mini-kind">theorem</span> row_independent_implies_nonsingular_submatrix_ref</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u6494" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6494">derivation_sum_mod_ideal</a><code class="decl-old">w439130.v875870.w562526.w911014</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M05264.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_sum_mod_ideal {R ι : Type} [CommRing R] [Fintype ι] (I : Ideal R) (d : Derivation ℤ R R)
+    (a q : ι → R) (hq : ∀ k, q k ∈ I) : d (∑ k, a k * q k) - ∑ k, a k * d (q k) ∈ I</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w911014 {R ι : Type} [CommRing R] [Fintype ι] (I : Ideal R) (d : Derivation ℤ R R)
+    (a q : ι → R) (hq : ∀ k, q k ∈ I) : d (∑ k, a k * q k) - ∑ k, a k * d (q k) ∈ I</pre></details><div class="docstring"><p class="stmt">For a derivation d_langlands_T_sequence_bounds, ideal I, and elements q k_flat_polynomial_setup ∈ I, d_langlands_T_sequence_bounds(∑ a k_flat_polynomial_setup * q k_flat_polynomial_setup) - ∑ a k_flat_polynomial_setup * d_langlands_T_sequence_bounds(q k_flat_polynomial_setup) lies in I.</p><p class="mean">A derivation applied to a linear combination differs from the Leibniz expansion by an ideal element.</p></div><div class="decl-meta small muted">lines 13–20 · proof 301 B · sig 192 B · tags: derivation, ideal, commutative-algebra</div></section><section class="decl" id="u6495" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6495">unit_matrix_membership_ideal</a><code class="decl-old">w439130.v875870.w562526.w688401</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M05264.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem unit_matrix_membership_ideal {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι] (I : Ideal R) (D : Matrix ι ι R)
+    (hD : IsUnit D.det) (b : ι → R) (hb : ∀ j, (b ᵥ* D) j ∈ I) (k : ι) : b k ∈ I</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w688401 {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι] (I : Ideal R) (D : Matrix ι ι R)
+    (hD : IsUnit D.det) (b : ι → R) (hb : ∀ j, (b ᵥ* D) j ∈ I) (k : ι) : b k ∈ I</pre></details><div class="docstring"><p class="stmt">If D is a matrix with unit determinant and each entry of b ᵥ* D lies in ideal I, then each b k_flat_polynomial_setup lies in I.</p><p class="mean">A unit-determinant matrix allows recovering ideal membership of b from bᵥ*D.</p></div><div class="decl-meta small muted">lines 22–27 · proof 179 B · sig 201 B · tags: ideal, matrix, unit-determinant, commutative-algebra</div></section><section class="decl" id="u6496" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6496">row_independent_implies_nonsingular_submatrix</a><code class="decl-old">w439130.v875870.w562526.w101943</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M05264.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem row_independent_implies_nonsingular_submatrix {K : Type} [Field K] {r n : ℕ} (M : Matrix (Fin r) (Fin n) K)
+    (hM : LinearIndependent K M.row) : ∃ l : Fin r ↪ Fin n, (M.submatrix id l).det ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w101943 {K : Type} [Field K] {r n : ℕ} (M : Matrix (Fin r) (Fin n) K)
+    (hM : LinearIndependent K M.row) : ∃ l : Fin r ↪ Fin n, (M.submatrix id l).det ≠ 0</pre></details><div class="docstring"><p class="stmt">If rows of an r×n matrix over a field_witt_vector_filtration_main are linearly independent, there exists an r-element column subset whose submatrix has nonzero determinant.</p><p class="mean">Row independence guarantees a nonsingular square submatrix.</p></div><div class="decl-meta small muted">lines 29–42 · proof 708 B · sig 173 B · tags: linear algebra, matrix, determinant, linear independence</div></section><section class="decl" id="u6497" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6497">row_independent_implies_nonsingular_submatrix_ref</a><code class="decl-old">w439130.v875870.w493588</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M05264.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem row_independent_implies_nonsingular_submatrix_ref : wronskian_injective_selection</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w493588 : w562526</pre></details><div class="docstring"><p class="stmt">This is a direct reference to the theorem that row independence implies existence of a nonsingular submatrix.</p><p class="mean">Alias or restatement of the nonsingular submatrix theorem.</p></div><div class="decl-meta small muted">lines 50–95 · proof 2112 B · sig 26 B · tags: linear algebra, matrix</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u6494" data-anchor="u6494">derivation_sum_mod_ideal</a><a href="#u6495" data-anchor="u6495">unit_matrix_membership_ideal</a><a href="#u6496" data-anchor="u6496">row_independent_implies_nonsingular_submatrix</a><a href="#u6497" data-anchor="u6497">row_independent_implies_nonsingular_submatrix_ref</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

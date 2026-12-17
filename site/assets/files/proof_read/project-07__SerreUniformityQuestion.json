@@ -1,0 +1,118 @@
+{
+ "spine": "project-07__SerreUniformityQuestion",
+ "project": "project-07",
+ "statement": "SerreUniformityQuestion",
+ "status": "ok",
+ "prompt_est_tokens": 2767,
+ "result": {
+  "statement_plain": "Serre's uniformity theorem over ℚ at the explicit bound 2^2^161: for every Weierstrass curve W over ℚ with nonzero discriminant Δ, assuming the 'no complex multiplication' hypothesis — for every ring embedding σ : ℚ → ℂ and every period pair L with L.g₂ = c₄(W^σ)/12 and L.g₃ = c₆(W^σ)/216, any α ∈ ℂ with α·L.lattice ⊆ L.lattice is a rational integer — and for every prime p > 2^2^161, there exists an injective additive map e : (Z/pZ)² → E(p)(algebraic closure of ℚ) whose range is exactly the p-torsion points, such that every g ∈ GL₂(Z/pZ) is realized by some ℚ-algebra automorphism σ of the algebraic closure acting on points via e. This is the public predicate `SerreUniformityQuestion.SerreUniformityRatAbove` at the bound 2^2^161, proved as `w041520.w765667`.",
+  "proof_sketch": "The public theorem `SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161)` is assembled in three layers; all mathematical content sits behind the internal twin `w049030` (`weierstrass_torsion_reduction_property`), which is *definitionally identical* to the public predicate.\n\n1. **Definitional anchor (`w041520.w685450`).** `@SerreUniformityQuestion.SerreUniformityRatAbove = @w049030` is proved by `rfl`: both sides are literally the same ∀-statement over Weierstrass curves over ℚ (same no-CM hypothesis, same GL₂-realization conclusion). This is pure boilerplate — no mathematics.\n\n2. **Specialization of the anchor (`w041520.w118672`).** Applying `congrFun` at the bound `2 ^ 2 ^ 161` yields `SerreUniformityRatAbove (2 ^ 2 ^ 161) = (type_of% @w436976)`, i.e. the goal is equivalent to the internal theorem `w436976`.\n\n3. **Internal theorem at the bound (`w436976`).** `w049030 (2 ^ 2 ^ 161)` is the first projection `.1` of `w772677 (k := 150) (l := 161)`, whose arithmetic side conditions `12 * 5 + 90 = k` and `k + 11 = l` are discharged by `norm_num` (150 + 11 = 161).\n\n4. **Parametric conjunction (`w439130.v850939.v567216.w772677`).** For any k, l with `12*5+90 = k` and `k+11 = l`, `w049030 (2^2^l) ∧ w935489 (2^2^l)` holds; its body is just `w838514 hk hl` (a wrapper).\n\n5. **Core theorem (`w439130.v850939.v567216.w838514`).** Under the same hypotheses it proves `w856922 (2^2^l)` (definitionally the uniformity property) together with the two-curve comparison property. Its proof:\n   - Builds the arithmetic input `habc := w074864 (by positivity) (w487804 hk)`: an ABC-type inequality at ε = 1/(n+1) (here n = 5) for the bound `2 ^ w159316 k`.\n   - Builds the discriminant comparison `hle := w378906 (k := k) (by omega) hl`: the discriminant-based quantity at `2^k` is bounded by that at `2^l`.\n   - **First component (uniformity at 2^2^l):** given W, p, `hΔ : W.Δ ≠ 0`, the no-CM hypothesis (binder `w624850`), `hp : p.Prime`, `hB : 2^2^l < p`, it first shows `w739633 : 2 ^ 2 ^ 3 ≤ 2 ^ 2 ^ l` via `Nat.pow_le_pow_right` (monotonicity of exponentials, using `by omega` on the exponents). It then applies the main uniformity theorem `w115672 ℚ W p` with prime bound `2 ^ 2 ^ 3 ≤ p` (via `le_trans (by norm_num) (w739633.trans hB.le)`), the no-CM hypothesis transported into the required form by `w703948 ℚ _ _ … habc W (Rat.castHom ℂ) p …`, and the side condition `¬ (p : ℤ) ∣ discr ℚ` proved by `rw [discr_rat] at h` (turning it into `(p : ℤ) ∣ 1`) and `Int.eq_one_of_dvd_one`, contradicting `hp.one_lt`.\n   - **Second component (two-curve comparison):** for W₁, W₂ with nonzero discriminants and `2^2^l < p`, given the equivariant-isomorphism hypothesis `hC`, it is discharged by `w289251 ℚ _ _ … habc W₁ W₂ p h₁ h₂ hp (hle.trans_lt (Nat.cast_lt.2 hB)) hC`.\n\n6. **Final glue (`w041520.w765667`).** `SerreUniformityRatAbove (2 ^ 2 ^ 161)` is obtained as `w041520.w118672.mpr @w436976`: rewrite the goal along the anchor equality and supply the internal theorem.\n\nThus the whole public proof is: definitional identification with `w049030`, instantiation of the parametric conjunction at (k, l) = (150, 161), projection of the first component, and transport back along the anchor. The deep number theory (uniformity at the absolute bound 2^2^3 = 256, the ABC/discriminant estimates, and the two-curve isogeny comparison) lives inside the opaque theorems `w115672`, `w703948`, `w289251`, `w074864`, `w487804`, `w378906`, invoked in `w838514`.",
+  "key_lemmas": [
+   {
+    "lean": "w041520.w685450",
+    "claim": "@SerreUniformityQuestion.SerreUniformityRatAbove = @w049030, by rfl.",
+    "role": "Anchor identifying the public predicate with its internal twin; pure definitional boilerplate."
+   },
+   {
+    "lean": "w041520.w118672",
+    "claim": "SerreUniformityRatAbove (2^2^161) = (type_of% @w436976), via congrFun of the anchor at 2^2^161.",
+    "role": "Specializes the anchor so the goal reduces to the internal theorem w436976."
+   },
+   {
+    "lean": "w436976",
+    "claim": "w049030 (2 ^ 2 ^ 161), the first projection of w772677 at (k, l) = (150, 161).",
+    "role": "The internal theorem at the required bound."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w772677",
+    "claim": "If 12*5+90 = k and k+11 = l, then w049030 (2^2^l) ∧ w935489 (2^2^l); body is w838514 hk hl.",
+    "role": "Parametric wrapper instantiating the core theorem at (150, 161)."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w838514",
+    "claim": "Under the same hypotheses, w856922 (2^2^l) holds and the two-curve property holds; proved by combining w074864/w487804 (ABC input), w378906 (discriminant bound), w115672 (main uniformity at bound 2^2^3), w703948 (no-CM transport), w289251 (two-curve comparison), and discr_rat.",
+    "role": "The actual mathematical content: derives uniformity at 2^2^l from uniformity at the absolute bound 256."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w115672",
+    "claim": "Opaque statement (w731494): the main uniformity theorem for Weierstrass curves over ℚ at prime bound 2^2^3, invoked as w115672 ℚ W p hΔ hp (2^2^3 ≤ p) (no-CM side condition) (transported no-CM hypothesis).",
+    "role": "Deep input: full Galois surjectivity on p-torsion for p ≥ 256."
+   },
+   {
+    "lean": "w387988.w703948",
+    "claim": "Opaque statement (w830090): transports the no-CM hypothesis into the form required by w115672, using the ABC input habc and the prime bound.",
+    "role": "Hypothesis transport for the main uniformity theorem."
+   },
+   {
+    "lean": "w387988.w289251",
+    "claim": "Opaque statement (w000898): the two-curve comparison — from equivariant isomorphism of p-torsion of W₁, W₂ above the bound, produces a finite-kernel Galois-equivariant homomorphism given by polynomial ratios.",
+    "role": "Discharges the second conjunct of w838514 (property w935489)."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w074864",
+    "claim": "From ε ≥ 0 and the opaque condition w481361 ε (2^A), derives the height-bound condition w897408 ℚ (1+ε) A; applied with ε = 1/6 (from w487804 hk).",
+    "role": "Arithmetic input habc feeding w703948 and w289251."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w487804",
+    "claim": "For 12n+90 = k, the condition w481361 (1/(n+1)) (2 ^ w159316 k) holds; applied at n = 5, k = 150.",
+    "role": "Diophantine-approximation input to the ABC inequality."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w378906",
+    "claim": "For 8 ≤ k and k+11 = l, the discriminant-based quantity at 2^k is ≤ that at 2^l (opaque w085345).",
+    "role": "Provides hle : the bound at 2^k is dominated by the bound at 2^l, used to convert 2^2^l < p into the prime bounds required by w703948/w289251."
+   },
+   {
+    "lean": "w935489",
+    "claim": "Two-curve property: for W₁, W₂ over ℚ and prime p > B, equivariant isomorphism of p-torsion implies existence of a finite-kernel Galois-equivariant isogeny given by polynomial ratios.",
+    "role": "Second conjunct of the parametric theorem; not needed for the public statement."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding: the public predicate is literally the internal predicate, so the anchor is proved by rfl and transport is by congrFun/mpr.",
+   "Instantiation of a parametric conjunction at (k, l) = (150, 161) with norm_num side conditions.",
+   "Monotonicity of exponentials (Nat.pow_le_pow_right) to chain 2^2^3 ≤ 2^2^l < p.",
+   "ABC-type inequality (w487804 + w074864) and discriminant comparison (w378906) feeding the main uniformity theorem w115672.",
+   "Contradiction argument for the side condition ¬(p:ℤ) ∣ discr ℚ: discr ℚ = 1 (discr_rat), so p ∣ 1 contradicts p.Prime.",
+   "Hypothesis transport (w703948) to convert the no-CM hypothesis into the form expected by the main theorem."
+  ],
+  "verbosity_notes": [
+   "The chain w041520.w685450 → w041520.w118672 → w041520.w765667 (rfl anchor, congrFun, mpr) is pure boilerplate; since the two predicates are definitionally equal, the final theorem could be just `@w436976` with the elaborator unfolding the definition.",
+   "w772677 is a trivial wrapper around w838514 (its body is `w838514 hk hl`), and w436976 is just its `.1` projection.",
+   "The genuinely deep results (w115672, w703948, w289251, w074864, w487804, w378906) are stated as opaque aliases (w731494, w830090, w000898, w897408, w481361, w085345), so the visible proof of w838514 is short but hides all number theory.",
+   "The public statement file also defines StrongUniformity, SerreUniformity, LargeImageAbove, Statement and the GaloisImages namespace; none of these are used by the proved theorem w041520.w765667.",
+   "The no-CM hypothesis in w838514 is bound under the auto-generated name w624850 and is applied as `w624850 _` (to a specific embedding) when feeding w703948."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w041520.w765667",
+    "why": "Since SerreUniformityRatAbove and w049030 are definitionally equal, the theorem can be proved directly by `@w436976` (or `exact @w436976`), eliminating the anchor w041520.w685450, the congrFun step w041520.w118672, and the mpr glue."
+   },
+   {
+    "lean": "w439130.v850939.v567216.w772677",
+    "why": "It is a one-line wrapper around w838514; w436976 could call w838514 directly and project `.1`."
+   },
+   {
+    "lean": "w041520.w685450",
+    "why": "The rfl anchor is only needed to make the opaque type_of% formulation work; with defeq it is unnecessary."
+   }
+  ],
+  "remaining_gaps": [
+   "The statements of w115672 (w731494), w703948 (w830090), w289251 (w000898), w074864's conclusion w897408, w487804's hypothesis w481361, and w378906's statement w085345 are opaque; their exact ordinary-mathematics content is inferred from usage.",
+   "The bodies of w999710, w970423, w856922 (and the identifiers w624850, w739633, discr_rat) were not provided; the identification of w856922 with the uniformity property is inferred from w772677 typing w838514's result as w049030 (2^2^l).",
+   "The exact hypothesis list of w115672 (in particular the form of its side-condition argument `fun h => …` and the no-CM argument) is only partially known.",
+   "The other public definitions (StrongUniformity, SerreUniformity, LargeImageAbove, Statement, GaloisImages) are not exercised by this spine."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 9153,
+  "total_tokens": 16089,
+  "completion_tokens": 6936,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2594
+  }
+ },
+ "finish_reason": "stop"
+}

@@ -1,0 +1,168 @@
+{
+ "spine": "project-11__EffectiveRoth",
+ "project": "project-11",
+ "statement": "EffectiveRoth",
+ "status": "ok",
+ "prompt_est_tokens": 17972,
+ "result": {
+  "statement_plain": "Define the explicit threshold H(e,n) = 2^(2^64 · (n+1)^6 · (⌊log₂(e(n+1))⌋ + 2)^5). The proposition EffectiveRoth.Statement asserts an effective Roth-type approximation bound: for every n : ℕ, every integer polynomial f with 2 ≤ f.natDegree whose image in ℚ[x] is irreducible, every real root α of f, and all integers x, y with 0 < y, if H(deg f, n) · (1 + log(∑_{i ∈ f.support} |f_i|)) ≤ log y, then (y : ℝ)^(-2 - 1/(n+1)) < |α - x/y|. Here ∑_{i ∈ f.support} |f_i| is the L1 norm of the coefficient vector of f.",
+  "proof_sketch": "1. **Public wrapper (no mathematical content).** `w310549.w765667 : EffectiveRoth.Statement := @w403962.w926509.w958262`. Its typechecks are purely definitional: `w310549.w118672` (proved by `rfl`) identifies `EffectiveRoth.Statement` with `type_of% @w403962.w926509.w958262`, and `w310549.w685450` (also `rfl`) identifies `rothExplicitThreshold` with the external `w403962.w926509.w943374`, which is defined by the identical formula. So the public theorem is a verbatim copy of the external theorem.\n\n2. **Public theorem.** `w403962.w926509.w958262` (liouville_irrationality_measure) states exactly the desired inequality with `w943374` in place of `rothExplicitThreshold`. Its proof is the single term `w978737 _ n hf f rfl hirr α hα x y hy hC`: instantiate the explicit-bound property at degree `d := f.natDegree` and parameter `t := n`, supplying `rfl` for the `f.natDegree = d` argument.\n\n3. **Explicit-bound property.** `w403962.w926509.w978737` (explicit_upper_bound_exists) proves `w006371 (fun d t => 2^(2^64*(t+1)^6*(Nat.log 2 (d*(t+1))+2)^5))`, where `w006371 C := ∀ d t, 2 ≤ d → w901609 d (1/(t+1)) (C d t)`. The predicate `w901609 d ε C` is opaque, but from the application sites it is the statement: for every degree-`d` irreducible integer polynomial `f`, real root `α`, and integers `x, y` with `0 < y`, if `C*(1 + log ‖f‖₁) ≤ log y` then `y^(-(2+ε)) < |α - x/y|` (with ‖f‖₁ = `v804937 f` = sum of absolute coefficient values). After `intro d t hd f h₁ h₂ α h₃ x y hy hC`, the proof is `refine w730895 _ (w160844 ...) d t hd f h₁ h₂ α h₃ x y hy (le_trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 ?_) ?_) hC)`. The hypothesis `hC` concerns the threshold `w943374 d t`, whereas `w730895` yields the bound `w246411 C d t` (aux_bound_C); the transport needs (i) `(w246411 C d t : ℝ) ≤ (w943374 d t : ℝ)` and (ii) `0 ≤ 1 + Real.log ‖f‖₁`.\n\n4. **Glue data.** `w403962.w926509.w160844` (admissible_bound_via_main_diophantine) produces `w110591 w433496 C` for the bound family `C n d t = w836684 (w283155 (J₀ n (w002529 n d t)) (Q n (w002529 n d t)) (w002529 n d t)) d` with `J₀ = Q = w761092 w257939 3 2`. Its four inputs are: (a) the pointwise smoothness instance `fun n d t hn _ => w794403 (Fin 3) Unit (Fin 2) n 2 3 _ (by simp) (by simp) (by simp) (by norm_num) (w295436 n d t).2.1 (by omega) (w295436 n d t).1 (by ...)`, instantiating `w794403 : w564828.w877623 v285448 (w761092 w257939)` (multisorted_complexity_relation) with the bounds `n ≤ w002529 n d t`, `3 ≤ w002529 n d t`, `4*(d+2) ≤ w002529 n d t` from `w295436` (bounds_on_opaque_function_w002529); (b) `w369220 : w799813 w002529 w433496` (admissible_bound_existence), whose body is the 12-argument application `w731015 w337580 w933958 w372231 w614909 w630417 w998577 w293164 w788935 w813999 w114071 w791463`; (c) `w294477 : w155979` (restatement_of_w155979); (d) `w952621 : w231272` (bound_propagation_instance). Its body destructures `hP n d t hn hd κ hκ hβ` into `⟨K, h, e, t₀, hG, hN⟩` and finishes with `w684443 (hS d _ _ hd (fun F' hF' ha => hL n d _ K h e t₀ _ _ _ hd hG hN (hC n d t hn hd) F' hF' ha) F hF)`: feed the log-bound property (from `hL`, using the parameter data `hG`/`hN` and pointwise smoothness) into the propagation lemma `hS`, then weaken `κ+β` to `κ` via `w684443`.\n\n5. **Transfer.** `w403962.w926509.w730895` (main_result_16800, proving `w829334` = final_conjecture) takes `C` and `hC : w110591 adm C`, and for `d t hd` applies `w958552` (liouville_type_lower_bound) with real bound `C := (C (w591814 d t) d (w149115 t) : ℝ)` (nonnegative by `Nat.cast_nonneg`). Its `3 ≤ d` hypothesis is discharged by `w546622` (admissible_filtration_liouville_bound) with `adm := w433496`, the glue data `hC`, and `hK := w015259 (by omega) t` (admissibility_of_filtration: `w433496 (w591814 d t) d (2 + 5/(6*(t+1)))` for `1 ≤ d`). `w958552` concludes `w901609 d (1/(t+1)) ((d+4)*(C + 8*(d+2)*(t+1)))`, which after `unfold w246411; push_cast` is exactly the goal.\n\n6. **Side goal 1: threshold domination.** Prove the ℕ inequality `w246411 C d t ≤ 2^(2^64*(t+1)^6*(Nat.log 2 (d*(t+1))+2)^5)`. Set `P := Nat.log 2 (d*(t+1)) + 2`; then `3 ≤ P` and `d*(t+1) ≤ 2^P` (from `Nat.lt_pow_succ_log_self one_lt_two` and `w968797`). Hence `d ≤ 2^P` and `t+1 ≤ 2^P`, and `n := w591814 d t` (aux_param_d_t) satisfies `26 ≤ n` and `n ≤ 12*P*(t+1)^2` (unfold + nlinarith, using `1 ≤ Nat.log 2 d` from `2 ≤ d`), so `n ≤ 2^(5*P)` via the power calculus `w660243`, `v908994`, `v315885`, `w968797`. Then `w431419` (partition_function_upper_bound_w431419) gives `w002529 n d (w149115 t) ≤ 2^(45*(P*n))`, and `w641949` (ramsey_type_upper_bound) upgrades this to `w761092 w257939 3 2 n k ≤ 2^(2^51*(P^2*n^2*n))` for `k := w002529 n d (w149115 t)`. Arithmetic facts: `top : P^2*n^2*n ≤ 1728*((t+1)^6*P^5)` (via `Nat.pow_le_pow_left n₂` and `ring`), `low : P*n ≤ P^2*n^2*n`, `u : 26*P ≤ P*n`, `w451989 : d+4 ≤ 2^(P+1)`, `d₂ : d+2 ≤ 2^(P+1)`. Unfolding `w246411`, `w836684`, `w283155`, the final `exact` chains these through `v637389`, `v330263`, `v908994`, `v315885` and closes with `w968797 ... (by omega)`, using `2^51*1728 ≤ 2^64`.\n\n7. **Side goal 2: nonnegativity.** `v804937 f = ((∑ i ∈ f.support, |f.coeff i| : ℤ) : ℝ)` by `simp [v804937]`; then `add_nonneg zero_le_one (Real.log_intCast_nonneg _)` gives `0 ≤ 1 + Real.log ‖f‖₁`.\n\n8. **Conclusion.** `w958262` packages the instance of `w978737`; `w765667` is the public theorem by the two `rfl` anchors. The mathematical content is an explicit effective Roth bound obtained via the transfer chain admissible_with_bound (glue) → final_conjecture → liouville_type_lower_bound, with the only explicit computation being the doubly-exponential threshold domination.",
+  "key_lemmas": [
+   {
+    "lean": "w310549.w765667",
+    "claim": "EffectiveRoth.Statement holds; body is exactly @w403962.w926509.w958262.",
+    "role": "Public theorem; pure wrapper, no content."
+   },
+   {
+    "lean": "w310549.w118672",
+    "claim": "EffectiveRoth.Statement = (type_of% @w403962.w926509.w958262), by rfl.",
+    "role": "Definitional anchor letting the wrapper typecheck."
+   },
+   {
+    "lean": "w310549.w685450",
+    "claim": "@rothExplicitThreshold = @w403962.w926509.w943374, by rfl.",
+    "role": "Definitional anchor identifying the public threshold with the external one."
+   },
+   {
+    "lean": "w403962.w926509.w958262",
+    "claim": "The explicit Roth inequality for w943374: threshold*(1+log L1) ≤ log y implies y^(-2-1/(n+1)) < |α - x/y|.",
+    "role": "Public theorem; proof is w978737 _ n hf f rfl hirr α hα x y hy hC."
+   },
+   {
+    "lean": "w403962.w926509.w978737",
+    "claim": "w006371 (fun d t => 2^(2^64*(t+1)^6*(Nat.log 2 (d*(t+1))+2)^5)): the concrete threshold satisfies the target predicate for all d ≥ 2.",
+    "role": "Main workhorse; refines w730895 with glue data w160844 and converts hC."
+   },
+   {
+    "lean": "w403962.w926509.w730895",
+    "claim": "w829334 (final_conjecture): from admissible_with_bound adm C, prove w901609 d (1/(t+1)) (w246411 C d t).",
+    "role": "Transfer step; applies w958552 with C := (C (w591814 d t) d (w149115 t) : ℝ)."
+   },
+   {
+    "lean": "w403962.w926509.w160844",
+    "claim": "admissible_bound_via_main_diophantine: from pointwise smoothness, w799813, w155979, w231272, prove w110591 adm (fun n d t => w836684 (w283155 (J₀ n (w002529 n d t)) (Q n (w002529 n d t)) (w002529 n d t)) d).",
+    "role": "Glue theorem producing the admissible bound family fed to w730895."
+   },
+   {
+    "lean": "w403962.w926509.w958552",
+    "claim": "liouville_type_lower_bound: from 0 ≤ C and a d≥3 denominator-form bound with exponent 2+11/(12*(t+1)), prove w901609 d (1/(t+1)) ((d+4)*(C+8*(d+2)*(t+1))).",
+    "role": "General transfer from denominator form to the target predicate; handles d=2 separately (per glossary)."
+   },
+   {
+    "lean": "w403962.w926509.w546622",
+    "claim": "admissible_filtration_liouville_bound: under w110591 adm C and admissibility of (w591814 d t, d, 2+5/(6*(t+1))), the denominator-form bound holds for 3 ≤ d.",
+    "role": "Supplies the d≥3 hypothesis required by w958552."
+   },
+   {
+    "lean": "w403962.w926509.w015259",
+    "claim": "admissibility_of_filtration: w433496 (w591814 d t) d (2 + 5/(6*(t+1))) for 1 ≤ d.",
+    "role": "Provides the admissibility hK used by w546622."
+   },
+   {
+    "lean": "w403962.w926509.w369220",
+    "claim": "w799813 w002529 w433496 (admissible_bound_existence); body is w731015 applied to twelve opaque component theorems.",
+    "role": "hP hypothesis for w160844."
+   },
+   {
+    "lean": "w403962.w926509.w294477",
+    "claim": "w155979 (log_bound_from_main_w155979), proved by a long by_contra argument using the main property to produce D.",
+    "role": "hL hypothesis for w160844; a restatement of an existing proposition."
+   },
+   {
+    "lean": "w403962.w926509.w952621",
+    "claim": "w231272 (bound_propagation_w231272), proved via reduction w819138 to a transformed polynomial and height comparison w292945/w278640.",
+    "role": "hS hypothesis for w160844; a restatement."
+   },
+   {
+    "lean": "w439130.w873140.w794403",
+    "claim": "w564828.w877623 v285448 (w761092 w257939) (multisorted_complexity_relation).",
+    "role": "Pointwise admissibility instance for the specific bound family, instantiated in w978737."
+   },
+   {
+    "lean": "w403962.w926509.w295436",
+    "claim": "n ≤ w002529 n d t ∧ 3 ≤ w002529 n d t ∧ 4*(d+2) ≤ w002529 n d t.",
+    "role": "Bounds used to instantiate the pointwise admissibility hypothesis."
+   },
+   {
+    "lean": "w403962.w926509.w431419",
+    "claim": "partition_function_upper_bound_w431419: w002529 n d (w149115 t) ≤ 2^(45*(P*n)) under 3≤P, 26≤n, n≤2^(5P), d≤2^P, d*(t+1)≤2^P.",
+    "role": "First side goal of w978737, applied with n := w591814 d t."
+   },
+   {
+    "lean": "w403962.w926509.w641949",
+    "claim": "ramsey_type_upper_bound: w761092 w257939 3 2 n k ≤ 2^(2^51*(P^2*n^2*n)) under the same hypotheses plus k ≤ 2^(45*(P*n)).",
+    "role": "Converts the partition bound into the explicit double-exponential threshold bound."
+   },
+   {
+    "lean": "w403962.w926509.w684443",
+    "claim": "From w123670 d (κ+β) 0 C F deduce w123670 d κ β C F.",
+    "role": "Weakening used inside w160844's body."
+   },
+   {
+    "lean": "w403962.w926509.w968797",
+    "claim": "x ≤ 2^a → a ≤ b → x ≤ 2^b (with v908994, v315885, v637389, v330263, w660243 for mul/pow/add closure).",
+    "role": "Private power-of-two calculus used throughout the threshold-domination arithmetic."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional identification (rfl) of the public statement and threshold with their external counterparts, so the wrapper carries no content.",
+   "Hypothesis transport by monotonicity: mul_le_mul_of_nonneg_right + Nat.cast_le to replace the glue bound w246411 C d t by the explicit threshold w943374 d t.",
+   "Glue/transfer architecture: pointwise admissibility + parameter existence + log-bound + propagation ⇒ admissible_with_bound ⇒ final_conjecture ⇒ liouville_type_lower_bound.",
+   "Explicit power-of-two arithmetic calculus: x ≤ 2^a closed under multiplication (v908994), powers (v315885), addition (v637389, v330263), and exponent monotonicity (w968797).",
+   "Case split d = 2 vs d ≥ 3 inside liouville_type_lower_bound (per glossary; proof body not shown).",
+   "omega/nlinarith for arithmetic side conditions; generalize to treat opaque subterms as atoms.",
+   "Restatement lemmas (w294477, w952621) used to feed named hypotheses into the glue theorem w160844."
+  ],
+  "verbosity_notes": [
+   "w310549.w765667, w310549.w118672, w310549.w685450 are pure wrappers/anchors; all mathematical content lies in w958262 and w978737.",
+   "w294477 and w952621 merely restate w155979 and w231272; they exist to be passed as named hypotheses to w160844.",
+   "w369220's body is a single 12-argument application of w731015 to opaque component theorems — glue only.",
+   "The first side goal of w978737 is one enormous exact term nesting six power lemmas; it is a single arithmetic fact that deserves a named lemma.",
+   "w641949 and w431419 are long manual power-arithmetic chains; much of the length comes from generalizing opaque subterms (R, D, W) and threading explicit constants.",
+   "w294477's proof is a long by_contra argument; it is the substantive content of log_bound_from_main_w155979, not padding, but it is presented as a restatement."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w310549.w118672",
+    "why": "rfl anchor; unnecessary if w765667 is stated directly at EffectiveRoth.Statement."
+   },
+   {
+    "lean": "w310549.w685450",
+    "why": "rfl anchor; only needed because the public def duplicates the external threshold formula."
+   },
+   {
+    "lean": "w294477",
+    "why": "Restatement of w155979; the original proof could be passed directly to w160844."
+   },
+   {
+    "lean": "w952621",
+    "why": "Restatement of w231272; same redundancy."
+   },
+   {
+    "lean": "w369220",
+    "why": "Opaque 12-argument application; could be a single named theorem or assumption."
+   },
+   {
+    "lean": "w403962.w926509.w978737",
+    "why": "The threshold-domination exact term should be factored into a standalone lemma (aux_bound_C ≤ w943374)."
+   }
+  ],
+  "remaining_gaps": [
+   "The bodies of the predicates w901609, w110591, w829334, w799813, w155979, w231272, w459539, w123670, w053542, w428036, v285448, w877623, w433496, w000119 are opaque; their statements are reconstructed from usage.",
+   "w958552's proof is not shown (signature only); the glossary's account of its ingredients (exists_coprime_representative, liouville_type_inequality, log_product_upper_bound_w187646, log_bound_implies_power_le, liouville_lower_bound) and the d=2 case split are open.",
+   "The exact instantiation arguments of w794403 in w978737 (Fin 3, Unit, Fin 2, n, 2, 3, _) and the four tactic side-conditions are only partially transcribed.",
+   "w885794, w356611, w909624, w673512, w885786, w879222, v533259, w847092 are opaque definitions; the arithmetic in w431419/w641949 treats them as atoms.",
+   "The conversion step's exact real inequality (w246411 C d t ≤ w943374 d t) is inferred from the shape of mul_le_mul_of_nonneg_right (Nat.cast_le.2 ?_) ?_; the precise bound family C passed to w730895 is inferred from w160844's type."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 30944,
+  "total_tokens": 58144,
+  "completion_tokens": 27200,
+  "completion_tokens_details": {
+   "reasoning_tokens": 20971
+  }
+ },
+ "finish_reason": "stop"
+}

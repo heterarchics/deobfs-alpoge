@@ -1,0 +1,169 @@
+{
+ "spine": "project-10__SzpiroConjectureSharp",
+ "project": "project-10",
+ "statement": "SzpiroConjectureSharp",
+ "status": "ok",
+ "prompt_est_tokens": 9665,
+ "result": {
+  "statement_plain": "The public goal `SzpiroConjectureSharp.Statement` is the conjunction `OverField ∧ OverRationals`. `OverField` asserts that the explicit constant C d m = 7 * 2^(2^((d+3)!^160 * (36m+42)^2)) + 72 simultaneously witnesses three sharp Szpiro-type bounds over every number field F of degree d: for every Weierstrass curve W/F with W.Δ ≠ 0, logMinDisc W ≤ (6 + 1/(m+1)) * (logTameCond W + log |disc F| / d) + C d m, and the same right-hand side bounds absoluteLogHeight (jInv W) and naiveCurveHeight W. `OverRationals` asserts that for every globally minimal Weierstrass curve W over ℤ with W.Δ ≠ 0, every n : ℕ, and B = sizeRoot (1/(n+6)) (integerConstant (n+5)) (conductor (W.baseChange ℚ)) — where sizeRoot ε K N = 6 * (K * (36N)^(1+ε))^(1/(2*(1-5ε))), integerConstant n = tower 3 (12n+90) with tower 0 x = x, tower (h+1) x = 2^(tower h x), and conductor the finite product over primes of p^(local Ogg/conductor exponent) — one has max(|W.c₄|^3, |W.c₆|^2, 1728*|W.Δ|) ≤ B^12, faltingsHeightInt W ≤ log B, and for every k ≥ 1, tamagawaProduct W ≤ (2k)^(2^k) * B^(12/k). The supplied spine proves only the `OverRationals` half (theorem w345333.w765667); no proof of `OverField`, and hence of the full conjunction `Statement`, appears in the material given.",
+  "proof_sketch": "**Goal.** `SzpiroConjectureSharp.Statement = OverField ∧ OverRationals`. The supplied material establishes only the second conjunct, via `w345333.w765667 : OverRationals`. The sketch below follows that chain; the `OverField` half is a genuine gap (see remaining gaps).\n\n**1. Definitional anchors (public definitions = internal twins).** The public file re-states a library of internal definitions; the first job is to identify them.\n- `w345333.w280367 : tower = w351061.w719260` by `rfl` (both are the recursion `0,x ↦ x`, `h+1,x ↦ 2^(…)`).\n- `w345333.w168392 : sizeRoot = w387988.w707298` by `rfl`.\n- `w345333.w049004 : IsGloballyMinimal = w387988.w588313` by `rfl`.\n- `w345333.w199515 : faltingsHeightInt = w387988.w217776` by `rfl`.\n- `w345333.w292032 : tamagawaProduct = w387988.w283458` by `rfl`. (The glossary calls `w283458` `conductor_product`, but its body is `∏ᶠ p, w111975 (W.baseChange ℤ_[p])` with `w111975 = localIndex` (`w345333.w950283`), so it really is the product of local indices — the glossary name is a misnomer, the identification is sound.)\n- `w345333.w382389 : integerConstant = w439130.w363232.w704592` by `funext n; unfold …; rw [w345333.w280367]`.\n\n**2. Deepest anchor: the Ogg-value set.** `w345333.w333539 : oggValues = w387988.w007212.w125112`. Proof: `funext p _ E; ext f; constructor`, then in each direction `rintro ⟨W, κ, h1, h2, h3⟩` and a case analysis on the Kodaira symbol. The nine public constructors `typeI n, typeII, typeIII, typeIV, typeIStar 0, typeIStar (n+1), typeIVStar, typeIIIStar, typeIIStar` are matched one-by-one to the internal constructors `w316087 n, w795114, w832021, w312668, w401001 0, w401001 (n+1), w164508, w254273, w977806`, re-packaging the same witness `(W, h1, h2, h3)`. This works because `componentCount` and `w514445` agree constructor-by-constructor (`max n 1, 1, 2, 3, n+5, 7, 8, 9`) and `IsTateForm`/`w727919` are definitionally the same conditions (via `w345333.w685450`).\n\n**3. Conductor exponent and conductor.** `w345333.w268921 : conductorExponent = w171622` by `funext p _ E; unfold …; rw [w345333.w333539]` (both are `sInf` of the identified set). Then `w345333.w716796 : conductor = v579723` by `funext E; unfold …; rw [w345333.w268921]` (both are the finite product `∏ᶠ p, p^(…)`).\n\n**4. Bridge to the internal theorem.** `w345333.w118672 : OverRationals = (type_of% w439130.v850939.v215566.w066376)`. Proof: `unfold SzpiroConjectureSharp.OverRationals`, then rewrite with the six anchors `w716796, w382389, w168392, w049004, w199515, w292032`. After these rewrites the public proposition is syntactically the statement of `w066376`, so the equality closes (the `first | … done | … rfl` wrapper is redundant padding — one branch suffices).\n\n**5. The substantive rational theorem.** `w066376 (n) (W) (hΔ : W.Δ ≠ 0) (hW : w588313 W) (B) (hB : B = w707298 (1/((n+5)+1)) (w704592 (n+5)) (v579723 (W.baseChange ℚ)))` concludes the three bounds. Proof: `subst hB`, then `refine w322033 _ _ (by positivity) ?_ ?_ (w169102 (n+5)) W hΔ hW _ rfl`, i.e. instantiate the master theorem `w322033 : w906181` at `ε = 1/(n+6)`, `K = w704592 (n+5)`, `N = v579723 (W.baseChange ℚ)`. The side conditions are discharged by: `positivity` for `0 < ε`; `one_div_lt_one_div_of_lt (by norm_num) (by linarith)` using `(0:ℝ) ≤ n` for `ε < 1/5`; and `exact_mod_cast (Nat.one_le_two_pow : 1 ≤ 2 ^ w719260 2 (12*(n+5)+90))` for `1 ≤ K`.\n\n**6. The constant satisfies the ABC hypothesis.** `w169102 (n) : w481361 (1/(n+1)) (w704592 n) := w398142 n`, where `w398142 : w351061.w773498 := w873140.v942309.1` and `w873140.v942309 : w773498 ∧ w704086`. Here `w481361 ε K` is the ABC inequality: for all positive coprime `a,b` with `a+b=c`, `(c:ℝ) ≤ K * (w856042 (a*b*c))^(1+ε)`, `w856042` being the radical. So the explicit constant `tower 3 (12n+90)` is asserted to satisfy the ABC inequality at `ε = 1/(n+1)` for every `n`; the actual verification lives inside the opaque `w873140.v942309`.\n\n**7. Assembly of the master theorem.** `w322033 : w906181 := w190578 w137817 w174176`. The combinator `w190578 (hdvd : w146202) (w704457 : w093067) : w906181 := w689739 hdvd w704457`, and `w689739 : w335321` (conjecture A: conductor divisibility + conductor bounds ⇒ the parameterized bound). Its two inputs are `w137817 : w146202 := (w385480 w774172).1` (the first component of the exported conductor theorem) and `w174176 : w093067 := w740392 w661081 w975168 w831795 w705368 w807861` (the p-adic main theorem applied to Tate minimality, valuation bounds, invariance, and the two conductor-exponent bounds). `w906181` is the fully visible master statement: for `0 < ε < 1/5`, `1 ≤ K`, `w481361 ε K`, every minimal `W/ℤ` with `Δ ≠ 0` and `N = v579723 (W.baseChange ℚ)` satisfies the coefficient bound `≤ w707298 ε K N ^ 12`, the Faltings-height bound `w217776 W ≤ log (w707298 ε K N)`, and the tamagawa-product bound `(w283458 W : ℝ) ≤ (2k)^(2^k) * w707298 ε K N^(12/k)` for `k ≥ 1`.\n\n**8. Conclusion of the rational half.** `w345333.w765667 : OverRationals := w345333.w118672.mpr w066376` — transport across the propositional equality from step 4.\n\n**9. What is missing.** `Statement` would be `⟨OverField-proof, w345333.w765667⟩`, but no `OverField` proof (and no theorem of `Statement` itself) occurs in the supplied source.",
+  "key_lemmas": [
+   {
+    "lean": "w345333.w280367",
+    "claim": "SzpiroConjectureSharp.AbcStatement.tower = w351061.w719260 (iterated exponential tower), by rfl.",
+    "role": "Anchor identifying the public tower with its internal twin; used by w382389."
+   },
+   {
+    "lean": "w345333.w382389",
+    "claim": "integerConstant = w439130.w363232.w704592, i.e. integerConstant n = tower 3 (12n+90) = w719260 3 (12n+90); funext + unfold + rw w280367.",
+    "role": "Anchor for the explicit ABC constant; one of the six rewrites in the bridge w118672."
+   },
+   {
+    "lean": "w345333.w168392",
+    "claim": "sizeRoot = w387988.w707298, i.e. 6*(K*(36N)^(1+ε))^(1/(2*(1-5ε))), by rfl.",
+    "role": "Anchor for the bound B; rewrite in the bridge."
+   },
+   {
+    "lean": "w345333.w049004",
+    "claim": "IsGloballyMinimal = w387988.w588313 (minimal |Δ| among rational ℤ-models), by rfl.",
+    "role": "Anchor for the minimality hypothesis; rewrite in the bridge."
+   },
+   {
+    "lean": "w345333.w199515",
+    "claim": "faltingsHeightInt = w387988.w217776 = -(1/2)*log(curveArea of the complex model), by rfl.",
+    "role": "Anchor for the Faltings height; rewrite in the bridge."
+   },
+   {
+    "lean": "w345333.w292032",
+    "claim": "tamagawaProduct = w387988.w283458 = ∏ᶠ p, localIndex (W.baseChange ℤ_[p]), by rfl.",
+    "role": "Anchor for the tamagawa product; rewrite in the bridge. Resolves the glossary's misleading name 'conductor_product'."
+   },
+   {
+    "lean": "w345333.w333539",
+    "claim": "oggValues = w387988.w007212.w125112, by extensionality and a nine-case match between KodairaSymbol and w594332 (typeIStar split into 0 and n+1).",
+    "role": "Deepest anchor: identifies the local Ogg/conductor-candidate set."
+   },
+   {
+    "lean": "w345333.w268921",
+    "claim": "conductorExponent = w171622 (sInf of the identified candidate set), via funext, unfold, rw w333539.",
+    "role": "Intermediate anchor for the local conductor exponent."
+   },
+   {
+    "lean": "w345333.w716796",
+    "claim": "conductor = w387988.w007212.v579723 (∏ᶠ p, p^conductorExponent), via funext, unfold, rw w268921.",
+    "role": "Anchor for the global conductor; rewrite in the bridge."
+   },
+   {
+    "lean": "w345333.w118672",
+    "claim": "OverRationals = (type_of% w439130.v850939.v215566.w066376), by unfolding and rewriting with the six anchors.",
+    "role": "Bridge reducing the public proposition to the internal theorem w066376."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w066376",
+    "claim": "For W/ℤ with Δ ≠ 0, globally minimal, and B = w707298 (1/(n+6)) (w704592 (n+5)) (v579723 (W.baseChange ℚ)), the coefficient, Faltings-height and tamagawa-product bounds hold; proof: subst hB, apply w322033 with w169102 (n+5), discharging 0<ε by positivity, ε<1/5 by one_div_lt_one_div_of_lt, 1≤K by Nat.one_le_two_pow.",
+    "role": "The substantive rational-curve theorem."
+   },
+   {
+    "lean": "w439130.w363232.w169102",
+    "claim": "w481361 (1/(n+1)) (w704592 n) for all n, i.e. the ABC inequality at ε = 1/(n+1) with constant tower 3 (12n+90); := w398142 n.",
+    "role": "Supplies the constant hypothesis required by w066376."
+   },
+   {
+    "lean": "w439130.w398142",
+    "claim": "w351061.w773498 (∀ n, abc_inequality (1/(n+1)) (tower 3 (12n+90))) := w873140.v942309.1, the first component of a conjunction with w704086.",
+    "role": "Source of the constant property; the actual verification is opaque."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w322033",
+    "claim": "w906181 (the parameterized master bound) := w190578 w137817 w174176.",
+    "role": "Master theorem instantiated by w066376."
+   },
+   {
+    "lean": "w387988.w190578",
+    "claim": "w146202 → w093067 → w906181, := w689739 hdvd w704457.",
+    "role": "Combinator turning conductor divisibility and conductor bounds into the master bound."
+   },
+   {
+    "lean": "w387988.w689739",
+    "claim": "w335321 (conjecture A: the two conductor hypotheses imply the parameterized bound).",
+    "role": "Main analytic assembly; body opaque in the supplied material."
+   },
+   {
+    "lean": "w387988.w137817",
+    "claim": "w146202 (conductor divisibility) := (w385480 w774172).1.",
+    "role": "First input to the master combinator."
+   },
+   {
+    "lean": "w387988.w174176",
+    "claim": "w093067 (conductor bounds) := w740392 w661081 w975168 w831795 w705368 w807861.",
+    "role": "Second input to the master combinator."
+   },
+   {
+    "lean": "w345333.w765667",
+    "claim": "OverRationals := w345333.w118672.mpr w066376.",
+    "role": "Top-level proof of the rational half of Statement."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional identification of public definitions with internal library twins, mostly by rfl.",
+   "funext + unfold + rewrite for function-valued definitions (integerConstant, conductorExponent, conductor, oggValues).",
+   "Set extensionality plus a nine-case analysis on the inductive type KodairaSymbol (with typeIStar split into 0 and n+1) to match the internal inductive w594332.",
+   "Transport of a proposition across a propositional equality: w118672.mpr w066376.",
+   "Instantiation of a parameterized master theorem w906181 at ε = 1/(n+6), K = tower 3 (12(n+5)+90), N = conductor.",
+   "Side-condition discharge by positivity, norm_num/linarith, one_div_lt_one_div_of_lt, Nat.one_le_two_pow, exact_mod_cast.",
+   "Application of a two-hypothesis combinator w190578 to the conductor-divisibility and conductor-bounds inputs."
+  ],
+  "verbosity_notes": [
+   "w345333.w118672 and w345333.w716796 wrap identical rewrite sequences in `first | (rw [...]; done) | (rw [...]; rfl)`; the two branches differ only in the closing tactic, so one branch (or a plain `rw`/`simp only`) suffices.",
+   "w345333.w333539 performs a manual nine-branch correspondence between KodairaSymbol and w594332 in both directions; this could be compressed by exhibiting an equivalence of the two inductive types plus agreement of componentCount/w514445 and IsTateForm/w727919, then closing with simp/aesop.",
+   "w345333.w685450 bundles six independent rfl facts (HasCoefficientOrders, HasCuspAtOrigin, cubicDisc, HasStarOrders, SatisfiesStarCondition, IsModelOf) into one conjunction; none of them is referenced by the bridge w118672, so it is scaffolding relative to the proved chain.",
+   "The anchors w345333.w259046 (twoCubic), w345333.w533604 (curveArea), w345333.w950283 (localIndex), w345333.w985711 (nonsingularPoints) are not in w118672's rewrite list; they are extra definitional identifications, harmless but unused by the bridge.",
+   "w066376's proof is short, but the `refine … ?_ ?_ …` plus two bullets could be a single `refine w322033 _ _ (by positivity) (by …) (by exact_mod_cast …) …`.",
+   "Architecturally, the proof is a long chain of definitional re-identifications before any mathematics; the genuine mathematical content (the ABC verification for tower 3 (12n+90), and the analytic assembly in w689739) sits in opaque declarations and is only paraphrased here."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w345333.w118672",
+    "why": "Replace the duplicated `first | … done | … rfl` by a single `rw [w716796, w382389, w168392, w049004, w199515, w292032]` (or `simp only` of the six anchors); the two branches are identical up to the closing tactic."
+   },
+   {
+    "lean": "w345333.w716796",
+    "why": "Same redundant `first` wrapper; a single `rw [w268921]` after `unfold` suffices."
+   },
+   {
+    "lean": "w345333.w333539",
+    "why": "The ten-branch manual case match can be replaced by a KodairaSymbol ≃ w594332 equivalence together with componentCount = w514445 and IsTateForm = w727919, discharged by simp."
+   },
+   {
+    "lean": "w345333.w685450",
+    "why": "Conjoining six unrelated rfl facts into one theorem adds no value for the bridge; split into separate rfl lemmas or drop the unused ones."
+   },
+   {
+    "lean": "w345333.w259046",
+    "why": "twoCubic anchor is not used by w118672; it is dead scaffolding for the proved chain (keep only if needed by curveArea/faltingsHeightInt anchors)."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w066376",
+    "why": "The `refine … ?_ ?_ …` with two separate bullets can be inlined as `by positivity`, `by …`, `by exact_mod_cast …` arguments, removing the bullet structure."
+   }
+  ],
+  "remaining_gaps": [
+   "No proof of `OverField` and no theorem of the full conjunction `SzpiroConjectureSharp.Statement` appears in the supplied source; only `OverRationals` is proved by w345333.w765667.",
+   "The bodies of the key hypotheses w387988.w146202 (conductor divisibility), w387988.w093067 (conductor bounds), w387988.w335321 (conjecture A), w351061.w773498 / w704086, and the radical w351061.w856042 are not shown, so the analytic content of w689739 is only paraphrased from the glossary.",
+   "The verification that tower 3 (12n+90) satisfies the ABC inequality at ε = 1/(n+1) — i.e. the proof of w873140.v942309 — is opaque; it is the crux number-theoretic input.",
+   "The signatures of w385480, w774172, w740392, w661081, w975168, w831795, w705368, w807861 are given only as opaque propositions (w314753, w580777, w951654, w861041, w696498, w118949, w910917, w026289); their exact forms are not visible.",
+   "The glossary names w387988.w283458 `conductor_product`, which conflicts with the tamagawa-product reading; the source bodies (w283458 = ∏ᶠ p, w111975, and w111975 = localIndex) confirm the tamagawa reading, but the naming inconsistency should be resolved in the glossary.",
+   "Whether `Statement` is ever assembled as `⟨OverField-proof, w345333.w765667⟩` elsewhere is not evidenced in the supplied material."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 22908,
+  "total_tokens": 34164,
+  "completion_tokens": 11256,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4785
+  }
+ },
+ "finish_reason": "stop"
+}

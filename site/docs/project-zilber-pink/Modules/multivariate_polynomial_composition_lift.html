@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/multivariate_polynomial_composition_lift.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/multivariate_polynomial_composition_lift.lean (project-zilber-pink; old path P/M82103.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M82103.lean" data-proposed="Modules/multivariate_polynomial_composition_lift.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/multivariate_polynomial_composition_lift.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/multivariate_polynomial_composition_lift.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M82103.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/multivariate_polynomial_composition_lift.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M82103.lean</code> · old module <code>P.M82103</code> · proposed module <code>Modules.multivariate_polynomial_composition_lift</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">100 lines</span>
+    <span class="pill">8,445 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/analytic_extension_composition.html">Modules/analytic_extension_composition.lean</a> <span class="small muted">old: P/M66701.lean</span></li><li><a href="../../../docs/project-zilber-pink/Modules/analytic_product_nonvanishing_quotient_subalgebra_separation.html">Modules/analytic_product_nonvanishing_quotient_subalgebra_separation.lean</a> <span class="small muted">old: P/M61545.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/generating_element_existence_under_hypotheses.html">Modules/generating_element_existence_under_hypotheses.lean</a> <span class="small muted">old: P/M39129.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u348496"><span class="mini-kind">theorem</span> multivariate_polynomial_composition_lift</a></li><li><a href="#u348497"><span class="mini-kind">theorem</span> prime_vanishing_ideal_from_analytic_data</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u348496" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u348496">multivariate_polynomial_composition_lift</a><code class="decl-old">w837530.v821721.w797381</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M82103.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem multivariate_polynomial_composition_lift {σ τ : Type} {h : MvPolynomial σ ℂ} {ψ : (σ → ℂ) → τ → ℂ}
+    (H : ∀ o, ∃ (N : ℕ) (R : MvPolynomial σ ℂ), ∀ z, eval z h ≠ 0 → eval z R = eval z h ^ N * ψ z o) (P : MvPolynomial τ ℂ) :
+    ∃ (N : ℕ) (R : MvPolynomial σ ℂ), ∀ z, eval z h ≠ 0 → eval z R = eval z h ^ N * eval (ψ z) P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w797381 {σ τ : Type} {h : MvPolynomial σ ℂ} {ψ : (σ → ℂ) → τ → ℂ}
+    (H : ∀ o, ∃ (N : ℕ) (R : MvPolynomial σ ℂ), ∀ z, eval z h ≠ 0 → eval z R = eval z h ^ N * ψ z o) (P : MvPolynomial τ ℂ) :
+    ∃ (N : ℕ) (R : MvPolynomial σ ℂ), ∀ z, eval z h ≠ 0 → eval z R = eval z h ^ N * eval (ψ z) P</pre></details><div class="docstring"><p class="stmt">If h_step_submodule_rank_defects is locally expressible as R/h_step_submodule_rank_defects^N times ψ at_matrix_step_filtration_foundations each point, then h_step_submodule_rank_defects^N times R equals h_step_submodule_rank_defects^N times ψ composed with any multivariate polynomial P in τ.</p><p class="mean">Lifts a local division identity through polynomial composition_multivariate_poly_family_3 in multivariate settings.</p></div><div class="decl-meta small muted">lines 11–21 · proof 482 B · sig 348 B · tags: multivariate-polynomial, algebraic-geometry, composition</div></section><section class="decl" id="u348497" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u348497">prime_vanishing_ideal_from_analytic_data</a><code class="decl-old">w837530.v821721.w249888</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M82103.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prime_vanishing_ideal_from_analytic_data (w341874 : w447751) {g r M k : ℕ} {B : w892357 g} {κ : Type} [Fintype κ] {Θ : B.P r → κ → ℂ} {W G Φ π c₀ 𝒰 p} {U : exists_finite_dim_field_lift.w369767 G (Option κ)}
+    (w656176 : w141995 M W G Φ π) (c0 : c₀ ∈ 𝒰) (m : p ∈ W) (w613781 : p ∈ nonvanishing_product_set (B.X r) Θ 𝒰) (w802905 : U.Ω = G.X ∩ Φ ⁻¹&#x27; nonvanishing_product_set (B.X r) Θ 𝒰)
+    (w538570 : U.x = fun v =&gt; w719675 Θ c₀ 𝒰 (Φ v)) (w179563 : U.Ω.Nonempty → ∃ P, exists_finite_dim_field_lift.ideal_is_prime_zero_locus U P) (k_times_Co_le : IsPreconnected U.Ω)
+    (w989238 : ∀ c, AnalyticOnNhd ℂ (fun v =&gt; Θ (Φ v) c) G.X) {u : B.P r → ℂ} (w464246 : AnalyticOnNhd ℂ (fun v =&gt; u (Φ v)) G.X)
+    (h1 : ∀ x ∈ W, ∀ x&#x27; ∈ W, ∀ s : ℂ, Θ x&#x27; = s • Θ x → u x&#x27; = s ^ k * u x) (h2 : ∃ C : ℝ, ∀ x ∈ W, ‖u x‖ ≤ C * ‖Θ x‖ ^ k)
+    {𝒢 : Set (κ ⊕ Unit → ℂ)} (hG : ∀ {z}, z ∈ 𝒢 ↔ ∃ s : ℂ, s ≠ 0 ∧ ∃ x ∈ W, z = Sum.elim (s • Θ x) fun _ =&gt; s ^ k * u x) :
+    (vanishingIdeal ℂ 𝒢).IsPrime ∧ ∀ z ∈ zeroLocus ℂ (vanishingIdeal ℂ 𝒢), eval (z ∘ Sum.inl) (∏ c ∈ 𝒰, X c) ≠ 0 → z ∈ 𝒢</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w249888 (w341874 : w447751) {g r M k : ℕ} {B : w892357 g} {κ : Type} [Fintype κ] {Θ : B.P r → κ → ℂ} {W G Φ π c₀ 𝒰 p} {U : v783488.w369767 G (Option κ)}
+    (w656176 : w141995 M W G Φ π) (c0 : c₀ ∈ 𝒰) (m : p ∈ W) (w613781 : p ∈ w370598 (B.X r) Θ 𝒰) (w802905 : U.Ω = G.X ∩ Φ ⁻¹&#x27; w370598 (B.X r) Θ 𝒰)
+    (w538570 : U.x = fun v =&gt; w719675 Θ c₀ 𝒰 (Φ v)) (w179563 : U.Ω.Nonempty → ∃ P, v783488.w067645 U P) (w413218 : IsPreconnected U.Ω)
+    (w989238 : ∀ c, AnalyticOnNhd ℂ (fun v =&gt; Θ (Φ v) c) G.X) {u : B.P r → ℂ} (w464246 : AnalyticOnNhd ℂ (fun v =&gt; u (Φ v)) G.X)
+    (h1 : ∀ x ∈ W, ∀ x&#x27; ∈ W, ∀ s : ℂ, Θ x&#x27; = s • Θ x → u x&#x27; = s ^ k * u x) (h2 : ∃ C : ℝ, ∀ x ∈ W, ‖u x‖ ≤ C * ‖Θ x‖ ^ k)
+    {𝒢 : Set (κ ⊕ Unit → ℂ)} (hG : ∀ {z}, z ∈ 𝒢 ↔ ∃ s : ℂ, s ≠ 0 ∧ ∃ x ∈ W, z = Sum.elim (s • Θ x) fun _ =&gt; s ^ k * u x) :
+    (vanishingIdeal ℂ 𝒢).IsPrime ∧ ∀ z ∈ zeroLocus ℂ (vanishingIdeal ℂ 𝒢), eval (z ∘ Sum.inl) (∏ c ∈ 𝒰, X c) ≠ 0 → z ∈ 𝒢</pre></details><div class="docstring"><p class="stmt">Under analytic, growth, and proportionality conditions on Θ and u over a preconnected domain, the vanishing ideal of a certain set 𝒢 is prime and its zero locus recovers 𝒢.</p><p class="mean">Establishes primality of a vanishing ideal arising from analytic families.</p></div><div class="decl-meta small muted">lines 23–101 · proof 6253 B · sig 1118 B · tags: analytic, vanishing-ideal, prime, complex-analysis</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u348496" data-anchor="u348496">multivariate_polynomial_composition_lift</a><a href="#u348497" data-anchor="u348497">prime_vanishing_ideal_from_analytic_data</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

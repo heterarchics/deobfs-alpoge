@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-zeros__ExtendedRiemannHypothesis · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-zeros__ExtendedRiemannHypothesis.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-zeros__ExtendedRiemannHypothesis</code> · <strong>Project:</strong> <a href="../dossiers/project-zeros.html">project-zeros</a> ·
+<strong>Statement:</strong> <a href="../cards/ExtendedRiemannHypothesis.html">ExtendedRiemannHypothesis</a></p>
+<p class="small"><a href="../assets/files/outlines/project-zeros__ExtendedRiemannHypothesis.md">Outline MD</a> · <a href="../assets/files/outlines/project-zeros__ExtendedRiemannHypothesis.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-zeros__ExtendedRiemannHypothesis.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-zeros__ExtendedRiemannHypothesis — proof reading</h1>
+<h2>Statement</h2>
+<p>Extended Riemann Hypothesis for Dedekind zeta functions: For every number field F, there exists an entire function Z : ℂ → ℂ such that (i) for all s with Re(s) &gt; 1, Z(s) = (s - 1) · ζ_F(s), where ζ_F is the Dedekind zeta function of F, and (ii) every zero of Z with positive real part lies on the critical line Re(s) = 1/2.</p>
+<h2>Proof sketch</h2>
+<h2>Proof Sketch</h2>
+<p>The proof proceeds through four main stages, reducing the public statement to two deep hypotheses and then deriving the conclusion from them.</p>
+<h3>Stage 1: Unfolding the goal</h3>
+<p><strong>Step 1.1</strong> — <code>w493061.w118672</code> proves <code>ExtendedRiemannHypothesis.Statement = w920300.w740790</code> by <code>rfl</code>. The internal definition <code>w740790</code> (dedekind_zeta_rh) is syntactically identical to the public <code>Statement</code>: both quantify over number fields K and assert the existence of an entire Z agreeing with (s-1)·ζ_K on Re(s) &gt; 1 with zeros in the right half-plane on the critical line. So proving <code>w740790</code> suffices.</p>
+<h3>Stage 2: Reduction to two hypotheses</h3>
+<p><strong>Step 2.1</strong> — <code>w920300.w551064</code> (corollary_from_main_hypotheses) has type <code>w230043 → w883580.w697485 → w740790</code>. It reduces the goal to two hypotheses:</p>
+<ul>
+<li><strong>Hypothesis 1</strong> (<code>w230043</code>, dedekind_functional_equation): For every number field K, there exists an entire ξ : ℂ → ℂ with ξ(1-s) = ξ(s) and ξ(s) = s(s-1)·|discr K|^{s/2}·Γ_ℝ(s)^{r₁}·Γ_ℂ(s)^{r₂}·ζ_K(s) for Re(s) &gt; 1.</li>
+<li><strong>Hypothesis 2</strong> (<code>w883580.w697485</code>, generalized_rh_at_half): For every number field K, there exists a function analytic on {Re(s) &gt; 1/2}, equal to (s-1)·ζ_K on Re(s) &gt; 1, and zero-free on {Re(s) &gt; 1/2}.</li>
+</ul>
+<p><strong>Step 2.2</strong> — <code>w920300.w591126.w012975</code> instantiates this: <code>w012975 := w551064 v648205.v879065.w797686 w883580.w578280</code>.</p>
+<h3>Stage 3: Proving the two hypotheses</h3>
+<p><strong>Step 3.1 — Hypothesis 1 (functional equation).</strong> <code>v648205.v879065.w797686</code> delegates to <code>v648205.w797686</code>, which in turn calls <code>v648205.w838313.w961512</code> (completed_zeta_functional_equation). This constructs ξ explicitly from ideal-class/Epstein zeta data and verifies its differentiability, functional equation ξ(1-s) = ξ(s), and the explicit formula on Re(s) &gt; 1.</p>
+<p><strong>Step 3.2 — Hypothesis 2 (nonvanishing at 1/2).</strong> <code>w883580.w578280 := w442776 w257672</code>.</p>
+<ul>
+<li><code>w257672</code> (field_arithmetic_degree_condition_holds) builds the structure <code>w568843</code> from five components: existence of a matroid structure with Frobenius compatibility (<code>w579531</code>), degree bounds (<code>w505422.degree</code>), a bounded-degree condition (<code>w505422.w727006</code>), a lattice-correspondence property (<code>w505422.w012600</code>), and a base-change property (<code>w217933</code>).</li>
+<li><code>w442776</code> (trivial_implication_w442776) takes this structure and produces <code>w697485</code> via <code>w085564</code> (galois_case_implies_main). The key chain:<ul>
+<li><code>w085564</code> reduces the general case to Galois fields via Galois closure and transfer of Dedekind zeta invariance.</li>
+<li>For each Galois field L, <code>w991270</code> converts the field condition into <code>w135404 L</code> (unbounded heights).</li>
+<li><code>w528948</code> (galois_field_density_bound) produces the sieve inequality <code>w536640</code> (initial-segment version) for the Frobenius density and totally-split primes.</li>
+<li><code>w979540</code> (sieve_density_implication) upgrades the initial-segment sieve inequality to the arbitrary-subset version <code>w238839</code>, using valid smoothing weights (<code>w001988</code>).</li>
+</ul>
+</li>
+</ul>
+<h3>Stage 4: The derivation in <code>w920300.w930170.w012975</code></h3>
+<p>This is the core analytic argument. Fix a number field K. Obtain ξ (entire, with functional equation) from Hypothesis 1 and W (analytic on Re(s) &gt; 1/2, zero-free there, equal to (s-1)ζ_K on Re(s) &gt; 1) from Hypothesis 2.</p>
+<p><strong>(a) Define H(s) = ξ(s) · w470266(K, s)</strong>, where w470266 is the completed Dirichlet series factor: |discr K|^{-(s/2)} · Γ_ℝ(s)^{-(r₁)} · Γ_ℂ(s)^{-(r₂)}. Then:</p>
+<ul>
+<li>H is entire (<code>w830699</code>: product of two entire functions, using <code>w989352</code>).</li>
+<li>H(0) = 0 (<code>w152520</code>, since w470266 K 0 = 0 by <code>w180505</code>).</li>
+<li>For s ≠ 0, dslope H 0 s = H(s)/s (<code>w796781</code>).</li>
+<li>dslope H 0 is entire (<code>w675658</code>, since H is entire and vanishes at 0).</li>
+</ul>
+<p><strong>(b) Agreement with (s-1)ζ_K on Re(s) &gt; 1</strong> (<code>w795422</code>). For Re(s) &gt; 1, substituting the explicit formula for ξ and cancelling the archimedean factor (nonzero because |discr K| ≠ 0 by <code>w315215</code>, Γ_ℝ(s) ≠ 0 and Γ_ℂ(s) ≠ 0 for Re(s) &gt; 0) gives dslope H 0 s = (s-1)·ζ_K(s).</p>
+<p><strong>(c) Identity theorem on {Re(s) &gt; 1/2}.</strong> Both dslope H 0 and W are analytic on the convex preconnected set {Re(s) &gt; 1/2} (<code>w660618</code>, <code>w752705</code>). They agree near s = 2 (both equal (s-1)ζ_K on Re(s) &gt; 1, <code>w000881</code>). By the identity theorem (<code>eqOn_of_preconnected_of_eventuallyEq</code> on <code>convex_halfSpace_re_gt(1/2)</code>), dslope H 0 = W on the whole half-plane (<code>heq</code>). Hence dslope H 0 s ≠ 0 for Re(s) &gt; 1/2 (<code>w713276</code>, since W is zero-free there).</p>
+<p><strong>(d) Reflection.</strong> If 0 &lt; Re(s) &lt; 1/2 and dslope H 0 s = 0, then H(s) = 0. Since w470266 K s ≠ 0 for Re(s) &gt; 0 (<code>w271190</code>), we get ξ(s) = 0. Then ξ(1-s) = ξ(s) = 0 (functional equation), so dslope H 0 (1-s) = 0 (<code>hrefl</code>). But Re(1-s) &gt; 1/2, contradicting (c).</p>
+<p><strong>(e) Critical line.</strong> Given 0 &lt; Re(s) with dslope H 0 s = 0, trichotomy on Re(s) vs 1/2:</p>
+<ul>
+<li>Re(s) &lt; 1/2: forces a zero at 1-s with Re(1-s) &gt; 1/2, contradicting (c).</li>
+<li>Re(s) &gt; 1/2: contradicts (c).</li>
+<li>Re(s) = 1/2: done.</li>
+</ul>
+<p><strong>(f) Conclusion.</strong> Z := dslope H 0 is entire, equals (s-1)ζ_K on Re(s) &gt; 1, and has all its Re &gt; 0 zeros on Re(s) = 1/2. This gives <code>w740790</code>, transported to the public statement via <code>w765667</code>.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w493061.w118672</code> — ExtendedRiemannHypothesis.Statement = w920300.w740790 (by rfl) <em>(Identifies the public goal with the internal twin, allowing the proof to work with w740790.)</em></li>
+<li><code>w920300.w551064</code> — w230043 → w883580.w697485 → w740790 <em>(Main combinator reducing the statement to two hypotheses: the functional equation and the nonvanishing at 1/2.)</em></li>
+<li><code>v648205.w838313.w961512</code> — For every number field K, ∃ ξ entire with ξ(1-s) = ξ(s) and explicit formula on Re(s) &gt; 1 <em>(Proves Hypothesis 1 (the completed Dedekind zeta function and its functional equation).)</em></li>
+<li><code>w883580.Field.v690086.w257672</code> — field_arithmetic_degree_condition (w568843) holds <em>(Supplies the bundled arithmetic input needed for the sieve/Galois machinery.)</em></li>
+<li><code>w883580.Field.v690086.w442776</code> — w568843 → w697485 (generalized_rh_at_half) <em>(Combines the arithmetic input with the Galois-case sieve machinery to prove Hypothesis 2.)</em></li>
+<li><code>w883580.w085564</code> — Galois-case sieve inequality for all Galois fields implies generalized_rh_at_half <em>(Galois descent: reduces the general nonvanishing to the Galois case via Galois closure and zeta transfer.)</em></li>
+<li><code>w883580.w979540</code> — sieve_inequality_with_initial_segment → sieve_inequality_with_arbitrary_subset <em>(Upgrades the initial-segment sieve inequality to the arbitrary-subset version.)</em></li>
+<li><code>w883580.Field.v690086.w528948</code> — For Galois L with unbounded heights, sieve_inequality_with_initial_segment holds <em>(Produces the intermediate sieve inequality in the Galois case.)</em></li>
+<li><code>w920300.w930170.w012975</code> — From ξ (functional equation) and W (nonvanishing at 1/2), constructs Z = dslope H 0 satisfying the RH statement <em>(The core analytic derivation: defines H = ξ · completed_factor, shows dslope H 0 is entire, agrees with (s-1)ζ_K on Re(s) &gt; 1, and has zeros on the critical line via reflection and identity theorem.)</em></li>
+<li><code>w920300.w930170.w058724.w470266</code> — completed_Dirichlet_series_factor: |discr K|^{-(s/2)} · Γ_ℝ(s)^{-(r₁)} · Γ_ℂ(s)^{-(r₂)} <em>(The inverse archimedean factor used to cancel the Gamma and discriminant factors in ξ.)</em></li>
+<li><code>w920300.w930170.w058724.w989352</code> — w470266 K is differentiable on ℂ <em>(Ensures H = ξ · w470266 is entire.)</em></li>
+<li><code>w920300.w930170.w058724.w180505</code> — w470266 K 0 = 0 <em>(Shows H(0) = 0, enabling the dslope construction.)</em></li>
+<li><code>w920300.w930170.w058724.w271190</code> — w470266 K s ≠ 0 for Re(s) &gt; 0 <em>(Used in the reflection argument: if H(s) = 0 and Re(s) &gt; 0, then ξ(s) = 0.)</em></li>
+<li><code>w920300.w930170.w058724.w315215</code> — |discr K| ≠ 0 <em>(Ensures the discriminant factor is nonzero, needed for cancellation in step (b).)</em></li>
+<li><code>w493061.w765667</code> — ExtendedRiemannHypothesis.Statement holds <em>(Final theorem: transports w012975 back to the public statement.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Reduction to two hypotheses (functional equation + nonvanishing at 1/2)</li>
+<li>Explicit construction of the completed Dedekind zeta function from ideal-class/Epstein zeta data</li>
+<li>Galois descent: reducing the general number field case to Galois fields via Galois closure and Dedekind zeta transfer</li>
+<li>Prime sieve inequalities (initial-segment to arbitrary-subset upgrade)</li>
+<li>Identity theorem on convex preconnected sets to extend analytic agreement from a neighborhood to the whole half-plane</li>
+<li>Reflection via the functional equation ξ(1-s) = ξ(s) to relate zeros in the left and right half-strips</li>
+<li>Trichotomy argument on Re(s) vs 1/2 to force all zeros onto the critical line</li>
+<li>dslope (divided difference slope) construction: from an entire H with H(0) = 0, dslope H 0 is entire and equals H(s)/s for s ≠ 0</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w493061.w118672 is a trivial rfl equality — pure boilerplate to connect the public statement to the internal twin.</li>
+<li>w493061.w765667 is a one-line transport — boilerplate.</li>
+<li>w920300.w591126.w012975 is a one-line instantiation of the combinator — boilerplate.</li>
+<li>v648205.v879065.w797686 is a one-line delegation to v648205.w797686 — boilerplate.</li>
+<li>w883580.w578280 is a one-line application of w442776 to w257672 — boilerplate.</li>
+<li>w883580.Field.v690086.w257672 is a structure constructor with five components — mostly boilerplate packaging.</li>
+<li>The core analytic content is concentrated in w920300.w930170.w012975 (about 40 lines of Lean), which is the substantive proof.</li>
+<li>The sieve/Galois machinery (w085564, w442776, w528948, w979540) involves many opaque intermediate types and structures whose exact content is not visible at this depth.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The exact parameter lists and error terms of sieve_inequality_with_initial_segment (w536640) and sieve_inequality_with_arbitrary_subset (w238839) are not fully visible.</li>
+<li>The content of main_theorem_hypothesis_bundle (w525077) — the conjunction of six prior properties feeding the sieve result — is opaque.</li>
+<li>The type w135404 L (unbounded_heights_exist) and the exact height functional are opaque.</li>
+<li>The fields of matroid_structure_v746865 (v746865) and entropy_structure (v622112), and the components w505422.w727006 / w505422.w012600, remain opaque.</li>
+<li>The auxiliary analytic steps inside w012975 (w117084, w796781, w675658, w660618, w752705, w000881, w713276, w795422) are named but their exact Lean statements are only partially visible.</li>
+
+<li>The exact construction of w470266 (completed_Dirichlet_series_factor) — specifically the Gamma factor exponents and discriminant power — is only partially visible from the definition signature.</li>
+<li>The Galois descent step (w085564) relies on number_field_embeds_in_galois_extension and dedekind_zeta_invariant_under_equiv, whose exact statements are not shown.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

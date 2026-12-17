@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bivariate_poly_val_eq_aeval.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bivariate_poly_val_eq_aeval.lean (project-07; old path P/M53781.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M53781.lean" data-proposed="Modules/bivariate_poly_val_eq_aeval.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/bivariate_poly_val_eq_aeval.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bivariate_poly_val_eq_aeval.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M53781.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bivariate_poly_val_eq_aeval.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M53781.lean</code> · old module <code>P.M53781</code> · proposed module <code>Modules.bivariate_poly_val_eq_aeval</code></p>
+  <div class="module-badges">
+    <span class="pill">14 declarations</span>
+    <span class="pill">425 lines</span>
+    <span class="pill">22,669 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/bivariate_rational_polynomial.html">Modules/bivariate_rational_polynomial.lean</a> <span class="small muted">old: P/M88718.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/main_theorem_structure_assembly.html">Modules/main_theorem_structure_assembly.lean</a> <span class="small muted">old: P/M00790.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u220056"><span class="mini-kind">def</span> slice_slice_derivative_card_bound</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">13</span></h3><ul><li><a href="#u220055"><span class="mini-kind">theorem</span> bivariate_poly_val_eq_aeval</a></li><li><a href="#u220057"><span class="mini-kind">theorem</span> slice_eval_eq_aeval_slice_derivative_card_bound</a></li><li><a href="#u220058"><span class="mini-kind">theorem</span> derivative_slice_eq_slice_pderiv</a></li><li><a href="#u220059"><span class="mini-kind">theorem</span> iterated_derivative_slice_eq_slice_iterated_pderiv</a></li><li><a href="#u220060"><span class="mini-kind">theorem</span> finset_int_card_bound</a></li><li><a href="#u220061"><span class="mini-kind">theorem</span> finset_int_pair_card_bound</a></li><li><a href="#u220062"><span class="mini-kind">theorem</span> abs_diff_bound_iff_interval</a></li><li><a href="#u220063"><span class="mini-kind">theorem</span> power_bound_manipulation</a></li><li><a href="#u220064"><span class="mini-kind">theorem</span> card_bound_via_parameters</a></li><li><a href="#u220065"><span class="mini-kind">theorem</span> diophantine_approximation_main_bound</a></li><li><a href="#u220066"><span class="mini-kind">theorem</span> card_bound_via_derivative_lower_bound</a></li><li><a href="#u220067"><span class="mini-kind">theorem</span> card_bound_bounded_interval</a></li><li><a href="#u220068"><span class="mini-kind">theorem</span> main_result_m53781</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u220055" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220055">bivariate_poly_val_eq_aeval</a><code class="decl-old">w439130.v648205.w626428.w891268.w949751</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bivariate_poly_val_eq_aeval (f : bivariate_rational_polynomial) (z : ℤ × ℤ) :
+    ((val f z : ℚ) : ℝ) = aeval ![(z.1 : ℝ), (z.2 : ℝ)] f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w949751 (f : w260135) (z : ℤ × ℤ) :
+    ((val f z : ℚ) : ℝ) = aeval ![(z.1 : ℝ), (z.2 : ℝ)] f</pre></details><div class="docstring"><p class="stmt">For a bivariate rational polynomial f and integer pair_smooth_curve_4 z, the real coercion of val f z equals aeval_integral_symplectic_embedding of f at_matrix_step_filtration_foundations (z₁, z₂).</p><p class="mean">Connects evaluation function val to algebraic evaluation aeval.</p></div><div class="decl-meta small muted">lines 16–23 · proof 181 B · sig 115 B · tags: polynomial algebra, evaluation, bivariate polynomials</div></section><section class="decl" id="u220056" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u220056">slice_slice_derivative_card_bound</a><code class="decl-old">w439130.v648205.w626428.w891268.slice</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">def slice (f : bivariate_rational_polynomial) (u : ℝ) : ℝ[X]</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def slice (f : w260135) (u : ℝ) : ℝ[X]</pre></details><div class="docstring"><p class="stmt">Defines slice f u as the polynomial obtained by evaluating f with first variable set to constant_polynomial_degree_bound_instances u and second to X.</p><p class="mean">Partial evaluation of a bivariate polynomial fixing the first variable.</p></div><div class="decl-meta small muted">lines 25–26 · proof 44 B · sig 43 B · tags: polynomial, partial evaluation, definition</div></section><section class="decl" id="u220057" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220057">slice_eval_eq_aeval_slice_derivative_card_bound</a><code class="decl-old">w439130.v648205.w626428.w891268.w328206</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem slice_eval_eq_aeval_slice_derivative_card_bound (f : bivariate_rational_polynomial) (u t : ℝ) : (slice f u).eval t = aeval ![u, t] f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w328206 (f : w260135) (u t : ℝ) : (slice f u).eval t = aeval ![u, t] f</pre></details><div class="docstring"><p class="stmt">Evaluating slice f u at_matrix_step_filtration_foundations t equals aeval_integral_symplectic_embedding f at_matrix_step_filtration_foundations (u, t).</p><p class="mean">Confirms that slice followed by evaluation recovers full bivariate evaluation.</p></div><div class="decl-meta small muted">lines 28–33 · proof 173 B · sig 81 B · tags: polynomial evaluation, slice, compatibility</div></section><section class="decl" id="u220058" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220058">derivative_slice_eq_slice_pderiv</a><code class="decl-old">w439130.v648205.w626428.w891268.w785290</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivative_slice_eq_slice_pderiv (f : bivariate_rational_polynomial) (u : ℝ) :
+    Polynomial.derivative (slice f u) = slice (pderiv 1 f) u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w785290 (f : w260135) (u : ℝ) :
+    Polynomial.derivative (slice f u) = slice (pderiv 1 f) u</pre></details><div class="docstring"><p class="stmt">The derivative of slice f u equals slice of the partial derivative (pderiv 1 f) at_matrix_step_filtration_foundations u.</p><p class="mean">Differentiation commutes with the slice operation.</p></div><div class="decl-meta small muted">lines 35–41 · proof 219 B · sig 103 B · tags: derivative, slice, partial derivative</div></section><section class="decl" id="u220059" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220059">iterated_derivative_slice_eq_slice_iterated_pderiv</a><code class="decl-old">w439130.v648205.w626428.w891268.w061364</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem iterated_derivative_slice_eq_slice_iterated_pderiv (f : bivariate_rational_polynomial) (u : ℝ) (k : ℕ) :
+    Polynomial.derivative^[k] (slice f u) = slice ((pderiv 1)^[k] f) u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w061364 (f : w260135) (u : ℝ) (k : ℕ) :
+    Polynomial.derivative^[k] (slice f u) = slice ((pderiv 1)^[k] f) u</pre></details><div class="docstring"><p class="stmt">The k_flat_polynomial_setup-th iterated derivative of slice f u equals slice of the k_flat_polynomial_setup-th iterated partial derivative of f at_matrix_step_filtration_foundations u.</p><p class="mean">Iterated differentiation commutes with slicing.</p></div><div class="decl-meta small muted">lines 43–49 · proof 153 B · sig 123 B · tags: derivative, slice, iterated derivative</div></section><section class="decl" id="u220060" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220060">finset_int_card_bound</a><code class="decl-old">w439130.v648205.w626428.w891268.w934671</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finset_int_card_bound (T : Finset ℤ) (x y : ℝ) (hxy : x ≤ y)
+    (h : ∀ n ∈ T, x ≤ (n : ℝ) ∧ (n : ℝ) ≤ y) : (T.card : ℝ) ≤ y - x + 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w934671 (T : Finset ℤ) (x y : ℝ) (hxy : x ≤ y)
+    (h : ∀ n ∈ T, x ≤ (n : ℝ) ∧ (n : ℝ) ≤ y) : (T.card : ℝ) ≤ y - x + 1</pre></details><div class="docstring"><p class="stmt">For a finite set T of integers all lying in [x_algebraic_group_decomposition,y], the cardinality of T is at_matrix_step_filtration_foundations most y−x_algebraic_group_decomposition+1.</p><p class="mean">Bounds the size of an integer set contained in a real interval.</p></div><div class="decl-meta small muted">lines 51–69 · proof 636 B · sig 151 B · tags: cardinality, interval, integer set</div></section><section class="decl" id="u220061" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220061">finset_int_pair_card_bound</a><code class="decl-old">w439130.v648205.w626428.w891268.w816384</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finset_int_pair_card_bound (T : Finset (ℤ × ℤ)) (x y M : ℝ) (hxy : x ≤ y)
+    (hu : ∀ z ∈ T, x ≤ (z.1 : ℝ) ∧ (z.1 : ℝ) ≤ y)
+    (hM : ∀ u : ℤ, (((T.filter fun z =&gt; z.1 = u).image Prod.snd).card : ℝ) ≤ M) :
+    (T.card : ℝ) ≤ (y - x + 1) * M</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w816384 (T : Finset (ℤ × ℤ)) (x y M : ℝ) (hxy : x ≤ y)
+    (hu : ∀ z ∈ T, x ≤ (z.1 : ℝ) ∧ (z.1 : ℝ) ≤ y)
+    (hM : ∀ u : ℤ, (((T.filter fun z =&gt; z.1 = u).image Prod.snd).card : ℝ) ≤ M) :
+    (T.card : ℝ) ≤ (y - x + 1) * M</pre></details><div class="docstring"><p class="stmt">For a finite set T of integer pairs with first coordinates in [x_algebraic_group_decomposition,y] and at_matrix_step_filtration_foundations most M second coordinates per first coordinate, |T|≤(y−x_algebraic_group_decomposition+1)·M.</p><p class="mean">Bounds the size of a 2D integer set via fiber-wise counting.</p></div><div class="decl-meta small muted">lines 71–95 · proof 937 B · sig 265 B · tags: cardinality, fiber bound, integer lattice</div></section><section class="decl" id="u220062" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220062">abs_diff_bound_iff_interval</a><code class="decl-old">w439130.v648205.w626428.w891268.w726560</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=97">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem abs_diff_bound_iff_interval {a κ l u v : ℝ} :
+    |u - a * v ^ l| ≤ κ * v ^ l ↔ (a - κ) * v ^ l ≤ u ∧ u ≤ (a + κ) * v ^ l</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w726560 {a κ l u v : ℝ} :
+    |u - a * v ^ l| ≤ κ * v ^ l ↔ (a - κ) * v ^ l ≤ u ∧ u ≤ (a + κ) * v ^ l</pre></details><div class="docstring"><p class="stmt">|u − a·v^l| ≤ κ·v^l if and only if (a−κ)·v^l ≤ u ≤ (a+κ)·v^l.</p><p class="mean">Rewrites an absolute-value bound as a two-sided interval condition.</p></div><div class="decl-meta small muted">lines 97–101 · proof 96 B · sig 126 B · tags: real analysis, inequalities, absolute value</div></section><section class="decl" id="u220063" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220063">power_bound_manipulation</a><code class="decl-old">w439130.v648205.w626428.w891268.w192787</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=103">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem power_bound_manipulation (v C K e ε m F G : ℝ) (k : ℕ) (boolean_component_weight : 1 ≤ v) (hK : 0 ≤ K)
+    (he : 0 &lt; e) (w800715 : e * v ^ m ≤ G) (w974735 : G ≤ (C * (K * v) ^ ε) ^ k * (2 * v) ^ k * F) :
+    v ^ (m - ε * k - k) ≤ C ^ k * K ^ (ε * k) * 2 ^ k / e * F</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w192787 (v C K e ε m F G : ℝ) (k : ℕ) (w573381 : 1 ≤ v) (hK : 0 ≤ K)
+    (he : 0 &lt; e) (w800715 : e * v ^ m ≤ G) (w974735 : G ≤ (C * (K * v) ^ ε) ^ k * (2 * v) ^ k * F) :
+    v ^ (m - ε * k - k) ≤ C ^ k * K ^ (ε * k) * 2 ^ k / e * F</pre></details><div class="docstring"><p class="stmt">Under various positivity_hilbert_nullstellensatz_core and inequality_vojta_tower_bounds hypotheses on v,C_construction_and_lipschitz_estimates,K,e,ε,m,F,G, derives v^(m−εk_flat_polynomial_setup−k_flat_polynomial_setup)≤C_construction_and_lipschitz_estimates^k_flat_polynomial_setup·K^(εk_flat_polynomial_setup)·2^k_flat_polynomial_setup/e·F.</p><p class="mean">A technical algebraic manipulation of power_smooth_curve_4 bounds_semiabelian used in Diophantine arguments.</p></div><div class="decl-meta small muted">lines 103–125 · proof 882 B · sig 258 B · tags: power bound, inequality, Diophantine approximation</div></section><section class="decl" id="u220064" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220064">card_bound_via_parameters</a><code class="decl-old">w439130.v648205.w626428.w891268.w785592</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=127">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem card_bound_via_parameters (l μ ρ e w779472 C1 w797563 B N card : ℝ) (k : ℕ) (hk : 0 &lt; k) (hl : 0 &lt; l)
+    (hμ : l + k * (1 + l) &lt; μ) (hρ : l &lt; ρ) (he : 0 &lt; e) (hCs : 0 ≤ w779472) (w821773 : 0 &lt; C1)
+    (hKu : 0 ≤ w797563) (hB : 1 ≤ B) (hN : 1 ≤ N) (hBN : B ^ ρ ≤ C1 * N)
+    (h1 : card ≤ w797563 * B ^ l * (B + 1))
+    (h2 : card ≤ w797563 * B ^ l * (w779472 * (1 + (N / (e * B ^ (μ - k))) ^ (1 / k : ℝ)))) :
+    card ≤ (2 * w797563 + w797563 * w779472 * (C1 ^ (l / ρ) + e ^ (-(1 / k : ℝ)))) *
+      N ^ (1 - min (1 - l / ρ) (1 - (1 + l) / μ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w785592 (l μ ρ e w779472 C1 w797563 B N card : ℝ) (k : ℕ) (hk : 0 &lt; k) (hl : 0 &lt; l)
+    (hμ : l + k * (1 + l) &lt; μ) (hρ : l &lt; ρ) (he : 0 &lt; e) (hCs : 0 ≤ w779472) (w821773 : 0 &lt; C1)
+    (hKu : 0 ≤ w797563) (hB : 1 ≤ B) (hN : 1 ≤ N) (hBN : B ^ ρ ≤ C1 * N)
+    (h1 : card ≤ w797563 * B ^ l * (B + 1))
+    (h2 : card ≤ w797563 * B ^ l * (w779472 * (1 + (N / (e * B ^ (μ - k))) ^ (1 / k : ℝ)))) :
+    card ≤ (2 * w797563 + w797563 * w779472 * (C1 ^ (l / ρ) + e ^ (-(1 / k : ℝ)))) *
+      N ^ (1 - min (1 - l / ρ) (1 - (1 + l) / μ))</pre></details><div class="docstring"><p class="stmt">Given parameters l,μ,ρ,e,C1,B,N,card and two upper bounds_semiabelian on card, derives a combined upper bound involving N^(1−min(...)).</p><p class="mean">A technical counting bound combining two estimates into one via parameter optimization.</p></div><div class="decl-meta small muted">lines 127–206 · proof 4128 B · sig 569 B · tags: cardinality, counting bound, parameter optimization</div></section><section class="decl" id="u220065" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220065">diophantine_approximation_main_bound</a><code class="decl-old">w439130.v648205.w626428.w891268.v050269</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=208">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem diophantine_approximation_main_bound (f : bivariate_rational_polynomial) (lam μ : ℚ) (a κ c e C ε : ℝ) (k : ℕ)
+    (w239942 : (lam : ℝ) ≤ 1) (hκ : 0 &lt; κ) (w372949 : κ &lt; a) (hc : 1 ≤ c) (he : 0 &lt; e) (hC : 1 ≤ C)
+    (hε : 0 &lt; ε)
+    (w800715 : ∀ u v : ℝ, |u - a * v ^ (lam : ℝ)| ≤ κ * v ^ (lam : ℝ) → c &lt; v →
+      e * v ^ ((μ : ℝ) - k * lam) ≤ |aeval ![u, v] ((pderiv 0)^[k] f)|)
+    (z : ℤ × ℤ) (hz : ((z.1 : ℚ), (z.2 : ℚ)) ∈ approximate_power_region lam a κ c)
+    (w974735 : |(val ((pderiv 0)^[k] f) z : ℝ)| ≤
+      (C * v115716 z ^ ε) ^ k * (1 + |(z.2 : ℝ)|) ^ k * |(val f z : ℝ)|) :
+    (z.2 : ℝ) ^ ((μ : ℝ) - k * lam - ε * k - k) ≤
+      C ^ k * (2 + a + κ) ^ (ε * k) * 2 ^ k / e * |(val f z : ℝ)|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v050269 (f : w260135) (lam μ : ℚ) (a κ c e C ε : ℝ) (k : ℕ)
+    (w239942 : (lam : ℝ) ≤ 1) (hκ : 0 &lt; κ) (w372949 : κ &lt; a) (hc : 1 ≤ c) (he : 0 &lt; e) (hC : 1 ≤ C)
+    (hε : 0 &lt; ε)
+    (w800715 : ∀ u v : ℝ, |u - a * v ^ (lam : ℝ)| ≤ κ * v ^ (lam : ℝ) → c &lt; v →
+      e * v ^ ((μ : ℝ) - k * lam) ≤ |aeval ![u, v] ((pderiv 0)^[k] f)|)
+    (z : ℤ × ℤ) (hz : ((z.1 : ℚ), (z.2 : ℚ)) ∈ w447486 lam a κ c)
+    (w974735 : |(val ((pderiv 0)^[k] f) z : ℝ)| ≤
+      (C * v115716 z ^ ε) ^ k * (1 + |(z.2 : ℝ)|) ^ k * |(val f z : ℝ)|) :
+    (z.2 : ℝ) ^ ((μ : ℝ) - k * lam - ε * k - k) ≤
+      C ^ k * (2 + a + κ) ^ (ε * k) * 2 ^ k / e * |(val f z : ℝ)|</pre></details><div class="docstring"><p class="stmt">Under approximation_predicate_transfer_bounds and derivative-bound hypotheses on f, for z in a certain set, z.2^(μ−k_flat_polynomial_setupλ−εk_flat_polynomial_setup−k_flat_polynomial_setup)≤C_construction_and_lipschitz_estimates^k_flat_polynomial_setup(2+a+κ)^(εk_flat_polynomial_setup)·2^k_flat_polynomial_setup/e·|val f z|.</p><p class="mean">Main Diophantine approximation_predicate_transfer_bounds bound relating lattice point height to polynomial evaluation.</p></div><div class="decl-meta small muted">lines 208–243 · proof 1318 B · sig 719 B · tags: Diophantine approximation, height bound, lattice point</div></section><section class="decl" id="u220066" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220066">card_bound_via_derivative_lower_bound</a><code class="decl-old">w439130.v648205.w626428.w891268.w326524</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=245">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem card_bound_via_derivative_lower_bound (f : bivariate_rational_polynomial) (lam μ : ℚ) (a κ c e w779472 B N : ℝ) (k : ℕ) (u : ℤ)
+    (hl : 0 &lt; (lam : ℝ)) (hκ : 0 &lt; κ) (w372949 : κ &lt; a) (he : 0 &lt; e) (hB : 1 ≤ B) (hN : 0 ≤ N)
+    (w882351 : (k : ℝ) &lt; μ)
+    (w800715 : ∀ u v : ℝ, |u - a * v ^ (lam : ℝ)| ≤ κ * v ^ (lam : ℝ) → c &lt; v →
+      e * v ^ ((μ : ℝ) - k) ≤ |aeval ![u, v] ((pderiv 1)^[k] f)|)
+    (hCs : ∀ (g : ℝ[X]) (a b L N : ℝ) (T : Finset ℤ), 0 &lt; L → 0 ≤ N →
+      (∀ t ∈ Set.Icc a b, L ≤ |(Polynomial.derivative^[k] g).eval t|) →
+      (∀ n ∈ T, (n : ℝ) ∈ Set.Icc a b ∧ |g.eval (n : ℝ)| ≤ N) →
+        (T.card : ℝ) ≤ w779472 * (1 + (N / L) ^ (1 / k : ℝ)))
+    (V : Finset ℤ)
+    (hV : ∀ v ∈ V, |(u : ℝ) - a * (v : ℝ) ^ (lam : ℝ)| ≤ κ * (v : ℝ) ^ (lam : ℝ) ∧ c &lt; v ∧
+      B ≤ v ∧ |aeval ![(u : ℝ), (v : ℝ)] f| ≤ N) :
+    (V.card : ℝ) ≤ w779472 * (1 + (N / (e * B ^ ((μ : ℝ) - k))) ^ (1 / k : ℝ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w326524 (f : w260135) (lam μ : ℚ) (a κ c e w779472 B N : ℝ) (k : ℕ) (u : ℤ)
+    (hl : 0 &lt; (lam : ℝ)) (hκ : 0 &lt; κ) (w372949 : κ &lt; a) (he : 0 &lt; e) (hB : 1 ≤ B) (hN : 0 ≤ N)
+    (w882351 : (k : ℝ) &lt; μ)
+    (w800715 : ∀ u v : ℝ, |u - a * v ^ (lam : ℝ)| ≤ κ * v ^ (lam : ℝ) → c &lt; v →
+      e * v ^ ((μ : ℝ) - k) ≤ |aeval ![u, v] ((pderiv 1)^[k] f)|)
+    (hCs : ∀ (g : ℝ[X]) (a b L N : ℝ) (T : Finset ℤ), 0 &lt; L → 0 ≤ N →
+      (∀ t ∈ Set.Icc a b, L ≤ |(Polynomial.derivative^[k] g).eval t|) →
+      (∀ n ∈ T, (n : ℝ) ∈ Set.Icc a b ∧ |g.eval (n : ℝ)| ≤ N) →
+        (T.card : ℝ) ≤ w779472 * (1 + (N / L) ^ (1 / k : ℝ)))
+    (V : Finset ℤ)
+    (hV : ∀ v ∈ V, |(u : ℝ) - a * (v : ℝ) ^ (lam : ℝ)| ≤ κ * (v : ℝ) ^ (lam : ℝ) ∧ c &lt; v ∧
+      B ≤ v ∧ |aeval ![(u : ℝ), (v : ℝ)] f| ≤ N) :
+    (V.card : ℝ) ≤ w779472 * (1 + (N / (e * B ^ ((μ : ℝ) - k))) ^ (1 / k : ℝ))</pre></details><div class="docstring"><p class="stmt">Under approximation_predicate_transfer_bounds and derivative lower-bound hypotheses, the cardinality of integer set V is bounded by C_construction_and_lipschitz_estimates*(1+(N/(e*B^(μ-k_flat_polynomial_setup)))^(1/k_flat_polynomial_setup)).</p><p class="mean">Bounds integer points near an algebraic approximation_predicate_transfer_bounds curve using derivative estimates.</p></div><div class="decl-meta small muted">lines 245–289 · proof 1726 B · sig 989 B · tags: diophantine, cardinality, approximation, derivative</div></section><section class="decl" id="u220067" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220067">card_bound_bounded_interval</a><code class="decl-old">w439130.v648205.w626428.w891268.v708517</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=291">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem card_bound_bounded_interval (f : bivariate_rational_polynomial) (lam μ : ℚ) (a κ c e w779472 B N : ℝ) (k : ℕ) (hl : 0 &lt; (lam : ℝ))
+    (w239942 : (lam : ℝ) ≤ 1) (hκ : 0 &lt; κ) (w372949 : κ &lt; a) (he : 0 &lt; e) (hB : 1 ≤ B) (hN : 0 ≤ N)
+    (w882351 : (k : ℝ) &lt; μ)
+    (w800715 : ∀ u v : ℝ, |u - a * v ^ (lam : ℝ)| ≤ κ * v ^ (lam : ℝ) → c &lt; v →
+      e * v ^ ((μ : ℝ) - k) ≤ |aeval ![u, v] ((pderiv 1)^[k] f)|)
+    (hCs : ∀ (g : ℝ[X]) (a b L N : ℝ) (T : Finset ℤ), 0 &lt; L → 0 ≤ N →
+      (∀ t ∈ Set.Icc a b, L ≤ |(Polynomial.derivative^[k] g).eval t|) →
+      (∀ n ∈ T, (n : ℝ) ∈ Set.Icc a b ∧ |g.eval (n : ℝ)| ≤ N) →
+        (T.card : ℝ) ≤ w779472 * (1 + (N / L) ^ (1 / k : ℝ)))
+    (T : Finset (ℤ × ℤ))
+    (hT : ∀ z ∈ T, |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (lam : ℝ)| ≤ κ * (z.2 : ℝ) ^ (lam : ℝ) ∧
+      c &lt; z.2 ∧ B ≤ z.2 ∧ (z.2 : ℝ) ≤ 2 * B ∧ |aeval ![(z.1 : ℝ), (z.2 : ℝ)] f| ≤ N) :
+    (T.card : ℝ) ≤ (a + 3 * κ + 1) * B ^ (lam : ℝ) * (B + 1) ∧
+      (T.card : ℝ) ≤ (a + 3 * κ + 1) * B ^ (lam : ℝ) *
+        (w779472 * (1 + (N / (e * B ^ ((μ : ℝ) - k))) ^ (1 / k : ℝ)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v708517 (f : w260135) (lam μ : ℚ) (a κ c e w779472 B N : ℝ) (k : ℕ) (hl : 0 &lt; (lam : ℝ))
+    (w239942 : (lam : ℝ) ≤ 1) (hκ : 0 &lt; κ) (w372949 : κ &lt; a) (he : 0 &lt; e) (hB : 1 ≤ B) (hN : 0 ≤ N)
+    (w882351 : (k : ℝ) &lt; μ)
+    (w800715 : ∀ u v : ℝ, |u - a * v ^ (lam : ℝ)| ≤ κ * v ^ (lam : ℝ) → c &lt; v →
+      e * v ^ ((μ : ℝ) - k) ≤ |aeval ![u, v] ((pderiv 1)^[k] f)|)
+    (hCs : ∀ (g : ℝ[X]) (a b L N : ℝ) (T : Finset ℤ), 0 &lt; L → 0 ≤ N →
+      (∀ t ∈ Set.Icc a b, L ≤ |(Polynomial.derivative^[k] g).eval t|) →
+      (∀ n ∈ T, (n : ℝ) ∈ Set.Icc a b ∧ |g.eval (n : ℝ)| ≤ N) →
+        (T.card : ℝ) ≤ w779472 * (1 + (N / L) ^ (1 / k : ℝ)))
+    (T : Finset (ℤ × ℤ))
+    (hT : ∀ z ∈ T, |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (lam : ℝ)| ≤ κ * (z.2 : ℝ) ^ (lam : ℝ) ∧
+      c &lt; z.2 ∧ B ≤ z.2 ∧ (z.2 : ℝ) ≤ 2 * B ∧ |aeval ![(z.1 : ℝ), (z.2 : ℝ)] f| ≤ N) :
+    (T.card : ℝ) ≤ (a + 3 * κ + 1) * B ^ (lam : ℝ) * (B + 1) ∧
+      (T.card : ℝ) ≤ (a + 3 * κ + 1) * B ^ (lam : ℝ) *
+        (w779472 * (1 + (N / (e * B ^ ((μ : ℝ) - k))) ^ (1 / k : ℝ)))</pre></details><div class="docstring"><p class="stmt">For integer pairs in [B,2B] satisfying approximation_predicate_transfer_bounds and evaluation bounds_semiabelian, the cardinality is bounded by two explicit expressions involving B, λ, and N.</p><p class="mean">Bounds integer pairs in a dyadic interval near an algebraic curve.</p></div><div class="decl-meta small muted">lines 291–351 · proof 2493 B · sig 1179 B · tags: diophantine, cardinality, dyadic_interval, approximation</div></section><section class="decl" id="u220068" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u220068">main_result_m53781</a><code class="decl-old">w439130.v648205.w626428.w923725</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53781.lean&amp;line=356">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_result_m53781 : chain_to_lambda_le_one</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w923725 : w045873</pre></details><div class="docstring"><p class="stmt">Establishes the main result of section M53781: a chain of implications culminating in a λ≤1 tail bound.</p><p class="mean">Main theorem assembling a chain of intermediate results.</p></div><div class="decl-meta small muted">lines 356–438 · proof 4703 B · sig 26 B · tags: probability, tail bounds, main result</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u220056" data-anchor="u220056">slice_slice_derivative_card_bound</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u220055" data-anchor="u220055">bivariate_poly_val_eq_aeval</a><a href="#u220057" data-anchor="u220057">slice_eval_eq_aeval_slice_derivative_card_bound</a><a href="#u220058" data-anchor="u220058">derivative_slice_eq_slice_pderiv</a><a href="#u220059" data-anchor="u220059">iterated_derivative_slice_eq_slice_iterated_pderiv</a><a href="#u220060" data-anchor="u220060">finset_int_card_bound</a><a href="#u220061" data-anchor="u220061">finset_int_pair_card_bound</a><a href="#u220062" data-anchor="u220062">abs_diff_bound_iff_interval</a><a href="#u220063" data-anchor="u220063">power_bound_manipulation</a><a href="#u220064" data-anchor="u220064">card_bound_via_parameters</a><a href="#u220065" data-anchor="u220065">diophantine_approximation_main_bound</a><a href="#u220066" data-anchor="u220066">card_bound_via_derivative_lower_bound</a><a href="#u220067" data-anchor="u220067">card_bound_bounded_interval</a><a href="#u220068" data-anchor="u220068">main_result_m53781</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bounds_from_linear_inequality.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bounds_from_linear_inequality.lean (project-07; old path P/M30361.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M30361.lean" data-proposed="Modules/bounds_from_linear_inequality.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/bounds_from_linear_inequality.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bounds_from_linear_inequality.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M30361.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bounds_from_linear_inequality.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M30361.lean</code> · old module <code>P.M30361</code> · proposed module <code>Modules.bounds_from_linear_inequality</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">199 lines</span>
+    <span class="pill">9,777 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/test_matrix_r.html">Modules/test_matrix_r.lean</a> <span class="small muted">old: P/M16584.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/distinct_integers_separated.html">Modules/distinct_integers_separated.lean</a> <span class="small muted">old: P/M01818.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u219366"><span class="mini-kind">theorem</span> bounds_from_linear_inequality</a></li><li><a href="#u219367"><span class="mini-kind">theorem</span> shifted_form_additivity</a></li><li><a href="#u219368"><span class="mini-kind">theorem</span> taylor_expansion_in_b</a></li><li><a href="#u219369"><span class="mini-kind">theorem</span> lipschitz_bound_on_level_set</a></li><li><a href="#u219370"><span class="mini-kind">theorem</span> derivative_lower_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u219366" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219366">bounds_from_linear_inequality</a><code class="decl-old">w439130.v648205.w626428.w362550.w950629</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M30361.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounds_from_linear_inequality {M s : ℝ} (hM : 0 ≤ M) (hs : 1 + M ≤ s) : 1 ≤ s ∧ M ≤ s ^ 6</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w950629 {M s : ℝ} (hM : 0 ≤ M) (hs : 1 + M ≤ s) : 1 ≤ s ∧ M ≤ s ^ 6</pre></details><div class="docstring"><p class="stmt">If M ≥ 0 and 1 + M ≤ s, then 1 ≤ s and M ≤ s⁶.</p><p class="mean">Derives polynomial bounds_semiabelian from a linear hypothesis.</p></div><div class="decl-meta small muted">lines 10–16 · proof 187 B · sig 88 B · tags: inequality, bound, real</div></section><section class="decl" id="u219367" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219367">shifted_form_additivity</a><code class="decl-old">w439130.v648205.w626428.w362550.w205150</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M30361.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem shifted_form_additivity (γ : ℕ → ℕ → ℝ) (r u v : ℝ) :
+    bilinear_form_eval_test_matrix_bilinear_expansion (test_matrix_r r + γ) u v = u ^ 3 * v - r * v ^ 3 + bilinear_form_eval_test_matrix_bilinear_expansion γ u v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w205150 (γ : ℕ → ℕ → ℝ) (r u v : ℝ) :
+    w650713 (w529298 r + γ) u v = u ^ 3 * v - r * v ^ 3 + w650713 γ u v</pre></details><div class="docstring"><p class="stmt">The form bilinear_form_eval_test_matrix_bilinear_expansion applied to a shifted parameter equals a cubic term plus the unshifted form.</p><p class="mean">Decomposes a shifted polynomial form into explicit and residual parts.</p></div><div class="decl-meta small muted">lines 18–21 · proof 31 B · sig 133 B · tags: polynomial, shift, algebraic-identity</div></section><section class="decl" id="u219368" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219368">taylor_expansion_in_b</a><code class="decl-old">w439130.v648205.w626428.w362550.w149751</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M30361.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem taylor_expansion_in_b {γ : ℕ → ℕ → ℝ} (hγ : weighted_degree_bound_test_matrix_bilinear_expansion γ 48) (u v b : ℝ) :
+    bilinear_form_eval_test_matrix_bilinear_expansion γ u (v + b) =
+      bilinear_form_eval_test_matrix_bilinear_expansion γ u v + w593185 γ 0 1 u v * b + w593185 γ 0 2 u v * b ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w149751 {γ : ℕ → ℕ → ℝ} (hγ : w476273 γ 48) (u v b : ℝ) :
+    w650713 γ u (v + b) =
+      w650713 γ u v + w593185 γ 0 1 u v * b + w593185 γ 0 2 u v * b ^ 2</pre></details><div class="docstring"><p class="stmt">Under smoothness condition, bilinear_form_eval_test_matrix_bilinear_expansion γ u (v+b) expands as a quadratic polynomial in b.</p><p class="mean">Provides second-order Taylor expansion in the third argument.</p></div><div class="decl-meta small muted">lines 23–31 · proof 190 B · sig 183 B · tags: taylor, expansion, polynomial</div></section><section class="decl" id="u219369" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219369">lipschitz_bound_on_level_set</a><code class="decl-old">w439130.v648205.w626428.w362550.w959793</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M30361.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lipschitz_bound_on_level_set {γ : ℕ → ℕ → ℝ} (hγ : weighted_degree_bound_test_matrix_bilinear_expansion γ 48) {r e : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e) :
+    ∃ K₂ s₁ : ℝ, 1 ≤ K₂ ∧ 1 ≤ s₁ ∧ ∀ s u₀ v₀ u₁ v₁ : ℝ, s₁ ≤ s → sandwich_condition e s u₀ v₀ →
+      sandwich_condition e s u₁ v₁ → |bilinear_form_eval_test_matrix_bilinear_expansion (test_matrix_r r + γ) u₀ v₀| ≤ s ^ 27 →
+      |bilinear_form_eval_test_matrix_bilinear_expansion (test_matrix_r r + γ) u₁ v₁| ≤ s ^ 27 → 1 ≤ |u₁ - u₀| →
+        |u₁ - u₀| ≤ s ^ 12 → |v₁ - v₀| ≤ K₂ * |u₁ - u₀| * s ^ 6</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w959793 {γ : ℕ → ℕ → ℝ} (hγ : w476273 γ 48) {r e : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e) :
+    ∃ K₂ s₁ : ℝ, 1 ≤ K₂ ∧ 1 ≤ s₁ ∧ ∀ s u₀ v₀ u₁ v₁ : ℝ, s₁ ≤ s → w923736 e s u₀ v₀ →
+      w923736 e s u₁ v₁ → |w650713 (w529298 r + γ) u₀ v₀| ≤ s ^ 27 →
+      |w650713 (w529298 r + γ) u₁ v₁| ≤ s ^ 27 → 1 ≤ |u₁ - u₀| →
+        |u₁ - u₀| ≤ s ^ 12 → |v₁ - v₀| ≤ K₂ * |u₁ - u₀| * s ^ 6</pre></details><div class="docstring"><p class="stmt">There exist constants K₂, s₁ such that nearby solutions on a level set satisfy a Lipschitz-type bound.</p><p class="mean">Establishes quantitative separation/Lipschitz control on solution sets.</p></div><div class="decl-meta small muted">lines 33–154 · proof 5937 B · sig 484 B · tags: lipschitz, bound, level-set</div></section><section class="decl" id="u219370" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219370">derivative_lower_bound</a><code class="decl-old">w439130.v648205.w626428.w362550.w047672</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M30361.lean&amp;line=156">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivative_lower_bound {γ : ℕ → ℕ → ℝ} (hγ : weighted_degree_bound_test_matrix_bilinear_expansion γ 48) {r e : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e) :
+    ∃ s₃ : ℝ, 1 ≤ s₃ ∧ ∀ s u v : ℝ, s₃ ≤ s → sandwich_condition e s u v →
+      |bilinear_form_eval_test_matrix_bilinear_expansion (test_matrix_r r + γ) u v| ≤ s ^ 27 →
+      r * e ^ 2 * s ^ 36 ≤ |w593185 (test_matrix_r r + γ) 0 1 u v|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w047672 {γ : ℕ → ℕ → ℝ} (hγ : w476273 γ 48) {r e : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e) :
+    ∃ s₃ : ℝ, 1 ≤ s₃ ∧ ∀ s u v : ℝ, s₃ ≤ s → w923736 e s u v →
+      |w650713 (w529298 r + γ) u v| ≤ s ^ 27 →
+      r * e ^ 2 * s ^ 36 ≤ |w593185 (w529298 r + γ) 0 1 u v|</pre></details><div class="docstring"><p class="stmt">There exists s₃ such that for large s, the derivative iterated_derivation_polynomial_heights_valuations_kahler is bounded below by r·e²·s³⁶.</p><p class="mean">Provides a lower bound on a derivative on a level set.</p></div><div class="decl-meta small muted">lines 156–203 · proof 2078 B · sig 308 B · tags: derivative, lower-bound, level-set</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u219366" data-anchor="u219366">bounds_from_linear_inequality</a><a href="#u219367" data-anchor="u219367">shifted_form_additivity</a><a href="#u219368" data-anchor="u219368">taylor_expansion_in_b</a><a href="#u219369" data-anchor="u219369">lipschitz_bound_on_level_set</a><a href="#u219370" data-anchor="u219370">derivative_lower_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

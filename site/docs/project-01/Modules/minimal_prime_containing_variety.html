@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/minimal_prime_containing_variety.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/minimal_prime_containing_variety.lean (project-01; old path P/M77123.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M77123.lean" data-proposed="Modules/minimal_prime_containing_variety.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/minimal_prime_containing_variety.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/minimal_prime_containing_variety.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M77123.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/minimal_prime_containing_variety.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M77123.lean</code> · old module <code>P.M77123</code> · proposed module <code>Modules.minimal_prime_containing_variety</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">49 lines</span>
+    <span class="pill">3,656 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/cone_separation_property_cone_separation_and_decomposition.html">Modules/cone_separation_property_cone_separation_and_decomposition.lean</a> <span class="small muted">old: P/M98204.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/top_level_axiom_prime_ideal_properties.html">Modules/top_level_axiom_prime_ideal_properties.lean</a> <span class="small muted">old: P/M66455.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u99164"><span class="mini-kind">theorem</span> minimal_prime_containing_variety</a></li><li><a href="#u99165"><span class="mini-kind">theorem</span> valuation_ring_homomorphism_extension_prime_ideal_valuation_extension</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u99164" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u99164">minimal_prime_containing_variety</a><code class="decl-old">w957154.w315514.w534536</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M77123.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem minimal_prime_containing_variety {ι : Type} [Fintype ι] (T : Set (ι → ℂ)) {w : Ideal (v921748 ι)} (hw : w.IsPrime) (h : ∀ P, (∀ y ∈ T, eval y P = 0) → P ∈ w) :
+    ∃ q ≤ w, q.IsPrime ∧ (∀ P, (∀ y ∈ T, eval y P = 0) → P ∈ q) ∧ (∀ g ∉ q, ∃ y ∈ T, y ∈ w142202 q ∧ eval y g ≠ 0) ∧
+      ∀ q&#x27; ≤ q, q&#x27;.IsPrime → (∀ P, (∀ y ∈ T, eval y P = 0) → P ∈ q&#x27;) → q ≤ q&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w534536 {ι : Type} [Fintype ι] (T : Set (ι → ℂ)) {w : Ideal (v921748 ι)} (hw : w.IsPrime) (h : ∀ P, (∀ y ∈ T, eval y P = 0) → P ∈ w) :
+    ∃ q ≤ w, q.IsPrime ∧ (∀ P, (∀ y ∈ T, eval y P = 0) → P ∈ q) ∧ (∀ g ∉ q, ∃ y ∈ T, y ∈ w142202 q ∧ eval y g ≠ 0) ∧
+      ∀ q&#x27; ≤ q, q&#x27;.IsPrime → (∀ P, (∀ y ∈ T, eval y P = 0) → P ∈ q&#x27;) → q ≤ q&#x27;</pre></details><div class="docstring"><p class="stmt">For a prime ideal w and set T, there exists a minimal prime q ≤ w containing the variety of T, with a separation property.</p><p class="mean">Establishes existence of a minimal prime ideal containing a given variety.</p></div><div class="decl-meta small muted">lines 9–30 · proof 1346 B · sig 410 B · tags: commutative-algebra, prime-ideal, minimal-prime, variety</div></section><section class="decl" id="u99165" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u99165">valuation_ring_homomorphism_extension_prime_ideal_valuation_extension</a><code class="decl-old">w957154.w315514.w839047</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M77123.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_ring_homomorphism_extension_prime_ideal_valuation_extension (prime_ideal_axiom_properties_hold : A.axiom_prime_ideal_properties) (core : V.w811879) : w664428.prime_filter_and_cone_decomposition_cone_separation_and_decomposition</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w839047 (w835748 : A.w261321) (core : V.w811879) : w664428.w209953</pre></details><div class="docstring"><p class="stmt">Given prime ideal properties and a core valuation, there exists a valuation ring homomorphism extension preserving coefficients, homogeneity_sieve_tower_construction, and evaluation.</p><p class="mean">Extends a ring homomorphism to valuation rings preserving polynomial structure.</p></div><div class="decl-meta small muted">lines 32–50 · proof 1681 B · sig 75 B · tags: commutative algebra, valuation theory, ring homomorphisms</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u99164" data-anchor="u99164">minimal_prime_containing_variety</a><a href="#u99165" data-anchor="u99165">valuation_ring_homomorphism_extension_prime_ideal_valuation_extension</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

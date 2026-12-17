@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-01__SzpiroConjectureSharp · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-01__SzpiroConjectureSharp.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-01__SzpiroConjectureSharp</code> · <strong>Project:</strong> <a href="../dossiers/project-01.html">project-01</a> ·
+<strong>Statement:</strong> <a href="../cards/SzpiroConjectureSharp.html">SzpiroConjectureSharp</a></p>
+<p class="small"><a href="../assets/files/outlines/project-01__SzpiroConjectureSharp.md">Outline MD</a> · <a href="../assets/files/outlines/project-01__SzpiroConjectureSharp.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-01__SzpiroConjectureSharp.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-01__SzpiroConjectureSharp — proof reading</h1>
+<h2>Statement</h2>
+<p>SzpiroConjectureSharp.Statement is definitionally the conjunction OverField ∧ OverRationals. OverField asserts: for the explicit constant C(d,m) = 7 * 2^(2^((d+3)!^160 * (36m+42)^2)) + 72, and for every number field F of degree d over ℚ and every Weierstrass curve W/F with nonzero discriminant, three sharp inequalities hold: (i) SzpiroFieldSharpWith C: logMinDisc W ≤ (6 + 1/(m+1)) * (logTameCond W + log|disc F|/d) + C d m; (ii) JInvariantHeightFieldSharpWith C: the normalized absolute logarithmic height of jInv W = c₄³/Δ is bounded by the same right-hand side; (iii) GeneralisedSzpiroFieldSharpWith C: the naive curve height logMinDisc W + (Σ_σ log(max 1 ‖σ(jInv W)‖))/d is bounded by the same right-hand side. OverRationals asserts explicit bounds for globally minimal integral Weierstrass curves W/ℤ with nonzero discriminant: with B = sizeRoot(1/(n+6), integerConstant(n+5), conductor(W.baseChange ℚ)), one has max(|c₄|³, c₆², 1728|Δ|) ≤ B^12, faltingsHeightInt W ≤ log B, and tamagawaProduct W ≤ (2k)^(2^k) * B^(12/k) for all k ≥ 1. The supplied Lean proofs establish only OverField (theorem w791800.w765667); no proof of OverRationals and no final conjunction is present in the given material.</p>
+<h2>Proof sketch</h2>
+<p>Target. <code>SzpiroConjectureSharp.Statement</code> is definitionally <code>OverField ∧ OverRationals</code>. The supplied spine proves only <code>OverField</code> (theorem <code>w791800.w765667</code>); <code>OverRationals</code> and the final conjunction are absent. The sketch below follows the actual proof of <code>OverField</code>.</p>
+<ol>
+<li><p>Definitional anchors (boilerplate). <code>w791800.w685450</code> is a 10-fold conjunction of <code>rfl</code> proofs identifying each public definition with its internal twin: <code>absoluteLogHeight = ht</code>, <code>DivAt = w601363</code>, <code>IntegralAt = w737083</code>, <code>IsModelAt = w116968</code>, <code>minDiscOrd = w029572</code>, <code>condExp = v405730</code>, <code>logMinDisc = w072606</code>, <code>logTameCond = w372971</code>, <code>jInv = w420111</code>, <code>naiveCurveHeight = w021869</code>. The three predicate identifications actually used downstream are <code>w791800.w903619 : SzpiroFieldSharpWith = w482761</code>, <code>w791800.w986897 : JInvariantHeightFieldSharpWith = w547942</code>, <code>w791800.w231227 : GeneralisedSzpiroFieldSharpWith = w405191</code>, each by <code>rfl</code>. (Note: <code>w685450</code> itself is never referenced by the final assembly.)</p>
+</li>
+<li><p>Constant arithmetic. <code>w592345 d n = 2^(2^((d+3)!^160 * (n+2)^2))</code>; <code>w865801 m = 36*m+40</code>; <code>w155440 C d m = 7 * C d (36*m+40) + 72</code>. <code>w439130.w658736.w897224</code> proves <code>w155440 w592345 = fun d m =&gt; 7 * 2^(2^((d+3)!^160 * (36*m+42)^2)) + 72</code> by <code>funext d m; rw [w155440, w592345, w865801, add_assoc (36*m)]</code>, i.e. <code>(36*m+40)+2 = 36*m+42</code>. This is exactly the constant appearing in <code>OverField</code>.</p>
+</li>
+<li><p>Analytic input (Diophantine approximation). <code>w351061.w725609 d ε K</code> is the height bound <code>ht x ≤ (1+ε) * (w647290 x + log|disc F|/d) + K</code> for all <code>x ≠ 0, 1</code> in degree-<code>d</code> number fields. The opaque proposition <code>w754962</code> is proved by <code>w439130.w078010.w681638 := w981245 w343941</code> (only signatures supplied). <code>w439130.w658736.w882926 (d t) : w725609 d (1/(t+1)) (w592345 d t)</code> follows by <code>rw [w592345]; exact w078010.w681638 d t</code>. This supplies the growth hypothesis required by both downstream bundles.</p>
+</li>
+<li><p>Faltings/conductor half. <code>w387988.w766816 : w042403</code>. Inferring the shape of the opaque def <code>w042403</code> from its use in <code>w068691</code> and the <code>intro</code> pattern of <code>w766816</code>: given four hypotheses <code>w782516, w275090, w309048, w716368</code> and <code>C</code> satisfying <code>∀ d t, w725609 d (1/(t+1)) (C d t)</code>, conclude <code>w482761 (w155440 C) ∧ w547942 (w155440 C)</code>. The proof establishes the key estimate <code>max (w072606 W) (ht (w420111 W) - log 1728) ≤ (6 + 1/(m+1)) * (w372971 W + log|disc F|/d) + (7 * C d (36*m+40) + 56)</code> by applying the first hypothesis at <code>ε = 1/(36*m+41)</code> (positivity <code>w961994</code>, smallness <code>w887227</code>) and converting via the private real-arithmetic lemma <code>w115744</code>. It then splits the maximum: <code>le_max_left</code> gives the <code>w482761</code> (minimal-discriminant) component; <code>le_max_right</code> together with <code>w141654 : log 1728 &lt; 8</code> absorbs <code>-log 1728</code> and yields the <code>w547942</code> (j-invariant height) component (56 + log 1728 &lt; 64 ≤ 72), each closed by <code>simp only [w155440]; push_cast; linarith</code>. <code>w387988.w068691</code> instantiates the four antecedents (<code>w075873</code>, <code>w143223 w806936</code>, <code>w742034</code>, <code>w926989</code>) to turn <code>w042403</code> into <code>w670095</code>; <code>w387988.w664660 := w068691 w766816</code>.</p>
+</li>
+<li><p>Generalised half. <code>w387988.w248187 : w574339</code> (inferred shape: given <code>w103668</code> and <code>w567880</code>, and <code>C</code> with the growth bound, conclude <code>w405191 (w155440 C) ∧ w336582 (w816832 C)</code>). It applies <code>w292793</code> (height bound with error) at <code>ε = 1/(36*m+41)</code> and <code>ε = 1/(3*m+8)</code>, then converts via the private lemmas <code>w012086</code> (producing the <code>(6 + 1/(m+1))</code> shape with constant <code>7K+72</code>) and <code>w553434</code> (using <code>w869323 : log 1729 ≤ 8</code> and the <code>w567880</code> hypothesis to produce the <code>(1/2 + 1/(m+1))</code> shape with constant <code>2K+15</code>), finishing with <code>simp only [w155440 / w816832]; push_cast; linarith</code>. <code>w387988.w718820</code> instantiates the two antecedents (<code>w495191 : w103668</code>, <code>w118973 : w567880</code>) to get <code>w191551</code>; <code>w387988.w566074 := w718820 w248187</code>.</p>
+</li>
+<li><p>Packaging. <code>w439130.w658736.w408426 : ∀ C, C = explicit → w482761 C ∧ w547942 C ∧ w405191 C</code>. Given <code>hC</code>, it rewrites <code>rw [hC, ← w897224]</code> to reduce the goal to the <code>w155440 w592345</code> form and returns <code>⟨(w664660 _ w882926).1, (w664660 _ w882926).2, (w566074 _ w882926).1⟩</code>.</p>
+</li>
+<li><p>Glue. <code>w791800.w118672 : OverField = type_of% @w408426</code> by <code>unfold OverField; rw [w903619, w986897, w231227]; rfl</code> (the <code>first | … done</code> branch fails; only the <code>rfl</code> branch succeeds). Finally <code>w791800.w765667 : OverField := w791800.w118672.mpr @w408426</code>.</p>
+</li>
+<li><p>Missing assembly. <code>Statement = OverField ∧ OverRationals</code>. The supplied material contains no proof of <code>OverRationals</code> (which involves <code>sizeRoot</code>, <code>integerConstant</code>, <code>conductor</code>, <code>faltingsHeightInt</code>, <code>tamagawaProduct</code>) and no theorem assembling the conjunction. Hence the full <code>Statement</code> is not established by this spine.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w791800.w903619</code> — SzpiroFieldSharpWith = w482761 (by rfl). <em>(Definitional anchor identifying the public Szpiro predicate with its internal twin (minimal-discriminant height bound).)</em></li>
+<li><code>w791800.w986897</code> — JInvariantHeightFieldSharpWith = w547942 (by rfl). <em>(Definitional anchor for the j-invariant height predicate.)</em></li>
+<li><code>w791800.w231227</code> — GeneralisedSzpiroFieldSharpWith = w405191 (by rfl). <em>(Definitional anchor for the naive-curve-height predicate.)</em></li>
+<li><code>w791800.w685450</code> — Conjunction of ten rfl identifications between public definitions (absoluteLogHeight, DivAt, IntegralAt, IsModelAt, minDiscOrd, condExp, logMinDisc, logTameCond, jInv, naiveCurveHeight) and internal twins. <em>(Boilerplate identification bundle; not actually used by the final assembly.)</em></li>
+<li><code>w439130.w658736.w897224</code> — w155440 w592345 = fun d m =&gt; 7 * 2^(2^((d+3)!^160 * (36*m+42)^2)) + 72. <em>(Identifies the internal constant builder with the explicit constant in OverField; used to rewrite the goal in w408426.)</em></li>
+<li><code>w439130.w658736.w882926</code> — ∀ d t, w725609 d (1/(t+1)) (w592345 d t). <em>(Supplies the 1/(t+1) growth hypothesis required by w670095 and w191551.)</em></li>
+<li><code>w387988.w766816</code> — w042403: under four hypotheses and the growth bound, max (w072606 W) (ht (w420111 W) - log 1728) ≤ (6+1/(m+1))<em>(w372971 W + log|disc F|/d) + (7</em>C d (36m+40)+56), split into w482761 (w155440 C) and w547942 (w155440 C). <em>(Main four-hypothesis Szpiro/conductor implication.)</em></li>
+<li><code>w387988.w141654</code> — log 1728 &lt; 8. <em>(Numeric lemma absorbing the -log 1728 shift in the j-invariant branch.)</em></li>
+<li><code>w387988.w115744</code> — Private real-arithmetic conversion: from (1-5ε)/6<em>M ≤ (1+ε)</em>(T+8+L)+c with ε = 1/(36x+41), conclude M ≤ (6+1/(x+1))*(T+L) + (7c+56). <em>(Converts the ε-parametrized bound into the (6+1/(m+1)) shape.)</em></li>
+<li><code>w387988.w068691</code> — w042403 → w670095 by applying the four antecedents w075873, (w143223 w806936), w742034, w926989. <em>(Hypothesis bundling wrapper.)</em></li>
+<li><code>w387988.w664660</code> — w670095 := w068691 w766816. <em>(Term wrapper giving w482761 (w155440 C) ∧ w547942 (w155440 C) for any C with the growth bound.)</em></li>
+<li><code>w387988.w248187</code> — w574339: under w103668 and w567880 and the growth bound, w405191 (w155440 C) ∧ w336582 (w816832 C). <em>(Main two-hypothesis generalised implication.)</em></li>
+<li><code>w387988.w292793</code> — Private lemma: under 0&lt;ε&lt;1/5, K≥0 and w725609 d ε K, (1-5ε)/6 * w021869 W ≤ (1+ε)<em>(w372971 W + 9) + ((1+ε)</em>(log|disc F|/d) + K). <em>(Height bound with error, applied at ε = 1/(36m+41) and ε = 1/(3m+8).)</em></li>
+<li><code>w387988.w012086</code> — Private conversion producing M ≤ (6+1/(e+1))*(T+E) + (7K+72) from the ε-bound at ε = 1/(36e+41). <em>(Yields the w405191 component.)</em></li>
+<li><code>w387988.w553434</code> — Private conversion producing H ≤ (1/2+1/(e+1))*(T+E) + (2K+15) using 12H ≤ M+L and L ≤ 8. <em>(Yields the w336582 (w816832 C) component (unused in OverField).)</em></li>
+<li><code>w387988.w718820</code> — w574339 → w191551 by applying w495191 and w118973. <em>(Hypothesis bundling wrapper for the generalised half.)</em></li>
+<li><code>w387988.w566074</code> — w191551 := w718820 w248187. <em>(Term wrapper giving w405191 (w155440 C) (and the unused w336582 (w816832 C)).)</em></li>
+<li><code>w439130.w658736.w408426</code> — ∀ C, C = explicit constant → w482761 C ∧ w547942 C ∧ w405191 C. <em>(Main internal theorem packaging the two bundles after rewriting via hC and ← w897224.)</em></li>
+<li><code>w791800.w118672</code> — OverField = type_of% @w408426. <em>(Glue transporting the internal triple to the public OverField proposition.)</em></li>
+<li><code>w791800.w765667</code> — OverField. <em>(Final assembly of the field half: w118672.mpr @w408426.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional identification by rfl (all ten definition identifications and the three predicate identifications).</li>
+<li>funext plus rewriting for constant arithmetic, using add_assoc to turn (36m+40)+2 into 36m+42.</li>
+<li>Instantiation of opaque hypothesis bundles: proved theorems are fed into opaque Props (w042403, w574339) via implication theorems (w068691, w718820).</li>
+<li>Max-splitting via le_max_left / le_max_right to separate the two height quantities.</li>
+<li>Numeric absorption of logarithmic constants: log 1728 &lt; 8 (w141654) and log 1729 ≤ 8 (w869323).</li>
+<li>Private real-arithmetic conversion lemmas (w115744, w012086, w553434) converting ε-parametrized bounds into the (6+1/(m+1)) and (1/2+1/(m+1)) shapes.</li>
+<li>push_cast and linarith for the final real inequalities after simp only [w155440 / w816832].</li>
+<li>type_of% transport (w118672.mpr) to move between a Prop and the type of a theorem.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w791800.w685450 is a 10-component conjunction of rfl proofs; only the three predicate identifications (w903619, w986897, w231227) are used downstream, and w685450 itself is never referenced by the final assembly — dead padding.</li>
+<li>w903619, w986897, w231227 are one-line rfl restatements of definitional equalities.</li>
+<li>w118672&#39;s proof is a <code>first | (rw …; done) | (rw …; rfl)</code> tactic chain; the <code>done</code> branch fails and only the <code>rfl</code> branch succeeds, so the whole statement is definitionally rfl after unfolding OverField.</li>
+<li>w664660 and w566074 are term-mode wrappers applying the implication theorems w068691/w718820 to the proved instances w766816/w248187; they add no mathematical content.</li>
+<li>w068691 and w718820 are hypothesis-bundling wrappers feeding four (resp. two) proved theorems into opaque hypothesis bundles.</li>
+<li>The opaque defs w042403, w574339, w754962, w968224, w103668, w567880, w782516, w275090, w309048, w716368, w336582, w816832, w108976, w647290 hide their statements; their shapes are inferred from usage sites in this sketch.</li>
+<li>The doubly-exponential constants (tower, factorial^160) are pure arithmetic; no size analysis of them is needed anywhere in the supplied proof.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w791800.w118672</code> — All three identifications are rfl and OverField is a def, so the statement should be provable by rfl directly, removing the <code>first | … done | … rfl</code> tactic chain.</li>
+<li><code>w791800.w685450</code> — Unused by the final assembly; the seven non-predicate identifications are unnecessary for OverField and could be dropped or moved to a separate documentation bundle.</li>
+<li><code>w387988.w664660</code> — Could be inlined into w408426 as (w068691 w766816 _ w882926), removing one term wrapper.</li>
+<li><code>w387988.w566074</code> — Could be inlined into w408426 as (w718820 w248187 _ w882926).1, removing one term wrapper.</li>
+<li><code>w387988.w068691</code> — The bundling step could be merged into the instance w664660, since the four antecedents are fixed proved theorems.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>No proof of SzpiroConjectureSharp.OverRationals is supplied, so the full conjunction Statement = OverField ∧ OverRationals is not reconstructed.</li>
+<li>No final theorem assembling Statement is present in the supplied declarations.</li>
+<li>The statements of the opaque defs (w042403, w574339, w754962, w968224, w103668, w567880, w782516, w275090, w309048, w716368, w336582, w816832, w108976, w647290) are not given; their content is inferred from usage and marked as such.</li>
+<li>The chain w343941 → w981245 → w681638 proving the Diophantine-approximation bound w754962 is only available as signatures; the actual analytic proof is not in the supplied material.</li>
+<li>The second component w336582 (w816832 C) produced by w566074 is unused in OverField and is not explained by the supplied material.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

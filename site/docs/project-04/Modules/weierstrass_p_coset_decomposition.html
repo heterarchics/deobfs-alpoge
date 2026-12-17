@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/weierstrass_p_coset_decomposition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/weierstrass_p_coset_decomposition.lean (project-04; old path P/M53410.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M53410.lean" data-proposed="Modules/weierstrass_p_coset_decomposition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/weierstrass_p_coset_decomposition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/weierstrass_p_coset_decomposition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M53410.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/weierstrass_p_coset_decomposition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M53410.lean</code> · old module <code>P.M53410</code> · proposed module <code>Modules.weierstrass_p_coset_decomposition</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">90 lines</span>
+    <span class="pill">3,450 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/weierstrass_point_map.html">Modules/weierstrass_point_map.lean</a> <span class="small muted">old: P/M37826.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/weierstrass_p_scaled_by_lattice_isogeny.html">Modules/weierstrass_p_scaled_by_lattice_isogeny.lean</a> <span class="small muted">old: P/M35431.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u202263"><span class="mini-kind">lemma</span> lattice_sum_extension_sublattice</a></li><li><a href="#u202264"><span class="mini-kind">lemma</span> lattice_sum_decomposition</a></li><li><a href="#u202265"><span class="mini-kind">theorem</span> weierstrass_p_coset_decomposition</a></li><li><a href="#u202266"><span class="mini-kind">theorem</span> deriv_weierstrass_p_coset_decomposition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u202263" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u202263">lattice_sum_extension_sublattice</a><span class="pill private">private</span><code class="decl-old">w387988.w711784</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M53410.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma lattice_sum_extension_sublattice {g : ℂ → ℂ} {a t : ℂ} (hle : L.lattice ≤ L&#x27;.lattice)
+    (ht : t ∈ L&#x27;.lattice) (h : HasSum (fun l : L.lattice ↦ g (l + t)) a) :
+    HasSum (fun w : L&#x27;.lattice ↦ if (w : ℂ) - t ∈ L.lattice then g w else 0) a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w711784 {g : ℂ → ℂ} {a t : ℂ} (hle : L.lattice ≤ L&#x27;.lattice)
+    (ht : t ∈ L&#x27;.lattice) (h : HasSum (fun l : L.lattice ↦ g (l + t)) a) :
+    HasSum (fun w : L&#x27;.lattice ↦ if (w : ℂ) - t ∈ L.lattice then g w else 0) a</pre></details><div class="docstring"><p class="stmt">If a sum over a sublattice shifted by t converges, then the corresponding sum over the superlattice (with zero-padding) also converges to the same value.</p><p class="mean">Extends lattice sums from sublattice to superlattice via zero-padding.</p></div><div class="decl-meta small muted">lines 12–29 · proof 567 B · sig 249 B · tags: lattice, summability, Weierstrass</div></section><section class="decl" id="u202264" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u202264">lattice_sum_decomposition</a><span class="pill private">private</span><code class="decl-old">w387988.w034488</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M53410.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma lattice_sum_decomposition (hs : lattice_coset_representatives L L&#x27; s) {g : ℂ → ℂ} {a : ℂ}
+    {b : ℂ → ℂ} (h0 : HasSum (fun l : L.lattice ↦ g l) a)
+    (hb : ∀ t ∈ s, HasSum (fun l : L.lattice ↦ g (l + t)) (b t)) :
+    HasSum (fun w : L&#x27;.lattice ↦ g w) (a + ∑ t ∈ s, b t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w034488 (hs : w464293 L L&#x27; s) {g : ℂ → ℂ} {a : ℂ}
+    {b : ℂ → ℂ} (h0 : HasSum (fun l : L.lattice ↦ g l) a)
+    (hb : ∀ t ∈ s, HasSum (fun l : L.lattice ↦ g (l + t)) (b t)) :
+    HasSum (fun w : L&#x27;.lattice ↦ g w) (a + ∑ t ∈ s, b t)</pre></details><div class="docstring"><p class="stmt">Given a coset decomposition_valuation_height_approximation s of L in L&#x27;, the sum of g over L&#x27; equals the sum over L plus the sum of shifted sums over coset representatives.</p><p class="mean">Decomposes a lattice sum into coset contributions.</p></div><div class="decl-meta small muted">lines 31–61 · proof 888 B · sig 274 B · tags: lattice, coset, summability</div></section><section class="decl" id="u202265" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u202265">weierstrass_p_coset_decomposition</a><code class="decl-old">w387988.w164766</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M53410.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weierstrass_p_coset_decomposition (hs : lattice_coset_representatives L L&#x27; s) (z : ℂ) :
+    L&#x27;.weierstrassP z =
+      L.weierstrassP z + ∑ t ∈ s, (L.weierstrassP (z - t) - L.weierstrassP t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w164766 (hs : w464293 L L&#x27; s) (z : ℂ) :
+    L&#x27;.weierstrassP z =
+      L.weierstrassP z + ∑ t ∈ s, (L.weierstrassP (z - t) - L.weierstrassP t)</pre></details><div class="docstring"><p class="stmt">The Weierstrass ℘-function of L&#x27; equals that of L plus a sum over coset representatives of differences of ℘-values.</p><p class="mean">Expresses ℘-function of a superlattice via sublattice and cosets.</p></div><div class="decl-meta small muted">lines 63–80 · proof 610 B · sig 156 B · tags: Weierstrass-p, lattice, coset</div></section><section class="decl" id="u202266" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u202266">deriv_weierstrass_p_coset_decomposition</a><code class="decl-old">w387988.w265998</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M53410.lean&amp;line=82">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem deriv_weierstrass_p_coset_decomposition (hs : lattice_coset_representatives L L&#x27; s) (z : ℂ) :
+    L&#x27;.derivWeierstrassP z = L.derivWeierstrassP z + ∑ t ∈ s, L.derivWeierstrassP (z - t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w265998 (hs : w464293 L L&#x27; s) (z : ℂ) :
+    L&#x27;.derivWeierstrassP z = L.derivWeierstrassP z + ∑ t ∈ s, L.derivWeierstrassP (z - t)</pre></details><div class="docstring"><p class="stmt">The derivative of ℘ for L&#x27; equals the derivative of ℘ for L plus a sum of derivatives of ℘ at_matrix_step_filtration_foundations shifted arguments over coset representatives.</p><p class="mean">Derivative version of the ℘-function coset decomposition.</p></div><div class="decl-meta small muted">lines 82–93 · proof 402 B · sig 144 B · tags: Weierstrass-p, derivative, lattice</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u202263" data-anchor="u202263">lattice_sum_extension_sublattice</a><a href="#u202264" data-anchor="u202264">lattice_sum_decomposition</a><a href="#u202265" data-anchor="u202265">weierstrass_p_coset_decomposition</a><a href="#u202266" data-anchor="u202266">deriv_weierstrass_p_coset_decomposition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

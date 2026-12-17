@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bounded_multiset_pred.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bounded_multiset_pred.lean (project-zeros; old path P/M68773.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M68773.lean" data-proposed="Modules/bounded_multiset_pred.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/bounded_multiset_pred.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bounded_multiset_pred.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M68773.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bounded_multiset_pred.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M68773.lean</code> · old module <code>P.M68773</code> · proposed module <code>Modules.bounded_multiset_pred</code></p>
+  <div class="module-badges">
+    <span class="pill">16 declarations</span>
+    <span class="pill">214 lines</span>
+    <span class="pill">11,539 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/pair_set_spectral_character_approximation.html">Modules/pair_set_spectral_character_approximation.lean</a> <span class="small muted">old: P/M80458.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/multilinear_sum_bound.html">Modules/multilinear_sum_bound.lean</a> <span class="small muted">old: P/M26968.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u286005"><span class="mini-kind">def</span> bounded_multiset_pred</a></li><li><a href="#u286007"><span class="mini-kind">def</span> column_multiset</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">14</span></h3><ul><li><a href="#u286006"><span class="mini-kind">theorem</span> bounded_multiset_intro</a></li><li><a href="#u286008"><span class="mini-kind">theorem</span> column_multiset_zero</a></li><li><a href="#u286009"><span class="mini-kind">theorem</span> column_multiset_succ</a></li><li><a href="#u286010"><span class="mini-kind">theorem</span> column_multiset_card</a></li><li><a href="#u286011"><span class="mini-kind">theorem</span> bounded_cons_preserved</a></li><li><a href="#u286012"><span class="mini-kind">theorem</span> bounded_add_preserved</a></li><li><a href="#u286013"><span class="mini-kind">theorem</span> column_multiset_bounded</a></li><li><a href="#u286014"><span class="mini-kind">theorem</span> phi_bound_column_addition</a></li><li><a href="#u286015"><span class="mini-kind">theorem</span> shift_lemma_bounded_multiset_column_operations</a></li><li><a href="#u286016"><span class="mini-kind">theorem</span> increment_first_coord</a></li><li><a href="#u286017"><span class="mini-kind">theorem</span> reduce_first_coord_to_zero</a></li><li><a href="#u286018"><span class="mini-kind">theorem</span> clear_boundary</a></li><li><a href="#u286019"><span class="mini-kind">theorem</span> add_corner_bound</a></li><li><a href="#u286020"><span class="mini-kind">theorem</span> smul_corner_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u286005" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u286005">bounded_multiset_pred</a><code class="decl-old">w920300.w591655.w077896</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">def bounded_multiset_pred (r₁ r₂ N : ℕ) (M : Multiset (ℕ × ℕ)) : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w077896 (r₁ r₂ N : ℕ) (M : Multiset (ℕ × ℕ)) : Prop</pre></details><div class="docstring"><p class="stmt">A multiset M of pairs of naturals is (r₁,r₂,N)-bounded if every pair_smooth_curve_4 (a,b) satisfies a≤r₁, b≤r₂, and |M|≤N.</p><p class="mean">Defines a predicate bounding components and cardinality of a multiset of pairs.</p></div><div class="decl-meta small muted">lines 12–13 · proof 75 B · sig 67 B · tags: multiset, bound, predicate</div></section><section class="decl" id="u286006" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286006">bounded_multiset_intro</a><code class="decl-old">w920300.w591655.w019758</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_multiset_intro {r₁ r₂ N : ℕ} {S : Multiset (ℕ × ℕ)} (h1 : ∀ t ∈ S, t.1 ≤ r₁ ∧ t.2 ≤ r₂)
+    (h2 : Multiset.card S ≤ N) : bounded_multiset_pred r₁ r₂ N S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w019758 {r₁ r₂ N : ℕ} {S : Multiset (ℕ × ℕ)} (h1 : ∀ t ∈ S, t.1 ≤ r₁ ∧ t.2 ≤ r₂)
+    (h2 : Multiset.card S ≤ N) : w077896 r₁ r₂ N S</pre></details><div class="docstring"><p class="stmt">Given component bounds_semiabelian and cardinality bound for S, S satisfies the bounded_multiset predicate.</p><p class="mean">Introduction rule for the bounded_multiset predicate.</p></div><div class="decl-meta small muted">lines 15–18 · proof 22 B · sig 171 B · tags: multiset, bound, introduction</div></section><section class="decl" id="u286007" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u286007">column_multiset</a><code class="decl-old">w920300.w591655.v345744</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">def column_multiset (c k : ℕ) : Multiset (ℕ × ℕ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def v345744 (c k : ℕ) : Multiset (ℕ × ℕ)</pre></details><div class="docstring"><p class="stmt">column_multiset c k_flat_polynomial_setup maps {0,...,k_flat_polynomial_setup-1} to the multiset {(c,1),(c,2),...,(c,k_flat_polynomial_setup)}.</p><p class="mean">Constructs a multiset of pairs with fixed first component c and second components 1 through k.</p></div><div class="decl-meta small muted">lines 20–21 · proof 47 B · sig 48 B · tags: multiset, construction, pairs</div></section><section class="decl" id="u286008" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286008">column_multiset_zero</a><code class="decl-old">w920300.w591655.w845573</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem column_multiset_zero (c : ℕ) : column_multiset c 0 = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w845573 (c : ℕ) : v345744 c 0 = 0</pre></details><div class="docstring"><p class="stmt">column_multiset c 0 is the empty multiset.</p><p class="mean">Base case: zero-length column multiset is empty.</p></div><div class="decl-meta small muted">lines 23–24 · proof 22 B · sig 44 B · tags: multiset, base-case</div></section><section class="decl" id="u286009" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286009">column_multiset_succ</a><code class="decl-old">w920300.w591655.w795703</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem column_multiset_succ (c k : ℕ) : column_multiset c (k + 1) = (c, k + 1) ::ₘ column_multiset c k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w795703 (c k : ℕ) : v345744 c (k + 1) = (c, k + 1) ::ₘ v345744 c k</pre></details><div class="docstring"><p class="stmt">column_multiset c (k_flat_polynomial_setup+1) equals (c, k_flat_polynomial_setup+1) consed onto column_multiset c k.</p><p class="mean">Recursive step: extending the column multiset by one element.</p></div><div class="decl-meta small muted">lines 26–28 · proof 45 B · sig 79 B · tags: multiset, recursion, cons</div></section><section class="decl" id="u286010" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286010">column_multiset_card</a><code class="decl-old">w920300.w591655.w372840</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem column_multiset_card (c k : ℕ) : Multiset.card (column_multiset c k) = k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w372840 (c k : ℕ) : Multiset.card (v345744 c k) = k</pre></details><div class="docstring"><p class="stmt">The cardinality of column_multiset c k_flat_polynomial_setup equals k.</p><p class="mean">The column multiset has exactly k_flat_polynomial_setup elements.</p></div><div class="decl-meta small muted">lines 30–31 · proof 22 B · sig 62 B · tags: multiset, cardinality</div></section><section class="decl" id="u286011" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286011">bounded_cons_preserved</a><code class="decl-old">w920300.w591655.w564086</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_cons_preserved {r₁ r₂ a b : ℕ} {S : Multiset (ℕ × ℕ)} (ha : a ≤ r₁) (hb : b ≤ r₂)
+    (hS : ∀ u ∈ S, u.1 ≤ r₁ ∧ u.2 ≤ r₂) : ∀ u ∈ (a, b) ::ₘ S, u.1 ≤ r₁ ∧ u.2 ≤ r₂</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w564086 {r₁ r₂ a b : ℕ} {S : Multiset (ℕ × ℕ)} (ha : a ≤ r₁) (hb : b ≤ r₂)
+    (hS : ∀ u ∈ S, u.1 ≤ r₁ ∧ u.2 ≤ r₂) : ∀ u ∈ (a, b) ::ₘ S, u.1 ≤ r₁ ∧ u.2 ≤ r₂</pre></details><div class="docstring"><p class="stmt">If a≤r₁, b≤r₂, and all elements of S satisfy the bounds_semiabelian, then (a,b)::S also satisfies the bounds.</p><p class="mean">Component bounds_semiabelian are preserved when consing a bounded pair_smooth_curve_4 onto a bounded multiset.</p></div><div class="decl-meta small muted">lines 33–39 · proof 109 B · sig 214 B · tags: multiset, bound, cons</div></section><section class="decl" id="u286012" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286012">bounded_add_preserved</a><code class="decl-old">w920300.w591655.w686438</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_add_preserved {r₁ r₂ : ℕ} {S T : Multiset (ℕ × ℕ)} (hS : ∀ u ∈ S, u.1 ≤ r₁ ∧ u.2 ≤ r₂)
+    (hT : ∀ u ∈ T, u.1 ≤ r₁ ∧ u.2 ≤ r₂) : ∀ u ∈ S + T, u.1 ≤ r₁ ∧ u.2 ≤ r₂</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w686438 {r₁ r₂ : ℕ} {S T : Multiset (ℕ × ℕ)} (hS : ∀ u ∈ S, u.1 ≤ r₁ ∧ u.2 ≤ r₂)
+    (hT : ∀ u ∈ T, u.1 ≤ r₁ ∧ u.2 ≤ r₂) : ∀ u ∈ S + T, u.1 ≤ r₁ ∧ u.2 ≤ r₂</pre></details><div class="docstring"><p class="stmt">If all elements of S and T satisfy component bounds_semiabelian, then all elements of S+T also satisfy them.</p><p class="mean">Component bounds_semiabelian are preserved under multiset addition.</p></div><div class="decl-meta small muted">lines 41–47 · proof 102 B · sig 217 B · tags: multiset, bound, addition</div></section><section class="decl" id="u286013" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286013">column_multiset_bounded</a><code class="decl-old">w920300.w591655.w293359</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem column_multiset_bounded {r₁ r₂ c k : ℕ} (hc : c ≤ r₁) (hk : k ≤ r₂) :
+    ∀ u ∈ column_multiset c k, u.1 ≤ r₁ ∧ u.2 ≤ r₂</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w293359 {r₁ r₂ c k : ℕ} (hc : c ≤ r₁) (hk : k ≤ r₂) :
+    ∀ u ∈ v345744 c k, u.1 ≤ r₁ ∧ u.2 ≤ r₂</pre></details><div class="docstring"><p class="stmt">If c≤r₁ and k_flat_polynomial_setup≤r₂, then every element of column_multiset c k_flat_polynomial_setup satisfies the component bounds.</p><p class="mean">The column multiset respects component bounds_semiabelian when parameters are within range.</p></div><div class="decl-meta small muted">lines 49–55 · proof 165 B · sig 133 B · tags: multiset, bound, column</div></section><section class="decl" id="u286014" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286014">phi_bound_column_addition</a><code class="decl-old">w920300.w591655.v169393</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem phi_bound_column_addition {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (c : ℕ) (hc : c ≤ r₁) (k : ℕ)
+    (hk : k ≤ r₂) (hN : Multiset.card X + k ≤ N) : φ X ≤ φ (X + column_multiset c k) + k * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v169393 {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (c : ℕ) (hc : c ≤ r₁) (k : ℕ)
+    (hk : k ≤ r₂) (hN : Multiset.card X + k ≤ N) : φ X ≤ φ (X + v345744 c k) + k * δ</pre></details><div class="docstring"><p class="stmt">Under a δ-decreasing condition on φ, φ(X) ≤ φ(X + column_multiset c k_flat_polynomial_setup) + k_flat_polynomial_setup·δ.</p><p class="mean">Bounds φ(X) by φ of X extended with a column multiset, up to k_flat_polynomial_setup·δ.</p></div><div class="decl-meta small muted">lines 57–71 · proof 373 B · sig 390 B · tags: inequality, multiset, bound, recursive</div></section><section class="decl" id="u286015" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286015">shift_lemma_bounded_multiset_column_operations</a><code class="decl-old">w920300.w591655.shift</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=73">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem shift {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, bounded_multiset_pred r₁ r₂ N ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (c : ℕ) (hc : c + 1 ≤ r₁) (k : ℕ) (hk : k + 1 ≤ r₂) (X : Multiset (ℕ × ℕ))
+    (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (hN : Multiset.card X + k + 3 ≤ N) :
+    φ ((c + 1, k + 1) ::ₘ (X + column_multiset c k)) ≤ φ (X + column_multiset c (k + 1)) + (k + 3) * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem shift {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, w077896 r₁ r₂ N ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (c : ℕ) (hc : c + 1 ≤ r₁) (k : ℕ) (hk : k + 1 ≤ r₂) (X : Multiset (ℕ × ℕ))
+    (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (hN : Multiset.card X + k + 3 ≤ N) :
+    φ ((c + 1, k + 1) ::ₘ (X + v345744 c k)) ≤ φ (X + v345744 c (k + 1)) + (k + 3) * δ</pre></details><div class="docstring"><p class="stmt">Under shift/add/swap bounds_semiabelian on φ, φ((c+1,k_flat_polynomial_setup+1)::X&#x27;) ≤ φ(X + indicator_tuple c (k_flat_polynomial_setup+1)) + (k_flat_polynomial_setup+3)*δ.</p><p class="mean">Key inductive step bounding φ change when shifting grid coordinates.</p></div><div class="decl-meta small muted">lines 73–113 · proof 1605 B · sig 755 B · tags: combinatorics, multiset, bound, induction</div></section><section class="decl" id="u286016" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286016">increment_first_coord</a><code class="decl-old">w920300.w591655.v388482</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=115">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem increment_first_coord {r₁ r₂ N : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, bounded_multiset_pred r₁ r₂ N ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (c : ℕ) (hc : c + 1 ≤ r₁) (b : ℕ) (hb : b ≤ r₂) (X : Multiset (ℕ × ℕ))
+    (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (hN : Multiset.card X + b + 2 ≤ N) :
+    φ (X + column_multiset (c + 1) b) ≤ φ (X + column_multiset c b) + b * (b + 2) * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v388482 {r₁ r₂ N : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, w077896 r₁ r₂ N ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (c : ℕ) (hc : c + 1 ≤ r₁) (b : ℕ) (hb : b ≤ r₂) (X : Multiset (ℕ × ℕ))
+    (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (hN : Multiset.card X + b + 2 ≤ N) :
+    φ (X + v345744 (c + 1) b) ≤ φ (X + v345744 c b) + b * (b + 2) * δ</pre></details><div class="docstring"><p class="stmt">Under shift/add/swap bounds_semiabelian, φ(X + indicator_tuple(c+1,b)) ≤ φ(X + indicator_tuple c b) + b*(b+2)*δ.</p><p class="mean">Bounds φ increase when incrementing the first coordinate of indicator_tuple.</p></div><div class="decl-meta small muted">lines 115–135 · proof 565 B · sig 751 B · tags: combinatorics, multiset, bound</div></section><section class="decl" id="u286017" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286017">reduce_first_coord_to_zero</a><code class="decl-old">w920300.w591655.v478784</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=137">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem reduce_first_coord_to_zero {r₁ r₂ N : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, bounded_multiset_pred r₁ r₂ N ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (b : ℕ) (hb : b ≤ r₂) (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂)
+    (hN : Multiset.card X + b + 2 ≤ N) (c : ℕ) (hc : c ≤ r₁) :
+    φ (X + column_multiset c b) ≤ φ (X + column_multiset 0 b) + c * (b * (b + 2)) * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v478784 {r₁ r₂ N : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, w077896 r₁ r₂ N ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (b : ℕ) (hb : b ≤ r₂) (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂)
+    (hN : Multiset.card X + b + 2 ≤ N) (c : ℕ) (hc : c ≤ r₁) :
+    φ (X + v345744 c b) ≤ φ (X + v345744 0 b) + c * (b * (b + 2)) * δ</pre></details><div class="docstring"><p class="stmt">Under shift/add/swap bounds_semiabelian, φ(X + indicator_tuple c b) ≤ φ(X + indicator_tuple 0 b) + c*b*(b+2)*δ.</p><p class="mean">Bounds φ increase when reducing first coordinate from c to 0.</p></div><div class="decl-meta small muted">lines 137–152 · proof 184 B · sig 747 B · tags: combinatorics, multiset, bound</div></section><section class="decl" id="u286018" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286018">clear_boundary</a><code class="decl-old">w920300.w591655.clear</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=154">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem clear {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w035530 : ∀ M t, bounded_multiset_pred r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (b : ℕ) (hb : b ≤ r₂)
+    (hN : Multiset.card X + b ≤ N) : φ (X + column_multiset 0 b) ≤ φ X + b * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem clear {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w035530 : ∀ M t, w077896 r₁ r₂ N (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (b : ℕ) (hb : b ≤ r₂)
+    (hN : Multiset.card X + b ≤ N) : φ (X + v345744 0 b) ≤ φ X + b * δ</pre></details><div class="docstring"><p class="stmt">Under boundary-add bound, φ(X + indicator_tuple 0 b) ≤ φ(X) + b*δ.</p><p class="mean">Shows adding boundary elements costs at_matrix_step_filtration_foundations most b*δ in φ.</p></div><div class="decl-meta small muted">lines 154–169 · proof 418 B · sig 386 B · tags: combinatorics, multiset, bound</div></section><section class="decl" id="u286019" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286019">add_corner_bound</a><code class="decl-old">w920300.w591655.w186358</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=171">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem add_corner_bound {r₁ r₂ n : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, bounded_multiset_pred r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, bounded_multiset_pred r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) →
+      φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, bounded_multiset_pred r₁ r₂ (n + r₂ + 1) ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (hN : Multiset.card X + 1 ≤ n) :
+    φ ((r₁, r₂) ::ₘ X) ≤ φ X + 4 * (r₁ + 1) * (r₂ + 1) ^ 2 * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w186358 {r₁ r₂ n : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ : Multiset (ℕ × ℕ) → ℝ}
+    (w081924 : ∀ M t, w077896 r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, w077896 r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) →
+      φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, w077896 r₁ r₂ (n + r₂ + 1) ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ)
+    (X : Multiset (ℕ × ℕ)) (hX : ∀ u ∈ X, u.1 ≤ r₁ ∧ u.2 ≤ r₂) (hN : Multiset.card X + 1 ≤ n) :
+    φ ((r₁, r₂) ::ₘ X) ≤ φ X + 4 * (r₁ + 1) * (r₂ + 1) ^ 2 * δ</pre></details><div class="docstring"><p class="stmt">Under shift/add/swap bounds_semiabelian, φ((r₁,r₂)::X) ≤ φ(X) + 4*(r₁+1)*(r₂+1)²*δ.</p><p class="mean">Bounds φ increase from adding a single corner element (r₁,r₂).</p></div><div class="decl-meta small muted">lines 171–203 · proof 1557 B · sig 731 B · tags: combinatorics, multiset, bound</div></section><section class="decl" id="u286020" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u286020">smul_corner_bound</a><code class="decl-old">w920300.w591655.w327835</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M68773.lean&amp;line=205">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem smul_corner_bound (r₁ r₂ n : ℕ) (δ : ℝ) (hδ : 0 ≤ δ) (φ : Multiset (ℕ × ℕ) → ℝ) (h0 : φ 0 = 0)
+    (w081924 : ∀ M t, bounded_multiset_pred r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, bounded_multiset_pred r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, bounded_multiset_pred r₁ r₂ (n + r₂ + 1) ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ) :
+    φ (n • {(r₁, r₂)}) ≤ 4 * n * (r₁ + 1) * (r₂ + 1) ^ 2 * δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w327835 (r₁ r₂ n : ℕ) (δ : ℝ) (hδ : 0 ≤ δ) (φ : Multiset (ℕ × ℕ) → ℝ) (h0 : φ 0 = 0)
+    (w081924 : ∀ M t, w077896 r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + δ)
+    (w035530 : ∀ M t, w077896 r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) → φ (t ::ₘ M) ≤ φ M + δ)
+    (hswap : ∀ M i j, w077896 r₁ r₂ (n + r₂ + 1) ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) →
+      φ ((i + 1, j + 1) ::ₘ (i, j) ::ₘ M) ≤ φ ((i + 1, j) ::ₘ (i, j + 1) ::ₘ M) + δ) :
+    φ (n • {(r₁, r₂)}) ≤ 4 * n * (r₁ + 1) * (r₂ + 1) ^ 2 * δ</pre></details><div class="docstring"><p class="stmt">Under shift/add/swap bounds_semiabelian with φ(0)=0, φ(n•{(r₁,r₂)}) ≤ 4*n*(r₁+1)*(r₂+1)²*δ.</p><p class="mean">Bounds φ on n copies of corner element by iterating add_corner_bound.</p></div><div class="decl-meta small muted">lines 205–227 · proof 634 B · sig 623 B · tags: combinatorics, multiset, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u286005" data-anchor="u286005">bounded_multiset_pred</a><a href="#u286007" data-anchor="u286007">column_multiset</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u286006" data-anchor="u286006">bounded_multiset_intro</a><a href="#u286008" data-anchor="u286008">column_multiset_zero</a><a href="#u286009" data-anchor="u286009">column_multiset_succ</a><a href="#u286010" data-anchor="u286010">column_multiset_card</a><a href="#u286011" data-anchor="u286011">bounded_cons_preserved</a><a href="#u286012" data-anchor="u286012">bounded_add_preserved</a><a href="#u286013" data-anchor="u286013">column_multiset_bounded</a><a href="#u286014" data-anchor="u286014">phi_bound_column_addition</a><a href="#u286015" data-anchor="u286015">shift_lemma_bounded_multiset_column_operations</a><a href="#u286016" data-anchor="u286016">increment_first_coord</a><a href="#u286017" data-anchor="u286017">reduce_first_coord_to_zero</a><a href="#u286018" data-anchor="u286018">clear_boundary</a><a href="#u286019" data-anchor="u286019">add_corner_bound</a><a href="#u286020" data-anchor="u286020">smul_corner_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

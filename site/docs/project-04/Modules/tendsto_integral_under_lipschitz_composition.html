@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/tendsto_integral_under_lipschitz_composition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/tendsto_integral_under_lipschitz_composition.lean (project-04; old path P/M93916.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M93916.lean" data-proposed="Modules/tendsto_integral_under_lipschitz_composition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/tendsto_integral_under_lipschitz_composition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/tendsto_integral_under_lipschitz_composition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M93916.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/tendsto_integral_under_lipschitz_composition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M93916.lean</code> · old module <code>P.M93916</code> · proposed module <code>Modules.tendsto_integral_under_lipschitz_composition</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">114 lines</span>
+    <span class="pill">7,051 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-02/P/M93916.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/second_deriv_axioms_imply_solution_concept_equivalence.html">Modules/second_deriv_axioms_imply_solution_concept_equivalence.lean</a> <span class="small muted">old: P/M61363.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/main_theorem_triple_implication_b.html">Modules/main_theorem_triple_implication_b.lean</a> <span class="small muted">old: P/M18366.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u182607"><span class="mini-kind">lemma</span> lip_schitz_pointwise_bound</a></li><li><a href="#u182608"><span class="mini-kind">lemma</span> integrable_from_lipschitz_and_lp</a></li><li><a href="#u182609"><span class="mini-kind">theorem</span> tendsto_integral_under_lipschitz_composition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u182607" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u182607">lip_schitz_pointwise_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w772194.w159512.w397580</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93916.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma lip_schitz_pointwise_bound {ι : Type} [Fintype ι] (G : complex_vector_main_multivariable_approximation n → (ι → ℂ) → ℝ)
+    (K : Set (complex_vector_main_multivariable_approximation n)) (C : ℝ)
+    (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
+    {a b : complex_vector_main_multivariable_approximation n → ι → ℂ} (haK : ∀ y ∉ K, a y = 0) (w791419 : ∀ y ∉ K, b y = 0) (y : complex_vector_main_multivariable_approximation n) :
+    ‖G y (a y) - G y (b y)‖ ≤ C * (‖a y - b y‖ * (‖a y‖ + ‖b y‖))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w397580 {ι : Type} [Fintype ι] (G : v506607 n → (ι → ℂ) → ℝ)
+    (K : Set (v506607 n)) (C : ℝ)
+    (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
+    {a b : v506607 n → ι → ℂ} (haK : ∀ y ∉ K, a y = 0) (w791419 : ∀ y ∉ K, b y = 0) (y : v506607 n) :
+    ‖G y (a y) - G y (b y)‖ ≤ C * (‖a y - b y‖ * (‖a y‖ + ‖b y‖))</pre></details><div class="docstring"><p class="stmt">Under a Lipschitz-type bound on G with constant_polynomial_degree_bound_instances C_construction_and_lipschitz_estimates, the pointwise inequality_vojta_tower_bounds |G y (a y) - G y (b y)| ≤ C_construction_and_lipschitz_estimates * (‖a y - b y‖ * (‖a y‖ + ‖b y‖)) holds.</p><p class="mean">Extracts a pointwise Lipschitz-type bound from a uniform hypothesis.</p></div><div class="decl-meta small muted">lines 12–21 · proof 117 B · sig 420 B · tags: lipschitz, bound, norm, pointwise</div></section><section class="decl" id="u182608" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u182608">integrable_from_lipschitz_and_lp</a><span class="pill private">private</span><code class="decl-old">w439130.w772194.w159512.v562814</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93916.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma integrable_from_lipschitz_and_lp {ι : Type} [Fintype ι] (G : complex_vector_main_multivariable_approximation n → (ι → ℂ) → ℝ)
+    (hG : Continuous (Function.uncurry G)) (K : Set (complex_vector_main_multivariable_approximation n)) (C : ℝ)
+    (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
+    (w736210 : ∀ y, G y 0 = 0) {a : complex_vector_main_multivariable_approximation n → ι → ℂ} (ha : MemLp a 2) (haK : ∀ y ∉ K, a y = 0) :
+    Integrable (fun y =&gt; G y (a y))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma v562814 {ι : Type} [Fintype ι] (G : v506607 n → (ι → ℂ) → ℝ)
+    (hG : Continuous (Function.uncurry G)) (K : Set (v506607 n)) (C : ℝ)
+    (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
+    (w736210 : ∀ y, G y 0 = 0) {a : v506607 n → ι → ℂ} (ha : MemLp a 2) (haK : ∀ y ∉ K, a y = 0) :
+    Integrable (fun y =&gt; G y (a y))</pre></details><div class="docstring"><p class="stmt">If G is continuous, satisfies a Lipschitz-type bound on K, vanishes at_matrix_step_filtration_foundations zero, and a is in L² supported on K, then y ↦ G y (a y) is integrable.</p><p class="mean">Establishes integrability of a composition_multivariate_poly_family_3 under Lipschitz and L² conditions.</p></div><div class="decl-meta small muted">lines 23–35 · proof 451 B · sig 406 B · tags: integrability, lipschitz, Lp-space, measure-theory</div></section><section class="decl" id="u182609" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182609">tendsto_integral_under_lipschitz_composition</a><code class="decl-old">w439130.w772194.w159512.w867081</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93916.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tendsto_integral_under_lipschitz_composition {ι : Type} [Fintype ι] (G : complex_vector_main_multivariable_approximation n → (ι → ℂ) → ℝ)
+    (hG : Continuous (Function.uncurry G)) (K : Set (complex_vector_main_multivariable_approximation n)) (C : ℝ)
+    (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
+    (w736210 : ∀ y, G y 0 = 0) {u : ℕ → complex_vector_main_multivariable_approximation n → ι → ℂ} {v : complex_vector_main_multivariable_approximation n → ι → ℂ}
+    (hu : ∀ k i, MemLp (fun y =&gt; u k y i) 2) (w573381 : ∀ i, MemLp (fun y =&gt; v y i) 2)
+    (w494513 : ∀ k, ∀ y ∉ K, u k y = 0) (w118537 : ∀ y ∉ K, v y = 0)
+    (hlim : ∀ i, Tendsto (fun k =&gt; eLpNorm (fun y =&gt; u k y i - v y i) 2 volume) atTop (𝓝 0)) :
+    Tendsto (fun k =&gt; ∫ y, G y (u k y)) atTop (𝓝 (∫ y, G y (v y)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w867081 {ι : Type} [Fintype ι] (G : v506607 n → (ι → ℂ) → ℝ)
+    (hG : Continuous (Function.uncurry G)) (K : Set (v506607 n)) (C : ℝ)
+    (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
+    (w736210 : ∀ y, G y 0 = 0) {u : ℕ → v506607 n → ι → ℂ} {v : v506607 n → ι → ℂ}
+    (hu : ∀ k i, MemLp (fun y =&gt; u k y i) 2) (w573381 : ∀ i, MemLp (fun y =&gt; v y i) 2)
+    (w494513 : ∀ k, ∀ y ∉ K, u k y = 0) (w118537 : ∀ y ∉ K, v y = 0)
+    (hlim : ∀ i, Tendsto (fun k =&gt; eLpNorm (fun y =&gt; u k y i - v y i) 2 volume) atTop (𝓝 0)) :
+    Tendsto (fun k =&gt; ∫ y, G y (u k y)) atTop (𝓝 (∫ y, G y (v y)))</pre></details><div class="docstring"><p class="stmt">If u_k converges to v in L² (supported on K) and G satisfies continuity, Lipschitz bound, and vanishing at_matrix_step_filtration_foundations zero, then the integrals of G y (u_k y) converge to the integral of G y (v y).</p><p class="mean">Proves convergence of integrals under L² convergence with Lipschitz composition.</p></div><div class="decl-meta small muted">lines 37–116 · proof 4799 B · sig 699 B · tags: convergence, integral, lipschitz, Lp-space</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u182607" data-anchor="u182607">lip_schitz_pointwise_bound</a><a href="#u182608" data-anchor="u182608">integrable_from_lipschitz_and_lp</a><a href="#u182609" data-anchor="u182609">tendsto_integral_under_lipschitz_composition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

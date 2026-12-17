@@ -1,0 +1,107 @@
+{
+ "spine": "project-08__SerreUniformityQuestion",
+ "project": "project-08",
+ "statement": "SerreUniformityQuestion",
+ "status": "ok",
+ "glossary_refs": 20,
+ "result": {
+  "statement_plain": "Serre uniformity: Let F be a number field, W a Weierstrass curve over F with nonzero discriminant, and assume the 'no complex multiplication' analytic hypothesis cm_by_integer_multiplication W (for every ring embedding σ : F → ℂ and period pair L of the σ-complex-analytic curve W.map σ, any α ∈ ℂ with α·L.lattice ⊆ L.lattice is an integer). If p is a prime with 2^(2^(252500·2^[F:ℚ]+8)) · (2 + log₂|disc F|)^120 < p and p does not divide disc F, then there is an injective additive map e : (Fin 2 → ZMod p) →+ (points of W over the algebraic closure) whose range is exactly the p-torsion points, and such that every g ∈ GL₂(F_p) is realized by the Galois action: there is σ ∈ Gal(Ā_F/F) with σ(e v) = e(g·v) for all v.",
+  "definitions": [
+   {
+    "lean": "SerreUniformityQuestion.SerreUniformity",
+    "proposed_name": "SerreUniformity (public)",
+    "meaning": "The public statement: Serre's uniformity bound for the mod-p Galois representation of elliptic curves over number fields, with explicit bound 2^(2^(252500·2^[F:ℚ]+8))·(2+Nat.log 2 |disc F|)^120."
+   },
+   {
+    "lean": "w231594",
+    "proposed_name": "torsion_point_galois_equivalence",
+    "meaning": "The internal twin of the public statement: p-torsion points admit an injective Galois-equivariant parametrization by (ℤ/pℤ)² under large-p hypotheses."
+   },
+   {
+    "lean": "w387988.w716228",
+    "proposed_name": "effective_bound_property",
+    "meaning": "Prop-valued predicate on a bound function B : ℕ → ℕ → ℕ: for every number field F, curve W with W.Δ ≠ 0 satisfying cm_by_integer_multiplication W, and prime p with B (finrank ℚ F) (discr F).natAbs < p and ¬(p:ℤ) ∣ discr F, the full-GL₂ conclusion galois_rep_full_surjectivity W p holds."
+   },
+   {
+    "lean": "w439130.v850939.w270966.w598257",
+    "proposed_name": "tower_height_bound_w598257",
+    "meaning": "tower_height_bound_w598257 d D = 2 ^ 2 ^ (252500 * 2 ^ d + 8) * (2 + Nat.log 2 D) ^ 120, the concrete bound appearing in the public statement."
+   },
+   {
+    "lean": "bound",
+    "proposed_name": "reference bound function (still opaque)",
+    "meaning": "A bound function (full name not shown) used in bound_le_tower_height_bound and effective_bound_property_proof; the latter proves effective_bound_property bound, the master uniformity statement for this reference bound."
+   },
+   {
+    "lean": "w387988.w182528",
+    "proposed_name": "cm_by_integer_multiplication",
+    "meaning": "The no-CM hypothesis on W: for every embedding σ and period pair L, any complex α scaling the lattice into itself must be an integer."
+   },
+   {
+    "lean": "w387988.w728100",
+    "proposed_name": "galois_rep_full_surjectivity",
+    "meaning": "The conclusion: existence of an injective map on p-torsion points such that every element of GL₂(Z/p) arises from some Galois automorphism."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w245239.w685450",
+    "proposed_name": "serre_uniformity_eq_reference",
+    "claim": "SerreUniformityQuestion.SerreUniformity = torsion_point_galois_equivalence (by rfl).",
+    "role": "Anchor identifying the public statement with its internal twin."
+   },
+   {
+    "lean": "w245239.w118672",
+    "proposed_name": "serre_uniformity_iff_type",
+    "claim": "SerreUniformityQuestion.SerreUniformity is logically equivalent to the type-level predicate (type_of% @main_result_torsion_point_galois_equivariance).",
+    "role": "Rewrites the public statement into the type of the proof term w853550."
+   },
+   {
+    "lean": "w245239.w765667",
+    "proposed_name": "serre_uniformity_holds",
+    "claim": "SerreUniformityQuestion.SerreUniformity, via serre_uniformity_iff_type.mpr @main_result_torsion_point_galois_equivariance.",
+    "role": "Top-level assembly: the public theorem is the transport of w853550 across the anchor equality."
+   },
+   {
+    "lean": "w853550",
+    "proposed_name": "main_result_torsion_point_galois_equivariance",
+    "claim": "torsion_point_galois_equivalence; it is exactly tower_height_bound_satisfies_effective_property.",
+    "role": "The internal proof of SerreUniformity: p-torsion points admit an injective Galois-equivariant parametrization by (ℤ/pℤ)²."
+   },
+   {
+    "lean": "w439130.v850939.w270966.w257527",
+    "proposed_name": "tower_height_bound_satisfies_effective_property",
+    "claim": "effective_bound_property tower_height_bound_w598257: given F, W, p, hΔ, cm_by_integer_multiplication W, hp, hB : tower_height_bound_w598257 d D < p, hD, produce galois_rep_full_surjectivity W p by applying effective_bound_property_proof with the bound weakened along bound_le_tower_height_bound.",
+    "role": "Instantiates the general bound-function uniformity theorem at the explicit Serre bound."
+   },
+   {
+    "lean": "w439130.v850939.w270966.w015361",
+    "proposed_name": "bound_le_tower_height_bound",
+    "claim": "bound d D ≤ tower_height_bound_w598257 d D, proved by rewriting bound via tower_double_exp_w387805 / iterated_power_of_two_w159316 and applying bound_estimate_with_log.",
+    "role": "Shows the reference bound is pointwise ≤ the explicit Serre bound, so hB transfers to the hypothesis needed by effective_bound_property_proof."
+   },
+   {
+    "lean": "w439130.v850939.w270966.w903491",
+    "proposed_name": "effective_bound_property_proof",
+    "claim": "effective_bound_property bound, obtained as the first projection (.1) of the conjunction (main_effective_bound_theorem auxiliary_convergence_statement_holds height_bound_statement_proof large_prime_galois_surjectivity_implies_full combined_prime_polynomial_bound_conjecture).",
+    "role": "The master theorem: Serre-type uniformity holds for the reference bound function; the real mathematical content of the file."
+   }
+  ],
+  "proof_outline": "The public theorem `SerreUniformityQuestion.SerreUniformity` is proved in three layers. (1) Anchoring: `serre_uniformity_eq_reference` (w245239.w685450) shows by `rfl` that the public proposition is the internal twin `torsion_point_galois_equivalence` (w231594), and `serre_uniformity_iff_type` (w245239.w118672) identifies it with the type of the proof term `main_result_torsion_point_galois_equivariance` (w853550); `serre_uniformity_holds` (w245239.w765667) then transports `@w853550` to conclude the public statement. (2) The proof term: `main_result_torsion_point_galois_equivariance : torsion_point_galois_equivalence` is by definition `tower_height_bound_satisfies_effective_property` (w257527). (3) The spine: `tower_height_bound_satisfies_effective_property` has type `effective_bound_property tower_height_bound_w598257`, i.e. the uniformity statement packaged as the predicate `effective_bound_property` on bound functions, evaluated at the explicit Serre bound `tower_height_bound_w598257 d D = 2 ^ 2 ^ (252500 * 2 ^ d + 8) * (2 + Nat.log 2 D) ^ 120`. Its body takes the data F, W, p, the discriminant-nonzero hypothesis, the no-CM hypothesis `cm_by_integer_multiplication W`, primality, the bound hypothesis `hB : tower_height_bound_w598257 d D < p`, and `¬(p:ℤ) ∣ discr F`, and applies the master theorem `effective_bound_property_proof : effective_bound_property bound`. The only gap between the two bounds is filled by `bound_le_tower_height_bound : bound d D ≤ tower_height_bound_w598257 d D`, via `(bound_le_tower_height_bound _ _).trans_lt hB`, which converts the explicit-bound hypothesis into the reference-bound hypothesis `bound (finrank ℚ F) (discr F).natAbs < p` required by `effective_bound_property_proof`. The master theorem `effective_bound_property_proof` itself is the first projection `.1` of the five-fold conjunction `(main_effective_bound_theorem auxiliary_convergence_statement_holds height_bound_statement_proof large_prime_galois_surjectivity_implies_full combined_prime_polynomial_bound_conjecture)`: the main effective-bound theorem supplies the Galois-surjectivity bound, the height-bound statement and the large-prime surjectivity implication carry the curve analysis, and the combined prime-polynomial bound conjecture (at parameters 10^700 and 120) supplies the analytic input. Thus the public statement is a bound-comparison corollary of `effective_bound_property_proof` for the reference bound.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The definition body of the reference bound function `bound` was not provided; its shape is only inferred from its use in bound_le_tower_height_bound (rewritten via tower_double_exp_w387805 and iterated_power_of_two_w159316) and effective_bound_property_proof.",
+   "The internal proofs of the five component theorems of effective_bound_property_proof (main_effective_bound_theorem, auxiliary_convergence_statement_holds, height_bound_statement_proof, large_prime_galois_surjectivity_implies_full, combined_prime_polynomial_bound_conjecture) are not expanded; the mathematical strategy inside the master theorem is not visible at this depth.",
+   "The binder w624850 in w257527 appears to be the name of the no-CM hypothesis (cm_by_integer_multiplication W) rather than a declaration; this is inferred from the type of effective_bound_property."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 4431,
+  "total_tokens": 7663,
+  "completion_tokens": 3232,
+  "completion_tokens_details": {
+   "reasoning_tokens": 824
+  }
+ }
+}

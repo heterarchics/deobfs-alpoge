@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sl2z_permutation_on_cosets.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sl2z_permutation_on_cosets.lean (project-06; old path P/M49927.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M49927.lean" data-proposed="Modules/sl2z_permutation_on_cosets.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/sl2z_permutation_on_cosets.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sl2z_permutation_on_cosets.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M49927.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sl2z_permutation_on_cosets.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M49927.lean</code> · old module <code>P.M49927</code> · proposed module <code>Modules.sl2z_permutation_on_cosets</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">139 lines</span>
+    <span class="pill">6,493 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-04/P/M49927.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/growth_with_coefficients_in_subgroup.html">Modules/growth_with_coefficients_in_subgroup.lean</a> <span class="small muted">old: P/M46447.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/mvPolynomial_rename_under_sl2z.html">Modules/mvPolynomial_rename_under_sl2z.lean</a> <span class="small muted">old: P/M31776.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u201916"><span class="mini-kind">lemma</span> lattice_coset_uniqueness</a></li><li><a href="#u201917"><span class="mini-kind">lemma</span> det_l_matrix_in_sl2z_coset</a></li><li><a href="#u201918"><span class="mini-kind">theorem</span> sl2z_permutation_on_cosets</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u201916" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u201916">lattice_coset_uniqueness</a><span class="pill private">private</span><code class="decl-old">w387988.w257695</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M49927.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma lattice_coset_uniqueness {l : ℕ} (hl : l.Prime) {B₁ B₂ : Option (Fin l)}
+    (δ : SL(2, ℤ)) (h : congruence_matrix_family l B₁ = δ.1 * congruence_matrix_family l B₂) : B₁ = B₂</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w257695 {l : ℕ} (hl : l.Prime) {B₁ B₂ : Option (Fin l)}
+    (δ : SL(2, ℤ)) (h : w893473 l B₁ = δ.1 * w893473 l B₂) : B₁ = B₂</pre></details><div class="docstring"><p class="stmt">For a prime l, if two Option(Fin l) elements B₁, B₂ have their associated matrices related by an SL(2,ℤ) element, then B₁ = B₂.</p><p class="mean">Uniqueness of coset representatives modulo SL(2,ℤ) action.</p></div><div class="decl-meta small muted">lines 11–51 · proof 1721 B · sig 157 B · tags: SL2Z, lattice, coset, uniqueness</div></section><section class="decl" id="u201917" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u201917">det_l_matrix_in_sl2z_coset</a><span class="pill private">private</span><code class="decl-old">w387988.w651741</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M49927.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma det_l_matrix_in_sl2z_coset {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2) ℤ)
+    (hM : M.det = l) : ∃ (δ : SL(2, ℤ)) (B : Option (Fin l)), δ.1 * M = congruence_matrix_family l B</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w651741 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2) ℤ)
+    (hM : M.det = l) : ∃ (δ : SL(2, ℤ)) (B : Option (Fin l)), δ.1 * M = w893473 l B</pre></details><div class="docstring"><p class="stmt">Any 2×2 integer matrix with determinant equal to a prime l can be written as an SL(2,ℤ) element times a canonical matrix associated to some Option(Fin l).</p><p class="mean">Every determinant-l matrix lies in a specific SL(2,ℤ)-orbit.</p></div><div class="decl-meta small muted">lines 53–113 · proof 2769 B · sig 170 B · tags: SL2Z, matrix, determinant, decomposition</div></section><section class="decl" id="u201918" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201918">sl2z_permutation_on_cosets</a><code class="decl-old">w387988.w171317</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M49927.lean&amp;line=115">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sl2z_permutation_on_cosets (l : ℕ) (hl : l.Prime) (g : SL(2, ℤ)) :
+    ∃ e : Equiv.Perm (Option (Fin l)), ∀ B, ∃ γ : SL(2, ℤ),
+      congruence_matrix_family l B * g.1 = γ.1 * congruence_matrix_family l (e B)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w171317 (l : ℕ) (hl : l.Prime) (g : SL(2, ℤ)) :
+    ∃ e : Equiv.Perm (Option (Fin l)), ∀ B, ∃ γ : SL(2, ℤ),
+      w893473 l B * g.1 = γ.1 * w893473 l (e B)</pre></details><div class="docstring"><p class="stmt">For any prime l and any g in SL(2,ℤ), there exists a permutation of Option(Fin l) such that multiplying any canonical matrix by g yields another canonical matrix (up to SL(2,ℤ)).</p><p class="mean">Right multiplication by SL(2,ℤ) permutes the canonical coset representatives.</p></div><div class="decl-meta small muted">lines 115–141 · proof 1373 B · sig 178 B · tags: SL2Z, permutation, coset, group-action</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u201916" data-anchor="u201916">lattice_coset_uniqueness</a><a href="#u201917" data-anchor="u201917">det_l_matrix_in_sl2z_coset</a><a href="#u201918" data-anchor="u201918">sl2z_permutation_on_cosets</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

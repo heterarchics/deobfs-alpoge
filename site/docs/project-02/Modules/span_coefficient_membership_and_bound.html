@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/span_coefficient_membership_and_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/span_coefficient_membership_and_bound.lean (project-02; old path P/M01909.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M01909.lean" data-proposed="Modules/span_coefficient_membership_and_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/span_coefficient_membership_and_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/span_coefficient_membership_and_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M01909.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/span_coefficient_membership_and_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M01909.lean</code> · old module <code>P.M01909</code> · proposed module <code>Modules.span_coefficient_membership_and_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">140 lines</span>
+    <span class="pill">6,436 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/ultrametric_condition_preserved_under_truncation.html">Modules/ultrametric_condition_preserved_under_truncation.lean</a> <span class="small muted">old: P/M37574.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/lattice_reduction_axioms_imply_combined_bundle.html">Modules/lattice_reduction_axioms_imply_combined_bundle.lean</a> <span class="small muted">old: P/M86930.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u138027"><span class="mini-kind">theorem</span> span_coefficient_membership_and_bound</a></li><li><a href="#u138028"><span class="mini-kind">theorem</span> submodule_rank_bound_valuation_rank_and_snoc_bounds</a></li><li><a href="#u138029"><span class="mini-kind">theorem</span> instance_reduced_basis_valuation_2</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u138027" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138027">span_coefficient_membership_and_bound</a><code class="decl-old">w439130.w902588.w189345.w236391</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M01909.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem span_coefficient_membership_and_bound {N : v752461 L t} {ν : w267866 L t → V → ℝ≥0} {r s : ℕ} {e : Fin r → V}
+    (ha : admissible_norm ν (.span Ω (Set.range e))) {g : Fin s → Fin r → Ω} (hg : ∀ i j, g i j ∈ N.1)
+    (hgν : ∀ b i, ν b (∑ j, g i j • e j) ≤ 1) :
+    ∀ x ∈ Submodule.span L (Set.range g), (∀ j, x j ∈ N.1) ∧ ∀ b, ν b (∑ j, x j • e j) ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w236391 {N : v752461 L t} {ν : w267866 L t → V → ℝ≥0} {r s : ℕ} {e : Fin r → V}
+    (ha : w092911 ν (.span Ω (Set.range e))) {g : Fin s → Fin r → Ω} (hg : ∀ i j, g i j ∈ N.1)
+    (hgν : ∀ b i, ν b (∑ j, g i j • e j) ≤ 1) :
+    ∀ x ∈ Submodule.span L (Set.range g), (∀ j, x j ∈ N.1) ∧ ∀ b, ν b (∑ j, x j • e j) ≤ 1</pre></details><div class="docstring"><p class="stmt">If generators satisfy membership in N and a norm bound ≤1, then all elements in the span also satisfy both properties.</p><p class="mean">Extends lattice membership and norm bounds_semiabelian from generators to their span.</p></div><div class="decl-meta small muted">lines 13–50 · proof 1490 B · sig 375 B · tags: module, span, norm-bound</div></section><section class="decl" id="u138028" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138028">submodule_rank_bound_valuation_rank_and_snoc_bounds</a><code class="decl-old">w439130.w902588.w189345.w899753</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M01909.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem submodule_rank_bound_valuation_rank_and_snoc_bounds (w912555 : valuation_lattice_structure_implication) (hC : w325526) (hS : norm_downward_closed) (hB : norm_on_span_of_independent)
+    (hb : v696127 L t) (hM : integral_valuation_structure L t) (N : v752461 L t) (ν : w267866 L t → V → ℝ≥0) :
+    ∀ (r : ℕ) (e : Fin r → V), LinearIndependent Ω e → v801307 N ν e →
+      admissible_norm ν (.span Ω (Set.range e)) → (∀ b j, ν b (e j) ≤ 1) →
+      ∀ U : Submodule L (Fin r → Ω), FiniteDimensional L U →
+        (∀ x ∈ U, (∀ j, x j ∈ N.1) ∧ ∀ b, ν b (∑ j, x j • e j) ≤ 1) →
+        (finrank L U : ℝ) ≤ r + finrank L⟮t⟯ N.1 * volume_of_submodule ν (.span Ω (Set.range e))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w899753 (w912555 : w041818) (hC : w325526) (hS : w926366) (hB : w318912)
+    (hb : v696127 L t) (hM : w476863 L t) (N : v752461 L t) (ν : w267866 L t → V → ℝ≥0) :
+    ∀ (r : ℕ) (e : Fin r → V), LinearIndependent Ω e → v801307 N ν e →
+      w092911 ν (.span Ω (Set.range e)) → (∀ b j, ν b (e j) ≤ 1) →
+      ∀ U : Submodule L (Fin r → Ω), FiniteDimensional L U →
+        (∀ x ∈ U, (∀ j, x j ∈ N.1) ∧ ∀ b, ν b (∑ j, x j • e j) ≤ 1) →
+        (finrank L U : ℝ) ≤ r + finrank L⟮t⟯ N.1 * w180682 ν (.span Ω (Set.range e))</pre></details><div class="docstring"><p class="stmt">The rank of a finite-dimensional submodule U is bounded by r + rank(N)·volume_of_submodule(ν, span(e)) under given hypotheses.</p><p class="mean">Bounds the dimension of a submodule in terms of generators and a weight.</p></div><div class="decl-meta small muted">lines 52–128 · proof 3245 B · sig 595 B · tags: rank-bound, submodule, linear-algebra</div></section><section class="decl" id="u138029" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u138029">instance_reduced_basis_valuation_2</a><code class="decl-old">w439130.w902588.w632103</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M01909.lean&amp;line=136">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem instance_reduced_basis_valuation_2 : six_hypotheses_imply_conclusion_reduced_basis_valuation</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w632103 : w630285</pre></details><div class="docstring"><p class="stmt">Provides an instance of type six_hypotheses_imply_conclusion_w630285.</p><p class="mean">Type class instance for an opaque algebraic structure.</p></div><div class="decl-meta small muted">lines 136–142 · proof 389 B · sig 26 B · tags: instance, typeclass</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u138027" data-anchor="u138027">span_coefficient_membership_and_bound</a><a href="#u138028" data-anchor="u138028">submodule_rank_bound_valuation_rank_and_snoc_bounds</a><a href="#u138029" data-anchor="u138029">instance_reduced_basis_valuation_2</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

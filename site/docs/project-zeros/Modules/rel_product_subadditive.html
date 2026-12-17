@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/rel_product_subadditive.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/rel_product_subadditive.lean (project-zeros; old path P/M85659.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M85659.lean" data-proposed="Modules/rel_product_subadditive.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/rel_product_subadditive.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/rel_product_subadditive.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M85659.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/rel_product_subadditive.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M85659.lean</code> · old module <code>P.M85659</code> · proposed module <code>Modules.rel_product_subadditive</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">58 lines</span>
+    <span class="pill">2,381 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/scalar_action_additive.html">Modules/scalar_action_additive.lean</a> <span class="small muted">old: P/M11735.lean</span></li><li><a href="../../../docs/project-zeros/Modules/matrix_kronecker_extend.html">Modules/matrix_kronecker_extend.lean</a> <span class="small muted">old: P/M31633.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/field_instance_construction.html">Modules/field_instance_construction.lean</a> <span class="small muted">old: P/M05773.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u293917"><span class="mini-kind">theorem</span> rel_product_subadditive</a></li><li><a href="#u293918"><span class="mini-kind">theorem</span> basis_sum_decomposition</a></li><li><a href="#u293919"><span class="mini-kind">theorem</span> sum_set_closed_under_disjoint_union</a></li><li><a href="#u293920"><span class="mini-kind">theorem</span> product_set_closed_under_disjoint_union</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u293917" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293917">rel_product_subadditive</a><code class="decl-old">w883580.Field.w782768.w375606</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M85659.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rel_product_subadditive (T : v556251) {ι κ : Type} [Fintype ι] [Fintype κ] (A A&#x27; : T.Sub ι) (C C&#x27; : T.Sub κ) :
+    T.rel (A.w530411 C) (A&#x27;.w530411 C&#x27;) ≤ T.rel A A&#x27; + T.rel C C&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w375606 (T : v556251) {ι κ : Type} [Fintype ι] [Fintype κ] (A A&#x27; : T.Sub ι) (C C&#x27; : T.Sub κ) :
+    T.rel (A.w530411 C) (A&#x27;.w530411 C&#x27;) ≤ T.rel A A&#x27; + T.rel C C&#x27;</pre></details><div class="docstring"><p class="stmt">The relation T.rel on product subobjects is subadditive_section_bundle_quotient_2: rel(A×C_construction_and_lipschitz_estimates, A&#x27;×C&#x27;) ≤ rel(A,A&#x27;) + rel(C_construction_and_lipschitz_estimates,C&#x27;).</p><p class="mean">Product relation distance is bounded by sum of component distances.</p></div><div class="decl-meta small muted">lines 18–24 · proof 240 B · sig 177 B · tags: module-theory, submodule, subadditivity</div></section><section class="decl" id="u293918" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293918">basis_sum_decomposition</a><code class="decl-old">w883580.Field.w782768.w557734</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M85659.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem basis_sum_decomposition {T : v556251} {ω : Module.Basis D ℤ O} {f : ℕ} (w382319 : measure_preserving_embedding_structure T ω f) (B : field_structure_field_valuation_galois T ω f)
+    (ι κ : Type) [Fintype ι] [Fintype κ] :
+    B.u (ι ⊕ κ) = ((B.u ι).w530411 (B.u κ)).map (equiv_permutation_matrix (Equiv.sumProdDistrib ι κ D).symm)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w557734 {T : v556251} {ω : Module.Basis D ℤ O} {f : ℕ} (w382319 : w823327 T ω f) (B : w490216 T ω f)
+    (ι κ : Type) [Fintype ι] [Fintype κ] :
+    B.u (ι ⊕ κ) = ((B.u ι).w530411 (B.u κ)).map (w805286 (Equiv.sumProdDistrib ι κ D).symm)</pre></details><div class="docstring"><p class="stmt">The basis B.u on ι⊕κ equals the mapped product of B.u ι and B.u κ under the sum-prod_equivariant_maps_and_constructible_functions-distrib equivalence.</p><p class="mean">Decomposes a basis over a direct sum into component bases.</p></div><div class="decl-meta small muted">lines 27–31 · proof 116 B · sig 263 B · tags: module-theory, basis, direct-sum</div></section><section class="decl" id="u293919" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293919">sum_set_closed_under_disjoint_union</a><code class="decl-old">w883580.Field.w194402.w618227</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M85659.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sum_set_closed_under_disjoint_union {ι κ : Type} [Fintype ι] [Fintype κ] : ∀ S ∈ admissible_sublattice w382319 B ι, ∀ S&#x27; ∈ admissible_sublattice w382319 B κ,
+    S.w530411 S&#x27; ∈ admissible_sublattice w382319 B (ι ⊕ κ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w618227 {ι κ : Type} [Fintype ι] [Fintype κ] : ∀ S ∈ w176785 w382319 B ι, ∀ S&#x27; ∈ w176785 w382319 B κ,
+    S.w530411 S&#x27; ∈ w176785 w382319 B (ι ⊕ κ)</pre></details><div class="docstring"><p class="stmt">For finite index types ι, κ, the sum of sets from disjoint index types ι and κ belongs to the sum-set construction over ι⊕κ.</p><p class="mean">Sum-set construction is closed under disjoint union of index types.</p></div><div class="decl-meta small muted">lines 38–50 · proof 514 B · sig 175 B · tags: sum-set, fintype, disjoint-union</div></section><section class="decl" id="u293920" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u293920">product_set_closed_under_disjoint_union</a><code class="decl-old">w883580.Field.w194402.w159310</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M85659.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_set_closed_under_disjoint_union {ι κ : Type} [Fintype ι] [Fintype κ] : ∀ A ∈ finite_rel_sublattice w382319 B ι, ∀ A&#x27; ∈ finite_rel_sublattice w382319 B κ,
+    A.w530411 A&#x27; ∈ finite_rel_sublattice w382319 B (ι ⊕ κ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w159310 {ι κ : Type} [Fintype ι] [Fintype κ] : ∀ A ∈ w164282 w382319 B ι, ∀ A&#x27; ∈ w164282 w382319 B κ,
+    A.w530411 A&#x27; ∈ w164282 w382319 B (ι ⊕ κ)</pre></details><div class="docstring"><p class="stmt">For finite index types ι, κ, the product of sets from disjoint index types ι and κ belongs to the product-set construction over ι⊕κ.</p><p class="mean">Product-set construction is closed under disjoint union of index types.</p></div><div class="decl-meta small muted">lines 52–59 · proof 261 B · sig 175 B · tags: product-set, fintype, disjoint-union</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u293917" data-anchor="u293917">rel_product_subadditive</a><a href="#u293918" data-anchor="u293918">basis_sum_decomposition</a><a href="#u293919" data-anchor="u293919">sum_set_closed_under_disjoint_union</a><a href="#u293920" data-anchor="u293920">product_set_closed_under_disjoint_union</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

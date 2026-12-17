@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/fiber_card_product_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/fiber_card_product_identity.lean (project-zeros; old path P/M09853.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M09853.lean" data-proposed="Modules/fiber_card_product_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/fiber_card_product_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/fiber_card_product_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M09853.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/fiber_card_product_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M09853.lean</code> · old module <code>P.M09853</code> · proposed module <code>Modules.fiber_card_product_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">141 lines</span>
+    <span class="pill">8,426 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_hypothesis_bundle_main_sieve_estimate.html">Modules/main_hypothesis_bundle_main_sieve_estimate.lean</a> <span class="small muted">old: P/M03453.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_sieve_estimate_statement_main_sieve_estimate.html">Modules/main_sieve_estimate_statement_main_sieve_estimate.lean</a> <span class="small muted">old: P/M73409.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u258342"><span class="mini-kind">theorem</span> fiber_card_product_identity</a></li><li><a href="#u258343"><span class="mini-kind">theorem</span> zmod_large_value_bound</a></li><li><a href="#u258344"><span class="mini-kind">theorem</span> carry_associativity</a></li><li><a href="#u258345"><span class="mini-kind">theorem</span> carry_nonassociativity_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u258342" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258342">fiber_card_product_identity</a><code class="decl-old">w920300.v468098.w935144.w644575</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09853.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fiber_card_product_identity {σ : Type} [Fintype σ] [DecidableEq σ] {n : ℕ} [NeZero n] (i : σ) (s : Finset (ZMod n)) :
+    (Finset.univ.filter fun a : σ → ZMod n =&gt; a i ∈ s).card * n = s.card * Fintype.card (σ → ZMod n)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w644575 {σ : Type} [Fintype σ] [DecidableEq σ] {n : ℕ} [NeZero n] (i : σ) (s : Finset (ZMod n)) :
+    (Finset.univ.filter fun a : σ → ZMod n =&gt; a i ∈ s).card * n = s.card * Fintype.card (σ → ZMod n)</pre></details><div class="docstring"><p class="stmt">The number of functions σ→zmod_gauss_sum n whose value at_matrix_step_filtration_foundations a fixed index i lies in s equals |s|·|σ→zmod_gauss_sum n|/|s|, i.e., card·n = s.card·total.</p><p class="mean">Counts functions with a prescribed value at_matrix_step_filtration_foundations one coordinate.</p></div><div class="decl-meta small muted">lines 17–30 · proof 648 B · sig 221 B · tags: fiber, counting, zmod, finite</div></section><section class="decl" id="u258343" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258343">zmod_large_value_bound</a><code class="decl-old">w920300.v468098.w935144.w339844</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09853.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zmod_large_value_bound {n : ℕ} [NeZero n] (v : ℕ) :
+    (Finset.univ.filter fun x : ZMod n =&gt; n ≤ x.val + v).card ≤ v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w339844 {n : ℕ} [NeZero n] (v : ℕ) :
+    (Finset.univ.filter fun x : ZMod n =&gt; n ≤ x.val + v).card ≤ v</pre></details><div class="docstring"><p class="stmt">The number of elements x_algebraic_group_decomposition in zmod_gauss_sum n with x.val + v ≥ n is at_matrix_step_filtration_foundations most v.</p><p class="mean">Bounds the count of large-valued elements in zmod_gauss_sum n.</p></div><div class="decl-meta small muted">lines 32–46 · proof 601 B · sig 119 B · tags: zmod, bound, counting, finite</div></section><section class="decl" id="u258344" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258344">carry_associativity</a><code class="decl-old">w920300.v468098.w935144.w770931</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09853.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem carry_associativity {σ : Type} {Q w397086 q₂ : ℕ} [NeZero Q] [NeZero w397086] [NeZero q₂]
+    (x : σ → ZMod Q) (a : σ → ZMod w397086) (b : σ → ZMod q₂) (h : ∀ i, (a i).val + (b i).val &lt; w397086) :
+    zmod_shift_add (zmod_shift_add x a) b = zmod_shift_add x (zmod_shift_add a b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w770931 {σ : Type} {Q w397086 q₂ : ℕ} [NeZero Q] [NeZero w397086] [NeZero q₂]
+    (x : σ → ZMod Q) (a : σ → ZMod w397086) (b : σ → ZMod q₂) (h : ∀ i, (a i).val + (b i).val &lt; w397086) :
+    w961946 (w961946 x a) b = w961946 x (w961946 a b)</pre></details><div class="docstring"><p class="stmt">Under a no-carry condition (sum of values less than modulus), the carry operation zmod_shift_add is associative.</p><p class="mean">Proves associativity of a carry/merge operation under boundedness.</p></div><div class="decl-meta small muted">lines 48–58 · proof 220 B · sig 267 B · tags: carry, associativity, modular-arithmetic</div></section><section class="decl" id="u258345" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258345">carry_nonassociativity_bound</a><code class="decl-old">w920300.v468098.w935144.w747504</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09853.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem carry_nonassociativity_bound {σ : Type} [Fintype σ] [DecidableEq σ] {Q w397086 q₂ : ℕ} [NeZero Q] [NeZero w397086] [NeZero q₂] {t : ℝ}
+    (ht : (q₂ : ℝ) ≤ t * w397086) :
+    ((Finset.univ.filter fun p : (w502244.Box fun _ : σ =&gt; Q) × (w502244.Box fun _ : σ =&gt; w397086) ×
+        (w502244.Box fun _ : σ =&gt; q₂) =&gt; zmod_shift_add (zmod_shift_add p.1 p.2.1) p.2.2 ≠ zmod_shift_add p.1 (zmod_shift_add p.2.1 p.2.2)).card : ℝ) ≤
+      (Fintype.card σ * t) * (Fintype.card (w502244.Box fun _ : σ =&gt; Q) * Fintype.card (w502244.Box fun _ : σ =&gt; w397086) *
+        Fintype.card (w502244.Box fun _ : σ =&gt; q₂))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w747504 {σ : Type} [Fintype σ] [DecidableEq σ] {Q w397086 q₂ : ℕ} [NeZero Q] [NeZero w397086] [NeZero q₂] {t : ℝ}
+    (ht : (q₂ : ℝ) ≤ t * w397086) :
+    ((Finset.univ.filter fun p : (w502244.Box fun _ : σ =&gt; Q) × (w502244.Box fun _ : σ =&gt; w397086) ×
+        (w502244.Box fun _ : σ =&gt; q₂) =&gt; w961946 (w961946 p.1 p.2.1) p.2.2 ≠ w961946 p.1 (w961946 p.2.1 p.2.2)).card : ℝ) ≤
+      (Fintype.card σ * t) * (Fintype.card (w502244.Box fun _ : σ =&gt; Q) * Fintype.card (w502244.Box fun _ : σ =&gt; w397086) *
+        Fintype.card (w502244.Box fun _ : σ =&gt; q₂))</pre></details><div class="docstring"><p class="stmt">The number of triples where carry is non-associative is bounded by |σ|·t times the total number of triples.</p><p class="mean">Bounds the fraction of inputs where carry fails to be associative.</p></div><div class="decl-meta small muted">lines 60–144 · proof 5481 B · sig 595 B · tags: carry, bound, probability, counting</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u258342" data-anchor="u258342">fiber_card_product_identity</a><a href="#u258343" data-anchor="u258343">zmod_large_value_bound</a><a href="#u258344" data-anchor="u258344">carry_associativity</a><a href="#u258345" data-anchor="u258345">carry_nonassociativity_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

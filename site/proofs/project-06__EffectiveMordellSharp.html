@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-06__EffectiveMordellSharp · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-06__EffectiveMordellSharp.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-06__EffectiveMordellSharp</code> · <strong>Project:</strong> <a href="../dossiers/project-06.html">project-06</a> ·
+<strong>Statement:</strong> <a href="../cards/EffectiveMordellSharp.html">EffectiveMordellSharp</a></p>
+<p class="small"><a href="../assets/files/outlines/project-06__EffectiveMordellSharp.md">Outline MD</a> · <a href="../assets/files/outlines/project-06__EffectiveMordellSharp.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-06__EffectiveMordellSharp.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-06__EffectiveMordellSharp — proof reading</h1>
+<h2>Statement</h2>
+<p>The public file defines EffectiveMordellSharp.Statement as the conjunction of <code>Special</code> (effective ABC-type bounds for smooth plane curves of degree N ≥ 4 and for superelliptic equations s^N = f(t)) and <code>AllDegrees</code> (two effective height bounds for K-rational points on plane curves). <code>AllDegrees</code> is by definition <code>Mordell ∧ Siegel</code>. Writing ht(x) = logHeight₁(x)/[F:ℚ] (the normalized absolute logarithmic height) and fieldTerm K = log|disc K|/[K:ℚ] + (1 + log[K:ℚ])^(2^55): Mordell says that for every δ, number field K, ring homomorphism i : K → AlgebraicClosure ℚ, bivariate polynomial G over K of total degree ≤ δ whose image map i G is irreducible and has &#39;large height&#39; (there is Ω ⊇ AlgebraicClosure ℚ with a transcendental x, AlgebraicClosure⟮x,y⟯ = ⊤, G(x,y) = 0 and genus g ≥ 2), and every coefficient of G of height ≤ H, every K-point P with G(P) = 0 satisfies ht(P j) ≤ δ^(2^420)·(H + fieldTerm K). Siegel says the same with extra data g, n and a finite set S of height-one primes of 𝓞 K, assuming Type&#39;(map i G) g n with 2 &lt; 2g + n and that each P j is v-integral for all v ∉ S, and concluding ht(P j) ≤ δ^(2^420)·(H + (Σ_{v∈S} log|N v|)/[K:ℚ] + fieldTerm K). The supplied spine proves only the <code>AllDegrees</code> half; the <code>Special</code> half of <code>Statement</code> is not covered by any declaration shown.</p>
+<h2>Proof sketch</h2>
+<h2>0. What is actually proved</h2>
+<p>The only top-level result in the supplied material is</p>
+<pre><code>w638209.w765667 : EffectiveMordellSharp.AllDegrees
+</code></pre>
+<p>everything else is either a definitional identification (<code>rfl</code>) or a component of the conjunction. The proof is a two-line transport plus two component theorems.</p>
+<h2>1. Definitional identification lemmas (pure boilerplate)</h2>
+<p>Eight depth-0 <code>rfl</code> theorems record that each public definition is <em>definitionally</em> the corresponding internal one:</p>
+<ul>
+<li><code>w638209.w394553 : absoluteLogHeight = w351061.ht</code></li>
+<li><code>w638209.w071628 : Place = w439130.w845435.w877358</code></li>
+<li><code>w638209.w010118 : Genus = w439130.w845435.w541206</code></li>
+<li><code>w638209.w501384 : HasLargeHeight = w439130.w845435.w650212</code></li>
+<li><code>w638209.w439580 : Type&#39; = w439130.w660845.w830753</code></li>
+<li><code>w638209.w269735 : Mordell = w439130.w660845.w517469.w092545</code></li>
+<li><code>w638209.w152967 : Siegel = w439130.w660845.w517469.w137641</code></li>
+<li><code>w638209.w905083 : fieldTerm = w439130.w660845.w517469.w093581</code></li>
+</ul>
+<p>These carry no mathematical content; they exist so that the public conjunction can be transported to the internal one.</p>
+<h2>2. Reduction to the internal conjunction</h2>
+<p><code>w638209.w118672 : EffectiveMordellSharp.AllDegrees = (w092545 ∧ w137641) := rfl</code>.
+Since <code>AllDegrees</code> is by definition <code>Mordell ∧ Siegel</code>, and each of those is definitionally <code>w092545</code>/<code>w137641</code> (step 1), this is a definitional equality, proved by <code>rfl</code>.</p>
+<h2>3. Top-level glue</h2>
+<p><code>w638209.w765667 : AllDegrees := Eq.mpr w118672 ⟨w538457, w499241⟩</code>.
+So the whole theorem reduces to proving the pair of internal propositions <code>w092545</code> (Mordell) and <code>w137641</code> (Siegel).</p>
+<h2>4. Mordell component</h2>
+<p><code>w439130.w660845.w517469.w538457 : w092545 := w839472 w302021</code> — a one-line application of the main theorem <code>w839472</code> to the shared hypothesis <code>w302021</code>.</p>
+<h3>4a. The shared hypothesis <code>w302021 : w091420</code> (bounded_height_existence)</h3>
+<p>Claim: for every <code>k ≥ 5</code> there is <code>B ≤ k^(2^406)</code> such that for every number field <code>F</code> and every real <code>J ≥ B · w093581 F</code> (the number-field height complexity), the reduction property <code>w509073 F (Fin 5) (Fin 2) 2 1 k B J</code> holds.
+Proof (term mode): take <code>B := w589510 2 5 k</code>. The bound <code>B ≤ k^(2^406)</code> is <code>w713612</code> (which chains <code>w810823</code> and uses <code>w469889 : w397788 2 ≤ 2^55</code>, discharged by <code>decide</code>). The property itself is <code>w979751</code> (a chain <code>w486392 ∘ w401520 ∘ w505443 ∘ w316807 …</code>). The hypothesis <code>B · w093581 F ≤ J</code> is transported along the monotonicity estimate <code>w093581 F ≥ …</code> built from <code>add_comm</code>, <code>add_le_add</code>, <code>pow_le_pow_right₀</code> and <code>Real.log_natCast_nonneg</code>.</p>
+<h3>4b. The Mordell main theorem <code>w839472 (hC : w091420) : w092545</code></h3>
+<ol>
+<li>Apply <code>w778390</code> (<code>schanuel_implies_auxiliary_height : w509947</code>) to the inputs <code>w199688</code> (Schanuel-type height bound), <code>w495891</code> (finite place uniformizer), the chain <code>(w571678 w654141 w389273 (w542308 w389273) w495891 w374670)</code>, <code>w146727</code> (<code>main_result_m08759 : w154517</code>), <code>v796865</code>, and <code>w762389</code> (<code>auxiliary_relation_transfer : w462383</code>). This produces <code>N ≤ δ</code>, an auxiliary polynomial <code>G&#39;</code> with parameters <code>α β lam</code>, a size bound <code>w954294</code>, and a case-splitting lemma <code>w557215</code> saying that for every <code>K</code>-point <code>P</code> of <code>G</code> and every coordinate <code>j</code>, either <code>ht(P j) ≤ (δ+2)^6 (H+1)</code> (degenerate branch) or there are <code>t₀ y₀</code> with a controlled relation and <code>ht(P j) ≤ (δ+2)^6 (H + 1 + ht t₀)</code> (generic branch).</li>
+<li>Instantiate <code>hC</code> at <code>k := w117922 (28 * δ^9) N</code> (which is <code>≥ 5</code> by <code>w117629</code>) to obtain <code>B ≤ k^(2^406)</code> and the reduction property at the relevant <code>J</code>.</li>
+<li>Case split on <code>w557215 P hP j</code>.<ul>
+<li><em>Degenerate branch:</em> <code>ht(P j) ≤ (δ+2)^6 (H+1) ≤ (δ+2)^210 (H + w093581 K)</code> (using <code>w077420 : w697787 K ≤ w093581 K</code>), then collapse with the real lemma <code>w252265</code> (<code>power_inequality_with_log</code>) at <code>C = 1</code>.</li>
+<li><em>Generic branch:</em> apply <code>w824393</code> (<code>height_bound_for_root</code>), whose hypotheses are <code>w797462</code> (degree-bound descent step), <code>w811145</code>, <code>w870605</code>, <code>w709700</code>, <code>w017148</code> (the p-adic criterion <code>w703221</code>), and the reduction property from step 2; this yields <code>ht t ≤ w305037 … (w255201 G α β lam + w093581 F)</code>.</li>
+</ul>
+</li>
+<li>Numerical collapse: <code>w014367</code> (<code>growth_bound_square</code>) bounds <code>w305037 … ≤ δ^(14*(59+8*g))</code>; <code>w988879</code> (<code>quadratic_t_inequality</code>) gives <code>14*(59+8*2^406)+434 ≤ 2^420</code>; <code>w252265</code> then converts everything into <code>ht(P j) ≤ δ^(2^420) * (H + w093581 K)</code>.</li>
+</ol>
+<h2>5. Siegel component</h2>
+<p><code>w439130.w660845.w517469.w499241 : w137641 := w680702 w302021 w592858 w238596</code> — the combination of the shared reduction hypothesis <code>hC : w091420</code>, the construction hypothesis <code>hSM : w118774</code>, and the root-height hypothesis <code>hW : v406768</code>.</p>
+<h3>5a. <code>hSM : w592858 : w118774</code> (multivariate_result_with_coefficients)</h3>
+<p>Claim: for <code>G</code> of total degree <code>≤ δ</code> with coefficient heights <code>≤ H</code> and <code>ranked_field_data (map i G) x y</code>, there exist a monic integral model <code>M</code> of size <code>(δ+2)^22 (H + w697787 K)</code>, a point <code>C</code> with <code>C.t = x - κ y</code> (<code>κ ≤ δ</code>), and <code>a₀ ∈ 𝓞 K</code> with controlled house, such that every <code>K</code>-point <code>P</code> of <code>G</code> satisfies the transformed equation at <code>(P 0 - κ P 1, a₀ P 1)</code>.
+Proof: use <code>w823639</code> (<code>scaled_integral_point_existence : w053831</code>) to get <code>m ≠ 0</code> and integral approximations <code>z</code> of the coefficients with house bounds; bound <code>Σ ht(coeff) ≤ (δ+1)^2 H</code> using the support-cardinality bound <code>w858546</code> (<code>G.support.card ≤ (δ+1)^2</code>); then apply <code>v537254</code> (<code>diophantine_approximation_existence</code>) with <code>d = 1</code> and <code>Λ = H + w697787 K - 1</code> to the integral model <code>G₀ = ∑ monomial n (z n)</code>, verifying <code>G₀.map = C m • G</code> and the coefficient house bounds.</p>
+<h3>5b. <code>hW : w238596 : v406768 := w029065 w830226 w017148</code></h3>
+<p><code>w029065 (hM : v827334) (hE : w703221) : v406768</code> is a proof by contradiction: assuming <code>ht t</code> exceeds the bound <code>v929462 a N 1^18 * (Q+1) * (v605318 G + log(l+1) + w697787 F + w043293 S) + T</code>, it sets <code>Y</code> to that quantity, applies <code>hM</code> to obtain an integral model <code>w452882</code> and auxiliary data, then <code>w659856</code>, <code>w287862</code>, <code>w253325</code>, <code>w723531</code> build the auxiliary polynomials, and <code>w196672</code> (<code>main_contradiction</code>) fed with <code>hE</code> (the p-adic criterion <code>w703221</code>) and <code>hC</code> (the reduction property) derives <code>False</code>.
+<code>w830226 : v827334</code> is the integral-model lifting theorem (a long <code>shift</code>/<code>scaleRoots</code>/<code>taylor</code> construction with explicit house bounds and a <code>lifts</code> argument). <code>w017148 : w703221</code> is a single application of eleven theorems (<code>w474829 w626894 w783854 w172067 w904113 w542668 w871431 w390814 w123333 w480909 w137354</code>).</p>
+<h3>5c. The Siegel main theorem <code>w680702 (hC hSM hW) : w137641</code></h3>
+<ol>
+<li>Unpack <code>Type&#39;</code> (<code>w722735</code>) into irreducibility, <code>Ω</code>, <code>x</code>, <code>y</code>, transcendence, generation, <code>G(x,y)=0</code>, <code>2 ≤ g</code>, and the place count <code>n</code>.</li>
+<li>Apply <code>hSM</code> to get <code>M</code>, <code>C</code>, <code>κ</code>, <code>a₀</code> with <code>C.t = x - κ y</code> and the vanishing of the transformed polynomial at <code>(P 0 - κ P 1, a₀ P 1)</code>.</li>
+<li>Translate the place count: <code>{v | 1 &lt; v.1 C.t}.encard = n</code>, using <code>v959814</code> (v-integrality of <code>y</code>) and <code>natCast_mem</code> (<code>v(κ) ≤ 1</code>).</li>
+<li>Build the auxiliary data <code>A</code> via the chain <code>(w571678 w654141 w389273 (w542308 w389273) w495891 w374670)</code>; set <code>f : 𝓞 K → AlgebraicClosure ℚ</code> injective; bound the number of relevant roots: <code>M.Δ.natDegree ≤ 2δ^3</code> (<code>w779334</code>) hence <code>(M.Δ.map f).roots.card ≤ 2δ^3</code> (<code>w279961</code>).</li>
+<li><code>w726291</code> (root/divisor construction) yields <code>2 ≤ δ</code>, <code>l ≤ 2δ^4</code> and the norm condition; <code>hnm : 2δ^5+1 ≤ 14δ^8</code>.</li>
+<li><code>w146727</code> (<code>main_result_m08759</code>) produces <code>G&#39;</code> of controlled size; <code>w723584</code> produces the irreducibility/degree data and the key evaluation identity.</li>
+<li>Height estimates: <code>w560716</code> (<code>root_height_bound_monic_poly</code>) bounds <code>ht(a₀ P 1)</code>; <code>w261920</code> (<code>height_bound_bivariate_root</code>) bounds <code>ht(P j)</code> by <code>ht(a₀ P 1) + Λ + 3 + ht(P 0 - κ P 1) + κ</code>.</li>
+<li>Valuation condition outside <code>S</code>: <code>ht₀</code> shows <code>v(P 0 - κ P 1) ≤ 1</code> for <code>v ∉ S</code>.</li>
+<li>Apply <code>hC</code> at <code>k := w117922 (2δ(14δ^8)) C.v838020</code> to get <code>B</code>; <code>w235304</code> gives <code>β(B+1) ≤ δ^(379+41·2^406)</code> with <code>β = v929462(...)^18</code>; <code>w859659</code> gives <code>2+(5·200+5·200+(379+41·2^406)) ≤ 2^420</code>.</li>
+<li>Final collapse via <code>w178956</code> (the big real-inequality lemma) with the log bound <code>Real.log_le_sub_one_of_pos</code> and <code>hl&#39; : l ≤ 2δ^4</code>, yielding <code>ht(P j) ≤ δ^(2^420) * (H + (Σ_{v∈S} log|N v|)/[K:ℚ] + w093581 K)</code>.</li>
+</ol>
+<h2>6. What is <em>not</em> proved</h2>
+<p>The <code>Special</code> half of <code>Statement</code> (<code>SmoothPlane ∧ Superelliptic</code>) does not appear anywhere in the supplied spine, so only <code>AllDegrees</code> is reconstructed here.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w638209.w765667</code> — EffectiveMordellSharp.AllDegrees holds. <em>(Top-level theorem: Eq.mpr of the definitional equality w118672 applied to the explicit pair ⟨w538457, w499241⟩.)</em></li>
+<li><code>w638209.w118672</code> — AllDegrees = (w092545 ∧ w137641) by rfl. <em>(Identifies the public conjunction with the internal one so the internal pair can be transported.)</em></li>
+<li><code>w439130.w660845.w517469.w538457</code> — w092545 (Mordell) holds. <em>(First component; one-line application w839472 w302021.)</em></li>
+<li><code>w439130.w660845.w517469.w499241</code> — w137641 (Siegel) holds. <em>(Second component; one-line application w680702 w302021 w592858 w238596.)</em></li>
+<li><code>w439130.w660845.w517469.w302021</code> — w091420: for each k ≥ 5 there is B ≤ k^(2^406) such that for every number field F and J ≥ B·w093581 F, w509073 F (Fin 5) (Fin 2) 2 1 k B J. <em>(Shared reduction-mod-p hypothesis consumed by both main theorems; built from w713612 and w979751.)</em></li>
+<li><code>w439130.w660845.w517469.w839472</code> — Given hC : w091420, w092545 (Mordell) holds. <em>(Mordell main theorem: large-height construction + degenerate/generic case split + numerical collapse.)</em></li>
+<li><code>w439130.w660845.w517469.w680702</code> — Given hC, hSM : w118774, hW : v406768, w137641 (Siegel) holds. <em>(Siegel main theorem: unpacks Type&#39;, builds the model, counts roots, estimates heights, collapses numerically.)</em></li>
+<li><code>w439130.w660845.w517469.w592858</code> — w118774 (multivariate_result_with_coefficients) holds. <em>(Construction hypothesis hSM for the Siegel proof; proved via w823639, w858546 and v537254.)</em></li>
+<li><code>w439130.w660845.w517469.w238596</code> — v406768 (height_bound_irreducible_polynomial_consequence) holds. <em>(Root-height hypothesis hW; one-line application w029065 w830226 w017148.)</em></li>
+<li><code>w439130.w660845.w517469.w029065</code> — From hM : v827334 and hE : w703221, v406768 follows by contradiction. <em>(Derives the Siegel height bound; final step is w196672 (main_contradiction).)</em></li>
+<li><code>w439130.w660845.w517469.w713612</code> — w589510 2 5 k ≤ k ^ 2 ^ 406 for k ≥ 2. <em>(Supplies the bound B ≤ k^(2^406) in the shared hypothesis w302021.)</em></li>
+<li><code>w439130.w660845.w517469.w252265</code> — Real collapse lemma: under exponent hypotheses e + 434 ≤ e&#39;, h ≤ x^e&#39; * (H + T). <em>(Converts the intermediate height estimates into the final δ^(2^420) bound in both components.)</em></li>
+<li><code>w439130.w660845.w517469.w014367</code> — growth_bound_square: w305037 … ≤ δ^(14*(59+8*g)). <em>(Parameter bound used in the Mordell numerical collapse.)</em></li>
+<li><code>w439130.w660845.w517469.w988879</code> — 14*(59+8*2^g)+434 ≤ 2^g&#39; when 14+g = g&#39;. <em>(Exponent identity for the Mordell collapse (g = 406, g&#39; = 420).)</em></li>
+<li><code>w439130.w660845.w517469.w859659</code> — 2+(5<em>200+5</em>200+(379+41*2^g)) ≤ 2^g&#39; when 14+g = g&#39;. <em>(Exponent identity for the Siegel collapse.)</em></li>
+<li><code>w439130.w660845.w517469.w235304</code> — (30*(2δ*(14δ^8))<em>N^2)^18 * (B+1) ≤ δ^(379+41</em>g). <em>(Bounds the β(B+1) term in the Siegel numerical collapse.)</em></li>
+<li><code>w439130.w660845.w517469.w178956</code> — Big real-inequality lemma collapsing all Siegel parameters into h ≤ x^e&#39; * (H + m + τ). <em>(Final step of the Siegel proof.)</em></li>
+<li><code>w439130.w660845.w517469.w824393</code> — height_bound_for_root: ht t ≤ w305037 … (w255201 G α β lam + w093581 F). <em>(Generic-branch height estimate in the Mordell proof.)</em></li>
+<li><code>w439130.w660845.w118774.v537254</code> — diophantine_approximation_existence: produces the monic model M, point C, κ, a₀ with the required size and vanishing. <em>(Core construction inside hSM (w592858).)</em></li>
+<li><code>w439130.w660845.w118774.w858546</code> — G.support.card ≤ (δ+1)^2 for G of total degree ≤ δ. <em>(Support-cardinality bound used to bound the sum of coefficient heights.)</em></li>
+<li><code>w439130.w906888.w823639</code> — scaled_integral_point_existence (w053831): nonzero m ∈ 𝓞 F with integral approximations of the coefficients and controlled house. <em>(First input to the hSM construction.)</em></li>
+<li><code>w439130.w660845.w805393.w560716</code> — root_height_bound_monic_poly: ht y ≤ (n+1)<em>((n+1)</em>(Λ+2+n*ht t))+1. <em>(Height estimate for the monic model in the Siegel proof.)</em></li>
+<li><code>w439130.w660845.w805393.w261920</code> — height_bound_bivariate_root: ht(P j) ≤ ht(a₀<em>P 1) + Λ + 3 + ht(P 0 - κ</em>P 1) + κ. <em>(Reduces the coordinate height to the transformed coordinates in the Siegel proof.)</em></li>
+<li><code>w439130.w660845.w805393.v959814</code> — If v(t) ≤ 1 and the monic g vanishes at (t,y), then v(y) ≤ 1. <em>(Used to translate the place-count condition from y to C.t = x - κ y.)</em></li>
+<li><code>w439130.w845435.w762389</code> — auxiliary_relation_transfer (w462383). <em>(Input to the Mordell large-height construction w778390.)</em></li>
+<li><code>w439130.w906888.w778390</code> — schanuel_implies_auxiliary_height (w509947). <em>(Produces the auxiliary polynomial G&#39; and the degenerate/generic case split in the Mordell proof.)</em></li>
+<li><code>w439130.w845435.w146727</code> — main_result_m08759 (w154517). <em>(Builds the auxiliary polynomial G&#39; in both the Mordell and Siegel proofs.)</em></li>
+<li><code>w439130.w660845.w723584</code> — w462383 instance producing irreducibility/degree data and the evaluation identity. <em>(Used in the Siegel proof after w146727.)</em></li>
+<li><code>w439130.w660845.w726291</code> — v269328: root/divisor construction giving 2 ≤ δ, l ≤ 2δ^4 and the norm condition. <em>(Supplies the counting parameters in the Siegel proof.)</em></li>
+<li><code>w439130.w660845.w017148</code> — w703221 (p_adic_criterion_hypothesis) holds. <em>(Second input to w029065; a composite application of eleven theorems.)</em></li>
+<li><code>w439130.w660845.w517469.w196672</code> — main_contradiction: from hE and hC and the auxiliary data, False. <em>(Final step of w029065, deriving the Siegel height bound by contradiction.)</em></li>
+<li><code>w439130.w660845.w517469.w077420</code> — w697787 F ≤ w093581 F (height_bound_constant ≤ number_field_height_complexity). <em>(Allows replacing the smaller field constant by the public fieldTerm in both components.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional transport: the public conjunction is proved by Eq.mpr of an rfl equality applied to an internal pair (w118672, w765667).</li>
+<li>Case split on a degenerate/generic alternative produced by the large-height construction (w557215 in w839472).</li>
+<li>Proof by contradiction for the Siegel root-height hypothesis (w029065 assumes the bound fails and derives False via w196672).</li>
+<li>Auxiliary polynomial / integral model construction: shift, scaleRoots, taylor, monic models M with discriminant Δ (v537254, w830226, w146727).</li>
+<li>Valuation-theoretic place counting: encard of {v | 1 &lt; v.1 t}, Finsupp positive/negative parts, divisor construction (w726291, w571678, w495891).</li>
+<li>Height estimates as sums over the polynomial support, bounded by support cardinality (δ+1)^2 (w858546, w560716, w261920).</li>
+<li>Numerical exponent bookkeeping: generalize + omega on concrete numerals, with identities like 14*(59+8*2^406)+434 ≤ 2^420 (w988879, w859659) and real collapse lemmas (w252265, w178956).</li>
+<li>p-adic / Witt-vector criterion (w703221) fed into a contradiction argument (w196672).</li>
+<li>Monotonicity transport of the hypothesis B·complexity ≤ J using pow_le_pow_right₀ and Real.log_natCast_nonneg (inside w302021).</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The eight depth-0 rfl lemmas (w394553, w071628, w010118, w501384, w439580, w269735, w152967, w905083) are pure restatements with no mathematical content; they only exist to make the public definitions definitionally equal to the internal ones.</li>
+<li>w765667 is a one-line Eq.mpr wrapper; since w118672 is rfl, the pair ⟨w538457, w499241⟩ could be used directly after unfolding.</li>
+<li>w538457, w499241, w238596 are trivial one-line applications of larger theorems.</li>
+<li>w302021 is a term-mode anonymous constructor whose components are discharged by tactic chains (by omega, by simp, by norm_num, le_trans …); the mathematical content is just the choice B := w589510 2 5 k plus w713612 and w979751.</li>
+<li>w592858 and w680702 are long tactic proofs padded with generalize/push_cast/omega boilerplate for the numeric exponents; the mathematical steps are the model construction, the place-count translation, the root count, and the final real collapse.</li>
+<li>w017148 : w703221 is a single application of eleven theorems; its statement is an opaque Prop whose body is not shown.</li>
+<li>Huge constants (2^420, 2^406, 2^55, 379+41*2^406) appear as opaque numeric targets; they are bookkeeping, not mathematics.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w638209.w765667</code> — Since w118672 is rfl, the theorem could be stated and proved as ⟨w538457, w499241⟩ after unfolding AllDegrees, Mordell and Siegel; the Eq.mpr wrapper is unnecessary.</li>
+<li><code>w638209.w394553</code> — Restatement lemma (absoluteLogHeight = ht); could be replaced by unfolding the definition inline or by proving the public statements directly in terms of ht.</li>
+<li><code>w638209.w269735</code> — Restatement lemma (Mordell = w092545); same for w152967, w905083, w439580, w501384, w010118, w071628 — all are rfl and could be inlined.</li>
+<li><code>w439130.w660845.w517469.w988879</code> — The exponent identity 14*(59+8*2^406)+434 ≤ 2^420 is a concrete numeral inequality; <code>by decide</code>/<code>omega</code> after unfolding would suffice, no need for a parametric lemma.</li>
+<li><code>w439130.w660845.w517469.w859659</code> — Same as w988879: a concrete numeral check that could be discharged inline.</li>
+<li><code>w439130.w660845.w017148</code> — A single application of eleven theorems; could be inlined into w029065 or replaced by a direct proof of w703221.</li>
+<li><code>w439130.w660845.w517469.w238596</code> — Trivial wrapper w029065 w830226 w017148; could be used directly in w499241.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The Special half of Statement (Arithmetic.CurveHeights.SmoothPlane ∧ Superelliptic) is not covered by any declaration in the supplied spine; presumably it lives in a companion proved file not shown.</li>
+<li>The exact statements of the deeper opaque Props are not given: w509073 (nonzero_element_reduction_property), w703221 (p_adic_criterion_hypothesis, declared as <code>def w703221 : Prop</code> with no body), w154517, w053831, w462383, w895891, v827334, w569116, w827334 (structure), w686540, v686540, w999155, w042895, w977590. Their roles are inferred from how they are used.</li>
+<li>It is not confirmed whether the ultimately exported theorem is EffectiveMordellSharp.Statement or just AllDegrees; only the latter is proved in the given material.</li>
+<li>The root-counting lemmas w779334 and w279961 are used inside w680702/w778390 but their standalone statements are not separately exhibited (they are <code>simpa</code> consequences of M.sized).</li>
+<li>The chain of eleven theorems behind w017148 (w474829 w626894 w783854 w172067 w904113 w542668 w871431 w390814 w123333 w480909 w137354) is not expanded; only w474829, w904113, w542668, w123333, w480909, w390814 have signatures shown.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

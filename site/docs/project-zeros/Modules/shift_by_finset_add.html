@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/shift_by_finset_add.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/shift_by_finset_add.lean (project-zeros; old path P/M86784.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M86784.lean" data-proposed="Modules/shift_by_finset_add.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/shift_by_finset_add.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/shift_by_finset_add.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M86784.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/shift_by_finset_add.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M86784.lean</code> · old module <code>P.M86784</code> · proposed module <code>Modules.shift_by_finset_add</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">72 lines</span>
+    <span class="pill">3,238 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/option_option_indexed_nat.html">Modules/option_option_indexed_nat.lean</a> <span class="small muted">old: P/M62123.lean</span></li><li><a href="../../../docs/project-zeros/Modules/independent_family_pair.html">Modules/independent_family_pair.lean</a> <span class="small muted">old: P/M85602.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/conditional_vector_update.html">Modules/conditional_vector_update.lean</a> <span class="small muted">old: P/M85074.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">3</span></h3><ul><li><a href="#u294388"><span class="mini-kind">def</span> shift_by_finset_add</a></li><li><a href="#u294389"><span class="mini-kind">def</span> shift_by_finset_sub</a></li><li><a href="#u294390"><span class="mini-kind">def</span> shift_by_finset_equiv</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">1</span></h3><ul><li><a href="#u294391"><span class="mini-kind">theorem</span> reduction_modulus_product_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u294388" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u294388">shift_by_finset_add</a><code class="decl-old">w920300.w541013.w221997.w370716</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M86784.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">def shift_by_finset_add {D μ : Type} [DecidableEq μ] (S : Finset μ) (q : Option μ → ℕ) (v : ∀ i, w778835 D (q i)) :
+    ∀ i, w778835 D (q i)
+  | none =&gt; v none
+  | some k =&gt; if k ∈ S then v (some k) + fun j =&gt; (((v none j).val : ℕ) : ZMod (q (some k))) else v (some k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w370716 {D μ : Type} [DecidableEq μ] (S : Finset μ) (q : Option μ → ℕ) (v : ∀ i, w778835 D (q i)) :
+    ∀ i, w778835 D (q i)
+  | none =&gt; v none
+  | some k =&gt; if k ∈ S then v (some k) + fun j =&gt; (((v none j).val : ℕ) : ZMod (q (some k))) else v (some k)</pre></details><div class="docstring"><p class="stmt">Defines a function that adds a cast value modulo q(k_flat_polynomial_setup) for indices k_flat_polynomial_setup in a finset S, leaving others unchanged.</p><p class="mean">Shifts vector components by a finset-dependent modular addition.</p></div><div class="decl-meta small muted">lines 17–21 · sig 274 B · tags: finset, modular-arithmetic, vector-shift</div></section><section class="decl" id="u294389" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u294389">shift_by_finset_sub</a><code class="decl-old">w920300.w541013.w221997.w481794</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M86784.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">def shift_by_finset_sub {D μ : Type} [DecidableEq μ] (S : Finset μ) (q : Option μ → ℕ) (v : ∀ i, w778835 D (q i)) :
+    ∀ i, w778835 D (q i)
+  | none =&gt; v none
+  | some k =&gt; if k ∈ S then v (some k) - fun j =&gt; (((v none j).val : ℕ) : ZMod (q (some k))) else v (some k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w481794 {D μ : Type} [DecidableEq μ] (S : Finset μ) (q : Option μ → ℕ) (v : ∀ i, w778835 D (q i)) :
+    ∀ i, w778835 D (q i)
+  | none =&gt; v none
+  | some k =&gt; if k ∈ S then v (some k) - fun j =&gt; (((v none j).val : ℕ) : ZMod (q (some k))) else v (some k)</pre></details><div class="docstring"><p class="stmt">Defines a function that subtracts a cast value modulo q(k_flat_polynomial_setup) for indices k_flat_polynomial_setup in a finset S, leaving others unchanged.</p><p class="mean">Shifts vector components by a finset-dependent modular subtraction.</p></div><div class="decl-meta small muted">lines 23–27 · sig 274 B · tags: finset, modular-arithmetic, vector-shift</div></section><section class="decl" id="u294390" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u294390">shift_by_finset_equiv</a><code class="decl-old">w920300.w541013.w221997.w693369</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M86784.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">def shift_by_finset_equiv (D : Type) {μ : Type} [DecidableEq μ] (S : Finset μ) (q : Option μ → ℕ) :
+    (∀ i, w778835 D (q i)) ≃ (∀ i, w778835 D (q i)) where
+  toFun</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w693369 (D : Type) {μ : Type} [DecidableEq μ] (S : Finset μ) (q : Option μ → ℕ) :
+    (∀ i, w778835 D (q i)) ≃ (∀ i, w778835 D (q i)) where
+  toFun</pre></details><div class="docstring"><p class="stmt">The add and subtract operations for a finset shift define a bijection (equivalence) on the space of vectors.</p><p class="mean">Proves the finset-based modular shift is an invertible equivalence.</p></div><div class="decl-meta small muted">lines 29–43 · proof 315 B · sig 166 B · tags: equivalence, finset, bijection</div></section><section class="decl" id="u294391" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u294391">reduction_modulus_product_bound</a><code class="decl-old">w920300.w541013.w221997.w346714</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M86784.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem reduction_modulus_product_bound (E : main_structure_spectral_character_approximation L) {ν : Type} [Fintype ν] [DecidableEq ν] {m : ℕ} (a : ν → w354910 L)
+    (q : ν → ℕ) [∀ i, NeZero (q i)] (X : ∀ i, w131897 → w778835 E.w.D (q i)) (hF : ∀ i, E.w323743 m (a i) (q i))
+    (hU : E.family_independence X) : w703576.independent_family_independent_family_triangular_decomposition Finset.univ fun i =&gt; E.ℛ.w293067 (a i) (q i) (X i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w346714 (E : w541013 L) {ν : Type} [Fintype ν] [DecidableEq ν] {m : ℕ} (a : ν → w354910 L)
+    (q : ν → ℕ) [∀ i, NeZero (q i)] (X : ∀ i, w131897 → w778835 E.w.D (q i)) (hF : ∀ i, E.w323743 m (a i) (q i))
+    (hU : E.w295295 X) : w703576.w517465 Finset.univ fun i =&gt; E.ℛ.w293067 (a i) (q i) (X i)</pre></details><div class="docstring"><p class="stmt">Under a factorization hypothesis and a uniformity condition, a product of reduction moduli over all indices satisfies a certain bound.</p><p class="mean">Key lemma bounding a product of reduction moduli in a lattice setting.</p></div><div class="decl-meta small muted">lines 45–73 · proof 1517 B · sig 327 B · tags: lattice, reduction, product-bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u294388" data-anchor="u294388">shift_by_finset_add</a><a href="#u294389" data-anchor="u294389">shift_by_finset_sub</a><a href="#u294390" data-anchor="u294390">shift_by_finset_equiv</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u294391" data-anchor="u294391">reduction_modulus_product_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/addition_or_negation_near_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/addition_or_negation_near_identity.lean (project-04; old path P/M02251.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M02251.lean" data-proposed="Modules/addition_or_negation_near_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/addition_or_negation_near_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/addition_or_negation_near_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M02251.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/addition_or_negation_near_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M02251.lean</code> · old module <code>P.M02251</code> · proposed module <code>Modules.addition_or_negation_near_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">78 lines</span>
+    <span class="pill">4,057 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/weierstrass_curve_point_addition_x_identities.html">Modules/weierstrass_curve_point_addition_x_identities.lean</a> <span class="small muted">old: P/M61370.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/valuation_all_nonzero_under_growth.html">Modules/valuation_all_nonzero_under_growth.lean</a> <span class="small muted">old: P/M72143.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u197283"><span class="mini-kind">lemma</span> negated_discriminant_expansion</a></li><li><a href="#u197284"><span class="mini-kind">lemma</span> integer_valuation_bound_valuation_height_bounds_5</a></li><li><a href="#u197285"><span class="mini-kind">lemma</span> nonzero_point_xrep_normalized</a></li><li><a href="#u197286"><span class="mini-kind">theorem</span> addition_or_negation_near_identity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u197283" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u197283">negated_discriminant_expansion</a><span class="pill private">private</span><code class="decl-old">w387988.w103708</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M02251.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma negated_discriminant_expansion (hW : minimal_weierstrass_equation val W) (x y : K) :
+    -W.Δ = 4 * (4 * (3 * x ^ 2 + 4 * W.a₄) * weierstrass_chord_product_sq W x y +
+      -(3 * x ^ 3 - 5 * W.a₄ * x - 27 * W.a₆) * weierstrass_chord_sum_expr W x y +
+      (y - x) * -(4 * (3 * x ^ 2 + 4 * W.a₄) * (x ^ 2 * (y + x) - 2 * W.a₄ * x - 4 * W.a₆) +
+        -(3 * x ^ 3 - 5 * W.a₄ * x - 27 * W.a₆) * (2 * x * (y + 2 * x) + 2 * W.a₄)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w103708 (hW : w136318 val W) (x y : K) :
+    -W.Δ = 4 * (4 * (3 * x ^ 2 + 4 * W.a₄) * w503402 W x y +
+      -(3 * x ^ 3 - 5 * W.a₄ * x - 27 * W.a₆) * w492275 W x y +
+      (y - x) * -(4 * (3 * x ^ 2 + 4 * W.a₄) * (x ^ 2 * (y + x) - 2 * W.a₄ * x - 4 * W.a₆) +
+        -(3 * x ^ 3 - 5 * W.a₄ * x - 27 * W.a₆) * (2 * x * (y + 2 * x) + 2 * W.a₄)))</pre></details><div class="docstring"><p class="stmt">The negative discriminant -Δ of a Weierstrass curve equals an explicit polynomial expression in x_algebraic_group_decomposition, y, a₄, a₆ and auxiliary functions.</p><p class="mean">Expands the negative discriminant in terms of curve coordinates.</p></div><div class="decl-meta small muted">lines 14–22 · proof 198 B · sig 377 B · tags: Weierstrass curve, discriminant, algebraic identity</div></section><section class="decl" id="u197284" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u197284">integer_valuation_bound_valuation_height_bounds_5</a><span class="pill private">private</span><code class="decl-old">w387988.w500554</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M02251.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma integer_valuation_bound_valuation_height_bounds_5 {z : K} (h : z ∈ val.integer) : val z ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w500554 {z : K} (h : z ∈ val.integer) : val z ≤ 1</pre></details><div class="docstring"><p class="stmt">If z belongs to the integer ring of the valuation, then val(z) ≤ 1.</p><p class="mean">Integral elements have valuation at_matrix_step_filtration_foundations most 1.</p></div><div class="decl-meta small muted">lines 24–25 · proof 6 B · sig 68 B · tags: valuation, integrality, bound</div></section><section class="decl" id="u197285" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u197285">nonzero_point_xrep_normalized</a><span class="pill private">private</span><code class="decl-old">w387988.w035196</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M02251.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma nonzero_point_xrep_normalized {T : W.toAffine.Point} (hT : T ≠ 0) : T.xRep = ![T.xRep 0, 1]</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w035196 {T : W.toAffine.Point} (hT : T ≠ 0) : T.xRep = ![T.xRep 0, 1]</pre></details><div class="docstring"><p class="stmt">For a nonzero point T on the affine Weierstrass curve, its x_algebraic_group_decomposition-coordinate representation equals [T.xRep 0, 1].</p><p class="mean">Nonzero points have normalized projective x_algebraic_group_decomposition-representation.</p></div><div class="decl-meta small muted">lines 27–30 · proof 95 B · sig 86 B · tags: Weierstrass curve, projective coordinates, normalization</div></section><section class="decl" id="u197286" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197286">addition_or_negation_near_identity</a><code class="decl-old">w387988.w745880</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M02251.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem addition_or_negation_near_identity (hW : minimal_weierstrass_equation val W) {P Q : W.toAffine.Point}
+    (hP : P ≠ 0) (hQ : Q ≠ 0) (hxP : val (P.xRep 0) ≤ 1) (hxQ : val (Q.xRep 0) ≤ 1)
+    (hPQ : val (P.xRep 0 - Q.xRep 0) &lt; 1) :
+    integral_point_condition_valuation_height_bounds_5 val (P + Q) ∨ integral_point_condition_valuation_height_bounds_5 val (P - Q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w745880 (hW : w136318 val W) {P Q : W.toAffine.Point}
+    (hP : P ≠ 0) (hQ : Q ≠ 0) (hxP : val (P.xRep 0) ≤ 1) (hxQ : val (Q.xRep 0) ≤ 1)
+    (hPQ : val (P.xRep 0 - Q.xRep 0) &lt; 1) :
+    w419911 val (P + Q) ∨ w419911 val (P - Q)</pre></details><div class="docstring"><p class="stmt">If P, Q are nonzero points with x_algebraic_group_decomposition-coordinates close (valuation conditions), then P+Q or P-Q is singular (integral_point_condition_valuation_height_bounds_5).</p><p class="mean">Close points on a curve yield a degenerate sum or difference.</p></div><div class="decl-meta small muted">lines 33–81 · proof 2706 B · sig 246 B · tags: Weierstrass curve, valuation, point addition</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u197283" data-anchor="u197283">negated_discriminant_expansion</a><a href="#u197284" data-anchor="u197284">integer_valuation_bound_valuation_height_bounds_5</a><a href="#u197285" data-anchor="u197285">nonzero_point_xrep_normalized</a><a href="#u197286" data-anchor="u197286">addition_or_negation_near_identity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-02__EffectiveShafarevich · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-02__EffectiveShafarevich.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-02__EffectiveShafarevich</code> · <strong>Project:</strong> <a href="../dossiers/project-02.html">project-02</a> ·
+<strong>Statement:</strong> <a href="../cards/EffectiveShafarevich.html">EffectiveShafarevich</a></p>
+<p class="small"><a href="../assets/files/outlines/project-02__EffectiveShafarevich.md">Outline MD</a> · <a href="../assets/files/outlines/project-02__EffectiveShafarevich.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-02__EffectiveShafarevich.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-02__EffectiveShafarevich — proof reading</h1>
+<h2>Statement</h2>
+<p>Let A(b) = ack(28, b+5) be the Ackermann bound. EffectiveShafarevich.Statement asserts: for every number field F, every smooth proper geometrically integral curve C over F (a SmoothCurve F) of genus g ≥ 2, and every finite set S of height-one primes of 𝓞_F such that C has good reduction at every prime outside S, the function field K = C.field admits an effective plane model: there exist z₁, z₂ ∈ K generating K over F, and an irreducible polynomial G ∈ F[X,Y] with G(z₁,z₂) = 0, total degree ≤ 8g − 8, and coefficient-height bound Σ_{m ∈ G.support} logHeight₁(G.coeff m)/[F:ℚ] ≤ A(g + [F:ℚ]) · conductorSize(F,S), where conductorSize(F,S) = 1 + (Σ_{l∈S} log |N(l)|)/[F:ℚ] + log |disc(F)|.</p>
+<h2>Proof sketch</h2>
+<p>The proof is a chain of term-mode reductions ending in one tactic proof that upgrades an explicit iterated-Ackermann bound to ack 28 (·+5).</p>
+<ol>
+<li><p><strong>Final glue.</strong> <code>w729630.w765667 : EffectiveShafarevich.Statement</code> is exactly <code>w788194.iff.2 w439130.w285463.w276827</code>: the backward direction of the definitional bridge applied to the internal proof.</p>
+</li>
+<li><p><strong>Definitional bridge.</strong> <code>w788194.iff : Statement ↔ w439130.w285463.v176223 (fun b =&gt; ack 28 (b+5))</code>, proved by <code>small _</code>. This is pure unfolding: <code>SmallModel</code>, <code>HasPlaneModel</code>, <code>conductorSize</code>, <code>absoluteLogHeight</code>, <code>SmoothCurve</code>, <code>genus</code>, <code>IsGoodOutside</code> are definitionally the internal twins <code>v176223</code>, <code>w779398</code>, <code>w969218</code>, <code>ht</code>, <code>w285463</code>, <code>w236986</code>, <code>w127933</code>.</p>
+</li>
+<li><p><strong>Internal goal.</strong> <code>w439130.w285463.w276827 : v176223 (fun b =&gt; ack 28 (b+5))</code> is the one-liner <code>w648994 w067306 (fun _ d two =&gt; w250956 two d)</code>: the reduction lemma applied to the master bundle and the Ackermann uniform bound.</p>
+</li>
+<li><p><strong>Reduction to bundle + uniform bound.</strong> <code>w439130.w285463.w648994 (T : w798481) (h : ∀ g d, 2 ≤ g → w702303 g d (A (g+d))) : v176223 A</code>. Proof: given F, curve C with genus ≥ 2 and good reduction outside S, <code>obtain ⟨L, _, _, _, _, _, _, push, fn, gen, red⟩ := T.v319415 C</code> extracts the pushout field L of C.field and AlgebraicClosure F together with the pushout, degree, genus and good-reduction-transfer data; then <code>h _ _ two F rfl _ L push fn gen S (fun l hl =&gt; red l (good l hl))</code> closes the goal, instantiating d := finrank ℚ F (via <code>rfl</code>) and converting C&#39;s good reduction at l into the internal predicate <code>w127933</code>.</p>
+</li>
+<li><p><strong>The bundle.</strong> <code>w439130.w285463.w067306 : w798481 := w652370.top w436464</code>, where <code>w436464 : w900437 := ⟨w300907, w084354.w025467 w300907, w246480, w922372 w300907 w246480 (w743845 w300907 w246480)⟩</code> is an anonymous constructor assembling the four fields (closure, slope, regular, w069986) of <code>w900437</code> from previously proved theorems. The 17-field bundle <code>w798481</code> itself is opaque at this level.</p>
+</li>
+<li><p><strong>Ackermann uniform bound.</strong> <code>w439130.w276051.w862420.w250956 {g} (hg : 2 ≤ g) (d) : w702303 g d (ack 28 (g+d+5) : ℕ)</code>. This is the only tactic proof. It introduces F (with <code>hd : finrank ℚ F = d</code>), K, L, the pushout <code>hp</code>, the transcendence class <code>hf</code>, the genus hypothesis <code>hgen</code>, S and <code>hS</code>; then <code>obtain ⟨z, G, h₁, h₂, h₃, h₄, h₅⟩ := w298563 hg d F hd K L hp hf hgen S hS</code> gives the plane model at the explicit bound <code>w047045 g d</code>; finally it refines with the same z, G and upgrades only the height bound via <code>h₅.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (w680316 (g+d))) ?_)</code>, discharging the side condition <code>0 ≤ w969218 F S</code> by: <code>1 ≤ |(discr F : ℝ)|</code> from <code>Int.one_le_abs (NumberField.discr_ne_zero F)</code>, hence <code>Real.log_nonneg</code>; the sum <code>∑ Real.log (Ideal.absNorm l)</code> is nonnegative (<code>Finset.sum_nonneg</code> with <code>Real.log_natCast_nonneg</code>); and <code>finrank ℚ F ≥ 0</code>.</p>
+</li>
+<li><p><strong>Geometric core.</strong> <code>w439130.w276051.w862420.w298563 {g} (hg) (d) : w702303 g d (w047045 g d : ℕ) := w593574 w439130.w250134.w618655.w166834.w395376 hg d</code>. Here <code>w593574 {G} (h : w436634 G) (hg : 2 ≤ g) (d) : w702303 g d (w126701^[15] G (g+d) : ℕ)</code> is the iterate engine: for a sequence G satisfying the growth property <code>w436634</code>, the 15-fold iterate of <code>w126701</code> (iterated_99_composition) applied to g+d satisfies the bounded-relation predicate. The sequence hypothesis <code>w166834.w395376</code> is opaque — this is where the actual arithmetic geometry lives.</p>
+</li>
+<li><p><strong>Ackermann domination.</strong> <code>w439130.w250134.w618655.w680316 (b) : w126701^[15] (w126701^[8] (w347205 E.w858269 w949398)) b ≤ ack 28 (b+5)</code>. Proof: <code>rw [← Function.iterate_add_apply, Nat.add_comm b]</code> merges the 15 and 8 iterates into <code>w126701^[23]</code>; then <code>(w069405 w113907 23 b).trans (w120644 27 5 b)</code>: <code>w113907</code> shows the base function <code>w347205 w858269 w949398 ≤ (ack 4)^[5]</code>, <code>w069405</code> lifts this to <code>w126701^[23] f b ≤ (ack 27)^[5] b</code>, and <code>w120644</code> bounds <code>(ack 27)^[5] b ≤ ack 28 (5+b)</code>.</p>
+</li>
+</ol>
+<p>Thus the public statement is: definitional unfolding → bundle + uniform bound (pushout transfer) → explicit tower bound → Ackermann comparison.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w729630.w765667</code> — EffectiveShafarevich.Statement holds. <em>(Final glue: w788194.iff.2 applied to w276827.)</em></li>
+<li><code>w788194.iff</code> — Statement ↔ w439130.w285463.v176223 (fun b =&gt; ack 28 (b+5)). <em>(Definitional bridge between the public SmallModel formulation and its internal twin; proved by <code>small _</code>.)</em></li>
+<li><code>w439130.w285463.w276827</code> — v176223 (fun b =&gt; ack 28 (b+5)). <em>(Internal SmallModel property for the Ackermann bound; w648994 applied to the bundle and the uniform bound.)</em></li>
+<li><code>w439130.w285463.w648994</code> — Given T : w798481 and h : ∀ g d, 2 ≤ g → w702303 g d (A (g+d)), conclude v176223 A. <em>(Reduction step: extracts pushout field L via T.v319415 C and transfers good reduction to apply h.)</em></li>
+<li><code>w439130.w285463.w067306</code> — w798481 (the 17-field master bundle). <em>(Supplies T := w652370.top w436464; assembly is opaque.)</em></li>
+<li><code>w439130.w285463.w436464</code> — w900437. <em>(Anonymous-constructor assembly of the four main hypotheses from w300907 et al.)</em></li>
+<li><code>w439130.w276051.w862420.w250956</code> — ∀ {g} (hg : 2 ≤ g) (d), w702303 g d (ack 28 (g+d+5) : ℕ). <em>(The uniform bound h: plane model from w298563, upgraded via w680316 and monotonicity, with conductorSize ≥ 0 proved inline.)</em></li>
+<li><code>w439130.w276051.w862420.w298563</code> — ∀ {g} (hg : 2 ≤ g) (d), w702303 g d (w047045 g d : ℕ). <em>(Geometric core at the explicit tower bound; w593574 applied to the opaque sequence hypothesis w166834.w395376.)</em></li>
+<li><code>w439130.w250134.w593574</code> — For G satisfying w436634, g ≥ 2, d: w702303 g d (w126701^[15] G (g+d) : ℕ). <em>(Iterate engine producing the plane model with the explicit bound.)</em></li>
+<li><code>w439130.w250134.w618655.w680316</code> — w126701^[15] (w126701^[8] (w347205 E.w858269 w949398)) b ≤ ack 28 (b+5). <em>(Ackermann-domination lemma; iterate_add_apply merges 15+8 = 23 iterates.)</em></li>
+<li><code>w439130.V.w618655.w069405</code> — If ∀ b, G b ≤ (ack 4)^[5] b then w126701^[i] G b ≤ (ack (4+i))^[5] b. <em>(First comparison step inside w680316 (with i = 23).)</em></li>
+<li><code>w439130.V.w618655.w120644</code> — (ack m)^[n] b ≤ ack (m+1) (n+b). <em>(Second comparison step: (ack 27)^[5] b ≤ ack 28 (5+b).)</em></li>
+<li><code>w439130.V.w618655.w113907</code> — w347205 w858269 w949398 k ≤ (ack 4)^[5] k. <em>(Base-function bound feeding w069405.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding (<code>small _</code>) to identify the public statement with its internal twin</li>
+<li>Reduction to a master hypothesis bundle plus a uniform numerical growth bound</li>
+<li>Pushout construction: replacing the curve&#39;s function field by a pushout L with AlgebraicClosure F, transferring good reduction</li>
+<li>Iterated-function engine: 15-fold iterate of iterated_99_composition applied to an explicit tower bound</li>
+<li>Ackermann domination via Function.iterate_add_apply (merging 15+8 iterates) and two comparison lemmas</li>
+<li>Monotonicity of multiplication (mul_le_mul_of_nonneg_right) to upgrade the height bound</li>
+<li>Positivity of the conductor bound: 1 ≤ |disc F| (Int.one_le_abs + discr_ne_zero), nonneg logs, Real.log_nonneg</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The whole chain except w250956 is term-mode one-liners (w765667, w276827, w067306, w436464, w298563); only w250956 uses tactics.</li>
+<li>w788194.iff is proved by <code>small _</code>, i.e. pure definitional unfolding — it could be <code>Iff.rfl</code>.</li>
+<li>The master bundle w798481 has 17 opaque Prop fields; w067306&#39;s assembly <code>w652370.top w436464</code> hides the actual construction.</li>
+<li>w436464 is an anonymous constructor over four opaque component theorems (w300907, w025467, w246480, w922372/w743845).</li>
+<li>The genuine arithmetic geometry is entirely behind opaque declarations: w166834.w395376 (sequence hypothesis), w436634 (growth property), w047045, w347205, w126701, w858269, w949398, w127933, w523590, w236986.</li>
+<li>The nonnegativity side-condition in w250956 is a hand-rolled add_nonneg/div_nonneg chain that could be a single named lemma.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w788194.iff</code> — The bridge is definitional; <code>Iff.rfl</code> (or <code>by rfl</code>) replaces <code>small _</code>.</li>
+<li><code>w729630.w765667</code> — Trivial projection; the theorem could be stated directly as w788194.iff.2 w276827 inline.</li>
+<li><code>w439130.w276051.w862420.w250956</code> — The inline conductorSize-nonnegativity proof (add_nonneg/div_nonneg/Real.log_nonneg chain) should be extracted as a lemma <code>conductorSize_nonneg</code> for readability.</li>
+<li><code>w439130.w250134.w618655.w680316</code> — The two-step comparison (w069405 then w120644) could be packaged as a single Ackermann-domination lemma, avoiding the manual iterate_add_apply rewrite.</li>
+<li><code>w439130.w285463.w276827</code> — One-line composition; could be inlined into the final theorem.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>w652370.top is not in the glossary, so the precise assembly of the 17-field bundle w067306 is known only as <code>w652370.top w436464</code>.</li>
+<li>The sequence hypothesis w439130.w250134.w618655.w166834.w395376 fed to w593574 is opaque; the actual geometric construction of the plane model is not visible.</li>
+<li>The growth property w436634 G and the definitions of w047045, w347205, w126701, w858269, w949398 are only known at a high level; the Ackermann-domination arithmetic is not fully expanded.</li>
+<li>The good-reduction transfer predicate w127933 and the transcendence class w523590 are opaque, so the content of the pushout step in w648994 cannot be audited.</li>
+<li>The derivation of w436464&#39;s components (w300907, w025467, w246480, w922372, w743845) and their relation to the box-twist/admissibility hypotheses is not shown.</li>
+<li>In w250956, <code>Nat.cast_le.2 (w680316 (g+d))</code> typechecks only because w047045 g d is definitionally the iterate expression in w680316&#39;s statement; this definitional equality is not displayed.</li>
+<li>The use of Real.log_natCast_nonneg for log |N l| implicitly relies on absNorm ≥ 1 (in fact ≥ 2 for height-one primes); the justification is left to the lemma.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

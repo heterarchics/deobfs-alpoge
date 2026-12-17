@@ -1,0 +1,224 @@
+{
+ "spine": "project-02__AbcInequalityRelative",
+ "project": "project-02",
+ "statement": "AbcInequalityRelative",
+ "status": "ok",
+ "glossary_refs": 49,
+ "result": {
+  "statement_plain": "The supplied proof spine proves the component AbcInequalityRelative.AllDegrees (readable: all_degrees_effective_faltings, w079092.w765667), namely the conjunction of the explicit slope-two constant-slope ABC inequality (flat_complexity_bound, w439130.Flat.w377971) and the explicit slope-one constant-slope ABC inequality (flat_tower_bound, w439130.Flat.w702975). The glue theorem abc_inequality_all_degrees_flat (w079092.w118672) identifies AllDegrees with that conjunction. SlopeTwoExplicit (flat_complexity_bound) says that for every natural t and every number field F and element x ≠ 0,1, the normalized absolute logarithmic height of x is bounded by (2 + 1/(t+1)) times the normalized logarithmic radical of x, plus (2 + 1/(t+1)) times the normalized log discriminant of F, plus the explicit t-dependent constant times (1 + log [F:Q])^(2^60), with the exponent and constant given by the displayed definitions. SlopeOneExplicit (flat_tower_bound) says the analogous inequality with slope 1 + 1/(t+1) and explicit t-dependent B, C, E functions. The file also defines Statement := RelativeForm ∧ AllDegrees, but no proof of RelativeForm is present in the supplied material.",
+  "definitions": [
+   {
+    "lean": "AbcInequalityRelative.AbcStatement.absoluteLogHeight",
+    "proposed_name": "normalized absolute logarithmic height",
+    "meaning": "For x in a number field F, this is logHeight₁ x divided by [F:Q]; anchored to normalized_log_height_ht_91226 (w351061.ht) by absolute_log_height_definitional_equality (w079092.w394553)."
+   },
+   {
+    "lean": "AbcInequalityRelative.AbcStatement.logarithmicRadical",
+    "proposed_name": "normalized logarithmic radical",
+    "meaning": "For x in F, the finite sum of log(absNorm v) over height-one places v of O_F where v(x) ≠ 1 or v(x-1) ≠ 1, divided by [F:Q]; anchored to normalized_varying_places_height (w351061.w647290) by logarithmic_radical_statement_eq (w079092.w071628)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.RelativeForm.RelativeAt",
+    "proposed_name": "relative ABC inequality at degree r and slope n",
+    "meaning": "For every field extension k ⊂ F of degree r and every x ≠ 0,1 in F, it bounds absoluteLogHeight x by (1 + 1/(n+1)) times (logarithmicRadical x + normalized log discriminant of F) plus C times (normalized log discriminant of k + (1 + log [k:Q])^E)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.FixedDegree.AbcRelativeFixedDegree",
+    "proposed_name": "fixed-degree relative ABC statement",
+    "meaning": "For all r and n, the RelativeAt inequality holds with the explicit constants C = 2 ^ 2 ^ ((r+3).factorial^160 * (n+2)^2) and E = 2 ^ ((r+3).factorial^160 * (n+2)^2)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.ConstantSlope.AllFieldsAt",
+    "proposed_name": "uniform constant-slope inequality over all number fields",
+    "meaning": "For all number fields F and x ≠ 0,1, absoluteLogHeight x ≤ A * logarithmicRadical x + B * normalized log discriminant F + C * (1 + log [F:Q])^E; anchored to flat_height_bound (w439130.Flat.w297938) by all_fields_at_statement_eq (w079092.w010118)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeTwoWith",
+    "proposed_name": "slope-two family with fixed exponent",
+    "meaning": "For every t, AllFieldsAt holds with A = B = 2 + 1/(t+1), constant exponent E, and t-dependent constant C t; anchored to flat_symmetric_bound (w439130.Flat.w780692) by slope_two_with_statement_eq (w079092.w501384)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeOneWith",
+    "proposed_name": "slope-one family with t-dependent constants",
+    "meaning": "For every t, AllFieldsAt holds with A = 1 + 1/(t+1) and t-dependent B t, C t, E t; anchored to flat_general_bound (w439130.Flat.w915987) by slope_one_with_statement_eq (w079092.w439580)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeTwoExplicit",
+    "proposed_name": "explicit slope-two statement",
+    "meaning": "SlopeTwoWith instantiated with the displayed t-dependent constant function and exponent 2 ^ 60; anchored to flat_complexity_bound (w439130.Flat.w377971) by slope_two_explicit_statement_eq (w079092.w905083)."
+   },
+   {
+    "lean": "AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeOneExplicit",
+    "proposed_name": "explicit slope-one statement",
+    "meaning": "SlopeOneWith instantiated with the displayed t-dependent B, C, E functions; anchored to flat_tower_bound (w439130.Flat.w702975) by slope_one_explicit_statement_eq (w079092.w269735)."
+   },
+   {
+    "lean": "AbcInequalityRelative.AllDegrees",
+    "proposed_name": "all explicit constant-slope degrees",
+    "meaning": "The conjunction SlopeTwoExplicit ∧ SlopeOneExplicit; definitionally equal to flat_complexity_bound ∧ flat_tower_bound by abc_inequality_all_degrees_flat (w079092.w118672)."
+   },
+   {
+    "lean": "w439130.Flat.w482458",
+    "proposed_name": "flatness_condition_prop",
+    "meaning": "States that for all positive n ≤ a, the flat bound property flat_bound_property (w439130.Flat.w806389) holds at the value given by flat_bound_function (w439130.Flat.w315540); supplies the parameter estimates used by both slope constructions."
+   },
+   {
+    "lean": "w439130.w906888.v033979.w397788",
+    "proposed_name": "exponent function (glossary: tower_exponent_bound_w397788)",
+    "meaning": "The function n ↦ 12000 * n * (exponent_bound_formula_v533259 n * 530)^2, used as the exponent parameter in flatness_condition_prop and in the generic slope constructions. NOTE: the glossary lists tower_exponent_bound_w397788 at the different path w439130.w906888.w682013.v992012.w397788 with the same meaning; the path correspondence is unresolved."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w192304",
+    "proposed_name": "flat_growth_function",
+    "meaning": "The function a ↦ flat_iteration_degree_bound (w439130.Flat.v033979.w185777) applied to the map a ↦ 2^(5*a^2); the C-function produced by the generic slope-two construction before explicit enlargement."
+   },
+   {
+    "lean": "w439130.Flat.w315540",
+    "proposed_name": "flat_bound_function",
+    "meaning": "The function (n, a) ↦ aux_bound_F (w439130.w906888.v033979.w009727) applied to n and auxiliary_bound_n_a_k (w439130.w906888.v033979.w223586) and an index; used as the B-family in flatness_condition_prop."
+   },
+   {
+    "lean": "w439130.Flat.w076058",
+    "proposed_name": "flat_structure_w076058",
+    "meaning": "A Prop structure bundling ring, conductor, archimedean place, valuation, and formula conditions; the input package consumed by both slope constructions."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w836271",
+    "proposed_name": "flat_auxiliary_structure",
+    "meaning": "A Prop structure bundling conditions on two-loci, monotonicity, base choice, finiteness, covers, and slopes; the auxiliary proposition package consumed by the slope constructions."
+   },
+   {
+    "lean": "w439130.Flat.w806389",
+    "proposed_name": "flat_bound_property",
+    "meaning": "For a number field F with fintypes ι, κ of bounded cardinality, a bound B(k)*(1+log finrank)^E ≤ J implies a certain predicate (w836740) holds; the flatness-related bound property parameterized by E, n, a, and B."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w185777",
+    "proposed_name": "flat_iteration_degree_bound",
+    "meaning": "Computes the degree bound C(scale(scale(t)), scale(scale(t))) + 40*scale(t)^2 for the t-th iteration; gives the polynomial degree bound at each iteration step."
+   },
+   {
+    "lean": "w439130.Flat.w965443",
+    "proposed_name": "bound_B_w965443",
+    "meaning": "Defines a bound as (100 * bound_k(k) * (B(bound_k(k)) + 1))^2, depending on a function B and parameter k; constructs a composite bound from a growth function B for use in the main theorem."
+   },
+   {
+    "lean": "w439130.E.w969710.v533259",
+    "proposed_name": "exponent_bound_formula_v533259",
+    "meaning": "Defines a natural number as 84n + 94 plus an opaque function evaluated at 2000 and n, used as an exponent bound."
+   },
+   {
+    "lean": "w439130.w906888.v033979.w009727",
+    "proposed_name": "aux_bound_F",
+    "meaning": "Defines (F(5a², w564828(a,a,n,k)) + 1) * w564828(a,a,n,k) as a natural-number function of n, F, a, k; auxiliary product-type bound involving an opaque function F."
+   },
+   {
+    "lean": "w439130.w906888.v033979.w223586",
+    "proposed_name": "auxiliary_bound_n_a_k",
+    "meaning": "Defines an auxiliary natural-number function of n, a, k via an opaque function applied to n and 2k·g(a²,a,20k⁴); auxiliary bound used in growth or complexity estimates."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w181458",
+    "proposed_name": "flat_prop_approx_implies_approx_with_height_bound",
+    "meaning": "Defines the proposition: the approximation property implies the approximation-with-height-bound property; encodes the implication from ideal approximation to height-bounded approximation in the flat setting."
+   },
+   {
+    "lean": "w439130.Flat.One.w874900",
+    "proposed_name": "flat_one_degree_upper_bound",
+    "meaning": "For all t, the iterated degree bound function is at most 2^(2^13 * (t+2)); an explicit exponential upper bound on the iterated degree function."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w079092.w118672",
+    "claim": "abc_inequality_all_degrees_flat: AllDegrees is definitionally equal to flat_complexity_bound (w439130.Flat.w377971) ∧ flat_tower_bound (w439130.Flat.w702975).",
+    "role": "Rewrites the public goal to the internal conjunction before applying the internal proofs."
+   },
+   {
+    "lean": "w439130.Flat.w932901",
+    "claim": "flat_property_a_holds proves flatness_condition_prop (w439130.Flat.w482458), i.e. ∀ n a : ℕ, 0 < n → n ≤ a → flat_bound_property (w439130.Flat.w806389) (tower_exponent_bound_w397788 n) n a (flat_bound_function (w439130.Flat.w315540) n a).",
+    "role": "Supplies the core parameter estimates used by both the slope-two and slope-one constructions."
+   },
+   {
+    "lean": "w439130.Flat.w872524",
+    "claim": "flat_ring_instance proves flat_structure_w076058 (w439130.Flat.w076058).",
+    "role": "Supplies the ring/place/formula input package used by both slope constructions."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w652370",
+    "claim": "flat_two_instance proves flat_auxiliary_structure (w439130.Flat.v033979.w836271).",
+    "role": "Supplies the auxiliary proposition package; its w392772 field (theorem_b_approximate_element_in_ideal, w439130.V.v801307.w392772) is also used by the slope-one construction."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w911771",
+    "claim": "flat_structure_symmetric_bound_with_growth: from the input packages, numeric hypotheses, a fixed exponent E and a family flat_bound_property E 2 a (B a), proves flat_symmetric_bound (w439130.Flat.w780692) at flat_iteration_degree_bound (w439130.Flat.v033979.w185777) applied to a ↦ bound_B_w965443 (w439130.Flat.w965443) (B (5 * a ^ 2)) and exponent E.",
+    "role": "Constructs the generic slope-two inequality."
+   },
+   {
+    "lean": "w439130.Flat.v033979.w085681",
+    "claim": "flat_implies_main: from flat_symmetric_bound (w439130.Flat.w780692) at flat_growth_function (w439130.Flat.v033979.w192304) and exponent tower_exponent_bound_w397788 2, proves flat_complexity_bound (w439130.Flat.w377971) by enlarging the constant and exponent monotonically.",
+    "role": "Converts the generic slope-two inequality to the explicit slope-two statement."
+   },
+   {
+    "lean": "w439130.Flat.w635459",
+    "claim": "flat_conclusion_with_bounds: applies flat_structure_symmetric_bound_with_growth (w439130.Flat.v033979.w911771) with B = flat_bound_function (w439130.Flat.w315540) 2 and E = tower_exponent_bound_w397788 2, then applies flat_implies_main (w439130.Flat.v033979.w085681), returning the conjunction whose second component is flat_complexity_bound (w439130.Flat.w377971).",
+    "role": "Packages the generic slope-two construction and its explicit conversion."
+   },
+   {
+    "lean": "w439130.Flat.w371920",
+    "claim": "flat_property_c_holds proves flat_complexity_bound (w439130.Flat.w377971) as the second projection of flat_conclusion_with_bounds (w439130.Flat.w635459).",
+    "role": "Gives the internal proof of SlopeTwoExplicit."
+   },
+   {
+    "lean": "w439130.Flat.One.w874253",
+    "claim": "flat_one_main_bound: from the input packages, the extra flat_prop_approx_implies_approx_with_height_bound (w439130.Flat.v033979.w181458) proof, numeric hypotheses, a certificate, and growth hypotheses, proves a generic flat_general_bound (w439130.Flat.w915987) statement whose B, C and E data are built from order, bound_B_w965443 (w439130.Flat.w965443), bound_with_enumeration_k_g_N (w595962.v838020), norm_inequality_v655071 (w357961.w080701.w209440.v655071) and the supplied functions.",
+    "role": "Constructs the generic slope-one inequality."
+   },
+   {
+    "lean": "w439130.Flat.One.w593346",
+    "claim": "flat_one_iterated_degree_bound proves flat_one_degree_upper_bound (w439130.Flat.One.w874900), the coefficient bound required by flat_one_degree_bound_from_order (w439130.Flat.One.w125906), by elementary power estimates.",
+    "role": "Supplies the bound needed to replace the generic slope-one B-function by the explicit B-function."
+   },
+   {
+    "lean": "w439130.Flat.One.w125906",
+    "claim": "flat_one_degree_bound_from_order: from flat_one_degree_upper_bound (w439130.Flat.One.w874900) and a generic flat_general_bound (w439130.Flat.w915987) statement with exponent function tower_exponent_bound_w397788 ∘ order, proves flat_tower_bound (w439130.Flat.w702975) by monotonicity in the B, C and E coefficients.",
+    "role": "Converts the generic slope-one inequality to the explicit slope-one statement."
+   },
+   {
+    "lean": "w439130.Flat.One.w839296",
+    "claim": "flat_one_derived_tower_bound: instantiates flat_one_main_bound (w439130.Flat.One.w874253) with E = tower_exponent_bound_w397788 and B = flat_bound_function (w439130.Flat.w315540), using flat_property_a_holds (w439130.Flat.w932901) for the core estimates, then applies flat_one_degree_bound_from_order (w439130.Flat.One.w125906) with flat_one_iterated_degree_bound (w439130.Flat.One.w593346).",
+    "role": "Assembles the slope-one proof from the generic construction and conversion lemma."
+   },
+   {
+    "lean": "w439130.Flat.w166037",
+    "claim": "flat_tower_bound_existence proves flat_tower_bound (w439130.Flat.w702975) via flat_one_derived_tower_bound (w439130.Flat.One.w839296) applied to flat_property_a_holds (w439130.Flat.w932901), flat_ring_instance (w439130.Flat.w872524) and flat_two_instance.w392772 (w439130.Flat.v033979.w652370.w392772).",
+    "role": "Gives the internal proof of SlopeOneExplicit."
+   },
+   {
+    "lean": "w079092.w765667",
+    "claim": "all_degrees_effective_faltings proves AbcInequalityRelative.AllDegrees by Eq.mpr along abc_inequality_all_degrees_flat (w079092.w118672) from the pair ⟨flat_property_c_holds (w439130.Flat.w371920), flat_tower_bound_existence (w439130.Flat.w166037)⟩.",
+    "role": "Final glue theorem for the supplied public component; the glossary describes it as proved via the effective Faltings theorem."
+   }
+  ],
+  "proof_outline": "The supplied material proves only AbcInequalityRelative.AllDegrees. The root theorem is all_degrees_effective_faltings (w079092.w765667), which the glossary describes as proved via the effective Faltings theorem. It does not prove AbcInequalityRelative.RelativeForm or AbcInequalityRelative.Statement.\n\nFirst, the public definitions are definitionally the internal ones through the anchor theorems absolute_log_height_definitional_equality (w079092.w394553), logarithmic_radical_statement_eq (w079092.w071628), all_fields_at_statement_eq (w079092.w010118), slope_two_with_statement_eq (w079092.w501384), slope_one_with_statement_eq (w079092.w439580), slope_two_explicit_statement_eq (w079092.w905083) and slope_one_explicit_statement_eq (w079092.w269735). The glue equality abc_inequality_all_degrees_flat (w079092.w118672) rewrites AbcInequalityRelative.AllDegrees as flat_complexity_bound (w439130.Flat.w377971) ∧ flat_tower_bound (w439130.Flat.w702975).\n\n1. Auxiliary inputs. flat_property_a_holds (w439130.Flat.w932901) proves flatness_condition_prop (w439130.Flat.w482458). By its definition this is the family ∀ n a : ℕ, 0 < n → n ≤ a → flat_bound_property (w439130.Flat.w806389) (tower_exponent_bound_w397788 n) n a (flat_bound_function (w439130.Flat.w315540) n a). flat_ring_instance (w439130.Flat.w872524) proves flat_structure_w076058 (w439130.Flat.w076058), and flat_two_instance (w439130.Flat.v033979.w652370) proves flat_auxiliary_structure (w439130.Flat.v033979.w836271). These are the opaque packages consumed by the slope constructions.\n\n2. Slope two. flat_conclusion_with_bounds (w439130.Flat.w635459) applies flat_structure_symmetric_bound_with_growth (w439130.Flat.v033979.w911771) to the three auxiliary packages, with B = flat_bound_function (w439130.Flat.w315540) 2 and E = tower_exponent_bound_w397788 2. The required family hypothesis is supplied by flat_property_a_holds at n = 2. This yields flat_symmetric_bound (w439130.Flat.w780692) at the growth function flat_growth_function (w439130.Flat.v033979.w192304) and exponent tower_exponent_bound_w397788 2. Then flat_implies_main (w439130.Flat.v033979.w085681) enlarges the constant and exponent monotonically to the explicit ones, using the constant-bound inequality appearing in its body and a decidability proof that the generic exponent is at most 2 ^ 60. The second projection of flat_conclusion_with_bounds is flat_property_c_holds (w439130.Flat.w371920) : flat_complexity_bound (w439130.Flat.w377971), definitionally SlopeTwoExplicit.\n\n3. Slope one. flat_one_main_bound (w439130.Flat.One.w874253) builds a generic flat_general_bound (w439130.Flat.w915987) statement from flat_ring_instance, flat_two_instance, the extra proof flat_two_instance.w392772 (theorem_b_approximate_element_in_ideal, w439130.V.v801307.w392772), the numeric hypotheses main_result_approximation_property (w439130.w906888.w796002), bounded_approximation_secondary_result (w439130.w906888.w913053) and division_approximation_from_opaque (w439130.w906888.w021529), and the certificate computable_approximation_triple (w439130.w000119.v692232.w568179) 3. In flat_one_derived_tower_bound (w439130.Flat.One.w839296) it is instantiated with E = tower_exponent_bound_w397788 and B = flat_bound_function; the growth hypothesis is the elementary bound 2 ≤ tower_exponent_bound_w397788 n, and the core estimate hypothesis is flat_property_a_holds. flat_one_iterated_degree_bound (w439130.Flat.One.w593346) proves the coefficient bound flat_one_degree_upper_bound (w439130.Flat.One.w874900) needed to replace the generic B-function by the explicit B-function. flat_one_degree_bound_from_order (w439130.Flat.One.w125906) then converts the generic slope-one statement to flat_tower_bound (w439130.Flat.w702975) by monotonicity in B, C and E, using flat_one_iterated_degree_bound and the auxiliary extraction lemma appearing in its body. flat_one_derived_tower_bound packages this application, and flat_tower_bound_existence (w439130.Flat.w166037) is the resulting theorem, definitionally SlopeOneExplicit.\n\n4. Glue. all_degrees_effective_faltings (w079092.w765667) is Eq.mpr abc_inequality_all_degrees_flat applied to the pair ⟨flat_property_c_holds, flat_tower_bound_existence⟩, and therefore proves AbcInequalityRelative.AllDegrees.\n\nIf the intended public theorem is the full AbcInequalityRelative.Statement := AbcInequalityRelative.RelativeForm ∧ AbcInequalityRelative.AllDegrees, then a separate proof of AbcInequalityRelative.RelativeForm, equivalently AbcInequalityRelative.Arithmetic.FixedDegree.AbcRelativeFixedDegree, is still missing from the supplied material.",
+  "need": [],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "No proof of AbcInequalityRelative.RelativeForm, AbcInequalityRelative.Arithmetic.FixedDegree.AbcRelativeFixedDegree, or the full AbcInequalityRelative.Statement is present in the supplied spine.",
+   "The exponent function used throughout the outline is written as w439130.w906888.v033979.w397788, but the glossary lists tower_exponent_bound_w397788 at the different path w439130.w906888.w682013.v992012.w397788 with the same meaning (12000 * n * (exponent_bound_formula_v533259 n * 530)^2); the correspondence between these two paths is open.",
+   "The relationship between flat_growth_function (w439130.Flat.v033979.w192304), described by the glossary as flat_iteration_degree_bound ∘ (a ↦ 2^(5*a^2)), and the C-function flat_iteration_degree_bound ∘ (bound_B_w965443 ∘ B ∘ (5*a^2)) produced by flat_structure_symmetric_bound_with_growth (w439130.Flat.v033979.w911771) is not fully resolved.",
+   "Several opaque functions and propositions remain unexpanded, including w836740 (inside flat_bound_property), w564828 and g (inside aux_bound_F and auxiliary_bound_n_a_k), bound_k and B (inside bound_B_w965443), the scale function inside flat_iteration_degree_bound, and the auxiliary coefficient/extraction lemmas used inside flat_implies_main (w439130.Flat.v033979.w085681) and flat_one_degree_bound_from_order (w439130.Flat.One.w125906).",
+   "The exact parsing of the nested powers in the explicit constant functions is not resolved here; the reconstruction relies on the definitions exactly as written in the public statement file.",
+   "The roles of the fields of flat_structure_w076058 (w439130.Flat.w076058) and flat_auxiliary_structure (w439130.Flat.v033979.w836271) are inferred only from their names and their use in flat_structure_symmetric_bound_with_growth (w439130.Flat.v033979.w911771) and flat_one_main_bound (w439130.Flat.One.w874253).",
+   "The glossary describes flat_conclusion_with_bounds (w439130.Flat.w635459) as concluding 'a conjunction of two bounds' from flatness, an auxiliary hypothesis and a valuation, while the outline treats it as packaging the slope-two construction; the exact identity of the two bounds is not pinned down."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 9105,
+  "total_tokens": 33564,
+  "completion_tokens": 24459,
+  "completion_tokens_details": {
+   "reasoning_tokens": 17562
+  }
+ }
+}

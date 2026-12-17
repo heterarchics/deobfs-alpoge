@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/weak_midpoint_inequality.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/weak_midpoint_inequality.lean (project-zeros; old path P/M35738.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M35738.lean" data-proposed="Modules/weak_midpoint_inequality.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/weak_midpoint_inequality.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/weak_midpoint_inequality.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M35738.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/weak_midpoint_inequality.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M35738.lean</code> · old module <code>P.M35738</code> · proposed module <code>Modules.weak_midpoint_inequality</code></p>
+  <div class="module-badges">
+    <span class="pill">10 declarations</span>
+    <span class="pill">129 lines</span>
+    <span class="pill">6,386 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/fixed_points_set_entropy_decomposition_determinant_3.html">Modules/fixed_points_set_entropy_decomposition_determinant_3.lean</a> <span class="small muted">old: P/M19020.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/move_group_action.html">Modules/move_group_action.lean</a> <span class="small muted">old: P/M95182.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">2</span></h3><ul><li><a href="#u270200"><span class="mini-kind">structure</span> weak_midpoint_inequality</a></li><li><a href="#u270201"><span class="mini-kind">structure</span> approximate_minimizer</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">8</span></h3><ul><li><a href="#u270202"><span class="mini-kind">theorem</span> weak_midpoint_implies_approximate_minimizer_exists</a></li><li><a href="#u270203"><span class="mini-kind">theorem</span> approximate_minimizer_near_optimal_close</a></li><li><a href="#u270204"><span class="mini-kind">theorem</span> two_approximate_minimizers_close</a></li><li><a href="#u270205"><span class="mini-kind">theorem</span> projection_mem_set</a></li><li><a href="#u270206"><span class="mini-kind">theorem</span> projection_triangle_inequality_energy_approximation_bounds</a></li><li><a href="#u270207"><span class="mini-kind">theorem</span> proj_inf_sq_dist_le_sum_sq</a></li><li><a href="#u270208"><span class="mini-kind">theorem</span> pairwise_disjoint_inf_biUnion_empty</a></li><li><a href="#u270209"><span class="mini-kind">theorem</span> fixed_point_approximation_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u270200" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u270200">weak_midpoint_inequality</a><code class="decl-old">w357961.w010284.w359103</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure weak_midpoint_inequality {F X : Type} [MetricSpace X] (𝓕 : Set F) (π : F → X) (Λ ε : ℝ) (Ψ : F → ℝ) :
+    Prop where
+  bdd : BddAbove (Ψ &#x27;&#x27; 𝓕)
+  mid : ∀ y ∈ 𝓕, ∀ z ∈ 𝓕, ∃ u ∈ 𝓕, (Ψ y + Ψ z) / 2 + Λ * dist (π y) (π z) ^ 2 / 8 - ε ≤ Ψ u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w359103 {F X : Type} [MetricSpace X] (𝓕 : Set F) (π : F → X) (Λ ε : ℝ) (Ψ : F → ℝ) :
+    Prop where
+  bdd : BddAbove (Ψ &#x27;&#x27; 𝓕)
+  mid : ∀ y ∈ 𝓕, ∀ z ∈ 𝓕, ∃ u ∈ 𝓕, (Ψ y + Ψ z) / 2 + Λ * dist (π y) (π z) ^ 2 / 8 - ε ≤ Ψ u</pre></details><div class="docstring"><p class="stmt">A structure asserting that a function Ψ on a set 𝓕 is bounded above and satisfies a weakened midpoint inequality_vojta_tower_bounds involving a quadratic distance term.</p><p class="mean">Defines a weakened convexity/midpoint condition used in optimization convergence proofs.</p></div><div class="decl-meta small muted">lines 14–18 · sig 278 B · tags: convexity, midpoint, optimization, metric space</div></section><section class="decl" id="u270201" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u270201">approximate_minimizer</a><code class="decl-old">w357961.w010284.w976403</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure approximate_minimizer {F X : Type} [MetricSpace X] (𝓕 : Set F) (π : F → X) (Λ ε : ℝ) (Ψ : F → ℝ)
+    (y : F) : Prop where
+  mem : y ∈ 𝓕
+  le : ∀ z ∈ 𝓕, Ψ z ≤ Ψ y + ε
+  w771921 : ∀ z ∈ 𝓕, Ψ z ≤ Ψ y + 4 * ε - Λ * dist (π y) (π z) ^ 2 / 4</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w976403 {F X : Type} [MetricSpace X] (𝓕 : Set F) (π : F → X) (Λ ε : ℝ) (Ψ : F → ℝ)
+    (y : F) : Prop where
+  mem : y ∈ 𝓕
+  le : ∀ z ∈ 𝓕, Ψ z ≤ Ψ y + ε
+  w771921 : ∀ z ∈ 𝓕, Ψ z ≤ Ψ y + 4 * ε - Λ * dist (π y) (π z) ^ 2 / 4</pre></details><div class="docstring"><p class="stmt">A structure asserting that y is an approximate minimizer of Ψ over 𝓕: Ψ(y) is within ε of the supremum, with a quadratic lower bound on deviations.</p><p class="mean">Defines the notion of an approximate minimizer with a quadratic growth condition.</p></div><div class="decl-meta small muted">lines 20–25 · sig 280 B · tags: approximate minimizer, optimization, quadratic bound</div></section><section class="decl" id="u270202" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270202">weak_midpoint_implies_approximate_minimizer_exists</a><code class="decl-old">w357961.w010284.w359103.w460425</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weak_midpoint_inequality.weak_midpoint_implies_approximate_minimizer_exists (h : weak_midpoint_inequality 𝓕 π Λ ε Ψ) (ne : 𝓕.Nonempty) (hε : 0 &lt; ε) :
+    ∃ y, approximate_minimizer 𝓕 π Λ ε Ψ y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w359103.w460425 (h : w359103 𝓕 π Λ ε Ψ) (ne : 𝓕.Nonempty) (hε : 0 &lt; ε) :
+    ∃ y, w976403 𝓕 π Λ ε Ψ y</pre></details><div class="docstring"><p class="stmt">If the weak midpoint inequality_vojta_tower_bounds holds_free_lattice_evaluation on a nonempty set with ε &gt; 0, then an approximate minimizer exists.</p><p class="mean">Proves existence of approximate minimizers from the weak midpoint condition.</p></div><div class="decl-meta small muted">lines 30–38 · proof 376 B · sig 131 B · tags: existence, approximate minimizer, convexity</div></section><section class="decl" id="u270203" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270203">approximate_minimizer_near_optimal_close</a><code class="decl-old">w357961.w010284.w976403.w339390</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem approximate_minimizer.approximate_minimizer_near_optimal_close (h : approximate_minimizer 𝓕 π Λ ε Ψ y) (hΛ : 0 &lt; Λ) {z : F} (hz : z ∈ 𝓕)
+    (e : Ψ z = Ψ y) : dist (π y) (π z) ≤ 4 * √(ε / Λ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w976403.w339390 (h : w976403 𝓕 π Λ ε Ψ y) (hΛ : 0 &lt; Λ) {z : F} (hz : z ∈ 𝓕)
+    (e : Ψ z = Ψ y) : dist (π y) (π z) ≤ 4 * √(ε / Λ)</pre></details><div class="docstring"><p class="stmt">If z is an element of 𝓕 with Ψ(z) = Ψ(y) where y is an approximate minimizer, then dist(π(y), π(z)) ≤ 4√(ε/Λ).</p><p class="mean">Bounds the distance between two points achieving the same near-optimal value.</p></div><div class="decl-meta small muted">lines 40–46 · proof 181 B · sig 162 B · tags: distance bound, approximate minimizer, convergence</div></section><section class="decl" id="u270204" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270204">two_approximate_minimizers_close</a><code class="decl-old">w357961.w010284.w976403.v591684</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem approximate_minimizer.two_approximate_minimizers_close (h : approximate_minimizer 𝓕 π Λ ε Ψ y) (h&#x27; : approximate_minimizer 𝓕 π Λ ε w306442 y&#x27;) (hΛ : 0 &lt; Λ)
+    (hε : 0 ≤ ε) (ha : 0 ≤ a) (w994276 : (Ψ y - w306442 y) - (Ψ y&#x27; - w306442 y&#x27;) ≤ a * dist (π y) (π y&#x27;)) :
+    dist (π y) (π y&#x27;) ≤ 2 * a / Λ + 4 * √(ε / Λ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w976403.v591684 (h : w976403 𝓕 π Λ ε Ψ y) (h&#x27; : w976403 𝓕 π Λ ε w306442 y&#x27;) (hΛ : 0 &lt; Λ)
+    (hε : 0 ≤ ε) (ha : 0 ≤ a) (w994276 : (Ψ y - w306442 y) - (Ψ y&#x27; - w306442 y&#x27;) ≤ a * dist (π y) (π y&#x27;)) :
+    dist (π y) (π y&#x27;) ≤ 2 * a / Λ + 4 * √(ε / Λ)</pre></details><div class="docstring"><p class="stmt">Given two approximate minimizers y, y&#x27; for functions Ψ, Ψ&#x27; with a controlled difference, dist(π(y), π(y&#x27;)) ≤ 2a/Λ + 4√(ε/Λ).</p><p class="mean">Bounds the distance between two approximate minimizers of related functions.</p></div><div class="decl-meta small muted">lines 48–69 · proof 727 B · sig 290 B · tags: distance bound, approximate minimizer, stability</div></section><section class="decl" id="u270205" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270205">projection_mem_set</a><code class="decl-old">w357961.w010284.w239759</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=78">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem projection_mem_set (Z : v973332 pair_index_type_entropy_decomposition_determinant) (p : X) : proj (fixed_points_set_entropy_decomposition_determinant_3 X Z) p ∈ fixed_points_set_entropy_decomposition_determinant_3 X Z</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w239759 (Z : v973332 v642603) (p : X) : proj (w547644 X Z) p ∈ w547644 X Z</pre></details><div class="docstring"><p class="stmt">The projection of any point p onto the set fixed_points_set_entropy_decomposition_determinant_3 X Z belongs to that set.</p><p class="mean">States that the nearest-point projection lands inside the target set.</p></div><div class="decl-meta small muted">lines 78–80 · proof 32 B · sig 85 B · tags: projection, metric space, nearest point</div></section><section class="decl" id="u270206" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270206">projection_triangle_inequality_energy_approximation_bounds</a><code class="decl-old">w357961.w010284.w602099</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=82">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem projection_triangle_inequality_energy_approximation_bounds (Z : v973332 pair_index_type_entropy_decomposition_determinant) (p q : X) :
+    dist p (proj (fixed_points_set_entropy_decomposition_determinant_3 X Z) p) ≤ dist p q + dist q (proj (fixed_points_set_entropy_decomposition_determinant_3 X Z) q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w602099 (Z : v973332 v642603) (p q : X) :
+    dist p (proj (w547644 X Z) p) ≤ dist p q + dist q (proj (w547644 X Z) q)</pre></details><div class="docstring"><p class="stmt">For any points p, q, the distance from p to its projection is at_matrix_step_filtration_foundations most dist(p,q) + dist(q, projection of q).</p><p class="mean">A triangle-inequality_vojta_tower_bounds-style bound relating projections of two points.</p></div><div class="decl-meta small muted">lines 82–85 · proof 80 B · sig 129 B · tags: projection, triangle inequality, metric space</div></section><section class="decl" id="u270207" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270207">proj_inf_sq_dist_le_sum_sq</a><code class="decl-old">w357961.w010284.w990813</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=87">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem proj_inf_sq_dist_le_sum_sq {β : Type} (J : β → Finset pair_index_type_entropy_decomposition_determinant) (p : X) {s : Finset β} (hs : s.Nonempty) :
+    dist p (proj (fixed_points_set_entropy_decomposition_determinant_3 X (w253013 (s.inf&#x27; hs J))) p) ^ 2 ≤
+      ∑ i ∈ s, dist p (proj (fixed_points_set_entropy_decomposition_determinant_3 X (w253013 (J i))) p) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w990813 {β : Type} (J : β → Finset v642603) (p : X) {s : Finset β} (hs : s.Nonempty) :
+    dist p (proj (w547644 X (w253013 (s.inf&#x27; hs J))) p) ^ 2 ≤
+      ∑ i ∈ s, dist p (proj (w547644 X (w253013 (J i))) p) ^ 2</pre></details><div class="docstring"><p class="stmt">For a nonempty finite index set s and family J_universal_polynomial_resultant_and_growth_bounds, the squared distance from p to the projection onto the infimum of J_universal_polynomial_resultant_and_growth_bounds is at_matrix_step_filtration_foundations most the sum of squared distances to each projection.</p><p class="mean">Jensen-type inequality_vojta_tower_bounds for projections onto subspaces.</p></div><div class="decl-meta small muted">lines 87–95 · proof 239 B · sig 231 B · tags: projection, distance, inequality, finset</div></section><section class="decl" id="u270208" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270208">pairwise_disjoint_inf_biUnion_empty</a><code class="decl-old">w357961.w010284.w656693</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem pairwise_disjoint_inf_biUnion_empty {β : Type} [Fintype β] [DecidableEq β] [Nonempty β] {I : β → Finset pair_index_type_entropy_decomposition_determinant}
+    (hI : Pairwise fun i j =&gt; Disjoint (I i) (I j)) :
+    Finset.univ.inf&#x27; Finset.univ_nonempty (fun i =&gt; (Finset.univ.erase i).biUnion I) = ∅</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w656693 {β : Type} [Fintype β] [DecidableEq β] [Nonempty β] {I : β → Finset v642603}
+    (hI : Pairwise fun i j =&gt; Disjoint (I i) (I j)) :
+    Finset.univ.inf&#x27; Finset.univ_nonempty (fun i =&gt; (Finset.univ.erase i).biUnion I) = ∅</pre></details><div class="docstring"><p class="stmt">If I is a pairwise-disjoint family of finite sets indexed by a nonempty fintype, then the infimum over i of the union of I over all indices except i is empty.</p><p class="mean">Pairwise disjointness forces the intersection of all-but-one unions to be empty.</p></div><div class="decl-meta small muted">lines 98–107 · proof 344 B · sig 245 B · tags: pairwise_disjoint, finset, infimum, empty</div></section><section class="decl" id="u270209" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u270209">fixed_point_approximation_bound</a><code class="decl-old">w357961.w010284.w000990</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M35738.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fixed_point_approximation_bound {β : Type} [Fintype β] [DecidableEq β] [Nonempty β]
+    {I : β → Finset pair_index_type_entropy_decomposition_determinant} (hI : Pairwise fun i j =&gt; Disjoint (I i) (I j)) {𝓕 : Set X}
+    (ne : 𝓕.Nonempty) {π : X → X}
+    (smul_mem : ∀ g : w354531 pair_index_type_entropy_decomposition_determinant, ∀ y ∈ 𝓕, g • y ∈ 𝓕) (w574827 : ∀ (g : w354531 pair_index_type_entropy_decomposition_determinant) y, π (g • y) = g • π y)
+    {Λ ε a : ℝ} (hΛ : 0 &lt; Λ) (hε : 0 &lt; ε) (ha : 0 ≤ a) {Ψ : Finset β → X → ℝ}
+    (w075877 : ∀ s, weak_midpoint_inequality 𝓕 π Λ ε (Ψ s))
+    (inv : ∀ s, ∀ g ∈ w006465 (w253013 (s.biUnion I)), ∀ y ∈ 𝓕, Ψ s (g • y) = Ψ s y)
+    (w994276 : ∀ i, ∀ y ∈ 𝓕, ∀ z ∈ 𝓕, (Ψ .univ y - Ψ (Finset.univ.erase i) y) -
+      (Ψ .univ z - Ψ (Finset.univ.erase i) z) ≤ a * dist (π y) (π z)) :
+    ∃ y ∈ 𝓕, (∀ z ∈ 𝓕, Ψ .univ z ≤ Ψ .univ y + ε) ∧ ∃ q ∈ MulAction.fixedPoints (w354531 pair_index_type_entropy_decomposition_determinant) X,
+      dist (π y) q ^ 2 ≤ Fintype.card β * (2 * a / Λ + 8 * √(ε / Λ)) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w000990 {β : Type} [Fintype β] [DecidableEq β] [Nonempty β]
+    {I : β → Finset v642603} (hI : Pairwise fun i j =&gt; Disjoint (I i) (I j)) {𝓕 : Set X}
+    (ne : 𝓕.Nonempty) {π : X → X}
+    (smul_mem : ∀ g : w354531 v642603, ∀ y ∈ 𝓕, g • y ∈ 𝓕) (w574827 : ∀ (g : w354531 v642603) y, π (g • y) = g • π y)
+    {Λ ε a : ℝ} (hΛ : 0 &lt; Λ) (hε : 0 &lt; ε) (ha : 0 ≤ a) {Ψ : Finset β → X → ℝ}
+    (w075877 : ∀ s, w359103 𝓕 π Λ ε (Ψ s))
+    (inv : ∀ s, ∀ g ∈ w006465 (w253013 (s.biUnion I)), ∀ y ∈ 𝓕, Ψ s (g • y) = Ψ s y)
+    (w994276 : ∀ i, ∀ y ∈ 𝓕, ∀ z ∈ 𝓕, (Ψ .univ y - Ψ (Finset.univ.erase i) y) -
+      (Ψ .univ z - Ψ (Finset.univ.erase i) z) ≤ a * dist (π y) (π z)) :
+    ∃ y ∈ 𝓕, (∀ z ∈ 𝓕, Ψ .univ z ≤ Ψ .univ y + ε) ∧ ∃ q ∈ MulAction.fixedPoints (w354531 v642603) X,
+      dist (π y) q ^ 2 ≤ Fintype.card β * (2 * a / Λ + 8 * √(ε / Λ)) ^ 2</pre></details><div class="docstring"><p class="stmt">Under equivariance_probabilistic_independence_bounds, invariance, and Lipschitz-type conditions on Ψ, there exists y in 𝓕 and a fixed point q of the group action such that dist(π y, q)² ≤ |β|·(2a/Λ + 8√(ε/Λ))².</p><p class="mean">Main quantitative bound for approximate fixed points via group action.</p></div><div class="decl-meta small muted">lines 109–137 · proof 1062 B · sig 983 B · tags: fixed_point, group_action, bound, approximation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u270200" data-anchor="u270200">weak_midpoint_inequality</a><a href="#u270201" data-anchor="u270201">approximate_minimizer</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u270202" data-anchor="u270202">weak_midpoint_implies_approximate_minimizer_exists</a><a href="#u270203" data-anchor="u270203">approximate_minimizer_near_optimal_close</a><a href="#u270204" data-anchor="u270204">two_approximate_minimizers_close</a><a href="#u270205" data-anchor="u270205">projection_mem_set</a><a href="#u270206" data-anchor="u270206">projection_triangle_inequality_energy_approximation_bounds</a><a href="#u270207" data-anchor="u270207">proj_inf_sq_dist_le_sum_sq</a><a href="#u270208" data-anchor="u270208">pairwise_disjoint_inf_biUnion_empty</a><a href="#u270209" data-anchor="u270209">fixed_point_approximation_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

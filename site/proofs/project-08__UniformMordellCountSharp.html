@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-08__UniformMordellCountSharp · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-08__UniformMordellCountSharp.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-08__UniformMordellCountSharp</code> · <strong>Project:</strong> <a href="../dossiers/project-08.html">project-08</a> ·
+<strong>Statement:</strong> <a href="../cards/UniformMordellCountSharp.html">UniformMordellCountSharp</a></p>
+<p class="small"><a href="../assets/files/outlines/project-08__UniformMordellCountSharp.md">Outline MD</a> · <a href="../assets/files/outlines/project-08__UniformMordellCountSharp.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-08__UniformMordellCountSharp.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-08__UniformMordellCountSharp — proof reading</h1>
+<h2>Statement</h2>
+<p>The public goal <code>UniformMordellCountSharp.Statement</code> is the conjunction <code>Count ∧ Model</code>. <code>Count</code> says: for every number field F and every smooth proper geometrically integral curve C/F of genus ≥ 2, the number of F-rational points of C is at most <code>ack 11 (genus + [F:ℚ] + 5)</code>. <code>Model</code> says: with the Ackermann-type bound <code>strongBound g = ack 18 (g + 5)</code>, whenever such a curve C/F of genus ≥ 2 has more than <code>strongBound(genus)</code> rational points, there exist a bivariate polynomial P over F[X] and elements t, y of the function field of C such that P(t,y)=0, t is transcendental over ℚ, ℚ⟮t,y⟯ is the whole function field, natDegree P = finrank ℚ⟮t⟯ K &gt; 0, P has degree ≤ strongBound(genus) in each variable, and the sum of absolute logarithmic heights of the coefficients of P is at most <code>strongBound(genus + [F:ℚ]) * (1 + log |disc(F)|)</code>. The supplied spine proves only the <code>Model</code> half, via <code>w138221.w765667 : UniformMordellCountSharp.Model</code>; the <code>Count</code> half and the conjunction <code>Statement</code> are not proved in the given material.</p>
+<h2>Proof sketch</h2>
+<p>The spine&#39;s final theorem is <code>w138221.w765667 : UniformMordellCountSharp.Model := w118672.mpr _root_.w439130.w285463.w856920</code>. The proof proceeds by (a) definitional anchoring of the public definitions to internal twins, (b) translating curve objects and predicates between the public and internal libraries, (c) reducing the uniform-model statement to an abstract hypothesis package plus a bound property, and (d) discharging those hypotheses at the Ackermann bound <code>ack 18 (g+5)</code>.</p>
+<ol>
+<li><p><strong>Definitional anchors.</strong> <code>w138221.w395860</code> proves, by <code>⟨rfl, rfl, rfl, rfl⟩</code>, that <code>absoluteLogHeight = w351061.ht</code>, <code>DegreeLe = w387988.w897473.w027929</code>, <code>height = w387988.w897473.v319926</code>, and <code>strongBound = w439130.w839823.w451595</code> (all definitionally equal). Likewise <code>w138221.w685450</code> shows <code>formsOn</code>, <code>constants</code>, <code>localRing</code> are definitionally the internal <code>w285463.w334086</code>, <code>.v996365</code>, <code>.w461946</code>. These let the public <code>Model</code> be rewritten into the internal vocabulary.</p>
+</li>
+<li><p><strong>Object-level translation.</strong> The abbreviations <code>w138221.w479329</code> (public <code>SmoothCurve F</code> → internal <code>w439130.w285463 F</code>) and <code>w138221.w804694</code> (the reverse) just repackage the same fields <code>X, hom, smooth, proper, integral</code>. <code>w138221.inverse</code> proves they are mutually inverse and preserve genus (<code>(w479329 C).w236986 = C.genus</code>), both by <code>rfl</code>.</p>
+</li>
+<li><p><strong>Predicate transfer.</strong> <code>w138221.w218559</code> shows <code>IsModel G t y ↔ w887255 G t y</code> (the structures have identical fields, so the proof is just anonymous-constructor wrappers in both directions). <code>w138221.model</code> then shows <code>UniformModel G ↔ w439130.w285463.w396448 G</code>: given the public statement, apply it to the translated curve <code>w804694 C</code> (or <code>w479329 C</code> in the reverse direction) and rewrap the existential with <code>w218559</code>. (<code>w138221.points</code> does the analogous transfer for <code>UniformPoints ↔ w190998</code>, but it is not used by the final theorem.)</p>
+</li>
+<li><p><strong>Reformulating the goal.</strong> <code>w138221.w118672 : Model ↔ (type_of% w439130.w285463.w856920)</code> is proved by <code>unfold Model; rw [w395860.2.2.2]; exact model _</code>: unfold <code>Model = UniformModel strongBound</code>, rewrite <code>strongBound</code> to <code>w451595</code> using the anchor, and apply the transfer lemma <code>w138221.model</code>. So proving <code>Model</code> reduces to supplying a term of the internal type <code>w396448 w451595</code>.</p>
+</li>
+<li><p><strong>The internal theorem.</strong> <code>w439130.w285463.w856920 : w396448 w451595 := w324932 w395860 w915614</code>. Here <code>w324932</code> is the reduction step: from the geometric hypothesis package <code>w731238</code> (<code>curve_properties_axiom</code>: for every perfect field F and curve C, the function field is purely transcendental, the Kähler submodule equals <code>w097822</code>, a growth condition holds, and points correspond to local rings via an equivalence) and a function G satisfying <code>w669514 G</code> (<code>polynomial_factorization_bound</code> over field extensions satisfying <code>w030724</code>), it derives <code>w396448 G</code>. Its proof: for each curve C, <code>w.w265778 C</code> extracts genus and point-count data (<code>number_field_data_extraction</code>), rewrites the hypotheses, and applies <code>h F _ w482450</code>.</p>
+</li>
+<li><p><strong>Discharging the hypotheses.</strong> The geometric package is supplied by <code>w439130.w285463.w395860 : w731238 := w067306.w395860</code>. The bound property at the Ackermann function is <code>w439130.w839823.w915614 : w669514 w451595 := w856445 w806237 w536695</code>, where:</p>
+<ul>
+<li><code>w856445</code> converts a five-parameter relation <code>v383889 5 G B</code> plus <code>w054166 G</code> (an unconditional height bound for G) into <code>w669514 B</code>, via <code>(w671944 _ _ h).1 fibre</code> — the opaque engine <code>w671944 : w602133</code> is the main theorem whose statement is not visible;</li>
+<li><code>w806237 : v383889 5 w593288 w451595 := w067410 w992591 (by norm_num)</code>, where <code>w992591 : w451595 = fun g =&gt; ack 18 (g+5)</code> and <code>w067410</code> says any <code>B = fun g =&gt; ack m (g+5)</code> with <code>m = 4 + (k+8) + 1</code> satisfies <code>v383889 k w593288 B</code>; with k = 5 this gives m = 18, discharged by <code>norm_num</code>;</li>
+<li><code>w536695 : w054166 w593288</code> is proved by <code>w837130</code> (a transfer lemma: a level-1 relation plus a frame property yields <code>w054166</code>), applied to the level-1 instance <code>⟨w355839, fun b =&gt; …⟩</code> and the frame property obtained from <code>w832602.w595178</code>.</li>
+</ul>
+</li>
+<li><p><strong>Conclusion.</strong> <code>w138221.w765667</code> applies <code>w118672.mpr</code> to <code>w856920</code>, giving <code>UniformMordellCountSharp.Model</code>. The <code>Count</code> half (<code>UniformPoints (fun b =&gt; ack 11 (b+5))</code>) and the full conjunction <code>Statement</code> are absent from the spine.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w138221.w395860</code> — absoluteLogHeight, DegreeLe, height, strongBound are definitionally equal to the internal twins w351061.ht, w387988.w897473.w027929, w387988.w897473.v319926, w439130.w839823.w451595 (all rfl). <em>(Definitional anchor allowing the public Model to be rewritten in internal vocabulary.)</em></li>
+<li><code>w138221.w685450</code> — formsOn, constants, localRing are definitionally equal to the internal w285463.w334086, .v996365, .w461946 (all rfl). <em>(Auxiliary definitional bridge for the curve structure.)</em></li>
+<li><code>w138221.w479329</code> — Every public SmoothCurve F repackages as internal w439130.w285463 F by reusing the same fields. <em>(Object translation public → internal.)</em></li>
+<li><code>w138221.w804694</code> — Every internal w439130.w285463 F repackages as a public SmoothCurve F. <em>(Object translation internal → public.)</em></li>
+<li><code>w138221.inverse</code> — The two translations are mutually inverse and preserve genus (both by rfl). <em>(Ensures predicates agree under translation.)</em></li>
+<li><code>w138221.w218559</code> — IsModel G t y ↔ w887255 G t y (identical structure fields). <em>(Bridge for the model predicate inside the UniformModel transfer.)</em></li>
+<li><code>w138221.model</code> — UniformModel G ↔ w439130.w285463.w396448 G. <em>(Main bridge converting the public uniform-model statement into the internal one.)</em></li>
+<li><code>w138221.points</code> — UniformPoints G ↔ w439130.w285463.w190998 G. <em>(Bridge for the Count half; not used by the supplied final theorem.)</em></li>
+<li><code>w138221.w118672</code> — Model ↔ (type_of% w439130.w285463.w856920), by unfolding Model, rewriting with the strongBound anchor, and applying w138221.model. <em>(Reformulates the goal into the internal theorem.)</em></li>
+<li><code>w439130.w285463.w856920</code> — w396448 w451595, proved as w324932 w395860 w915614. <em>(The internal uniform-model theorem at the Ackermann bound.)</em></li>
+<li><code>w439130.w285463.w324932</code> — From curve_properties_axiom (w731238) and w669514 G one derives w396448 G, extracting genus/point data via w.w265778 C. <em>(Reduction step: abstract hypothesis package implies the uniform model statement.)</em></li>
+<li><code>w439130.w285463.w395860</code> — w731238 holds (itself w067306.w395860). <em>(Supplies the geometric hypothesis package.)</em></li>
+<li><code>w439130.w839823.w915614</code> — w669514 w451595, proved as w856445 w806237 w536695. <em>(Supplies the bound property at G = ackermann_18_shifted.)</em></li>
+<li><code>w439130.w839823.w856445</code> — From v383889 5 G B and w054166 G one gets w669514 B, via (w671944 _ _ h).1 fibre. <em>(Converts the five-parameter relation into the needed bound property.)</em></li>
+<li><code>w439130.w839823.w806237</code> — v383889 5 w593288 w451595, proved as w067410 w992591 (by norm_num). <em>(Provides the level-5 relation with B = ack 18 (g+5).)</em></li>
+<li><code>w439130.w506851.w067410</code> — If B = fun g =&gt; ack m (g+5) and m = 4+(k+8)+1, then v383889 k w593288 B. <em>(Ackermann arithmetic engine; with k=5 gives m=18.)</em></li>
+<li><code>w439130.w839823.w992591</code> — w451595 = fun g =&gt; ack 18 (g+5). <em>(Unfolding lemma feeding w067410.)</em></li>
+<li><code>w387988.w233111.w536695</code> — w054166 w593288, via w837130 applied to a level-1 relation instance and a frame property from w832602.w595178. <em>(Provides the unconditional height bound hypothesis.)</em></li>
+<li><code>w138221.w765667</code> — UniformMordellCountSharp.Model := w118672.mpr w439130.w285463.w856920. <em>(Final theorem of the supplied spine.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding / rfl anchoring of public definitions to internal twins</li>
+<li>Structure repackaging via mutually inverse abbreviations (w479329 / w804694) with genus preservation by rfl</li>
+<li>Predicate transfer through iff lemmas (w218559, w138221.model, w138221.points) using anonymous-constructor wrappers</li>
+<li>Reduction from an abstract geometric hypothesis package (w731238) plus a bound property (w669514) to the uniform-model statement (w324932)</li>
+<li>Opaque engine lemmas (w671944 : w602133, w837130, w067410) converting level relations and frame properties into the needed bounds</li>
+<li>Ackermann arithmetic discharged by norm_num after unfolding w451595</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w138221.w218559 and w138221.model are pure anonymous-constructor wrappers around structurally identical definitions; w218559 could be <code>Iff.rfl</code> and w138221.model could be a direct <code>⟨…⟩</code> with <code>simp</code>-style rewriting.</li>
+<li>w138221.w395860 and w138221.w685450 are conjunctions of <code>rfl</code> equalities; they are boilerplate bridges that could be replaced by <code>@[reducible]</code>/<code>@[simp]</code> attributes or <code>unfold</code> tactics.</li>
+<li>w138221.w118672 is a three-line wrapper (unfold, rw, exact) and w138221.w765667 is a one-line <code>.mpr</code> application; the real content lives in w856920 and its dependencies.</li>
+<li>The Ackermann arithmetic (m = 4+(5+8)+1 = 18) is hidden behind the opaque lemma w067410 plus <code>norm_num</code>; the visible arithmetic is trivial.</li>
+<li>The w357961.* declarations in the spine are unrelated to the public statement (shuffled-module noise) and play no role.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w138221.w218559</code> — The two structures have identical fields, so the iff is provable by <code>Iff.rfl</code> instead of two anonymous-constructor wrappers.</li>
+<li><code>w138221.w395860</code> — A conjunction of four <code>rfl</code> equalities; could be replaced by reducibility attributes or direct unfolding at use sites.</li>
+<li><code>w138221.w118672</code> — The unfold/rw/exact chain could be compressed into a single <code>simp only [Model, w395860.2.2.2, w138221.model]</code>-style step.</li>
+<li><code>w138221.model</code> — The nested <code>.elim</code> chains are just existential rewrapping; a <code>constructor</code> + <code>obtain</code>/<code>exact</code> proof or <code>tauto</code>-style automation would be shorter.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The <code>Count</code> component of <code>Statement</code> (UniformPoints at <code>fun b =&gt; ack 11 (b+5)</code>) and any theorem assembling <code>Count ∧ Model</code> are not in the supplied material; only <code>Model</code> is proved.</li>
+<li>Bodies of the key opaque predicates — <code>v383889</code> (level_relation), <code>w054166</code> (unconditional_height_bound), <code>w030724</code>, <code>w199692</code>, <code>w782387</code>, <code>w602133</code>, <code>w097822</code>, <code>w566686</code>, <code>w236986</code>, <code>w593288</code>, <code>w048771</code>, <code>w300917</code>, <code>w811703</code> — are not visible, so steps 5–6 are grounded only at the level of types and the given proof terms.</li>
+<li>The engine theorem <code>w671944 : w602133</code> (used by w856445) has an opaque statement; its exact content is unknown.</li>
+<li>The role of <code>w.w265778</code> (number_field_data_extraction) inside w324932 is inferred from its use, not from a fully expanded statement.</li>
+<li>The glossary describes w067410 as producing a level-k relation; the spine instantiates it at k=5 with m=18 via <code>norm_num</code>, but the internal iteration/unfolding of <code>v383889</code> is not visible.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

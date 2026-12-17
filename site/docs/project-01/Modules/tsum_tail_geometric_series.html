@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/tsum_tail_geometric_series.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/tsum_tail_geometric_series.lean (project-01; old path Q/M49862.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="Q/M49862.lean" data-proposed="Modules/tsum_tail_geometric_series.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/tsum_tail_geometric_series.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/tsum_tail_geometric_series.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=Q/M49862.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/tsum_tail_geometric_series.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>Q/M49862.lean</code> · old module <code>Q.M49862</code> · proposed module <code>Modules.tsum_tail_geometric_series</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">93 lines</span>
+    <span class="pill">4,347 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/mv_polynomial_weight_bounded.html">Modules/mv_polynomial_weight_bounded.lean</a> <span class="small muted">old: Q/M32042.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/half_power_of_two.html">Modules/half_power_of_two.lean</a> <span class="small muted">old: P/M53904.lean</span></li><li><a href="../../../docs/project-01/Modules/fin_prod_embedding.html">Modules/fin_prod_embedding.lean</a> <span class="small muted">old: Q/M85062.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u127857"><span class="mini-kind">lemma</span> tsum_tail_geometric_series</a></li><li><a href="#u127858"><span class="mini-kind">lemma</span> tsum_sigma_reindex</a></li><li><a href="#u127859"><span class="mini-kind">theorem</span> exists_nonzero_finitely_supported_orthogonal</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u127857" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u127857">tsum_tail_geometric_series</a><code class="decl-old">w548559.w137641.w211542</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=Q/M49862.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma tsum_tail_geometric_series (x : ℝ≥0∞) (d : ℕ) :
+    ∑&#x27; s : ℕ, (if d ≤ s then x ^ s else 0) = x ^ d * (1 - x)⁻¹</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w211542 (x : ℝ≥0∞) (d : ℕ) :
+    ∑&#x27; s : ℕ, (if d ≤ s then x ^ s else 0) = x ^ d * (1 - x)⁻¹</pre></details><div class="docstring"><p class="stmt">The sum over s of (if d_langlands_T_sequence_bounds≤s then x_algebraic_group_decomposition^s else 0) equals x_algebraic_group_decomposition^d_langlands_T_sequence_bounds / (1-x_algebraic_group_decomposition) for x_algebraic_group_decomposition in ℝ≥0∞.</p><p class="mean">Computes the tail of a geometric series starting at_matrix_step_filtration_foundations index d.</p></div><div class="decl-meta small muted">lines 14–23 · proof 390 B · sig 115 B · tags: geometric_series, tsum, real, tail</div></section><section class="decl" id="u127858" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u127858">tsum_sigma_reindex</a><code class="decl-old">w548559.w137641.v233583</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=Q/M49862.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma tsum_sigma_reindex {A : Type*} (σ : A → ℕ) (x : ℝ≥0∞) :
+    ∑&#x27; s : ℕ, x ^ s * ∑&#x27; a, (if σ a ≤ s then (1:ℝ≥0∞) else 0) = (1 - x)⁻¹ * ∑&#x27; a, x ^ σ a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma v233583 {A : Type*} (σ : A → ℕ) (x : ℝ≥0∞) :
+    ∑&#x27; s : ℕ, x ^ s * ∑&#x27; a, (if σ a ≤ s then (1:ℝ≥0∞) else 0) = (1 - x)⁻¹ * ∑&#x27; a, x ^ σ a</pre></details><div class="docstring"><p class="stmt">The double sum ∑_s x_algebraic_group_decomposition^s · ∑_a [σ(a)≤s] equals (1-x_algebraic_group_decomposition)⁻¹ · ∑_a x_algebraic_group_decomposition^(σ a).</p><p class="mean">Reindexes a double sum involving a grading function σ.</p></div><div class="decl-meta small muted">lines 26–33 · proof 177 B · sig 173 B · tags: tsum, reindex, geometric_series, grading</div></section><section class="decl" id="u127859" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u127859">exists_nonzero_finitely_supported_orthogonal</a><code class="decl-old">w548559.w701961</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=Q/M49862.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_nonzero_finitely_supported_orthogonal {A C k : Type*} [Field k] (σ : A → ℕ) (w499190 : C → ℕ) {x : ℝ≥0∞} (hx0 : 0 &lt; x)
+    (hx : x &lt; 1) (h : ∑&#x27; c, x ^ w499190 c &lt; ∑&#x27; a, x ^ σ a) (M : C → A → k)
+    (hM : ∀ c a, M c a ≠ 0 → w499190 c ≤ σ a) :
+    ∃ u : A →₀ k, u ≠ 0 ∧ ∀ c, (u.sum fun a t =&gt; t * M c a) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w701961 {A C k : Type*} [Field k] (σ : A → ℕ) (w499190 : C → ℕ) {x : ℝ≥0∞} (hx0 : 0 &lt; x)
+    (hx : x &lt; 1) (h : ∑&#x27; c, x ^ w499190 c &lt; ∑&#x27; a, x ^ σ a) (M : C → A → k)
+    (hM : ∀ c a, M c a ≠ 0 → w499190 c ≤ σ a) :
+    ∃ u : A →₀ k, u ≠ 0 ∧ ∀ c, (u.sum fun a t =&gt; t * M c a) = 0</pre></details><div class="docstring"><p class="stmt">Under a degree-gap condition on weight functions, there exists a nonzero finitely supported vector orthogonal to all rows of a matrix M.</p><p class="mean">Guarantees existence of a nonzero element in the kernel of a constrained matrix.</p></div><div class="decl-meta small muted">lines 37–95 · proof 2954 B · sig 329 B · tags: linear_algebra, kernel, support, degree_bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u127857" data-anchor="u127857">tsum_tail_geometric_series</a><a href="#u127858" data-anchor="u127858">tsum_sigma_reindex</a><a href="#u127859" data-anchor="u127859">exists_nonzero_finitely_supported_orthogonal</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

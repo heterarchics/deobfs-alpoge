@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/vanishes_above_T.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/vanishes_above_T.lean (project-zeros; old path P/M16257.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M16257.lean" data-proposed="Modules/vanishes_above_T.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/vanishes_above_T.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/vanishes_above_T.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M16257.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/vanishes_above_T.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M16257.lean</code> · old module <code>P.M16257</code> · proposed module <code>Modules.vanishes_above_T</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">163 lines</span>
+    <span class="pill">7,557 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/laplace_transform_fourier_analysis.html">Modules/laplace_transform_fourier_analysis.lean</a> <span class="small muted">old: P/M05692.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/integral_commutes_with_conjugate.html">Modules/integral_commutes_with_conjugate.lean</a> <span class="small muted">old: P/M50667.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u261185"><span class="mini-kind">theorem</span> vanishes_above_T</a></li><li><a href="#u261186"><span class="mini-kind">theorem</span> prime_power_exp_factorization</a></li><li><a href="#u261187"><span class="mini-kind">theorem</span> integral_exponential_weight_identity</a></li><li><a href="#u261188"><span class="mini-kind">theorem</span> sum_integral_reindexing</a></li><li><a href="#u261189"><span class="mini-kind">theorem</span> weighted_sum_integral_formula_correction_function_identities</a></li><li><a href="#u261190"><span class="mini-kind">theorem</span> has_sum_spectral_series</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u261185" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261185">vanishes_above_T</a><code class="decl-old">w920300.w637037.v299431.w459034</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16257.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem vanishes_above_T {T : ℝ} (hT : 0 ≤ T) {F : G → ℝ → ℝ} (hF : measurable_bounded_variation_support T F) (σ : G) {y : ℝ}
+    (hy : T &lt; y) : w061942 T F σ y = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w459034 {T : ℝ} (hT : 0 ≤ T) {F : G → ℝ → ℝ} (hF : w553128 T F) (σ : G) {y : ℝ}
+    (hy : T &lt; y) : w061942 T F σ y = 0</pre></details><div class="docstring"><p class="stmt">If F satisfies condition measurable_bounded_variation_support on [0,T] and y &gt; T, then correction_function T F σ y equals zero.</p><p class="mean">The function correction_function vanishes when its argument exceeds the interval length T.</p></div><div class="decl-meta small muted">lines 16–26 · proof 411 B · sig 143 B · tags: vanishing, integral, bound</div></section><section class="decl" id="u261186" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261186">prime_power_exp_factorization</a><code class="decl-old">w920300.w637037.v299431.w080363</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16257.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prime_power_exp_factorization {p : ℕ} (hp : 0 &lt; p) (j : ℕ) (δ : ℝ) :
+    (p : ℝ) ^ (-((j : ℝ) * (1 / 2 + δ))) =
+      Real.exp (-((j : ℝ) * Real.log p) / 2) * Real.exp (-(δ * j * Real.log p))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w080363 {p : ℕ} (hp : 0 &lt; p) (j : ℕ) (δ : ℝ) :
+    (p : ℝ) ^ (-((j : ℝ) * (1 / 2 + δ))) =
+      Real.exp (-((j : ℝ) * Real.log p) / 2) * Real.exp (-(δ * j * Real.log p))</pre></details><div class="docstring"><p class="stmt">p^(-(j*(1/2+δ))) factors as exp(-(j*ln p)/2) times exp(-(δ*j*ln p)).</p><p class="mean">Splits a negative real power_smooth_curve_4 of a prime into two exponential factors.</p></div><div class="decl-meta small muted">lines 28–34 · proof 93 B · sig 193 B · tags: exponential, prime, factorization</div></section><section class="decl" id="u261187" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261187">integral_exponential_weight_identity</a><code class="decl-old">w920300.w637037.v299431.w827805</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16257.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_exponential_weight_identity (T : ℝ) (F : G → ℝ → ℝ) (τ τ&#x27; : G) (y : ℝ) :
+    ∫ u in (0 : ℝ)..T, exponentially_weighted_function F τ (u - y) * exponentially_weighted_function F τ&#x27; u * Real.exp (-u) =
+      Real.exp (-y / 2) * ∫ u in (0 : ℝ)..T, F τ (u - y) * F τ&#x27; u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w827805 (T : ℝ) (F : G → ℝ → ℝ) (τ τ&#x27; : G) (y : ℝ) :
+    ∫ u in (0 : ℝ)..T, w334233 F τ (u - y) * w334233 F τ&#x27; u * Real.exp (-u) =
+      Real.exp (-y / 2) * ∫ u in (0 : ℝ)..T, F τ (u - y) * F τ&#x27; u</pre></details><div class="docstring"><p class="stmt">An integral of exponentially_weighted_function F weighted by exp(-u) equals exp(-y/2) times the integral of F without the weight.</p><p class="mean">Relates a weighted integral to an unweighted one via a scalar factor.</p></div><div class="decl-meta small muted">lines 36–49 · proof 277 B · sig 231 B · tags: integral, exponential, identity</div></section><section class="decl" id="u261188" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261188">sum_integral_reindexing</a><code class="decl-old">w920300.w637037.v299431.w653476</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16257.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sum_integral_reindexing (T : ℝ) (F : G → ℝ → ℝ) (sh : G → ℕ → ℝ) (p j : ℕ) (y : ℝ) :
+    ∑ c : G, sh c p * ∑ τ : G, ∫ u in (0 : ℝ)..T, F τ (u - y) * F (c ^ j * τ) u =
+      ∑ σ : G, (∑ c with c ^ j = σ, sh c p) * w061942 T F σ y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w653476 (T : ℝ) (F : G → ℝ → ℝ) (sh : G → ℕ → ℝ) (p j : ℕ) (y : ℝ) :
+    ∑ c : G, sh c p * ∑ τ : G, ∫ u in (0 : ℝ)..T, F τ (u - y) * F (c ^ j * τ) u =
+      ∑ σ : G, (∑ c with c ^ j = σ, sh c p) * w061942 T F σ y</pre></details><div class="docstring"><p class="stmt">A double sum-integral over G can be reindexed by grouping elements c with c^j = σ.</p><p class="mean">Reindexes a sum over group elements by powers using correction_function.</p></div><div class="decl-meta small muted">lines 52–62 · proof 315 B · sig 261 B · tags: reindexing, group, sum</div></section><section class="decl" id="u261189" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261189">weighted_sum_integral_formula_correction_function_identities</a><code class="decl-old">w920300.w637037.v299431.w510315</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16257.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_sum_integral_formula_correction_function_identities {T δ : ℝ} (F : G → ℝ → ℝ) (sh : G → ℕ → ℝ) {p j : ℕ} (hp : p.Prime)
+    (hj : 1 ≤ j) :
+    ∑ σ : G, dirichlet_series_prime_term sh σ (1 / 2 + δ) (p, j) * (w061942 T F σ (j * Real.log p) : ℂ) =
+      ((Real.log p * Real.exp (-(δ * j * Real.log p)) * ∑ c : G, sh c p * ∑ τ : G,
+        ∫ u in (0 : ℝ)..T, exponentially_weighted_function F τ (u - j * Real.log p) * exponentially_weighted_function F (c ^ j * τ) u *
+          Real.exp (-u) : ℝ) : ℂ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w510315 {T δ : ℝ} (F : G → ℝ → ℝ) (sh : G → ℕ → ℝ) {p j : ℕ} (hp : p.Prime)
+    (hj : 1 ≤ j) :
+    ∑ σ : G, w150584 sh σ (1 / 2 + δ) (p, j) * (w061942 T F σ (j * Real.log p) : ℂ) =
+      ((Real.log p * Real.exp (-(δ * j * Real.log p)) * ∑ c : G, sh c p * ∑ τ : G,
+        ∫ u in (0 : ℝ)..T, w334233 F τ (u - j * Real.log p) * w334233 F (c ^ j * τ) u *
+          Real.exp (-u) : ℝ) : ℂ)</pre></details><div class="docstring"><p class="stmt">A weighted sum over σ of correction_function equals a scaled integral expression involving F and sh.</p><p class="mean">Expresses a weighted spectral sum as an integral formula.</p></div><div class="decl-meta small muted">lines 65–103 · proof 1713 B · sig 441 B · tags: spectral, integral, prime</div></section><section class="decl" id="u261190" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261190">has_sum_spectral_series</a><code class="decl-old">w920300.w637037.w935590</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16257.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem has_sum_spectral_series {T δ : ℝ} (hT : 0 &lt; T) {F : G → ℝ → ℝ} (hF : measurable_bounded_variation_support T F)
+    (sh : G → ℕ → ℝ) :
+    HasSum (fun pj : ℕ × ℕ =&gt; ∑ σ : G,
+        dirichlet_series_prime_term sh σ (1 / 2 + δ) pj * (w061942 T F σ (pj.2 * Real.log pj.1) : ℂ))
+      (prime_sum_integral_expression sh 0 T δ (exponentially_weighted_function F) : ℂ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w935590 {T δ : ℝ} (hT : 0 &lt; T) {F : G → ℝ → ℝ} (hF : w553128 T F)
+    (sh : G → ℕ → ℝ) :
+    HasSum (fun pj : ℕ × ℕ =&gt; ∑ σ : G,
+        w150584 sh σ (1 / 2 + δ) pj * (w061942 T F σ (pj.2 * Real.log pj.1) : ℂ))
+      (w229162 sh 0 T δ (w334233 F) : ℂ)</pre></details><div class="docstring"><p class="stmt">The series over pairs (p,j) of weighted correction_function terms has sum equal to prime_sum_integral_expression sh 0 T δ.</p><p class="mean">Establishes convergence of a spectral series to a defined quantity.</p></div><div class="decl-meta small muted">lines 109–168 · proof 2871 B · sig 294 B · tags: convergence, spectral, series</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u261185" data-anchor="u261185">vanishes_above_T</a><a href="#u261186" data-anchor="u261186">prime_power_exp_factorization</a><a href="#u261187" data-anchor="u261187">integral_exponential_weight_identity</a><a href="#u261188" data-anchor="u261188">sum_integral_reindexing</a><a href="#u261189" data-anchor="u261189">weighted_sum_integral_formula_correction_function_identities</a><a href="#u261190" data-anchor="u261190">has_sum_spectral_series</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

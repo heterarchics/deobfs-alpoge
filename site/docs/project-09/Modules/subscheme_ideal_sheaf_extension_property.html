@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/subscheme_ideal_sheaf_extension_property.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/subscheme_ideal_sheaf_extension_property.lean (project-09; old path R/M68970.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-09" data-file="R/M68970.lean" data-proposed="Modules/subscheme_ideal_sheaf_extension_property.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-09/index.html">project-09</a><span class="sep">/</span><span class="current">Modules/subscheme_ideal_sheaf_extension_property.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/subscheme_ideal_sheaf_extension_property.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-09&file=R/M68970.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-09/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/subscheme_ideal_sheaf_extension_property.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>R/M68970.lean</code> · old module <code>R.M68970</code> · proposed module <code>Modules.subscheme_ideal_sheaf_extension_property</code></p>
+  <div class="module-badges">
+    <span class="pill">27 declarations</span>
+    <span class="pill">606 lines</span>
+    <span class="pill">29,330 bytes</span>
+    <span class="pill">31 internal imports</span>
+    <span class="pill">6 importers</span>
+     <span class="pill">canonical: project-01/R/M68970.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-09/Modules/existence_of_factorization_through_closed_immersion.html">Modules/existence_of_factorization_through_closed_immersion.lean</a> <span class="small muted">old: R/M25534.lean</span></li><li><a href="../../../docs/project-09/Modules/noetherian_of_locally_finite_type.html">Modules/noetherian_of_locally_finite_type.lean</a> <span class="small muted">old: R/M73586.lean</span></li><li><a href="../../../docs/project-09/Modules/pushforward_ideal.html">Modules/pushforward_ideal.lean</a> <span class="small muted">old: R/M61719.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_comap.html">Modules/ideal_sheaf_data_comap.lean</a> <span class="small muted">old: R/M66304.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_restrict.html">Modules/ideal_sheaf_data_restrict.lean</a> <span class="small muted">old: R/M97060.lean</span></li><li><a href="../../../docs/project-09/Modules/support_subset_vanishing_locus.html">Modules/support_subset_vanishing_locus.lean</a> <span class="small muted">old: R/M97966.lean</span></li><li><a href="../../../docs/project-09/Modules/open_subset_preimage_top.html">Modules/open_subset_preimage_top.lean</a> <span class="small muted">old: R/M26590.lean</span></li><li><a href="../../../docs/project-09/Modules/stalk_ideal.html">Modules/stalk_ideal.lean</a> <span class="small muted">old: R/M29553.lean</span></li><li><a href="../../../docs/project-09/Modules/colon_ideal_sheaf.html">Modules/colon_ideal_sheaf.lean</a> <span class="small muted">old: R/M74765.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_power_condition.html">Modules/ideal_sheaf_power_condition.lean</a> <span class="small muted">old: R/M80962.lean</span></li><li><a href="../../../docs/project-09/Modules/closed_immersion_ker_isomorphic_to_source.html">Modules/closed_immersion_ker_isomorphic_to_source.lean</a> <span class="small muted">old: R/M91027.lean</span></li><li><a href="../../../docs/project-09/Modules/comap_isomorphism_compat.html">Modules/comap_isomorphism_compat.lean</a> <span class="small muted">old: R/M93728.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_comap_closed_immersion.html">Modules/ideal_sheaf_data_comap_closed_immersion.lean</a> <span class="small muted">old: R/M40691.lean</span></li><li><a href="../../../docs/project-09/Modules/dia_seq_obj.html">Modules/dia_seq_obj.lean</a> <span class="small muted">old: R/M10244.lean</span></li><li><a href="../../../docs/project-09/Modules/boundary_step_default.html">Modules/boundary_step_default.lean</a> <span class="small muted">old: R/M51575.lean</span></li><li><a href="../../../docs/project-09/Modules/tower_ideal_invariant_under_comap.html">Modules/tower_ideal_invariant_under_comap.lean</a> <span class="small muted">old: R/M14553.lean</span></li><li><a href="../../../docs/project-09/Modules/tower_ideal_divisibility_smooth.html">Modules/tower_ideal_divisibility_smooth.lean</a> <span class="small muted">old: R/M95606.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_membership_under_comap.html">Modules/ideal_sheaf_membership_under_comap.lean</a> <span class="small muted">old: R/M90263.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_comap_eq_kernel.html">Modules/ideal_sheaf_data_comap_eq_kernel.lean</a> <span class="small muted">old: R/M03029.lean</span></li><li><a href="../../../docs/project-09/Modules/replace_element_at_index.html">Modules/replace_element_at_index.lean</a> <span class="small muted">old: R/M96670.lean</span></li><li><a href="../../../docs/project-09/Modules/eq_comap_inv_iso.html">Modules/eq_comap_inv_iso.lean</a> <span class="small muted">old: R/M38357.lean</span></li><li><a href="../../../docs/project-09/Modules/noetherian_preservation_prop.html">Modules/noetherian_preservation_prop.lean</a> <span class="small muted">old: R/M28606.lean</span></li><li><a href="../../../docs/project-09/Modules/scheme_tower.html">Modules/scheme_tower.lean</a> <span class="small muted">old: R/M88987.lean</span></li><li><a href="../../../docs/project-09/Modules/generic_freeness_condition_ideal_sheaf_smooth_resolution.html">Modules/generic_freeness_condition_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M07460.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution.html">Modules/ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M49967.lean</span></li><li><a href="../../../docs/project-09/Modules/nth_level_comap_preimage.html">Modules/nth_level_comap_preimage.lean</a> <span class="small muted">old: R/M47355.lean</span></li><li><a href="../../../docs/project-09/Modules/single_step_resolution_data.html">Modules/single_step_resolution_data.lean</a> <span class="small muted">old: R/M19847.lean</span></li><li><a href="../../../docs/project-09/Modules/iso_invariant_pointwise.html">Modules/iso_invariant_pointwise.lean</a> <span class="small muted">old: R/M45126.lean</span></li><li><a href="../../../docs/project-09/Modules/withbot_enat_to_nat_succ.html">Modules/withbot_enat_to_nat_succ.lean</a> <span class="small muted">old: R/M99152.lean</span></li><li><a href="../../../docs/project-09/Modules/stratification_invariant_under_iso.html">Modules/stratification_invariant_under_iso.lean</a> <span class="small muted">old: R/M94005.lean</span></li><li><a href="../../../docs/project-09/Modules/locally_principal_ideal.html">Modules/locally_principal_ideal.lean</a> <span class="small muted">old: R/M27649.lean</span></li></ul><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (6)</summary><ul class="import-list"><li><a href="../../../docs/project-09/Modules/blowup_chart_step_compatibility.html">Modules/blowup_chart_step_compatibility.lean</a> <span class="small muted">old: R/M77064.lean</span></li><li><a href="../../../docs/project-09/Modules/main_inductive_step_ideal_sheaf_boundary_tower.html">Modules/main_inductive_step_ideal_sheaf_boundary_tower.lean</a> <span class="small muted">old: R/M88980.lean</span></li><li><a href="../../../docs/project-09/Modules/inductive_step_preservation.html">Modules/inductive_step_preservation.lean</a> <span class="small muted">old: R/M71623.lean</span></li><li><a href="../../../docs/project-09/Modules/divisor_resolution_exists.html">Modules/divisor_resolution_exists.lean</a> <span class="small muted">old: R/M85294.lean</span></li><li><a href="../../../docs/project-09/Modules/comap_top_iff_top.html">Modules/comap_top_iff_top.lean</a> <span class="small muted">old: R/M19742.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_comap_congruence.html">Modules/ideal_sheaf_data_comap_congruence.lean</a> <span class="small muted">old: R/M65616.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u134069"><span class="mini-kind">structure</span> inductive_step_data_ideal_sheaf_boundary_tower</a></li></ul></div><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u134056"><span class="mini-kind">def</span> subscheme_ideal_sheaf_extension_property</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">25</span></h3><ul><li><a href="#u134057"><span class="mini-kind">theorem</span> construction_independent_of_point</a></li><li><a href="#u134058"><span class="mini-kind">theorem</span> construction_independent_of_point_with_ideal</a></li><li><a href="#u134059"><span class="mini-kind">theorem</span> iso_pushforward_equals_comap_inverse</a></li><li><a href="#u134060"><span class="mini-kind">theorem</span> base_map_of_zeroth_section</a></li><li><a href="#u134061"><span class="mini-kind">theorem</span> comap_id_eq_self_ideal_sheaf_boundary_tower</a></li><li><a href="#u134062"><span class="mini-kind">theorem</span> initial_step_preserves_list</a></li><li><a href="#u134063"><span class="mini-kind">theorem</span> initial_kernel_equals_boundary</a></li><li><a href="#u134064"><span class="mini-kind">theorem</span> chain_objects_noetherian_private</a></li><li><a href="#u134065"><span class="mini-kind">theorem</span> chain_objects_noetherian</a></li><li><a href="#u134066"><span class="mini-kind">theorem</span> kernel_bounded_by_center</a></li><li><a href="#u134067"><span class="mini-kind">theorem</span> base_change_at_zero</a></li><li><a href="#u134068"><span class="mini-kind">theorem</span> step_zero_equals_center</a></li><li><a href="#u134070"><span class="mini-kind">theorem</span> divisibility_from_inductive_step</a></li><li><a href="#u134071"><span class="mini-kind">theorem</span> comap_kernel_equals_ideal</a></li><li><a href="#u134072"><span class="mini-kind">theorem</span> smooth_of_eq</a></li><li><a href="#u134073"><span class="mini-kind">theorem</span> center_support_in_vanishing_locus</a></li><li><a href="#u134074"><span class="mini-kind">theorem</span> closed_immersion_factors_through_kernel_blowup_smoothness_induction</a></li><li><a href="#u134075"><span class="mini-kind">theorem</span> comap_composition</a></li><li><a href="#u134076"><span class="mini-kind">theorem</span> lift_smoothness_through_closed_immersion</a></li><li><a href="#u134077"><span class="mini-kind">theorem</span> ideal_containment_with_ker_insertion</a></li><li><a href="#u134078"><span class="mini-kind">theorem</span> ideal_containment_without_ker</a></li><li><a href="#u134079"><span class="mini-kind">theorem</span> existence_of_bounding_ideal</a></li><li><a href="#u134080"><span class="mini-kind">theorem</span> ideal_power_bound_blowup_smoothness_induction</a></li><li><a href="#u134081"><span class="mini-kind">theorem</span> comap_list_map_composition_ideal_sheaf_boundary_tower_2</a></li><li><a href="#u134082"><span class="mini-kind">theorem</span> base_case_ideal_condition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u134056" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u134056">subscheme_ideal_sheaf_extension_property</a><code class="decl-old">w947660.w374531</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">def subscheme_ideal_sheaf_extension_property : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w374531 : Prop</pre></details><div class="docstring"><p class="stmt">For smooth points over characteristic-zero fields, ideal sheaf data extends from a subscheme to the ambient scheme.</p><p class="mean">Defines a property about extending ideal sheaf data along subscheme inclusions.</p></div><div class="decl-meta small muted">lines 43–51 · proof 389 B · sig 19 B · tags: ideal-sheaf, subscheme, smooth, extension</div></section><section class="decl" id="u134057" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134057">construction_independent_of_point</a><code class="decl-old">w947660.w955238</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem construction_independent_of_point {k : Type u} [Field k] {Y : Scheme.{u}}
+    (p q : Y ⟶ Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType q]
+    (h : p = q) (r : ℕ) (J : Y.IdealSheafData) :
+    iterated_integral_closure k p r J = iterated_integral_closure k q r J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w955238 {k : Type u} [Field k] {Y : Scheme.{u}}
+    (p q : Y ⟶ Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType q]
+    (h : p = q) (r : ℕ) (J : Y.IdealSheafData) :
+    w636749 k p r J = w636749 k q r J</pre></details><div class="docstring"><p class="stmt">A construction depending on a point of a scheme over a field_witt_vector_filtration_main is invariant under equality of the point.</p><p class="mean">Shows a construction is independent of the choice of point when points are equal.</p></div><div class="decl-meta small muted">lines 53–60 · proof 23 B · sig 275 B · tags: invariance, scheme-point, equality</div></section><section class="decl" id="u134058" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134058">construction_independent_of_point_with_ideal</a><code class="decl-old">w947660.w439585</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem construction_independent_of_point_with_ideal {k : Type u} [Field k] {Y : Scheme.{u}}
+    (p q : Y ⟶ Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType q]
+    (h : p = q) (P : Y.IdealSheafData) (r : ℕ) (J : Y.IdealSheafData) :
+    iterate_colon_ideal_sheaf k p P r J = iterate_colon_ideal_sheaf k q P r J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w439585 {k : Type u} [Field k] {Y : Scheme.{u}}
+    (p q : Y ⟶ Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyOfFiniteType q]
+    (h : p = q) (P : Y.IdealSheafData) (r : ℕ) (J : Y.IdealSheafData) :
+    w376506 k p P r J = w376506 k q P r J</pre></details><div class="docstring"><p class="stmt">A construction depending on a point and ideal sheaf data is invariant under equality of the point.</p><p class="mean">Shows a construction is independent of the point when points are equal.</p></div><div class="decl-meta small muted">lines 62–69 · proof 23 B · sig 302 B · tags: invariance, scheme-point, ideal-sheaf, equality</div></section><section class="decl" id="u134059" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134059">iso_pushforward_equals_comap_inverse</a><code class="decl-old">w947660.w758737</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem iso_pushforward_equals_comap_inverse {A B : Scheme.{u}} (e : A ≅ B) (J : A.IdealSheafData) :
+    pushforward_ideal e.hom J = J.comap e.inv</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w758737 {A B : Scheme.{u}} (e : A ≅ B) (J : A.IdealSheafData) :
+    w896909 e.hom J = J.comap e.inv</pre></details><div class="docstring"><p class="stmt">For an isomorphism of schemes, the pushforward of ideal sheaf data equals its pullback_predicate_transfer_bounds along the inverse.</p><p class="mean">Relates pushforward and pullback_predicate_transfer_bounds of ideal sheaf data under isomorphism.</p></div><div class="decl-meta small muted">lines 71–75 · proof 76 B · sig 110 B · tags: isomorphism, ideal-sheaf, pushforward, pullback</div></section><section class="decl" id="u134060" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134060">base_map_of_zeroth_section</a><code class="decl-old">w947660.w027093.w527824</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=79">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem base_map_of_zeroth_section (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) :
+    truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr 0 = T.w011900</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w527824 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) :
+    w186301 hres hno T j hj I₀ E₀ s hpr 0 = T.w011900</pre></details><div class="docstring"><p class="stmt">The base_lift_frame_transfer map of the zeroth section of a constructed tower equals the base_lift_frame_transfer map of the original tower.</p><p class="mean">Identifies the base_lift_frame_transfer map of the zeroth section with the original tower&#x27;s base_lift_frame_transfer map.</p></div><div class="decl-meta small muted">lines 79–90 · proof 173 B · sig 394 B · tags: tower, base-map, section, construction</div></section><section class="decl" id="u134061" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134061">comap_id_eq_self_ideal_sheaf_boundary_tower</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w032730</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=92">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_id_eq_self_ideal_sheaf_boundary_tower {X : Scheme.{u}} (E : List X.IdealSheafData) :
+    List.map (fun D : X.IdealSheafData =&gt; D.comap (CategoryTheory.CategoryStruct.id X)) E = E</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w032730 {X : Scheme.{u}} (E : List X.IdealSheafData) :
+    List.map (fun D : X.IdealSheafData =&gt; D.comap (CategoryTheory.CategoryStruct.id X)) E = E</pre></details><div class="docstring"><p class="stmt">Mapping a list of ideal sheaf data on a scheme X via the identity comap returns the original list unchanged.</p><p class="mean">Identity morphism comap acts trivially on lists of ideal sheaf data.</p></div><div class="decl-meta small muted">lines 92–95 · proof 14 B · sig 165 B · tags: ideal-sheaf, comap, identity, scheme</div></section><section class="decl" id="u134062" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134062">initial_step_preserves_list</a><code class="decl-old">w947660.w027093.w857818</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=97">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem initial_step_preserves_list (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) :
+    (boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ 0 = E₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w857818 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) :
+    (w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ 0 = E₀</pre></details><div class="docstring"><p class="stmt">The initial step of the constructed sequence preserves the original list E₀ at_matrix_step_filtration_foundations index 0.</p><p class="mean">Base case: the first element of the constructed chain equals E₀.</p></div><div class="decl-meta small muted">lines 97–108 · proof 174 B · sig 404 B · tags: ideal-sheaf, chain, initial-step, algebraic-geometry</div></section><section class="decl" id="u134063" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134063">initial_kernel_equals_boundary</a><code class="decl-old">w947660.w027093.w398463</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=110">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem initial_kernel_equals_boundary (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) :
+    Scheme.Hom.ker (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr 0) = T.boundary.get ⟨j, hj⟩</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w398463 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) :
+    Scheme.Hom.ker (w217601 hres hno T j hj I₀ E₀ s hpr 0) = T.boundary.get ⟨j, hj⟩</pre></details><div class="docstring"><p class="stmt">The kernel of the morphism at_matrix_step_filtration_foundations step 0 equals the j-th element of the boundary list T.boundary.</p><p class="mean">Identifies the kernel at_matrix_step_filtration_foundations the initial step with a boundary ideal.</p></div><div class="decl-meta small muted">lines 110–120 · proof 200 B · sig 428 B · tags: kernel, boundary, scheme-morphism, ideal-sheaf</div></section><section class="decl" id="u134064" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134064">chain_objects_noetherian_private</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w209079</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=122">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem chain_objects_noetherian_private
+    (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) (t : ℕ) :
+    t ≤ s.length →
+      AlgebraicGeometry.IsNoetherian ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).obj t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w209079
+    (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) (t : ℕ) :
+    t ≤ s.length →
+      AlgebraicGeometry.IsNoetherian ((w663906 hres hno T j hj I₀ E₀ s hpr).obj t)</pre></details><div class="docstring"><p class="stmt">Every object in the constructed chain up to index s.length is a Noetherian scheme.</p><p class="mean">Private helper proving Noetherianity of chain objects.</p></div><div class="decl-meta small muted">lines 122–144 · proof 542 B · sig 468 B · tags: noetherian, chain, scheme, induction</div></section><section class="decl" id="u134065" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134065">chain_objects_noetherian</a><code class="decl-old">w947660.w027093.w174852</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=146">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem chain_objects_noetherian (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (t : ℕ) (ht : t ≤ s.length) :
+    AlgebraicGeometry.IsNoetherian ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).obj t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w174852 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (t : ℕ) (ht : t ≤ s.length) :
+    AlgebraicGeometry.IsNoetherian ((w663906 hres hno T j hj I₀ E₀ s hpr).obj t)</pre></details><div class="docstring"><p class="stmt">Every object in the constructed chain up to index s.length is a Noetherian scheme.</p><p class="mean">Public version: chain objects are Noetherian up to the chain length.</p></div><div class="decl-meta small muted">lines 146–155 · proof 51 B · sig 457 B · tags: noetherian, chain, scheme, algebraic-geometry</div></section><section class="decl" id="u134066" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134066">kernel_bounded_by_center</a><code class="decl-old">w947660.w027093.w147196</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=157">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem kernel_bounded_by_center (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) (t : ℕ) :
+    Scheme.Hom.ker (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr t) ≤
+      (boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w147196 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) (t : ℕ) :
+    Scheme.Hom.ker (w217601 hres hno T j hj I₀ E₀ s hpr t) ≤
+      (w663906 hres hno T j hj I₀ E₀ s hpr).center t</pre></details><div class="docstring"><p class="stmt">The kernel of the morphism at_matrix_step_filtration_foundations step t is contained in the center ideal at_matrix_step_filtration_foundations step t of the chain.</p><p class="mean">Kernel ideals are bounded by the chain&#x27;s center ideals.</p></div><div class="decl-meta small muted">lines 157–173 · proof 416 B · sig 470 B · tags: kernel, center, ideal-sheaf, containment</div></section><section class="decl" id="u134067" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134067">base_change_at_zero</a><code class="decl-old">w947660.w027093.w981971</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=175">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem base_change_at_zero (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) (l : ℕ) :
+    truncation_ideal_sheaf_data hres hno T j hj I₀ E₀ s hpr l 0 =
+      iterated_integral_closure T.base T.w011900 l I₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w981971 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) (l : ℕ) :
+    w972738 hres hno T j hj I₀ E₀ s hpr l 0 =
+      w636749 T.base T.w011900 l I₀</pre></details><div class="docstring"><p class="stmt">The construction at_matrix_step_filtration_foundations level l and step 0 equals the base_lift_frame_transfer change of the initial ideal I₀.</p><p class="mean">At step 0, the construction recovers the base_lift_frame_transfer-change ideal.</p></div><div class="decl-meta small muted">lines 175–191 · proof 189 B · sig 529 B · tags: base-change, ideal-sheaf, initial-step, smooth</div></section><section class="decl" id="u134068" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134068">step_zero_equals_center</a><code class="decl-old">w947660.w027093.w746179</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=193">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem step_zero_equals_center (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) (t : ℕ) :
+    truncation_ideal_sheaf_data hres hno T j hj I₀ E₀ s hpr 0 t =
+      (boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution I₀ T.mult t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w746179 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) (t : ℕ) :
+    w972738 hres hno T j hj I₀ E₀ s hpr 0 t =
+      (w663906 hres hno T j hj I₀ E₀ s hpr).w152738 I₀ T.mult t</pre></details><div class="docstring"><p class="stmt">The construction at_matrix_step_filtration_foundations level 0 and step t equals the center ideal of the chain at_matrix_step_filtration_foundations index T.mult.</p><p class="mean">Relates the construction at_matrix_step_filtration_foundations level 0 to the chain&#x27;s center ideal.</p></div><div class="decl-meta small muted">lines 193–204 · proof 13 B · sig 561 B · tags: center, ideal-sheaf, construction, smooth</div></section><section class="decl" id="u134069" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u134069">inductive_step_data_ideal_sheaf_boundary_tower</a><code class="decl-old">w947660.w027093.w054639</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=206">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure inductive_step_data_ideal_sheaf_boundary_tower (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition) (t : ℕ) : Prop where
+  w297371 : ∀ l ≤ T.mult, ∀ i &lt; t,
+    ∃ B : ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).obj (i + 1)).IdealSheafData,
+      ideal_sheaf_data_comap ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).map i)
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center i) ^ (T.mult - l) * B =
+        (truncation_ideal_sheaf_data hres hno T j hj I₀ E₀ s hpr l i).comap
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).map i)
+  w385908 : j &lt; ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ t).length
+  w315986 : ∀ [w184197 : AlgebraicGeometry.Smooth
+        (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)]
+      [w778092 : AlgebraicGeometry.LocallyOfFiniteType
+        (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)], ∀ n &lt; T.mult,
+      iterated_integral_closure T.base (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t) n
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution I₀ T.mult t) ≤
+        ⨆ l ≤ n, iterate_colon_ideal_sheaf T.base
+          (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)
+          (Scheme.Hom.ker (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr t)) (n - l)
+          (truncation_ideal_sheaf_data hres hno T j hj I₀ E₀ s hpr l t)
+  w468255 :
+    List.map (fun D =&gt; D.comap (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr t))
+        (((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ t).eraseIdx j) = s.boundary t
+  w414394 : tale_covering_condition (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)
+      ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ t)
+  w987021 : ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ t)[j]&#x27;w385908 =
+      Scheme.Hom.ker (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr t)
+  smooth :
+    AlgebraicGeometry.Smooth (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w054639 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916) (t : ℕ) : Prop where
+  w297371 : ∀ l ≤ T.mult, ∀ i &lt; t,
+    ∃ B : ((w663906 hres hno T j hj I₀ E₀ s hpr).obj (i + 1)).IdealSheafData,
+      w642662 ((w663906 hres hno T j hj I₀ E₀ s hpr).map i)
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).center i) ^ (T.mult - l) * B =
+        (w972738 hres hno T j hj I₀ E₀ s hpr l i).comap
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).map i)
+  w385908 : j &lt; ((w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ t).length
+  w315986 : ∀ [w184197 : AlgebraicGeometry.Smooth
+        (w186301 hres hno T j hj I₀ E₀ s hpr t)]
+      [w778092 : AlgebraicGeometry.LocallyOfFiniteType
+        (w186301 hres hno T j hj I₀ E₀ s hpr t)], ∀ n &lt; T.mult,
+      w636749 T.base (w186301 hres hno T j hj I₀ E₀ s hpr t) n
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).w152738 I₀ T.mult t) ≤
+        ⨆ l ≤ n, w376506 T.base
+          (w186301 hres hno T j hj I₀ E₀ s hpr t)
+          (Scheme.Hom.ker (w217601 hres hno T j hj I₀ E₀ s hpr t)) (n - l)
+          (w972738 hres hno T j hj I₀ E₀ s hpr l t)
+  w468255 :
+    List.map (fun D =&gt; D.comap (w217601 hres hno T j hj I₀ E₀ s hpr t))
+        (((w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ t).eraseIdx j) = s.boundary t
+  w414394 : w059955 (w186301 hres hno T j hj I₀ E₀ s hpr t)
+      ((w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ t)
+  w987021 : ((w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ t)[j]&#x27;w385908 =
+      Scheme.Hom.ker (w217601 hres hno T j hj I₀ E₀ s hpr t)
+  w324902 :
+    AlgebraicGeometry.Smooth (w186301 hres hno T j hj I₀ E₀ s hpr t)</pre></details><div class="docstring"><p class="stmt">A structure bundling conditions for the inductive step: divisibility, boundary membership, smoothness, kernel identification, and ideal-sheaf compatibility.</p><p class="mean">Predicate capturing all requirements for a valid inductive step.</p></div><div class="decl-meta small muted">lines 206–240 · sig 2078 B · tags: inductive-step, structure, smooth, ideal-sheaf</div></section><section class="decl" id="u134070" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134070">divisibility_from_inductive_step</a><code class="decl-old">w947660.w027093.w054639.w868302</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=244">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem divisibility_from_inductive_step {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t) :
+    ∀ i &lt; t, ∃ B : ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).obj (i + 1)).IdealSheafData,
+      ideal_sheaf_data_comap ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).map i)
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center i) ^ T.mult * B =
+        ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution I₀ T.mult i).comap
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).map i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w868302 {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t) :
+    ∀ i &lt; t, ∃ B : ((w663906 hres hno T j hj I₀ E₀ s hpr).obj (i + 1)).IdealSheafData,
+      w642662 ((w663906 hres hno T j hj I₀ E₀ s hpr).map i)
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).center i) ^ T.mult * B =
+        ((w663906 hres hno T j hj I₀ E₀ s hpr).w152738 I₀ T.mult i).comap
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).map i)</pre></details><div class="docstring"><p class="stmt">Given the inductive step data, for each i &lt; t there exists an ideal B satisfying a divisibility relation involving the chain maps and centers.</p><p class="mean">Extracts the divisibility condition from the inductive step structure.</p></div><div class="decl-meta small muted">lines 244–262 · proof 184 B · sig 876 B · tags: divisibility, ideal-sheaf, inductive-step, chain</div></section><section class="decl" id="u134071" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134071">comap_kernel_equals_ideal</a><code class="decl-old">w947660.w027093.w054639.w120385</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=264">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comap_kernel_equals_ideal {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t) (ht : t ≤ s.length) :
+    ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution I₀ T.mult t).comap
+        (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr t) = s.ideal t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w120385 {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t) (ht : t ≤ s.length) :
+    ((w663906 hres hno T j hj I₀ E₀ s hpr).w152738 I₀ T.mult t).comap
+        (w217601 hres hno T j hj I₀ E₀ s hpr t) = s.ideal t</pre></details><div class="docstring"><p class="stmt">The comap of the center ideal along the kernel morphism at_matrix_step_filtration_foundations step t equals the ideal s.ideal at_matrix_step_filtration_foundations t.</p><p class="mean">Comap of center ideal recovers the target ideal at_matrix_step_filtration_foundations step t.</p></div><div class="decl-meta small muted">lines 264–276 · proof 83 B · sig 661 B · tags: comap, kernel, ideal-sheaf, inductive-step</div></section><section class="decl" id="u134072" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134072">smooth_of_eq</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w054639.w520594</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=278">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem smooth_of_eq {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g)
+    (hg : AlgebraicGeometry.Smooth g) : AlgebraicGeometry.Smooth f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w520594 {A B : Scheme.{u}} {f g : A ⟶ B} (h : f = g)
+    (hg : AlgebraicGeometry.Smooth g) : AlgebraicGeometry.Smooth f</pre></details><div class="docstring"><p class="stmt">If two scheme morphisms are equal and one is smooth, then the other is smooth.</p><p class="mean">Smoothness is invariant under equality of morphisms.</p></div><div class="decl-meta small muted">lines 278–282 · proof 27 B · sig 138 B · tags: smooth, scheme-morphism, equality, transport</div></section><section class="decl" id="u134073" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134073">center_support_in_vanishing_locus</a><code class="decl-old">w947660.w027093.w054639.w819951</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=284">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem center_support_in_vanishing_locus {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t)
+    (w766263 : ideal_sheaf_power_condition T.base T.w011900 I₀ T.mult) (hm : 1 ≤ T.mult)
+    (hV : (substitute_boundary_subscheme T j hj I₀ E₀).v225906) (ht : t &lt; s.length) :
+    (↑((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center t).support :
+        Set ↥((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).obj t)) ⊆
+      ideal_sheaf_vanishing_set ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution I₀ T.mult t) T.mult</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w819951 {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t)
+    (w766263 : w308203 T.base T.w011900 I₀ T.mult) (hm : 1 ≤ T.mult)
+    (hV : (w053637 T j hj I₀ E₀).v225906) (ht : t &lt; s.length) :
+    (↑((w663906 hres hno T j hj I₀ E₀ s hpr).center t).support :
+        Set ↥((w663906 hres hno T j hj I₀ E₀ s hpr).obj t)) ⊆
+      w185976 ((w663906 hres hno T j hj I₀ E₀ s hpr).w152738 I₀ T.mult t) T.mult</pre></details><div class="docstring"><p class="stmt">The support of the center ideal at_matrix_step_filtration_foundations step t is contained in the T.mult-th vanishing locus of the pulled-back ideal.</p><p class="mean">Support containment result for center ideals in the chain.</p></div><div class="decl-meta small muted">lines 284–342 · proof 2390 B · sig 884 B · tags: support, vanishing-locus, center, char-zero</div></section><section class="decl" id="u134074" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134074">closed_immersion_factors_through_kernel_blowup_smoothness_induction</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w054639.w891632</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=344">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem closed_immersion_factors_through_kernel_blowup_smoothness_induction {S X : Scheme.{u}} (f : S ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ e : S ≅ (Scheme.Hom.ker f).subscheme,
+      e.hom ≫ (Scheme.Hom.ker f).subschemeι = f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w891632 {S X : Scheme.{u}} (f : S ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion f] :
+    ∃ e : S ≅ (Scheme.Hom.ker f).subscheme,
+      e.hom ≫ (Scheme.Hom.ker f).subschemeι = f</pre></details><div class="docstring"><p class="stmt">A closed immersion factors as an isomorphism onto the kernel subscheme followed by the subscheme inclusion.</p><p class="mean">Closed immersions are isomorphic to kernel subschemes.</p></div><div class="decl-meta small muted">lines 344–349 · proof 47 B · sig 202 B · tags: closed-immersion, kernel, subscheme, factorization</div></section><section class="decl" id="u134075" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134075">comap_composition</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w054639.w974670</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=351">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_composition {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+    (J : A.IdealSheafData) :
+    pushforward_ideal g (pushforward_ideal f J) = pushforward_ideal (f ≫ g) J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w974670 {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+    (J : A.IdealSheafData) :
+    w896909 g (w896909 f J) = w896909 (f ≫ g) J</pre></details><div class="docstring"><p class="stmt">Pulling back an ideal along a composition_multivariate_poly_family_3 of morphisms equals pulling back successively along each morphism.</p><p class="mean">Comap is functorial with respect to composition_multivariate_poly_family_3 of morphisms.</p></div><div class="decl-meta small muted">lines 351–355 · proof 50 B · sig 152 B · tags: comap, composition, ideal-sheaf, functoriality</div></section><section class="decl" id="u134076" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134076">lift_smoothness_through_closed_immersion</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w054639.w330025</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=357">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem lift_smoothness_through_closed_immersion {k : Type u} [Field k] [CharZero k]
+    {P S : Scheme.{u}}
+    (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
+    (ι : S ⟶ P) [AlgebraicGeometry.IsClosedImmersion ι]
+    (q : S ⟶ Spec (CommRingCat.of k)) (hq : ι ≫ p = q)
+    (w381933 : S.IdealSheafData) (term_index_type : List S.IdealSheafData) (N : List P.IdealSheafData)
+    (hN : List.map (fun D : P.IdealSheafData =&gt; D.comap ι) N = term_index_type)
+    (w937731 : tale_covering_condition p (Scheme.Hom.ker ι :: N))
+    (w800715 : locally_generated_by_chart q w381933 term_index_type)
+    (hlift : subscheme_ideal_sheaf_extension_property.{u}) :
+    locally_generated_by_chart p (pushforward_ideal ι w381933) (Scheme.Hom.ker ι :: N)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w330025 {k : Type u} [Field k] [CharZero k]
+    {P S : Scheme.{u}}
+    (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p]
+    (ι : S ⟶ P) [AlgebraicGeometry.IsClosedImmersion ι]
+    (q : S ⟶ Spec (CommRingCat.of k)) (hq : ι ≫ p = q)
+    (w381933 : S.IdealSheafData) (w053045 : List S.IdealSheafData) (N : List P.IdealSheafData)
+    (hN : List.map (fun D : P.IdealSheafData =&gt; D.comap ι) N = w053045)
+    (w937731 : w059955 p (Scheme.Hom.ker ι :: N))
+    (w800715 : w537593 q w381933 w053045)
+    (hlift : w374531.{u}) :
+    w537593 p (w896909 ι w381933) (Scheme.Hom.ker ι :: N)</pre></details><div class="docstring"><p class="stmt">Under a closed immersion with compatible ideal data and smoothness conditions, the pushed-forward ideal satisfies the required smoothness property.</p><p class="mean">Smoothness lifts through closed immersions with compatible data.</p></div><div class="decl-meta small muted">lines 357–395 · proof 1255 B · sig 621 B · tags: smooth, closed-immersion, lift, ideal-sheaf</div></section><section class="decl" id="u134077" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134077">ideal_containment_with_ker_insertion</a><code class="decl-old">w947660.w027093.w054639.w493754</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=397">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_containment_with_ker_insertion {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t)
+    (hlift : subscheme_ideal_sheaf_extension_property.{u}) (ht : t &lt; s.length) :
+    locally_generated_by_chart (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)
+      ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center t)
+      (Scheme.Hom.ker (boundary_subscheme_morphism_ideal_sheaf_boundary_tower_2 hres hno T j hj I₀ E₀ s hpr t) ::
+        ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ t).eraseIdx j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w493754 {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t)
+    (hlift : w374531.{u}) (ht : t &lt; s.length) :
+    w537593 (w186301 hres hno T j hj I₀ E₀ s hpr t)
+      ((w663906 hres hno T j hj I₀ E₀ s hpr).center t)
+      (Scheme.Hom.ker (w217601 hres hno T j hj I₀ E₀ s hpr t) ::
+        ((w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ t).eraseIdx j)</pre></details><div class="docstring"><p class="stmt">Under resolution and lifting hypotheses, a constructed ideal (with kernel inserted) is contained in a target ideal at_matrix_step_filtration_foundations step t.</p><p class="mean">Establishes ideal containment involving kernel insertion in an inductive step.</p></div><div class="decl-meta small muted">lines 397–442 · proof 1939 B · sig 826 B · tags: ideal-sheaf, containment, algebraic-geometry, inductive-step</div></section><section class="decl" id="u134078" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134078">ideal_containment_without_ker</a><code class="decl-old">w947660.w027093.w054639.w288112</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=444">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_containment_without_ker {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t)
+    (hlift : subscheme_ideal_sheaf_extension_property.{u}) (ht : t &lt; s.length) :
+    locally_generated_by_chart (truncation_proj_to_base hres hno T j hj I₀ E₀ s hpr t)
+      ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center t)
+      ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).iterated_boundary_list E₀ t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w288112 {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t)
+    (hlift : w374531.{u}) (ht : t &lt; s.length) :
+    w537593 (w186301 hres hno T j hj I₀ E₀ s hpr t)
+      ((w663906 hres hno T j hj I₀ E₀ s hpr).center t)
+      ((w663906 hres hno T j hj I₀ E₀ s hpr).w512112 E₀ t)</pre></details><div class="docstring"><p class="stmt">Under the same hypotheses, a constructed ideal is contained in the target ideal at_matrix_step_filtration_foundations step t without kernel insertion.</p><p class="mean">Companion to 134077 giving containment without the kernel term.</p></div><div class="decl-meta small muted">lines 444–463 · proof 320 B · sig 743 B · tags: ideal-sheaf, containment, algebraic-geometry, inductive-step</div></section><section class="decl" id="u134079" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134079">existence_of_bounding_ideal</a><code class="decl-old">w947660.w027093.w054639.w295958</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=465">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem existence_of_bounding_ideal
+    {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t)
+    (w766263 : ideal_sheaf_power_condition T.base T.w011900 I₀ T.mult) (hm : 1 ≤ T.mult)
+    (hV : (substitute_boundary_subscheme T j hj I₀ E₀).v225906) (hlift : subscheme_ideal_sheaf_extension_property.{u})
+    (ht : t &lt; s.length) (l : ℕ) (hl : l ≤ T.mult) :
+    ∃ B : ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).obj (t + 1)).IdealSheafData,
+      ideal_sheaf_data_comap ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).map t)
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center t) ^ (T.mult - l) * B =
+        (truncation_ideal_sheaf_data hres hno T j hj I₀ E₀ s hpr l t).comap
+          ((boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).map t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w295958
+    {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t)
+    (w766263 : w308203 T.base T.w011900 I₀ T.mult) (hm : 1 ≤ T.mult)
+    (hV : (w053637 T j hj I₀ E₀).v225906) (hlift : w374531.{u})
+    (ht : t &lt; s.length) (l : ℕ) (hl : l ≤ T.mult) :
+    ∃ B : ((w663906 hres hno T j hj I₀ E₀ s hpr).obj (t + 1)).IdealSheafData,
+      w642662 ((w663906 hres hno T j hj I₀ E₀ s hpr).map t)
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).center t) ^ (T.mult - l) * B =
+        (w972738 hres hno T j hj I₀ E₀ s hpr l t).comap
+          ((w663906 hres hno T j hj I₀ E₀ s hpr).map t)</pre></details><div class="docstring"><p class="stmt">Given multiplicity ≥ 1 and lifting data, there exists an ideal B such that center^(mult-l) * B equals a comap of the map at_matrix_step_filtration_foundations step t.</p><p class="mean">Produces a bounding ideal relating powers of center to comap morphisms.</p></div><div class="decl-meta small muted">lines 465–505 · proof 1354 B · sig 1068 B · tags: ideal-sheaf, multiplicity, comap, existence</div></section><section class="decl" id="u134080" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134080">ideal_power_bound_blowup_smoothness_induction</a><code class="decl-old">w947660.w027093.w054639.w953689</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=507">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ideal_power_bound_blowup_smoothness_induction {hres : existence_of_factorization_through_closed_immersion.{u}}
+    {hno : noetherian_preservation_prop.{u}} {T : torsion_data.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type}
+    {hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition} {t : ℕ}
+    (w189019 : inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr t)
+    (w766263 : ideal_sheaf_power_condition T.base T.w011900 I₀ T.mult) (hm : 1 ≤ T.mult)
+    (hV : (substitute_boundary_subscheme T j hj I₀ E₀).v225906) (hlift : subscheme_ideal_sheaf_extension_property.{u})
+    (ht : t &lt; s.length) (l : ℕ) (hl : l ≤ T.mult) :
+    truncation_ideal_sheaf_data hres hno T j hj I₀ E₀ s hpr l t ≤
+      (boundary_subscheme_construction hres hno T j hj I₀ E₀ s hpr).center t ^ (T.mult - l)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w953689 {hres : w818840.{u}}
+    {hno : w662383.{u}} {T : w933046.{u}}
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    {j : ℕ} {hj : j &lt; T.boundary.length}
+    {I₀ : T.scheme.IdealSheafData} {E₀ : List T.scheme.IdealSheafData}
+    {s : (w053637 T j hj I₀ E₀).v623521}
+    {hpr : (w519411.w673309 s).tow389887.w467916} {t : ℕ}
+    (w189019 : w054639 hres hno T j hj I₀ E₀ s hpr t)
+    (w766263 : w308203 T.base T.w011900 I₀ T.mult) (hm : 1 ≤ T.mult)
+    (hV : (w053637 T j hj I₀ E₀).v225906) (hlift : w374531.{u})
+    (ht : t &lt; s.length) (l : ℕ) (hl : l ≤ T.mult) :
+    w972738 hres hno T j hj I₀ E₀ s hpr l t ≤
+      (w663906 hres hno T j hj I₀ E₀ s hpr).center t ^ (T.mult - l)</pre></details><div class="docstring"><p class="stmt">Under the same hypotheses, a constructed ideal is bounded above by center^(mult - l) at_matrix_step_filtration_foundations step t.</p><p class="mean">Provides a power_smooth_curve_4-of-center upper bound on a constructed ideal.</p></div><div class="decl-meta small muted">lines 507–537 · proof 904 B · sig 836 B · tags: ideal-sheaf, bound, multiplicity, algebraic-geometry</div></section><section class="decl" id="u134081" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134081">comap_list_map_composition_ideal_sheaf_boundary_tower_2</a><span class="pill private">private</span><code class="decl-old">w947660.w027093.w488739</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=541">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_list_map_composition_ideal_sheaf_boundary_tower_2 {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+    (L : List C.IdealSheafData) :
+    List.map (fun D : B.IdealSheafData =&gt; D.comap f)
+        (List.map (fun D : C.IdealSheafData =&gt; D.comap g) L)
+      = List.map (fun D : C.IdealSheafData =&gt; D.comap (f ≫ g)) L</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w488739 {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+    (L : List C.IdealSheafData) :
+    List.map (fun D : B.IdealSheafData =&gt; D.comap f)
+        (List.map (fun D : C.IdealSheafData =&gt; D.comap g) L)
+      = List.map (fun D : C.IdealSheafData =&gt; D.comap (f ≫ g)) L</pre></details><div class="docstring"><p class="stmt">Mapping comap along g then comap along f equals mapping comap along the composition_multivariate_poly_family_3 f ≫ g over a list of ideal sheaf data.</p><p class="mean">Functoriality of comap on lists of ideal sheaf data.</p></div><div class="decl-meta small muted">lines 541–550 · proof 78 B · sig 288 B · tags: comap, list-map, scheme-morphism, functoriality</div></section><section class="decl" id="u134082" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u134082">base_case_ideal_condition</a><code class="decl-old">w947660.w027093.w174185</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M68970.lean&amp;line=552">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem base_case_ideal_condition (hres : existence_of_factorization_through_closed_immersion.{u})
+    (hno : noetherian_preservation_prop.{u}) (T : torsion_data.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (substitute_boundary_subscheme T j hj I₀ E₀).tower_data_type)
+    (hpr : (deformation_data_ideal_sheaf_smooth_resolution.w673309 s).tow389887.proper_subscheme_condition)
+    (w636585 : tale_covering_condition T.w011900 E₀) (w618255 : j &lt; E₀.length)
+    (w515234 : E₀[j]&#x27;w618255 = T.boundary[j]&#x27;hj)
+    (w886106 : (E₀.eraseIdx j).take (T.boundary.length - 1) = E₀.eraseIdx j) :
+    inductive_step_data_ideal_sheaf_boundary_tower hres hno T j hj I₀ E₀ s hpr 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w174185 (hres : w818840.{u})
+    (hno : w662383.{u}) (T : w933046.{u})
+    [AlgebraicGeometry.IsNoetherian T.scheme] [AlgebraicGeometry.Smooth T.w011900]
+    [AlgebraicGeometry.LocallyOfFiniteType T.w011900] [CharZero T.base]
+    (j : ℕ) (hj : j &lt; T.boundary.length)
+    (I₀ : T.scheme.IdealSheafData) (E₀ : List T.scheme.IdealSheafData)
+    (s : (w053637 T j hj I₀ E₀).v623521)
+    (hpr : (w519411.w673309 s).tow389887.w467916)
+    (w636585 : w059955 T.w011900 E₀) (w618255 : j &lt; E₀.length)
+    (w515234 : E₀[j]&#x27;w618255 = T.boundary[j]&#x27;hj)
+    (w886106 : (E₀.eraseIdx j).take (T.boundary.length - 1) = E₀.eraseIdx j) :
+    w054639 hres hno T j hj I₀ E₀ s hpr 0</pre></details><div class="docstring"><p class="stmt">Under boundary-matching hypotheses between E₀ and T.boundary, the ideal condition inductive_step_data_ideal_sheaf_boundary_tower holds_free_lattice_evaluation at_matrix_step_filtration_foundations step 0.</p><p class="mean">Verifies the base_lift_frame_transfer case of an inductive ideal-sheaf construction.</p></div><div class="decl-meta small muted">lines 552–628 · proof 3081 B · sig 694 B · tags: ideal-sheaf, base-case, boundary, induction</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u134069" data-anchor="u134069">inductive_step_data_ideal_sheaf_boundary_tower</a></div><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u134056" data-anchor="u134056">subscheme_ideal_sheaf_extension_property</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u134057" data-anchor="u134057">construction_independent_of_point</a><a href="#u134058" data-anchor="u134058">construction_independent_of_point_with_ideal</a><a href="#u134059" data-anchor="u134059">iso_pushforward_equals_comap_inverse</a><a href="#u134060" data-anchor="u134060">base_map_of_zeroth_section</a><a href="#u134061" data-anchor="u134061">comap_id_eq_self_ideal_sheaf_boundary_tower</a><a href="#u134062" data-anchor="u134062">initial_step_preserves_list</a><a href="#u134063" data-anchor="u134063">initial_kernel_equals_boundary</a><a href="#u134064" data-anchor="u134064">chain_objects_noetherian_private</a><a href="#u134065" data-anchor="u134065">chain_objects_noetherian</a><a href="#u134066" data-anchor="u134066">kernel_bounded_by_center</a><a href="#u134067" data-anchor="u134067">base_change_at_zero</a><a href="#u134068" data-anchor="u134068">step_zero_equals_center</a><a href="#u134070" data-anchor="u134070">divisibility_from_inductive_step</a><a href="#u134071" data-anchor="u134071">comap_kernel_equals_ideal</a><a href="#u134072" data-anchor="u134072">smooth_of_eq</a><a href="#u134073" data-anchor="u134073">center_support_in_vanishing_locus</a><a href="#u134074" data-anchor="u134074">closed_immersion_factors_through_kernel_blowup_smoothness_induction</a><a href="#u134075" data-anchor="u134075">comap_composition</a><a href="#u134076" data-anchor="u134076">lift_smoothness_through_closed_immersion</a><a href="#u134077" data-anchor="u134077">ideal_containment_with_ker_insertion</a><a href="#u134078" data-anchor="u134078">ideal_containment_without_ker</a><a href="#u134079" data-anchor="u134079">existence_of_bounding_ideal</a><a href="#u134080" data-anchor="u134080">ideal_power_bound_blowup_smoothness_induction</a><a href="#u134081" data-anchor="u134081">comap_list_map_composition_ideal_sheaf_boundary_tower_2</a><a href="#u134082" data-anchor="u134082">base_case_ideal_condition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/transitive_finite_generation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/transitive_finite_generation.lean (project-01; old path P/M08091.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M08091.lean" data-proposed="Modules/transitive_finite_generation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/transitive_finite_generation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/transitive_finite_generation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M08091.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/transitive_finite_generation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08091.lean</code> · old module <code>P.M08091</code> · proposed module <code>Modules.transitive_finite_generation</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">131 lines</span>
+    <span class="pill">8,026 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/large_framework_structure_ideal_saturation_main_theorems.html">Modules/large_framework_structure_ideal_saturation_main_theorems.lean</a> <span class="small muted">old: P/M18148.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/derivation_lift_up.html">Modules/derivation_lift_up.lean</a> <span class="small muted">old: P/M30985.lean</span></li><li><a href="../../../docs/project-01/Modules/closure_axioms_instance_with_rings.html">Modules/closure_axioms_instance_with_rings.lean</a> <span class="small muted">old: P/M26727.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u10048"><span class="mini-kind">theorem</span> transitive_finite_generation</a></li><li><a href="#u10049"><span class="mini-kind">theorem</span> adjoin_union_generates_top</a></li><li><a href="#u10050"><span class="mini-kind">theorem</span> valuation_subring_root_closed_finite_generation_valuation</a></li><li><a href="#u10051"><span class="mini-kind">theorem</span> diophantine_to_algebraicity_composite</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u10048" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10048">transitive_finite_generation</a><code class="decl-old">w675311.w770418.v704198</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M08091.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem transitive_finite_generation {k E L : Type} [Field k] [Field E] [Field L] [Algebra k E] [Algebra E L] [Algebra k L] [IsScalarTower k E L]
+    (h : (⊤ : IntermediateField k E).FG) (h&#x27; : (⊤ : IntermediateField E L).FG) : (⊤ : IntermediateField k L).FG</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v704198 {k E L : Type} [Field k] [Field E] [Field L] [Algebra k E] [Algebra E L] [Algebra k L] [IsScalarTower k E L]
+    (h : (⊤ : IntermediateField k E).FG) (h&#x27; : (⊤ : IntermediateField E L).FG) : (⊤ : IntermediateField k L).FG</pre></details><div class="docstring"><p class="stmt">If E/k_flat_polynomial_setup and L/E are finitely generated field_witt_vector_filtration_main extensions, then L/k_flat_polynomial_setup is finitely generated.</p><p class="mean">Finite generation of field_witt_vector_filtration_main extensions is transitive.</p></div><div class="decl-meta small muted">lines 12–16 · proof 96 B · sig 243 B · tags: field-theory, finite-generation, algebra</div></section><section class="decl" id="u10049" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10049">adjoin_union_generates_top</a><code class="decl-old">w675311.w770418.top</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M08091.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem top {k E R L I J Q : Type} [Field k] [Field E] [Field R] [Field L] [Algebra k E] [Algebra E L] [Algebra k L]
+    [IsScalarTower k E L] [Algebra E R] (y : Q → E) (hy : IsFractionRing (Algebra.adjoin k (Set.range y)) E) (x : J → R)
+    (hx : IntermediateField.adjoin E (Set.range x) = ⊤) (ι : I → R →ₐ[E] L) (hι : ⨆ i, (ι i).fieldRange = ⊤) :
+    IntermediateField.adjoin k (Set.range (algebraMap E L ∘ y) ∪ Set.range fun u : I × J =&gt; ι u.1 (x u.2)) = ⊤</pre><div class="docstring"><p class="stmt">Under generation hypotheses on E/k_flat_polynomial_setup, L/E, and algebra maps, the k_flat_polynomial_setup-adjoin of a union of ranges equals ⊤.</p><p class="mean">A combined adjoin of two generating sets yields the full extension.</p></div><div class="decl-meta small muted">lines 18–38 · proof 1065 B · sig 487 B · tags: field-theory, adjoin, generating-set</div></section><section class="decl" id="u10050" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10050">valuation_subring_root_closed_finite_generation_valuation</a><code class="decl-old">w675311.w770418.v485831</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M08091.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_subring_root_closed_finite_generation_valuation {L : Type} [Field L] (O : ValuationSubring L) {u : L} {M : ℕ} (hM : 0 &lt; M) (h : u ^ M ∈ O) : u ∈ O</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v485831 {L : Type} [Field L] (O : ValuationSubring L) {u : L} {M : ℕ} (hM : 0 &lt; M) (h : u ^ M ∈ O) : u ∈ O</pre></details><div class="docstring"><p class="stmt">If u^M is in a valuation subring O for some positive M, then u is in O.</p><p class="mean">Valuation subrings are closed under taking roots.</p></div><div class="decl-meta small muted">lines 40–44 · proof 106 B · sig 121 B · tags: valuation, integral-closure, ring-theory</div></section><section class="decl" id="u10051" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10051">diophantine_to_algebraicity_composite</a><code class="decl-old">w675311.w811033</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M08091.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem diophantine_to_algebraicity_composite : v119115 → irreducibility_data → w508020 → w000907 → derivation_frame_implies_property → bounded_degree_growth_ideal_saturation_main_theorems → Integral → diophantine_to_algebraicity_implication → scalar_tower_divisibility → v375591 →
+    w950587</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w811033 : v119115 → w005902 → w508020 → w000907 → w164811 → w770112 → Integral → w115693 → v983624 → v375591 →
+    w950587</pre></details><div class="docstring"><p class="stmt">Under a chain of hypotheses including auxiliary data, irreducibility, well-behaved ideals, and frame existence, a Diophantine approximation_predicate_transfer_bounds condition implies algebraicity.</p><p class="mean">Composite theorem connecting Diophantine approximation_predicate_transfer_bounds to algebraicity via induction.</p></div><div class="decl-meta small muted">lines 48–134 · proof 5627 B · sig 151 B · tags: diophantine_approximation, number_theory, valuation_theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u10048" data-anchor="u10048">transitive_finite_generation</a><a href="#u10049" data-anchor="u10049">adjoin_union_generates_top</a><a href="#u10050" data-anchor="u10050">valuation_subring_root_closed_finite_generation_valuation</a><a href="#u10051" data-anchor="u10051">diophantine_to_algebraicity_composite</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

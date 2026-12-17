@@ -1,0 +1,131 @@
+{
+ "spine": "project-08__UniformMordellCount",
+ "project": "project-08",
+ "statement": "UniformMordellCount",
+ "status": "ok",
+ "prompt_est_tokens": 3117,
+ "result": {
+  "statement_plain": "Define the operator jump(G, b) = G^{(G^{99}(b))}(b): starting from b, iterate G exactly G^{99}(b) times. Define degreeBound = jump^{16}(b ↦ Ack(4b+21, b+5)), the 16-fold iterate of that Ackermann composite. The theorem UniformMordellCount.Statement asserts a uniform Mordell-type bound: for every number field F, every smooth proper geometrically integral curve C over F (a SmoothCurve F) with genus(C) ≥ 2 — where genus is defined as the F-dimension of the Kähler-differential submodule ⨅_x span{c·du : c, u ∈ local ring at x} — the number of F-rational points of C (ENat.card of the subtype of morphisms Spec F → C over Spec F) is at most degreeBound(genus(C) + [F : ℚ]).",
+  "proof_sketch": "## What is being proved\n\n`UniformMordellCount.Statement` is by definition `Arithmetic.SmoothCurve.UniformPoints Arithmetic.CurveBounds.degreeBound`, i.e. the claim that the explicit function `degreeBound = jump^[16] (fun b => ack (4*b+21) (b+5))` uniformly bounds the number of rational points on smooth proper genus-≥2 curves over number fields, as a function of genus + [F:ℚ].\n\n## Proof (following the spine)\n\n1. **Identify the bounding function (definitional).** `w958279.bound : degreeBound = w439130.w839823.w565234` is proved by `rfl`. Both sides are literally `jump^[16] (fun b => ack (4*b+21) (b+5))`: the internal `w126701` (iterated_99_composition) is definitionally the public `jump`, and `w565234` (iterated_ackermann_composite) is the 16-fold iterate of the same Ackermann composite. This step is pure unfolding; no mathematics.\n\n2. **Translate the predicate.** `w282237.points (G) : UniformPoints G ↔ w190998 G` (uniform_points_iff). Both directions are the identity on data: given a local `SmoothCurve F`, the abbreviations `w479329` (smooth_curve_to_reference) and `w804694` (reference_to_smooth_curve) repack the identical fields `X, hom, smooth, proper, integral` into the reference structure `w285463` (smooth_proper_integral_curve) and back. The proof term is `⟨fun h F _ _ C => @h F _ _ (w804694 C), fun h F _ _ C => @h F _ _ (w479329 C)⟩`. For this to typecheck, the complexity and point-count fields of the reference structure (`w236986` = kaehler_differential_rank, `v294081` = sections) must be definitionally the same as `genus` and `Point`; this is an inference from the proof term, since those definitions are not shown.\n\n3. **Reduce the public goal.** `w958279.w118672 : Statement ↔ type_of% w137155` (uniform_mordell_iff_type) is proved by `unfold UniformMordellCount.Statement; rw [bound]; exact w282237.points _`. It chains step 1 (rewrite the bound) with step 2 (translate the predicate), reducing the goal to the internal proposition `w190998 w565234` (bounded_sections_by_function for the explicit Ackermann composite).\n\n4. **The internal theorem.** `w439130.w285463.w137155 : w190998 w565234` (bounded_sections_via_iterated_ackermann) is the single term `w424218 w395860 w540378` — an application of the reduction lemma to its two inputs.\n\n5. **The reduction lemma.** `w424218 (w : w731238) {G} (h : w101778 G) : w190998 G` (property_G_implies_property_H). Proof: take a number field F, a curve `C : w285463 F`, and `two : 2 ≤ C.w236986`. Destructure `w.w265778 C` (number_field_data_extraction) into `⟨w482450, gen, card⟩`: the function field `C.field` satisfies `w030724` (transcendental extension with trivial residues), `gen` identifies the curve's complexity with `w236986 F C.field`, and `card` identifies the cardinality of sections with the encard of `v566686` (small_valuation_subrings). After `rw [gen] at two ⊢`, the term `card ▸ h F _ w482450 two` transports the fiber-count bound to the desired inequality. This is the only step with genuine (if mechanical) proof structure.\n\n6. **The two inputs (opaque).** `w395860 : w731238 := w067306.w395860` (m16073_conjunction_holds) supplies the curve-properties axiom; `w540378 : w101778 w565234 := w771921.degree` (iterated_ackermann_composite_satisfies_fiber_count_bound) supplies the bound for the explicit function. Both proof bodies live in other files and are not expanded here.\n\n7. **Conclusion.** `w958279.w765667 : Statement := w118672.mpr w137155` (uniform_mordell_holds).\n\n## Mathematical content of the two opaque inputs\n\n- `w731238` (curve_properties_axiom): for every perfect field F and curve C over F: (i) the function field is purely transcendental (`w199692`); (ii) a certain submodule `C.w382262` equals `w097822 F C.field`, the infimum over valuation subrings of the Kähler submodule; (iii) the transcendental growth condition `w782387` holds; (iv) there is an equivalence `C.v294081 ≃ w683356 F C.field` respecting stalk subrings (`w461946` = stalk_subring_function_field). This axiomatizes the Vojta/height-machine structural input.\n- `w101778` (fiber_count_bound): for a number field F and an F-algebra K with `w030724 F K` and `2 ≤ w236986 F K`, the encard of `v566686 F K` (small_valuation_subrings) is ≤ `G (w236986 F K + finrank ℚ F)`. This is the actual uniform bound property; `w540378` verifies it for the explicit Ackermann composite.\n\n## Boilerplate vs essential\n\nThe public proof is a four-declaration wrapper chain (`bound`, `points`, `w118672`, `w765667`) whose every step is `rfl`, structure repacking, or `Iff.mpr`. All mathematical content sits in `w395860` and `w540378`, whose proofs are hidden. The constants 99, 16, 4b+21, b+5 are just the explicit bound and carry no proof burden in the spine.",
+  "key_lemmas": [
+   {
+    "lean": "w958279.bound",
+    "claim": "degreeBound = w439130.w839823.w565234 (the 16-fold iterate of b ↦ Ack(4b+21, b+5) under the 99-fold-composition operator), by rfl.",
+    "role": "Definitional identification of the public bounding function with the internal one."
+   },
+   {
+    "lean": "w282237.points",
+    "claim": "For every G : ℕ → ℕ, UniformPoints G ↔ w190998 G, by repacking curve structures via w804694/w479329.",
+    "role": "Translates the public uniform-points predicate into the internal bounded-sections predicate."
+   },
+   {
+    "lean": "w958279.w118672",
+    "claim": "Statement ↔ type_of% w137155, via unfold + rw [bound] + points.",
+    "role": "Reduces the public goal to the internal theorem."
+   },
+   {
+    "lean": "w439130.w285463.w424218",
+    "claim": "curve_properties_axiom → (fiber_count_bound G) → bounded_sections_by_function G; proof destructures number_field_data_extraction and rewrites.",
+    "role": "Main reduction: converts structural axioms plus the fiber-count bound into the uniform point bound."
+   },
+   {
+    "lean": "w439130.w285463.w395860",
+    "claim": "curve_properties_axiom (w731238) holds; proof is w067306.w395860 (opaque).",
+    "role": "Supplies the structural hypothesis about curves over perfect fields."
+   },
+   {
+    "lean": "w439130.w839823.w540378",
+    "claim": "fiber_count_bound (w101778) holds for iterated_ackermann_composite (w565234); proof is w771921.degree (opaque).",
+    "role": "Supplies the bound property for the explicit bounding function."
+   },
+   {
+    "lean": "w439130.w285463.w137155",
+    "claim": "bounded_sections_by_function iterated_ackermann_composite = w424218 w395860 w540378.",
+    "role": "The internal uniform-points theorem for the explicit bound."
+   },
+   {
+    "lean": "w958279.w765667",
+    "claim": "UniformMordellCount.Statement := w118672.mpr w137155.",
+    "role": "Final public theorem."
+   },
+   {
+    "lean": "w439130.w285463.w731238",
+    "claim": "For every perfect field F and curve C: function field purely transcendental; a Kähler submodule equals the valuation-subring infimum; transcendental growth condition; sections equivalent to a model object respecting stalk subrings.",
+    "role": "Axiomatized curve properties consumed by w424218."
+   },
+   {
+    "lean": "w387988.w897473.w101778",
+    "claim": "For number field F and extension K with w030724 and rank ≥ 2, encard of small_valuation_subrings ≤ G(rank + finrank ℚ F).",
+    "role": "The actual uniform bound property."
+   },
+   {
+    "lean": "w439130.V.w618655.w126701",
+    "claim": "w126701 G b = G^[G^[99] b] b, definitionally the public jump.",
+    "role": "The jump operator used in the explicit bound."
+   },
+   {
+    "lean": "w282237.w804694",
+    "claim": "Repacks a reference structure w285463 into a local SmoothCurve (identity on fields).",
+    "role": "Boilerplate translation used by w282237.points."
+   },
+   {
+    "lean": "w282237.w479329",
+    "claim": "Repacks a local SmoothCurve into a reference structure w285463 (identity on fields).",
+    "role": "Boilerplate translation used by w282237.points."
+   },
+   {
+    "lean": "w439130.w285463.w265778",
+    "claim": "From a curve C extracts: w030724 F C.field, a complexity identity (gen), and a cardinality identity (card).",
+    "role": "Used inside w424218 to feed the fiber-count bound; statement inferred from usage, not shown."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (rfl) to identify the explicit bounding function with its internal twin.",
+   "Predicate translation by structure repacking: two identical curve structures converted by identity-on-fields abbreviations.",
+   "Reduction of the public statement to an internal theorem via an iff chain (unfold, rewrite, Iff.mpr).",
+   "Instantiation of an abstract implication (property_G → property_H) with an axiom and an explicit bound.",
+   "Destructuring a conjunction of curve-data facts (number_field_data_extraction) and rewriting to align genus/complexity and sections/cardinality before applying the fiber-count bound."
+  ],
+  "verbosity_notes": [
+   "The entire public proof is a four-declaration wrapper chain (bound, points, w118672, w765667); every step is rfl, structure repacking, or Iff.mpr. All mathematical content is in w395860 and w540378, whose proof bodies are opaque (defined in other files).",
+   "w958279.w118672 wraps the internal proposition in a `type_of%` term coercion and uses a three-tactic proof where a single Iff.trans would do.",
+   "The abbreviations w804694/w479329 exist only because the curve structure is duplicated between the public and reference libraries; they are pure boilerplate.",
+   "The constants 99, 16, 4*b+21, b+5 merely specify the explicit bound; they create no proof burden in the spine."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w958279.w118672",
+    "why": "Could be replaced by `Iff.trans (bound ▸ ...) (w282237.points _)` or eliminated entirely: the final theorem could be stated directly as `bound ▸ (w282237.points _).mpr (w439130.w285463.w424218 w395860 w540378)`."
+   },
+   {
+    "lean": "w282237.w804694",
+    "why": "Avoidable if the reference and public curve structures were unified; the repacking is identity on all fields."
+   },
+   {
+    "lean": "w282237.w479329",
+    "why": "Same as above: the reverse repacking is only needed to mirror w804694."
+   },
+   {
+    "lean": "w958279.bound",
+    "why": "A standalone rfl lemma is fine, but the identification could be handled by unfolding definitions at the point of use rather than a named theorem."
+   }
+  ],
+  "remaining_gaps": [
+   "The proof bodies of w395860 (w067306.w395860) and w540378 (w771921.degree) are not shown; the actual Vojta/height machinery and the verification that the Ackermann composite satisfies the fiber-count bound are hidden.",
+   "Definitions of w236986 (kaehler_differential_rank), v294081 (sections), w030724, v566686, w199692, w097822, w782387, w461946, w683356 are opaque (signatures only); their exact content is taken from the glossary.",
+   "Whether the public genus (finrank of the Kähler-differential submodule forms) equals the geometric genus is asserted through the axiom w731238 / number_field_data_extraction but open in the visible spine.",
+   "The definitional equality between C.Point (F-rational points) and the reference v294081 (sections), and between C.genus and w236986, is inferred from the identity-on-data proof of w282237.points; the underlying definitions were not shown.",
+   "The statement of number_field_data_extraction (w265778) is not given; its triple structure (w030724 witness, genus identity, cardinality identity) is inferred from its use in w424218."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 9057,
+  "total_tokens": 20794,
+  "completion_tokens": 11737,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7751
+  }
+ },
+ "finish_reason": "stop"
+}

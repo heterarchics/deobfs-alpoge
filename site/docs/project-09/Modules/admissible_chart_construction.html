@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/admissible_chart_construction.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/admissible_chart_construction.lean (project-09; old path R/M29715.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-09" data-file="R/M29715.lean" data-proposed="Modules/admissible_chart_construction.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-09/index.html">project-09</a><span class="sep">/</span><span class="current">Modules/admissible_chart_construction.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/admissible_chart_construction.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-09&file=R/M29715.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-09/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/admissible_chart_construction.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>R/M29715.lean</code> · old module <code>R.M29715</code> · proposed module <code>Modules.admissible_chart_construction</code></p>
+  <div class="module-badges">
+    <span class="pill">27 declarations</span>
+    <span class="pill">1,194 lines</span>
+    <span class="pill">56,779 bytes</span>
+    <span class="pill">30 internal imports</span>
+    <span class="pill">2 importers</span>
+     <span class="pill">canonical: project-01/R/M29715.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-09/Modules/lifting_existence_ideal_sheaf_smooth_resolution.html">Modules/lifting_existence_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M94334.lean</span></li><li><a href="../../../docs/project-09/Modules/locally_principal_ideal_pullback_open_immersion.html">Modules/locally_principal_ideal_pullback_open_immersion.lean</a> <span class="small muted">old: R/M27521.lean</span></li><li><a href="../../../docs/project-09/Modules/existence_of_factorization_through_closed_immersion.html">Modules/existence_of_factorization_through_closed_immersion.lean</a> <span class="small muted">old: R/M25534.lean</span></li><li><a href="../../../docs/project-09/Modules/noetherian_of_locally_finite_type.html">Modules/noetherian_of_locally_finite_type.lean</a> <span class="small muted">old: R/M73586.lean</span></li><li><a href="../../../docs/project-09/Modules/complement_support_open_in_subscheme.html">Modules/complement_support_open_in_subscheme.lean</a> <span class="small muted">old: R/M43716.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_comap.html">Modules/ideal_sheaf_data_comap.lean</a> <span class="small muted">old: R/M66304.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_pullback_flat.html">Modules/ideal_sheaf_data_pullback_flat.lean</a> <span class="small muted">old: R/M77542.lean</span></li><li><a href="../../../docs/project-09/Modules/pow_ideal_sheaf_smooth_resolution.html">Modules/pow_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M09965.lean</span></li><li><a href="../../../docs/project-09/Modules/saturation_ideal_ideal_sheaf_smooth_resolution.html">Modules/saturation_ideal_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M83154.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_restrict.html">Modules/ideal_sheaf_data_restrict.lean</a> <span class="small muted">old: R/M97060.lean</span></li><li><a href="../../../docs/project-09/Modules/stalk_ideal.html">Modules/stalk_ideal.lean</a> <span class="small muted">old: R/M29553.lean</span></li><li><a href="../../../docs/project-09/Modules/ofIdealTop_ideal_top_eq_id.html">Modules/ofIdealTop_ideal_top_eq_id.lean</a> <span class="small muted">old: R/M17658.lean</span></li><li><a href="../../../docs/project-09/Modules/closed_immersion_ker_isomorphic_to_source.html">Modules/closed_immersion_ker_isomorphic_to_source.lean</a> <span class="small muted">old: R/M91027.lean</span></li><li><a href="../../../docs/project-09/Modules/sup_ideal_from_list.html">Modules/sup_ideal_from_list.lean</a> <span class="small muted">old: R/M37445.lean</span></li><li><a href="../../../docs/project-09/Modules/sets_are_closed.html">Modules/sets_are_closed.lean</a> <span class="small muted">old: R/M24460.lean</span></li><li><a href="../../../docs/project-09/Modules/reconstruct_triple_data.html">Modules/reconstruct_triple_data.lean</a> <span class="small muted">old: R/M45907.lean</span></li><li><a href="../../../docs/project-09/Modules/pullback_of_structure.html">Modules/pullback_of_structure.lean</a> <span class="small muted">old: R/M42939.lean</span></li><li><a href="../../../docs/project-09/Modules/is_monomial_ideal.html">Modules/is_monomial_ideal.lean</a> <span class="small muted">old: R/M20838.lean</span></li><li><a href="../../../docs/project-09/Modules/finset_image_sort_formula.html">Modules/finset_image_sort_formula.lean</a> <span class="small muted">old: R/M65158.lean</span></li><li><a href="../../../docs/project-09/Modules/boundary_condition_ideal_sheaf_list_equivalence.html">Modules/boundary_condition_ideal_sheaf_list_equivalence.lean</a> <span class="small muted">old: R/M63390.lean</span></li><li><a href="../../../docs/project-09/Modules/locally_in_span_iff_submonoid_closure.html">Modules/locally_in_span_iff_submonoid_closure.lean</a> <span class="small muted">old: R/M81686.lean</span></li><li><a href="../../../docs/project-09/Modules/IdealSheafDataListEquiv.html">Modules/IdealSheafDataListEquiv.lean</a> <span class="small muted">old: R/M85715.lean</span></li><li><a href="../../../docs/project-09/Modules/boundary_length_preserved.html">Modules/boundary_length_preserved.lean</a> <span class="small muted">old: R/M87107.lean</span></li><li><a href="../../../docs/project-09/Modules/scheme_tower.html">Modules/scheme_tower.lean</a> <span class="small muted">old: R/M88987.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution.html">Modules/ideal_sheaf_data_pullback_ideal_sheaf_smooth_resolution.lean</a> <span class="small muted">old: R/M49967.lean</span></li><li><a href="../../../docs/project-09/Modules/single_step_resolution_data.html">Modules/single_step_resolution_data.lean</a> <span class="small muted">old: R/M19847.lean</span></li><li><a href="../../../docs/project-09/Modules/withbot_enat_to_nat_succ.html">Modules/withbot_enat_to_nat_succ.lean</a> <span class="small muted">old: R/M99152.lean</span></li><li><a href="../../../docs/project-09/Modules/ideal_quotient_by_power.html">Modules/ideal_quotient_by_power.lean</a> <span class="small muted">old: R/M95436.lean</span></li><li><a href="../../../docs/project-09/Modules/tower_iso_zero_at_zero.html">Modules/tower_iso_zero_at_zero.lean</a> <span class="small muted">old: R/M25883.lean</span></li><li><a href="../../../docs/project-09/Modules/locally_principal_ideal.html">Modules/locally_principal_ideal.lean</a> <span class="small muted">old: R/M27649.lean</span></li></ul><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-09/Modules/shift_tower_structure.html">Modules/shift_tower_structure.lean</a> <span class="small muted">old: R/M04086.lean</span></li><li><a href="../../../docs/project-09/Modules/flat_morphism_eq_subst.html">Modules/flat_morphism_eq_subst.lean</a> <span class="small muted">old: R/M91048.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">3</span></h3><ul><li><a href="#u131099"><span class="mini-kind">abbrev</span> admissible_chart_construction</a></li><li><a href="#u131119"><span class="mini-kind">def</span> boundary_multiplicity_count</a></li><li><a href="#u131120"><span class="mini-kind">def</span> termination_measure</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">24</span></h3><ul><li><a href="#u131100"><span class="mini-kind">theorem</span> foldr_mul_eq_finprod_ideal_sheaf_ideal_sheaf_smooth_resolution_3</a></li><li><a href="#u131101"><span class="mini-kind">theorem</span> comap_distributes_over_finprod_ideal_sheaf</a></li><li><a href="#u131102"><span class="mini-kind">theorem</span> comap_product_expansion_with_exponent_split</a></li><li><a href="#u131103"><span class="mini-kind">theorem</span> boundary_point_membership_criterion</a></li><li><a href="#u131104"><span class="mini-kind">theorem</span> nonvanishing_discriminant_implies_valid_structure</a></li><li><a href="#u131105"><span class="mini-kind">theorem</span> boundary_component_dim_bound</a></li><li><a href="#u131106"><span class="mini-kind">theorem</span> constructed_scheme_dim_le_original</a></li><li><a href="#u131107"><span class="mini-kind">theorem</span> ideal_val_agrees_off_support</a></li><li><a href="#u131108"><span class="mini-kind">theorem</span> reindex_get_comap_list</a></li><li><a href="#u131109"><span class="mini-kind">theorem</span> reindex_special_index_gives_comap_Z</a></li><li><a href="#u131110"><span class="mini-kind">theorem</span> reindex_map_injective_ideal_sheaf_smooth_resolution</a></li><li><a href="#u131111"><span class="mini-kind">theorem</span> reindex_map_strict_mono</a></li><li><a href="#u131112"><span class="mini-kind">theorem</span> reindex_preserves_finset_card</a></li><li><a href="#u131113"><span class="mini-kind">theorem</span> reindex_image_erase_special_index</a></li><li><a href="#u131114"><span class="mini-kind">theorem</span> boundary_exponent_sum_bound</a></li><li><a href="#u131115"><span class="mini-kind">theorem</span> boundary_component_lift_existence</a></li><li><a href="#u131116"><span class="mini-kind">theorem</span> boundary_length_bound_with_cover</a></li><li><a href="#u131117"><span class="mini-kind">theorem</span> measure_decreases_under_pullback</a></li><li><a href="#u131118"><span class="mini-kind">theorem</span> boundary_length_zero_or_strictly_smaller</a></li><li><a href="#u131121"><span class="mini-kind">theorem</span> enat_toNat_strict_mono</a></li><li><a href="#u131122"><span class="mini-kind">theorem</span> measure_lt_of_component_lt</a></li><li><a href="#u131123"><span class="mini-kind">theorem</span> measure_decreases_after_transform</a></li><li><a href="#u131124"><span class="mini-kind">theorem</span> flat_base_change_preserves_structure</a></li><li><a href="#u131125"><span class="mini-kind">theorem</span> flat_morphism_preserves_boundary_data</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u131099" data-kind="abbrev"><div class="decl-head"><span class="kind-pill kind-abbrev">abbrev</span><a class="decl-name" href="#u131099">admissible_chart_construction</a><code class="decl-old">w947660.w292612</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable abbrev admissible_chart_construction (T : torsion_data.{u}) : torsion_data.{u}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable abbrev w292612 (T : w933046.{u}) : w933046.{u}</pre></details><div class="docstring"><p class="stmt">Constructs a new admissible_tree_pullback_submodule chart structure from T by projecting through a quotient and adjusting ideal, multiplication, and boundary data.</p><p class="mean">Defines a derived admissible_tree_pullback_submodule chart via quotient projection in a structured setting.</p></div><div class="decl-meta small muted">lines 42–52 · proof 482 B · sig 61 B · tags: admissible chart, construction, quotient</div></section><section class="decl" id="u131100" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131100">foldr_mul_eq_finprod_ideal_sheaf_ideal_sheaf_smooth_resolution_3</a><span class="pill private">private</span><code class="decl-old">w947660.w415171</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=54">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem foldr_mul_eq_finprod_ideal_sheaf_ideal_sheaf_smooth_resolution_3 {Y : Scheme.{u}} :
+    ∀ {n : ℕ} (F : Fin n → Y.IdealSheafData),
+      List.foldr (· * ·) (⊤ : Y.IdealSheafData) (List.ofFn F) = ∏ i, F i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w415171 {Y : Scheme.{u}} :
+    ∀ {n : ℕ} (F : Fin n → Y.IdealSheafData),
+      List.foldr (· * ·) (⊤ : Y.IdealSheafData) (List.ofFn F) = ∏ i, F i</pre></details><div class="docstring"><p class="stmt">For a scheme Y, the foldr product of a list of ideal sheaf data equals the Fin n-indexed product.</p><p class="mean">Relates list foldr multiplication to indexed product for ideal sheaf data.</p></div><div class="decl-meta small muted">lines 54–66 · proof 300 B · sig 174 B · tags: ideal sheaf, product, scheme</div></section><section class="decl" id="u131101" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131101">comap_distributes_over_finprod_ideal_sheaf</a><span class="pill private">private</span><code class="decl-old">w947660.w634754</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=68">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_distributes_over_finprod_ideal_sheaf {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    ∀ {n : ℕ} (F : Fin n → Y.IdealSheafData),
+      (∏ i, F i).comap f = ∏ i, (F i).comap f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w634754 {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    ∀ {n : ℕ} (F : Fin n → Y.IdealSheafData),
+      (∏ i, F i).comap f = ∏ i, (F i).comap f</pre></details><div class="docstring"><p class="stmt">For a morphism f: X → Y, the pullback_predicate_transfer_bounds (comap) of a finite product of ideal sheaf data equals the product of the pullbacks.</p><p class="mean">Comap distributes over finite products of ideal sheaf data.</p></div><div class="decl-meta small muted">lines 68–81 · proof 363 B · sig 161 B · tags: ideal sheaf, comap, product, morphism</div></section><section class="decl" id="u131102" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131102">comap_product_expansion_with_exponent_split</a><span class="pill private">private</span><code class="decl-old">w947660.w563596</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem comap_product_expansion_with_exponent_split {X X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) (W : X&#x27;.Opens)
+    (a : Fin L.length → ℕ) (d : ℕ) :
+    (∏ i : Fin (extend_ideal_sheaf_list π Z L).length,
+        (((extend_ideal_sheaf_list π Z L).get i).comap W.ι) ^
+          (if hi : (i : ℕ) &lt; L.length then a ⟨i, hi⟩ else d))
+      = (∏ i : Fin L.length, ((ideal_sheaf_data_ker_of_morphism π Z (L.get i)).comap W.ι) ^ a i)
+          * ((ideal_sheaf_data_comap π Z).comap W.ι) ^ d</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w563596 {X X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) (W : X&#x27;.Opens)
+    (a : Fin L.length → ℕ) (d : ℕ) :
+    (∏ i : Fin (w442340 π Z L).length,
+        (((w442340 π Z L).get i).comap W.ι) ^
+          (if hi : (i : ℕ) &lt; L.length then a ⟨i, hi⟩ else d))
+      = (∏ i : Fin L.length, ((w138317 π Z (L.get i)).comap W.ι) ^ a i)
+          * ((w642662 π Z).comap W.ι) ^ d</pre></details><div class="docstring"><p class="stmt">Pulling back a product of powers of ideal sheaf data along an open immersion splits into a product over the list and a power_smooth_curve_4 of the remainder.</p><p class="mean">Expands comap of a product with mixed exponents into two factors.</p></div><div class="decl-meta small muted">lines 83–116 · proof 1133 B · sig 451 B · tags: ideal sheaf, comap, product, exponent</div></section><section class="decl" id="u131103" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131103">boundary_point_membership_criterion</a><span class="pill private">private</span><code class="decl-old">w947660.w400751</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=118">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_point_membership_criterion (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}} (hT : w067216.valid_triple T)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (Z : T.scheme.IdealSheafData)
+    (w289653 : normalized_blowup π Z)
+    (w387345 : AlgebraicGeometry.Smooth (Z.subschemeι ≫ T.w011900))
+    (w937731 : locally_generated_by_chart T.w011900 Z T.boundary)
+    (w432782 : (↑Z.support : Set ↥T.scheme) ⊆ ideal_sheaf_vanishing_set T.ideal T.mult)
+    (w344470 : (↑Z.support : Set ↥T.scheme) = ⋃₀ valid_cover_set T.ideal T.mult T.boundary)
+    (J : X&#x27;.IdealSheafData)
+    (w513829 : (Z.comap π) ^ T.mult * J = T.ideal.comap π)
+    (x&#x27; : ↥X&#x27;) (hx&#x27; : x&#x27; ∈ ideal_sheaf_vanishing_set J T.mult) :
+    w067216.boundary_condition_ideal_sheaf_list_equivalence (extend_ideal_sheaf_list π Z T.boundary) J x&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w400751 (w012606 : w565862.{u})
+    {T : w933046.{u}} (hT : w067216.w006461 T)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (Z : T.scheme.IdealSheafData)
+    (w289653 : w718279 π Z)
+    (w387345 : AlgebraicGeometry.Smooth (Z.subschemeι ≫ T.w011900))
+    (w937731 : w537593 T.w011900 Z T.boundary)
+    (w432782 : (↑Z.support : Set ↥T.scheme) ⊆ w185976 T.ideal T.mult)
+    (w344470 : (↑Z.support : Set ↥T.scheme) = ⋃₀ w833911 T.ideal T.mult T.boundary)
+    (J : X&#x27;.IdealSheafData)
+    (w513829 : (Z.comap π) ^ T.mult * J = T.ideal.comap π)
+    (x&#x27; : ↥X&#x27;) (hx&#x27; : x&#x27; ∈ w185976 J T.mult) :
+    w067216.w418672 (w442340 π Z T.boundary) J x&#x27;</pre></details><div class="docstring"><p class="stmt">Under smoothness and support conditions, a point in the multiplicity locus of J_universal_polynomial_resultant_and_growth_bounds lies in the image of the boundary construction.</p><p class="mean">Establishes membership in a boundary-related set from ideal factorization data.</p></div><div class="decl-meta small muted">lines 118–301 · proof 9161 B · sig 676 B · tags: boundary, multiplicity, smooth, support</div></section><section class="decl" id="u131104" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131104">nonvanishing_discriminant_implies_valid_structure</a><code class="decl-old">w947660.w791774</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=303">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nonvanishing_discriminant_implies_valid_structure (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}} (hT : w067216.valid_triple T)
+    (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0) :
+    w067216.valid_triple (admissible_chart_construction T)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w791774 (w012606 : w565862.{u})
+    {T : w933046.{u}} (hT : w067216.w006461 T)
+    (h : w814858 T.ideal T.mult T.boundary ≠ 0) :
+    w067216.w006461 (w292612 T)</pre></details><div class="docstring"><p class="stmt">If the discriminant-like quantity is nonzero, then the constructed object satisfies the required structural property.</p><p class="mean">Nonvanishing of a key invariant ensures the construction yields a valid object.</p></div><div class="decl-meta small muted">lines 303–331 · proof 945 B · sig 171 B · tags: discriminant, nonvanishing, structure</div></section><section class="decl" id="u131105" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131105">boundary_component_dim_bound</a><span class="pill private">private</span><code class="decl-old">w947660.w921443</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=333">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_component_dim_bound (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}} (hT : w067216.valid_triple T)
+    (d : deformation_data_ideal_sheaf_smooth_resolution T.w011900 T.ideal T.mult T.boundary)
+    (hlen : 1 ≤ d.length) :
+    scheme_dim (d.obj 1) ≤ T.dim</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w921443 (w012606 : w565862.{u})
+    {T : w933046.{u}} (hT : w067216.w006461 T)
+    (d : w519411 T.w011900 T.ideal T.mult T.boundary)
+    (hlen : 1 ≤ d.length) :
+    w217395 (d.obj 1) ≤ T.dim</pre></details><div class="docstring"><p class="stmt">The dimension of the first boundary component is at_matrix_step_filtration_foundations most the ambient scheme&#x27;s dimension.</p><p class="mean">Bounds the dimension of a boundary component by the total dimension.</p></div><div class="decl-meta small muted">lines 333–341 · proof 133 B · sig 211 B · tags: dimension, boundary, bound</div></section><section class="decl" id="u131106" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131106">constructed_scheme_dim_le_original</a><code class="decl-old">w947660.w311525</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=343">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem constructed_scheme_dim_le_original (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}} (hT : w067216.valid_triple T)
+    (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0) :
+    scheme_dim (admissible_chart_construction T).scheme ≤ T.dim</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w311525 (w012606 : w565862.{u})
+    {T : w933046.{u}} (hT : w067216.w006461 T)
+    (h : w814858 T.ideal T.mult T.boundary ≠ 0) :
+    w217395 (w292612 T).scheme ≤ T.dim</pre></details><div class="docstring"><p class="stmt">The scheme dimension of the constructed object is at_matrix_step_filtration_foundations most the original scheme&#x27;s dimension.</p><p class="mean">The construction does not increase the scheme dimension.</p></div><div class="decl-meta small muted">lines 343–354 · proof 255 B · sig 180 B · tags: dimension, bound, construction</div></section><section class="decl" id="u131107" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131107">ideal_val_agrees_off_support</a><span class="pill private">private</span><code class="decl-old">w947660.w631864</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=356">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_val_agrees_off_support (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}}
+    (hT : w067216.valid_triple T) {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme)
+    (Z : T.scheme.IdealSheafData) (hπ : normalized_blowup π Z) (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : (Z.comap π) ^ T.mult * I&#x27; = T.ideal.comap π) (x&#x27; : ↥X&#x27;)
+    (hx&#x27; : x&#x27; ∉ (Z.comap π).support) :
+    ideal_sheaf_order I&#x27; x&#x27; = ideal_sheaf_order T.ideal (π x&#x27;)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w631864 (w012606 : w565862.{u})
+    {T : w933046.{u}}
+    (hT : w067216.w006461 T) {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme)
+    (Z : T.scheme.IdealSheafData) (hπ : w718279 π Z) (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : (Z.comap π) ^ T.mult * I&#x27; = T.ideal.comap π) (x&#x27; : ↥X&#x27;)
+    (hx&#x27; : x&#x27; ∉ (Z.comap π).support) :
+    w900427 I&#x27; x&#x27; = w900427 T.ideal (π x&#x27;)</pre></details><div class="docstring"><p class="stmt">Away from the support of Z, the ideal sheaf value of I&#x27; equals that of the original ideal at_matrix_step_filtration_foundations the image point.</p><p class="mean">ideal sheaf values coincide outside the support of the exceptional divisor.</p></div><div class="decl-meta small muted">lines 356–374 · proof 433 B · sig 377 B · tags: ideal sheaf, support, comap, agreement</div></section><section class="decl" id="u131108" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131108">reindex_get_comap_list</a><span class="pill private">private</span><code class="decl-old">w947660.w619314</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=376">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem reindex_get_comap_list {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) (j : Fin L.length) :
+    (extend_ideal_sheaf_list π Z L).get (extend_ideal_sheaf_list_index_cast π Z L j) = ideal_sheaf_data_ker_of_morphism π Z (L.get j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w619314 {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) (j : Fin L.length) :
+    (w442340 π Z L).get (w141035 π Z L j) = w138317 π Z (L.get j)</pre></details><div class="docstring"><p class="stmt">The reindexing map composed with get recovers the pullback_predicate_transfer_bounds of the corresponding list element.</p><p class="mean">Identifies how reindexing interacts with list access for pulled-back ideal sheaves.</p></div><div class="decl-meta small muted">lines 376–380 · proof 62 B · sig 205 B · tags: reindexing, ideal sheaf, list, comap</div></section><section class="decl" id="u131109" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131109">reindex_special_index_gives_comap_Z</a><span class="pill private">private</span><code class="decl-old">w947660.w931571</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=382">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem reindex_special_index_gives_comap_Z {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) :
+    (extend_ideal_sheaf_list π Z L).get (last_index_in_extended_list π Z L) = Z.comap π</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w931571 {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) :
+    (w442340 π Z L).get (w690447 π Z L) = Z.comap π</pre></details><div class="docstring"><p class="stmt">The reindexing map at_matrix_step_filtration_foundations a distinguished index yields the pullback_predicate_transfer_bounds of Z.</p><p class="mean">A specific index in the reindexed list corresponds to Z pulled back along π.</p></div><div class="decl-meta small muted">lines 382–394 · proof 373 B · sig 172 B · tags: reindexing, comap, ideal sheaf</div></section><section class="decl" id="u131110" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131110">reindex_map_injective_ideal_sheaf_smooth_resolution</a><span class="pill private">private</span><code class="decl-old">w947660.w879655</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=396">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem reindex_map_injective_ideal_sheaf_smooth_resolution {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X) (Z : X.IdealSheafData)
+    (L : List X.IdealSheafData) : Function.Injective (extend_ideal_sheaf_list_index_cast π Z L)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w879655 {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X) (Z : X.IdealSheafData)
+    (L : List X.IdealSheafData) : Function.Injective (w141035 π Z L)</pre></details><div class="docstring"><p class="stmt">The reindexing map from Fin L.length to Fin (reindexed list).length is injective.</p><p class="mean">The reindexing embedding_canonical_heights preserves distinctness of indices.</p></div><div class="decl-meta small muted">lines 396–402 · proof 151 B · sig 153 B · tags: reindexing, injective, fin</div></section><section class="decl" id="u131111" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131111">reindex_map_strict_mono</a><span class="pill private">private</span><code class="decl-old">w947660.w244282</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=404">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem reindex_map_strict_mono {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X) (Z : X.IdealSheafData)
+    (L : List X.IdealSheafData) : StrictMono (extend_ideal_sheaf_list_index_cast π Z L)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w244282 {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X) (Z : X.IdealSheafData)
+    (L : List X.IdealSheafData) : StrictMono (w141035 π Z L)</pre></details><div class="docstring"><p class="stmt">The reindexing map is strictly monotone.</p><p class="mean">The reindexing preserves the ordering of indices.</p></div><div class="decl-meta small muted">lines 404–409 · proof 71 B · sig 145 B · tags: reindexing, strictMono, ordering</div></section><section class="decl" id="u131112" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131112">reindex_preserves_finset_card</a><span class="pill private">private</span><code class="decl-old">w947660.w794595</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=411">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem reindex_preserves_finset_card {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) (S : Finset (Fin L.length)) :
+    w067216.w797292 (Finset.image (extend_ideal_sheaf_list_index_cast π Z L) S)
+      = w067216.w797292 S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w794595 {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X)
+    (Z : X.IdealSheafData) (L : List X.IdealSheafData) (S : Finset (Fin L.length)) :
+    w067216.w797292 (Finset.image (w141035 π Z L) S)
+      = w067216.w797292 S</pre></details><div class="docstring"><p class="stmt">The cardinality of the image of a finset under the reindexing map equals the cardinality of the original finset.</p><p class="mean">Reindexing preserves the size of finite index sets.</p></div><div class="decl-meta small muted">lines 411–419 · proof 98 B · sig 225 B · tags: reindexing, finset, cardinality</div></section><section class="decl" id="u131113" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131113">reindex_image_erase_special_index</a><span class="pill private">private</span><code class="decl-old">w947660.w581432</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=421">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem reindex_image_erase_special_index {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X) (Z : X.IdealSheafData)
+    (L : List X.IdealSheafData)
+    (J&#x27; : Finset (Fin (extend_ideal_sheaf_list π Z L).length)) :
+    Finset.image (extend_ideal_sheaf_list_index_cast π Z L) (filter_indices_via_embedding π Z L J&#x27;) = J&#x27;.erase (last_index_in_extended_list π Z L)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w581432 {X&#x27; X : Scheme.{u}} (π : X&#x27; ⟶ X) (Z : X.IdealSheafData)
+    (L : List X.IdealSheafData)
+    (J&#x27; : Finset (Fin (w442340 π Z L).length)) :
+    Finset.image (w141035 π Z L) (w102035 π Z L J&#x27;) = J&#x27;.erase (w690447 π Z L)</pre></details><div class="docstring"><p class="stmt">The image of a finset under reindexing equals the finset with the distinguished index removed.</p><p class="mean">Characterizes the image of reindexing as erasing a specific index.</p></div><div class="decl-meta small muted">lines 421–448 · proof 988 B · sig 247 B · tags: reindexing, finset, erase</div></section><section class="decl" id="u131114" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131114">boundary_exponent_sum_bound</a><span class="pill private">private</span><code class="decl-old">w947660.w670474</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=450">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_exponent_sum_bound (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}}
+    (hT : w067216.valid_triple T) {x : ↥T.scheme} {U : T.scheme.Opens}
+    (hxU : x ∈ U) (a : Fin T.boundary.length → ℕ)
+    (w295639 : T.ideal.comap U.ι =
+      (List.ofFn fun i : Fin T.boundary.length =&gt;
+        (T.boundary.get i).comap U.ι ^ a i).foldr (· * ·) ⊤)
+    (S : Finset (Fin T.boundary.length)) (hS : ∀ j ∈ S, x ∈ (T.boundary.get j).support)
+    (hcard : S.card &lt; minimal_cover_size T.ideal T.mult T.boundary) :
+    ∑ j ∈ S, a j &lt; T.mult</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w670474 (w012606 : w565862.{u})
+    {T : w933046.{u}}
+    (hT : w067216.w006461 T) {x : ↥T.scheme} {U : T.scheme.Opens}
+    (hxU : x ∈ U) (a : Fin T.boundary.length → ℕ)
+    (w295639 : T.ideal.comap U.ι =
+      (List.ofFn fun i : Fin T.boundary.length =&gt;
+        (T.boundary.get i).comap U.ι ^ a i).foldr (· * ·) ⊤)
+    (S : Finset (Fin T.boundary.length)) (hS : ∀ j ∈ S, x ∈ (T.boundary.get j).support)
+    (hcard : S.card &lt; w814858 T.ideal T.mult T.boundary) :
+    ∑ j ∈ S, a j &lt; T.mult</pre></details><div class="docstring"><p class="stmt">If a finset of boundary components has cardinality less than the discriminant, the sum of exponents is less than the multiplicity.</p><p class="mean">Bounds the total exponent sum by multiplicity when few components are involved.</p></div><div class="decl-meta small muted">lines 450–481 · proof 867 B · sig 529 B · tags: boundary, exponent, multiplicity, bound</div></section><section class="decl" id="u131115" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131115">boundary_component_lift_existence</a><span class="pill private">private</span><code class="decl-old">w947660.w109967</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=483">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_component_lift_existence (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}}
+    (hT : w067216.valid_triple T)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (Z : T.scheme.IdealSheafData)
+    (morphism_evaluation_at_points : Z = ideal_sheaf_data_from_cover T.boundary (optimal_index_set T.ideal T.mult T.boundary)
+      (valid_cover_set T.ideal T.mult T.boundary)
+      (preimage_of_valid_cover_union_is_open w012606 hT))
+    (hπ : normalized_blowup π Z) (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : (Z.comap π) ^ T.mult * I&#x27; = T.ideal.comap π)
+    (J&#x27; : Finset (Fin (extend_ideal_sheaf_list π Z T.boundary).length))
+    (hnew : last_index_in_extended_list π Z T.boundary ∉ J&#x27;) {C&#x27; : Set ↥X&#x27;}
+    (hC&#x27; : C&#x27; ∈ v932612 (extend_ideal_sheaf_list π Z T.boundary) J&#x27;) :
+    ∃ C : Set ↥T.scheme,
+      C ∈ v932612 T.boundary (filter_indices_via_embedding π Z T.boundary J&#x27;) ∧
+        C ∉ valid_cover_set T.ideal T.mult T.boundary ∧
+        irreducible_set_invariant I&#x27; C&#x27; = irreducible_set_invariant T.ideal C</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w109967 (w012606 : w565862.{u})
+    {T : w933046.{u}}
+    (hT : w067216.w006461 T)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (Z : T.scheme.IdealSheafData)
+    (w512847 : Z = w890471 T.boundary (w488380 T.ideal T.mult T.boundary)
+      (w833911 T.ideal T.mult T.boundary)
+      (w249848 w012606 hT))
+    (hπ : w718279 π Z) (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : (Z.comap π) ^ T.mult * I&#x27; = T.ideal.comap π)
+    (J&#x27; : Finset (Fin (w442340 π Z T.boundary).length))
+    (hnew : w690447 π Z T.boundary ∉ J&#x27;) {C&#x27; : Set ↥X&#x27;}
+    (hC&#x27; : C&#x27; ∈ v932612 (w442340 π Z T.boundary) J&#x27;) :
+    ∃ C : Set ↥T.scheme,
+      C ∈ v932612 T.boundary (w102035 π Z T.boundary J&#x27;) ∧
+        C ∉ w833911 T.ideal T.mult T.boundary ∧
+        w477513 I&#x27; C&#x27; = w477513 T.ideal C</pre></details><div class="docstring"><p class="stmt">For each boundary component avoiding the discriminant locus, there exists a corresponding component on the original scheme with matching ideal value.</p><p class="mean">Lifts boundary components from the pullback_predicate_transfer_bounds to the original scheme.</p></div><div class="decl-meta small muted">lines 483–520 · proof 747 B · sig 789 B · tags: boundary, lift, ideal sheaf, existence</div></section><section class="decl" id="u131116" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131116">boundary_length_bound_with_cover</a><span class="pill private">private</span><code class="decl-old">w947660.w479529</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=522">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem boundary_length_bound_with_cover (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}}
+    (hT : w067216.valid_triple T) (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (q : X&#x27; ⟶ Spec (CommRingCat.of T.base))
+    (hπ : normalized_blowup π (refined_ideal_sheaf T.ideal T.mult T.boundary))
+    (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : ((refined_ideal_sheaf T.ideal T.mult T.boundary).comap π) ^ T.mult * I&#x27; = T.ideal.comap π)
+    (hT&#x27; : w067216.valid_triple (reconstruct_triple_data T π q I&#x27;))
+    (J&#x27; : Finset (Fin (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary)
+      T.boundary).length))
+    (hnew : last_index_in_extended_list π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary ∈ J&#x27;)
+    {C&#x27; : Set ↥X&#x27;}
+    (hC&#x27; : C&#x27; ∈ v932612 (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary)
+      T.boundary) J&#x27;)
+    (w472461 : (T.mult : ℕ∞) ≤ irreducible_set_invariant I&#x27; C&#x27;) :
+    minimal_cover_size T.ideal T.mult T.boundary
+        ≤ (filter_indices_via_embedding π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary J&#x27;).card + 1 ∧
+      ((filter_indices_via_embedding π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary J&#x27;).card
+          &lt; minimal_cover_size T.ideal T.mult T.boundary →
+        irreducible_set_invariant I&#x27; C&#x27; &lt; max_invariant_at_min_size T.ideal T.mult T.boundary)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w479529 (w012606 : w565862.{u})
+    {T : w933046.{u}}
+    (hT : w067216.w006461 T) (h : w814858 T.ideal T.mult T.boundary ≠ 0)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (q : X&#x27; ⟶ Spec (CommRingCat.of T.base))
+    (hπ : w718279 π (w842287 T.ideal T.mult T.boundary))
+    (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : ((w842287 T.ideal T.mult T.boundary).comap π) ^ T.mult * I&#x27; = T.ideal.comap π)
+    (hT&#x27; : w067216.w006461 (w990406 T π q I&#x27;))
+    (J&#x27; : Finset (Fin (w442340 π (w842287 T.ideal T.mult T.boundary)
+      T.boundary).length))
+    (hnew : w690447 π (w842287 T.ideal T.mult T.boundary) T.boundary ∈ J&#x27;)
+    {C&#x27; : Set ↥X&#x27;}
+    (hC&#x27; : C&#x27; ∈ v932612 (w442340 π (w842287 T.ideal T.mult T.boundary)
+      T.boundary) J&#x27;)
+    (w472461 : (T.mult : ℕ∞) ≤ w477513 I&#x27; C&#x27;) :
+    w814858 T.ideal T.mult T.boundary
+        ≤ (w102035 π (w842287 T.ideal T.mult T.boundary) T.boundary J&#x27;).card + 1 ∧
+      ((w102035 π (w842287 T.ideal T.mult T.boundary) T.boundary J&#x27;).card
+          &lt; w814858 T.ideal T.mult T.boundary →
+        w477513 I&#x27; C&#x27; &lt; w265872 T.ideal T.mult T.boundary)</pre></details><div class="docstring"><p class="stmt">Under given hypotheses, the boundary length is at_matrix_step_filtration_foundations most the cover cardinality plus one, with a strict inequality_vojta_tower_bounds condition on the multiplicity.</p><p class="mean">Bounds boundary length via a finite cover in the induction step.</p></div><div class="decl-meta small muted">lines 522–677 · proof 6905 B · sig 1116 B · tags: boundary, cover, induction, scheme</div></section><section class="decl" id="u131117" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131117">measure_decreases_under_pullback</a><span class="pill private">private</span><code class="decl-old">w947660.w619378</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=679">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem measure_decreases_under_pullback (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}}
+    (hT : w067216.valid_triple T) (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (q : X&#x27; ⟶ Spec (CommRingCat.of T.base))
+    (w253622 : refined_ideal_sheaf T.ideal T.mult T.boundary =
+      ideal_sheaf_data_from_cover T.boundary (optimal_index_set T.ideal T.mult T.boundary)
+        (valid_cover_set T.ideal T.mult T.boundary)
+        (preimage_of_valid_cover_union_is_open w012606 hT))
+    (hπ : normalized_blowup π (refined_ideal_sheaf T.ideal T.mult T.boundary))
+    (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : ((refined_ideal_sheaf T.ideal T.mult T.boundary).comap π) ^ T.mult * I&#x27; = T.ideal.comap π)
+    (hT&#x27; : w067216.valid_triple (reconstruct_triple_data T π q I&#x27;))
+    (h&#x27; : minimal_cover_size I&#x27; T.mult
+      (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary) ≠ 0) :
+    minimal_cover_size T.ideal T.mult T.boundary
+        &lt; minimal_cover_size I&#x27; T.mult
+          (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary) ∨
+      (minimal_cover_size T.ideal T.mult T.boundary
+          = minimal_cover_size I&#x27; T.mult
+            (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary) ∧
+        (max_invariant_at_min_size I&#x27; T.mult
+              (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary)
+            &lt; max_invariant_at_min_size T.ideal T.mult T.boundary ∨
+          (max_invariant_at_min_size T.ideal T.mult T.boundary
+              = max_invariant_at_min_size I&#x27; T.mult
+                (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary) T.boundary) ∧
+            List.Lex (· &lt; ·)
+              (w067216.w797292 (optimal_index_set T.ideal T.mult T.boundary))
+              (w067216.w797292
+                (optimal_index_set I&#x27; T.mult
+                  (extend_ideal_sheaf_list π (refined_ideal_sheaf T.ideal T.mult T.boundary)
+                    T.boundary))))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w619378 (w012606 : w565862.{u})
+    {T : w933046.{u}}
+    (hT : w067216.w006461 T) (h : w814858 T.ideal T.mult T.boundary ≠ 0)
+    {X&#x27; : Scheme.{u}} (π : X&#x27; ⟶ T.scheme) (q : X&#x27; ⟶ Spec (CommRingCat.of T.base))
+    (w253622 : w842287 T.ideal T.mult T.boundary =
+      w890471 T.boundary (w488380 T.ideal T.mult T.boundary)
+        (w833911 T.ideal T.mult T.boundary)
+        (w249848 w012606 hT))
+    (hπ : w718279 π (w842287 T.ideal T.mult T.boundary))
+    (I&#x27; : X&#x27;.IdealSheafData)
+    (hI&#x27; : ((w842287 T.ideal T.mult T.boundary).comap π) ^ T.mult * I&#x27; = T.ideal.comap π)
+    (hT&#x27; : w067216.w006461 (w990406 T π q I&#x27;))
+    (h&#x27; : w814858 I&#x27; T.mult
+      (w442340 π (w842287 T.ideal T.mult T.boundary) T.boundary) ≠ 0) :
+    w814858 T.ideal T.mult T.boundary
+        &lt; w814858 I&#x27; T.mult
+          (w442340 π (w842287 T.ideal T.mult T.boundary) T.boundary) ∨
+      (w814858 T.ideal T.mult T.boundary
+          = w814858 I&#x27; T.mult
+            (w442340 π (w842287 T.ideal T.mult T.boundary) T.boundary) ∧
+        (w265872 I&#x27; T.mult
+              (w442340 π (w842287 T.ideal T.mult T.boundary) T.boundary)
+            &lt; w265872 T.ideal T.mult T.boundary ∨
+          (w265872 T.ideal T.mult T.boundary
+              = w265872 I&#x27; T.mult
+                (w442340 π (w842287 T.ideal T.mult T.boundary) T.boundary) ∧
+            List.Lex (· &lt; ·)
+              (w067216.w797292 (w488380 T.ideal T.mult T.boundary))
+              (w067216.w797292
+                (w488380 I&#x27; T.mult
+                  (w442340 π (w842287 T.ideal T.mult T.boundary)
+                    T.boundary))))))</pre></details><div class="docstring"><p class="stmt">The measure (boundary length, multiplicity, boundary list) strictly decreases lexicographically under a pullback_predicate_transfer_bounds operation.</p><p class="mean">Shows the termination measure decreases in the induction step.</p></div><div class="decl-meta small muted">lines 679–925 · proof 10673 B · sig 1616 B · tags: measure, lexicographic, termination, pullback</div></section><section class="decl" id="u131118" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131118">boundary_length_zero_or_strictly_smaller</a><code class="decl-old">w947660.w295357</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=927">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem boundary_length_zero_or_strictly_smaller (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}} (hT : w067216.valid_triple T)
+    (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0) :
+    minimal_cover_size (admissible_chart_construction T).ideal (admissible_chart_construction T).mult
+        (admissible_chart_construction T).boundary = 0 ∨
+      w067216.monomial_key.v574918 (w067216.v233583 T.ideal T.mult T.boundary)
+        (w067216.v233583 (admissible_chart_construction T).ideal (admissible_chart_construction T).mult
+          (admissible_chart_construction T).boundary)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w295357 (w012606 : w565862.{u})
+    {T : w933046.{u}} (hT : w067216.w006461 T)
+    (h : w814858 T.ideal T.mult T.boundary ≠ 0) :
+    w814858 (w292612 T).ideal (w292612 T).mult
+        (w292612 T).boundary = 0 ∨
+      w067216.v870906.v574918 (w067216.v233583 T.ideal T.mult T.boundary)
+        (w067216.v233583 (w292612 T).ideal (w292612 T).mult
+          (w292612 T).boundary)</pre></details><div class="docstring"><p class="stmt">Either the boundary length of the transformed object is zero, or it is strictly smaller than the original.</p><p class="mean">Establishes the key descent property for the induction.</p></div><div class="decl-meta small muted">lines 927–958 · proof 1215 B · sig 389 B · tags: boundary, descent, induction</div></section><section class="decl" id="u131119" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u131119">boundary_multiplicity_count</a><code class="decl-old">w947660.w359509</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=960">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def boundary_multiplicity_count (T : torsion_data.{u}) : ℕ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def w359509 (T : w933046.{u}) : ℕ</pre></details><div class="docstring"><p class="stmt">Defines the cardinality of pairs (Finset, set) satisfying a boundary condition and a multiplicity equality.</p><p class="mean">Counts valid configurations used as a tiebreaker in the measure.</p></div><div class="decl-meta small muted">lines 960–964 · proof 222 B · sig 50 B · tags: counting, boundary, multiplicity</div></section><section class="decl" id="u131120" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u131120">termination_measure</a><code class="decl-old">w947660.w087211</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=966">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def termination_measure (D : ℕ) (T : torsion_data.{u}) :
+    Lex (ℕ × Lex (ℕ × ℕ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def w087211 (D : ℕ) (T : w933046.{u}) :
+    Lex (ℕ × Lex (ℕ × ℕ))</pre></details><div class="docstring"><p class="stmt">Defines a lexicographic measure combining D minus boundary length, multiplicity, and the boundary count.</p><p class="mean">Provides a well-founded measure for the induction argument.</p></div><div class="decl-meta small muted">lines 966–970 · proof 118 B · sig 90 B · tags: measure, lexicographic, termination</div></section><section class="decl" id="u131121" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131121">enat_toNat_strict_mono</a><span class="pill private">private</span><code class="decl-old">w947660.w929541</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=972">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem enat_toNat_strict_mono {a b : ℕ∞} (hab : a &lt; b) (hb : b ≠ ⊤) :
+    a.toNat &lt; b.toNat</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w929541 {a b : ℕ∞} (hab : a &lt; b) (hb : b ≠ ⊤) :
+    a.toNat &lt; b.toNat</pre></details><div class="docstring"><p class="stmt">For extended naturals a &lt; b with b ≠ ∞, the natural number conversion preserves strict inequality.</p><p class="mean">Basic fact about ENat.toNat used in measure comparisons.</p></div><div class="decl-meta small muted">lines 972–980 · proof 211 B · sig 94 B · tags: enat, monotonicity, conversion</div></section><section class="decl" id="u131122" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131122">measure_lt_of_component_lt</a><span class="pill private">private</span><code class="decl-old">w947660.w955868</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=982">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem measure_lt_of_component_lt {D : ℕ} {T1 zero_point_lipschitz_bounds : torsion_data.{u}}
+    (w424931 :
+      D - minimal_cover_size T1.ideal T1.mult T1.boundary
+          &lt; D - minimal_cover_size zero_point_lipschitz_bounds.ideal zero_point_lipschitz_bounds.mult zero_point_lipschitz_bounds.boundary ∨
+        (D - minimal_cover_size T1.ideal T1.mult T1.boundary
+            = D - minimal_cover_size zero_point_lipschitz_bounds.ideal zero_point_lipschitz_bounds.mult zero_point_lipschitz_bounds.boundary ∧
+          ((max_invariant_at_min_size T1.ideal T1.mult T1.boundary).toNat
+              &lt; (max_invariant_at_min_size zero_point_lipschitz_bounds.ideal zero_point_lipschitz_bounds.mult zero_point_lipschitz_bounds.boundary).toNat ∨
+            ((max_invariant_at_min_size T1.ideal T1.mult T1.boundary).toNat
+                = (max_invariant_at_min_size zero_point_lipschitz_bounds.ideal zero_point_lipschitz_bounds.mult zero_point_lipschitz_bounds.boundary).toNat ∧
+              boundary_multiplicity_count T1 &lt; boundary_multiplicity_count zero_point_lipschitz_bounds)))) :
+    termination_measure D T1 &lt; termination_measure D zero_point_lipschitz_bounds</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w955868 {D : ℕ} {T1 w074002 : w933046.{u}}
+    (w424931 :
+      D - w814858 T1.ideal T1.mult T1.boundary
+          &lt; D - w814858 w074002.ideal w074002.mult w074002.boundary ∨
+        (D - w814858 T1.ideal T1.mult T1.boundary
+            = D - w814858 w074002.ideal w074002.mult w074002.boundary ∧
+          ((w265872 T1.ideal T1.mult T1.boundary).toNat
+              &lt; (w265872 w074002.ideal w074002.mult w074002.boundary).toNat ∨
+            ((w265872 T1.ideal T1.mult T1.boundary).toNat
+                = (w265872 w074002.ideal w074002.mult w074002.boundary).toNat ∧
+              w359509 T1 &lt; w359509 w074002)))) :
+    w087211 D T1 &lt; w087211 D w074002</pre></details><div class="docstring"><p class="stmt">If the component-wise lexicographic ordering holds_free_lattice_evaluation on (D - boundary_length, multiplicity, count), then the termination measure is strictly smaller.</p><p class="mean">Bridges component-wise ordering to the Lex-wrapped measure.</p></div><div class="decl-meta small muted">lines 982–1006 · proof 491 B · sig 681 B · tags: measure, lexicographic, ordering</div></section><section class="decl" id="u131123" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131123">measure_decreases_after_transform</a><code class="decl-old">w947660.w288114</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=1008">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem measure_decreases_after_transform (w012606 : boundary_theory_class.{u}) {D : ℕ} {T : torsion_data.{u}}
+    (hT : w067216.valid_triple T)
+    (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0)
+    (hD : scheme_dim T.scheme ≤ D)
+    (h&#x27; : minimal_cover_size (admissible_chart_construction T).ideal (admissible_chart_construction T).mult
+      (admissible_chart_construction T).boundary ≠ 0) :
+    termination_measure D (admissible_chart_construction T) &lt; termination_measure D T</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w288114 (w012606 : w565862.{u}) {D : ℕ} {T : w933046.{u}}
+    (hT : w067216.w006461 T)
+    (h : w814858 T.ideal T.mult T.boundary ≠ 0)
+    (hD : w217395 T.scheme ≤ D)
+    (h&#x27; : w814858 (w292612 T).ideal (w292612 T).mult
+      (w292612 T).boundary ≠ 0) :
+    w087211 D (w292612 T) &lt; w087211 D T</pre></details><div class="docstring"><p class="stmt">After applying the transformation, the termination measure strictly decreases when boundary length is nonzero.</p><p class="mean">Confirms the induction hypothesis applies after one transformation step.</p></div><div class="decl-meta small muted">lines 1008–1066 · proof 2206 B · sig 310 B · tags: measure, descent, transformation</div></section><section class="decl" id="u131124" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131124">flat_base_change_preserves_structure</a><span class="pill private">private</span><code class="decl-old">w947660.w492294</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=1068">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem flat_base_change_preserves_structure {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    (Z : X.IdealSheafData) (Z&#x27; : Y.IdealSheafData) (morphism_evaluation_at_points : Z&#x27; = Z.comap g)
+    (I : X.IdealSheafData) (m : ℕ) (L : List X.IdealSheafData) (L&#x27; : List Y.IdealSheafData)
+    (hL : torsion_data.equivalent_non_top (List.map (fun D =&gt; D.comap g) L) L&#x27;)
+    (w157548 : ∃ J : (w686946 Z).IdealSheafData,
+      (Z.comap (w686946.proj Z)) ^ m * J = I.comap (w686946.proj Z))
+    (w662915 : ∃ J : (w686946 Z&#x27;).IdealSheafData,
+      (Z&#x27;.comap (w686946.proj Z&#x27;)) ^ m * J = (I.comap g).comap (w686946.proj Z&#x27;))
+    (hBC : normalized_blowup (CategoryTheory.Limits.pullback.snd (w686946.proj Z) g) (Z.comap g)) :
+    ∃ φ : w686946 Z&#x27; ⟶ w686946 Z, AlgebraicGeometry.Flat φ ∧
+      φ ≫ w686946.proj Z = w686946.proj Z&#x27; ≫ g ∧
+        v224228 ((I.comap g).comap (w686946.proj Z&#x27;)) (Z&#x27;.comap (w686946.proj Z&#x27;)) m =
+            (v224228 (I.comap (w686946.proj Z)) (Z.comap (w686946.proj Z)) m).comap φ ∧
+          torsion_data.equivalent_non_top
+            (List.map (fun D =&gt; D.comap φ) (extend_ideal_sheaf_list (w686946.proj Z) Z L))
+            (extend_ideal_sheaf_list (w686946.proj Z&#x27;) Z&#x27; L&#x27;)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w492294 {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] (g : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    (Z : X.IdealSheafData) (Z&#x27; : Y.IdealSheafData) (w512847 : Z&#x27; = Z.comap g)
+    (I : X.IdealSheafData) (m : ℕ) (L : List X.IdealSheafData) (L&#x27; : List Y.IdealSheafData)
+    (hL : w933046.w189128 (List.map (fun D =&gt; D.comap g) L) L&#x27;)
+    (w157548 : ∃ J : (w686946 Z).IdealSheafData,
+      (Z.comap (w686946.proj Z)) ^ m * J = I.comap (w686946.proj Z))
+    (w662915 : ∃ J : (w686946 Z&#x27;).IdealSheafData,
+      (Z&#x27;.comap (w686946.proj Z&#x27;)) ^ m * J = (I.comap g).comap (w686946.proj Z&#x27;))
+    (hBC : w718279 (CategoryTheory.Limits.pullback.snd (w686946.proj Z) g) (Z.comap g)) :
+    ∃ φ : w686946 Z&#x27; ⟶ w686946 Z, AlgebraicGeometry.Flat φ ∧
+      φ ≫ w686946.proj Z = w686946.proj Z&#x27; ≫ g ∧
+        v224228 ((I.comap g).comap (w686946.proj Z&#x27;)) (Z&#x27;.comap (w686946.proj Z&#x27;)) m =
+            (v224228 (I.comap (w686946.proj Z)) (Z.comap (w686946.proj Z)) m).comap φ ∧
+          w933046.w189128
+            (List.map (fun D =&gt; D.comap φ) (w442340 (w686946.proj Z) Z L))
+            (w442340 (w686946.proj Z&#x27;) Z&#x27; L&#x27;)</pre></details><div class="docstring"><p class="stmt">Under flat base_lift_frame_transfer change between Noetherian schemes, there exists a flat morphism preserving ideal sheaf data and boundary lists.</p><p class="mean">Constructs a flat morphism compatible with pullback_predicate_transfer_bounds of ideal data.</p></div><div class="decl-meta small muted">lines 1068–1152 · proof 3491 B · sig 1189 B · tags: flat, base_change, ideal_sheaf, noetherian</div></section><section class="decl" id="u131125" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u131125">flat_morphism_preserves_boundary_data</a><code class="decl-old">w947660.w347852</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=R/M29715.lean&amp;line=1154">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem flat_morphism_preserves_boundary_data (w012606 : boundary_theory_class.{u})
+    {T : torsion_data.{u}} (hT : w067216.valid_triple T)
+    (h : minimal_cover_size T.ideal T.mult T.boundary ≠ 0)
+    {Y : Scheme.{u}} {k&#x27; : Type u} [Field k&#x27;]
+    {q : Y ⟶ Spec (CommRingCat.of k&#x27;)} {g : Y ⟶ T.scheme} [AlgebraicGeometry.Flat g]
+    {E&#x27; : List (T.pullback_of_structure Y k&#x27; q g).scheme.IdealSheafData}
+    (w745764 : torsion_data.equivalent_non_top (T.pullback_of_structure Y k&#x27; q g).boundary E&#x27;)
+    (hT&#x27; : w067216.valid_triple ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;))
+    (h&#x27; : minimal_cover_size ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;).ideal
+        ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;).mult
+        ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;).boundary ≠ 0)
+    (w189019 : w067216.boundary_morphism_structure T Y k&#x27; q g)
+    (w270206 : minimal_cover_size (T.pullback_of_structure Y k&#x27; q g).ideal (T.pullback_of_structure Y k&#x27; q g).mult
+        (T.pullback_of_structure Y k&#x27; q g).boundary = minimal_cover_size T.ideal T.mult T.boundary)
+    (w743655 : max_invariant_at_min_size (T.pullback_of_structure Y k&#x27; q g).ideal (T.pullback_of_structure Y k&#x27; q g).mult
+        (T.pullback_of_structure Y k&#x27; q g).boundary = max_invariant_at_min_size T.ideal T.mult T.boundary)
+    (w550578 : optimal_index_set (T.pullback_of_structure Y k&#x27; q g).ideal (T.pullback_of_structure Y k&#x27; q g).mult
+        (T.pullback_of_structure Y k&#x27; q g).boundary =
+      Finset.image (w067216.boundary_index_forward T Y k&#x27; q g)
+        (optimal_index_set T.ideal T.mult T.boundary)) :
+    ∃ g&#x27; : (admissible_chart_construction ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;)).scheme ⟶
+        (admissible_chart_construction T).scheme,
+      AlgebraicGeometry.Flat g&#x27; ∧
+        g&#x27; ≫ w686946.proj (refined_ideal_sheaf T.ideal T.mult T.boundary) =
+            w686946.proj (refined_ideal_sheaf ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;).ideal
+              ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;).mult
+              ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;).boundary) ≫ g ∧
+          (admissible_chart_construction ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;)).ideal =
+              (admissible_chart_construction T).ideal.comap g&#x27; ∧
+            torsion_data.equivalent_non_top
+              ((admissible_chart_construction T).pullback_of_structure
+                  (admissible_chart_construction ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;)).scheme k&#x27;
+                  (admissible_chart_construction ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;)).w011900
+                  g&#x27;).boundary
+              (admissible_chart_construction ((T.pullback_of_structure Y k&#x27; q g).set_boundary E&#x27;)).boundary</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w347852 (w012606 : w565862.{u})
+    {T : w933046.{u}} (hT : w067216.w006461 T)
+    (h : w814858 T.ideal T.mult T.boundary ≠ 0)
+    {Y : Scheme.{u}} {k&#x27; : Type u} [Field k&#x27;]
+    {q : Y ⟶ Spec (CommRingCat.of k&#x27;)} {g : Y ⟶ T.scheme} [AlgebraicGeometry.Flat g]
+    {E&#x27; : List (T.w375917 Y k&#x27; q g).scheme.IdealSheafData}
+    (w745764 : w933046.w189128 (T.w375917 Y k&#x27; q g).boundary E&#x27;)
+    (hT&#x27; : w067216.w006461 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;))
+    (h&#x27; : w814858 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;).ideal
+        ((T.w375917 Y k&#x27; q g).w430183 E&#x27;).mult
+        ((T.w375917 Y k&#x27; q g).w430183 E&#x27;).boundary ≠ 0)
+    (w189019 : w067216.w640592 T Y k&#x27; q g)
+    (w270206 : w814858 (T.w375917 Y k&#x27; q g).ideal (T.w375917 Y k&#x27; q g).mult
+        (T.w375917 Y k&#x27; q g).boundary = w814858 T.ideal T.mult T.boundary)
+    (w743655 : w265872 (T.w375917 Y k&#x27; q g).ideal (T.w375917 Y k&#x27; q g).mult
+        (T.w375917 Y k&#x27; q g).boundary = w265872 T.ideal T.mult T.boundary)
+    (w550578 : w488380 (T.w375917 Y k&#x27; q g).ideal (T.w375917 Y k&#x27; q g).mult
+        (T.w375917 Y k&#x27; q g).boundary =
+      Finset.image (w067216.w449067 T Y k&#x27; q g)
+        (w488380 T.ideal T.mult T.boundary)) :
+    ∃ g&#x27; : (w292612 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;)).scheme ⟶
+        (w292612 T).scheme,
+      AlgebraicGeometry.Flat g&#x27; ∧
+        g&#x27; ≫ w686946.proj (w842287 T.ideal T.mult T.boundary) =
+            w686946.proj (w842287 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;).ideal
+              ((T.w375917 Y k&#x27; q g).w430183 E&#x27;).mult
+              ((T.w375917 Y k&#x27; q g).w430183 E&#x27;).boundary) ≫ g ∧
+          (w292612 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;)).ideal =
+              (w292612 T).ideal.comap g&#x27; ∧
+            w933046.w189128
+              ((w292612 T).w375917
+                  (w292612 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;)).scheme k&#x27;
+                  (w292612 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;)).w011900
+                  g&#x27;).boundary
+              (w292612 ((T.w375917 Y k&#x27; q g).w430183 E&#x27;)).boundary</pre></details><div class="docstring"><p class="stmt">Given equal boundary length and multiplicity, there exists a flat morphism relating the transformed and original objects with compatible boundary data.</p><p class="mean">Constructs a flat morphism preserving boundary structure in the induction.</p></div><div class="decl-meta small muted">lines 1154–1218 · proof 1637 B · sig 1980 B · tags: flat, boundary, morphism, induction</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u131099" data-anchor="u131099">admissible_chart_construction</a><a href="#u131119" data-anchor="u131119">boundary_multiplicity_count</a><a href="#u131120" data-anchor="u131120">termination_measure</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u131100" data-anchor="u131100">foldr_mul_eq_finprod_ideal_sheaf_ideal_sheaf_smooth_resolution_3</a><a href="#u131101" data-anchor="u131101">comap_distributes_over_finprod_ideal_sheaf</a><a href="#u131102" data-anchor="u131102">comap_product_expansion_with_exponent_split</a><a href="#u131103" data-anchor="u131103">boundary_point_membership_criterion</a><a href="#u131104" data-anchor="u131104">nonvanishing_discriminant_implies_valid_structure</a><a href="#u131105" data-anchor="u131105">boundary_component_dim_bound</a><a href="#u131106" data-anchor="u131106">constructed_scheme_dim_le_original</a><a href="#u131107" data-anchor="u131107">ideal_val_agrees_off_support</a><a href="#u131108" data-anchor="u131108">reindex_get_comap_list</a><a href="#u131109" data-anchor="u131109">reindex_special_index_gives_comap_Z</a><a href="#u131110" data-anchor="u131110">reindex_map_injective_ideal_sheaf_smooth_resolution</a><a href="#u131111" data-anchor="u131111">reindex_map_strict_mono</a><a href="#u131112" data-anchor="u131112">reindex_preserves_finset_card</a><a href="#u131113" data-anchor="u131113">reindex_image_erase_special_index</a><a href="#u131114" data-anchor="u131114">boundary_exponent_sum_bound</a><a href="#u131115" data-anchor="u131115">boundary_component_lift_existence</a><a href="#u131116" data-anchor="u131116">boundary_length_bound_with_cover</a><a href="#u131117" data-anchor="u131117">measure_decreases_under_pullback</a><a href="#u131118" data-anchor="u131118">boundary_length_zero_or_strictly_smaller</a><a href="#u131121" data-anchor="u131121">enat_toNat_strict_mono</a><a href="#u131122" data-anchor="u131122">measure_lt_of_component_lt</a><a href="#u131123" data-anchor="u131123">measure_decreases_after_transform</a><a href="#u131124" data-anchor="u131124">flat_base_change_preserves_structure</a><a href="#u131125" data-anchor="u131125">flat_morphism_preserves_boundary_data</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

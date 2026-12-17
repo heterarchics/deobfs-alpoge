@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/theta_transform_formula.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/theta_transform_formula.lean (project-01; old path P/M23592.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M23592.lean" data-proposed="Modules/theta_transform_formula.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/theta_transform_formula.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/theta_transform_formula.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M23592.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/theta_transform_formula.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M23592.lean</code> · old module <code>P.M23592</code> · proposed module <code>Modules.theta_transform_formula</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">61 lines</span>
+    <span class="pill">3,073 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/bordered_matrix_extension.html">Modules/bordered_matrix_extension.lean</a> <span class="small muted">old: P/M37928.lean</span></li><li><a href="../../../docs/project-01/Modules/norm_of_theta_function_gaussian_theta_transformations.html">Modules/norm_of_theta_function_gaussian_theta_transformations.lean</a> <span class="small muted">old: P/M50379.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/theta_shifted_tendsto.html">Modules/theta_shifted_tendsto.lean</a> <span class="small muted">old: P/M23735.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u29680"><span class="mini-kind">theorem</span> snoc_vec_mul_quadratic_form</a></li><li><a href="#u29681"><span class="mini-kind">theorem</span> snoc_dot_snoc</a></li><li><a href="#u29682"><span class="mini-kind">theorem</span> theta_transform_formula</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u29680" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u29680">snoc_vec_mul_quadratic_form</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.v281166.w953117</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M23592.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem snoc_vec_mul_quadratic_form (τ : Matrix (Fin g) (Fin g) ℂ) (w : Fin g → ℂ) (σ : ℂ)
+    (u : Fin g → ℂ) (v : ℂ) :
+    Fin.snoc (α := fun _ =&gt; ℂ) u v ⬝ᵥ bordered_matrix_extension τ w σ *ᵥ Fin.snoc (α := fun _ =&gt; ℂ) u v =
+      u ⬝ᵥ τ *ᵥ u + 2 * v * (u ⬝ᵥ w) + σ * v ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w953117 (τ : Matrix (Fin g) (Fin g) ℂ) (w : Fin g → ℂ) (σ : ℂ)
+    (u : Fin g → ℂ) (v : ℂ) :
+    Fin.snoc (α := fun _ =&gt; ℂ) u v ⬝ᵥ w422637 τ w σ *ᵥ Fin.snoc (α := fun _ =&gt; ℂ) u v =
+      u ⬝ᵥ τ *ᵥ u + 2 * v * (u ⬝ᵥ w) + σ * v ^ 2</pre></details><div class="docstring"><p class="stmt">For vectors u,v appended with snoc, the dot product with (τ*w + σ·vector) equals u⬝τu + 2v(u⬝w) + σv².</p><p class="mean">Expands a quadratic form on a snoc-extended vector.</p></div><div class="decl-meta small muted">lines 16–26 · proof 440 B · sig 288 B · tags: matrix, quadratic form, vector, snoc</div></section><section class="decl" id="u29681" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u29681">snoc_dot_snoc</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.v281166.w265932</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M23592.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem snoc_dot_snoc (u a : Fin g → ℂ) (v b : ℂ) :
+    Fin.snoc (α := fun _ =&gt; ℂ) u v ⬝ᵥ Fin.snoc (α := fun _ =&gt; ℂ) a b = u ⬝ᵥ a + v * b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w265932 (u a : Fin g → ℂ) (v b : ℂ) :
+    Fin.snoc (α := fun _ =&gt; ℂ) u v ⬝ᵥ Fin.snoc (α := fun _ =&gt; ℂ) a b = u ⬝ᵥ a + v * b</pre></details><div class="docstring"><p class="stmt">The dot product of two snoc-extended vectors equals the dot product of their bases plus the product of their last entries.</p><p class="mean">Decomposes dot product of snoc-extended vectors.</p></div><div class="decl-meta small muted">lines 28–31 · proof 50 B · sig 160 B · tags: dot product, snoc, vector</div></section><section class="decl" id="u29682" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u29682">theta_transform_formula</a><code class="decl-old">w439130.w611278.v281166.w209857</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M23592.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem theta_transform_formula (hM : 0 &lt; M) {τ : Matrix (Fin g) (Fin g) ℂ} {w : Fin g → ℂ} {σ : ℂ}
+    (h : w137641 (bordered_matrix_extension τ w σ)) (c : w935068 g M) (e e&#x27; : Fin M) :
+    theta_series_zero_linear_term M (bordered_matrix_extension τ w σ) (extend_pair_by_last_cases c e e&#x27;) =
+      ∑&#x27; k : ℤ, cexp (Real.pi * I * σ * ((k : ℂ) + ((e : ℕ) : ℂ) / M) ^ 2 +
+          2 * Real.pi * I * ((k : ℂ) + ((e : ℕ) : ℂ) / M) * ((e&#x27; : ℕ) : ℂ) / M) *
+        theta_series_with_shift_gaussian_theta_transformations_3 M τ (((k : ℂ) + ((e : ℕ) : ℂ) / M) • w) c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w209857 (hM : 0 &lt; M) {τ : Matrix (Fin g) (Fin g) ℂ} {w : Fin g → ℂ} {σ : ℂ}
+    (h : w137641 (w422637 τ w σ)) (c : w935068 g M) (e e&#x27; : Fin M) :
+    w667951 M (w422637 τ w σ) (w758410 c e e&#x27;) =
+      ∑&#x27; k : ℤ, cexp (Real.pi * I * σ * ((k : ℂ) + ((e : ℕ) : ℂ) / M) ^ 2 +
+          2 * Real.pi * I * ((k : ℂ) + ((e : ℕ) : ℂ) / M) * ((e&#x27; : ℕ) : ℂ) / M) *
+        w304546 M τ (((k : ℂ) + ((e : ℕ) : ℂ) / M) • w) c</pre></details><div class="docstring"><p class="stmt">A theta-series transform equals a sum over integers k_flat_polynomial_setup of exponential factors times a theta function evaluated at_matrix_step_filtration_foundations a scaled vector.</p><p class="mean">Gives the Poisson summation formula for theta functions.</p></div><div class="decl-meta small muted">lines 33–63 · proof 1464 B · sig 462 B · tags: theta function, Poisson summation, modular form</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u29680" data-anchor="u29680">snoc_vec_mul_quadratic_form</a><a href="#u29681" data-anchor="u29681">snoc_dot_snoc</a><a href="#u29682" data-anchor="u29682">theta_transform_formula</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

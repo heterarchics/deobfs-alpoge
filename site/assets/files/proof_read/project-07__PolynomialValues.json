@@ -1,0 +1,145 @@
+{
+ "spine": "project-07__PolynomialValues",
+ "project": "project-07",
+ "statement": "PolynomialValues",
+ "status": "ok",
+ "prompt_est_tokens": 108995,
+ "result": {
+  "statement_plain": "The public goal `PolynomialValues.Statement` is the conjunction `FewValues ∧ Sectors`. (1) FewValues (`FewIfBelow`, internally `w678157`): every bivariate rational polynomial f whose values at integer pairs are bounded below satisfies a Landau-type density bound — there is C such that for every N ≥ 2, any finite set T of values `val(f)(z)` (z ∈ ℤ×ℤ) with |value| ≤ N has cardinality ≤ C·N/√(log N). (2) Sectors is the conjunction of DegreeTwo (`w857601`) — for every polar sector s < t, any real bivariate polynomial f that bijects the integer points of the sector onto ℕ has total degree 2 — and SectorPacking (`w519749`) — if a real bivariate polynomial f bijects {(x,y) ∈ ℕ×ℕ : y ≤ αx} onto ℕ with α > 0, then totalDegree f = 2 and α is not irrational.",
+  "proof_sketch": "The public theorem is assembled from two depth-0 glue theorems, `w364194.w765667 : FewValues` and `w338165.w765667 : Sectors` (the final `Statement` theorem itself is not among the shown declarations; we assume it is the pair of these two).\n\n**Step 0 — unfolding (rfl boilerplate).** `FewValues` is definitionally `FewIfBelow` (`w364194.w501384`), which is definitionally `w678157` (`w364194.w118672`); `Sectors` is definitionally `w857601 ∧ w519749` (`w338165.w118672`, `w338165.w010118`, `w338165.w394553`). The glue theorems transport along these rfl-equalities with `Eq.mpr`.\n\n**Step 1 — FewValues via the master theorem.** `w627533 : w678157 := (w067306 v511422 w305037).2.1`. The master deduction `w067306 (J : w141201) (K : w227225) : w374878 ∧ w678157 ∧ w237231 ∧ w508086` (itself `w652370.w067306 J K`, a field of the 50-field bundle `w626428.w652370 : w836271`) takes two hypotheses and returns a four-fold conjunction; the second component `.2.1` is exactly `FewIfBelow`.\n\n**Step 2 — hypothesis J (Wronskian subgrowth), `v511422 : w141201 := w063968 _ _ w585511`.** For g₁, g₂, ε > 0, set W = pderiv₀ g₁·pderiv₁ g₂ − pderiv₁ g₁·pderiv₀ g₂. If W = 0 the bound is trivial. Otherwise clear denominators (`w899999`), build a nonzero auxiliary integer polynomial E as a product over a finite set of candidate polynomials (`w998951`), and set H = g₁·g₂·W·E. A growth hypothesis (`w102697`) plus a frame-determinant identity (`w449595`) and height estimates (`w160270`, `w376017`) give log|W(z)/(g₁(z)g₂(z))| ≤ K₁ + K₀ + ε·log(height(z)); exponentiating yields |W(z)| ≤ C·height(z)^ε·|g₁(z)g₂(z)| with height = `v115716`.\n\n**Step 3 — hypothesis K (zero-set counting), `w305037 : w227225 := w455070 _ w305037`.** `w455070` sets n = max 2 (max H.totalDegree ⌈1/ε⌉₊), applies the iterated-growth counting hypothesis at n to get card ≤ K n · Y^(1/(n+1)), and weakens 1/(n+1) ≤ ε by `gcongr`.\n\n**Step 4 — SectorPacking, `w849908 : w519749 := w652370.top w626428.w652370 v511422 w305037`.** This applies the `top` field of the SectorPacking bundle `w519749.w652370 : w836271` to the FewValues bundle and the same J, K. Inside the bundle the mathematical content is: `w825190 : w707102` performs the dual-functional reduction (φ with φ(1)=1 via `Module.Projective.exists_dual_eq_one`, F := `w538346 φ f`, evaluation agreement `w821439`, interpolation f = map (algebraMap ℚ ℝ) F by grid vanishing, transfer of the bijection, application of the rational-coefficient result); `w230542 : w137102` proves α rational by identifying the leading coefficient via the counting lemma `w303810` (c = α/(2p(p+qα))) and the lattice-count asymptotics `w025488`; `w230542` also uses `w258032` and `w631905`.\n\n**Step 5 — DegreeTwo, `w303375 : w857601`.** The proof is a single term: `w857866 v036057 (w476483 h.w971852 (w517780 …) (w437909 …))`, where h = `w626428.w652370` and n = `w519749.w652370` supply the ~20 bundle fields. `w857866 : w500551 = v468098 → w885164 → w857601`: given a sector s < t and a bijection, `v036057` exhibits S as a finite union of linear-transform sets; pick a frame p and k ≥ 1/p.α; build φ and F as in Step 4; prove f = map (algebraMap ℚ ℝ) F by the grid-vanishing lemma `w611123` applied to the lattice points `w623496 p k`; transfer the bijection to `w406773 F S`; conclude totalDegree F = 2 from the rational-coefficient hypothesis `w039027` (an instance of `w885164`), using that totalDegree is preserved under `map (algebraMap ℚ ℝ)`.\n\n**Step 6 — the sector frame existence `v036057 : v468098`.** By `exists_nat_ge (t−s)` choose n ≥ t−s and apply `w914306` by induction on n: base case width ≤ 1 via `w769319`; inductive step splits the sector at angle s+1 (`w202873`) and combines the two pieces with the induction hypothesis.\n\n**Step 7 — the rational-coefficient degree core, `w476483 : w781260` (i.e. `w576023 → w781205 → w059150 → w885164`).** Given the three hypotheses and f, S with a bijection: (a) `w433671` gives 2 ≤ totalDegree (degree ≤ 1 would make f affine, and `w223428`+`w696381` produce two distinct points of S with equal value, contradicting injectivity); (b) assuming totalDegree ≥ 3, the parametrization hypothesis `w059150` yields a finite set L of polynomial pairs and n₀; (c) the lattice map `w623496 p k` (k ≥ 1/p.α) lands in S (`w296665`); (d) `w109397` (from `w576023`) produces (x,y) whose image avoids all polynomial evaluations in L ∪ (first n₀ preimages); (e) injectivity/surjectivity of the bijection then yields a contradiction.\n\n**Step 8 — the few-values input, `w517780 : w907936`.** Builds `w731249` (bounded_value_set_cardinality) by induction over the list P of sector frames: the nil case is trivial; the cons step applies `w508905` (nonnegative polynomial of degree ≥ 3 on a subgrid satisfies the counting bound) and the union-closure lemma `v005054`; the degenerate case `v820467` (composition or Pell-type form) is excluded using the hypothesis `w896614`/`w374878` (range is not ℕ).\n\n**Step 9 — the counting core, `w437909 : w512640` (`w048710 → w059150`).** From `rational_value_counting_bound` get L, C'; from `witnessed_periodic` (`w573707`) get a period D such that the witnessed predicate is periodic mod D beyond n₁; from `exceptional_count_bound` (`w171817`) the unwitnessed n ≤ N are bounded by C·N^(1−δ) + C'·N^(1/2); periodicity produces k+1 unwitnessed values m+jD ≤ N = m+kD; the asymptotic comparison `w357192` (C·N^(1−δ)+C'·N^(1/2) < N/P for large N) gives the contradiction.\n\n**Step 10 — glue.** `w338165.w765667 := Eq.mpr w118672 ⟨w303375, w849908⟩` and `w364194.w765667 := Eq.mpr w118672 w627533`; the public `Statement` is the pair of these.",
+  "key_lemmas": [
+   {
+    "lean": "w439130.v648205.w626428.w067306",
+    "claim": "From J (Wronskian subgrowth w141201) and K (zero-set counting w227225) one obtains range_not_natural_numbers ∧ FewIfBelow ∧ mv_poly_pairing_uniqueness ∧ no_bijection_to_ℚ.",
+    "role": "Master deduction; its second component proves FewValues."
+   },
+   {
+    "lean": "w439130.v648205.w626428.v511422",
+    "claim": "Wronskian-like determinant of two bivariate rational polynomials is bounded by C·height^ε·|g₁g₂| (proved via w063968).",
+    "role": "Hypothesis J of the master theorem."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w305037",
+    "claim": "Integer points where a nonzero H vanishes off positive-degree rational curves have counting bound C·Y^ε (proved via w455070).",
+    "role": "Hypothesis K of the master theorem."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w627533",
+    "claim": "FewIfBelow holds: (w067306 v511422 w305037).2.1.",
+    "role": "Internal proof of the FewValues half."
+   },
+   {
+    "lean": "w439130.v648205.w519749.w849908",
+    "claim": "SectorPacking: w652370.top applied to the FewValues bundle and J, K.",
+    "role": "Proves the SectorPacking half."
+   },
+   {
+    "lean": "w439130.v648205.w540248.w303375",
+    "claim": "DegreeTwo: w857866 v036057 (w476483 …), a long term assembling bundle fields.",
+    "role": "Proves the DegreeTwo half."
+   },
+   {
+    "lean": "w439130.v648205.w540248.v036057",
+    "claim": "Every polar sector's integer-point set is a finite union of linear-transform sets (induction on width via w914306).",
+    "role": "First argument of w857866; geometric input."
+   },
+   {
+    "lean": "w439130.v648205.w540248.w857866",
+    "claim": "v468098 → w885164 → w857601: reduces a real-coefficient f to a rational-coefficient F via a dual functional, interpolates f = map (algebraMap ℚ ℝ) F by grid vanishing (w611123), transfers the bijection, and applies the rational result.",
+    "role": "Main reduction step of DegreeTwo."
+   },
+   {
+    "lean": "w439130.v648205.w540248.w476483",
+    "claim": "w576023 → w781205 → w059150 → w885164: rules out totalDegree ≥ 3 using w433671 (lower bound 2), the lattice map w623496, and w109397 (avoiding finitely many polynomial pairs).",
+    "role": "Builds the rational-coefficient degree-two hypothesis."
+   },
+   {
+    "lean": "w439130.v648205.w540248.w517780",
+    "claim": "Seven-hypothesis chain implies the high-degree bijection property; builds w731249 by induction over sector frames using w508905 and excluding v820467.",
+    "role": "Few-values input to the degree argument."
+   },
+   {
+    "lean": "w439130.v648205.w540248.w437909",
+    "claim": "w048710 → w059150: periodicity (w573707) plus exceptional counting (w171817) and asymptotics (w357192) contradict the density estimate.",
+    "role": "Counting/packing core ruling out degree ≥ 3."
+   },
+   {
+    "lean": "w439130.v648205.w519749.w825190",
+    "claim": "Dual-functional reduction for the line sector: f = map (algebraMap ℚ ℝ) F, bijection transfer, rational conclusion.",
+    "role": "Analogous reduction inside the SectorPacking bundle."
+   },
+   {
+    "lean": "w439130.v648205.w519749.w230542",
+    "claim": "For a degree-2 form c(px+qy)²+dx+ey+g bijecting the α-line onto ℕ, α = c·(2p(p+qα)) via w303810, hence α is rational.",
+    "role": "Rationality of α in SectorPacking."
+   },
+   {
+    "lean": "w364194.w765667",
+    "claim": "PolynomialValues.FewValues := Eq.mpr w118672 w627533.",
+    "role": "Depth-0 glue for the public statement."
+   },
+   {
+    "lean": "w338165.w765667",
+    "claim": "PolynomialValues.Sectors := Eq.mpr w118672 ⟨w303375, w849908⟩.",
+    "role": "Depth-0 glue for the public statement."
+   }
+  ],
+  "proof_techniques": [
+   "Reduction of real coefficients to rational coefficients via a ℚ-linear functional φ : ℝ with φ(1)=1 and coefficient-wise dual polynomial (dual_coefficient_monomial_sum), then interpolation f = map (algebraMap ℚ ℝ) F by multivariate grid-vanishing.",
+   "Wronskian/partial-derivative determinant bounds with height functions and place-by-place (infinite and finite places of ℚ) frame determinant identities.",
+   "Iterated growth / counting: applying a counting hypothesis at a parameter n = max(deg, ⌈1/ε⌉) and weakening exponents.",
+   "Periodicity of a witnessed predicate modulo a period D (product of denominators) plus an exceptional-counting bound C·N^(1−δ)+C'·N^(1/2) and an asymptotic comparison to derive contradictions.",
+   "Lattice parametrization w623496 of sector points via unimodular linear transforms (structure w558414) and avoidance of finitely many polynomial pairs (w109397).",
+   "Induction over a finite list of sector frames to build the bounded-value-set counting property, with union closure and exclusion of degenerate/Pell-type forms.",
+   "Definitional unfolding via rfl-equalities and Eq.mpr transport at the public-statement level."
+  ],
+  "verbosity_notes": [
+   "The entire mathematical content is hidden behind two ~50-field Prop structures (w626428.w836271 and w519749.w836271) with hashed field names; the public proofs are single terms projecting fields.",
+   "w303375 is a ~20-line `have` chain that merely re-applies bundle fields to each other before the final w857866 application; it is padding around one mathematical step.",
+   "The rfl-transport lemmas (w364194.w118672, w338165.w118672, etc.) and the Eq.mpr glue are pure boilerplate.",
+   "Counting bounds contain large explicit technical constants (1/60, 10/11, 48·n, 19/30, etc.) that are artifacts of the estimates, not of the statement.",
+   "w063968 (the Wronskian bound) is a ~150-line proof with place-by-place case analysis; it is the genuine mathematical core of hypothesis J.",
+   "Duplicate copies of the same argument appear (e.g. w470156 vs w502141, and private w171817/w573707 vs public w330555.w171817/w573707)."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w364194.w765667",
+    "why": "The Eq.mpr along an rfl-equality can be replaced by `show ... from w627533` or a direct `exact`, removing two rfl lemmas."
+   },
+   {
+    "lean": "w338165.w765667",
+    "why": "Same: the conjunction transport is definitional; a direct anonymous-constructor term suffices."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w627533",
+    "why": "The projection `.2.1` of a four-fold conjunction could be a named lemma `bounded_below_implies_density_bound` for readability."
+   },
+   {
+    "lean": "w439130.v648205.w540248.w303375",
+    "why": "The long have-chain only re-derives bundle fields; if the bundle exposed a direct field producing w857601 from v036057 and w885164, the proof would be one application."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w502141",
+    "why": "It is a verbatim copy of w470156 (same proof body); one should be deleted and the other reused."
+   }
+  ],
+  "remaining_gaps": [
+   "The final public theorem `PolynomialValues.Statement` is not among the shown declarations; we assume it is `⟨w364194.w765667, w338165.w765667⟩`.",
+   "In w849908 the term `w652370.top` is used, but the structure w519749.w836271 shown has no `top` field; the exact type/meaning of this deduction is unclear.",
+   "Similarly, w067306 calls `w652370.w067306`, but the field `w067306` is not listed in the shown 50-field structure w626428.w836271; the field list may be truncated or the field defined elsewhere.",
+   "The glossary describes v036057 as the step-indicator identity proving v468098 (variable elimination via partial derivatives), while the source shows it is the sector-frame existence statement (every sector is a finite union of transform sets, via w914306); the source reading is used here.",
+   "The interpolation step f = map (algebraMap ℚ ℝ) F inside w857866/w825190 relies on w611123 (grid vanishing) applied to lattice points w623496 p k; the precise choice of grid and degree bookkeeping is not fully pinned down at this depth.",
+   "The mathematical content of the ~50 fields of the two master structures (the actual heart of the FewValues and SectorPacking proofs) is opaque at this depth."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 135074,
+  "total_tokens": 145648,
+  "completion_tokens": 10574,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5142
+  }
+ },
+ "finish_reason": "stop"
+}

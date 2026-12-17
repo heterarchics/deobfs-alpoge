@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-zilber-pink__ZilberPinkConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-zilber-pink__ZilberPinkConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-zilber-pink__ZilberPinkConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-zilber-pink.html">project-zilber-pink</a> ·
+<strong>Statement:</strong> <a href="../cards/ZilberPinkConjecture.html">ZilberPinkConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-zilber-pink__ZilberPinkConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-zilber-pink__ZilberPinkConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-zilber-pink__ZilberPinkConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-zilber-pink__ZilberPinkConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>The public goal <code>ZilberPinkConjecture.Statement</code> is the four-fold conjunction <code>PureShimura.ZilberPink ∧ MixedShimura.ZilberPink ∧ PureShimuraBounds.EffectiveBound ∧ MixedShimuraBounds.EffectiveBound</code>. In ordinary terms it asserts: (1) the pure Zilber–Pink conjecture for period points of a pure Shimura variety attached to an integral Lie lattice <code>L</code> and an arithmetic group <code>Γ ≤ GL(n,ℤ)</code> (well-definedness of special subvarieties, finiteness of optimal/irreducible components, finiteness of the atypical critical cover); (2) the mixed analogue for mixed Shimura data <code>D = (L,w,u)</code>; (3) a <em>pure effective bound</em>: every closed subvariety is cut out by forms of weight ≤ δ and its optimal subvarieties are finitely many, with count bounded by <code>ack 22 (δ+s+1)</code>; (4) the <em>mixed effective bound</em> with <code>ack 26 (δ+s+1)</code>. The theorem <code>w078528.w765667 : ZilberPinkConjecture.Statement</code> proves all four from one master hypothesis object <code>w001137.both</code> (per the glossary, supplied unconditionally from the Langlands bundle / generalized RH), after transporting each public <code>Prop</code> to its internal twin through the equivalence <code>w430746.iff</code>.</p>
+<h2>Proof sketch</h2>
+<h2>0. Shape of the goal and the single bridge lemma</h2>
+<p><code>ZilberPinkConjecture.Statement</code> (Statements/ZilberPinkConjecture.lean:310) is literally <code>PureShimura.ZilberPink ∧ MixedShimura.ZilberPink ∧ PureShimuraBounds.EffectiveBound ∧ MixedShimuraBounds.EffectiveBound</code>. The depth-0 theorem</p>
+<p><code>w078528.w765667 : ZilberPinkConjecture.Statement := w430746.iff.mpr ⟨v556251.w581521.w418208, v556251.w175273.w418208, v556251.w811610.w341522, v556251.w837530.J.v785543⟩</code></p>
+<p>is a one-line application of the reverse direction of the equivalence <code>w430746.iff : Statement ↔ (w581521.w789668 ∧ w175273.w789668 ∧ w399838.w237394 ∧ w837530.w237394)</code> to a four-tuple of internal proofs. Comparing the public definitions with the internal ones shows why such an equivalence exists and is essentially trivial: <code>w715738 = periodPoints</code>, <code>v724242 = Arithmetic</code>, <code>v006856 = WellDefined</code>, <code>w989219 = Subvariety</code>, <code>w061664 = Optimal</code>, <code>w912452 = AtypFinite</code>, <code>v721114 = Small</code>, <code>v185394 = Index</code>, <code>w931419 = OptimalBound</code>, and <code>w228282.w924622 = OptimalSubvarieties.ZilberPinkHolds</code>; the internal names are alpha-equivalent copies of the public ones. (The source of <code>w430746.iff</code> is not in the provided listing; per the outline it is a nested <code>and_congr</code> of four component equivalences built from <code>tuple_to_lie_lattice</code>, <code>tuple_to_mixed_shimura_datum</code> and the four <code>*_eq</code> transports. <strong>Inference from the outline, not from shown code.</strong>) The four components are then supplied by four alias theorems.</p>
+<h2>1. The master hypothesis</h2>
+<p>All four components are functions of a single hypothesis object. <code>w001137.both</code> (glossary: <code>combined_hypotheses_holds_unconditionally</code>, defined as <code>h_implies_w632332 Langlands_conjectures_bundle_holds</code>, itself <code>implies_v724991 generalized_rh_nonvanishing_at_half</code>) is used in two ways:</p>
+<ul>
+<li>directly as a term of type <code>w386345.w632332</code> (structure with fields <code>w733844 : w280036</code>, <code>ch : w722121</code>) in steps 3 and 4;</li>
+<li>through its field <code>.w570199 : w435519.w632332</code> in steps 2 and 3 below. Note that <code>w386345.w632332</code> and <code>w435519.w632332</code> are <em>two distinct structures with identical fields</em>; the code converts between them with the anonymous constructor <code>⟨h⟩</code> (e.g. <code>w494587.top := fun h =&gt; w640837 ⟨h⟩</code>, <code>w837530.J.v785543 (h) := ... w039236 ⟨h⟩ ... w458819 ⟨h⟩ S n</code>). The projection <code>.w570199</code> is not shown in the provided source; its type <code>w435519.w632332</code> is forced by the application of <code>w175273.w948981.w762344</code>.</li>
+</ul>
+<h2>2. Pure Zilber–Pink (<code>v556251.w581521.w418208 : w581521.w789668</code>)</h2>
+<p><code>v556251.w581521.w418208 := (w175273.w948981.w762344 w001137.both.w570199).1.1</code>. The master theorem
+<code>w175273.w948981.w762344 : w435519.w632332 → (w581521.w789668 ∧ w581521.w361060 ∧ w581521.w042809 ∧ w581521.v949511) ∧ (w175273.w789668 ∧ w175273.w555635 ∧ w175273.w361060 ∧ w175273.w833730)</code>
+is <code>fun h =&gt; ⟨⟨w475972.w823203 h, w545008.v405800 h, w475972.w673434 h⟩, w175273.w948981.w874698 h⟩</code>. The projection <code>.1.1</code> selects the pure ZP component <code>w475972.w823203 h</code>, whose body is
+<code>w475972.w823203 : w435519.w632332 → w581521.w789668 := fun h =&gt; w475972.w197415 ⟨h.w733844, h.ch⟩ ()</code>.
+Here <code>⟨h.w733844, h.ch⟩</code> builds the two-field hypothesis structure <code>v790910</code> (the <code>w943192</code>/<code>w545008</code> version, <em>not</em> the one-field <code>w494587.v790910</code>), and <code>()</code> is the <code>Unit</code> argument: <code>w475972.w197415 (o : v790910) : w943192.w112121</code>, and <code>w112121</code> is <code>w789668</code> universally quantified over <code>Unit</code>, hence definitionally <code>w789668</code>. The body of <code>w197415</code> is opaque; per the outline it uses <code>Nonempty.elim (opaque_nonempty_state_machine o)</code> and then <code>implies_w112121</code> with <code>theorem_w943192_w486896</code>, <code>prop_n_for_all_structures</code>, <code>galois_descent_condition_w555257</code>. <strong>Deep engine, not expanded.</strong></p>
+<h2>3. Mixed Zilber–Pink (<code>v556251.w175273.w418208 : w175273.w789668</code>)</h2>
+<p>Same master theorem, projection <code>.2.1</code>, i.e. the first component of <code>w175273.w948981.w874698 h</code>:
+<code>w175273.w948981.w874698 : w435519.w632332 → w175273.w789668 ∧ w175273.w555635 ∧ w175273.w361060 ∧ w175273.w833730 := fun h =&gt; w175273.w948981.w589551 (w475972.w596958 h)</code>.
+<code>w475972.w596958 (h) : ∃ S, w581521.v116446 S</code> produces the special cover object, and <code>w175273.w948981.w589551 (h : ∃ S, v116446 S) : w789668 ∧ w555635 ∧ w361060 ∧ w833730</code> converts existence into the conjunction; its first component is the mixed ZP statement. Both bodies are opaque (outline: <code>opaque_existence_of_property</code>, <code>existence_implies_main_unconditional</code>). <strong>Deep engines, not expanded.</strong></p>
+<h2>4. Pure effective bound (<code>v556251.w811610.w341522 : w399838.w237394</code>)</h2>
+<p><code>v556251.w811610.w341522 := w811610.w341522 w001137.both</code>, where
+<code>w811610.w341522 : w386345.w632332 → w399838.w237394 := fun h =&gt; (w494587.top h).w079754</code> and <code>w494587.top : w386345.w632332 → w399838.J.w798481 := fun h =&gt; w640837 ⟨h⟩</code>.
+So the pure Ackermann-22 bound is simply the field <code>w079754 : w399838.w237394</code> of the six-field record <code>w399838.J.w798481</code> (fields <code>w079754, w243037, w910270, w196243, w852761, w703992</code>), built by <code>w494587.w640837 (o : v790910) : w399838.J.w798481</code> from the one-field hypothesis structure <code>⟨h⟩</code>. The body of <code>w640837</code> is opaque; per the outline it is <code>(universal_constructible_structure_exists (prop_811516_of_042989 o)).elim fun S n =&gt; ⟨...⟩</code> with the six components supplied by <code>galois_descent_property_holds</code>, <code>w374723_holds</code>, <code>w170950_holds_w423213</code>, <code>v227629_holds</code>, <code>w624524_holds</code>, <code>w363232_holds</code>. <strong>Deep engine, not expanded.</strong></p>
+<h2>5. Mixed effective bound (<code>v556251.w837530.J.v785543 : w837530.w237394</code>)</h2>
+<p><code>v556251.w837530.J.v785543 := w837530.J.v785543 w001137.both</code>, where
+<code>w837530.J.v785543 (h : w386345.w632332) : w237394 := (w399838.w801752 (w039236 ⟨h⟩)).elim fun S n =&gt; mid (w458819 ⟨h⟩ S n)</code>.
+Chain of visible steps:</p>
+<ol>
+<li><code>w494587.w039236 (o : v790910) : w399838.w811516 w399838.w042989 := w558048 (w831783 o)</code>. Here <code>w831783 (o) : w196953 6 (9+798) fun F =&gt; w399838.w811516 F</code> is the iterated hypothesis at index 6, argument 807, and <code>w399838.J.w558048 (h : w196953 m i w811516) (a : 6 ≤ m ∧ m ≤ 11 := by decide) (b : i ≤ 9000 := by decide) : w811516 w042989</code> transfers it to the target, with the numeric side conditions discharged by <code>decide</code>.</li>
+<li><code>w399838.w801752 (h : w811516 w042989) : ∃ S, w451509 w042989 S ∧ ∀ D, w102596 (S.C D) := ⟨_, h.choose_spec, fun _ =&gt; ⟨h, rfl⟩⟩</code>. This is a <code>Classical.choose</code>-style extraction: the witness is <code>h.choose</code>, the first property is <code>h.choose_spec</code>, and the second is a definitional trick (<code>w102596 (S.C D)</code> is satisfied by <code>h</code> itself with <code>rfl</code>).</li>
+<li><code>.elim fun S n =&gt; ...</code> destructs the existential, giving the cover <code>S : w581521.w911996</code> and <code>n : w399838.J.w645653 S</code> (the <code>strong_bound_def</code> property).</li>
+<li><code>w837530.J.w458819 (o : v790910) (S) (n : w645653 S) : w743781 S</code> is a <em>huge anonymous constructor</em> (~20 fields) assembling the <code>good_structure_w743781</code> record; most components are wrapped as <code>up (theorem o S n) 16 900</code> (a transfer of <code>w196953 16 900</code> facts) and some are combined with <code>w837530.J.w464246 (h : w196953 m i X) (h&#39; : w196953 m i Y) : w196953 m i fun F =&gt; X F ∧ Y F</code>. It also converts the two-field <code>o</code> to the one-field structure via <code>w494587.w895393 (o) : w475972.v790910</code>.</li>
+<li><code>mid</code> (opaque) turns <code>w743781 S</code> into the Ackermann-26 bound <code>w837530.w237394</code>. <strong>Deep engine, not expanded.</strong></li>
+</ol>
+<h2>6. Assembly</h2>
+<p><code>w430746.iff.mpr</code> consumes the four aliases and yields <code>ZilberPinkConjecture.Statement</code>. No further work: the theorem is a pure plumbing term.</p>
+<h2>What is essential vs. boilerplate</h2>
+<p>Essential mathematical content lives entirely inside the opaque engines (<code>w475972.w197415</code>, <code>w545008.w190639</code>, <code>w046383.v452230/v799816</code>, <code>w494587.w640837</code>, <code>w558048</code>, <code>w589551</code>, <code>mid</code>). Everything visible at depth ≤ 4 is hypothesis plumbing: projections from conjunctions and records, anonymous-constructor record assembly, <code>Exists.elim</code>, <code>Classical.choose</code>, and <code>decide</code> for numeric side conditions.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w078528.w765667</code> — ZilberPinkConjecture.Statement. <em>(Final theorem; a one-line <code>w430746.iff.mpr ⟨four aliases⟩</code>.)</em></li>
+<li><code>w430746.iff</code> — Statement ↔ (w581521.w789668 ∧ w175273.w789668 ∧ w399838.w237394 ∧ w837530.w237394). <em>(The only bridge between the public conjunction and the internal Props; source not shown, described in the outline as nested <code>and_congr</code>.)</em></li>
+<li><code>w001137.both</code> — combined_hypotheses_holds_unconditionally (a term usable as w386345.w632332, with field .w570199 : w435519.w632332). <em>(Single master hypothesis feeding all four components; per glossary derived from the Langlands bundle / generalized RH.)</em></li>
+<li><code>w175273.w948981.w762344</code> — w435519.w632332 → (w581521.w789668 ∧ w581521.w361060 ∧ w581521.w042809 ∧ w581521.v949511) ∧ (w175273.w789668 ∧ w175273.w555635 ∧ w175273.w361060 ∧ w175273.w833730). <em>(Master ZP theorem; <code>.1.1</code> gives pure ZP, <code>.2.1</code> gives mixed ZP. Six of its eight components are unused by the final theorem.)</em></li>
+<li><code>w475972.w823203</code> — w435519.w632332 → w581521.w789668, body <code>fun h =&gt; w475972.w197415 ⟨h.w733844, h.ch⟩ ()</code>. <em>(Pure ZP engine wrapper; builds the two-field <code>v790910</code> and applies the deep engine with a <code>Unit</code> argument.)</em></li>
+<li><code>w475972.w197415</code> — v790910 → w943192.w112121 (definitionally w581521.w789668 quantified over Unit). <em>(Opaque deep pure-ZP engine; outline says it uses opaque_nonempty_state_machine and implies_w112121.)</em></li>
+<li><code>w175273.w948981.w874698</code> — w435519.w632332 → w175273.w789668 ∧ w175273.w555635 ∧ w175273.w361060 ∧ w175273.w833730, body <code>fun h =&gt; w589551 (w596958 h)</code>. <em>(Mixed ZP engine wrapper; first component is the mixed ZP statement.)</em></li>
+<li><code>w475972.w596958</code> — w435519.w632332 → ∃ S, w581521.v116446 S. <em>(Produces the special cover object needed by the mixed engine.)</em></li>
+<li><code>w175273.w948981.w589551</code> — (∃ S, v116446 S) → w175273.w789668 ∧ w175273.w555635 ∧ w175273.w361060 ∧ w175273.w833730. <em>(Opaque conversion from existence of a cover to the mixed ZP conjunction.)</em></li>
+<li><code>w811610.w341522</code> — w386345.w632332 → w399838.w237394, body <code>fun h =&gt; (w494587.top h).w079754</code>. <em>(Pure effective bound; a record projection.)</em></li>
+<li><code>w494587.top</code> — w386345.w632332 → w399838.J.w798481, body <code>fun h =&gt; w640837 ⟨h⟩</code>. <em>(Builds the six-hypothesis bundle; shows the <code>⟨h⟩</code> coercion between the duplicate hypothesis structures.)</em></li>
+<li><code>w494587.w640837</code> — v790910 → w399838.J.w798481 (structure with fields w079754 : w399838.w237394, w243037, w910270, w196243, w852761, w703992). <em>(Opaque pure-bounds engine; its <code>.w079754</code> field is the Ackermann-22 bound.)</em></li>
+<li><code>w837530.J.v785543</code> — w386345.w632332 → w837530.w237394, body <code>(w399838.w801752 (w039236 ⟨h⟩)).elim fun S n =&gt; mid (w458819 ⟨h⟩ S n)</code>. <em>(Mixed effective bound; chains the cover extraction, the per-stratum record, and the opaque <code>mid</code>.)</em></li>
+<li><code>w494587.w039236</code> — v790910 → w399838.w811516 w399838.w042989, body <code>w558048 (w831783 o)</code>. <em>(Transfers the iterated hypothesis at (m,i)=(6,807) to the target Ackermann-13 predicate.)</em></li>
+<li><code>w399838.J.w558048</code> — w196953 m i w811516 → (6 ≤ m ∧ m ≤ 11) → (i ≤ 9000) → w811516 w042989, side conditions by <code>decide</code>. <em>(Numeric transfer lemma; the only visible &#39;computation&#39; in the whole proof.)</em></li>
+<li><code>w399838.w801752</code> — w811516 w042989 → ∃ S, w451509 w042989 S ∧ ∀ D, w102596 (S.C D), body <code>⟨_, h.choose_spec, fun _ =&gt; ⟨h, rfl⟩⟩</code>. <em>(Classical.choose extraction of the special cover; the second component is a definitional <code>rfl</code> trick.)</em></li>
+<li><code>w837530.J.w458819</code> — v790910 → S → w645653 S → w743781 S, a ~20-field anonymous constructor with <code>up ... 16 900</code> wrappers and <code>w464246</code> conjunctions. <em>(Per-stratum closing step for the mixed bound; pure record assembly, no mathematics visible.)</em></li>
+<li><code>w494587.w895393</code> — v790910 (two-field) → w475972.v790910 (one-field). <em>(Conversion between the two duplicated hypothesis structures, used inside w458819.)</em></li>
+<li><code>v556251.w581521.w418208</code> — w581521.w789668 := (w762344 w001137.both.w570199).1.1. <em>(Alias feeding the first component of the final tuple.)</em></li>
+<li><code>v556251.w175273.w418208</code> — w175273.w789668 := (w762344 w001137.both.w570199).2.1. <em>(Alias feeding the second component.)</em></li>
+<li><code>v556251.w811610.w341522</code> — w399838.w237394 := w811610.w341522 w001137.both. <em>(Alias feeding the third component.)</em></li>
+<li><code>v556251.w837530.J.v785543</code> — w837530.w237394 := w837530.J.v785543 w001137.both. <em>(Alias feeding the fourth component.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Hypothesis plumbing: the entire visible proof is projections (<code>.1.1</code>, <code>.2.1</code>, <code>.w079754</code>) from conjunctions and records built from one master hypothesis.</li>
+<li>Definitional transport: the public Props are alpha-equivalent copies of the internal Props, so <code>w430746.iff</code> should be (and per the outline is) an <code>and_congr</code> of definitional equivalences.</li>
+<li>Anonymous-constructor record assembly (<code>⟨...⟩</code>) for <code>w386345.w632332</code>, <code>v790910</code>, <code>w399838.J.w798481</code>, <code>w743781</code>.</li>
+<li>Coercion between two identical hypothesis structures via <code>⟨h⟩</code> (<code>w386345.w632332</code> ↔ <code>w435519.w632332</code>) and between two <code>v790910</code> structures via <code>w895393</code>.</li>
+<li>Classical extraction: <code>h.choose</code> / <code>h.choose_spec</code> in <code>w399838.w801752</code>, plus a <code>rfl</code>-based definitional satisfaction of the second field.</li>
+<li>Existential elimination <code>.elim fun S n =&gt; ...</code> to use the cover object.</li>
+<li><code>decide</code> for the numeric side conditions <code>6 ≤ 6 ∧ 6 ≤ 11</code> and <code>807 ≤ 9000</code> in <code>w558048</code>.</li>
+<li>Opaque deep engines treated as oracles: <code>w197415</code>, <code>w640837</code>, <code>w589551</code>, <code>mid</code>, <code>w558048</code>&#39;s hypothesis source.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The final theorem <code>w078528.w765667</code> is a single term; all mathematical weight is deferred to opaque lemmas whose bodies are not in the provided source.</li>
+<li><code>w175273.w948981.w762344</code> proves eight properties, but the final theorem uses only <code>.1.1</code> (pure ZP) and <code>.2.1</code> (mixed ZP); the components <code>w545008.v405800</code>, <code>w475972.w673434</code>, <code>w175273.w555635</code>, <code>w175273.w361060</code>, <code>w175273.w833730</code> are computed and discarded.</li>
+<li><code>w837530.J.w458819</code> is a ~20-field anonymous constructor in which most entries are <code>up (theorem o S n) 16 900</code> wrappers around <code>w196953 16 900</code> facts; this is mechanical record assembly, not mathematics.</li>
+<li><code>w399838.w801752</code>&#39;s second component <code>fun _ =&gt; ⟨h, rfl⟩</code> is a term-level trick to satisfy <code>w102596 (S.C D)</code> definitionally; a cleaner statement would make <code>w102596</code> unfold to <code>h</code> itself.</li>
+<li>Two structurally identical hypothesis bundles exist (<code>w386345.w632332</code> and <code>w435519.w632332</code>, both with fields <code>w733844 : w280036</code>, <code>ch : w722121</code>), and two <code>v790910</code> structures (one field vs. two fields); the proof repeatedly coerces with <code>⟨h⟩</code> and <code>w895393</code>.</li>
+<li>The file-level <code>set_option autoImplicit false / relaxedAutoImplicit false / maxSynthPendingDepth 3</code> and the <code>noncomputable section</code> are boilerplate with no proof content.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w430746.iff</code> — Since each internal Prop is an alpha-equivalent copy of the corresponding public Prop (w715738 = periodPoints, v006856 = WellDefined, w228282.w924622 = ZilberPinkHolds, etc.), the whole equivalence should be provable by <code>Iff.rfl</code> (or <code>and_congr rfl rfl rfl rfl</code>) instead of a nested <code>and_congr</code> built from four <code>*_eq</code> transports and two <code>tuple_to_*</code> conversions.</li>
+<li><code>w175273.w948981.w762344</code> — Only two of its eight components are consumed. Splitting it into <code>w475972.w823203</code> (pure) and <code>w175273.w948981.w874698</code> (mixed) as standalone lemmas would avoid typechecking the six unused components in the final term.</li>
+<li><code>w837530.J.w458819</code> — The 20-field <code>⟨..., up _ 16 900, ...⟩</code> term could be replaced by tactic-mode <code>refine ⟨?_, ?_, ...⟩</code> or by registering the components as instances; the repeated <code>up · 16 900</code> wrapping suggests a single <code>transfer</code>/<code>monotone</code> lemma could factor it out.</li>
+<li><code>w386345.w632332</code> — Duplicate of <code>w435519.w632332</code>; merging them would remove the <code>⟨h⟩</code> coercions in <code>w494587.top</code>, <code>w837530.J.v785543</code>, and <code>w475972.w823203</code>.</li>
+<li><code>w399838.w801752</code> — The <code>fun _ =&gt; ⟨h, rfl⟩</code> component exists only because <code>w102596 (S.C D)</code> is not definitionally <code>w811516 w042989</code>; stating the cover lemma with the conclusion bundled would delete the trick.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The source of <code>w430746.iff</code> (and of the four component equivalences <code>pure_shimura_zilber_pink_iff</code>, <code>mixed_shimura_zilber_pink_iff</code>, <code>pure_shimura_bounds_effective_bound_iff</code>, <code>mixed_shimura_bounds_effective_bound_iff</code>) is not in the provided listing; its structure is taken from the outline.</li>
+<li>The bodies of the deep engines <code>w475972.w197415</code>, <code>w545008.w190639</code>, <code>w046383.v452230</code>, <code>w046383.v799816</code>, <code>w494587.w640837</code>, <code>w175273.w948981.w589551</code>, <code>w475972.w596958</code>, <code>w399838.J.w558048</code>&#39;s hypothesis source, and <code>mid</code> are opaque; the mathematical content of all four conjectures is entirely hidden behind them.</li>
+<li>The field <code>.w570199</code> of <code>w001137.both</code> is not shown; its type <code>w435519.w632332</code> is only inferred from the application of <code>w175273.w948981.w762344</code>.</li>
+<li>The meanings of the auxiliary predicates <code>w196953 m i</code>, <code>up</code>, <code>w280036</code>, <code>w722121</code>, <code>v116446</code>, <code>w645653</code>, <code>w451509</code>, <code>w102596</code>, <code>w811516</code>, <code>w042989</code> (ackermann_13) and the fields of <code>w743781</code> are not given.</li>
+<li>There are two distinct <code>v790910</code> structures (one-field <code>w494587.v790910</code> with <code>w306722 : w386345.w632332</code>, and a two-field one with <code>w733844</code>, <code>ch</code>); which namespace each occurrence in <code>w475972.w823203</code>, <code>w545008.v405800</code>, <code>w458819</code> refers to is not resolvable from the signatures alone.</li>
+
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

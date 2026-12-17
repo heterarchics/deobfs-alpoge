@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/det_valuation_eq_n.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/det_valuation_eq_n.lean (project-06; old path P/M26494.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M26494.lean" data-proposed="Modules/det_valuation_eq_n.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/det_valuation_eq_n.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/det_valuation_eq_n.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M26494.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/det_valuation_eq_n.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M26494.lean</code> · old module <code>P.M26494</code> · proposed module <code>Modules.det_valuation_eq_n</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">156 lines</span>
+    <span class="pill">10,157 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/j_invariant_nonzero_sl2z_counting_bounds.html">Modules/j_invariant_nonzero_sl2z_counting_bounds.lean</a> <span class="small muted">old: P/M89702.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/non_square_mod_prime_existence.html">Modules/non_square_mod_prime_existence.lean</a> <span class="small muted">old: P/M35499.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u216337"><span class="mini-kind">theorem</span> det_valuation_eq_n</a></li><li><a href="#u216338"><span class="mini-kind">theorem</span> det_factorization_decomposition</a></li><li><a href="#u216339"><span class="mini-kind">theorem</span> matrix_product_sl2_action</a></li><li><a href="#u216340"><span class="mini-kind">theorem</span> exists_equivalent_curve_same_j</a></li><li><a href="#u216341"><span class="mini-kind">theorem</span> exists_curve_same_tau_quadratic_relation</a></li><li><a href="#u216342"><span class="mini-kind">theorem</span> adjugate_power_24_nonroot</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u216337" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216337">det_valuation_eq_n</a><code class="decl-old">w461327.H.w450410</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M26494.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem det_valuation_eq_n (hp : p.Prime) {a n : ℕ} (h : X.det = (p ^ a * n : ℕ)) (hn : ¬p ∣ n) : v201174 p X = n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w450410 (hp : p.Prime) {a n : ℕ} (h : X.det = (p ^ a * n : ℕ)) (hn : ¬p ∣ n) : v201174 p X = n</pre></details><div class="docstring"><p class="stmt">If the determinant of X equals p^a * n with p not dividing n, then the p-adic valuation of det_growth_bound_algebra X equals n.</p><p class="mean">Extracts the p-free part of a determinant from its factorization.</p></div><div class="decl-meta small muted">lines 13–15 · proof 86 B · sig 110 B · tags: determinant, valuation, prime</div></section><section class="decl" id="u216338" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216338">det_factorization_decomposition</a><code class="decl-old">w461327.H.v232785</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M26494.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem det_factorization_decomposition (p : ℕ) (h : 0 &lt; X.det) : X.det = (p ^ X.det.natAbs.factorization p * v201174 p X : ℕ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v232785 (p : ℕ) (h : 0 &lt; X.det) : X.det = (p ^ X.det.natAbs.factorization p * v201174 p X : ℕ)</pre></details><div class="docstring"><p class="stmt">For natural number p with positive determinant X.det, the determinant equals p^(p-adic valuation) times a p-coprime factor.</p><p class="mean">Decomposes a determinant into its p-part and p-coprime remainder.</p></div><div class="decl-meta small muted">lines 17–19 · proof 83 B · sig 107 B · tags: determinant, factorization, p-adic</div></section><section class="decl" id="u216339" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216339">matrix_product_sl2_action</a><code class="decl-old">w461327.H.v224196</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M26494.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_product_sl2_action (hp : p.Prime) (c : squarefree_det_condition p τ) {t : Fin 3 → ℍ} (ht : ∀ k, ∃ σ : ℂ ≃+* ℂ, σ (modular_j_invariant_ratio τ) = modular_j_invariant_ratio (t k))
+    (a : primitive X) (b : primitive Y) (hX : w891620 X (t 0) (t 1)) (hY : w891620 Y (t 1) (t 2)) (e : Y.det = X.det)
+    (k : ¬(p : ℤ) ∣ X.det ∨ ¬(p : ℤ) ^ 2 ∣ X.det ∧ v040221 p (Y * X) = 0) :
+    ∃ g : SL(2, ℤ), Y * X = X.det • g.1 ∧ t 2 = g • t 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v224196 (hp : p.Prime) (c : w106374 p τ) {t : Fin 3 → ℍ} (ht : ∀ k, ∃ σ : ℂ ≃+* ℂ, σ (w949631 τ) = w949631 (t k))
+    (a : v785893 X) (b : v785893 Y) (hX : w891620 X (t 0) (t 1)) (hY : w891620 Y (t 1) (t 2)) (e : Y.det = X.det)
+    (k : ¬(p : ℤ) ∣ X.det ∨ ¬(p : ℤ) ^ 2 ∣ X.det ∧ v040221 p (Y * X) = 0) :
+    ∃ g : SL(2, ℤ), Y * X = X.det • g.1 ∧ t 2 = g • t 0</pre></details><div class="docstring"><p class="stmt">Under coprimality conditions on det_growth_bound_algebra and a modular relation, Y*X equals det_growth_bound_algebra(X) scaled by an SL(2,ℤ) element acting on the torus parameter.</p><p class="mean">Relates matrix products to SL(2,ℤ) actions under determinant and divisibility constraints.</p></div><div class="decl-meta small muted">lines 21–57 · proof 1928 B · sig 410 B · tags: SL(2,Z), determinant, modular, lattice</div></section><section class="decl" id="u216340" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216340">exists_equivalent_curve_same_j</a><code class="decl-old">w461327.H.v037707</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M26494.lean&amp;line=59">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_equivalent_curve_same_j (n : 1 &lt; N) {M : mat2_zmod_p N} (h : v667774 σ P Q N M) {g : SL(2, ℤ)} (e : Q.τ = g • τ) :
+    ∃ R : w196953, R.τ = τ ∧ R.c₄ = Q.c₄ ∧ R.c₆ = Q.c₆ ∧ ∀ N M, 1 &lt; N → v667774 σ P Q N M → v667774 σ P R N (v040221 N g.1.adjugate * M)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v037707 (n : 1 &lt; N) {M : w892617 N} (h : v667774 σ P Q N M) {g : SL(2, ℤ)} (e : Q.τ = g • τ) :
+    ∃ R : w196953, R.τ = τ ∧ R.c₄ = Q.c₄ ∧ R.c₆ = Q.c₆ ∧ ∀ N M, 1 &lt; N → v667774 σ P Q N M → v667774 σ P R N (v040221 N g.1.adjugate * M)</pre></details><div class="docstring"><p class="stmt">Given a relation between elliptic curves P and Q over N, there exists R with same τ as P and same j-invariant data, satisfying the relation with a transformed modulus.</p><p class="mean">Constructs an equivalent curve sharing j-invariants with prescribed modular data.</p></div><div class="decl-meta small muted">lines 59–63 · proof 163 B · sig 273 B · tags: elliptic_curve, j-invariant, modular</div></section><section class="decl" id="u216341" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216341">exists_curve_same_tau_quadratic_relation</a><code class="decl-old">w461327.H.v940944</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M26494.lean&amp;line=69">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_curve_same_tau_quadratic_relation (h4 : σ P.c₄ = Q.c₄) (w911673 : σ P.c₆ = Q.c₆) : ∃ R : w196953, R.τ = P.τ ∧ ∀ N M, 1 &lt; N → IsUnit (X.det : ZMod N) →
+    v667774 σ P Q N M → ∃ B, v667774 (σ.trans σ) P R N B ∧ ((v040221 N X.adjugate * M) ^ 2 = (X.det : ZMod N) • B ∨
+      (v040221 N X.adjugate * M) ^ 2 = -((X.det : ZMod N) • B))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v940944 (h4 : σ P.c₄ = Q.c₄) (w911673 : σ P.c₆ = Q.c₆) : ∃ R : w196953, R.τ = P.τ ∧ ∀ N M, 1 &lt; N → IsUnit (X.det : ZMod N) →
+    v667774 σ P Q N M → ∃ B, v667774 (σ.trans σ) P R N B ∧ ((v040221 N X.adjugate * M) ^ 2 = (X.det : ZMod N) • B ∨
+      (v040221 N X.adjugate * M) ^ 2 = -((X.det : ZMod N) • B))</pre></details><div class="docstring"><p class="stmt">Given c₄ and c₆ matching via σ, there exists R with same τ as P such that a certain quadratic expression in the adjugate times M equals ±det_growth_bound_algebra·B.</p><p class="mean">Produces a curve with matching τ and a quadratic relation on modular data.</p></div><div class="decl-meta small muted">lines 69–94 · proof 1743 B · sig 350 B · tags: elliptic_curve, adjugate, modular</div></section><section class="decl" id="u216342" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u216342">adjugate_power_24_nonroot</a><code class="decl-old">w461327.H.v413562</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M26494.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem adjugate_power_24_nonroot [Fact p.Prime] {q : ℕ} [Fact q.Prime] (w105579 : (2 : ZMod q) ≠ 0) (p2 : (2 : ZMod p) ≠ 0)
+    (hq : X.det = 1 ∨ ¬IsSquare (X.det : ZMod q)) (o : (6 * (p * q : ℕ) : ℂ)⁻¹ ∈ O) (op : (6 * p : ℂ)⁻¹ ∈ O)
+    (co : P.c₄ ∈ O) {M : mat2_zmod_p p} {M&#x27; : mat2_zmod_p (p * q)} (h : v667774 σ P Q p M) (h&#x27; : v667774 σ P Q _ M&#x27;) (m : M&#x27;.det = 1)
+    (choice_I2_lower_bound : isomorphism_nonunit_gap O σ P p) (choice_alpha_exponential_bound : isomorphism_nonunit_gap O (σ.trans σ) P p) (choice_lower_bound : isomorphism_nonunit_gap O (σ.trans σ) P (p * q))
+    (ne : (Q.c₄, Q.c₆) ≠ (P.c₄, P.c₆)) :
+    (v040221 p X.adjugate * M) ^ 24 = (X.det : ZMod p) ^ 12 • 1 ∧ ∀ k : ZMod p, v040221 p X.adjugate * M ≠ k • 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v413562 [Fact p.Prime] {q : ℕ} [Fact q.Prime] (w105579 : (2 : ZMod q) ≠ 0) (p2 : (2 : ZMod p) ≠ 0)
+    (hq : X.det = 1 ∨ ¬IsSquare (X.det : ZMod q)) (o : (6 * (p * q : ℕ) : ℂ)⁻¹ ∈ O) (op : (6 * p : ℂ)⁻¹ ∈ O)
+    (co : P.c₄ ∈ O) {M : w892617 p} {M&#x27; : w892617 (p * q)} (h : v667774 σ P Q p M) (h&#x27; : v667774 σ P Q _ M&#x27;) (m : M&#x27;.det = 1)
+    (w674330 : w316979 O σ P p) (w399631 : w316979 O (σ.trans σ) P p) (w514551 : w316979 O (σ.trans σ) P (p * q))
+    (ne : (Q.c₄, Q.c₆) ≠ (P.c₄, P.c₆)) :
+    (v040221 p X.adjugate * M) ^ 24 = (X.det : ZMod p) ^ 12 • 1 ∧ ∀ k : ZMod p, v040221 p X.adjugate * M ≠ k • 1</pre></details><div class="docstring"><p class="stmt">Under prime conditions on p,q and non-degeneracy, the 24th power_smooth_curve_4 of adjugate·M is a scalar and adjugate·M is not a scalar multiple of 1 in zmod_gauss_sum p.</p><p class="mean">Establishes a 24th-power_smooth_curve_4 identity and non-root condition for adjugate matrices mod p.</p></div><div class="decl-meta small muted">lines 98–161 · proof 3730 B · sig 666 B · tags: ZMod, adjugate, prime, elliptic_curve</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u216337" data-anchor="u216337">det_valuation_eq_n</a><a href="#u216338" data-anchor="u216338">det_factorization_decomposition</a><a href="#u216339" data-anchor="u216339">matrix_product_sl2_action</a><a href="#u216340" data-anchor="u216340">exists_equivalent_curve_same_j</a><a href="#u216341" data-anchor="u216341">exists_curve_same_tau_quadratic_relation</a><a href="#u216342" data-anchor="u216342">adjugate_power_24_nonroot</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

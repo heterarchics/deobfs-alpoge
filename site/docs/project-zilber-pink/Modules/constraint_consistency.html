@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/constraint_consistency.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/constraint_consistency.lean (project-zilber-pink; old path P/M61698.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M61698.lean" data-proposed="Modules/constraint_consistency.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/constraint_consistency.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/constraint_consistency.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M61698.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/constraint_consistency.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M61698.lean</code> · old module <code>P.M61698</code> · proposed module <code>Modules.constraint_consistency</code></p>
+  <div class="module-badges">
+    <span class="pill">10 declarations</span>
+    <span class="pill">230 lines</span>
+    <span class="pill">13,894 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-zeros/P/M61698.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/masking_structure.html">Modules/masking_structure.lean</a> <span class="small muted">old: P/M15760.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/product_embedding.html">Modules/product_embedding.lean</a> <span class="small muted">old: P/M92246.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">3</span></h3><ul><li><a href="#u282643"><span class="mini-kind">def</span> constraint_consistency</a></li><li><a href="#u282644"><span class="mini-kind">def</span> weighted_sum_over_mu</a></li><li><a href="#u282645"><span class="mini-kind">def</span> score_function</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u282646"><span class="mini-kind">lemma</span> sum_factorization_masking_complexity_framework</a></li><li><a href="#u282647"><span class="mini-kind">lemma</span> constraint_none_equals_one</a></li><li><a href="#u282648"><span class="mini-kind">lemma</span> uniform_sign_dominance</a></li><li><a href="#u282649"><span class="mini-kind">lemma</span> fixed_point_score_bound</a></li><li><a href="#u282650"><span class="mini-kind">lemma</span> nonfixed_pair_score_bound</a></li><li><a href="#u282651"><span class="mini-kind">lemma</span> global_score_bound</a></li><li><a href="#u282652"><span class="mini-kind">theorem</span> main_weighted_sum_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u282643" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u282643">constraint_consistency</a><code class="decl-old">w357961.v810778.v518328.w142759.w056814</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">def w142759.constraint_consistency (C : w142759 π) (α : J × w812906 (Bool ⊕ R) → F) (r : J × Bool) (μ : w468266 (Bool ⊕ R) w → F) :
+    Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w142759.w056814 (C : w142759 π) (α : J × w812906 (Bool ⊕ R) → F) (r : J × Bool) (μ : w468266 (Bool ⊕ R) w → F) :
+    Prop</pre></details><div class="docstring"><p class="stmt">Defines a constraint relating α, μ, and r via a product of a coefficient and an optional evaluation.</p><p class="mean">Encodes a consistency condition for constraint configurations in the proof.</p></div><div class="decl-meta small muted">lines 23–26 · proof 129 B · sig 139 B · tags: constraint, configuration, combinatorics</div></section><section class="decl" id="u282644" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u282644">weighted_sum_over_mu</a><code class="decl-old">w357961.v810778.v518328.w142759.w078143</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">def w142759.weighted_sum_over_mu (C : w142759 π) (A : Bool → (w468266 (Bool ⊕ R) w ⊕ Bool × L → F) → w654877)
+    (α : J × w812906 (Bool ⊕ R) → F) (X : J × Bool → Bool × L → F) (r : J × Bool) : w654877</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w142759.w078143 (C : w142759 π) (A : Bool → (w468266 (Bool ⊕ R) w ⊕ Bool × L → F) → w654877)
+    (α : J × w812906 (Bool ⊕ R) → F) (X : J × Bool → Bool × L → F) (r : J × Bool) : w654877</pre></details><div class="docstring"><p class="stmt">Defines a weighted sum over μ involving constraint checks and a coefficient function.</p><p class="mean">Computes a weighted aggregate used in bounding polynomial evaluations.</p></div><div class="decl-meta small muted">lines 28–31 · proof 141 B · sig 214 B · tags: weighted_sum, constraint, combinatorics</div></section><section class="decl" id="u282645" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u282645">score_function</a><code class="decl-old">w357961.v810778.v518328.w353121</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">def score_function (c : J → Option (Bool × Fin τ) → F) (l w : ℕ) (γ : ℝ) (α : J × w812906 (Bool ⊕ R) → F)
+    (r : J × Bool) : ℝ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w353121 (c : J → Option (Bool × Fin τ) → F) (l w : ℕ) (γ : ℝ) (α : J × w812906 (Bool ⊕ R) → F)
+    (r : J × Bool) : ℝ</pre></details><div class="docstring"><p class="stmt">Defines a real-valued score combining indicator, weight, and a γ-scaled term.</p><p class="mean">Assigns a numerical score to configurations for optimization bounds.</p></div><div class="decl-meta small muted">lines 33–38 · proof 177 B · sig 142 B · tags: score, weight, optimization</div></section><section class="decl" id="u282646" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u282646">sum_factorization_masking_complexity_framework</a><code class="decl-old">w357961.v810778.v518328.w172124</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma sum_factorization_masking_complexity_framework (hk : card J ≤ 2 ^ k) (h2 : support_condition_masking_complexity_framework A) (h : w851305 c π) (C : w142759 π)
+    (α : J × w812906 (Bool ⊕ R) → F) (x) :
+    ∑ y, v777704 (∀ j, y (j, .inl (.inl true)) = α j) * (w917848 e₁ e₂ e₃ A c x y * w682678 y) =
+      v777704 (∀ j b, c j none = α (j, .inl b)) * ∑ v, ∏ r : C.v208099, C.weighted_sum_over_mu A α (v463679 x v) r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w172124 (hk : card J ≤ 2 ^ k) (h2 : w963723 A) (h : w851305 c π) (C : w142759 π)
+    (α : J × w812906 (Bool ⊕ R) → F) (x) :
+    ∑ y, v777704 (∀ j, y (j, .inl (.inl true)) = α j) * (w917848 e₁ e₂ e₃ A c x y * w682678 y) =
+      v777704 (∀ j b, c j none = α (j, .inl b)) * ∑ v, ∏ r : C.v208099, C.w078143 A α (v463679 x v) r</pre></details><div class="docstring"><p class="stmt">A sum over constrained y factors into a product of weighted sums over constraint configurations.</p><p class="mean">Key factorization identity reducing a global sum to local constraint products.</p></div><div class="decl-meta small muted">lines 40–62 · proof 1378 B · sig 358 B · tags: factorization, sum, constraint</div></section><section class="decl" id="u282647" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u282647">constraint_none_equals_one</a><code class="decl-old">w357961.v810778.v518328.w960915</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma constraint_none_equals_one (h : w851305 c π) (C : w142759 π) {r : J × Bool} (n : C.w762674 r ≠ r) (b : Bool) :
+    c (cond b (C.w762674 r) r).1 none = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w960915 (h : w851305 c π) (C : w142759 π) {r : J × Bool} (n : C.w762674 r ≠ r) (b : Bool) :
+    c (cond b (C.w762674 r) r).1 none = 1</pre></details><div class="docstring"><p class="stmt">If the constraint map changes r, then c at_matrix_step_filtration_foundations the changed index with none equals 1.</p><p class="mean">Shows constraint satisfaction at_matrix_step_filtration_foundations modified indices under a non-trivial map.</p></div><div class="decl-meta small muted">lines 64–73 · proof 242 B · sig 145 B · tags: constraint, boundary, index</div></section><section class="decl" id="u282648" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u282648">uniform_sign_dominance</a><code class="decl-old">w357961.v810778.v518328.w254717</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=79">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma uniform_sign_dominance (C : w142759 π) {t : Bool} (h0 : ∀ q, sd (vr r q) = t)
+    (h1 : ∀ q, sd (vr (C.w762674 r) q) = t) :
+    v468098 sd 0 fun z =&gt; C.weighted_sum_over_mu A α (fun p q =&gt; z (vr p q)) r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w254717 (C : w142759 π) {t : Bool} (h0 : ∀ q, sd (vr r q) = t)
+    (h1 : ∀ q, sd (vr (C.w762674 r) q) = t) :
+    v468098 sd 0 fun z =&gt; C.w078143 A α (fun p q =&gt; z (vr p q)) r</pre></details><div class="docstring"><p class="stmt">If sign values are constant_polynomial_degree_bound_instances across configurations, a certain weighted sum is nonneg.</p><p class="mean">Establishes nonnegativity when sign patterns are uniform.</p></div><div class="decl-meta small muted">lines 79–86 · proof 306 B · sig 187 B · tags: sign, nonnegativity, weighted_sum</div></section><section class="decl" id="u282649" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u282649">fixed_point_score_bound</a><code class="decl-old">w357961.v810778.v518328.w896893</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=88">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma fixed_point_score_bound (w331914 : 0 ≤ γ) (C : w142759 π) (n : C.w762674 r = r)
+    (h0 : ∀ q, sd (vr r q) = (decide (c r.1 none = 1) &amp;&amp; q.1)) :
+    v468098 sd (score_function c (card L) w γ α r) fun z =&gt; C.weighted_sum_over_mu A α (fun p q =&gt; z (vr p q)) r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w896893 (w331914 : 0 ≤ γ) (C : w142759 π) (n : C.w762674 r = r)
+    (h0 : ∀ q, sd (vr r q) = (decide (c r.1 none = 1) &amp;&amp; q.1)) :
+    v468098 sd (w353121 c (card L) w γ α r) fun z =&gt; C.w078143 A α (fun p q =&gt; z (vr p q)) r</pre></details><div class="docstring"><p class="stmt">Under a fixed-point condition and sign constraint, a weighted sum is bounded below by a score.</p><p class="mean">Provides a lower bound via score when the constraint map is trivial.</p></div><div class="decl-meta small muted">lines 88–107 · proof 1120 B · sig 237 B · tags: bound, score, fixed_point</div></section><section class="decl" id="u282650" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u282650">nonfixed_pair_score_bound</a><code class="decl-old">w357961.v810778.v518328.w541073</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma nonfixed_pair_score_bound (h : v166225 D i p γ A) (hc : w851305 c π) (C : w142759 π) (n : C.w762674 r ≠ r)
+    (h0 : ∀ b q, sd (vr (cond b (C.w762674 r) r) q) = q.1) :
+    v468098 sd (score_function c (card L) w γ α r + score_function c (card L) w γ α (C.w762674 r))
+      fun z =&gt; C.weighted_sum_over_mu A α (fun p q =&gt; z (vr p q)) r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w541073 (h : v166225 D i p γ A) (hc : w851305 c π) (C : w142759 π) (n : C.w762674 r ≠ r)
+    (h0 : ∀ b q, sd (vr (cond b (C.w762674 r) r) q) = q.1) :
+    v468098 sd (w353121 c (card L) w γ α r + w353121 c (card L) w γ α (C.w762674 r))
+      fun z =&gt; C.w078143 A α (fun p q =&gt; z (vr p q)) r</pre></details><div class="docstring"><p class="stmt">Under a non-trivial constraint map, a weighted sum is bounded below by a sum of two scores.</p><p class="mean">Bounds a weighted sum by combined scores at_matrix_step_filtration_foundations non-fixed constraint pairs.</p></div><div class="decl-meta small muted">lines 109–149 · proof 2387 B · sig 308 B · tags: bound, score, constraint_map</div></section><section class="decl" id="u282651" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u282651">global_score_bound</a><code class="decl-old">w357961.v810778.v518328.w362528</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=153">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma global_score_bound (hk : card J ≤ 2 ^ k) (w331914 : 0 ≤ γ) (h : v166225 D i p γ A) (hc : w851305 c π)
+    (C : w142759 π) (α : J × w812906 (Bool ⊕ R) → F) (s : Bool) :
+    v468098 (fun q : J × Bool × L =&gt; decide (c q.1 none = 1) &amp;&amp; q.2.1)
+      (∑ j, score_function c (card L) w γ α (j, s))
+      fun x =&gt; ∑ v, ∏ r : C.v208099, C.weighted_sum_over_mu A α (v463679 x v) r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w362528 (hk : card J ≤ 2 ^ k) (w331914 : 0 ≤ γ) (h : v166225 D i p γ A) (hc : w851305 c π)
+    (C : w142759 π) (α : J × w812906 (Bool ⊕ R) → F) (s : Bool) :
+    v468098 (fun q : J × Bool × L =&gt; decide (c q.1 none = 1) &amp;&amp; q.2.1)
+      (∑ j, w353121 c (card L) w γ α (j, s))
+      fun x =&gt; ∑ v, ∏ r : C.v208099, C.w078143 A α (v463679 x v) r</pre></details><div class="docstring"><p class="stmt">A global weighted sum over all configurations is bounded below by a sum of scores.</p><p class="mean">Aggregates local score bounds_semiabelian into a global lower bound.</p></div><div class="decl-meta small muted">lines 153–200 · proof 2449 B · sig 371 B · tags: global_bound, score, aggregation</div></section><section class="decl" id="u282652" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u282652">main_weighted_sum_bound</a><code class="decl-old">w357961.v810778.v518328.w883496</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M61698.lean&amp;line=202">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_weighted_sum_bound (hk : card J ≤ 2 ^ k) (w331914 : 0 ≤ γ) (h : v166225 D i p γ A) (hc : w851305 c π)
+    (α : J × w812906 (Bool ⊕ R) → F) :
+    v468098 (fun q : J × Bool × L =&gt; decide (c q.1 none = 1) &amp;&amp; q.2.1)
+      (wt (c · none) * (card L + 3 * w) - wt α * w / 4 +
+        γ * wt fun r : J × Bool × Bool =&gt; α (r.1, .inr (r.2.1, some (.inl r.2.2))))
+      fun x =&gt; ∑ y, v777704 (∀ j, y (j, .inl (.inl true)) = α j) * (w917848 e₁ e₂ e₃ A c x y * w682678 y)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w883496 (hk : card J ≤ 2 ^ k) (w331914 : 0 ≤ γ) (h : v166225 D i p γ A) (hc : w851305 c π)
+    (α : J × w812906 (Bool ⊕ R) → F) :
+    v468098 (fun q : J × Bool × L =&gt; decide (c q.1 none = 1) &amp;&amp; q.2.1)
+      (wt (c · none) * (card L + 3 * w) - wt α * w / 4 +
+        γ * wt fun r : J × Bool × Bool =&gt; α (r.1, .inr (r.2.1, some (.inl r.2.2))))
+      fun x =&gt; ∑ y, v777704 (∀ j, y (j, .inl (.inl true)) = α j) * (w917848 e₁ e₂ e₃ A c x y * w682678 y)</pre></details><div class="docstring"><p class="stmt">The main weighted sum is bounded below by an explicit expression involving weights and γ.</p><p class="mean">Central theorem giving a tight lower bound on the weighted sum.</p></div><div class="decl-meta small muted">lines 202–238 · proof 2080 B · sig 488 B · tags: bound, weight, main_result</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u282643" data-anchor="u282643">constraint_consistency</a><a href="#u282644" data-anchor="u282644">weighted_sum_over_mu</a><a href="#u282645" data-anchor="u282645">score_function</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u282646" data-anchor="u282646">sum_factorization_masking_complexity_framework</a><a href="#u282647" data-anchor="u282647">constraint_none_equals_one</a><a href="#u282648" data-anchor="u282648">uniform_sign_dominance</a><a href="#u282649" data-anchor="u282649">fixed_point_score_bound</a><a href="#u282650" data-anchor="u282650">nonfixed_pair_score_bound</a><a href="#u282651" data-anchor="u282651">global_score_bound</a><a href="#u282652" data-anchor="u282652">main_weighted_sum_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

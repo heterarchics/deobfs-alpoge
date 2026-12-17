@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/artinian_reduced_ideal_principal_idempotent.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/artinian_reduced_ideal_principal_idempotent.lean (project-02; old path P/M46471.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M46471.lean" data-proposed="Modules/artinian_reduced_ideal_principal_idempotent.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/artinian_reduced_ideal_principal_idempotent.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/artinian_reduced_ideal_principal_idempotent.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M46471.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/artinian_reduced_ideal_principal_idempotent.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M46471.lean</code> · old module <code>P.M46471</code> · proposed module <code>Modules.artinian_reduced_ideal_principal_idempotent</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">227 lines</span>
+    <span class="pill">12,348 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/field_extension_properties_structure.html">Modules/field_extension_properties_structure.lean</a> <span class="small muted">old: P/M65371.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/instance_field_extension_valuation_2.html">Modules/instance_field_extension_valuation_2.lean</a> <span class="small muted">old: P/M38697.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u159707"><span class="mini-kind">theorem</span> artinian_reduced_ideal_principal_idempotent</a></li><li><a href="#u159708"><span class="mini-kind">theorem</span> smooth_algebra_tensor_root</a></li><li><a href="#u159709"><span class="mini-kind">theorem</span> etale_algebra_transcendental_properties</a></li><li><a href="#u159710"><span class="mini-kind">theorem</span> main_theorem_M46471</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u159707" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159707">artinian_reduced_ideal_principal_idempotent</a><code class="decl-old">w439130.w285463.w712510.w938263</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46471.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem artinian_reduced_ideal_principal_idempotent {T : Type} [CommRing T] [IsArtinianRing T] [IsReduced T]
+    (I : Ideal T) : ∃ f, IsIdempotentElem f ∧ I = Ideal.span {f}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w938263 {T : Type} [CommRing T] [IsArtinianRing T] [IsReduced T]
+    (I : Ideal T) : ∃ f, IsIdempotentElem f ∧ I = Ideal.span {f}</pre></details><div class="docstring"><p class="stmt">In an Artinian reduced commutative ring, every ideal is spanned by a single idempotent element.</p><p class="mean">Characterizes ideals in Artinian reduced rings as principal idempotent-generated.</p></div><div class="decl-meta small muted">lines 15–31 · proof 666 B · sig 142 B · tags: artinian, reduced, ideal, idempotent</div></section><section class="decl" id="u159708" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159708">smooth_algebra_tensor_root</a><code class="decl-old">w439130.w285463.w712510.w114200</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46471.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem smooth_algebra_tensor_root {R S K : Type} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
+    [CommRing S] [Algebra R S] [Algebra.Smooth R S] [Field K] [Algebra R K] [IsFractionRing R K]
+    (t : K ⊗[R] S) (p : S[X]) (hp : p.Monic)
+    (h : p.eval₂ (Algebra.TensorProduct.includeRight : S →ₐ[R] K ⊗[R] S).toRingHom t = 0) :
+    ∃ s : S, t = 1 ⊗ₜ s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w114200 {R S K : Type} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
+    [CommRing S] [Algebra R S] [Algebra.Smooth R S] [Field K] [Algebra R K] [IsFractionRing R K]
+    (t : K ⊗[R] S) (p : S[X]) (hp : p.Monic)
+    (h : p.eval₂ (Algebra.TensorProduct.includeRight : S →ₐ[R] K ⊗[R] S).toRingHom t = 0) :
+    ∃ s : S, t = 1 ⊗ₜ s</pre></details><div class="docstring"><p class="stmt">For a smooth R-algebra S over an integrally closed domain R, a root t of a monic polynomial in S[X] over K⊗S lies in 1⊗S.</p><p class="mean">Smoothness forces roots of monic polynomials in tensor products to come from S.</p></div><div class="decl-meta small muted">lines 33–70 · proof 1708 B · sig 354 B · tags: smooth, tensor, integrally_closed, monic</div></section><section class="decl" id="u159709" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159709">etale_algebra_transcendental_properties</a><code class="decl-old">w439130.w285463.w712510.v044035</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46471.lean&amp;line=72">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_algebra_transcendental_properties {k B L : Type} [Field k] [CommRing B] [Algebra k B] [Algebra k[X] B]
+    [IsScalarTower k k[X] B] [Algebra.Etale k[X] B] [Field L] [Algebra k L] (χ : B →ₐ[k] L)
+    (w592256 : Transcendental k (χ (algebraMap k[X] B Polynomial.X))) (hfr : IsFractionRing χ.range L) :
+    dedekind_fraction_ring_structure χ.range ∧ w903725 k (χ (algebraMap k[X] B Polynomial.X)) ∧
+      FiniteDimensional k⟮χ (algebraMap k[X] B Polynomial.X)⟯ L ∧
+        ∃ e, IsIdempotentElem e ∧ RingHom.ker χ = Ideal.span {e}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 {k B L : Type} [Field k] [CommRing B] [Algebra k B] [Algebra k[X] B]
+    [IsScalarTower k k[X] B] [Algebra.Etale k[X] B] [Field L] [Algebra k L] (χ : B →ₐ[k] L)
+    (w592256 : Transcendental k (χ (algebraMap k[X] B Polynomial.X))) (hfr : IsFractionRing χ.range L) :
+    w967832 χ.range ∧ w903725 k (χ (algebraMap k[X] B Polynomial.X)) ∧
+      FiniteDimensional k⟮χ (algebraMap k[X] B Polynomial.X)⟯ L ∧
+        ∃ e, IsIdempotentElem e ∧ RingHom.ker χ = Ideal.span {e}</pre></details><div class="docstring"><p class="stmt">For an étale k_flat_polynomial_setup[X]-algebra B and a k_flat_polynomial_setup-algebra map χ to L with transcendental image of X, the range is a field_witt_vector_filtration_main, finitely generated, and ker χ is idempotent-generated.</p><p class="mean">Combines structural properties of étale algebras with transcendence conditions.</p></div><div class="decl-meta small muted">lines 72–217 · proof 8299 B · sig 509 B · tags: etale, transcendental, field, idempotent</div></section><section class="decl" id="u159710" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159710">main_theorem_M46471</a><code class="decl-old">w439130.w285463.w712510</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M46471.lean&amp;line=221">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_M46471 : etal_specialization_property</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w712510 : w167254</pre></details><div class="docstring"><p class="stmt">States the main theorem etal_specialization_property of the file M46471.</p><p class="mean">Top-level result of the M46471 development.</p></div><div class="decl-meta small muted">lines 221–230 · proof 461 B · sig 26 B · tags: main, theorem</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u159707" data-anchor="u159707">artinian_reduced_ideal_principal_idempotent</a><a href="#u159708" data-anchor="u159708">smooth_algebra_tensor_root</a><a href="#u159709" data-anchor="u159709">etale_algebra_transcendental_properties</a><a href="#u159710" data-anchor="u159710">main_theorem_M46471</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

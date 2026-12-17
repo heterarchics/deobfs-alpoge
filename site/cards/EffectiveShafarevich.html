@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffectiveShafarevich · Deobfs Alpöge</title>
+<meta name="description" content="Result card for EffectiveShafarevich.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Mordell–Faltings–Shafarevich</span><span class="pill">score 3.80/5 · rank 8</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-02.html">project-02</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-02__EffectiveShafarevich.html">project-02__EffectiveShafarevich</a></p>
+<p class="small"><a href="../glossary.html?q=EffectiveShafarevich">Glossary search</a> · <a href="../assets/files/statements/EffectiveShafarevich.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>EffectiveShafarevich</h1>
+<blockquote>
+<p>Effective Shafarevich: a uniform bound yielding effective plane models (degree ≤ 8g−8) for curves with good reduction outside S.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Mordell–Faltings–Shafarevich · <strong>Non-triviality:</strong> 3.80/5 (rank 8 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-02</p>
+<h2>Plain statement</h2>
+<p>Let A(b) = ack(28, b+5) be an Ackermann-type bound. The theorem (EffectiveShafarevich.Statement) asserts: for every number field F, every smooth proper geometrically integral curve C over F of genus g ≥ 2, and every finite set S of height-one primes of 𝓞_F such that C has good reduction at every prime outside S, there is an effective plane model of the function field of C: elements z₁, z₂ generating the function field over F, and an irreducible polynomial G ∈ F[X,Y] with G(z₁,z₂) = 0, total degree ≤ 8g − 8, and coefficient-height bound Σ_m (logHeight₁(G.coeff m)/[F:ℚ]) ≤ A(g + … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-02</code> (1 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-02__EffectiveShafarevich</code> (high; primary)</li>
+<li><strong>Coverage:</strong> Single outline; the proof read records no partial-coverage flag for this statement.</li>
+<li><strong>Variants:</strong> none recorded.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<ol start="2">
+<li><p>Definitional bridge. <code>w788194.iff : Statement ↔ w439130.w285463.v176223 (fun b =&gt; ack 28 (b+5))</code>, proved by <code>small _</code>. This is pure unfolding: <code>SmallModel</code>, <code>HasPlaneModel</code>, <code>conductorSize</code>, <code>absoluteLogHeight</code>, <code>SmoothCurve</code>, <code>genus</code>, <code>IsGoodOutside</code> are definitionally the internal twins <code>v176223</code>, <code>w779398</code>, <code>w969218</code>, <code>ht</code>, <code>w285463</code>, <code>w236986</code>, <code>w127933</code>.</p>
+</li>
+<li><p>Geometric core. <code>w439130.w276051.w862420.w298563 {g} (hg) (d) : w702303 g d (w047045 g d : ℕ) := w593574 w439130.w250134.w618655.w166834.w395376 hg d</code>. Here <code>w593574 {G} (h : w436634 G) (hg : 2 ≤ g) (d) : w702303 g d (w126701^[15] G (g+d) : ℕ)</code> is the iterate engine: for a sequence … <em>(condensed)</em></p>
+</li>
+</ol>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 13 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w729630.w765667</code></td>
+<td>EffectiveShafarevich.Statement holds.</td>
+<td>Final glue: w788194.iff.2 applied …</td>
+</tr>
+<tr>
+<td><code>w439130.w285463.w067306</code></td>
+<td>w798481 (the 17-field master bundle).</td>
+<td>Supplies T := w652370.top …</td>
+</tr>
+<tr>
+<td><code>w439130.w285463.w436464</code></td>
+<td>w900437.</td>
+<td>Anonymous-constructor assembly of the …</td>
+</tr>
+<tr>
+<td><code>w439130.w276051.w862420.w298563</code></td>
+<td>∀ {g} (hg : 2 ≤ g) (d) …</td>
+<td>Geometric core at the …</td>
+</tr>
+<tr>
+<td><code>w439130.V.w618655.w113907</code></td>
+<td>w347205 w858269 w949398 k ≤ (ack 4)^[5] k.</td>
+<td>Base-function bound feeding w069405.</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional unfolding (<code>small _</code>) to identify the public statement with its internal twin</li>
+<li>Reduction to a master hypothesis bundle plus a uniform numerical growth bound</li>
+<li>Pushout construction: replacing the curve&#39;s function field by a pushout L with AlgebraicClosure F …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 3.80 / 5</strong> (raw 2.768; rank 8 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 1.25 (5.00; jump/iteratedTower/variable-height tower/Ackermann&gt;=26)</li>
+<li><code>L</code> 0.52 (2.61; mean outline 4,174 chars)</li>
+<li>Components: L 2.61, S 1.40, N 1.76, D 2.00, C 5.00, P 0.00, X 4.23.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 6 in the catalogue, 7 in the proof read. Key items:<ul>
+<li>w652370.top is not in the glossary, so the precise assembly of the 17-field bundle …</li>
+<li>The sequence hypothesis w439130.w250134.w618655.w166834.w395376 fed to w593574 is opaque; the actual geometric construction of …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/EffectiveShafarevich.lean">statements/statements_only/EffectiveShafarevich.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-02, high):</strong> <a href="../assets/files/outlines/project-02__EffectiveShafarevich.json">stage2b/run/outlines_refined/project-02__EffectiveShafarevich.json</a> · <a href="../assets/files/outlines/project-02__EffectiveShafarevich.md">.md</a></li>
+<li><strong>Proof read (project-02__EffectiveShafarevich):</strong> <a href="../proofs/project-02__EffectiveShafarevich.html">proof_read/project-02__EffectiveShafarevich.md</a> · <a href="../assets/files/proof_read/project-02__EffectiveShafarevich.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P3 — Effective Mordell, Faltings and Shafarevich)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

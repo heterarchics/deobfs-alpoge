@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/polynomial_identity_implies_a_inclusion.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/polynomial_identity_implies_a_inclusion.lean (project-04; old path P/M46448.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M46448.lean" data-proposed="Modules/polynomial_identity_implies_a_inclusion.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/polynomial_identity_implies_a_inclusion.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/polynomial_identity_implies_a_inclusion.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M46448.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/polynomial_identity_implies_a_inclusion.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M46448.lean</code> · old module <code>P.M46448</code> · proposed module <code>Modules.polynomial_identity_implies_a_inclusion</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">120 lines</span>
+    <span class="pill">6,285 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/product_squares_monic.html">Modules/product_squares_monic.lean</a> <span class="small muted">old: P/M00406.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/lattice_equality_from_functional_equation.html">Modules/lattice_equality_from_functional_equation.lean</a> <span class="small muted">old: P/M27675.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u201582"><span class="mini-kind">theorem</span> linear_factor_not_distant_product</a></li><li><a href="#u201583"><span class="mini-kind">theorem</span> factor_out_repeated_linear_factor</a></li><li><a href="#u201584"><span class="mini-kind">theorem</span> erase_matching_element_factorization</a></li><li><a href="#u201585"><span class="mini-kind">theorem</span> linear_factor_divides_erase_nonmatching</a></li><li><a href="#u201586"><span class="mini-kind">theorem</span> poly_not_divisible_by_linear_factor</a></li><li><a href="#u201587"><span class="mini-kind">theorem</span> polynomial_identity_implies_a_inclusion</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u201582" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201582">linear_factor_not_distant_product</a><span class="pill private">private</span><code class="decl-old">w387988.v622112.w589239</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M46448.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem linear_factor_not_distant_product {ι k : Type*} [Field k] {a : ι → k} {s : Finset ι} {r : k}
+    (hr : ∀ u ∈ s, a u ≠ r) : ¬ (X - C r) ∣ w787782 a s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w589239 {ι k : Type*} [Field k] {a : ι → k} {s : Finset ι} {r : k}
+    (hr : ∀ u ∈ s, a u ≠ r) : ¬ (X - C r) ∣ w787782 a s</pre></details><div class="docstring"><p class="stmt">If no a_u equals r for u in s, then (X - C_construction_and_lipschitz_estimates r) does not divide the product ∏(X - C_construction_and_lipschitz_estimates(a_u))² over s.</p><p class="mean">A linear factor (X-r) does not divide a squared product when r is not among the roots.</p></div><div class="decl-meta small muted">lines 12–18 · proof 210 B · sig 153 B · tags: polynomial_divisibility, field, root</div></section><section class="decl" id="u201583" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201583">factor_out_repeated_linear_factor</a><span class="pill private">private</span><code class="decl-old">w387988.v622112.w473101</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M46448.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem factor_out_repeated_linear_factor {ι k : Type*} [Field k] (a : ι → k) (s : Finset ι) (r : k) :
+    w787782 a s = (X - C r) ^ (2 * (s.filter (fun u ↦ a u = r)).card) *
+      w787782 a (s.filter (fun u ↦ ¬ a u = r))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w473101 {ι k : Type*} [Field k] (a : ι → k) (s : Finset ι) (r : k) :
+    w787782 a s = (X - C r) ^ (2 * (s.filter (fun u ↦ a u = r)).card) *
+      w787782 a (s.filter (fun u ↦ ¬ a u = r))</pre></details><div class="docstring"><p class="stmt">The product ∏(X - C_construction_and_lipschitz_estimates(a_u))² over s factors as (X - C_construction_and_lipschitz_estimates r)^(2·|{u∈s : a_u=r}|) times the product over u∈s with a_u≠r.</p><p class="mean">Factors out the multiplicity of a repeated root from a squared product.</p></div><div class="decl-meta small muted">lines 20–27 · proof 253 B · sig 214 B · tags: polynomial_factorization, root_multiplicity, field</div></section><section class="decl" id="u201584" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201584">erase_matching_element_factorization</a><span class="pill private">private</span><code class="decl-old">w387988.v622112.w694288</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M46448.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem erase_matching_element_factorization {ι k : Type*} [Field k] {a : ι → k} {s : Finset ι} {r : k}
+    {t : ι} (ht : t ∈ s) (hat : a t = r) :
+    ∏ u ∈ s.erase t, (X - C (a u)) ^ 2 = (X - C r) ^ (2 * (s.filter (fun u ↦ a u = r)).card - 2) *
+      w787782 a (s.filter (fun u ↦ ¬ a u = r))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w694288 {ι k : Type*} [Field k] {a : ι → k} {s : Finset ι} {r : k}
+    {t : ι} (ht : t ∈ s) (hat : a t = r) :
+    ∏ u ∈ s.erase t, (X - C (a u)) ^ 2 = (X - C r) ^ (2 * (s.filter (fun u ↦ a u = r)).card - 2) *
+      w787782 a (s.filter (fun u ↦ ¬ a u = r))</pre></details><div class="docstring"><p class="stmt">After erasing an element t with a_t = r from s, the product ∏(X - C_construction_and_lipschitz_estimates(a_u))² over s\{t} equals (X-Cr)^(2·(count-1)) times the product over non-matching elements.</p><p class="mean">Describes how removing one root-matching element reduces the factorization exponent by 2.</p></div><div class="decl-meta small muted">lines 29–40 · proof 447 B · sig 289 B · tags: polynomial_factorization, finset_erase, root_multiplicity</div></section><section class="decl" id="u201585" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201585">linear_factor_divides_erase_nonmatching</a><span class="pill private">private</span><code class="decl-old">w387988.v622112.w583348</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M46448.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem linear_factor_divides_erase_nonmatching {ι k : Type*} [Field k] {a : ι → k} {s : Finset ι}
+    {r : k} {t : ι} (ht : t ∈ s) (hat : a t ≠ r) :
+    (X - C r) ^ (2 * (s.filter (fun u ↦ a u = r)).card) ∣ ∏ u ∈ s.erase t, (X - C (a u)) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w583348 {ι k : Type*} [Field k] {a : ι → k} {s : Finset ι}
+    {r : k} {t : ι} (ht : t ∈ s) (hat : a t ≠ r) :
+    (X - C r) ^ (2 * (s.filter (fun u ↦ a u = r)).card) ∣ ∏ u ∈ s.erase t, (X - C (a u)) ^ 2</pre></details><div class="docstring"><p class="stmt">If t∈s and a_t≠r, then (X - C_construction_and_lipschitz_estimates r)^(2·|{u∈s:a_u=r}|) divides ∏(X - C_construction_and_lipschitz_estimates(a_u))² over s\{t}.</p><p class="mean">Removing a non-matching element preserves divisibility by the repeated linear factor.</p></div><div class="decl-meta small muted">lines 42–53 · proof 439 B · sig 237 B · tags: polynomial_divisibility, finset_erase, root_multiplicity</div></section><section class="decl" id="u201586" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201586">poly_not_divisible_by_linear_factor</a><span class="pill private">private</span><code class="decl-old">w387988.v622112.w028636</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M46448.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem poly_not_divisible_by_linear_factor {ι k : Type*} [Field k] {a c d : ι → k} {s : Finset ι}
+    {t : ι} (ht : t ∈ s)
+    (w937357 : (∑ u ∈ s.filter (fun u ↦ a u = a t), c u) ≠ 0 ∨
+      (∑ u ∈ s.filter (fun u ↦ a u = a t), d u) ≠ 0) :
+    ¬ (X - C (a t)) ^ (2 * (s.filter (fun u ↦ a u = a t)).card) ∣ w488802 a c d s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w028636 {ι k : Type*} [Field k] {a c d : ι → k} {s : Finset ι}
+    {t : ι} (ht : t ∈ s)
+    (w937357 : (∑ u ∈ s.filter (fun u ↦ a u = a t), c u) ≠ 0 ∨
+      (∑ u ∈ s.filter (fun u ↦ a u = a t), d u) ≠ 0) :
+    ¬ (X - C (a t)) ^ (2 * (s.filter (fun u ↦ a u = a t)).card) ∣ w488802 a c d s</pre></details><div class="docstring"><p class="stmt">If for some t in s, the sum of c or d_langlands_T_sequence_bounds over elements sharing a-value with t is nonzero, then (X - C_construction_and_lipschitz_estimates(a t))^(2*|filter|) does not divide the polynomial derivative_like_polynomial.</p><p class="mean">Non-vanishing coefficient sums prevent high-power_smooth_curve_4 linear factor divisibility.</p></div><div class="decl-meta small muted">lines 55–97 · proof 2188 B · sig 335 B · tags: polynomial, divisibility, field, finset</div></section><section class="decl" id="u201587" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u201587">polynomial_identity_implies_a_inclusion</a><code class="decl-old">w387988.v622112.w793746</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M46448.lean&amp;line=99">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem polynomial_identity_implies_a_inclusion {ι k : Type*} [Field k] {a c d : ι → k}
+    {s₁ s₂ : Finset ι} {e : ℕ} (he : 0 &lt; e) {l m : k} (hl : l ≠ 0)
+    (h : C l * w488802 a c d s₁ ^ e * w787782 a s₂ ^ e = C m * w488802 a c d s₂ ^ e * w787782 a s₁ ^ e)
+    (w937357 : ∀ t ∈ s₁, (∑ u ∈ s₁.filter (fun u ↦ a u = a t), c u) ≠ 0 ∨
+      (∑ u ∈ s₁.filter (fun u ↦ a u = a t), d u) ≠ 0) :
+    ∀ t ∈ s₁, ∃ u ∈ s₂, a u = a t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w793746 {ι k : Type*} [Field k] {a c d : ι → k}
+    {s₁ s₂ : Finset ι} {e : ℕ} (he : 0 &lt; e) {l m : k} (hl : l ≠ 0)
+    (h : C l * w488802 a c d s₁ ^ e * w787782 a s₂ ^ e = C m * w488802 a c d s₂ ^ e * w787782 a s₁ ^ e)
+    (w937357 : ∀ t ∈ s₁, (∑ u ∈ s₁.filter (fun u ↦ a u = a t), c u) ≠ 0 ∨
+      (∑ u ∈ s₁.filter (fun u ↦ a u = a t), d u) ≠ 0) :
+    ∀ t ∈ s₁, ∃ u ∈ s₂, a u = a t</pre></details><div class="docstring"><p class="stmt">Given a polynomial identity involving powers of derivative_like_polynomial and product_of_squares over two finsets, and non-vanishing conditions on s₁, every a-value in s₁ appears in s₂.</p><p class="mean">A polynomial equation forces an inclusion of a-value multisets.</p></div><div class="decl-meta small muted">lines 99–125 · proof 834 B · sig 452 B · tags: polynomial, identity, finset, field</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u201582" data-anchor="u201582">linear_factor_not_distant_product</a><a href="#u201583" data-anchor="u201583">factor_out_repeated_linear_factor</a><a href="#u201584" data-anchor="u201584">erase_matching_element_factorization</a><a href="#u201585" data-anchor="u201585">linear_factor_divides_erase_nonmatching</a><a href="#u201586" data-anchor="u201586">poly_not_divisible_by_linear_factor</a><a href="#u201587" data-anchor="u201587">polynomial_identity_implies_a_inclusion</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+ "spine": "project-06__EffectiveMordellSharp",
+ "project": "project-06",
+ "statement": "EffectiveMordellSharp",
+ "status": "ok",
+ "glossary_refs": 87,
+ "result": {
+  "statement_plain": "The public file defines EffectiveMordellSharp.Statement as the conjunction of `Special` (smooth-plane and superelliptic effective ABC bounds) and `AllDegrees` (Mordell and Siegel effective bounds for integral points on plane curves of all degrees). The supplied spine proves only the `AllDegrees` half: (Mordell, `root_height_bound_statement` w092545) For every δ, number field K, ring homomorphism i : K → AlgebraicClosure ℚ, bivariate polynomial G over K of total degree ≤ δ whose image has large height (irreducible with a transcendental point (x,y) generating a genus ≥ 2 field), and coefficient absolute-log-heights ≤ H, every K-point P with G(P)=0 satisfies ht(P_j) ≤ δ^(2^420)·(H + number_field_height_complexity K), where number_field_height_complexity K = log|disc K|/d + (1+log d)^(2^55). (Siegel, `root_height_bound_with_valuations` w137641) The same conclusion with an extra finite set S of height-one primes of 𝓞 K, a `Type'` datum (g,n) with 2 < 2g+n, and bound δ^(2^420)·(H + average_log_norm_over_spectrum S + number_field_height_complexity K), under the hypothesis that P_j is v-integral for all v ∉ S.",
+  "definitions": [
+   {
+    "lean": "EffectiveMordellSharp.AllDegrees",
+    "proposed_name": "AllDegrees",
+    "meaning": "Conjunction Mordell ∧ Siegel; proved by theorem all_degrees_modular_galois_representation (w638209.w765667)."
+   },
+   {
+    "lean": "EffectiveMordellSharp.Arithmetic.IntegralPoints.AllDegrees.Mordell",
+    "proposed_name": "root_height_bound_statement (w092545)",
+    "meaning": "Prop: roots of a bivariate polynomial with bounded-height coefficients have height ≤ δ^(2^420)·(H + number_field_height_complexity)."
+   },
+   {
+    "lean": "EffectiveMordellSharp.Arithmetic.IntegralPoints.AllDegrees.Siegel",
+    "proposed_name": "root_height_bound_with_valuations (w137641)",
+    "meaning": "Prop: refined root height bound incorporating Σ_{v∈S} log|N v|/d and valuation conditions outside S."
+   },
+   {
+    "lean": "EffectiveMordellSharp.Arithmetic.IntegralPoints.Type'",
+    "proposed_name": "irreducible_poly_transcendental_condition (w830753)",
+    "meaning": "G irreducible with transcendental x,y generating Ω, G(x,y)=0, and exactly n places where a coordinate exceeds 1."
+   },
+   {
+    "lean": "EffectiveMordellSharp.Arithmetic.PlaneModel.HasLargeHeight",
+    "proposed_name": "good_polynomial_w650212",
+    "meaning": "G irreducible with a field extension Ω, transcendental x, and g ≥ 2 satisfying rank_condition_g with G vanishing at (x,y)."
+   },
+   {
+    "lean": "EffectiveMordellSharp.Arithmetic.PlaneModel.Genus",
+    "proposed_name": "rank_condition_g (w541206)",
+    "meaning": "For g, there exists N such that for all sufficiently large degree divisors D, finrank of a valuation-bounded submodule plus g equals D.degree + 1."
+   },
+   {
+    "lean": "EffectiveMordellSharp.Arithmetic.PlaneModel.Place",
+    "proposed_name": "surjective_trivial_valuations (w877358)",
+    "meaning": "Subtype of surjective valuations on Ω trivial on the base number field."
+   },
+   {
+    "lean": "EffectiveMordellSharp.AbcStatement.absoluteLogHeight",
+    "proposed_name": "normalized_log_height_ht_91226 (w351061.ht)",
+    "meaning": "Normalized absolute logarithmic height: logHeight₁(x)/[F:ℚ]."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w093581",
+    "proposed_name": "number_field_height_complexity",
+    "meaning": "log|disc(K)|/deg(K) + (1 + log deg(K))^2^55; the field-dependent error term."
+   },
+   {
+    "lean": "w439130.w906888.w697787",
+    "proposed_name": "height_bound_constant_def",
+    "meaning": "1 + log(finrank ℚ F) + normalized_log_discriminant_w836812 F; height_bound_constant_leq_complexity (w077420) shows it is ≤ number_field_height_complexity."
+   },
+   {
+    "lean": "w439130.w906888.w836812",
+    "proposed_name": "normalized_log_discriminant_w836812",
+    "meaning": "log|discriminant of F| divided by [F:ℚ]."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w043293",
+    "proposed_name": "average_log_norm_over_spectrum",
+    "meaning": "Sum of log absolute norms of ideals in a finite set of height-one primes, divided by the field degree."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w091420",
+    "proposed_name": "bounded_height_existence_w091420",
+    "meaning": "Shared hypothesis hC: for each k ≥ 5 there is B ≤ k^(2^406) such that for every number field F and real J ≥ B·number_field_height_complexity F, nonzero_element_reduction_property F (Fin 5) (Fin 2) 2 1 k B J holds."
+   },
+   {
+    "lean": "w439130.w906888.w509073",
+    "proposed_name": "nonzero_element_reduction_property",
+    "meaning": "The reduction property instantiated at the predicate 'elements are nonzero'; the conclusion of hC."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w118774",
+    "proposed_name": "multivariate_result_with_coefficients_w118774",
+    "meaning": "Shared hypothesis hSM: for a bivariate polynomial over a number field with bounded coefficients, a structured controlling object exists (monic integral model M, point C with C.t = x - κ y, and a₀ ∈ 𝓞 K with controlled house)."
+   },
+   {
+    "lean": "w439130.w660845.w517469.v406768",
+    "proposed_name": "height_bound_for_root_v406768",
+    "meaning": "Shared hypothesis hW: under growth conditions on a counting function, the height of a root t is bounded by a polynomial expression in the parameters."
+   },
+   {
+    "lean": "w439130.w408040.w597018.w895891",
+    "proposed_name": "ranked_field_data",
+    "meaning": "Structure bundling a char-zero field K, a tuple x of nonzero elements with x(0)=1, generating K over ℚ."
+   },
+   {
+    "lean": "w357961.w560388.v999155",
+    "proposed_name": "main_structure_v999155",
+    "meaning": "Parameter structure bundling X, R, τ : Fin 7 → ℝ≥0 with S, hn, bounds on τ, Z, E, and compatibility conditions."
+   },
+   {
+    "lean": "w439130.w660845.v605318",
+    "proposed_name": "sum_of_coefficient_valuations",
+    "meaning": "Sum over the support of G of a function D applied to each coefficient."
+   },
+   {
+    "lean": "w439130.D.w703221",
+    "proposed_name": "p_adic_criterion_hypothesis_w703221",
+    "meaning": "Key p-adic criterion hypothesis: existence of a polynomial P in specific submodules with nonzero evaluation at ζ."
+   },
+   {
+    "lean": "w357961.v827334",
+    "proposed_name": "mass_distribution_structure_v827334",
+    "meaning": "Structure bundling a ℚ-mass-module M, a step-function map F, and axioms for move-invariance, normality, additivity, multiplicativity, and a Δ-sequence."
+   },
+   {
+    "lean": "w357961.v737099.v080867",
+    "proposed_name": "tensor_table_evaluate",
+    "meaning": "Evaluates a tensor_table_structure at x by summing contracted products of four table entries, divided by 2^h."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w638209.w765667",
+    "claim": "EffectiveMordellSharp.AllDegrees holds (all_degrees_modular_galois_representation).",
+    "role": "Top-level glue: Eq.mpr all_degrees_iff_mordell_and_siegel applied to the pair ⟨root_height_bound_w538457, effective_height_bound_bivariate_w499241⟩."
+   },
+   {
+    "lean": "w638209.w118672",
+    "claim": "AllDegrees ↔ (root_height_bound_statement w092545 ∧ root_height_bound_with_valuations w137641) (all_degrees_iff_mordell_and_siegel).",
+    "role": "Identifies the public conjunction with the internal one so the internal pair can be transported."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w538457",
+    "claim": "root_height_bound_statement (w092545) holds, proved as main_conclusion_w092545 applied to reduction_mod_p_existence_instance.",
+    "role": "First component of AllDegrees."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w499241",
+    "claim": "root_height_bound_with_valuations (w137641) holds, proved as main_theorem_combination_w680702 applied to the three shared hypotheses.",
+    "role": "Second component of AllDegrees."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w302021",
+    "claim": "reduction_mod_p_existence_instance: given height bounds and polynomial relations, a suitable prime and ring homomorphism exist.",
+    "role": "Shared auxiliary hypothesis hC consumed by both main_conclusion_w092545 and main_theorem_combination_w680702."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w592858",
+    "claim": "multivariate_result_with_coefficients_w592858 holds: for G of total degree ≤ δ with coefficient heights ≤ H and ranked_field_data (map i G) x y, a structured controlling object exists.",
+    "role": "Auxiliary hypothesis hSM for the Siegel proof; proved via diophantine_approximation_existence_v537254, mv_polynomial_support_card_bound_w858546, and scaled_integral_point_existence_conclusion."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w238596",
+    "claim": "height_bound_irreducible_polynomial_consequence holds, via v406768_from_hypotheses mass_distribution_structure_instance w703221_instance.",
+    "role": "Auxiliary hypothesis hW for the Siegel proof."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w830226",
+    "claim": "mass_distribution_structure_instance: there exists a ℚ-mass-module with a step-function map satisfying move-invariance, normality, additivity, multiplicativity, and a Δ-sequence.",
+    "role": "First input to v406768_from_hypotheses."
+   },
+   {
+    "lean": "w439130.w660845.w017148",
+    "claim": "w703221_instance: p_adic_criterion_hypothesis_w703221 holds, as a composite application of main_hypothesis_chain_theorem, nonvanishing_factorization_proof, main_existence_proposition_proof, permutation_agreement_data_holds, irreducible_factorization_main_result, lift_implies_module_exists, ideal_membership_statement_holds, power_decomposition_holds, namespace_w330305, v176865_instance, evaluation_height_condition_instance.",
+    "role": "Second input to v406768_from_hypotheses."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w029065",
+    "claim": "From hM and hE, height_bound_for_root_v406768 follows by a contradiction argument (main_contradiction_w196672) building auxiliary polynomials.",
+    "role": "Derives the Siegel height bound hW."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w839472",
+    "claim": "Assuming bounded_height_existence_w091420, root_height_bound_statement follows: schanuel_implies_auxiliary_height produces the large-height construction, then height_bound_for_root_w824393 and the real collapse power_inequality_with_log (with growth_bound_square, quadratic_t_inequality) give the bound.",
+    "role": "Proof of the Mordell component."
+   },
+   {
+    "lean": "w439130.w660845.w517469.w680702",
+    "claim": "Given hC, hSM, hW, root_height_bound_with_valuations follows: unpack Type', apply the multivariate_result_with_coefficients construction, translate place counts, count roots, apply denominator_clearing_existence_instance / main_result_m08759 / algebraic_independence_section_main, use height estimates root_height_bound_monic_poly_w560716 and height_bound_bivariate_root_w261920, and collapse numerically via valuation_decreases_under_transform with power_inequality_for_sieve and exponent_chain_inequality.",
+    "role": "Proof of the Siegel component."
+   }
+  ],
+  "proof_outline": "The public goal `EffectiveMordellSharp.AllDegrees` (the `AllDegrees` half of `Statement`) is established by the depth-0 theorem `all_degrees_modular_galois_representation` (w638209.w765667). Its proof is a transport: `all_degrees_iff_mordell_and_siegel` (w638209.w118672) shows that `AllDegrees` is the internal conjunction `root_height_bound_statement ∧ root_height_bound_with_valuations` (w092545 ∧ w137641), and w765667 applies `Eq.mpr` to the explicit pair `⟨root_height_bound_w538457, effective_height_bound_bivariate_w499241⟩`.\n\n1. **Mordell component.** `root_height_bound_w538457 : w092545` is the application `main_conclusion_w092545` (w839472) to the shared hypothesis `reduction_mod_p_existence_instance` (w302021), whose statement is `bounded_height_existence_w091420` (w091420): for each k ≥ 5 there is B ≤ k^(2^406) such that for every number field F and every real J ≥ B·number_field_height_complexity F, `nonzero_element_reduction_property F (Fin 5) (Fin 2) 2 1 k B J` holds; it is built from `factorial_power_bound_2_pow_9b3` (w713612, the bound `auxiliary_sequence_bound_w589510 2 5 k ≤ k^(2^406)`) and `w213642_property_holds` (w979751). The theorem `main_conclusion_w092545` then invokes the large-height construction `schanuel_implies_auxiliary_height` (w778390 : derive_auxiliary_height_from_schanuel), fed by `schanuel_height_bound_main_result` (w199688), `finite_place_uniformizer_existence` (w495891), `five_hypotheses_to_rational_and_integrality` (w571678), `main_theorem_w542308` (w542308), `main_result_m08759` (w146727), and `auxiliary_relation_transfer_w762389` (w762389), to produce a monic model `M`, a point `C` with `C.t = x - κ y`, and an auxiliary polynomial `G'` of controlled size. It splits on whether the coordinate `P j` comes from the degenerate or the generic branch: the generic branch is handled by the superelliptic-type estimate `height_bound_for_root_w824393` (built from `degree_bound_satisfies_descent_step` w797462, `w712640_satisfies_w478571` w811145, `auxiliary_polynomial_condition_combined_holds` w870605, `opaque_main_result_applies` w709700, and `w703221_instance` w017148), and both branches are collapsed to the target bound by the real-number lemma `power_inequality_with_log` (w252265), with the parameter bound `growth_bound_square` (w014367) and the exponent identity `quadratic_t_inequality` (w988879) supplying the numerical bookkeeping.\n\n2. **Siegel component.** `effective_height_bound_bivariate_w499241 : w137641` is `main_theorem_combination_w680702 w302021 w592858 w238596`. The hypothesis `multivariate_result_with_coefficients_w592858 : w118774` is the main construction lemma: for G of total degree ≤ δ with coefficient heights ≤ H and `ranked_field_data (map i G) x y`, there exist a monic integral model `M` of size `(δ+2)^22 (H + height_bound_constant_def K)`, a point `C` with `C.t = x - κ y` (κ ≤ δ), and `a₀ ∈ 𝓞 K` with controlled house, such that every K-point P of G satisfies `tensor_table_evaluate (P 0 - κ P 1) (a₀ P 1) M.g = 0`; it is proved via `diophantine_approximation_existence_v537254`, the support-cardinality bound `mv_polynomial_support_card_bound_w858546`, and the coefficient approximation `scaled_integral_point_existence_conclusion : scaled_integral_point_existence`. The hypothesis `height_bound_irreducible_polynomial_consequence : v406768` is `v406768_from_hypotheses mass_distribution_structure_instance w703221_instance`, where `mass_distribution_structure_instance : mass_distribution_structure_v827334` is the integral-model lifting theorem and `w703221_instance : p_adic_criterion_hypothesis_w703221` is a large composite; `v406768_from_hypotheses` combines them by contradiction (via `main_contradiction_w196672`) to give the Siegel height bound. The proof of `main_theorem_combination_w680702` then unpacks the `Type'` datum (`irreducible_poly_transcendental_condition`), applies the `w118774` construction, translates the place-count condition to `C.t`, bounds the number of relevant roots, builds auxiliary polynomial data with `denominator_clearing_existence_instance`, `main_result_m08759`, and `algebraic_independence_section_main`, derives the height estimates `root_height_bound_monic_poly_w560716` and `height_bound_bivariate_root_w261920`, and finally collapses numerically with `valuation_decreases_under_transform`, fed by the parameter bound `power_inequality_for_sieve` and the exponent identity `exponent_chain_inequality`, yielding `ht(P j) ≤ δ^(2^420)·(H + average_log_norm_over_spectrum S + number_field_height_complexity K)`.\n\nNote: the `Special` half of `Statement` (SmoothPlane ∧ Superelliptic) does not appear anywhere in the supplied spine, so only the `AllDegrees` half is reconstructed here.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The `Special` half of `Statement` (Arithmetic.CurveHeights.SmoothPlane ∧ Superelliptic) is not covered by any declaration in the supplied spine; presumably it lives in a companion proved file not shown.",
+   "Naming tension: the glossary describes w302021 as `reduction_mod_p_existence_instance` (a prime/ring-homomorphism existence statement), while the outline uses it as the hypothesis `bounded_height_existence_w091420` consumed by w839472 and w680702; the exact type of w839472's argument is not directly verified.",
+   "The exact statements of the deeper opaque Props w509073 (nonzero_element_reduction_property), w154517, w053831, w509947, w703221, and mass_distribution_structure_v827334 are only partially resolved by the glossary; their roles are inferred from how they are used.",
+   "The root-counting lemmas w779334 and w279961 mentioned in the previous outline have no glossary entries, so their statements remain open.",
+   "It is not confirmed whether the public theorem ultimately exported is `EffectiveMordellSharp.Statement` or just `AllDegrees`; only the latter is proved in the given material."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 12030,
+  "total_tokens": 21796,
+  "completion_tokens": 9766,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4486
+  }
+ }
+}

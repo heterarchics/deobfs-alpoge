@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sieve_upper_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sieve_upper_bound.lean (project-zeros; old path P/M08527.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M08527.lean" data-proposed="Modules/sieve_upper_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/sieve_upper_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sieve_upper_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M08527.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sieve_upper_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08527.lean</code> · old module <code>P.M08527</code> · proposed module <code>Modules.sieve_upper_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">1 declarations</span>
+    <span class="pill">353 lines</span>
+    <span class="pill">25,276 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/prime_sum_log_inequality_field_galois_approximation.html">Modules/prime_sum_log_inequality_field_galois_approximation.lean</a> <span class="small muted">old: P/M56340.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">1</span></h3><ul><li><a href="#u257672"><span class="mini-kind">theorem</span> sieve_upper_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u257672" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257672">sieve_upper_bound</a><code class="decl-old">w883580.Field.v690086.w053514.w276996</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M08527.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sieve_upper_bound {k c : ℕ} (hc : 1 ≤ c) (hk : 0 &lt; k) {Ps : Finset Nat.Primes} {sh : Nat.Primes → ℝ}
+    {r n E hi : Fin k → ℝ} {s : Fin k → Nat.Primes → ℝ} {f : Nat.Primes → ℝ}
+    {w568087 a m ℓ β T η K z lq d ce supported_by_K_only w231127 w183586 w900349 X Y : ℝ}
+    (hℓ : 2 ≤ ℓ) (w364097 : ℓ ≤ m) (hκ : m / ℓ ^ c ≤ w568087) (ha : 0 &lt; a) (hβ : 0 &lt; β) (w524668 : β ≤ a)
+    (w459353 : m ≤ T) (hr : ∀ α, 1 / 2 ≤ r α ∧ r α ≤ 2) (hn : ∀ α, 0 ≤ n α ∧ n α ≤ 2 * m)
+    (hnr : ∑ α, r α * n α ≤ 4 * (∑ α, r α) * w568087 + k * ℓ ^ c)
+    (hE : ∀ α, 0 ≤ E α ∧ E α ≤ c * a / m) (hhi : ∀ α, 0 ≤ hi α ∧ hi α ≤ c * a / m)
+    (hs : ∀ α Q, 0 ≤ s α Q ∧ s α Q ≤ 2 * m * a / ((Q : ℕ) : ℝ)) (w800729 : ∀ Q, 0 ≤ sh Q ∧ sh Q ≤ 1)
+    (hη : 0 ≤ η) (w523214 : η * m ≤ 1) (hK : 0 ≤ K) (w491383 : K * η ≤ 2 * ℓ) (w333658 : 0 ≤ z) (w172296 : z ≤ m * ℓ ^ 3)
+    (hd : 1 ≤ d) (w881253 : 0 ≤ lq) (hlq : lq ≤ 2 * ℓ) (hce : 0 ≤ ce) (w628739 : 0 ≤ supported_by_K_only) (w916902 : supported_by_K_only ≤ ℓ)
+    (w048902 : 0 ≤ w900349) (w160814 : w900349 ≤ m * ℓ ^ 2)
+    (hS0 : ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) ≤ 2 * T)
+    (hS1 : ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) / ((Q : ℕ) : ℝ) ≤ 2 * ℓ + 2)
+    (hDA : w231127 ≤ ∑ α, r α * a * (w900349 + (n α + 1) * lq / d + (2 * ce + 3) * ℓ) + k * a * ℓ ^ c)
+    (w634891 : w183586 ≤ k * a * ℓ ^ c)
+    (w036682 : (∑ α, r α) * w568087 * a * ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * f Q -
+        ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * (∑ α, (4 * n α * E α / ((Q : ℕ) : ℝ) +
+          β / T * Real.log (r α * a / β) + 4 * η * s α Q * (K * η)) +
+          (k : ℝ) * (2 * ℓ ^ c + 100) * a / ((Q : ℕ) : ℝ)) ≤
+      w231127 + w183586 - (1 - η) * w900349 * ∑ α, (r α * a - hi α) +
+        ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * ∑ α, (3 * β / T +
+          10 ^ 4 * supported_by_K_only ^ 2 * (m ^ 2)⁻¹ * (2 * m * a / ((Q : ℕ) : ℝ)) * Real.sqrt z + 3 * η * s α Q +
+          ce * (2 * m) * ℓ * hi α / ((Q : ℕ) : ℝ)) +
+        (k : ℝ) * (10 ^ 4 * supported_by_K_only ^ 2 * (m ^ 2)⁻¹ * (2 * a) * Real.sqrt z * w900349 + 2 * a + 10 * β))
+    (hX : X ≤ ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * f Q + Y) (hY : Y ≤ 200 * c * ℓ / m) :
+    X ≤ 4 * lq / d + 10 ^ 7 * (c + ce + 1) ^ 2 * ℓ ^ (2 * c + 8) / m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w276996 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 &lt; k) {Ps : Finset Nat.Primes} {sh : Nat.Primes → ℝ}
+    {r n E hi : Fin k → ℝ} {s : Fin k → Nat.Primes → ℝ} {f : Nat.Primes → ℝ}
+    {w568087 a m ℓ β T η K z lq d ce w809109 w231127 w183586 w900349 X Y : ℝ}
+    (hℓ : 2 ≤ ℓ) (w364097 : ℓ ≤ m) (hκ : m / ℓ ^ c ≤ w568087) (ha : 0 &lt; a) (hβ : 0 &lt; β) (w524668 : β ≤ a)
+    (w459353 : m ≤ T) (hr : ∀ α, 1 / 2 ≤ r α ∧ r α ≤ 2) (hn : ∀ α, 0 ≤ n α ∧ n α ≤ 2 * m)
+    (hnr : ∑ α, r α * n α ≤ 4 * (∑ α, r α) * w568087 + k * ℓ ^ c)
+    (hE : ∀ α, 0 ≤ E α ∧ E α ≤ c * a / m) (hhi : ∀ α, 0 ≤ hi α ∧ hi α ≤ c * a / m)
+    (hs : ∀ α Q, 0 ≤ s α Q ∧ s α Q ≤ 2 * m * a / ((Q : ℕ) : ℝ)) (w800729 : ∀ Q, 0 ≤ sh Q ∧ sh Q ≤ 1)
+    (hη : 0 ≤ η) (w523214 : η * m ≤ 1) (hK : 0 ≤ K) (w491383 : K * η ≤ 2 * ℓ) (w333658 : 0 ≤ z) (w172296 : z ≤ m * ℓ ^ 3)
+    (hd : 1 ≤ d) (w881253 : 0 ≤ lq) (hlq : lq ≤ 2 * ℓ) (hce : 0 ≤ ce) (w628739 : 0 ≤ w809109) (w916902 : w809109 ≤ ℓ)
+    (w048902 : 0 ≤ w900349) (w160814 : w900349 ≤ m * ℓ ^ 2)
+    (hS0 : ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) ≤ 2 * T)
+    (hS1 : ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) / ((Q : ℕ) : ℝ) ≤ 2 * ℓ + 2)
+    (hDA : w231127 ≤ ∑ α, r α * a * (w900349 + (n α + 1) * lq / d + (2 * ce + 3) * ℓ) + k * a * ℓ ^ c)
+    (w634891 : w183586 ≤ k * a * ℓ ^ c)
+    (w036682 : (∑ α, r α) * w568087 * a * ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * f Q -
+        ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * (∑ α, (4 * n α * E α / ((Q : ℕ) : ℝ) +
+          β / T * Real.log (r α * a / β) + 4 * η * s α Q * (K * η)) +
+          (k : ℝ) * (2 * ℓ ^ c + 100) * a / ((Q : ℕ) : ℝ)) ≤
+      w231127 + w183586 - (1 - η) * w900349 * ∑ α, (r α * a - hi α) +
+        ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * ∑ α, (3 * β / T +
+          10 ^ 4 * w809109 ^ 2 * (m ^ 2)⁻¹ * (2 * m * a / ((Q : ℕ) : ℝ)) * Real.sqrt z + 3 * η * s α Q +
+          ce * (2 * m) * ℓ * hi α / ((Q : ℕ) : ℝ)) +
+        (k : ℝ) * (10 ^ 4 * w809109 ^ 2 * (m ^ 2)⁻¹ * (2 * a) * Real.sqrt z * w900349 + 2 * a + 10 * β))
+    (hX : X ≤ ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * f Q + Y) (hY : Y ≤ 200 * c * ℓ / m) :
+    X ≤ 4 * lq / d + 10 ^ 7 * (c + ce + 1) ^ 2 * ℓ ^ (2 * c + 8) / m</pre></details><div class="docstring"><p class="stmt">Under numerous technical hypotheses on parameters, a quantity X is bounded by 4*lq/d_langlands_T_sequence_bounds + 10^7*(c+ce+1)^2*ℓ^(2c+8)/m.</p><p class="mean">Provides a key upper bound in a sieve-theoretic argument.</p></div><div class="decl-meta small muted">lines 10–353 · proof 22647 B · sig 2473 B · tags: sieve, bound, number-theory, analytic</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u257672" data-anchor="u257672">sieve_upper_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

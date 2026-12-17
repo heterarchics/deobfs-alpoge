@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/cauchy_sequence_convergence_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/cauchy_sequence_convergence_bound.lean (project-01; old path P/M14327.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M14327.lean" data-proposed="Modules/cauchy_sequence_convergence_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/cauchy_sequence_convergence_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/cauchy_sequence_convergence_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M14327.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/cauchy_sequence_convergence_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M14327.lean</code> · old module <code>P.M14327</code> · proposed module <code>Modules.cauchy_sequence_convergence_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">53 lines</span>
+    <span class="pill">2,984 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/bounded_distance_implies_bounded_to_origin.html">Modules/bounded_distance_implies_bounded_to_origin.lean</a> <span class="small muted">old: P/M36969.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/tendsto_sq_dist_ultraproduct.html">Modules/tendsto_sq_dist_ultraproduct.lean</a> <span class="small muted">old: P/M96839.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u17534"><span class="mini-kind">theorem</span> cauchy_sequence_convergence_bound</a></li><li><a href="#u17535"><span class="mini-kind">theorem</span> ultraproduct_convergence_bound_ultraproduct_completeness</a></li><li><a href="#u17536"><span class="mini-kind">theorem</span> complete_space_pi_type</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u17534" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u17534">cauchy_sequence_convergence_bound</a><code class="decl-old">w357961.w606336.w064341</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M14327.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem cauchy_sequence_convergence_bound {Z : Type*} [MetricSpace Z] [CompleteSpace Z] (c : ℝ) (z : ℕ → Z)
+    (h : ∀ n, |c| * dist (z n) (z (n + 1)) ≤ 1 / 2 ^ n) : ∃ y, ∀ n, |c| * dist (z n) y ≤ 2 / 2 ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w064341 {Z : Type*} [MetricSpace Z] [CompleteSpace Z] (c : ℝ) (z : ℕ → Z)
+    (h : ∀ n, |c| * dist (z n) (z (n + 1)) ≤ 1 / 2 ^ n) : ∃ y, ∀ n, |c| * dist (z n) y ≤ 2 / 2 ^ n</pre></details><div class="docstring"><p class="stmt">In a complete metric space, if |c|·dist(z_n, z_{n+1}) ≤ 1/2^n, then z_n converges to some y with |c|·dist(z_n, y) ≤ 2/2^n.</p><p class="mean">Gives a quantitative convergence bound for a Cauchy-type sequence.</p></div><div class="decl-meta small muted">lines 15–25 · proof 530 B · sig 197 B · tags: convergence, metric_space, cauchy, bound</div></section><section class="decl" id="u17535" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u17535">ultraproduct_convergence_bound_ultraproduct_completeness</a><code class="decl-old">w357961.w606336.w831917</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M14327.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ultraproduct_convergence_bound_ultraproduct_completeness [∀ i, CompleteSpace (X i)] (u : ℕ → ∀ i, X i)
+    (hu : ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (u (n + 1) i) ≤ 1 / 2 ^ n) :
+    ∃ y : ∀ i, X i, ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (y i) ≤ 2 / 2 ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w831917 [∀ i, CompleteSpace (X i)] (u : ℕ → ∀ i, X i)
+    (hu : ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (u (n + 1) i) ≤ 1 / 2 ^ n) :
+    ∃ y : ∀ i, X i, ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (y i) ≤ 2 / 2 ^ n</pre></details><div class="docstring"><p class="stmt">For a family of complete spaces indexed by a filter 𝒰, if scaled distances between consecutive terms decay geometrically, then a limit point exists with a quantitative bound.</p><p class="mean">Provides convergence in an ultraproduct-like setting with explicit bounds.</p></div><div class="decl-meta small muted">lines 27–42 · proof 814 B · sig 273 B · tags: ultraproduct, convergence, filter, bound</div></section><section class="decl" id="u17536" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u17536">complete_space_pi_type</a><code class="decl-old">w357961.w606336.w395673</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M14327.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem complete_space_pi_type [∀ i, CompleteSpace (X i)] : CompleteSpace (separation_quotient_weighted 𝒰 X o s)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w395673 [∀ i, CompleteSpace (X i)] : CompleteSpace (w758492 𝒰 X o s)</pre></details><div class="docstring"><p class="stmt">If every factor space X i is a complete space, then the dependent product (pi type) over X is also complete.</p><p class="mean">Completeness of a product of uniform spaces is preserved.</p></div><div class="decl-meta small muted">lines 44–55 · proof 757 B · sig 82 B · tags: complete_space, product, topology</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u17534" data-anchor="u17534">cauchy_sequence_convergence_bound</a><a href="#u17535" data-anchor="u17535">ultraproduct_convergence_bound_ultraproduct_completeness</a><a href="#u17536" data-anchor="u17536">complete_space_pi_type</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

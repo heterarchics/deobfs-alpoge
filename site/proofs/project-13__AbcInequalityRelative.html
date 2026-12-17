@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-13__AbcInequalityRelative · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-13__AbcInequalityRelative.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-13__AbcInequalityRelative</code> · <strong>Project:</strong> <a href="../dossiers/project-13.html">project-13</a> ·
+<strong>Statement:</strong> <a href="../cards/AbcInequalityRelative.html">AbcInequalityRelative</a></p>
+<p class="small"><a href="../assets/files/outlines/project-13__AbcInequalityRelative.md">Outline MD</a> · <a href="../assets/files/outlines/project-13__AbcInequalityRelative.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-13__AbcInequalityRelative.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-13__AbcInequalityRelative — proof reading</h1>
+<h2>Statement</h2>
+<p>The public file defines <code>AbcInequalityRelative.Statement := RelativeForm ∧ AllDegrees</code>. <code>RelativeForm</code> (an alias of <code>Arithmetic.FixedDegree.AbcRelativeFixedDegree</code>) asserts: for all natural numbers r, n, the relative ABC inequality <code>RelativeAt r n C E</code> holds with the explicit constants C = 2^(2^((r+3)!^160 · (n+2)^2)) and E = 2^((r+3)!^160 · (n+2)^2). Here <code>RelativeAt r n C E</code> says: for any number fields k ⊆ F of relative degree r and any x ∈ F with x ≠ 0, 1, the absolute logarithmic height <code>absoluteLogHeight x = logHeight₁ x / [F:ℚ]</code> is at most (1 + 1/(n+1)) · (logarithmicRadical x + log|disc F|/[F:ℚ]) + C · (log|disc k|/[k:ℚ] + (1 + log[k:ℚ])^E), where <code>logarithmicRadical x</code> is the sum of log(absNorm v) over height-one places v of 𝓞 F at which x or x−1 has non-unit valuation, divided by [F:ℚ]. <code>AllDegrees</code> is the conjunction of the explicit constant-slope families <code>SlopeTwoExplicit</code> and <code>SlopeOneExplicit</code>. The supplied spine proves only the first conjunct, via the glue theorem <code>relative_form_holds</code> (w001493.w765667), which transports the internal proof <code>tower_degree_bound_w343941</code> (w439130.w078010.w343941) across the definitional equality <code>relative_form_equality</code> (w001493.w118672).</p>
+<h2>Proof sketch</h2>
+<h2>What is actually proved</h2>
+<p>The supplied material proves the first conjunct <code>RelativeForm</code> of <code>Statement</code>; the second conjunct <code>AllDegrees</code> is a gap (see below). Everything below is faithful to the given Lean source.</p>
+<h3>1. Unfolding the goal</h3>
+<p><code>RelativeForm</code> unfolds to <code>Arithmetic.FixedDegree.AbcRelativeFixedDegree</code>: ∀ r n : ℕ, <code>RelativeAt r n C E</code> with C = 2^(2^((r+3)!^160·(n+2)^2)) and E = 2^((r+3)!^160·(n+2)^2). <code>RelativeAt r n C E</code> is the inequality, for number fields k ⊆ F with finrank k F = r and x ≠ 0, 1 in F:</p>
+<p>absoluteLogHeight x ≤ (1 + 1/(n+1)) · (logarithmicRadical x + log|disc F|/[F:ℚ]) + C · (log|disc k|/[k:ℚ] + (1 + log[k:ℚ])^E).</p>
+<h3>2. Definitional anchors (all proved by <code>rfl</code>)</h3>
+<ul>
+<li><code>w001493.w394553</code>: <code>absoluteLogHeight = w351061.ht</code> (the internal normalized height).</li>
+<li><code>w001493.w071628</code>: <code>logarithmicRadical = w351061.w647290</code> (the internal normalized varying-places sum).</li>
+<li><code>w001493.w010118</code>: <code>RelativeAt = w439130.v274497.w412950</code> (the internal height-bound statement, which uses <code>ht</code> and <code>w647290</code>).</li>
+<li><code>w001493.w501384</code>: <code>AbcRelativeFixedDegree = w439130.w078010.w968224</code> (the internal fixed-degree proposition).</li>
+<li><code>w001493.w118672</code>: <code>RelativeForm = w439130.w078010.w968224</code>.</li>
+</ul>
+<p>These are pure restatements; their only role is to let an internal proof be transported to the public name.</p>
+<h3>3. Glue theorem</h3>
+<p><code>w001493.w765667 : RelativeForm := Eq.mpr w118672 w439130.w078010.w343941</code>. One line: transport the internal theorem <code>w343941 : w968224</code> across the definitional equality <code>w118672</code>.</p>
+<h3>4. Internal top theorem</h3>
+<p><code>w439130.w078010.w343941 : w968224 := w179407 w652370</code> — the main derivation applied to the hypothesis-bundle instance.</p>
+<h3>5. Hypothesis bundle instance</h3>
+<p><code>w439130.w078010.w652370 : w836271</code> is a structure instance with 25 fields, each filled by a separately proved theorem (w993071, w894406, w359747, w038176, w782421, w766219, w583127, w824519, w942596, w812372, w852494, w550131, w743872, w816879, w511660, w741628, w363349, w195478, w037842, w257411, v440553, w961345, w206113, w653428, w113920). The two fields that matter for the final derivation are <code>step</code> (type w678471, proved by <code>w653428</code>) and <code>w691511</code> (type w631774, proved by <code>w113920</code>).</p>
+<h3>6. Main derivation <code>w439130.w078010.w179407</code></h3>
+<p>Given <code>s : w836271</code>:</p>
+<ul>
+<li>Build the fibre: <code>fibre := w233111.w031787 w620917</code> (<code>growth_hierarchy_bundle_construction</code> applied to <code>growth_hierarchy_axioms_hold</code> w620917, itself the instance w862930).</li>
+<li>Apply <code>s.w691511</code> (the step lemma w631774) to:<ul>
+<li>the slope-family hypothesis <code>w638647 : w155274</code>,</li>
+<li>the growth axioms <code>w620917 : w575420</code>,</li>
+<li>the short implication <code>w310451 v633830.v036057 : w789465</code>,</li>
+<li>the height-sum bound family <code>fun d =&gt; w106224 d _ _ (w647303 (i := 2) w620917) (w447895 fibre d fibre.root 1) (w369167 fibre d 0)</code>,</li>
+<li><code>w324796 : w111832</code>, and</li>
+<li><code>s.step</code> instantiated with <code>w720224</code>, the dichotomy family <code>fun d =&gt; w842532 w509453 d _ _ (w647303 (i := 2) w620917) (w447895 fibre d fibre.height 1) (w369167 fibre d 0)</code>, <code>w761599</code>, <code>w324796</code>, <code>w598832</code> applied to the 10-tuple ⟨w884220, w533763, w276496, w933670, v722476, w481565, w929141, w710782.w201008, w710782.w780524, w125961⟩, and <code>w785757 s</code>.</li>
+</ul>
+</li>
+<li>The remaining ∀-binders (r, n, k, F, hd, x, h0, h1) are supplied by the expected type <code>w968224 = ∀ r n, w412950 r n …</code>.</li>
+</ul>
+<h3>7. The key step lemma <code>w439130.w078010.w113920</code> (w631774)</h3>
+<p>This is where the mathematics happens. Claim: from slope-family hypotheses hS, hF, hN, w512847, hC, hD and degree parameters r, n, for number fields k ⊆ F with finrank k F = r and x ≠ 0, 1, the relative ABC inequality holds with the explicit constants 2^(2^((r+3)!^160·(n+2)^2)) and 2^((r+3)!^160·(n+2)^2). Proof:</p>
+<ul>
+<li><strong>Case r = 0:</strong> finrank k F = 0 contradicts <code>Module.finrank_pos</code> (<code>absurd hd …</code>).</li>
+<li><strong>Case r &gt; 0:</strong>
+(a) <code>w404645 hF</code> and <code>w590886 hF</code> produce the size data; <code>w926781</code> combines hS, the growth data, <code>w541444</code> (built from hS, hN, hD, sizes, w054179), w512847 and hC into w864028.
+(b) <code>w726331</code> (tower_double_exponential_bound) applied to <code>w051541 (w525980 hF) sizes</code> yields hC&#39; : 2 · main_product r n r (r+n+2) ≤ 2^(2^((r+3)!^160·(n+2)^2)) and hB&#39; : w799444 r n r (r+n+2) ≤ 2^((r+3)!^160·(n+2)^2).
+(c) <code>w969211</code> (witness_condition_from_contradiction) applied to hS, w920414, r, n, k, F, hd, x, h0, h1 gives the height bound h with the generic constant 2·main_product r n r (r+n+2) and error term <code>w067547 (2^((r+3)!^160·(n+2)^2)) k</code>.
+(d) The error term is rewritten: <code>w067547 (2^((r+3)!^160·(n+2)^2)) k = log|disc k|/[k:ℚ] + (1 + log[k:ℚ])^2^((r+3)!^160·(n+2)^2)</code> by <code>simp only [w067547, w836812]; ring</code>.
+(e) <code>gcongr</code> closes the goal using c2 (the cast of hC&#39;), c0 (nonnegativity), <code>l1 := ((hS k).2 (w799444 r n r (r+n+2))).1</code> and <code>w079641 := ((hS k).2 …).2.2 _ hB&#39;</code>.</li>
+</ul>
+<h3>8. Supporting lemmas used inside the derivation</h3>
+<ul>
+<li><code>w653428</code> (the <code>step</code> field, w678471): case split on whether a coordinate <code>w913974 k d x₀ (𝓛.e i)</code> vanishes; if yes, conclude via <code>w418349</code>; if no, invoke the field-extension construction <code>w962639</code> and derive a contradiction via <code>w465302</code> using the height bounds.</li>
+<li><code>w785757</code> (small_solution_existence_w771914): a clearing lemma combining s.small, s.chain, s.w758493, s.w400053, s.algebra, s.wide and the other bundle fields.</li>
+<li><code>w106224</code> (height_bound_from_framework): from framework conditions for b, G, G&#39; derives the height-sum bound ∑ ht(a l) + d &lt; G&#39; g · v319926 c.</li>
+<li><code>w842532</code> (main_result_hensel_to_dichotomy): Hensel lifting + monic elimination give the dichotomy (height bound exists, or a coefficient vector γ with prescribed properties).</li>
+<li><code>w447895</code>, <code>w369167</code>, <code>w647303</code>: sequence/threshold_time (v538031) membership and monotonicity lemmas used to feed the fibre data into w106224 and w842532.</li>
+<li><code>w310451</code> (main_result_short_implication): proves the short implication w789465.</li>
+<li><code>w598832</code> (property_of_w056485): from any s : w056485 derives v625783; in w179407 it is applied to a 10-tuple assembled from w884220, w533763, w276496, w933670, v722476, w481565, w929141, w710782.w201008, w710782.w780524, w125961.</li>
+</ul>
+<h3>9. Remaining conjunct</h3>
+<p><code>AllDegrees = SlopeTwoExplicit ∧ SlopeOneExplicit</code> has no glue theorem or proof anywhere in the supplied spine; only <code>RelativeForm</code> is proved. A proof of the full <code>Statement</code> would additionally require establishing both explicit constant-slope families.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w001493.w394553</code> — absoluteLogHeight = w351061.ht by rfl. <em>(Definitional anchor identifying the public height function with the internal one.)</em></li>
+<li><code>w001493.w071628</code> — logarithmicRadical = w351061.w647290 by rfl. <em>(Definitional anchor for the radical function.)</em></li>
+<li><code>w001493.w010118</code> — RelativeAt = w439130.v274497.w412950 by rfl. <em>(Definitional anchor for the relative-inequality predicate.)</em></li>
+<li><code>w001493.w501384</code> — AbcRelativeFixedDegree = w439130.w078010.w968224 by rfl. <em>(Definitional anchor for the fixed-degree statement.)</em></li>
+<li><code>w001493.w118672</code> — RelativeForm = w439130.w078010.w968224 by rfl. <em>(Bridge transporting the internal proof to the public name.)</em></li>
+<li><code>w001493.w765667</code> — RelativeForm := Eq.mpr w118672 w439130.w078010.w343941. <em>(Glue theorem: the only top-level result of the spine; proves the first conjunct of Statement.)</em></li>
+<li><code>w439130.w078010.w343941</code> — w968224 := w179407 w652370. <em>(Internal top theorem: main derivation applied to the bundle instance.)</em></li>
+<li><code>w439130.w078010.w179407</code> — Given s : w836271, derives w968224 by building the fibre (w031787 w620917) and applying s.w691511 to w638647, w620917, w310451 v036057, the w106224 family, w324796 and s.step (instantiated with w720224, the w842532 family, w761599, w324796, w598832 ⟨10-tuple⟩, w785757 s). <em>(Main derivation: bundle data ⇒ fixed-degree ABC inequality.)</em></li>
+<li><code>w439130.w078010.w652370</code> — An instance of the 25-field structure w836271, each field a separately proved theorem. <em>(Assembles all construction data; fields step (w653428) and w691511 (w113920) drive the final derivation.)</em></li>
+<li><code>w439130.w078010.w113920</code> — w631774: from slope-family hypotheses hS hF hN w512847 hC hD and parameters r n, for k ⊆ F of degree r and x ≠ 0,1, the relative ABC inequality holds with constants 2^(2^((r+3)!^160·(n+2)^2)) and 2^((r+3)!^160·(n+2)^2). Case r = 0 is absurd; for r &gt; 0 it combines w926781, w726331 (bounding 2·main_product and w799444 by the explicit tower constants), w969211 (witness condition), rewrites the error term w067547 via simp [w067547, w836812], and closes by gcongr. <em>(The key step lemma converting slope hypotheses into the fixed-degree inequality.)</em></li>
+<li><code>w439130.w078010.w653428</code> — w678471 (the step field): case split on whether a coordinate w913974 k d x₀ (𝓛.e i) vanishes; vanishing case via w418349, otherwise the field-extension construction w962639 yields a contradiction via w465302. <em>(The step lemma of the construction.)</em></li>
+<li><code>w439130.w078010.w785757</code> — Every s : w836271 satisfies small_solution_existence_w771914, combining s.small, s.chain, s.w758493, s.w400053, s.algebra, s.wide and the remaining bundle fields. <em>(Auxiliary assembly lemma used inside the main derivation.)</em></li>
+<li><code>w439130.V.v817492.w620917</code> — growth_hierarchy_axioms_hold : w575420 := w862930. <em>(Base input datum (growth hierarchy axioms) for the fibre construction.)</em></li>
+<li><code>w439130.v262029.w988133.w233111.w031787</code> — From w575420 constructs the bundle w534413 with height, root, kernel, inverse, parameters, factor, generator, model fields. <em>(Builds the fibre object used by the main theorem.)</em></li>
+<li><code>w439130.v274497.w106224</code> — Framework conditions for b, G, G&#39; give the height-sum bound ∑ ht(a l) + d &lt; G&#39; g · v319926 c. <em>(Auxiliary estimate feeding the main derivation.)</em></li>
+<li><code>w439130.v274497.w842532</code> — Hensel lifting + monic elimination imply the dichotomy w342763 (height bound exists, or a coefficient vector γ with prescribed properties). <em>(Auxiliary dichotomy used in the main derivation.)</em></li>
+<li><code>w439130.v274497.w310451</code> — main_implication_short (w789465) holds. <em>(Top-level short implication used in the main derivation.)</em></li>
+<li><code>w439130.v274497.w598832</code> — For any s : w056485, v625783 holds. <em>(Applied to a 10-tuple inside w179407.)</em></li>
+<li><code>w439130.w906888.w487073.w638647</code> — w155274: the slope-family hypothesis, providing monotonicity and growth bounds on w067547. <em>(First hypothesis of the step lemma w631774.)</em></li>
+<li><code>w439130.v274497.w324796</code> — w111832: a height/degree estimate for x₀ via its characteristic polynomial over k. <em>(Fifth hypothesis of the step lemma.)</em></li>
+<li><code>w439130.V.v817492.w647303</code> — Monotonicity of the threshold_time sequence v538031: v155653 a (v538031 a i) (v538031 a j) for i &lt; j. <em>(Feeds fibre data into w106224 and w842532.)</em></li>
+<li><code>w439130.V.v817492.w447895</code> — If P satisfies the induction scheme w426908, then P (v538031 a (j+1)). <em>(Sequence-membership lemma used in the main derivation.)</em></li>
+<li><code>w439130.V.v817492.w369167</code> — hilbert_17_extension_property a (v538031 a (j+2)). <em>(Second-order sequence property used in the main derivation.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional transport: five <code>rfl</code> anchors plus <code>Eq.mpr</code> move an internal proof across definitional equalities to the public name.</li>
+<li>Hypothesis-bundle assembly: a 25-field Prop structure (w836271) is instantiated field-by-field (w652370), then consumed by a uniform derivation (w179407).</li>
+<li>Case split on r = 0 vs r &gt; 0 in the step lemma w113920 (r = 0 contradicts finrank_pos).</li>
+<li>Case split on coordinate vanishing in the step field w653428 (w913974 k d x₀ (𝓛.e i) = 0 or not).</li>
+<li>Tower/growth-hierarchy machinery: growth_hierarchy_axioms_hold (w620917) is converted into a fibre (w031787) whose root/height/kernel/inverse fields feed the sequence lemmas w447895, w369167, w647303.</li>
+<li>Explicit constant comparison: tower_double_exponential_bound (w726331) bounds 2·main_product r n r (r+n+2) and w799444 r n r (r+n+2) by the doubly-exponential constants; <code>gcongr</code> finishes.</li>
+<li>Rewriting of the error term: w067547 is unfolded with <code>simp only [w067547, w836812]; ring</code> into log|disc k|/[k:ℚ] + (1+log[k:ℚ])^E.</li>
+<li>Hensel-lifting dichotomy (w842532) and a short implication (w310451) supply the logical skeleton of the derivation.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The five anchor theorems (w394553, w071628, w010118, w501384, w118672) are pure <code>rfl</code> restatements; they add no mathematical content.</li>
+<li>The glue theorem w765667 and the internal top theorem w343941 are each one-line wrappers (Eq.mpr / function application).</li>
+<li>The bundle instance w652370 is a 25-field record; the actual mathematical work is concentrated in the step lemma w113920 and the ~25 component theorems filling the bundle.</li>
+<li>All internal names are opaque w-numbers and most Props (w155274, w575420, w631774&#39;s hypotheses, w678471, w771914, …) are not shown, so their exact statements must be inferred from usage.</li>
+<li>The explicit constants 2^(2^((r+3)!^160·(n+2)^2)) and 2^((r+3)!^160·(n+2)^2) appear as opaque tower bounds; their derivation is hidden inside w726331.</li>
+<li>The public Statement is a conjunction, but the spine proves only the first conjunct RelativeForm; AllDegrees is entirely absent.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w001493.w765667</code> — Since w118672 is <code>rfl</code>, <code>Eq.mpr</code> is unnecessary: <code>theorem w765667 : RelativeForm := w439130.w078010.w343941</code> typechecks by definitional equality.</li>
+<li><code>w001493.w394553</code> — The rfl anchors could be dropped entirely and replaced by <code>show</code>/direct term elaboration, since the internal and public definitions are definitionally equal.</li>
+<li><code>w439130.w078010.w343941</code> — A one-line application <code>w179407 w652370</code>; could be inlined into the glue theorem.</li>
+<li><code>w439130.w078010.w652370</code> — The 25-field bundle is fully consumed (w179407 uses s.w691511, s.step, and w785757 s touches nearly every field), so it cannot be meaningfully reduced; but the field-by-field record could be replaced by a single opaque <code>sorry</code>-free term if the component theorems were inlined.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The second conjunct of Statement, AllDegrees (SlopeTwoExplicit ∧ SlopeOneExplicit), is not addressed by any declaration in the supplied spine; only RelativeForm is proved (w001493.w765667).</li>
+<li>The exact statements of the opaque Props (w155274, w575420, w631774&#39;s hypotheses hF hN w512847 hC hD, w678471, w771914, w111832, w116457, w679797, …) are not given; their content is inferred from the proof bodies of w113920, w653428, w785757 and w179407.</li>
+<li>The role of the &#39;contradiction statement&#39; hypothesis of witness_condition_from_contradiction (w969211) is not visible in the supplied source.</li>
+<li>How the explicit constants 2^(2^((r+3)!^160·(n+2)^2)) arise from main_product (w057651) via tower_double_exponential_bound (w726331) is opaque; only the resulting inequalities hC&#39;, hB&#39; are visible inside w113920.</li>
+<li>The namespace mismatch noted in the first-pass outline (w001493 vs w079092 for the height/radical anchors) is resolved by the supplied source: the anchors are w001493.w394553 and w001493.w071628.</li>
+<li>Two declarations share suffixes w836271 and w652370 per the outline; the supplied source confirms the spine uses the structure w439130.w078010.w836271 and the instance w439130.w078010.w652370.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

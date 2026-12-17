@@ -1,0 +1,418 @@
+{
+ "spine": "project-zilber-pink__ZilberPinkConjecture",
+ "project": "project-zilber-pink",
+ "statement": "ZilberPinkConjecture",
+ "status": "ok",
+ "glossary_refs": 74,
+ "result": {
+  "statement_plain": "The public theorem `ZilberPinkConjecture.Statement` (proved by `zilber_pink_proved`, `w078528.w765667`) is the conjunction of four assertions: (1) the pure Zilber–Pink conjecture `PureShimura.ZilberPink`, equivalent to `main_theorem_statement_w789668` (`w581521.w789668`); (2) the mixed Zilber–Pink conjecture `MixedShimura.ZilberPink`, equivalent to `main_theorem_statement_w789668_357846` (`w175273.w789668`); (3) the pure effective bound `PureShimuraBounds.EffectiveBound`, equivalent to `uniform_bound_implies_growth` (`w399838.w237394`); (4) the mixed effective bound `MixedShimuraBounds.EffectiveBound`, equivalent to `ackermann_bound_exists_w237394` (`w837530.w237394`). The proof reduces all four to the single bundled hypothesis `combined_hypotheses_w632332` (`w386345.w632332`), which is supplied unconditionally by `combined_hypotheses_holds_unconditionally` (`w001137.both`) from the Langlands bundle, and then transports the internal propositions back to the public names via `zilber_pink_iff_conjunction` (`w430746.iff`).",
+  "definitions": [
+   {
+    "lean": "ZilberPinkConjecture.Statement",
+    "proposed_name": "Statement",
+    "meaning": "Top-level conjunction of the four Zilber–Pink statements; the target of `zilber_pink_proved`."
+   },
+   {
+    "lean": "w078528.w765667",
+    "proposed_name": "zilber_pink_proved",
+    "meaning": "Final theorem: the Zilber–Pink conjecture statement holds."
+   },
+   {
+    "lean": "w430746.iff",
+    "proposed_name": "zilber_pink_iff_conjunction",
+    "meaning": "`Statement ↔ (w581521.w789668 ∧ w175273.w789668 ∧ w399838.w237394 ∧ w837530.w237394)`; built by nested `and_congr` from the four component equivalences."
+   },
+   {
+    "lean": "w430746.w206022",
+    "proposed_name": "pure_shimura_zilber_pink_iff",
+    "meaning": "`PureShimura.ZilberPink ↔ w581521.w789668`, via `tuple_to_lie_lattice` (`w430746.w657865`) and `pure_shimura_conjunction_eq` (`w430746.w010256`)."
+   },
+   {
+    "lean": "w430746.w507337",
+    "proposed_name": "mixed_shimura_zilber_pink_iff",
+    "meaning": "`MixedShimura.ZilberPink ↔ w175273.w789668`, via `tuple_to_mixed_shimura_datum` (`w430746.w167603`) and `optimal_subvarieties_zilber_pink_holds_eq` (`w430746.w771023`)."
+   },
+   {
+    "lean": "w430746.w065631",
+    "proposed_name": "pure_shimura_bounds_effective_bound_iff",
+    "meaning": "`PureShimuraBounds.EffectiveBound ↔ w399838.w237394`, via `tuple_to_lie_lattice` and `pure_shimura_bounds_optimal_bound_eq` (`w430746.w613026`)."
+   },
+   {
+    "lean": "w430746.w293219",
+    "proposed_name": "mixed_shimura_bounds_effective_bound_iff",
+    "meaning": "`MixedShimuraBounds.EffectiveBound ↔ w837530.w237394`, via `tuple_to_mixed_shimura_datum` and `mixed_shimura_bounds_optimal_bound_eq` (`w430746.w404899`)."
+   },
+   {
+    "lean": "w001137.both",
+    "proposed_name": "combined_hypotheses_holds_unconditionally",
+    "meaning": "The bundled hypothesis `combined_hypotheses_w632332` holds unconditionally; defined as `h_implies_w632332 Langlands_conjectures_bundle_holds`."
+   },
+   {
+    "lean": "w001137.w002222",
+    "proposed_name": "h_implies_w632332",
+    "meaning": "From `Langlands_conjectures_bundle` (`v648205.v724991`) derives `combined_hypotheses_w632332` (`w386345.w632332`)."
+   },
+   {
+    "lean": "v648205.v879065.w954083",
+    "proposed_name": "Langlands_conjectures_bundle_holds",
+    "meaning": "The Langlands conjectures bundle holds; obtained as `implies_v724991 generalized_rh_nonvanishing_at_half`."
+   },
+   {
+    "lean": "v648205.v724991",
+    "proposed_name": "Langlands_conjectures_bundle",
+    "meaning": "Conjunction of generalized RH, Dedekind zeta RH, functional equations, Hecke L-function properties, growth bounds, Artin-to-Hecke."
+   },
+   {
+    "lean": "w883580.Field.v690086._root_.w883580.w578280",
+    "proposed_name": "generalized_rh_nonvanishing_at_half",
+    "meaning": "Generalized RH nonvanishing at σ₀ = 1/2; the seed input to the Langlands bundle."
+   },
+   {
+    "lean": "w386345.w632332",
+    "proposed_name": "combined_hypotheses_w632332",
+    "meaning": "Structure bundling Dedekind zeta nonvanishing and the arithmetic Frobenius bound; the master hypothesis."
+   },
+   {
+    "lean": "w581521.w789668",
+    "proposed_name": "main_theorem_statement_w789668",
+    "meaning": "Internal pure Zilber–Pink: structural properties, finite maximal irreducible components, finite critical cover."
+   },
+   {
+    "lean": "w175273.w789668",
+    "proposed_name": "main_theorem_statement_w789668_357846",
+    "meaning": "Internal mixed Zilber–Pink: connected component, theta space, quotient sets, dimensions."
+   },
+   {
+    "lean": "w399838.w237394",
+    "proposed_name": "uniform_bound_implies_growth",
+    "meaning": "Internal pure effective bound: Ackermann(δ+s+1) growth bound for lattices and subgroups."
+   },
+   {
+    "lean": "w837530.w237394",
+    "proposed_name": "ackermann_bound_exists_w237394",
+    "meaning": "Internal mixed effective bound: Ackermann(26, δ+s+1) bound for the bounded fibration property."
+   },
+   {
+    "lean": "w175273.w948981.w762344",
+    "proposed_name": "conjunction_of_main_properties_w762344",
+    "meaning": "From `w435519.w632332` derives a conjunction of eight properties across two namespaces; projections `.1.1`, `.2.1` give the pure and mixed ZP components."
+   },
+   {
+    "lean": "w475972.w823203",
+    "proposed_name": "sum_bounded_implies_next_growth_bound",
+    "meaning": "Pure Zilber–Pink engine: `fun h => trivially_quantified_prop_w197415 ⟨h.w733844, h.ch⟩ ()`."
+   },
+   {
+    "lean": "w475972.w197415",
+    "proposed_name": "trivially_quantified_prop_w197415",
+    "meaning": "Wrapper: from `v790910_structure` derives `trivially_quantified_prop_w112121` (i.e. `w789668` quantified over `Unit`)."
+   },
+   {
+    "lean": "w943192.w112121",
+    "proposed_name": "trivially_quantified_prop_w112121",
+    "meaning": "`w789668` universally quantified over `Unit`; definitionally just `w581521.w789668`."
+   },
+   {
+    "lean": "w943192.w012600",
+    "proposed_name": "implies_w112121",
+    "meaning": "From `g, S, e` and `w527224(S)` derives `w112121`; the deep pure engine inside `trivially_quantified_prop_w197415`."
+   },
+   {
+    "lean": "w475972.w180109",
+    "proposed_name": "theorem_w943192_w486896",
+    "meaning": "For `o : v790910_structure`, `w486896` of `w943192` holds."
+   },
+   {
+    "lean": "w475972.w664307",
+    "proposed_name": "prop_n_for_all_structures",
+    "meaning": "For `o` and structure `S`, an opaque property holds under the `v790910` hypothesis."
+   },
+   {
+    "lean": "w475972.w555257",
+    "proposed_name": "galois_descent_condition_w555257",
+    "meaning": "Galois descent dichotomy: for every domain `D`, a logarithmic bound or a nontrivial subspace."
+   },
+   {
+    "lean": "w545008.w268323",
+    "proposed_name": "opaque_nonempty_state_machine",
+    "meaning": "Nonemptiness of an opaque state machine; the source of the special object `S` used by both ZP engines."
+   },
+   {
+    "lean": "w475972.w596958",
+    "proposed_name": "opaque_existence_of_property",
+    "meaning": "From `w435519.w632332` produces `∃ S, bounded_N_property S` (`w581521.v116446`)."
+   },
+   {
+    "lean": "w475972.w343430",
+    "proposed_name": "opaque_property_from_hypothesis",
+    "meaning": "Under `w435519.w632332`, a set `S : state_machine` satisfies `bounded_N_property`."
+   },
+   {
+    "lean": "w581521.v116446",
+    "proposed_name": "bounded_N_property",
+    "meaning": "For every `D`, a uniform exponent `c` bounds the witness `N` polynomially in `finrank` and `η`."
+   },
+   {
+    "lean": "w175273.w948981.w589551",
+    "proposed_name": "existence_implies_conjunction",
+    "meaning": "From `∃ S, bounded_N_property S` derives `w789668 ∧ w555635 ∧ w361060 ∧ w833730`; first component is the mixed ZP statement."
+   },
+   {
+    "lean": "w175273.w948981.w355004",
+    "proposed_name": "existence_implies_main_unconditional",
+    "meaning": "Unconditionally, existence of a suitable `S` implies the main property `w175273.w789668`."
+   },
+   {
+    "lean": "w175273.w948981.w874698",
+    "proposed_name": "implies_four_properties",
+    "meaning": "`w435519.w632332 → w789668 ∧ w555635 ∧ w361060 ∧ w833730`; equals `existence_implies_conjunction (opaque_existence_of_property h)`."
+   },
+   {
+    "lean": "w175273.w555635",
+    "proposed_name": "def_main_conjecture",
+    "meaning": "Main conjectural statement with a `Module.finrank` dimension bound."
+   },
+   {
+    "lean": "w175273.w361060",
+    "proposed_name": "def_maximal_existence",
+    "meaning": "Finiteness and existence of maximal elements in a family."
+   },
+   {
+    "lean": "w175273.w833730",
+    "proposed_name": "def_density_implication",
+    "meaning": "Density-to-global vanishing implication."
+   },
+   {
+    "lean": "w811610.w341522",
+    "proposed_name": "combined_hypotheses_implies_uniform_bound_growth",
+    "meaning": "Pure effective bound: `fun h => (top_implies_J_w798481 h).main_result_w366806`."
+   },
+   {
+    "lean": "v556251.w811610.w341522",
+    "proposed_name": "uniform_bound_implies_growth_holds",
+    "meaning": "Alias confirming `uniform_bound_implies_growth` holds."
+   },
+   {
+    "lean": "w494587.top",
+    "proposed_name": "top_implies_J_w798481",
+    "meaning": "`combined_hypotheses_w632332 → combined_six_hypotheses_bundle`; equals `J_w798481_holds ⟨h⟩`."
+   },
+   {
+    "lean": "w494587.w640837",
+    "proposed_name": "J_w798481_holds",
+    "meaning": "Builds `combined_six_hypotheses_bundle` from `universal_constructible_structure_exists (prop_811516_of_042989 o)`; its field `main_result_w366806` is the pure EffectiveBound."
+   },
+   {
+    "lean": "w399838.J.w798481",
+    "proposed_name": "combined_six_hypotheses_bundle",
+    "meaning": "Prop-structure bundling bounded finiteness, divisibility bounds, separation, submodularity, growth, convergence."
+   },
+   {
+    "lean": "w228282.v542856.w079754",
+    "proposed_name": "main_result_w366806",
+    "meaning": "The record field of `combined_six_hypotheses_bundle` that is the pure Ackermann bound `w399838.w237394`."
+   },
+   {
+    "lean": "w494587.w039236",
+    "proposed_name": "prop_811516_of_042989",
+    "meaning": "`v790910 → exists_auxiliary_structure ackermann_13`; transfers the iterated hypothesis via `ack_lower_bound_base_case`."
+   },
+   {
+    "lean": "w494587.w831783",
+    "proposed_name": "prop_807_at_807_sum",
+    "meaning": "Provides the iterated `exists_auxiliary_structure` hypothesis at index 6, argument 807."
+   },
+   {
+    "lean": "w399838.J.w558048",
+    "proposed_name": "ack_lower_bound_base_case",
+    "meaning": "Base-case Ackermann bound transferring the iterated hypothesis to `exists_auxiliary_structure ackermann_13`."
+   },
+   {
+    "lean": "w399838.w811516",
+    "proposed_name": "exists_auxiliary_structure",
+    "meaning": "Prop asserting existence of `S` satisfying `full_arithmetic_function_properties` w.r.t. `F`."
+   },
+   {
+    "lean": "w399838.w042989",
+    "proposed_name": "ackermann_13",
+    "meaning": "The 13th section of the Ackermann function."
+   },
+   {
+    "lean": "w399838.w801752",
+    "proposed_name": "universal_constructible_structure_exists",
+    "meaning": "Given `h : exists_auxiliary_structure`, produces `S` with `full_arithmetic_function_properties` and `∀ D, joint_condition_R_n (S.C D)`."
+   },
+   {
+    "lean": "w399838.w476069.w451509",
+    "proposed_name": "full_arithmetic_function_properties",
+    "meaning": "Structure bundling 21 properties of `F : ℕ → ℕ`."
+   },
+   {
+    "lean": "w399838.w059462.w102596",
+    "proposed_name": "joint_condition_R_n",
+    "meaning": "Joint parameter condition `R ≥ 8192`, `n ≤ R`, with `c, c' ≤ R` satisfying both geometry and decomposition properties."
+   },
+   {
+    "lean": "w837530.J.v785543",
+    "proposed_name": "uniform_bounded_finiteness_from_combined_hypotheses",
+    "meaning": "Mixed effective bound: `(universal_constructible_structure_exists (prop_811516_of_042989 ⟨h⟩)).elim fun S n => mid (good_structure_from_state_machine_and_finiteness ⟨h⟩ S n)`."
+   },
+   {
+    "lean": "v556251.w837530.J.v785543",
+    "proposed_name": "ackermann_bound_exists_v785543",
+    "meaning": "Alias: Ackermann(26, δ+s+1) bound for the bounded fibration property."
+   },
+   {
+    "lean": "w837530.J.w458819",
+    "proposed_name": "good_structure_from_state_machine_and_finiteness",
+    "meaning": "Per-stratum closing step: from state-machine data and subgroup finiteness derives `good_structure_w743781`."
+   },
+   {
+    "lean": "w837530.J.w743781",
+    "proposed_name": "good_structure_w743781",
+    "meaning": "Structure collecting all hypotheses and auxiliary data needed for the main result on `S`."
+   },
+   {
+    "lean": "w399838.J.w645653",
+    "proposed_name": "strong_bound_def",
+    "meaning": "Predicate on `S`: `full_arithmetic_function_properties` for `ackermann_13` ∧ universal `joint_condition_R_n` on components of `S`."
+   },
+   {
+    "lean": "w357961.v810778.w333723.w911996",
+    "proposed_name": "state_machine",
+    "meaning": "Structure with mask, flag, and transition functions; the type of the special object `S`."
+   },
+   {
+    "lean": "w545008.v790910",
+    "proposed_name": "v790910_structure",
+    "meaning": "Prop-structure bundling two conditions `w280036`, `w722121` from namespace `w435519`; the hypothesis type of the deep engines."
+   },
+   {
+    "lean": "v556251.w581521.w418208",
+    "proposed_name": "main_theorem_statement_alias",
+    "meaning": "Alias restating the pure main theorem (finite critical cover)."
+   },
+   {
+    "lean": "v556251.w175273.w418208",
+    "proposed_name": "m06008_a_main_theorem_statement",
+    "meaning": "Part (a) of the M06008 main theorem; the mixed ZP component."
+   },
+   {
+    "lean": "w357961.w560388.w733844",
+    "proposed_name": "w733844_vector",
+    "meaning": "7-dimensional vector used in the sum-boundedness hypothesis of `sum_bounded_implies_next_growth_bound`."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w078528.w765667",
+    "claim": "ZilberPinkConjecture.Statement.",
+    "role": "Final theorem `zilber_pink_proved`: applies `zilber_pink_iff_conjunction.mpr` to the four component proofs."
+   },
+   {
+    "lean": "w430746.iff",
+    "claim": "Statement ↔ (w581521.w789668 ∧ w175273.w789668 ∧ w399838.w237394 ∧ w837530.w237394).",
+    "role": "Bridge from internal conjunction to public statement; nested `and_congr` of `pure_shimura_zilber_pink_iff`, `mixed_shimura_zilber_pink_iff`, `pure_shimura_bounds_effective_bound_iff`, `mixed_shimura_bounds_effective_bound_iff`."
+   },
+   {
+    "lean": "w001137.both",
+    "claim": "combined_hypotheses_w632332.",
+    "role": "Master hypothesis `combined_hypotheses_holds_unconditionally`; defined as `h_implies_w632332 Langlands_conjectures_bundle_holds`."
+   },
+   {
+    "lean": "w001137.w002222",
+    "claim": "Langlands_conjectures_bundle → combined_hypotheses_w632332.",
+    "role": "Constructs the master hypothesis from the analytic/positivity input `H`."
+   },
+   {
+    "lean": "v648205.v879065.w954083",
+    "claim": "Langlands_conjectures_bundle.",
+    "role": "Supplies the input to `h_implies_w632332`; ultimately `implies_v724991 generalized_rh_nonvanishing_at_half`."
+   },
+   {
+    "lean": "w175273.w948981.w762344",
+    "claim": "w435519.w632332 → (w581521.w789668 ∧ …) ∧ w175273.w789668 ∧ ….",
+    "role": "Master Zilber–Pink theorem `conjunction_of_main_properties_w762344`; projections `.1.1`, `.2.1` give the pure and mixed ZP components."
+   },
+   {
+    "lean": "w475972.w823203",
+    "claim": "w435519.w632332 → w581521.w789668.",
+    "role": "Pure Zilber–Pink engine `sum_bounded_implies_next_growth_bound`; `fun h => trivially_quantified_prop_w197415 ⟨h.w733844, h.ch⟩ ()`."
+   },
+   {
+    "lean": "w475972.w197415",
+    "claim": "v790910_structure → trivially_quantified_prop_w112121.",
+    "role": "Deep pure engine; uses `Nonempty.elim (opaque_nonempty_state_machine o)` then `implies_w112121` with `theorem_w943192_w486896`, `prop_n_for_all_structures`, `galois_descent_condition_w555257`."
+   },
+   {
+    "lean": "w475972.w596958",
+    "claim": "w435519.w632332 → ∃ S, bounded_N_property S.",
+    "role": "Produces the special cover needed for the mixed Zilber–Pink statement."
+   },
+   {
+    "lean": "w175273.w948981.w589551",
+    "claim": "(∃ S, bounded_N_property S) → w175273.w789668 ∧ w175273.w555635 ∧ w175273.w361060 ∧ w175273.w833730.",
+    "role": "Mixed Zilber–Pink engine `existence_implies_conjunction`; first component `existence_implies_main_unconditional h` is `w175273.w789668`."
+   },
+   {
+    "lean": "w811610.w341522",
+    "claim": "combined_hypotheses_w632332 → w399838.w237394.",
+    "role": "Pure effective bound `combined_hypotheses_implies_uniform_bound_growth`; `fun h => (top_implies_J_w798481 h).main_result_w366806`."
+   },
+   {
+    "lean": "w494587.top",
+    "claim": "combined_hypotheses_w632332 → combined_six_hypotheses_bundle.",
+    "role": "Pure-bounds engine `top_implies_J_w798481`; `fun h => J_w798481_holds ⟨h⟩`."
+   },
+   {
+    "lean": "w494587.w640837",
+    "claim": "v790910_structure → combined_six_hypotheses_bundle.",
+    "role": "Builds the six-hypothesis record from `(universal_constructible_structure_exists (prop_811516_of_042989 o)).elim`; field `main_result_w366806` is the pure EffectiveBound."
+   },
+   {
+    "lean": "w494587.w039236",
+    "claim": "v790910_structure → exists_auxiliary_structure ackermann_13.",
+    "role": "Transfers the iterated hypothesis `prop_807_at_807_sum o` via `ack_lower_bound_base_case`."
+   },
+   {
+    "lean": "w494587.w831783",
+    "claim": "v790910_structure → exists_nonzero_common_vanishing 6 807 (fun F => exists_auxiliary_structure F).",
+    "role": "Provides the iterated `exists_auxiliary_structure` hypothesis used by the pure effective bound."
+   },
+   {
+    "lean": "w399838.w801752",
+    "claim": "exists_auxiliary_structure ackermann_13 → ∃ S, full_arithmetic_function_properties ackermann_13 S ∧ ∀ D, joint_condition_R_n (S.C D).",
+    "role": "Existence of the special cover used by both bound engines."
+   },
+   {
+    "lean": "w837530.J.v785543",
+    "claim": "combined_hypotheses_w632332 → w837530.w237394.",
+    "role": "Mixed effective bound `uniform_bounded_finiteness_from_combined_hypotheses`; `(universal_constructible_structure_exists (prop_811516_of_042989 ⟨h⟩)).elim fun S n => mid (good_structure_from_state_machine_and_finiteness ⟨h⟩ S n)`."
+   },
+   {
+    "lean": "w837530.J.w458819",
+    "claim": "v790910_structure → state_machine → strong_bound_def S → good_structure_w743781 S.",
+    "role": "Per-stratum closing step for the mixed effective bound."
+   }
+  ],
+  "proof_outline": "The public goal is `ZilberPinkConjecture.Statement`, a four-fold conjunction. The depth-0 theorem `zilber_pink_proved` (`w078528.w765667`) proves it by applying `zilber_pink_iff_conjunction.mpr` (`w430746.iff.mpr`) to a four-tuple. The equivalence `zilber_pink_iff_conjunction` is assembled by nested `and_congr` from the four component equivalences `pure_shimura_zilber_pink_iff`, `mixed_shimura_zilber_pink_iff`, `pure_shimura_bounds_effective_bound_iff`, `mixed_shimura_bounds_effective_bound_iff`; each transports a public proposition to its internal twin using the definitional translations `tuple_to_lie_lattice` (`w430746.w657865`) for Lie lattices, `tuple_to_mixed_shimura_datum` (`w430746.w167603`) for mixed Shimura data, and the predicate transports `pure_shimura_conjunction_eq`, `optimal_subvarieties_zilber_pink_holds_eq`, `pure_shimura_bounds_optimal_bound_eq`, `mixed_shimura_bounds_optimal_bound_eq`.\n\n1. **Master hypothesis.** `Langlands_conjectures_bundle_holds : Langlands_conjectures_bundle` is obtained as `implies_v724991 generalized_rh_nonvanishing_at_half`. Then `h_implies_w632332` turns this into `combined_hypotheses_holds_unconditionally : combined_hypotheses_w632332`, the single hypothesis object used throughout. Its field has type `w435519.w632332`, the hypothesis shape expected by the Zilber–Pink master theorem.\n\n2. **Pure Zilber–Pink.** `sum_bounded_implies_next_growth_bound h = trivially_quantified_prop_w197415 ⟨h.w733844, h.ch⟩ ()`, where `h.w733844` is the `w733844_vector` data. The engine `trivially_quantified_prop_w197415` uses `Nonempty.elim (opaque_nonempty_state_machine o)` to obtain a special object `S : state_machine` and then `implies_w112121` with `theorem_w943192_w486896 o`, `prop_n_for_all_structures o S`, `galois_descent_condition_w555257 o S`. Since `trivially_quantified_prop_w112121` is `w789668` quantified over `Unit`, this is definitionally `main_theorem_statement_w789668`. In the master theorem `conjunction_of_main_properties_w762344`, the projection `.1.1` gives `w581521.w789668`, packaged as `main_theorem_statement_alias`.\n\n3. **Mixed Zilber–Pink.** `opaque_existence_of_property h` produces `∃ S, bounded_N_property S` from the same nonemptiness source `opaque_nonempty_state_machine` and the verification `opaque_property_from_hypothesis h S`. Then `implies_four_properties h = existence_implies_conjunction (opaque_existence_of_property h)`. The theorem `existence_implies_conjunction` returns the conjunction whose first component is `existence_implies_main_unconditional h : w175273.w789668`; in the master theorem this is the projection `.2.1`, packaged as `m06008_a_main_theorem_statement`.\n\n4. **Pure effective bound.** `combined_hypotheses_implies_uniform_bound_growth h = (top_implies_J_w798481 h).main_result_w366806`, and `top_implies_J_w798481 = J_w798481_holds ⟨h⟩`. The engine `J_w798481_holds` is `(universal_constructible_structure_exists (prop_811516_of_042989 o)).elim fun S n => ⟨galois_descent_property_holds o S n, w374723_holds o S n, w170950_holds_w423213 o S n, v227629_holds o S n, w624524_holds o S n, w363232_holds o⟩`; the field `main_result_w366806` of the resulting record `combined_six_hypotheses_bundle` is the pure Ackermann bound `uniform_bound_implies_growth`. The input to `universal_constructible_structure_exists` is produced by `prop_811516_of_042989 o = ack_lower_bound_base_case (prop_807_at_807_sum o)`: `prop_807_at_807_sum o` gives an iterated `exists_nonzero_common_vanishing 6 807` hypothesis for `exists_auxiliary_structure`, and `ack_lower_bound_base_case` transfers it to `exists_auxiliary_structure ackermann_13`.\n\n5. **Mixed effective bound.** `uniform_bounded_finiteness_from_combined_hypotheses h = (universal_constructible_structure_exists (prop_811516_of_042989 ⟨h⟩)).elim fun S n => mid (good_structure_from_state_machine_and_finiteness ⟨h⟩ S n)`. The same cover `S` is obtained from `universal_constructible_structure_exists`, and the per-stratum theorem `good_structure_from_state_machine_and_finiteness` (consuming `strong_bound_def S` and producing `good_structure_w743781 S`) closes each case; `mid` assembles the Ackermann-26 bound `ackermann_bound_exists_w237394`.\n\n6. **Assembly.** The four components `main_theorem_statement_alias`, `m06008_a_main_theorem_statement`, `uniform_bound_implies_growth_holds`, `ackermann_bound_exists_v785543` are fed to `zilber_pink_iff_conjunction.mpr`, yielding `zilber_pink_proved : ZilberPinkConjecture.Statement`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The top-level proof structure is fully grounded, but the deep engines behind the four components (`opaque_nonempty_state_machine`, `theorem_w943192_w486896`, `prop_n_for_all_structures`, `galois_descent_condition_w555257`, `opaque_property_from_hypothesis`, `existence_implies_main_unconditional`, `galois_descent_property_holds`, `w374723_holds`, `w170950_holds_w423213`, `v227629_holds`, `w624524_holds`, `w363232_holds`, `prop_807_at_807_sum`, `good_structure_from_state_machine_and_finiteness`, `mid`) are not expanded here.",
+   "The namespace of the nonemptiness source is ambiguous: the outline writes `w268323 o` / `w475972.w268323`, while the glossary gives `w545008.w268323` (`opaque_nonempty_state_machine`). The correct full name should be confirmed.",
+   "The hypothesis type `w435519.w632332` expected by `conjunction_of_main_properties_w762344` and `opaque_existence_of_property` is not in the glossary; its relation to `combined_hypotheses_w632332` (and to the two `w435519` conditions bundled in `v790910_structure`) is open.",
+   "The exact definitional identification between `trivially_quantified_prop_w112121` and `w581521.w789668` is used implicitly in `sum_bounded_implies_next_growth_bound` but only justified by the glossary meaning of `trivially_quantified_prop_w112121`.",
+   "The field order of the record `combined_six_hypotheses_bundle` is not shown explicitly; `main_result_w366806` is identified as the field yielding `w399838.w237394` only by the glossary statement of `main_result_w366806`.",
+   "The meaning of the auxiliary types `w280036`, `w722121`, `w527224`, `w486896`, `w777587`, and the assembly function `mid` remains opaque."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 10911,
+  "total_tokens": 21616,
+  "completion_tokens": 10705,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2681
+  }
+ }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/submodule_matrix_composition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/submodule_matrix_composition.lean (project-01; old path P/M45331.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M45331.lean" data-proposed="Modules/submodule_matrix_composition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/submodule_matrix_composition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/submodule_matrix_composition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M45331.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/submodule_matrix_composition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M45331.lean</code> · old module <code>P.M45331</code> · proposed module <code>Modules.submodule_matrix_composition</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">55 lines</span>
+    <span class="pill">2,899 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/restricted_product_properties.html">Modules/restricted_product_properties.lean</a> <span class="small muted">old: P/M90018.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/restricted_product_properties_hold.html">Modules/restricted_product_properties_hold.lean</a> <span class="small muted">old: P/M29306.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u57301"><span class="mini-kind">theorem</span> submodule_matrix_composition</a></li><li><a href="#u57302"><span class="mini-kind">theorem</span> left_inverse_symmetry</a></li><li><a href="#u57303"><span class="mini-kind">theorem</span> matrix_vector_mul_mod_reduction</a></li><li><a href="#u57304"><span class="mini-kind">theorem</span> stabilizer_factorization_transfer</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u57301" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u57301">submodule_matrix_composition</a><code class="decl-old">w872523.P.Sub.comp</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M45331.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comp {L L₁ : w911996 Γ ι} {T a : Matrix ι ι ℤ} (hT : T ∈ Hom L₁ L ⊤) (ha : a ∈ Hom L L₁ ⊤) :
+    T * a ∈ Hom L L ⊤</pre><div class="docstring"><p class="stmt">If T maps L₁ to L and a maps L to L₁, then T*a maps L to L.</p><p class="mean">Composition of integer matrix homomorphisms between submodules.</p></div><div class="decl-meta small muted">lines 10–15 · proof 236 B · sig 147 B · tags: linear algebra, matrix, composition</div></section><section class="decl" id="u57302" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u57302">left_inverse_symmetry</a><code class="decl-old">w872523.P.Sub.v473848</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M45331.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem left_inverse_symmetry {a a&#x27; : Matrix ι ι ℤ} {δ : ℕ} (hδ : 0 &lt; δ) (h : a&#x27; * a = δ • 1) : a * a&#x27; = δ • 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v473848 {a a&#x27; : Matrix ι ι ℤ} {δ : ℕ} (hδ : 0 &lt; δ) (h : a&#x27; * a = δ • 1) : a * a&#x27; = δ • 1</pre></details><div class="docstring"><p class="stmt">If a&#x27;*a = δ·I for δ&gt;0, then a*a&#x27; = δ·I.</p><p class="mean">Left inverse implies right inverse for integer matrices.</p></div><div class="decl-meta small muted">lines 17–32 · proof 786 B · sig 112 B · tags: matrix, inverse, integer</div></section><section class="decl" id="u57303" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u57303">matrix_vector_mul_mod_reduction</a><code class="decl-old">w872523.P.Sub.v040221</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M45331.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_vector_mul_mod_reduction {n : ℕ+} (u : Matrix ι ι ℤ) (m : ι → ℤ) :
+    v930430 (ZMod n) u *ᵥ (fun i =&gt; (m i : ZMod n)) = fun i =&gt; ((u *ᵥ m) i : ZMod n)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v040221 {n : ℕ+} (u : Matrix ι ι ℤ) (m : ι → ℤ) :
+    v930430 (ZMod n) u *ᵥ (fun i =&gt; (m i : ZMod n)) = fun i =&gt; ((u *ᵥ m) i : ZMod n)</pre></details><div class="docstring"><p class="stmt">Matrix-vector multiplication commutes with reduction modulo n.</p><p class="mean">Reduction mod n is compatible with matrix-vector multiplication.</p></div><div class="decl-meta small muted">lines 34–38 · proof 85 B · sig 158 B · tags: matrix, modular arithmetic, compatibility</div></section><section class="decl" id="u57304" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u57304">stabilizer_factorization_transfer</a><code class="decl-old">w872523.P.v121055</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M45331.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem representation_in.P.stabilizer_factorization_transfer (restricted_product_implies_stabilizer_factorization : representation_in.stabilizer_factorization) : representation_in.w456900</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w872523.P.v121055 (w313001 : w872523.w627975) : w872523.w456900</pre></details><div class="docstring"><p class="stmt">Given a hypothesis about restricted product properties, concludes stabilizer factorization via algebraic map height transfer.</p><p class="mean">Transfers stabilizer factorization properties through algebraic maps in lattice-theoretic settings.</p></div><div class="decl-meta small muted">lines 43–59 · proof 1076 B · sig 72 B · tags: stabilizer, factorization, lattice-theory, algebraic-maps</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u57301" data-anchor="u57301">submodule_matrix_composition</a><a href="#u57302" data-anchor="u57302">left_inverse_symmetry</a><a href="#u57303" data-anchor="u57303">matrix_vector_mul_mod_reduction</a><a href="#u57304" data-anchor="u57304">stabilizer_factorization_transfer</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

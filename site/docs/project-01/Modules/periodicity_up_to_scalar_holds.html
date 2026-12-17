@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/periodicity_up_to_scalar_holds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/periodicity_up_to_scalar_holds.lean (project-01; old path P/M71383.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M71383.lean" data-proposed="Modules/periodicity_up_to_scalar_holds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/periodicity_up_to_scalar_holds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/periodicity_up_to_scalar_holds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M71383.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/periodicity_up_to_scalar_holds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M71383.lean</code> · old module <code>P.M71383</code> · proposed module <code>Modules.periodicity_up_to_scalar_holds</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">71 lines</span>
+    <span class="pill">2,373 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/twisted_eval_gaussian_theta_transformations.html">Modules/twisted_eval_gaussian_theta_transformations.lean</a> <span class="small muted">old: P/M52630.lean</span></li><li><a href="../../../docs/project-01/Modules/theta_quasi_periodicity_main.html">Modules/theta_quasi_periodicity_main.lean</a> <span class="small muted">old: P/M11308.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/constant_density_height_formula_property.html">Modules/constant_density_height_formula_property.lean</a> <span class="small muted">old: P/M98614.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u91653"><span class="mini-kind">lemma</span> gaussian_sum_symmetry</a></li><li><a href="#u91654"><span class="mini-kind">lemma</span> gaussian_sum_shift_formula_gaussian_theta_transformations</a></li><li><a href="#u91655"><span class="mini-kind">theorem</span> periodicity_up_to_scalar_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u91653" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u91653">gaussian_sum_symmetry</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w711030</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M71383.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma gaussian_sum_symmetry {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (M : ℕ)
+    (p q : Fin g → ℤ) :
+    scaled_integer_combination τ M p q =
+      shift_vector τ (fun j =&gt; (M : ℤ) * q j) (fun j =&gt; (M : ℤ) * p j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w711030 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (M : ℕ)
+    (p q : Fin g → ℤ) :
+    w695093 τ M p q =
+      w778996 τ (fun j =&gt; (M : ℤ) * q j) (fun j =&gt; (M : ℤ) * p j)</pre></details><div class="docstring"><p class="stmt">A Gaussian sum with arguments p, q equals the same sum with arguments M*q, M*p (swapped and scaled).</p><p class="mean">Relates two forms of a Gaussian sum via scaling and argument swap.</p></div><div class="decl-meta small muted">lines 13–20 · proof 102 B · sig 198 B · tags: gaussian-sum, symmetry, matrix, scaling</div></section><section class="decl" id="u91654" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u91654">gaussian_sum_shift_formula_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w062403</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M71383.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma gaussian_sum_shift_formula_gaussian_theta_transformations {g M : ℕ} (hM : 0 &lt; M)
+    {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm) (u : Fin g → ℂ) (p q : Fin g → ℤ)
+    (c : w935068 g M) :
+    theta_series_with_shift_gaussian_theta_transformations_3 M τ (u + scaled_integer_combination τ M p q) c =
+      exp (-(Real.pi * I * ((fun j =&gt; (((M : ℤ) * q j : ℤ) : ℂ)) ⬝ᵥ
+            τ *ᵥ fun j =&gt; (((M : ℤ) * q j : ℤ) : ℂ))) -
+          2 * Real.pi * I * ((fun j =&gt; (((M : ℤ) * q j : ℤ) : ℂ)) ⬝ᵥ u)) *
+        theta_series_with_shift_gaussian_theta_transformations_3 M τ u c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w062403 {g M : ℕ} (hM : 0 &lt; M)
+    {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm) (u : Fin g → ℂ) (p q : Fin g → ℤ)
+    (c : w935068 g M) :
+    w304546 M τ (u + w695093 τ M p q) c =
+      exp (-(Real.pi * I * ((fun j =&gt; (((M : ℤ) * q j : ℤ) : ℂ)) ⬝ᵥ
+            τ *ᵥ fun j =&gt; (((M : ℤ) * q j : ℤ) : ℂ))) -
+          2 * Real.pi * I * ((fun j =&gt; (((M : ℤ) * q j : ℤ) : ℂ)) ⬝ᵥ u)) *
+        w304546 M τ u c</pre></details><div class="docstring"><p class="stmt">Shifting the argument of a Gaussian sum by M*p introduces a phase factor involving the symmetric matrix τ.</p><p class="mean">Gives the transformation law of a Gaussian sum under lattice shift.</p></div><div class="decl-meta small muted">lines 22–51 · proof 962 B · sig 466 B · tags: gaussian-sum, shift, phase-factor, symmetric-matrix</div></section><section class="decl" id="u91655" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u91655">periodicity_up_to_scalar_holds</a><code class="decl-old">w439130.w611278.w197567</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M71383.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem periodicity_up_to_scalar_holds : periodicity_up_to_scalar_gaussian_theta_transformations</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w197567 : w559888</pre></details><div class="docstring"><p class="stmt">Twisted evaluations at_matrix_step_filtration_foundations lattice-shifted points differ from the original by a nonzero scalar factor.</p><p class="mean">Proves periodicity of twisted evaluations up to scalar.</p></div><div class="decl-meta small muted">lines 63–71 · proof 385 B · sig 26 B · tags: periodicity, lattice, scalar</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u91653" data-anchor="u91653">gaussian_sum_symmetry</a><a href="#u91654" data-anchor="u91654">gaussian_sum_shift_formula_gaussian_theta_transformations</a><a href="#u91655" data-anchor="u91655">periodicity_up_to_scalar_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

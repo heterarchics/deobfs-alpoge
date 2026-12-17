@@ -1,0 +1,220 @@
+{
+ "spine": "project-03__EffectiveRidout",
+ "project": "project-03",
+ "statement": "EffectiveRidout",
+ "status": "ok",
+ "glossary_refs": 44,
+ "result": {
+  "statement_plain": "Let C(d,t) = 2 ^ (((d + t + 2) ^ (2 * d + 4) ^ (24 * (t + 1) ^ 2 + 2) + 2) ^ 16000). Then for every d,t with 2 ≤ d, every integer polynomial f of degree d that is irreducible over ℚ, every real root α of f, every finite set S of primes, and every coprime integers x ≠ 0 and y > 0 satisfying C(d,t) * (1 + log(∑_{i∈support f} |f_i|) + ∑_{l∈S} log l) ≤ log y, one has (y : ℝ)^(-2 - 1/(t+1)) < |α - x/y| * ∏_{l∈S} ((padicNorm l (x : ℚ) * padicNorm l (y : ℚ) : ℚ) : ℝ).",
+  "definitions": [
+   {
+    "lean": "EffectiveRidout.Arithmetic.Roth.coefficientNorm",
+    "proposed_name": "coefficientNorm",
+    "meaning": "The sum of the absolute values of the coefficients of an integer polynomial."
+   },
+   {
+    "lean": "EffectiveRidout.Arithmetic.Roth.logSum",
+    "proposed_name": "logSum",
+    "meaning": "The finite sum of Real.log l over a Finset S of natural numbers, used for primes."
+   },
+   {
+    "lean": "EffectiveRidout.Arithmetic.Roth.RidoutBound",
+    "proposed_name": "RidoutBound",
+    "meaning": "The quantitative Ridout inequality for degree d, epsilon, and constant C."
+   },
+   {
+    "lean": "EffectiveRidout.Arithmetic.Roth.RidoutWith",
+    "proposed_name": "RidoutWith",
+    "meaning": "The assertion that RidoutBound holds for all d,t with 2 ≤ d, with epsilon = 1/(t+1) and constant C d t."
+   },
+   {
+    "lean": "EffectiveRidout.Arithmetic.Roth.ridoutExplicit",
+    "proposed_name": "ridoutExplicit",
+    "meaning": "The explicit tower-type constant assigned to d and t in the final theorem."
+   },
+   {
+    "lean": "EffectiveRidout.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The public proposition, definitionally RidoutWith ridoutExplicit."
+   },
+   {
+    "lean": "w439130.v447140.w066673",
+    "proposed_name": "computable_irrationality_measure",
+    "meaning": "A function C(d,t) provides the irrationality bound with ε=1/(t+1) for all d≥2."
+   },
+   {
+    "lean": "w439130.v447140.w121076",
+    "proposed_name": "tower_bound_explicit_w121076",
+    "meaning": "Defines an explicit tower-type function 2^((d+t+2)^(2d+4)^(24(t+1)²+2)+2)^16000 in parameters d and t."
+   },
+   {
+    "lean": "w439130.v447140.w591566",
+    "proposed_name": "auxiliary_expression_c",
+    "meaning": "Defines a natural number expression involving a function C applied to opaque arguments of d and t, plus linear terms."
+   },
+   {
+    "lean": "w439130.v447140.w617737",
+    "proposed_name": "iterated_bound_from_threshold",
+    "meaning": "Defines a bound by applying iterated functions to B evaluated at the complexity threshold, parameterized by d."
+   },
+   {
+    "lean": "w439130.w109773",
+    "proposed_name": "finite_type_bound_property",
+    "meaning": "B satisfies the finite-type bound property if for all finite types of cardinality at most k and valid parameters, extended hypotheses hold at (B k, B k)."
+   },
+   {
+    "lean": "w439130.v823908.v088870",
+    "proposed_name": "tower_double_exp_bound",
+    "meaning": "Defines a function k ↦ 2^((k+2)^80), a rapidly growing double-exponential bound."
+   },
+   {
+    "lean": "w439130.D.w363232.Poly",
+    "proposed_name": "poly_bound_def_Poly",
+    "meaning": "Defines Poly(y,e,a) as the proposition a ≤ (y+2)^e."
+   },
+   {
+    "lean": "w439130.D.w363232.w623612",
+    "proposed_name": "tower_bound_def_w623612",
+    "meaning": "Defines a tower-type bound: a ≤ 2^((y+2)^e)."
+   },
+   {
+    "lean": "w439130.v447140.v804937",
+    "proposed_name": "polynomial_l1_norm_v804937",
+    "meaning": "The sum of absolute values of all coefficients of an integer polynomial (L1 norm)."
+   },
+   {
+    "lean": "w439130.v447140.w990363",
+    "proposed_name": "sum_logs_of_set",
+    "meaning": "Defines the sum of log(l) over all elements l in a finite set S."
+   },
+   {
+    "lean": "w439130.v447140.w591814",
+    "proposed_name": "aux_param_d_t",
+    "meaning": "Defines a natural number as 12*(log2(d)+1)*(t+1)^2 + 2, used as a polynomial degree parameter."
+   },
+   {
+    "lean": "w439130.v447140.w149115",
+    "proposed_name": "aux_param_t",
+    "meaning": "Defines a natural number as 12*t + 11, a linear function of t."
+   },
+   {
+    "lean": "w439130.v447140.w886195",
+    "proposed_name": "aux_32ndt",
+    "meaning": "Defines 32 * n * d^2 * (t + 1) as a natural number function of n, d, t."
+   },
+   {
+    "lean": "w439130.v447140.w836684",
+    "proposed_name": "aux_c_d",
+    "meaning": "Defines (C + 1) * (d + 2)^2 as a natural number function of C and d."
+   },
+   {
+    "lean": "w439130.v447140.w283155",
+    "proposed_name": "aux_j0qk",
+    "meaning": "Defines (J₀ + Q + 1) * (k + 1)^2 as a natural number function."
+   },
+   {
+    "lean": "w439130.v447140.w117626",
+    "proposed_name": "complexity_threshold_value",
+    "meaning": "Defines a large threshold natural number as a polynomial expression in auxiliary functions of n, d, and t."
+   },
+   {
+    "lean": "w439130.w846084.w858573",
+    "proposed_name": "bound_r_m_N",
+    "meaning": "Defines a natural number bound as (r*(m+1)+2) * N * (r*m)! * (N+1)^(r*m)."
+   },
+   {
+    "lean": "w439130.v285448",
+    "proposed_name": "polynomial_smoothness",
+    "meaning": "Given polynomial data with degree/valuation bounds and coprimality conditions, there exists a prime p > k such that a nullspace filter condition holds."
+   },
+   {
+    "lean": "w439130.w564828.w877623",
+    "proposed_name": "multisorted_complexity_property",
+    "meaning": "A property of a 5-ary predicate C and function F over finite types ι, κ, φ."
+   },
+   {
+    "lean": "w439130.w873140.w761092",
+    "proposed_name": "lifted_function_w761092",
+    "meaning": "Defines a four-argument function by lifting a two-argument function L through a composite argument map."
+   },
+   {
+    "lean": "w439130.w873140.w257939",
+    "proposed_name": "exponential_growth_bound_w257939",
+    "meaning": "Defines a natural number as a product of powers involving n and m with specific exponents."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w893560.w685450",
+    "claim": "effective_ridout_definitions_match: All five EffectiveRidout definitions (coefficientNorm, logSum, RidoutBound, RidoutWith, ridoutExplicit) are definitionally equal to their counterparts in an external namespace.",
+    "role": "Anchor layer identifying the public statement with the internal proof spine."
+   },
+   {
+    "lean": "w893560.w118672",
+    "claim": "effective_ridout_statement_iff_type: EffectiveRidout.Statement is definitionally equal to a specific type from an external namespace.",
+    "role": "Glue theorem connecting the public statement to the internal theorem."
+   },
+   {
+    "lean": "w893560.w765667",
+    "claim": "effective_ridout_statement_proved: The effective Ridout statement is true (proven).",
+    "role": "Final public theorem."
+   },
+   {
+    "lean": "w439130.v447140.w079463",
+    "claim": "tower_bound_satisfies_property_w079463: The explicit tower bound function tower_bound_explicit_w121076 satisfies computable_irrationality_measure.",
+    "role": "Main internal theorem proving the explicit Ridout bound."
+   },
+   {
+    "lean": "w439130.v447140.w363436",
+    "claim": "bound_monotonicity_w363436: If C(d,t) ≤ C'(d,t) for all d ≥ 2 and C satisfies computable_irrationality_measure, then C' also satisfies computable_irrationality_measure.",
+    "role": "Monotonicity lemma replacing the constructed constant by the larger explicit constant."
+   },
+   {
+    "lean": "w439130.v447140.w757078",
+    "claim": "w591566_bounded_by_tower: auxiliary_expression_c(tower_double_exp_bound, d, t) ≤ tower_bound_explicit_w121076(d, t) for all d, t.",
+    "role": "Pointwise arithmetic inequality supplying the hypothesis of bound_monotonicity_w363436."
+   },
+   {
+    "lean": "w439130.v447140.w925279",
+    "claim": "transformed_sequence_five_properties: If B satisfies finite_type_bound_property, then the iterated bound of B satisfies five specific properties involving auxiliary expressions and bounds.",
+    "role": "Packages the main construction into the needed computable_irrationality_measure statement for the constructed constant."
+   },
+   {
+    "lean": "w439130.v823908.w488247",
+    "claim": "tower_bound_satisfies_finite_type_property_w488247: tower_double_exp_bound satisfies finite_type_bound_property.",
+    "role": "Supplies the admissibility hypothesis for the explicit base function."
+   },
+   {
+    "lean": "w439130.v447140.w128601",
+    "claim": "derived_conditions_from_B: Given B satisfying finite_type_bound_property and auxiliary hypotheses, five derived conditions on compositions of iterated_bound_from_threshold hold.",
+    "role": "Large assembly theorem behind the constructed Ridout bound."
+   },
+   {
+    "lean": "w439130.v447140.w748045",
+    "claim": "poly_bound_at_tower_degree: poly_bound_def_Poly holds at degree (d+t+2)^(2d+4)^(24(t+1)²+2) with a specific third argument involving bound_r_m_N.",
+    "role": "Key arithmetic input to the constant inequality."
+   },
+   {
+    "lean": "w439130.v447140.w793198",
+    "claim": "log_of_v804937_nonneg: For any integer polynomial f, the logarithm of polynomial_l1_norm_v804937(f) is nonneg.",
+    "role": "Nonnegativity input used by bound_monotonicity_w363436 to show the logarithmic factor is nonnegative."
+   }
+  ],
+  "proof_outline": "The public goal is a definitional wrapper. `EffectiveRidout.Statement` unfolds to `Arithmetic.Roth.ridoutWith_explicit`, hence to `RidoutWith ridoutExplicit`. The anchor theorem `effective_ridout_definitions_match` (w893560.w685450) records that all public definitions are definitionally equal to their internal twins, and `effective_ridout_statement_iff_type` (w893560.w118672) together with `effective_ridout_statement_proved` (w893560.w765667) glues the proved internal theorem to the public statement.\n\nInternally, the target is `computable_irrationality_measure tower_bound_explicit_w121076`. The proof is the single term `tower_bound_satisfies_property_w079463` (w439130.v447140.w079463), whose body is `bound_monotonicity_w363436 (fun d t _ => w591566_bounded_by_tower d t) (transformed_sequence_five_properties tower_bound_satisfies_finite_type_property_w488247).2.2.2.1`.\n\n1. Base admissibility: `tower_bound_satisfies_finite_type_property_w488247` (w439130.v823908.w488247) proves `finite_type_bound_property tower_double_exp_bound`. Its proof reduces this to `multisorted_complexity_relation` (w439130.w873140.w794403) and the domination estimate `count_bounded_by_tower` (w439130.v823908.w366352), which shows that the relevant combinatorial bound is at most `tower_double_exp_bound k = 2 ^ (k + 2) ^ 80`.\n2. Constructed Ridout bound: `transformed_sequence_five_properties` (w439130.v447140.w925279) consumes `finite_type_bound_property tower_double_exp_bound` and returns a conjunction. The fourth component, accessed as `.2.2.2.1`, is `computable_irrationality_measure (auxiliary_expression_c (iterated_bound_from_threshold tower_double_exp_bound))`. This component is obtained from the large assembly theorem `derived_conditions_from_B` (w439130.v447140.w128601) together with the supplied hypotheses.\n3. Constant comparison: `w591566_bounded_by_tower` (w439130.v447140.w757078) proves the pointwise inequality `auxiliary_expression_c(tower_double_exp_bound, d, t) ≤ tower_bound_explicit_w121076(d, t)`. Its proof uses `poly_bound_at_tower_degree` (w439130.v447140.w748045) and the arithmetic predicates `poly_bound_def_Poly` and `tower_bound_def_w623612` to compare the tower-shaped expressions.\n4. Monotonicity: `bound_monotonicity_w363436` (w439130.v447140.w363436) upgrades the constructed bound to the explicit constant. If `C d t ≤ C' d t` and the Ridout bound holds for `C`, then it also holds for `C'`. In the proof, the hypothesis `C' * factor ≤ log y` implies `C * factor ≤ log y` because the factor is nonnegative; the nonnegativity uses `log_of_v804937_nonneg` (w439130.v447140.w793198) and nonnegativity of `sum_logs_of_set` (w439130.v447140.w990363).\n5. Combining steps 2, 3, and 4 gives `computable_irrationality_measure tower_bound_explicit_w121076`. By the anchors and glue theorems, this is exactly `EffectiveRidout.Statement`.\n\nThe large assembly theorem `derived_conditions_from_B` (w128601) draws on the following resolved sub-results: `w999191_from_existence_and_admissibility` (w851469), `main_conclusion_admissibility_holds` (w399955), `main_hypothesis_proposition_holds` (w138499), `main_theorem_m93580` (w288308), `admissibility_implies_coverage_w755930` (w755930), `coverage_implies_main_result` (w783359), `unconditional_specific_admissibility_coverage` (w231124), `conditional_main_result_w665163` (w665163), `mv_poly_coefficient_identity` (w126223), and `specific_implies_conclusion_m24449` (w349279). The auxiliary arithmetic parameters used in the tower-degree bound are now identified: `aux_param_d_t` (w591814), `aux_param_t` (w149115), `aux_32ndt` (w886195), `aux_c_d` (w836684), `aux_j0qk` (w283155), `complexity_threshold_value` (w117626), and `bound_r_m_N` (w858573).",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The exact content of w000119, w488267, w999191, and w584951 (referenced in conditional_main_result_w665163, w999191_from_existence_and_admissibility, and main_theorem_m93580) remains opaque; these are intermediate predicates/conclusions not covered by the glossary.",
+   "The 'auxiliary hypotheses' of derived_conditions_from_B (w128601) and the 'extended hypotheses' of finite_type_bound_property (w109773) are not fully expanded; their precise mathematical content is not given in the glossary.",
+   "The internal proof structure of multisorted_complexity_relation (w873140.w794403) linking multisorted_complexity_property to exponential_growth_bound_w257939 remains opaque."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 6841,
+  "total_tokens": 20667,
+  "completion_tokens": 13826,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9648
+  }
+ }
+}

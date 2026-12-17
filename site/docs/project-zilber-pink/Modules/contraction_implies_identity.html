@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/contraction_implies_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/contraction_implies_identity.lean (project-zilber-pink; old path P/M48540.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M48540.lean" data-proposed="Modules/contraction_implies_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/contraction_implies_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/contraction_implies_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M48540.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/contraction_implies_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M48540.lean</code> · old module <code>P.M48540</code> · proposed module <code>Modules.contraction_implies_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">129 lines</span>
+    <span class="pill">9,001 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/exists_element_norm_between_r_and_one.html">Modules/exists_element_norm_between_r_and_one.lean</a> <span class="small muted">old: P/M65730.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/complete_subfield_norm_equality.html">Modules/complete_subfield_norm_equality.lean</a> <span class="small muted">old: P/M15203.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u328062"><span class="mini-kind">theorem</span> contraction_implies_identity</a></li><li><a href="#u328063"><span class="mini-kind">theorem</span> base_case_separating_point</a></li><li><a href="#u328064"><span class="mini-kind">theorem</span> extend_field_automorphism_to_alg_closure</a></li><li><a href="#u328065"><span class="mini-kind">theorem</span> nonarchimedean_separating_point</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u328062" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u328062">contraction_implies_identity</a><code class="decl-old">w581521.w527224.w408519.Base.v122109</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M48540.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem Base.contraction_implies_identity (σ : C ≃ₐ[roots_of_unity_adjoin K C p] C) {r : ℝ} (r1 : r &lt; 1) (h : ∀ y ∈ L, ‖y‖ ≤ 1 → ‖σ y - y‖ ≤ r) : ∀ y ∈ L, σ y = y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem Base.v122109 (σ : C ≃ₐ[w049559 K C p] C) {r : ℝ} (r1 : r &lt; 1) (h : ∀ y ∈ L, ‖y‖ ≤ 1 → ‖σ y - y‖ ≤ r) : ∀ y ∈ L, σ y = y</pre></details><div class="docstring"><p class="stmt">If a field_witt_vector_filtration_main automorphism σ moves every element of L by at_matrix_step_filtration_foundations most r &lt; 1, then σ is the identity on L.</p><p class="mean">A contraction automorphism must be the identity.</p></div><div class="decl-meta small muted">lines 15–49 · proof 2163 B · sig 159 B · tags: automorphism, contraction, identity, norm</div></section><section class="decl" id="u328063" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u328063">base_case_separating_point</a><code class="decl-old">w581521.w527224.w408519.Base.w301269</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M48540.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem Base.w301269 {r : ℝ} (r1 : r &lt; 1) : ∃ y ∈ L, ‖y‖ ≤ 1 ∧ ∀ σ : C ≃ₐ[roots_of_unity_adjoin K C p] C, (∃ x ∈ L, σ x ≠ x) → r &lt; ‖σ y - y‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem Base.w301269 {r : ℝ} (r1 : r &lt; 1) : ∃ y ∈ L, ‖y‖ ≤ 1 ∧ ∀ σ : C ≃ₐ[w049559 K C p] C, (∃ x ∈ L, σ x ≠ x) → r &lt; ‖σ y - y‖</pre></details><div class="docstring"><p class="stmt">For r &lt; 1, there exists y in L with norm ≤ 1 such that any algebra automorphism moving some point of L also moves y by more than r.</p><p class="mean">Base-case existence of a separating point under automorphism action.</p></div><div class="decl-meta small muted">lines 51–82 · proof 2339 B · sig 162 B · tags: separation, automorphism, norm, existence</div></section><section class="decl" id="u328064" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u328064">extend_field_automorphism_to_alg_closure</a><code class="decl-old">w581521.w527224.w408519.w005141</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M48540.lean&amp;line=86">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem extend_field_automorphism_to_alg_closure {A Ω : Type} [Field A] [Field Ω] [IsAlgClosed Ω] [Algebra A Ω] (τ : A ≃+* A) :
+    ∃ σ : Ω ≃+* Ω, ∀ a, σ (algebraMap A Ω a) = algebraMap A Ω (τ a)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w005141 {A Ω : Type} [Field A] [Field Ω] [IsAlgClosed Ω] [Algebra A Ω] (τ : A ≃+* A) :
+    ∃ σ : Ω ≃+* Ω, ∀ a, σ (algebraMap A Ω a) = algebraMap A Ω (τ a)</pre></details><div class="docstring"><p class="stmt">Any ring automorphism of a field_witt_vector_filtration_main A extends to an automorphism of its algebraic closure Ω via the algebra map.</p><p class="mean">Extends automorphisms from a field_witt_vector_filtration_main to its algebraic closure.</p></div><div class="decl-meta small muted">lines 86–93 · proof 388 B · sig 183 B · tags: field, automorphism, algebraic_closure, extension</div></section><section class="decl" id="u328065" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u328065">nonarchimedean_separating_point</a><code class="decl-old">w581521.w527224.w408519.w301269</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M48540.lean&amp;line=95">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w301269 {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω] (ν : AbsoluteValue Ω ℝ) (K : Subfield Ω) (b : Finset Ω) (r : ℝ)
+    (hp : p.Prime) (le_add_dup : IsNonarchimedean ν) (lt : ν p &lt; 1)
+    (hK : ∀ a ∈ K, (ν a &lt; 1 → ν a ≤ ν p) ∧ (ν a ≤ 1 → ∃ c ∈ K, ν (a - c ^ p) &lt; 1))
+    (iso : ∀ σ : Ω ≃+* Ω, (∀ a ∈ K, σ a = a) → ∀ a, IsAlgebraic K a → ν (σ a) = ν a) (hb : ∀ a ∈ b, IsAlgebraic K a) (r1 : r &lt; 1) :
+    ∃ y ∈ Subfield.closure (K ∪ b ∪ {ζ | ∃ j, ζ ^ p ^ j = 1} : Set Ω), ν y ≤ 1 ∧ ∀ σ : Ω ≃+* Ω, (∀ a ∈ K, σ a = a) →
+      (∀ ζ j, ζ ^ p ^ j = 1 → σ ζ = ζ) → (∃ a ∈ b, σ a ≠ a) → r &lt; ν (σ y - y)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w301269 {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω] (ν : AbsoluteValue Ω ℝ) (K : Subfield Ω) (b : Finset Ω) (r : ℝ)
+    (hp : p.Prime) (w173738 : IsNonarchimedean ν) (lt : ν p &lt; 1)
+    (hK : ∀ a ∈ K, (ν a &lt; 1 → ν a ≤ ν p) ∧ (ν a ≤ 1 → ∃ c ∈ K, ν (a - c ^ p) &lt; 1))
+    (iso : ∀ σ : Ω ≃+* Ω, (∀ a ∈ K, σ a = a) → ∀ a, IsAlgebraic K a → ν (σ a) = ν a) (hb : ∀ a ∈ b, IsAlgebraic K a) (r1 : r &lt; 1) :
+    ∃ y ∈ Subfield.closure (K ∪ b ∪ {ζ | ∃ j, ζ ^ p ^ j = 1} : Set Ω), ν y ≤ 1 ∧ ∀ σ : Ω ≃+* Ω, (∀ a ∈ K, σ a = a) →
+      (∀ ζ j, ζ ^ p ^ j = 1 → σ ζ = ζ) → (∃ a ∈ b, σ a ≠ a) → r &lt; ν (σ y - y)</pre></details><div class="docstring"><p class="stmt">Under nonarchimedean absolute value conditions, there exists y in a subfield closure with ν(y) ≤ 1 such that automorphisms fixing K and roots of unity but moving b also move y by more than r.</p><p class="mean">Generalized separating point result for nonarchimedean valuations.</p></div><div class="decl-meta small muted">lines 95–131 · proof 2395 B · sig 721 B · tags: nonarchimedean, valuation, separation, automorphism</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u328062" data-anchor="u328062">contraction_implies_identity</a><a href="#u328063" data-anchor="u328063">base_case_separating_point</a><a href="#u328064" data-anchor="u328064">extend_field_automorphism_to_alg_closure</a><a href="#u328065" data-anchor="u328065">nonarchimedean_separating_point</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

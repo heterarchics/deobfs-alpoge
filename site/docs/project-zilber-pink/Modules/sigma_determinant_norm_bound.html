@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sigma_determinant_norm_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sigma_determinant_norm_bound.lean (project-zilber-pink; old path P/M89195.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M89195.lean" data-proposed="Modules/sigma_determinant_norm_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/sigma_determinant_norm_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sigma_determinant_norm_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M89195.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sigma_determinant_norm_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M89195.lean</code> · old module <code>P.M89195</code> · proposed module <code>Modules.sigma_determinant_norm_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">271 lines</span>
+    <span class="pill">15,852 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/ultrametric_bounded_lie_algebra_height_and_submodule.html">Modules/ultrametric_bounded_lie_algebra_height_and_submodule.lean</a> <span class="small muted">old: P/M43680.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/axiom_bundle_6b7cb52d.html">Modules/axiom_bundle_6b7cb52d.lean</a> <span class="small muted">old: P/M58493.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u352778"><span class="mini-kind">theorem</span> sigma_determinant_norm_bound</a></li><li><a href="#u352779"><span class="mini-kind">theorem</span> linear_independent_card_bound_height_axioms_and_bounds</a></li><li><a href="#u352780"><span class="mini-kind">theorem</span> inequality_contradiction_height_axioms_and_bounds</a></li><li><a href="#u352781"><span class="mini-kind">theorem</span> from_hypotheses_height_axioms_and_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u352778" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u352778">sigma_determinant_norm_bound</a><code class="decl-old">w228282.w899773.w248931</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89195.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sigma_determinant_norm_bound (w789047 : w230523.w101995) {K : w870640} {r : ℕ}
+    (M : Matrix (Fin r) (Fin r) K) (σ : K ≃ₐ[ℚ] K) (β : Fin r → ℝ)
+    (h : ∀ j (ξ : Fin r → ℂ), (∀ a, ‖ξ a‖ ≤ 1) → (∀ i &lt; j, ∑ a, ξ a * ((σ (M i a) : K) : ℂ) = 0) →
+      ‖∑ a, ξ a * ((σ (M j a) : K) : ℂ)‖ ≤ β j) :
+    ‖((σ M.det : K) : ℂ)‖ ≤ ∏ j, β j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w248931 (w789047 : w230523.w101995) {K : w870640} {r : ℕ}
+    (M : Matrix (Fin r) (Fin r) K) (σ : K ≃ₐ[ℚ] K) (β : Fin r → ℝ)
+    (h : ∀ j (ξ : Fin r → ℂ), (∀ a, ‖ξ a‖ ≤ 1) → (∀ i &lt; j, ∑ a, ξ a * ((σ (M i a) : K) : ℂ) = 0) →
+      ‖∑ a, ξ a * ((σ (M j a) : K) : ℂ)‖ ≤ β j) :
+    ‖((σ M.det : K) : ℂ)‖ ≤ ∏ j, β j</pre></details><div class="docstring"><p class="stmt">Under a Galois automorphism σ and row-wise norm bounds_semiabelian β, the complex absolute value of σ applied to the determinant of M is bounded by the product of the β_j.</p><p class="mean">Provides a determinant norm bound via sequential row-wise estimates under a field_witt_vector_filtration_main automorphism.</p></div><div class="decl-meta small muted">lines 9–19 · proof 286 B · sig 386 B · tags: determinant, norm, matrix, galois</div></section><section class="decl" id="u352779" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u352779">linear_independent_card_bound_height_axioms_and_bounds</a><code class="decl-old">w228282.w899773.w205535</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89195.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_independent_card_bound_height_axioms_and_bounds {m m&#x27; ρ : ℕ} {X : Type} [Nonempty X] (v : Fin m → Fin m&#x27; → ℂ)
+    (w573381 : LinearIndependent ℂ v) (J : Finset (Fin m)) (P : Finset X) (hP : P.card ≤ ρ)
+    (u : X → Fin m&#x27; → ℂ) (h : ∀ j ∈ J, ∃ p ∈ P, ∃ c : ℂ, v j = c • u p) : J.card ≤ ρ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w205535 {m m&#x27; ρ : ℕ} {X : Type} [Nonempty X] (v : Fin m → Fin m&#x27; → ℂ)
+    (w573381 : LinearIndependent ℂ v) (J : Finset (Fin m)) (P : Finset X) (hP : P.card ≤ ρ)
+    (u : X → Fin m&#x27; → ℂ) (h : ∀ j ∈ J, ∃ p ∈ P, ∃ c : ℂ, v j = c • u p) : J.card ≤ ρ</pre></details><div class="docstring"><p class="stmt">If a family v is linearly independent and each vector in J_universal_polynomial_resultant_and_growth_bounds is a scalar multiple of some u_p with |P| ≤ ρ, then |J_universal_polynomial_resultant_and_growth_bounds| ≤ ρ.</p><p class="mean">Bounds the size of a linearly independent family by the number of available target vectors.</p></div><div class="decl-meta small muted">lines 21–39 · proof 634 B · sig 292 B · tags: linear-independence, cardinality, span, bound</div></section><section class="decl" id="u352780" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u352780">inequality_contradiction_height_axioms_and_bounds</a><code class="decl-old">w228282.w899773.w071077</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89195.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem inequality_contradiction_height_axioms_and_bounds {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 &lt; G) (hl : 0 ≤ l)
+    (w725415 : (ρ + 1) * G ≤ ν * S) (h4 : S * L ≤ d * G * ((2 * ρ + 1) * l))
+    (nonvanishing_log_representation : 2 * ν * d * l &lt; L) : False</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w071077 {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 &lt; G) (hl : 0 ≤ l)
+    (w725415 : (ρ + 1) * G ≤ ν * S) (h4 : S * L ≤ d * G * ((2 * ρ + 1) * l))
+    (w463900 : 2 * ν * d * l &lt; L) : False</pre></details><div class="docstring"><p class="stmt">Given positive G, nonneg l, and the inequalities (ρ+1)*G ≤ ν*S, S*L ≤ d_langlands_T_sequence_bounds*G*(2ρ+1)*l, and 2ν*d_langlands_T_sequence_bounds*l &lt; L, a contradiction is derived.</p><p class="mean">Derives False from an inconsistent system of real-number inequalities.</p></div><div class="decl-meta small muted">lines 41–59 · proof 770 B · sig 203 B · tags: inequality, contradiction, real-analysis, bounding</div></section><section class="decl" id="u352781" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u352781">from_hypotheses_height_axioms_and_bounds</a><code class="decl-old">w228282.w899773.w636772</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M89195.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem from_hypotheses_height_axioms_and_bounds : w230523.w971503 → w230523.w643057 → w230523.w101995 → w260135 → w413276</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w636772 : w230523.w971503 → w230523.w643057 → w230523.w101995 → w260135 → w413276</pre></details><div class="docstring"><p class="stmt">A theorem deriving valuation_separation_condition_valuation_height_diophantine_approximation from the hypotheses bounded_power_submodule, conjecture_submodule_structure, bounded_by_B_conjunction, and galois_height_sum_bound_w260135.</p><p class="mean">Establishes a named conclusion_transcendence_bounded_freeness from a chain of prior hypotheses.</p></div><div class="decl-meta small muted">lines 61–274 · proof 13015 B · sig 98 B · tags: theorem, implication, hypotheses</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u352778" data-anchor="u352778">sigma_determinant_norm_bound</a><a href="#u352779" data-anchor="u352779">linear_independent_card_bound_height_axioms_and_bounds</a><a href="#u352780" data-anchor="u352780">inequality_contradiction_height_axioms_and_bounds</a><a href="#u352781" data-anchor="u352781">from_hypotheses_height_axioms_and_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

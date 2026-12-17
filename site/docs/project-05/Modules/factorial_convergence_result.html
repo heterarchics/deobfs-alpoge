@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/factorial_convergence_result.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/factorial_convergence_result.lean (project-05; old path P/M32414.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M32414.lean" data-proposed="Modules/factorial_convergence_result.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/factorial_convergence_result.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/factorial_convergence_result.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M32414.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/factorial_convergence_result.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M32414.lean</code> · old module <code>P.M32414</code> · proposed module <code>Modules.factorial_convergence_result</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">176 lines</span>
+    <span class="pill">8,484 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/prop_two_param_construction.html">Modules/prop_two_param_construction.lean</a> <span class="small muted">old: P/M65462.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/K_composition_property.html">Modules/K_composition_property.lean</a> <span class="small muted">old: P/M97612.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u209437"><span class="mini-kind">lemma</span> factorial_approximation_bound</a></li><li><a href="#u209438"><span class="mini-kind">lemma</span> product_shift_identity</a></li><li><a href="#u209439"><span class="mini-kind">lemma</span> sum_centered_zero</a></li><li><a href="#u209440"><span class="mini-kind">lemma</span> centered_element_bound</a></li><li><a href="#u209441"><span class="mini-kind">lemma</span> factorial_near_power_bound</a></li><li><a href="#u209442"><span class="mini-kind">theorem</span> factorial_convergence_result</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u209437" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u209437">factorial_approximation_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w409989.w451509.w025231.w998234</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M32414.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma factorial_approximation_bound {e n : ℕ} {K S Z r C T F : ℝ} (morphism_evaluation_at_points : 1 ≤ Z) (hS : 0 ≤ S)
+    (hr₀ : 0 ≤ r) (hr : r ≤ S * Z ^ e) (hC : 1 ≤ C) (hT : 0 ≤ T) (hF₀ : 0 ≤ F)
+    (hF : C * F ≤ Z ^ (e + 2) + r)
+    (hK : Z ^ (e + 2) ≤ K * (Z * r * C * T ^ n) ^ (1 + 1 / ((e + 2 : ℕ) : ℝ))) :
+    F ≤ (1 + S) * (K ^ (e + 2) * (S * C) ^ (e + 3)) ^ (e + 2) *
+      (T ^ ((e + 3) * (e + 2))) ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w998234 {e n : ℕ} {K S Z r C T F : ℝ} (w512847 : 1 ≤ Z) (hS : 0 ≤ S)
+    (hr₀ : 0 ≤ r) (hr : r ≤ S * Z ^ e) (hC : 1 ≤ C) (hT : 0 ≤ T) (hF₀ : 0 ≤ F)
+    (hF : C * F ≤ Z ^ (e + 2) + r)
+    (hK : Z ^ (e + 2) ≤ K * (Z * r * C * T ^ n) ^ (1 + 1 / ((e + 2 : ℕ) : ℝ))) :
+    F ≤ (1 + S) * (K ^ (e + 2) * (S * C) ^ (e + 3)) ^ (e + 2) *
+      (T ^ ((e + 3) * (e + 2))) ^ n</pre></details><div class="docstring"><p class="stmt">Under hypotheses on Z, r, C_construction_and_lipschitz_estimates, T, F, K, bounds_semiabelian F by a product of powers involving K, S, C_construction_and_lipschitz_estimates, T.</p><p class="mean">Key algebraic bound used in factorial approximation_predicate_transfer_bounds arguments.</p></div><div class="decl-meta small muted">lines 15–50 · proof 1400 B · sig 410 B · tags: bound, factorial, algebraic-inequality</div></section><section class="decl" id="u209438" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u209438">product_shift_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w409989.w451509.w025231.w157127</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M32414.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma product_shift_identity (D : Finset ℕ) (k x : ℕ) (σ : ℤ) :
+    ∏ d ∈ D, ((k : ℤ) * x + σ + ((k : ℤ) * d - σ)) =
+      (k : ℤ) ^ D.card * ((∏ d ∈ D, (x + d) : ℕ) : ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w157127 (D : Finset ℕ) (k x : ℕ) (σ : ℤ) :
+    ∏ d ∈ D, ((k : ℤ) * x + σ + ((k : ℤ) * d - σ)) =
+      (k : ℤ) ^ D.card * ((∏ d ∈ D, (x + d) : ℕ) : ℤ)</pre></details><div class="docstring"><p class="stmt">The product over d_langlands_T_sequence_bounds in D of (kx + σ + (kd - σ)) equals k_flat_polynomial_setup^{|D|} times the product of (x_algebraic_group_decomposition+d_langlands_T_sequence_bounds).</p><p class="mean">Algebraic identity simplifying a shifted product over a finite set.</p></div><div class="decl-meta small muted">lines 52–58 · proof 126 B · sig 191 B · tags: product, identity, finite-set</div></section><section class="decl" id="u209439" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u209439">sum_centered_zero</a><span class="pill private">private</span><code class="decl-old">w439130.w409989.w451509.w025231.w552976</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M32414.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma sum_centered_zero {D : Finset ℕ} {k : ℕ} (hk : D.card = k) :
+    ∑ d ∈ D, ((k : ℤ) * d - ∑ d ∈ D, (d : ℤ)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w552976 {D : Finset ℕ} {k : ℕ} (hk : D.card = k) :
+    ∑ d ∈ D, ((k : ℤ) * d - ∑ d ∈ D, (d : ℤ)) = 0</pre></details><div class="docstring"><p class="stmt">For a finite set D of cardinality k_flat_polynomial_setup, the sum of (kd - sum of D) over d_langlands_T_sequence_bounds in D equals zero.</p><p class="mean">The centered sum of elements of a finite set vanishes.</p></div><div class="decl-meta small muted">lines 60–64 · proof 110 B · sig 131 B · tags: sum, identity, finite-set</div></section><section class="decl" id="u209440" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u209440">centered_element_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w409989.w451509.w025231.w762616</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M32414.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma centered_element_bound {D : Finset ℕ} {m k : ℕ} (hD : D ⊆ Finset.range (m + 1))
+    (hk : D.card = k) {d : ℕ} (hd : d ∈ D) :
+    |(k : ℤ) * d - ∑ d ∈ D, (d : ℤ)| ≤ (k : ℤ) * m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w762616 {D : Finset ℕ} {m k : ℕ} (hD : D ⊆ Finset.range (m + 1))
+    (hk : D.card = k) {d : ℕ} (hd : d ∈ D) :
+    |(k : ℤ) * d - ∑ d ∈ D, (d : ℤ)| ≤ (k : ℤ) * m</pre></details><div class="docstring"><p class="stmt">For d_langlands_T_sequence_bounds in D ⊆ {0,...,m} with |D|=k_flat_polynomial_setup, |kd - sum(D)| ≤ km.</p><p class="mean">Bounds the deviation of k_flat_polynomial_setup*d_langlands_T_sequence_bounds from the sum of elements in D.</p></div><div class="decl-meta small muted">lines 66–82 · proof 706 B · sig 197 B · tags: bound, finite-set, deviation</div></section><section class="decl" id="u209441" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u209441">factorial_near_power_bound</a><span class="pill private">private</span><code class="decl-old">w439130.w409989.w451509.w025231.w973397</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M32414.lean&amp;line=84">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma factorial_near_power_bound (w807491 : product_sum_inequality) {m e : ℕ} {D : Finset ℕ}
+    (hD : D ⊆ Finset.range (m + 1)) (hcard : D.card = e + 2) {x n : ℕ} (hx : 1 ≤ x)
+    (w728137 : ∏ d ∈ D, (x + d) = n !) :
+    ∃ y : ℤ, 2 ≤ y ∧ |((e + 2 : ℕ) : ℤ) ^ (e + 2) * (n ! : ℤ) - y ^ (e + 2)| ≤
+      (power_one_plus_km m (e + 2) : ℤ) * y ^ e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w973397 (w807491 : w056118) {m e : ℕ} {D : Finset ℕ}
+    (hD : D ⊆ Finset.range (m + 1)) (hcard : D.card = e + 2) {x n : ℕ} (hx : 1 ≤ x)
+    (w728137 : ∏ d ∈ D, (x + d) = n !) :
+    ∃ y : ℤ, 2 ≤ y ∧ |((e + 2 : ℕ) : ℤ) ^ (e + 2) * (n ! : ℤ) - y ^ (e + 2)| ≤
+      (w634564 m (e + 2) : ℤ) * y ^ e</pre></details><div class="docstring"><p class="stmt">If the product of (x_algebraic_group_decomposition+d_langlands_T_sequence_bounds) over D equals n!, there exists y ≥ 2 with |e^{e+2}*n! - y^{e+2}| ≤ vojta_zmod_two_field(m,e+2)*y^e.</p><p class="mean">Approximates n! by a perfect power_smooth_curve_4 with controlled error.</p></div><div class="decl-meta small muted">lines 84–115 · proof 1468 B · sig 341 B · tags: factorial, approximation, diophantine</div></section><section class="decl" id="u209442" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u209442">factorial_convergence_result</a><code class="decl-old">w439130.w409989.w451509.w688727</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M32414.lean&amp;line=120">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem factorial_convergence_result : prop_K_convergence</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w688727 : w025231</pre></details><div class="docstring"><p class="stmt">The factorial convergence theorem holds_free_lattice_evaluation, establishing prop_K_convergence under factorial and product bounds.</p><p class="mean">Main result linking factorial bounds_semiabelian to convergence properties.</p></div><div class="decl-meta small muted">lines 120–181 · proof 3171 B · sig 26 B · tags: analysis, factorial, convergence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u209437" data-anchor="u209437">factorial_approximation_bound</a><a href="#u209438" data-anchor="u209438">product_shift_identity</a><a href="#u209439" data-anchor="u209439">sum_centered_zero</a><a href="#u209440" data-anchor="u209440">centered_element_bound</a><a href="#u209441" data-anchor="u209441">factorial_near_power_bound</a><a href="#u209442" data-anchor="u209442">factorial_convergence_result</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

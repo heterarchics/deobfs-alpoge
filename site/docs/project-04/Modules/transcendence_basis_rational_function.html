@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/transcendence_basis_rational_function.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/transcendence_basis_rational_function.lean (project-04; old path P/M63908.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M63908.lean" data-proposed="Modules/transcendence_basis_rational_function.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/transcendence_basis_rational_function.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/transcendence_basis_rational_function.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M63908.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/transcendence_basis_rational_function.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M63908.lean</code> · old module <code>P.M63908</code> · proposed module <code>Modules.transcendence_basis_rational_function</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">52 lines</span>
+    <span class="pill">4,477 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/char_zero_extension.html">Modules/char_zero_extension.lean</a> <span class="small muted">old: P/M19154.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/unique_derivation_extension_module_membership_psi_bounds.html">Modules/unique_derivation_extension_module_membership_psi_bounds.lean</a> <span class="small muted">old: P/M34301.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u203264"><span class="mini-kind">theorem</span> transcendence_basis_rational_function</a></li><li><a href="#u203265"><span class="mini-kind">theorem</span> inequality_bound_N</a></li><li><a href="#u203266"><span class="mini-kind">theorem</span> factorial_power_bound_module_membership_psi_bounds</a></li><li><a href="#u203267"><span class="mini-kind">theorem</span> upper_bound_via_density</a></li><li><a href="#u203268"><span class="mini-kind">theorem</span> pointwise_bound_implies_product_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u203264" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203264">transcendence_basis_rational_function</a><code class="decl-old">w258468.w436639.C.v439092</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M63908.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem transcendence_basis_rational_function {k K σ : Type} [Field k] [Field K] [Algebra k K] {z : σ → K} (fg : field_extension_finitely_generated k K) (tb : IsTranscendenceBasis k z) (w281695 : algebraic_elements_in_bottom k K) :
+    field_extension_finitely_generated k (RatFunc K) ∧ IsTranscendenceBasis k (Option.elim · RatFunc.X (algebraMap K (RatFunc K) ∘ z)) ∧ algebraic_elements_in_bottom k (RatFunc K)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v439092 {k K σ : Type} [Field k] [Field K] [Algebra k K] {z : σ → K} (fg : v021549 k K) (tb : IsTranscendenceBasis k z) (w281695 : v775441 k K) :
+    v021549 k (RatFunc K) ∧ IsTranscendenceBasis k (Option.elim · RatFunc.X (algebraMap K (RatFunc K) ∘ z)) ∧ v775441 k (RatFunc K)</pre></details><div class="docstring"><p class="stmt">Given a transcendence basis z of K/k_flat_polynomial_setup and certain properties, the same holds_free_lattice_evaluation for RatFunc K with an extended basis.</p><p class="mean">Transfers transcendence-basis and related properties to the field_witt_vector_filtration_main of rational functions.</p></div><div class="decl-meta small muted">lines 9–18 · proof 943 B · sig 297 B · tags: field-theory, transcendence-basis, rational-functions</div></section><section class="decl" id="u203265" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203265">inequality_bound_N</a><code class="decl-old">w258468.w436639.C.v455516</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M63908.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem inequality_bound_N {l C J j N : ℕ} (h : 2 * C &lt; l) (q : l ≤ C * (j * (2 * l * J) / N + 1)) : N ≤ j * (4 * C * J)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v455516 {l C J j N : ℕ} (h : 2 * C &lt; l) (q : l ≤ C * (j * (2 * l * J) / N + 1)) : N ≤ j * (4 * C * J)</pre></details><div class="docstring"><p class="stmt">If 2C_construction_and_lipschitz_estimates &lt; l and q ≤ C_construction_and_lipschitz_estimates·(j·(2lJ)/N + 1), then N ≤ j·(4CJ).</p><p class="mean">A numeric inequality_vojta_tower_bounds relating parameters in a counting or approximation_predicate_transfer_bounds argument.</p></div><div class="decl-meta small muted">lines 20–24 · proof 230 B · sig 116 B · tags: inequality, bound, number-theory</div></section><section class="decl" id="u203266" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203266">factorial_power_bound_module_membership_psi_bounds</a><code class="decl-old">w258468.w436639.C.size</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M63908.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem size (n : ℕ) : (n + 1).factorial * ((n + 1) * 2 ^ (2 * (n + 1 + 2) ^ 2) * (8 * (32 * (n + 3) ^ 3))) ^ (n + 1) ≤ 2 ^ (4 * (n + 3) ^ 3)</pre><div class="docstring"><p class="stmt">(n+1)! times a product raised to (n+1) is bounded by 2^(4*(n+3)^3).</p><p class="mean">Key arithmetic inequality_vojta_tower_bounds used in a counting or sieve argument.</p></div><div class="decl-meta small muted">lines 26–34 · proof 639 B · sig 146 B · tags: inequality, factorial, bound, natural numbers</div></section><section class="decl" id="u203267" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203267">upper_bound_via_density</a><code class="decl-old">w258468.w436639.C.v655071</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M63908.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem upper_bound_via_density {n l J : ℕ} {β r : ℕ → ℕ} (w564077 : ∀ d, 0 &lt; β d) (w847787 : 0 &lt; J) (lo : ∀ i &gt; 0, l * (i * J) ^ (n + 1) ≤ (n + 1).factorial * r i)
+    (up : ∃ᶠ i : ℕ in atTop, (r i : ℝ) ≤ ∏ d ∈ range (n + 1), ((n + 1 : ℕ) * 2 ^ (2 * (n + 1 + 2) ^ 2) * i / ((4 * (32 * (n + 3) ^ 3 * β d) * J : ℕ) : ℝ)⁻¹ + 1)) :
+    l ≤ 2 ^ (4 * (n + 3) ^ 3) * ∏ d ∈ range (n + 1), β d</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v655071 {n l J : ℕ} {β r : ℕ → ℕ} (w564077 : ∀ d, 0 &lt; β d) (w847787 : 0 &lt; J) (lo : ∀ i &gt; 0, l * (i * J) ^ (n + 1) ≤ (n + 1).factorial * r i)
+    (up : ∃ᶠ i : ℕ in atTop, (r i : ℝ) ≤ ∏ d ∈ range (n + 1), ((n + 1 : ℕ) * 2 ^ (2 * (n + 1 + 2) ^ 2) * i / ((4 * (32 * (n + 3) ^ 3 * β d) * J : ℕ) : ℝ)⁻¹ + 1)) :
+    l ≤ 2 ^ (4 * (n + 3) ^ 3) * ∏ d ∈ range (n + 1), β d</pre></details><div class="docstring"><p class="stmt">Under lower/upper density conditions on r, l is bounded by 2^(4*(n+3)^3) times the product of β.</p><p class="mean">Derives an upper bound on l from sieve-type density hypotheses.</p></div><div class="decl-meta small muted">lines 36–50 · proof 991 B · sig 417 B · tags: sieve, density, bound, number theory</div></section><section class="decl" id="u203268" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203268">pointwise_bound_implies_product_bound</a><code class="decl-old">w258468.w436639.C.w445136</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M63908.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem pointwise_bound_implies_product_bound {n l : ℕ} {β : ℕ → ℕ} (w564077 : ∀ d, 0 &lt; β d) (h : l ≤ 2 * (32 * (n + 3) ^ 3 * β n)) : l ≤ 2 ^ (4 * (n + 3) ^ 3) * ∏ d ∈ range (n + 1), β d</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w445136 {n l : ℕ} {β : ℕ → ℕ} (w564077 : ∀ d, 0 &lt; β d) (h : l ≤ 2 * (32 * (n + 3) ^ 3 * β n)) : l ≤ 2 ^ (4 * (n + 3) ^ 3) * ∏ d ∈ range (n + 1), β d</pre></details><div class="docstring"><p class="stmt">If l ≤ 2*(32*(n+3)^3*β n), then l ≤ 2^(4*(n+3)^3) * ∏ β d.</p><p class="mean">Weakens a pointwise bound to a product-form bound.</p></div><div class="decl-meta small muted">lines 52–56 · proof 350 B · sig 179 B · tags: inequality, bound, product, natural numbers</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u203264" data-anchor="u203264">transcendence_basis_rational_function</a><a href="#u203265" data-anchor="u203265">inequality_bound_N</a><a href="#u203266" data-anchor="u203266">factorial_power_bound_module_membership_psi_bounds</a><a href="#u203267" data-anchor="u203267">upper_bound_via_density</a><a href="#u203268" data-anchor="u203268">pointwise_bound_implies_product_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

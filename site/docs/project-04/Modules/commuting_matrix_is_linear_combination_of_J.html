@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/commuting_matrix_is_linear_combination_of_J.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/commuting_matrix_is_linear_combination_of_J.lean (project-04; old path P/M36844.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M36844.lean" data-proposed="Modules/commuting_matrix_is_linear_combination_of_J.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/commuting_matrix_is_linear_combination_of_J.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/commuting_matrix_is_linear_combination_of_J.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M36844.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/commuting_matrix_is_linear_combination_of_J.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M36844.lean</code> · old module <code>P.M36844</code> · proposed module <code>Modules.commuting_matrix_is_linear_combination_of_J</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">49 lines</span>
+    <span class="pill">1,844 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/J_squared_det_identity.html">Modules/J_squared_det_identity.lean</a> <span class="small muted">old: P/M55143.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/one_plus_J_det_trace_nonzero.html">Modules/one_plus_J_det_trace_nonzero.lean</a> <span class="small muted">old: P/M25322.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u200596"><span class="mini-kind">theorem</span> commuting_matrix_is_linear_combination_of_J</a></li><li><a href="#u200597"><span class="mini-kind">theorem</span> anticommuting_matrix_with_J_has_zero_trace</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u200596" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200596">commuting_matrix_is_linear_combination_of_J</a><code class="decl-old">w387988.v622112.w903213.w061082</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M36844.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem trace_zero_nonsingular_det.commuting_matrix_is_linear_combination_of_J (w513829 : trace_zero_nonsingular_det J) {α : Matrix (Fin 2) (Fin 2) (ZMod p)} (h : α * J = J * α) :
+    ∃ x y : ZMod p, α = x • 1 + y • J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w903213.w061082 (w513829 : w903213 J) {α : Matrix (Fin 2) (Fin 2) (ZMod p)} (h : α * J = J * α) :
+    ∃ x y : ZMod p, α = x • 1 + y • J</pre></details><div class="docstring"><p class="stmt">If a 2×2 matrix α over zmod_gauss_sum p commutes with J_universal_polynomial_resultant_and_growth_bounds, then α = x_algebraic_group_decomposition·I + y·J_universal_polynomial_resultant_and_growth_bounds for some x_algebraic_group_decomposition, y in zmod_gauss_sum p.</p><p class="mean">Characterizes matrices commuting with J_universal_polynomial_resultant_and_growth_bounds as linear combinations of I and J.</p></div><div class="decl-meta small muted">lines 14–30 · proof 559 B · sig 154 B · tags: matrix, commutant, ZMod, linear algebra</div></section><section class="decl" id="u200597" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200597">anticommuting_matrix_with_J_has_zero_trace</a><code class="decl-old">w387988.v622112.w903213.w200710</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M36844.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem trace_zero_nonsingular_det.anticommuting_matrix_with_J_has_zero_trace (w513829 : trace_zero_nonsingular_det J) {α : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (h : α * J = -(J * α)) : α.trace = 0 ∧ (α * J).trace = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w903213.w200710 (w513829 : w903213 J) {α : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (h : α * J = -(J * α)) : α.trace = 0 ∧ (α * J).trace = 0</pre></details><div class="docstring"><p class="stmt">If a 2×2 matrix α over zmod_gauss_sum p anticommutes with J_universal_polynomial_resultant_and_growth_bounds (αJ_universal_polynomial_resultant_and_growth_bounds = -J_universal_polynomial_resultant_and_growth_boundsα), then trace(α) = 0 and trace(αJ_universal_polynomial_resultant_and_growth_bounds) = 0.</p><p class="mean">Anticommuting matrices with J_universal_polynomial_resultant_and_growth_bounds have vanishing trace and trace of product.</p></div><div class="decl-meta small muted">lines 32–50 · proof 767 B · sig 152 B · tags: matrix, anticommuting, trace, ZMod</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u200596" data-anchor="u200596">commuting_matrix_is_linear_combination_of_J</a><a href="#u200597" data-anchor="u200597">anticommuting_matrix_with_J_has_zero_trace</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/height_spectrum_dichotomy.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/height_spectrum_dichotomy.lean (project-07; old path P/M53344.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M53344.lean" data-proposed="Modules/height_spectrum_dichotomy.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/height_spectrum_dichotomy.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/height_spectrum_dichotomy.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M53344.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/height_spectrum_dichotomy.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M53344.lean</code> · old module <code>P.M53344</code> · proposed module <code>Modules.height_spectrum_dichotomy</code></p>
+  <div class="module-badges">
+    <span class="pill">1 declarations</span>
+    <span class="pill">50 lines</span>
+    <span class="pill">2,066 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-04/P/M53344.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/height_bound_dichotomy_valuation_height_bounds_5.html">Modules/height_bound_dichotomy_valuation_height_bounds_5.lean</a> <span class="small muted">old: P/M17432.lean</span></li><li><a href="../../../docs/project-07/Modules/fourth_root_bound_via_opaque_expr.html">Modules/fourth_root_bound_via_opaque_expr.lean</a> <span class="small muted">old: P/M44405.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/isogeny_pair_prime_bound_from_axioms.html">Modules/isogeny_pair_prime_bound_from_axioms.lean</a> <span class="small muted">old: P/M06078.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">1</span></h3><ul><li><a href="#u202262"><span class="mini-kind">theorem</span> height_spectrum_dichotomy</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u202262" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u202262">height_spectrum_dichotomy</a><code class="decl-old">w387988.w791913</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M53344.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_spectrum_dichotomy (w282145 : prime_splitting_existence) {K : Type} [Field K] [NumberField K]
+    (x : Fin 4 → K) (hx : ∀ k, x k ≠ 0) (h : ℝ) (hh : 0 ≤ h)
+    (hsum : ∑ k, ht (x k) ≤ 4 * h + 4 * Real.log 3456) (p : ℕ) (hp : p.Prime) :
+    (p : ℝ) ^ (1 / 4 : ℝ) ≤ 10 ^ 40 * finrank ℚ K * non_cm_effective_bound (finrank ℚ K) |(discr K : ℝ)| h *
+      (h + log p ^ 3) ∨
+    (1000 ≤ p ∧ ∃ (l : ℕ) (q : HeightOneSpectrum (𝓞 K)), l.Prime ∧ 5 ≤ l ∧ l ≠ p ∧ l % 12 = 1 ∧
+      (l : ℝ) ≤ non_cm_effective_bound (finrank ℚ K) |(discr K : ℝ)| h ∧ (3 * l : ℝ) &lt; (p : ℝ) ^ (1 / 4 : ℝ) ∧
+      Ideal.absNorm q.asIdeal = l ∧ ∀ k, w698702 q (x k) = 0)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w791913 (w282145 : w101740) {K : Type} [Field K] [NumberField K]
+    (x : Fin 4 → K) (hx : ∀ k, x k ≠ 0) (h : ℝ) (hh : 0 ≤ h)
+    (hsum : ∑ k, ht (x k) ≤ 4 * h + 4 * Real.log 3456) (p : ℕ) (hp : p.Prime) :
+    (p : ℝ) ^ (1 / 4 : ℝ) ≤ 10 ^ 40 * finrank ℚ K * w484341 (finrank ℚ K) |(discr K : ℝ)| h *
+      (h + log p ^ 3) ∨
+    (1000 ≤ p ∧ ∃ (l : ℕ) (q : HeightOneSpectrum (𝓞 K)), l.Prime ∧ 5 ≤ l ∧ l ≠ p ∧ l % 12 = 1 ∧
+      (l : ℝ) ≤ w484341 (finrank ℚ K) |(discr K : ℝ)| h ∧ (3 * l : ℝ) &lt; (p : ℝ) ^ (1 / 4 : ℝ) ∧
+      Ideal.absNorm q.asIdeal = l ∧ ∀ k, w698702 q (x k) = 0)</pre></details><div class="docstring"><p class="stmt">Under height and sum bounds_semiabelian, either p^(1/4) is bounded by an explicit expression, or there exists a prime l ≤ that bound with l≡1 mod 12 and l &lt; 3p^(1/4) satisfying a vanishing condition.</p><p class="mean">Main dichotomy: small prime or large prime in the height spectrum.</p></div><div class="decl-meta small muted">lines 15–50 · proof 1190 B · sig 661 B · tags: height, number-field, prime, dichotomy</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u202262" data-anchor="u202262">height_spectrum_dichotomy</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

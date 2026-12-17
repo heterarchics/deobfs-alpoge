@@ -1,0 +1,191 @@
+{
+ "spine": "project-03__SkolemPositivity",
+ "project": "project-03",
+ "statement": "SkolemPositivity",
+ "status": "ok",
+ "prompt_est_tokens": 43409,
+ "result": {
+  "statement_plain": "SkolemPositivity.Statement is a conjunction of ten assertions about integer linear recurrences u(m+k)=∑_{i<k} a_i u(m+i) whose coefficients are bounded (|a_i|≤H), whose initial values are bounded (|u i|≤H for i<k), and whose characteristic polynomial X^k−∑ a_i X^i has nonzero constant term. Writing L=skolemPeriod k=((2·k!)^(k!+1))!, the ten components are: (1) ClassFormExists: for every offset r<L, the subsequence u(L·m+r) admits a Binet/Skolem class form Σ_i Q_i(m)β_i^m with injective nonzero β_i∈ℂ and nonzero Q_i∈ℂ[X]; (2) ClassFormCount: every such class form satisfies Σ_i(deg Q_i+1)≤k; (3) SignThresholdEffective: a computable N(k,H) exists beyond which u(L·m+r) has the same sign as the dominant part (real part of the sum over roots of maximal modulus ‖β_i‖); (4) PositivityStableOrOscillating: computable dichotomy (eventual nonnegativity vs. a negative term in a bounded window plus infinitely many negatives) and computable global/eventual nonnegativity tests for the disjunction 'stable or oscillating'; (5) PositivityTame: the same trio for the tame property (stable, oscillating, dominant count ≤5, =7, or =6 non-critical); (6) PositivitySimpleDominant: computable tests when the dominant degree is 0; (7) PositivityOrderFive: computable global and eventual tests for recurrences of order ≤5; (8) simpleListDominant: a 'simple' list (matching lengths, separable characteristic polynomial, nonzero constant term) yields a listRecurrence all of whose class forms have dominant degree 0; (9) positivitySimple: a computable test decides ∀m, 0≤listRecurrence a init m for simple lists; (10) ultimatePositivitySimple: a computable test decides eventual nonnegativity for simple lists.",
+  "proof_sketch": "**Step 0 — final assembly.** `w888854.w765667 : SkolemPositivity.Statement` is a term-mode anonymous constructor `⟨@w511258, @w571790, @w495561, @w704277, @w927664, @w295491, @w237079, @w890083, @w250215, @w232450⟩`. It typechecks because `Statement` delta-unfolds to the conjunction of the ten `Arithmetic.Roth.Positivity` definitions, each definitionally equal to the corresponding reference proposition (recorded by the `rfl` lemmas `w888854.w118672` and `w888854.w685450`, though neither is actually invoked). Components 1–7 are the projections `w660446.1`, `.2.1`, `.2.2.1`, `.2.2.2.1`, `.2.2.2.2.1`, `.2.2.2.2.2.1`, `.2.2.2.2.2.2`; component 8 is `w890083`; components 9–10 are `w250215`, `w232450`.\n\n**Step 1 — master assembly.** `w439130.v447140.v204334.w660446` proves the seven-fold conjunction `w609207 ∧ w354126 ∧ w276568 ∧ w572746 ∧ w762158 ∧ w647727 ∧ w295832` by four terms: `w914480 : w816185 := w349174 w616125 w305472`; `w962825 : w276568 := w065521 w914480 w744027`; `w450852 : w120272 := w339928 w616125 w914480 w744027 w962825`; and finally `w165662 w962825 w117112 w450852 (w791893 w962825 w450852 w634150)`.\n\n**Step 2 — packaging.** `w165662` takes `(w276568) (w102962) (w120272) (w915430)` and calls the real assembler `w462769` with thirteen arguments: `w616125 : w572932`, `w305472 : w118750`, `w349174 : w357448`, `w053134 : w915389`, `w407836 (w349174 w616125 w305472) : w160861`, `w374012 : w339079`, the four hypotheses, `w426026 : w815232`, `w369983 : w516875`, `w419998 : w707474`. The body of `w462769` is not shown; per the outline it derives `w816185`, the degree exclusion `w339079` from `w915389`/`w160861`, the tame dichotomy `w081435` for `w800532`, weakens it to `w572746` and `w762158` (via `predicate_monotonicity_w618086` and `energy_zero_cases w326491`), and packages existence, the degree bound, the positive bound, the three test triples, and the order-five tests (using `w707474` to force `dominantCount ≤ 5` when `a.length ≤ 5`).\n\n**Step 3 — degree/conjugate bound.** `w349174 : w357448`. Given any class form `(β,Q)` of `u`, obtain the canonical conjugate-symmetric form `(β',Q')` with `∑(deg Q'_j+1) ≤ k` from `w118750` (`w305472`). `w002088` (uniqueness_of_representation) matches each `β i` with some `β' j` and `Q i = Q' j`; injectivity of `β` makes the matching `f` injective. Then `∑_i (deg Q_i+1) = ∑_{j∈image f} ≤ ∑_j ≤ k`, and conjugate symmetry is transported back along `f`.\n\n**Step 4 — nonvanishing determinant.** `w616125 : w572932` is the instance `w634522 ℂ (∑ i, ((Q i).natDegree+1)) s β Q hβ hQ le_rfl (fun k _ => hQ k)` of the general Vandermonde-type theorem: a weighted polynomial-evaluation sum vanishing identically forces all `Q_i = 0`.\n\n**Step 5 — canonical class form.** `w305472 : w118750`. From `w500611` (linear_recurrence_decomposition) get `γ, μ, R, π` with `∑ μ i = k`, `natDegree (R i) < μ i`, conjugate symmetry `π`, and `(γ i/γ j)^L = 1` whenever the ratio is a root of unity. `w525631` (recurrence_height_bound) re-indexes by `L` and `r`, producing the class form with `∑(deg Q+1) ≤ k` and conjugate symmetry.\n\n**Step 6 — computable sign threshold.** `w065521 : w276568`. Extract `A` from `w547858 : w797821` (computable infinite-place bound), `w885435` from `w250071 : w569268`, and `B` from `w744027 : w993394 = ⟨w064057, w397850, w611918⟩` (combined_bound_k_H, computable, primrec). Define `N k H = w905259 A (fun N d => w885435 (N,d)) k (B k H)`; computability is `w688035`; the sign property is `w944950 hA hC w816185 hB`.\n\n**Step 7 — bounded negativity witness.** `w339928 : w120272 := ⟨w183705 B N, w441640 B, w772793 hBc w291209, w757244 hBc, w045229 w616125 w914480 hB hN⟩`.\n\n**Step 8 — Diophantine approximation.** `w634150 : w546337` exhibits explicit computable `a,b,c,g,κ` built from `w064057` by `+1`, powers, factorials, and constant multiples; computability via `Primrec.nat_add/nat_mul` and `w252459`; the approximation property is `w967092`.\n\n**Step 9 — bounded-search function.** `w791893 : w915430`. Set `N' = max (max k (N k H) + W k H) (w034952 (max k (N' k H)) (a k H + 1) (b k H) (c k H) (g k H + 1) (κ k H + 1))`. Given a stable class form, case-split on `w643925` (IsOscillatingClass): if oscillating, the dichotomy from `w120272` supplies a negative term in the window; otherwise `w143782` gives `0 < s` and `0 < dominantModulus` when `dominantCount = 6`, the critical-class data feeds `w524918` to produce `m` with `(A m + C)(1−(l^m/z).re)+B(l^m/z).im+g₀ < 0`, hence `dominantPart < 0` (via `hV`) and, using the sign threshold `hS`, `u(L·m+r) < 0`.\n\n**Step 10 — eventual nonnegativity bound.** `w117112 : w102962 := ⟨w620422 B N, w692475 hBc w291209, w450960 w616125 w914480 hB hN⟩` with `N` from `w065521`.\n\n**Step 11 — Skolem core.** `w017364 : w872613`. Build the splitting field `M = adjoin ℚ (rootSet f)` of the characteristic polynomial `f` (monic degree k, separable, splits over ℂ); `finrank M ≤ k!` via the Galois group embedding into `Perm (rootSet)`; roots `β : Fin k → M` injective and nonzero (constant term ≠ 0), each satisfying `β j^k = ∑ a i β j^i`; `range β = rootSet M`, adjoin = ⊤; complex conjugation restricts to `M` (rational coefficients). Height control: `B = H+1`, each infinite place `w(β j) ≤ B` (`w978222`), `β j` integral, `w321066 (β j) ≤ H` (`w037768`), `w819823 β ≤ k·H` (`w343847`). Vandermonde `V = (β j^m)`, `det V ≠ 0` (injective), Cramer `γ = (det V)⁻¹ · cramer`; `V γ = b` with `b m = u m`; base case `m < k`, strong induction for `m ≥ k` using the recurrence. Entry bounds `w(β j^m) ≤ B^k`, `w(b m) ≤ B^k`, integrality; `w526289` bounds `log |det V|`, `w930033`/`w326956` handle the inverse, `w778729` gives `log(k!(B^k)^k) ≤ k²B`, yielding `w321066 (γ j) ≤ w352530 k H`. Conclusion: `u m = ∑ γ j β j^m` in `M`.\n\n**Step 12 — Lagrange recovery.** `w881227`: for two class forms, set `S = image β ∪ image β'` (0 ∉ S), `R b = w787420 β Q b − w787420 β' Q' b`; `w722798` rewrites `∑_{b∈S} (R b).eval m · b^m` as the difference of the two expPolySums, which is 0; `v450144` (fed by `w616125`) forces `R (β i) = 0`; `w993574` gives `w787420 β' Q' (β i) = Q i`. `w545413`: if all `Q j` are constants `C (c j)`, then `w787420 β Q b = C (∑ j, if β j = b then c j else 0)`, so `natDegree = 0`.\n\n**Step 13 — component 8.** `w890083 : simpleListDominant`. From `IsSimpleList h`, `hrec : IsRecList` is `⟨h.1, h.2.2⟩`. `w419998 : w707474` applied to `hrec` gives that `fun i => a.get i` and `w875853 a init` satisfy `w733343` with height `w029831 a init`; together with separability `h.2.1` this yields `w019829`. For any class form `(β,Q)` of `w875853 a init`, `w733533` gives `(Q i).natDegree = 0` for every `i` (via `w017364`, the constant canonical form, `w881227`, `w545413`), so `Finset.sup_le` gives `dominantDegree = 0`.\n\n**Step 14 — components 9–10.** `w250215` projects `w295491.1 : PositivityDecisionOn (dominantDegree = 0)` and instantiates its `ClassesSatisfy` hypothesis with `(w890083 a init h).1` and `.2`; `w232450` does the same with `w295491.2`.\n\n**Step 15 — unused alternative route.** `w888854.row : positivitySimple = type_of% @w351699` by `rfl`; `w351699` is proved by `w395580 w547858 _ w636341 w555761` (a decision-procedure generator fed by the computable infinite-place bound, a computable `2·d^3` bound, and a relation instance). `w888854.implies` derives `positivitySimple` from `PositivitySimpleDominant` and `simpleListDominant` by `Exists.elim` on `h.1`. Neither `row` nor `implies` is used by `w765667`.",
+  "key_lemmas": [
+   {
+    "lean": "w888854.w765667",
+    "claim": "SkolemPositivity.Statement holds, as a 10-fold anonymous constructor from ten named theorems.",
+    "role": "the public theorem; final assembly."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w660446",
+    "claim": "w609207 ∧ w354126 ∧ w276568 ∧ w572746 ∧ w762158 ∧ w647727 ∧ w295832.",
+    "role": "master assembly for components 1–7; builds w816185, w276568, w120272 then calls w165662."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w165662",
+    "claim": "From w276568, w102962, w120272, w915430 the seven-fold conjunction follows.",
+    "role": "thin wrapper calling w462769 with thirteen arguments."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w462769",
+    "claim": "Under 13 hypotheses the seven propositions hold.",
+    "role": "the actual assembler (body opaque): derives w816185, degree exclusion, tame dichotomy, weakens to stable/oscillating and zero-rank tests, packages all seven."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w349174",
+    "claim": "w357448: any class form has degree sum ≤ k and conjugate symmetry.",
+    "role": "degree/conjugate bound; uses w002088 uniqueness to match indices bijectively."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w616125",
+    "claim": "w572932: vanishing weighted polynomial-evaluation sum forces all Q_i = 0.",
+    "role": "nonvanishing determinant; instance of w634522; input to w881227/v450144 and w045229/w450960."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w305472",
+    "claim": "w118750: canonical conjugate-symmetric class form with degree sum ≤ k exists.",
+    "role": "from w500611 decomposition + w525631 height bound; input to w349174."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w065521",
+    "claim": "w276568: computable sign threshold N(k,H) exists.",
+    "role": "combines w547858, w250071, w744027, w816185 into N = w905259 A C k (B k H)."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w744027",
+    "claim": "w993394 = ⟨combined_bound_k_H, computable, primrec⟩.",
+    "role": "computable height-bound function used by w065521, w339928, w117112."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w339928",
+    "claim": "w120272: computable bounded-negativity witness pair (N,W).",
+    "role": "intermediate for the dichotomy/decision assembly."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w634150",
+    "claim": "w546337: explicit computable Diophantine-approximation functions a,b,c,g,κ.",
+    "role": "supplies the critical-case thresholds for w791893."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w791893",
+    "claim": "w915430: computable bounded-search function N'.",
+    "role": "case split on oscillating vs stable; uses w524918 and w143782 for the =6 critical case."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w117112",
+    "claim": "w102962: computable eventual-nonnegativity bound.",
+    "role": "fourth hypothesis of w165662/w462769."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w017364",
+    "claim": "w872613: Skolem–Mahler–Lempel solution — number field, injective nonzero roots, height-bounded coefficients, u m = Σ γ_j β_j^m.",
+    "role": "deep analytic core behind class-form existence and the constant-polynomial conclusion."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w881227",
+    "claim": "w787420 β' Q' (β i) = Q i for two class forms of the same u.",
+    "role": "Lagrange recovery; uses v450144 (fed by w616125) and w722798."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w545413",
+    "claim": "Lagrange polynomial with constant Q's has natDegree 0.",
+    "role": "gives dominant degree 0 for simple lists via w733533."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w733533",
+    "claim": "Every class form of a valid recurrence has (Q i).natDegree = 0.",
+    "role": "component 8 engine; combines w017364, w881227, w545413."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w890083",
+    "claim": "simpleListDominant: simple lists give IsRecList and dominant degree 0 for all class forms.",
+    "role": "component 8; uses w419998 and w733533."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w419998",
+    "claim": "w707474: listRecurrence a init satisfies IsRecurrence with coefficients a.get and height w029831 a init.",
+    "role": "list-to-sequence bridge; uses w361109, w378649, w292086, w164352."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w250215",
+    "claim": "positivitySimple: computable test decides ∀m, 0 ≤ listRecurrence a init m for simple lists.",
+    "role": "component 9; projects w295491.1 and instantiates with w890083."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w232450",
+    "claim": "ultimatePositivitySimple: computable test decides eventual nonnegativity for simple lists.",
+    "role": "component 10; projects w295491.2 and instantiates with w890083."
+   },
+   {
+    "lean": "w888854.row",
+    "claim": "positivitySimple = type_of% @w351699 by rfl.",
+    "role": "definitional identification for the unused alternative route."
+   },
+   {
+    "lean": "w888854.implies",
+    "claim": "PositivitySimpleDominant + simpleListDominant → positivitySimple.",
+    "role": "logical bridge; not used by the final theorem."
+   }
+  ],
+  "proof_techniques": [
+   "Skolem–Mahler–Lempel / Binet form via splitting field, Vandermonde matrix and Cramer's rule",
+   "strong induction on the recurrence to extend the base-case representation to all m",
+   "height control via infinite places, integrality and log-height estimates (w321066, w819823, w343847, w526289)",
+   "Vandermonde nonvanishing determinant / Lagrange interpolation to compare and recover class forms (w616125, w881227, w993574, v450144)",
+   "case analysis on stable vs oscillating dominant part; critical-class Diophantine approximation for the dominantCount = 6 case (w524918, w143782)",
+   "term-mode assembly: anonymous constructors, conjunction projections, rfl definitional identifications",
+   "computability bookkeeping via Primrec combinators (add, mul, pow, max) and Computable₂"
+  ],
+  "verbosity_notes": [
+   "The final theorem w888854.w765667 is a pure term-mode anonymous constructor; no tactics are used.",
+   "w888854.w685450 is a 34-component conjunction of rfl's identifying every definition with its reference counterpart; it is not invoked by the final proof (delta-unfolding suffices).",
+   "w888854.w118672 and w888854.row are rfl identification lemmas; w888854.implies is a bridge lemma — none of the three is used by w765667.",
+   "Components 1–7 are obtained by long projection chains w660446.2.2.2.2.2.2 etc. through trivial wrapper theorems w511258, w571790, w495561, w704277, w927664, w295491, w237079.",
+   "w165662 is a thin wrapper that merely forwards arguments to w462769; w065521, w339928, w117112 are similarly thin constructors of opaque props.",
+   "Many intermediate propositions are opaque defs (w872613, w118750, w572932, w357448, w915389, w160861, w339079, w815232, w516875, w707474, w102962, w120272, w915430, w546337, w993394, w797821, w457890, w161348, w937905, w645293, …), so the proof reads as a chain of named black boxes."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w888854.w685450",
+    "why": "34 rfl components identifying definitions; unused by the final theorem and replaceable by delta-unfolding or simp only."
+   },
+   {
+    "lean": "w888854.w118672",
+    "why": "rfl identification of Statement with the reference conjunction; not invoked by w765667."
+   },
+   {
+    "lean": "w888854.row",
+    "why": "rfl wrapper equating positivitySimple with type_of% @w351699; only needed for the unused alternative route."
+   },
+   {
+    "lean": "w888854.implies",
+    "why": "bridge lemma deriving positivitySimple from PositivitySimpleDominant + simpleListDominant; unused in the final assembly."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w165662",
+    "why": "thin wrapper around w462769; could be inlined."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w634150",
+    "why": "explicit Primrec computability chains could be replaced by Computable/Primrec instances or fun_prop."
+   },
+   {
+    "lean": "w439130.v447140.v204334.w511258",
+    "why": "trivial projection w660446.1; the seven wrapper theorems could be replaced by direct projections."
+   }
+  ],
+  "remaining_gaps": [
+   "Bodies of w462769, w635243 (w516875), w426026 (w815232), w053134 (w915389), w374012 (w339079), w407836 (w160861), w250071 (w569268), w634522 (w591090), w002088, v450144, w722798, w993574 are not shown (signature-only).",
+   "Definitions w787420, w905259, w183705, w441640, w620422, w034952 and the property defs w662842, w219184, w689213, w283715, w548476, w872613, w118750, w572932, w357448, w915389, w160861, w339079, w815232, w516875, w707474, w102962, w120272, w915430, w546337, w993394, w797821, w457890, w161348, w937905, w645293, w622670, w875853, w019829, w029831 are opaque; their internal content is inferred from usage and the glossary.",
+   "The whole computable-oracle chain w797821/w457890/w161348/w937905 (w547858, w395580, w539070, w001774, w774009, w998841, w710639, w542696, w383989, w333685, w230035, w679235, w476052) is signature-only; its details would make the alternative route to component 9 (w351699) fully explicit.",
+   "The exact proof-term names inside w462769 (w938032, w418712, w259668, w254772, w285780, w838739, w450852, w218772, w962825, w862524, w886503, w635243, w577631) remain opaque."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 60878,
+  "total_tokens": 81735,
+  "completion_tokens": 20857,
+  "completion_tokens_details": {
+   "reasoning_tokens": 13157
+  }
+ },
+ "finish_reason": "stop"
+}

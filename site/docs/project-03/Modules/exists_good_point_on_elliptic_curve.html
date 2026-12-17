@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exists_good_point_on_elliptic_curve.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exists_good_point_on_elliptic_curve.lean (project-03; old path P/M95341.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M95341.lean" data-proposed="Modules/exists_good_point_on_elliptic_curve.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/exists_good_point_on_elliptic_curve.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exists_good_point_on_elliptic_curve.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M95341.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exists_good_point_on_elliptic_curve.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M95341.lean</code> · old module <code>P.M95341</code> · proposed module <code>Modules.exists_good_point_on_elliptic_curve</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">101 lines</span>
+    <span class="pill">4,647 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/integral_points_count_bound.html">Modules/integral_points_count_bound.lean</a> <span class="small muted">old: P/M15122.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/opaque_theorem_186484.html">Modules/opaque_theorem_186484.lean</a> <span class="small muted">old: P/M05815.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u196389"><span class="mini-kind">theorem</span> exists_good_point_on_elliptic_curve</a></li><li><a href="#u196390"><span class="mini-kind">theorem</span> univariate_approximation_of_mvarbitrary</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u196389" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u196389">exists_good_point_on_elliptic_curve</a><code class="decl-old">w387988.Integral.w244927</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M95341.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_good_point_on_elliptic_curve [CharZero F] {a b : F} {P : F[X]} (hP : P ≠ 0) {T : Set (F × F)}
+    (hT : ∀ p ∈ T, p.2 ^ 2 = p.1 ^ 3 + a * p.1 + b) (hcard : ((2 * P.natDegree + 20 : ℕ) : ℕ∞) &lt; T.encard) :
+    ∃ p ∈ T, P.eval p.1 ≠ 0 ∧ p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ 3 * p.1 ^ 2 + a ≠ 0 ∧ p.1 + 1 ≠ 0 ∧ p.2 + 1 ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w244927 [CharZero F] {a b : F} {P : F[X]} (hP : P ≠ 0) {T : Set (F × F)}
+    (hT : ∀ p ∈ T, p.2 ^ 2 = p.1 ^ 3 + a * p.1 + b) (hcard : ((2 * P.natDegree + 20 : ℕ) : ℕ∞) &lt; T.encard) :
+    ∃ p ∈ T, P.eval p.1 ≠ 0 ∧ p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ 3 * p.1 ^ 2 + a ≠ 0 ∧ p.1 + 1 ≠ 0 ∧ p.2 + 1 ≠ 0</pre></details><div class="docstring"><p class="stmt">Given a nonzero polynomial P and a set T of points on y²=x_algebraic_group_decomposition³+ax+b with sufficiently many points, there exists a point in T where P, x_algebraic_group_decomposition, y, 3x_algebraic_group_decomposition²+a, x_algebraic_group_decomposition+1, y+1 are all nonzero.</p><p class="mean">Existence of a non-degenerate point on an elliptic curve avoiding finitely many conditions.</p></div><div class="decl-meta small muted">lines 13–87 · proof 3428 B · sig 327 B · tags: elliptic-curve, pigeonhole, nonvanishing, cardinality</div></section><section class="decl" id="u196390" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u196390">univariate_approximation_of_mvarbitrary</a><code class="decl-old">w387988.Integral.w287431</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M95341.lean&amp;line=89">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem univariate_approximation_of_mvarbitrary (H : MvPolynomial Unit F) (hH : H ≠ 0) :
+    ∃ P : F[X], P ≠ 0 ∧ P.natDegree ≤ H.totalDegree ∧ ∀ t, P.eval t = MvPolynomial.eval (fun _ =&gt; t) H</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w287431 (H : MvPolynomial Unit F) (hH : H ≠ 0) :
+    ∃ P : F[X], P ≠ 0 ∧ P.natDegree ≤ H.totalDegree ∧ ∀ t, P.eval t = MvPolynomial.eval (fun _ =&gt; t) H</pre></details><div class="docstring"><p class="stmt">Any nonzero multivariate polynomial in one variable (Unit) can be represented as a univariate polynomial of bounded degree that agrees on all evaluations.</p><p class="mean">Reduction of a one-variable multivariate polynomial to a univariate polynomial.</p></div><div class="decl-meta small muted">lines 89–102 · proof 543 B · sig 174 B · tags: multivariate-polynomial, univariate, degree-bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u196389" data-anchor="u196389">exists_good_point_on_elliptic_curve</a><a href="#u196390" data-anchor="u196390">univariate_approximation_of_mvarbitrary</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

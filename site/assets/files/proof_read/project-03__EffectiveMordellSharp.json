@@ -1,0 +1,156 @@
+{
+ "spine": "project-03__EffectiveMordellSharp",
+ "project": "project-03",
+ "statement": "EffectiveMordellSharp",
+ "status": "ok",
+ "prompt_est_tokens": 31425,
+ "result": {
+  "statement_plain": "The supplied spine proves `EffectiveMordellSharp.Special`, the conjunction of two effective height bounds over number fields. (1) SmoothPlane: for every N ≥ 4, number field F with [F:ℚ] = d, smooth homogeneous trivariate form G of degree N over F (smooth = G homogeneous of degree N and, at every nonzero point of the algebraic closure, some partial derivative is nonzero), and every P : Fin 3 → F with G(P) = 0 and P i ≠ 0, the normalized absolute logarithmic height of the coordinate ratio satisfies ht(P j / P i) ≤ (15 N d)^(2·10^8 d) · (1 + hP(G) + log|disc F|) + (15 N d)^(4·10^15 d), where hP(G) = Σ_{m ∈ G.support} ht(G.coeff m) and ht = logHeight₁ / finrank ℚ. (2) Superelliptic: for N ≥ 2 and m satisfying the superelliptic condition (∃ a, 3 ≤ a(N−1), m = aN or m+1 = aN), number field F of degree d, squarefree f ∈ F[X] of degree m, and s, t ∈ F with s^N = f(t), one has ht(t) ≤ (15(m+1)d)^(2·10^8 d) · (1 + hU(f) + log|disc F|) + (15(m+1)d)^(4·10^15 d). The public file also defines AllDegrees (Mordell/Siegel) and Statement := Special ∧ AllDegrees, but the supplied material contains no proof of AllDegrees; only Special is reconstructed.",
+  "proof_sketch": "## Ordinary-language statement\n\nThe spine proves `EffectiveMordellSharp.Special`, the conjunction of two effective height bounds over number fields:\n\n(1) **SmoothPlane** (public `Arithmetic.CurveHeights.SmoothPlane` = internal `w439130.w180618.w906751`): for every N ≥ 4, number field F of degree d, smooth homogeneous trivariate form G of degree N over F, and every projective point P over F on G with P i ≠ 0, the absolute logarithmic height of P j / P i is at most (15 N d)^(2·10^8 d) · (1 + hP(G) + log|disc F|) + (15 N d)^(4·10^15 d).\n\n(2) **Superelliptic** (public `Arithmetic.CurveHeights.Superelliptic` = internal `w439130.w180618.w443143`): for N ≥ 2 and m with the superelliptic condition (∃ a, 3 ≤ a(N−1), m = aN or m+1 = aN), squarefree f ∈ F[X] of degree m over a number field F of degree d, and s, t ∈ F with s^N = f(t), the height of t is at most (15(m+1)d)^(2·10^8 d) · (1 + hU(f) + log|disc F|) + (15(m+1)d)^(4·10^15 d).\n\n## Proof sketch (following the actual Lean source)\n\n**Step 0 — definitional anchors (boilerplate).** `w281325.w394553`, `w071628`, `w010118`, `w501384`, `w439580`, `w269735`, `w905083` are all `rfl` restatements identifying the public definitions with internal twins: `absoluteLogHeight = w351061.ht`, `Smooth = w439130.D.v374654`, `SuperellipticCondition = w732003`, `hP = v088786`, `hU = v074802`, `SmoothPlane = w906751`, `Superelliptic = w443143`. `w281325.w118672 : Special = (w906751 ∧ w443143)` is also `rfl`.\n\n**Step 1 — top-level assembly.** `w281325.w765667 : Special := Eq.mpr w118672 ⟨w439130.w180618.w205797, w439130.w180618.w604577⟩`. Everything reduces to the two internal theorems.\n\n**Step 2 — smooth-plane bound (`w205797 : w906751`).** Given N ≥ 4, F, hd : finrank ℚ F = d, smooth G, P with G(P) = 0, P i ≠ 0:\n1. `w836797 N F hN G hG` produces G' : (MvPolynomial (Fin 2) F)[X], α β : F, lam with `hD : v999155 1 N G' α β lam`, `hS : v152075 G' + ht α + ht β + hP lam ≤ 100(N+1)^6 · (1 + hP G)`, and the dichotomy `w167635`.\n2. `w238596 1 N d F hd G' α β lam hD` gives `hT`: whenever G'.eval₂ (eval ![1,t]) s = 0, ht t ≤ (15·1·N·d)^(16·10^7 d) · (1 + w593161 G' α β lam) + (15 N d)^(31·10^14 d).\n3. Elementary arithmetic: 1 ≤ d (`hd ▸ Module.finrank_pos`), 15N ≤ 15Nd, 100(N+1)^6 ≤ (15Nd)^6 via `pow_le_pow_left₀`, exponent upgrades `he : 16·10^7 d + 14 ≤ 2·10^8 d` and `hf' : 31·10^14 d + 6 ≤ 4·10^15 d` (omega), `hH : 0 ≤ hP G` (`w893037`), `hL : 0 ≤ log|disc F|` (`w564298`).\n4. Case split on `w167635`: the direct branch chains `mul_le_mul` with `pow_le_pow_right₀`; the solution branch applies a shared helper `transfer` (not present in the supplied source; its signature is inferred from usage in both w205797 and w604577) with the upgraded height bound, the evaluation identity, and the dichotomy bound.\n\n**Step 3 — superelliptic bound (`w604577 : w443143`).** Given the condition with parameter a:\n1. `w174230 N m a F hN ha hm f hf w795580` produces G, α, β, lam with `hD : v999155 a N …`, `hS : v152075 G + ht α + ht β + hP lam ≤ (m+2)(1 + hU f)`, and `w167635 : G.eval₂ (eval ![1,t]) s = 0` for every solution s^N = f(t).\n2. `w238596 a N d …` gives hT with base 15 a N d and the raw exponents.\n3. Base upgrade: aN ≤ m+1 (omega from hm), hence 15 a N d ≤ 15(m+1)d; `pow_le_pow_left₀` upgrades both powers. Exponent upgrades `he : 16·10^7 d + 4 ≤ 2·10^8 d`, `hf' : 31·10^14 d + 1 ≤ 4·10^15 d`.\n4. `transfer` closes the goal; the residual term is handled by `le_trans` and `one_le_pow₀`.\n\n**Step 4 — smooth reduction (`w836797 : D.w479620 (fun N => 100*(N+1)^6)`).**\n- G ≠ 0 from smoothness (`w736210`).\n- `w060488` gives u, v ≤ N with G(u,1,v) ≠ 0 (proof by contradiction: if all such evaluations vanish, `bind₁ ![X 0, 1, X 1] G` has more than (N+1)^2 roots, hence is 0 by `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset`, forcing X₁·G = 0).\n- `w053365` gives j ≤ 2N^3 with the resultant condition (via `w963491`, `w188668`, `w271712`, `w253874`).\n- The dehomogenization G' = `w043798 G u v = C(C(G(u,1,v)⁻¹)) * w667821 u v G` is monic of degree N with homogeneous coefficients (`w616339`), irreducible after lift (`w712710` via `w326026`), and satisfies `v152075 G' ≤ 6(N+1)^6(1 + hP G)` (`w593523`, a long explicit computation using `w498586`, `w832435`, support card ≤ (N+1)^2 (`w797177`), ht of binomial coefficients ≤ m (`w772491`), ht(n:F) ≤ n (`w229109`), hP(C c) ≤ ht c (`w834171`)).\n- The total-height bound 100(N+1)^6(1+hP G) follows from j ≤ 2(N+1)^6, j² ≤ 4(N+1)^6 and nlinarith.\n- The dichotomy is `w035785`: either ht(P j/P i) ≤ 2·v152075 G' + 3(N+1)^2, or ∃ s t with v080867 G' 1 s t = 0 and ht(P j/P i) ≤ 2·v152075 G' + 3(N+1)^3(1 + ht t); the second branch uses `w870703`, `w560716`, `w253682`, `w119904`, `w059661`.\n\n**Step 5 — superelliptic reduction (`w174230 : D.w652405 (fun _ m => m+2)`).**\n- Pick j ≤ natDegree f with f(j) ≠ 0 (`w133175`).\n- Auxiliary polynomial G = `w484876 f (a*N) N = X^N − C(w971576 f (a*N))`; α = 1, β = j, lam = 0.\n- v999155 data: 1 ≤ a (`w350689`), 2 ≤ N, form `w042895 a N G` (`w100841`), lam homogeneous (`MvPolynomial.isHomogeneous_zero`), irreducibility of the map to the algebraic closure (`w794785`, via `w115612`/`w881098` and squarefreeness), resultant condition (`w706150`, using 3N ≤ a(N−1)N and the squarefree contradiction `w519661`).\n- Height: `v152075 G ≤ hU f` (`w032294`), ht(j:F) ≤ m (`w041655` + log 2 < 1), ht 1 = 0, hP 0 = 0; nlinarith gives ≤ (m+2)(1 + hU f).\n- Encoding: `w987506` gives G.eval₂ (eval ![1,t]) s = s^N − f.eval t = 0.\n\n**Step 6 — transfer lemma (`w238596 : v406768`).** For all a N d and data satisfying v999155 a N:\n- `w336478` supplies hk : w098372 X 288 (2k+2) (X = 15 a N d, k = w093005 (w210927 a N d)); `w302783` supplies hc : w183009 a N d ≤ (15 a N d)^40 (via `w414679`).\n- `w137123` upgrades hk to w098372 X (3100000000000000·d) (w989985 a N d) and w098372 X (154000000·d) (w560409 a N d).\n- `w166170` supplies the number_field_smoothness instance `w763284` with J₀ = max(max w989985 w560409) ((10^4·w210927^8·(w560409+1))^2) and Q = (w560409+2)·w210927.\n- `w654211` then gives ht t ≤ (w183009·(Q+1))·w593161 + J₀.\n- Final absorption: `w098372.mk hc` times bounds on Q+1 and K gives w183009·(Q+1) ≤ X^(16·10^7 d); `max_le` of the three w098372 facts gives J₀ ≤ X^(31·10^14 d). (The predicate w098372 X n v is read as v ≤ X^n, inferred from the combinators .mk/.mul/.pow/.mono/.le.)\n\n**Step 7 — contradiction core (`w654211`).** Assume ht t > A·w593161 + J₀. `w195046` constructs auxiliary data (J, m0, z, M, …). The number_field_smoothness instance hO applied to this data yields a prime p > k and a ring hom σ. `w566367` (w376296) and `w017148` (w703221) then produce a contradiction with the smoothness conclusion (involving wittrig_evaluation_condition). The statements of w195046, w566367, w017148 are opaque in the supplied material.\n\n**Step 8 — smoothness existence (`w166170`).** Uses `w319583` (5 ≤ w040448), `w407240` (5d ≤ w040448), `w054233` (the equivalence w872128 w949398), Fintype.card computations for w056039/w844196, and `w377850`, `w502942` to build the instance.\n\n**Step 9 — constant arithmetic (`w137123`).** From hk : w098372 X 288 (2k+2) and 30d ≤ X: pow/mono give w098372 X (527040 d) (w783123 (10d) 1 2 k) and w098372 X 4608 (w673512 1 k); `w682212` upgrades the latter to w098372 X (1860000 d) (w885786 (50d) 2 E); a const/mul/pow chain (exponents 200 and 12) yields the two required bounds.\n\n**Scope note.** The public file's final declaration is `Statement := Special ∧ AllDegrees`, but the supplied spine proves only `Special`; `AllDegrees` (Mordell/Siegel) is not reconstructed.",
+  "key_lemmas": [
+   {
+    "lean": "w281325.w765667",
+    "claim": "EffectiveMordellSharp.Special holds, via Eq.mpr along the rfl decomposition w118672 applied to the pair ⟨w205797, w604577⟩.",
+    "role": "Top-level theorem: transports the internal conjunction to the public Special statement."
+   },
+   {
+    "lean": "w281325.w118672",
+    "claim": "Special = (w439130.w180618.w906751 ∧ w439130.w180618.w443143) by rfl.",
+    "role": "Unfolds the public Special into the internal conjunction; used by w765667."
+   },
+   {
+    "lean": "w439130.w180618.w205797",
+    "claim": "w906751 (the internal SmoothPlane bound) holds.",
+    "role": "Smooth-plane effective height bound; combines the reduction w836797, the transfer w238596 at a = 1, and explicit constant arithmetic."
+   },
+   {
+    "lean": "w439130.w180618.w604577",
+    "claim": "w443143 (the internal Superelliptic bound) holds.",
+    "role": "Superelliptic effective height bound; combines the reduction w174230, the transfer w238596 at the given a, and base/exponent upgrades."
+   },
+   {
+    "lean": "w439130.v849713.w836797",
+    "claim": "D.w479620 (fun N => 100*(N+1)^6): every smooth homogeneous G of degree N ≥ 4 yields a dehomogenization G' with structure v999155 1 N, total height ≤ 100(N+1)^6(1 + hP G), and a height dichotomy for points on G.",
+    "role": "Reduction step for SmoothPlane."
+   },
+   {
+    "lean": "w439130.v849713.w174230",
+    "claim": "D.w652405 (fun _ m => m+2): every squarefree f of degree m under the superelliptic condition yields an auxiliary polynomial X^N − C(homogenize f) with structure v999155 a N, height ≤ (m+2)(1 + hU f), encoding s^N = f(t).",
+    "role": "Reduction step for Superelliptic."
+   },
+   {
+    "lean": "w439130.w180618.w238596",
+    "claim": "v406768: for all a N d, height_bound_for_diophantine_solutions a N d ((15 a N d)^(16·10^7 d)) ((15 a N d)^(31·10^14 d)).",
+    "role": "Core transfer lemma converting auxiliary-polynomial data into the explicit height bound with raw exponents."
+   },
+   {
+    "lean": "w439130.w180618.w654211",
+    "claim": "From a number_field_smoothness instance w763284 with parameters J₀, Q, derives w371349 a N d (w183009 a N d * (Q+1)) J₀, by contradiction using w195046, w566367, w017148.",
+    "role": "Main analytic input to w238596: the actual height estimate for t."
+   },
+   {
+    "lean": "w439130.w180618.w166170",
+    "claim": "Constructs the number_field_smoothness instance for (a, N, d) with explicit J₀ and Q.",
+    "role": "Supplies the smoothness hypothesis consumed by w654211 inside w238596."
+   },
+   {
+    "lean": "w439130.w180618.w137123",
+    "claim": "From w098372 X 288 (2k+2) with 30d ≤ X, derives w098372 X (3100000000000000·d) (w257939 2 (w395421 (10d) 1 2 k)) and w098372 X (154000000·d) (w338964 (10d) 1 2 k).",
+    "role": "Arithmetic machinery bounding the explicit constants used in the final absorption."
+   },
+   {
+    "lean": "w439130.v849713.w302783",
+    "claim": "w580355: composed_polynomial_bound w183009 a N d ≤ (15·a·N·d)^40, via w414679.",
+    "role": "Bounds the multiplicative constant in the transfer lemma."
+   },
+   {
+    "lean": "w439130.v849713.w683542.w593523",
+    "claim": "v152075 (w043798 G u v) ≤ 6(N+1)^6(1 + hP G) for u, v ≤ N.",
+    "role": "Height control of the dehomogenized polynomial in the smooth reduction."
+   },
+   {
+    "lean": "w439130.v849713.w683542.w035785",
+    "claim": "Dichotomy: ht(P j/P i) ≤ 2·v152075 G' + 3(N+1)^2, or ∃ s t with v080867 G' 1 s t = 0 and ht(P j/P i) ≤ 2·v152075 G' + 3(N+1)^3(1 + ht t).",
+    "role": "The dichotomy consumed by w836797 and w205797."
+   },
+   {
+    "lean": "w439130.v849713.w683542.w060488",
+    "claim": "For nonzero homogeneous G of degree N there exist u, v ≤ N with G(u,1,v) ≠ 0.",
+    "role": "Existence of a good dehomogenization point."
+   },
+   {
+    "lean": "w439130.v849713.w706150",
+    "claim": "Any common divisor of the resultant v163401 G (derivative G) and v163401 G (w900527 G 1 β lam) has totalDegree 0, using AdjoinRoot norms and the squarefree contradiction w519661.",
+    "role": "Resultant condition in the superelliptic reduction."
+   },
+   {
+    "lean": "w439130.v849713.w032294",
+    "claim": "v152075 (w484876 f n N) ≤ v074802 f when natDegree f ≤ n.",
+    "role": "Height bound for the auxiliary superelliptic model."
+   },
+   {
+    "lean": "w439130.v849713.w987506",
+    "claim": "(w484876 f n N).eval₂ (MvPolynomial.eval ![1, t]) s = s^N − f.eval t.",
+    "role": "Shows the auxiliary polynomial encodes the equation s^N = f(t)."
+   },
+   {
+    "lean": "w439130.v849713.w794785",
+    "claim": "For squarefree f, the map of w484876 f n N to the algebraic closure is irreducible (via w115612/w881098).",
+    "role": "Irreducibility requirement of v999155 in the superelliptic reduction."
+   }
+  ],
+  "proof_techniques": [
+   "Dehomogenization / coordinate change at a good point (u,1,v) with u,v ≤ N, producing a monic two-variable polynomial of degree N",
+   "Resultant and discriminant arguments to force common divisors to be constants (w706150, w053365, w963491, w188668)",
+   "Irreducibility transfer: smooth homogeneous forms are irreducible over algebraically closed fields (w326026); squarefree polynomials give irreducible X^N − f via AdjoinRoot norm computations (w115612, w881098)",
+   "Effective height estimates: subadditivity ht(xy) ≤ ht x + ht y, ht(x+y) ≤ log 2 + ht x + ht y, ht(n:F) ≤ n, hP(C c) ≤ ht c",
+   "Proof by contradiction using a number-field smoothness (prime-existence / Witt-vector) instance w763284",
+   "Explicit constant arithmetic: omega for exponent upgrades, nlinarith/positivity for real inequalities, pow_le_pow_left₀ / pow_le_pow_right₀ monotonicity",
+   "Transport along definitional (rfl) equalities between public and internal statements"
+  ],
+  "verbosity_notes": [
+   "The seven anchor theorems w394553, w071628, w010118, w501384, w439580, w269735, w905083 are pure rfl restatements; they add no mathematical content.",
+   "w765667 is a one-line Eq.mpr wrapper; since Special is definitionally the conjunction, the term ⟨w205797, w604577⟩ should elaborate directly.",
+   "w205797 and w604577 are long tactic chains with repeated generalize/omega/nlinarith steps; the mathematical content is just: reduction + transfer + monotonicity of powers.",
+   "w593523 is a ~100-line explicit Finset computation; it could be replaced by a short calc using library height lemmas.",
+   "w137123 manipulates the opaque predicate w098372 through many .pow/.mul/.const/.mono combinators; the numeric constants (3100000000000000, 154000000, 527040, 4608, 1860000) are huge and only meaningful through this predicate.",
+   "Duplicate height lemmas exist (two w229109, and w552000/w324144/w051990/w324144 all state 0 ≤ ht x)."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w281325.w765667",
+    "why": "The Eq.mpr transport along w118672 is unnecessary: Special is definitionally (w906751 ∧ w443143), so the proof can be the bare pair ⟨w205797, w604577⟩."
+   },
+   {
+    "lean": "w281325.w394553",
+    "why": "All seven anchor theorems (w394553, w071628, w010118, w501384, w439580, w269735, w905083) are rfl restatements; they can be dropped by stating the internal theorems directly under the public names."
+   },
+   {
+    "lean": "w439130.v849713.w683542.w593523",
+    "why": "The manual support/Finset bookkeeping can be compressed into a calc chain over the library height subadditivity lemmas (w060849, w803003, w596917)."
+   },
+   {
+    "lean": "w439130.v849713.w229109",
+    "why": "Duplicated height bound ht(n:F) ≤ n (also present as w683542.w229109 and in several equivalent forms); unify into one lemma."
+   }
+  ],
+  "remaining_gaps": [
+   "The public file's final declaration is Statement := Special ∧ AllDegrees, but the supplied spine proves only Special; no proof of AllDegrees (Mordell/Siegel) is present, so the full Statement cannot be reconstructed.",
+   "The helper `transfer` used in w205797 and w604577 is not among the supplied declarations; its exact signature is inferred from usage.",
+   "The predicate w098372 (read as v ≤ X^n from its combinators .mk/.mul/.pow/.mono/.le) and the hypothesis hk supplied by w336478 remain opaque.",
+   "Many internal definitions are opaque: v080867, w667821, w971576, w163401, w900527, w269440, w042895, w654877, w593161, w763284, w371349, w580355, w183009, w040448, w210927, w949398, w257939, w395421, w338964, w783123, w673512, w885786, w093005.",
+   "The statements of w195046, w566367, w017148, w326318, w172623, w502942, w054233, w872210, w336478 are only partially known, so the contradiction argument inside w654211 and the instance construction in w166170 are sketched rather than fully verified.",
+   "The exact numeric content of the constants upper_bound_exponential_bound (w989985) and upper_bound_linear_bound (w560409) is visible only through w137123's arithmetic bounds."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 46446,
+  "total_tokens": 68173,
+  "completion_tokens": 21727,
+  "completion_tokens_details": {
+   "reasoning_tokens": 14173
+  }
+ },
+ "finish_reason": "stop"
+}

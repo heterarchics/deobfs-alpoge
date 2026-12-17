@@ -1,0 +1,388 @@
+{
+ "spine": "project-zeros__ArtinHolomorphy",
+ "project": "project-zeros",
+ "statement": "ArtinHolomorphy",
+ "status": "ok",
+ "glossary_refs": 125,
+ "result": {
+  "statement_plain": "Artin conjecture (holomorphy/convergence of Artin L-functions), stated as ArtinHolomorphy.Statement := ArtinLSeries.ArtinConjecture: Let L/K be a Galois extension of number fields and ρ a nontrivial irreducible finite-dimensional complex representation of Gal(L/K). Then (1) for every height-one prime v of 𝓞 K there is an Euler factor P : ℂ → ℂ which is an IsEulerFactor for ρ at v, i.e. P z = det(1 - z·σ) on the inertia invariants for some prime Q of 𝓞 L over v and some Frobenius σ at Q (local_factor_frobenius_data); and (2) for any such choice v ↦ P v, there is a differentiable f : ℂ → ℂ such that for Re s > 1 the product over height-one primes v of (P v (N v^{-s}))^{-1} converges (HasProd) to f s. The glue theorem artin_holomorphy_proved (w897157) discharges it via irreducible_galois_rep_l_function_property_from_sieve_and_degree, whose real content is the unfolded conjunction irreducible_galois_rep_L_function_property (w305450).",
+  "definitions": [
+   {
+    "lean": "w897157",
+    "proposed_name": "artin_holomorphy_proved",
+    "meaning": "The Artin holomorphy conjecture (ArtinHolomorphy.Statement) holds; top-level glue theorem."
+   },
+   {
+    "lean": "w920300.w305450",
+    "proposed_name": "irreducible_galois_rep_L_function_property",
+    "meaning": "For nontrivial irreducible complex Galois representations, the Euler product of local factors converges to a single entire function without a pole factor — the unfolded Prop actually proved."
+   },
+   {
+    "lean": "w920300.w969198",
+    "proposed_name": "local_factor_frobenius_data",
+    "meaning": "There exists a prime Q over v, a Galois element σ satisfying the Frobenius congruence, and an endomorphism A on the inertia-invariant subspace whose characteristic polynomial gives P; internal twin of IsEulerFactor."
+   },
+   {
+    "lean": "w920300.w476782",
+    "proposed_name": "frobenius_congruence_condition_w476782",
+    "meaning": "σ(x) - x^|κ(v)| ∈ Q for all x ∈ 𝓞L: the Frobenius congruence linking a Galois element to the q-power map (internal IsFrobeniusAt)."
+   },
+   {
+    "lean": "w920300.w672454",
+    "proposed_name": "inertia_invariant_subspace",
+    "meaning": "The subspace of V invariant under the inertia subgroup at a prime Q of 𝓞L (internal inertiaInvariants)."
+   },
+   {
+    "lean": "w883580.Field.v690086.w568843",
+    "proposed_name": "field_arithmetic_degree_condition",
+    "meaning": "Structure bundling the algebraic inputs: an arithmetic object with sup-preservation and Frobenius compatibility, degree nonemptiness (entropy_structure), a degree bound of 2000, a density condition, a prime-interval condition, and the Galois lattice-correspondence property."
+   },
+   {
+    "lean": "w883580.Field.v690086.w257672",
+    "proposed_name": "field_arithmetic_degree_condition_holds",
+    "meaning": "The arithmetic degree condition holds in the Field context, built from the matroid existence theorem, the unconditional hypothesis structure, and nonempty_implies_w370318."
+   },
+   {
+    "lean": "w920300.w850815",
+    "proposed_name": "main_sieve_bound_statement",
+    "meaning": "Central sieve estimate: existence of constants c₁, C and parameters giving a lower bound on a sieve sum with an upper bound on a weighted error term involving log q."
+   },
+   {
+    "lean": "w920300.w314569",
+    "proposed_name": "main_sieve_bound_holds",
+    "meaning": "The main sieve bound statement holds, assembled from four components out of the root hypothesis."
+   },
+   {
+    "lean": "w883580.w416668",
+    "proposed_name": "uniform_nonempty_property",
+    "meaning": "Root analytic hypothesis H: for each c₁ there exists c such that under bounded weight/growth and consistency conditions a construction yields a nonempty type."
+   },
+   {
+    "lean": "w920300.w501828",
+    "proposed_name": "galois_field_instance_available",
+    "meaning": "Provides the Galois-field instance/hypothesis needed downstream; proved by h_implies_main_hypothesis ∘ galois_field_property_implies_nonempty_condition ∘ main_implication_w661193 ∘ siegel_lemma_implies_galois_number_field_property ∘ siegel_lemma_holds."
+   },
+   {
+    "lean": "w920300.v193216.w103517",
+    "proposed_name": "main_complexity_bound_statement",
+    "meaning": "Large existence statement asserting bounds on algebraic algorithms (Finset 𝓔 with injective evaluation, coefficient bounds, Le-type inequalities)."
+   },
+   {
+    "lean": "w920300.v193216.w864162",
+    "proposed_name": "main_complexity_bound_proved",
+    "meaning": "Derives the main complexity bound from the structural hypotheses hF and hH."
+   },
+   {
+    "lean": "w920300.w665743.w932320",
+    "proposed_name": "prop_base_construction_existence",
+    "meaning": "Existence of parameters enabling a construction with bounded size, controlled error, and the final LWE-rounding predicate (component P)."
+   },
+   {
+    "lean": "w920300.w665743.w098909",
+    "proposed_name": "prop_iterative_step",
+    "meaning": "Iterative step property: from Θ ≥ 10^9 and suitable parameters, iterate a construction step producing S' with updated error bounds (component G)."
+   },
+   {
+    "lean": "w920300.w665743.w226608",
+    "proposed_name": "prop_secondary_construction_existence",
+    "meaning": "Secondary construction with size bounds, a side parameter, and a final nonemptiness on main_construction_type (component C)."
+   },
+   {
+    "lean": "w920300.w502244.w583179",
+    "proposed_name": "iterative_approximation_step_w583179",
+    "meaning": "Property asserting that under many parameter constraints a solution s of approximation_data_v568754 can be refined to s' with controlled error growth."
+   },
+   {
+    "lean": "w920300.w502244.w986831",
+    "proposed_name": "iterative_approximation_step_proved",
+    "meaning": "Proves the iterative approximation step holds under hypothesis hS."
+   },
+   {
+    "lean": "w920300.w665743.w953440",
+    "proposed_name": "opaque_composition_theorem_w953440",
+    "meaning": "Combines the four hypotheses (H, T, P, G, C) into the main sieve bound statement."
+   },
+   {
+    "lean": "w920300.v527048.w562178",
+    "proposed_name": "irreducible_galois_rep_l_function_property_from_sieve_and_degree",
+    "meaning": "Under the field arithmetic degree condition and the sieve bound, nontrivial irreducible Galois representations have entire Euler products without pole factors."
+   },
+   {
+    "lean": "w883580.Field.v690086.w442776",
+    "proposed_name": "trivial_implication_w442776",
+    "meaning": "From field_arithmetic_degree_condition derives generalized_rh_at_half (w697485); body is galois_case_implies_main applied to per-field sieve_density_implication ∘ galois_field_density_bound."
+   },
+   {
+    "lean": "w883580.w697485",
+    "proposed_name": "generalized_rh_at_half",
+    "meaning": "For every number field K the generalized Riemann hypothesis nonvanishing property holds at σ₀ = 1/2."
+   },
+   {
+    "lean": "w883580.w085564",
+    "proposed_name": "galois_case_implies_main",
+    "meaning": "If the property holds for all Galois L/ℚ with δ ∈ (0,1/2), then generalized_rh_at_half follows; reduces a general K to a Galois extension via number_field_embeds_in_galois_extension."
+   },
+   {
+    "lean": "w883580.w979540",
+    "proposed_name": "sieve_density_implication",
+    "meaning": "Under positivity/boundedness (valid_smoothing_weights), sieve_inequality_with_initial_segment upgrades to sieve_inequality_with_arbitrary_subset."
+   },
+   {
+    "lean": "w883580.Field.v690086.w528948",
+    "proposed_name": "galois_field_density_bound",
+    "meaning": "For a Galois number field L satisfying unbounded_heights_exist, the initial-segment sieve inequality holds for all δ ∈ (0,1/2)."
+   },
+   {
+    "lean": "w883580.Field.v690086.w991270",
+    "proposed_name": "field_condition_implies_unbounded_heights",
+    "meaning": "From the field condition structure and a Galois number field L, the unbounded-heights property holds for L."
+   },
+   {
+    "lean": "w883580.Field.v690086.w135404",
+    "proposed_name": "unbounded_heights_exist",
+    "meaning": "For every real c₀ there is an element of main_construction_data_w178017 L whose associated real value is ≥ c₀."
+   },
+   {
+    "lean": "w883580.w761053",
+    "proposed_name": "arith_frob_density",
+    "meaning": "For a Galois automorphism c and prime p unramified in L, the proportion of primes over p fixed by c as the arithmetic Frobenius."
+   },
+   {
+    "lean": "w883580.w844987",
+    "proposed_name": "totally_split_primes_set",
+    "meaning": "The set of primes p for which the arithmetic Frobenius density of automorphism 1 equals 1 (primes splitting completely)."
+   },
+   {
+    "lean": "w920300.v478720",
+    "proposed_name": "analytic_input_data",
+    "meaning": "Structure bundling all analytic hypotheses needed for a main theorem: index set, holomorphic functions with growth/nonvanishing bounds, coefficients, and a Dirichlet-series summation identity."
+   },
+   {
+    "lean": "w920300.w285283",
+    "proposed_name": "group_action_approximation_property",
+    "meaning": "Central approximation property: for all small β there exist constants and a cutoff φ with bounds and a key inequality over finite index sets."
+   },
+   {
+    "lean": "w920300.w616969",
+    "proposed_name": "field_extension_property_w616969",
+    "meaning": "Under hypotheses hw, hq, hl on a field L, group_action_approximation_property holds for the Galois closure arith_frob_density L."
+   },
+   {
+    "lean": "w920300.w493943",
+    "proposed_name": "field_property_transfer_w493943",
+    "meaning": "Transfers group_action_approximation_property to a discriminant-related object in a number field."
+   },
+   {
+    "lean": "w920300.v527048.w741371",
+    "proposed_name": "galois_number_field_property_w741371",
+    "meaning": "For any Galois L/ℚ with Nonempty (analytic_input_data (arith_frob_density L)), group_action_approximation_property holds."
+   },
+   {
+    "lean": "w920300.Classical.w073332",
+    "proposed_name": "irreducible_galois_L_function_from_generalized_rh",
+    "meaning": "Assuming generalized RH and the Galois-case hypothesis, irreducible Galois representations have entire L-functions without pole factors."
+   },
+   {
+    "lean": "w920300.w831666",
+    "proposed_name": "main_result_w305450",
+    "meaning": "Master theorem: under eight_conditions_conjunction, Hecke_functional_equation_and_growth, dedekind_functional_equation, Artin_from_Hecke, generalized_rh_at_half and the Galois-case family, irreducible_galois_rep_L_function_property holds."
+   },
+   {
+    "lean": "w920300.w550716",
+    "proposed_name": "eight_conditions_conjunction",
+    "meaning": "Conjunction of eight opaque propositions on character theory of finite groups."
+   },
+   {
+    "lean": "w920300.w632576",
+    "proposed_name": "Hecke_functional_equation_and_growth",
+    "meaning": "Analytic continuation, functional equation and growth bound for completed Hecke L-functions."
+   },
+   {
+    "lean": "v648205.w230043",
+    "proposed_name": "dedekind_functional_equation",
+    "meaning": "Functional equation for the Dedekind zeta function of a number field."
+   },
+   {
+    "lean": "v648205.w590000",
+    "proposed_name": "Artin_from_Hecke",
+    "meaning": "Construction of a Hecke character whose Frobenius values encode an Artin representation."
+   },
+   {
+    "lean": "w920300.w246187",
+    "proposed_name": "w550716_holds",
+    "meaning": "Supplies the eight_conditions_conjunction input to the master theorem."
+   },
+   {
+    "lean": "v648205.v879065.w931557",
+    "proposed_name": "target_structure_instance_2",
+    "meaning": "Supplies Hecke_functional_equation_and_growth (via hecke_functional_equation_main_result)."
+   },
+   {
+    "lean": "v648205.v879065.w797686",
+    "proposed_name": "target_structure_instance_1",
+    "meaning": "Supplies dedekind_functional_equation (via dedekind_functional_equation_from_hecke)."
+   },
+   {
+    "lean": "v648205.v879065.w302545",
+    "proposed_name": "target_structure_instance_3",
+    "meaning": "Supplies Artin_from_Hecke (via artin_from_hecke_proposition)."
+   },
+   {
+    "lean": "w920300.v335278.w499763",
+    "proposed_name": "galois_representation_height_one_spectrum",
+    "meaning": "Euler-factor half: for a Galois extension and a finite-dimensional complex representation, there exists a complex function satisfying a property at each height-one spectrum point."
+   },
+   {
+    "lean": "w920300.w619974",
+    "proposed_name": "main_result_w934547",
+    "meaning": "Convergence half: under hypotheses on Galois number fields and several structural conditions, the conclusion w934547 holds (Euler product converges to a differentiable limit)."
+   },
+   {
+    "lean": "w883580.w740790",
+    "proposed_name": "dedekind_zeta_rh",
+    "meaning": "RH for Dedekind zeta functions of number fields; the anchor statement, not visible in the displayed spine."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w897157",
+    "claim": "ArtinHolomorphy.Statement",
+    "role": "Top-level glue theorem artin_holomorphy_proved, discharged by main_theorem_13623_c_via_alias."
+   },
+   {
+    "lean": "w920300.v556251.w562178",
+    "claim": "field_arithmetic_degree_condition → main_sieve_bound_statement → irreducible_galois_rep_L_function_property",
+    "role": "Alias theorem: applies irreducible_galois_L_function_from_generalized_rh to the algebraic bundle field_arithmetic_degree_condition_holds and the analytic input main_sieve_bound_holds."
+   },
+   {
+    "lean": "w883580.Field.v690086.w257672",
+    "claim": "field_arithmetic_degree_condition",
+    "role": "Constructs the algebraic bundle from exists_matroid_with_sup_preservation_and_frobenius_compatibility, main_result_unconditional_hypothesis_structure and nonempty_implies_w370318."
+   },
+   {
+    "lean": "w920300.w314569",
+    "claim": "main_sieve_bound_statement",
+    "role": "Constructs the analytic input via opaque_composition_theorem_w953440 from four components driven by galois_field_instance_available."
+   },
+   {
+    "lean": "w920300.v527048.w562178",
+    "claim": "field_arithmetic_degree_condition → main_sieve_bound_statement → irreducible_galois_rep_L_function_property",
+    "role": "Core assembly: converts the bundle via trivial_implication_w442776 and the Galois-over-ℚ family via galois_number_field_property_w741371, then applies irreducible_galois_L_function_from_generalized_rh."
+   },
+   {
+    "lean": "w920300.Classical.w073332",
+    "claim": "generalized_rh_at_half → (∀ L, IsGalois ℚ L, Nonempty (analytic_input_data (arith_frob_density L)) → group_action_approximation_property (arith_frob_density L)) → irreducible_galois_rep_L_function_property",
+    "role": "Final assembly: master theorem main_result_w305450 fed by four fixed auxiliary inputs and the two constructed inputs."
+   },
+   {
+    "lean": "w920300.w831666",
+    "claim": "eight_conditions_conjunction → Hecke_functional_equation_and_growth → dedekind_functional_equation → Artin_from_Hecke → generalized_rh_at_half → (Galois-case family) → irreducible_galois_rep_L_function_property",
+    "role": "Master theorem. Euler-factor half is fun v => galois_representation_height_one_spectrum ρ v; convergence half is main_result_w934547 hG hH one_point_weighted_sum_w512847 hR … giving ⟨f, hf, -, hfe⟩; irreducibility + nontriviality force finrank ℂ ρ.invariants = 0 and `simpa [h0] using hfe` finishes."
+   },
+   {
+    "lean": "w883580.Field.v690086.w442776",
+    "claim": "field_arithmetic_degree_condition → generalized_rh_at_half",
+    "role": "Converts the bundle: galois_case_implies_main (fun L δ hδ => sieve_density_implication (galois_sum_multiplicative L) … (galois_field_density_bound L (field_condition_implies_unbounded_heights h L) δ …))."
+   },
+   {
+    "lean": "w883580.w085564",
+    "claim": "(∀ L Galois/ℚ, ∀ δ ∈ (0,1/2), sieve_inequality_with_arbitrary_subset (arith_frob_density L) (totally_split_primes_set L) δ) → generalized_rh_at_half",
+    "role": "Assembles generalized_rh_at_half: intro K, obtain L, K' via number_field_embeds_in_galois_extension, apply galois_field_property_at_half, unfold generalized_rh_half_plane_nonvanishing, rewrite with dedekind_zeta_invariant_under_equiv."
+   },
+   {
+    "lean": "w883580.w979540",
+    "claim": "valid_smoothing_weights sh → sieve_inequality_with_initial_segment sh 𝒬 δ → sieve_inequality_with_arbitrary_subset sh 𝒬 δ (0 < δ ≤ 1/2)",
+    "role": "Upgrades the initial-segment sieve inequality to the arbitrary-subset one by a Chebyshev-type splitting of primes at ⌊Z⌋₊ and integral estimates (sum_log_ratio_equals_integral_difference, difference_integral_decay_bound, integral_w300364_bound)."
+   },
+   {
+    "lean": "w883580.Field.v690086.w528948",
+    "claim": "unbounded_heights_exist L → ∀ δ ∈ (0,1/2), sieve_inequality_with_initial_segment (arith_frob_density L) (totally_split_primes_set L) δ",
+    "role": "Produces the per-field initial-segment sieve inequality from unbounded_heights_exist L, using implies_opaque_prop, galois_field_decomposition_main, field_has_property_w782170, galois_number_field_property_alt, galois_number_field_property_w020674, trivial_implication_w107639 and main_theorem_hypothesis_bundle_w525077."
+   },
+   {
+    "lean": "w883580.Field.v690086.w991270",
+    "claim": "field_arithmetic_degree_condition → (L Galois/ℚ) → unbounded_heights_exist L",
+    "role": "Builds unbounded_heights_exist L from the bundle: uses h.arith (sup_preservation_prop ∧ frobenius_compatible), h.degree (entropy_structure), galois_field_element_existence_with_prescribed_degree, exists_upper_bound_for_c0, and constructs core/digits/sys fields via core_nonempty_w483252_257279, exp_double_exp_bound, zeta_measure_existence."
+   },
+   {
+    "lean": "w920300.v527048.w741371",
+    "claim": "field_arithmetic_degree_condition → main_sieve_bound_statement → (∀ L, IsGalois ℚ L, Nonempty (analytic_input_data (arith_frob_density L)) → group_action_approximation_property (arith_frob_density L))",
+    "role": "Reduces the general Galois L/K case to Galois extensions of ℚ: fun L _ _ _ hD => field_property_transfer_w493943 L (field_condition_implies_unbounded_heights h L) hq hD."
+   },
+   {
+    "lean": "w920300.w493943",
+    "claim": "unbounded_heights_exist L → main_sieve_bound_statement → Nonempty (analytic_input_data (arith_frob_density L)) → group_action_approximation_property (arith_frob_density L)",
+    "role": "Produces the target property for L/ℚ: field_extension_property_w616969 L hw hq (fiber_decomposition_bound_under_field_hypotheses L (galois_number_field_instance L) property_w597149_holds (field_structure_implies_property (galois_sum_multiplicative L) hD))."
+   },
+   {
+    "lean": "w920300.w665743.w953440",
+    "claim": "uniform_nonempty_property → prop_base_construction_existence → prop_iterative_step → prop_secondary_construction_existence → main_sieve_bound_statement",
+    "role": "Assembles the analytic input: destructures P, C, G, extracts constants via existence_of_bootstrap_parameters, main_asymptotic_bound_w075593, main_existence_theorem_w075200, fixes thresholds K = 6(⌈A⌉₊+1), h₀, a₄, box_theta_transform, and verifies the sieve estimate by invoking eight threshold lemmas (including main_counting_bound_w483315, log_cubic_bound) and combining their outputs."
+   },
+   {
+    "lean": "w920300.w501828",
+    "claim": "uniform_nonempty_property",
+    "role": "Root analytic hypothesis H, proved by h_implies_main_hypothesis (galois_field_property_implies_nonempty_condition (main_implication_w661193 (siegel_lemma_implies_galois_number_field_property siegel_lemma_holds)))."
+   },
+   {
+    "lean": "w920300.v193216.w864162",
+    "claim": "main_existence_statement_w603929 → uniform_nonempty_property → main_complexity_bound_statement",
+    "role": "Produces T: from main_existence_from_hypotheses_w214250 hF hH gets c₀ and a family of estimates, then main_asymptotic_estimate_w155091 upgrades them; the body builds the Finset 𝓔 witness (with lifted_eval injective) explicitly."
+   },
+   {
+    "lean": "w920300.v468098.w784141.w942170",
+    "claim": "uniform_nonempty_property → main_complexity_bound_statement → prop_base_construction_existence",
+    "role": "Component P of main_sieve_bound_statement."
+   },
+   {
+    "lean": "w920300.w771498.w293010",
+    "claim": "uniform_nonempty_property → iterative_approximation_step_w583179 hH → prop_iterative_step",
+    "role": "Component G of main_sieve_bound_statement."
+   },
+   {
+    "lean": "w920300.v468098.v426013.w659873",
+    "claim": "uniform_nonempty_property → main_complexity_bound_statement → main_existence_statement_w603929 → prop_secondary_construction_existence",
+    "role": "Component C of main_sieve_bound_statement."
+   },
+   {
+    "lean": "w920300.w502244.w986831",
+    "claim": "uniform_nonempty_property → iterative_approximation_step_w583179 hH",
+    "role": "Produces the auxiliary iterative-approximation input used by hypothesis_implies_main_property_w293010."
+   }
+  ],
+  "proof_outline": "The public goal is `ArtinHolomorphy.Statement`, which unfolds (depth-1 def) to `ArtinLSeries.ArtinConjecture`. The glue theorem `artin_holomorphy_proved` (w897157) proves it outright by `main_theorem_13623_c_via_alias`.\n\n**Step 1 — the real target.** `irreducible_galois_rep_l_function_property_from_sieve_and_degree` (w920300.v527048.w562178) proves `irreducible_galois_rep_L_function_property` (w920300.w305450), the fully unfolded conjunction: existence of a local Euler factor (`local_factor_frobenius_data` = w920300.w969198, whose body confirms it is exactly `IsEulerFactor` with internal names `frobenius_congruence_condition_w476782`/`inertia_invariant_subspace` for Frobenius/inertia invariants) at every height-one prime of 𝓞 K, plus convergence of the Euler product to a differentiable limit for Re s > 1. It takes exactly two inputs:\n\n**Step 2 — algebraic input.** `field_arithmetic_degree_condition_holds : field_arithmetic_degree_condition`, built as a structure whose fields are `arith` (from `exists_matroid_with_sup_preservation_and_frobenius_compatibility`, i.e. `sup_preservation_prop ∧ frobenius_compatible`), `degree` and the degree bound 2000 from `main_result_unconditional_hypothesis_structure` (using `entropy_structure`), and `baseChange` (from `nonempty_implies_w370318 : galois_lattice_correspondence_property`).\n\n**Step 3 — analytic input.** `main_sieve_bound_holds : main_sieve_bound_statement`, assembled by `opaque_composition_theorem_w953440` from four components, all driven by the root hypothesis `galois_field_instance_available : uniform_nonempty_property` (H, itself proved by `h_implies_main_hypothesis ∘ galois_field_property_implies_nonempty_condition ∘ main_implication_w661193 ∘ siegel_lemma_implies_galois_number_field_property ∘ siegel_lemma_holds`):\n1. `main_complexity_bound_proved` gives `T : main_complexity_bound_statement` from H and `F : main_existence_statement_w603929` (via `main_existence_from_hypotheses_w214250` and `main_asymptotic_estimate_w155091`); T is the statement that for large ce one can build a Finset 𝓔 : Finset (index_pair → ℤ) with an injective `lifted_eval` evaluation map, coefficient bounds and Le-bounds;\n2. `hypothesis_implies_conclusion_w942170` gives `P : prop_base_construction_existence` from H and T — a construction of m, Λ (Fintype), f : Λ → ℤ → ℕ, G, e₀ with `bounded_frequency_condition_w699599`/`weighted_sum_over_range` size bounds and the final `existence_of_struct_with_lwe_rounding_property`;\n3. `iterative_approximation_step_proved` gives `iterative_approximation_step_w583179 H` (an iteration step on `approximation_data_v568754` objects, using `scaled_exponent_sequence`, `rescale_modulus`, `crt_theta_preserves_approximation` and `lwe_rounding_error_bound`), and `hypothesis_implies_main_property_w293010` turns it into `G : prop_iterative_step` (an iteration step on `main_construction_type` objects);\n4. `filter_composition_property` gives `C : prop_secondary_construction_existence` from H, T, F — a construction of side, r, N, M', g, k₀ with a final `Nonempty (main_construction_type …)`.\nThe body of `opaque_composition_theorem_w953440` shows the assembly is a long explicit construction: it destructures P, C, G, extracts constants via `existence_of_bootstrap_parameters`, `main_asymptotic_bound_w075593`, `main_existence_theorem_w075200`, fixes thresholds K = 6(⌈A⌉₊+1), h₀, a₄, `box_theta_transform`, and verifies the sieve-type estimate defining `main_sieve_bound_statement` by invoking eight threshold lemmas (including `main_counting_bound_w483315` and `log_cubic_bound`) and combining their outputs.\n\n**Step 4 — final assembly.** Inside `irreducible_galois_rep_l_function_property_from_sieve_and_degree`, the bundle is converted by `trivial_implication_w442776 : field_arithmetic_degree_condition → generalized_rh_at_half`. Its body is `galois_case_implies_main (fun L δ hδ => sieve_density_implication (galois_sum_multiplicative L) … (galois_field_density_bound L (field_condition_implies_unbounded_heights h L) δ …))`: `field_condition_implies_unbounded_heights` builds `unbounded_heights_exist L`, `galois_field_density_bound` produces the per-field `sieve_inequality_with_initial_segment (arith_frob_density L) (totally_split_primes_set L) δ`, `sieve_density_implication` upgrades it to `sieve_inequality_with_arbitrary_subset`, and `galois_case_implies_main` assembles `generalized_rh_at_half` by reducing a general K to a Galois L/ℚ via `number_field_embeds_in_galois_extension`/`galois_field_property_at_half`/`dedekind_zeta_invariant_under_equiv`. Separately, `galois_number_field_property_w741371` uses the bundle plus the analytic input to produce the family statement: for every Galois extension L/ℚ with `Nonempty (analytic_input_data (arith_frob_density L))`, the property `group_action_approximation_property (arith_frob_density L)` holds (body: `fun L hD => field_property_transfer_w493943 L (field_condition_implies_unbounded_heights h L) hq hD`, and `field_property_transfer_w493943`'s body is `field_extension_property_w616969 L hw hq (fiber_decomposition_bound_under_field_hypotheses L (galois_number_field_instance L) property_w597149_holds (field_structure_implies_property (galois_sum_multiplicative L) hD))`).\n\n**Step 5 — master theorem.** `irreducible_galois_L_function_from_generalized_rh` applies `main_result_w305450` to four fixed auxiliary inputs — `w550716_holds : eight_conditions_conjunction`, `target_structure_instance_2 : Hecke_functional_equation_and_growth`, `target_structure_instance_1 : dedekind_functional_equation`, `target_structure_instance_3 : Artin_from_Hecke` — and the two constructed inputs. `main_result_w305450`'s body proves `irreducible_galois_rep_L_function_property` directly: the Euler-factor half is `fun v => galois_representation_height_one_spectrum ρ v`; the convergence half comes from `main_result_w934547 hG hH one_point_weighted_sum_w512847 hR … K L V ρ P hP`, yielding ⟨f, hf, -, hfe⟩; irreducibility plus nontriviality force `Module.finrank ℂ ρ.invariants = 0`, and `simpa [h0] using hfe` finishes.\n\nThus the whole proof is a two-hypothesis assembly: an algebraic data bundle (`field_arithmetic_degree_condition`) and an analytic estimate (`main_sieve_bound_statement`), fed through a reduction to Galois extensions of ℚ and the master theorem `main_result_w305450`, whose two conclusion halves are supplied by `galois_representation_height_one_spectrum` (Euler factors) and `main_result_w934547` (convergence).",
+  "need": [
+   "w920300.w619974",
+   "w920300.v335278.w499763",
+   "w920300.w616969",
+   "w920300.w285283",
+   "w883580.w697485",
+   "w883580.w761053",
+   "w920300.v478720",
+   "w920300.w550716",
+   "w920300.w632576",
+   "v648205.w230043",
+   "v648205.w590000",
+   "w883580.Field.v690086.w135404",
+   "w920300.w934547"
+  ],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "The convergence half of the master theorem is produced by `main_result_w934547` (w920300.w619974), whose conclusion `w934547` is still opaque; the glossary only says it follows from Galois-theoretic and structural hypotheses. Its body was requested and remains the crucial remaining step.",
+   "The Euler-factor half `galois_representation_height_one_spectrum` (v335278.w499763) is now known to assert 'there exists a complex function satisfying a property at each height-one spectrum point', but that property is still opaque and has not been checked to be literally `IsEulerFactor`/`local_factor_frobenius_data`.",
+   "`eight_conditions_conjunction` (w920300.w550716) is only described as a conjunction of eight opaque character-theoretic propositions; the eight components remain unidentified.",
+   "It is not yet confirmed by a rfl-level check that `irreducible_galois_rep_L_function_property` (w305450) is definitionally equal to `ArtinLSeries.ArtinConjecture`; the glue theorem `artin_holomorphy_proved : ArtinHolomorphy.Statement` proved directly by a term of type w305450 strongly suggests yes.",
+   "The glossary meaning of `galois_field_instance_available` (w920300.w501828) is stated as 'a typeclass instance for Galois number fields', which conflicts with the earlier reading of it as the root hypothesis `uniform_nonempty_property`; the two readings need to be reconciled.",
+   "The exact statement of `w934547`, and the opaque predicates inside `main_sieve_bound_statement` (the sieve sums, the error term, and the parameters c₁, C), remain open.",
+   "The role of the anchor `dedekind_zeta_rh` (w883580.w740790) is still unclear; it does not appear in the displayed spine, although `generalized_rh_at_half` and `generalized_rh_half_plane_nonvanishing` are its natural relatives."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 18299,
+  "total_tokens": 30407,
+  "completion_tokens": 12108,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3954
+  }
+ }
+}

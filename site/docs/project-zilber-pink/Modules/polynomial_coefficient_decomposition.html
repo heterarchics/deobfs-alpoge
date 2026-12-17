@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/polynomial_coefficient_decomposition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/polynomial_coefficient_decomposition.lean (project-zilber-pink; old path P/M59008.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M59008.lean" data-proposed="Modules/polynomial_coefficient_decomposition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/polynomial_coefficient_decomposition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/polynomial_coefficient_decomposition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M59008.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/polynomial_coefficient_decomposition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M59008.lean</code> · old module <code>P.M59008</code> · proposed module <code>Modules.polynomial_coefficient_decomposition</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">122 lines</span>
+    <span class="pill">9,347 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/cyclotomic_height.html">Modules/cyclotomic_height.lean</a> <span class="small muted">old: P/M06183.lean</span></li><li><a href="../../../docs/project-zilber-pink/Modules/derivation_aeval_chain_rule_flat_vanishing_divisibility.html">Modules/derivation_aeval_chain_rule_flat_vanishing_divisibility.lean</a> <span class="small muted">old: P/M82037.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/main_construction_theorem_iterated_field_construction.html">Modules/main_construction_theorem_iterated_field_construction.lean</a> <span class="small muted">old: P/M74641.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u333629"><span class="mini-kind">theorem</span> polynomial_coefficient_decomposition</a></li><li><a href="#u333630"><span class="mini-kind">theorem</span> multivariate_algebraic_independence_bound</a></li><li><a href="#u333631"><span class="mini-kind">theorem</span> flatness_implies_vanishing_criterion</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u333629" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u333629">polynomial_coefficient_decomposition</a><code class="decl-old">w581521.H.w047103.w709523</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59008.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem polynomial_coefficient_decomposition {σ A : Type} [CommRing A] [Algebra (MvPolynomial σ ℂ) A] {e : ℕ} {x : A} {p : (MvPolynomial σ ℂ)[X]} (p0 : p ≠ 0)
+    (p1 : p.natDegree ≤ e) (p2 : v593690 e p) (w042049 : aeval x p = 0) (k : Fin (e + 1)) : ∃ c : Fin (e + 1) → MvPolynomial σ ℂ,
+      (∀ j, (c j).totalDegree ≤ e) ∧ ∑ j, algebraMap _ A (c j) * x ^ (j : ℕ) = algebraMap _ A p.leadingCoeff * x * x ^ (k : ℕ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w709523 {σ A : Type} [CommRing A] [Algebra (MvPolynomial σ ℂ) A] {e : ℕ} {x : A} {p : (MvPolynomial σ ℂ)[X]} (p0 : p ≠ 0)
+    (p1 : p.natDegree ≤ e) (p2 : v593690 e p) (w042049 : aeval x p = 0) (k : Fin (e + 1)) : ∃ c : Fin (e + 1) → MvPolynomial σ ℂ,
+      (∀ j, (c j).totalDegree ≤ e) ∧ ∑ j, algebraMap _ A (c j) * x ^ (j : ℕ) = algebraMap _ A p.leadingCoeff * x * x ^ (k : ℕ)</pre></details><div class="docstring"><p class="stmt">For a nonzero polynomial p of degree ≤ e with a root x_algebraic_group_decomposition, there exist coefficient polynomials decomposing leadingCoeff·x_algebraic_group_decomposition^(k_flat_polynomial_setup+2) as a sum in x.</p><p class="mean">Constructs a polynomial coefficient decomposition_valuation_height_approximation around a root.</p></div><div class="decl-meta small muted">lines 9–32 · proof 1330 B · sig 419 B · tags: polynomial, root, decomposition, algebra</div></section><section class="decl" id="u333630" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u333630">multivariate_algebraic_independence_bound</a><code class="decl-old">w581521.H.w047103.w467209</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59008.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem multivariate_algebraic_independence_bound {n e : ℕ} {κ A : Type} [Fintype κ] [CommRing A] [IsDomain A] [Algebra ℂ A] [Algebra (MvPolynomial (Fin n) ℂ) A]
+    (hC : ∀ c, algebraMap (MvPolynomial (Fin n) ℂ) A (.C c) = algebraMap ℂ A c)
+    (inj : ∀ r, algebraMap (MvPolynomial (Fin n) ℂ) A r = 0 → r = 0) {φ : κ → A}
+    (h : ∀ i, ∃ p : (MvPolynomial (Fin n) ℂ)[X], p ≠ 0 ∧ p.natDegree ≤ e ∧ v593690 e p ∧ aeval (φ i) p = 0) :
+    ∀ P : MvPolynomial κ ℂ, MvPolynomial.aeval φ P ≠ 0 → ∃ r : MvPolynomial (Fin n) ℂ, r ≠ 0 ∧
+      r.totalDegree ≤ (e + 1) ^ Fintype.card κ * (Fintype.card κ * e + e) * P.totalDegree ∧ MvPolynomial.aeval φ P ∣ algebraMap _ A r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w467209 {n e : ℕ} {κ A : Type} [Fintype κ] [CommRing A] [IsDomain A] [Algebra ℂ A] [Algebra (MvPolynomial (Fin n) ℂ) A]
+    (hC : ∀ c, algebraMap (MvPolynomial (Fin n) ℂ) A (.C c) = algebraMap ℂ A c)
+    (inj : ∀ r, algebraMap (MvPolynomial (Fin n) ℂ) A r = 0 → r = 0) {φ : κ → A}
+    (h : ∀ i, ∃ p : (MvPolynomial (Fin n) ℂ)[X], p ≠ 0 ∧ p.natDegree ≤ e ∧ v593690 e p ∧ aeval (φ i) p = 0) :
+    ∀ P : MvPolynomial κ ℂ, MvPolynomial.aeval φ P ≠ 0 → ∃ r : MvPolynomial (Fin n) ℂ, r ≠ 0 ∧
+      r.totalDegree ≤ (e + 1) ^ Fintype.card κ * (Fintype.card κ * e + e) * P.totalDegree ∧ MvPolynomial.aeval φ P ∣ algebraMap _ A r</pre></details><div class="docstring"><p class="stmt">Given φ mapping into a domain with bounded-degree polynomial relations, any nonzero multivariate polynomial evaluation divides a bounded-degree polynomial in the source ring.</p><p class="mean">Provides a degree bound for algebraic independence over multivariate polynomial rings.</p></div><div class="decl-meta small muted">lines 34–87 · proof 3630 B · sig 696 B · tags: algebraic-independence, degree-bound, multivariate, transcendence</div></section><section class="decl" id="u333631" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u333631">flatness_implies_vanishing_criterion</a><code class="decl-old">w581521.w624951.w172655.w896402</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59008.lean&amp;line=93">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem flatness_implies_vanishing_criterion : w399838.w624951.w846463</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w896402 : w399838.w624951.w846463</pre></details><div class="docstring"><p class="stmt">For a local domain with non-degenerate evaluation, flatness at_matrix_step_filtration_foundations level c·e implies vanishing of homogeneous polynomial evaluations.</p><p class="mean">Establishes a flatness-to-vanishing criterion in local domain theory.</p></div><div class="decl-meta small muted">lines 93–124 · proof 2991 B · sig 42 B · tags: flatness, vanishing, local domain, commutative algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u333629" data-anchor="u333629">polynomial_coefficient_decomposition</a><a href="#u333630" data-anchor="u333630">multivariate_algebraic_independence_bound</a><a href="#u333631" data-anchor="u333631">flatness_implies_vanishing_criterion</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

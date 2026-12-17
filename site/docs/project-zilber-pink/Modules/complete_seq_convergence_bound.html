@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/complete_seq_convergence_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/complete_seq_convergence_bound.lean (project-zilber-pink; old path P/M14327.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M14327.lean" data-proposed="Modules/complete_seq_convergence_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/complete_seq_convergence_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/complete_seq_convergence_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M14327.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/complete_seq_convergence_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M14327.lean</code> · old module <code>P.M14327</code> · proposed module <code>Modules.complete_seq_convergence_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">74 lines</span>
+    <span class="pill">3,544 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-zeros/P/M14327.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/bounded_dist_implies_bounded_to_basepoint.html">Modules/bounded_dist_implies_bounded_to_basepoint.lean</a> <span class="small muted">old: P/M36969.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/tendsto_sq_dist_in_ultra_product.html">Modules/tendsto_sq_dist_in_ultra_product.lean</a> <span class="small muted">old: P/M96839.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u260351"><span class="mini-kind">theorem</span> complete_seq_convergence_bound</a></li><li><a href="#u260352"><span class="mini-kind">theorem</span> ultraproduct_seq_convergence_bound</a></li><li><a href="#u260353"><span class="mini-kind">theorem</span> ultraproduct_complete_space</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u260351" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260351">complete_seq_convergence_bound</a><code class="decl-old">w357961.w606336.w064341</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M14327.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem complete_seq_convergence_bound {Z : Type*} [MetricSpace Z] [CompleteSpace Z] (c : ℝ) (z : ℕ → Z)
+    (h : ∀ n, |c| * dist (z n) (z (n + 1)) ≤ 1 / 2 ^ n) :
+    ∃ y, ∀ n, |c| * dist (z n) y ≤ 2 / 2 ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w064341 {Z : Type*} [MetricSpace Z] [CompleteSpace Z] (c : ℝ) (z : ℕ → Z)
+    (h : ∀ n, |c| * dist (z n) (z (n + 1)) ≤ 1 / 2 ^ n) :
+    ∃ y, ∀ n, |c| * dist (z n) y ≤ 2 / 2 ^ n</pre></details><div class="docstring"><p class="stmt">In a complete metric space, if |c|·dist(z_n, z_{n+1}) ≤ 1/2^n for all n, then there exists a limit y with |c|·dist(z_n, y) ≤ 2/2^n.</p><p class="mean">A sequence with geometrically decaying consecutive distances converges with explicit bound.</p></div><div class="decl-meta small muted">lines 16–30 · proof 625 B · sig 201 B · tags: metric space, completeness, convergence, bound</div></section><section class="decl" id="u260352" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260352">ultraproduct_seq_convergence_bound</a><code class="decl-old">w357961.w606336.w831917</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M14327.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ultraproduct_seq_convergence_bound [∀ i, CompleteSpace (X i)] (u : ℕ → ∀ i, X i)
+    (hu : ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (u (n + 1) i) ≤ 1 / 2 ^ n) :
+    ∃ y : ∀ i, X i, ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (y i) ≤ 2 / 2 ^ n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w831917 [∀ i, CompleteSpace (X i)] (u : ℕ → ∀ i, X i)
+    (hu : ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (u (n + 1) i) ≤ 1 / 2 ^ n) :
+    ∃ y : ∀ i, X i, ∀ n, ∀ᶠ i in (𝒰 : Filter I), |s i| * dist (u n i) (y i) ≤ 2 / 2 ^ n</pre></details><div class="docstring"><p class="stmt">For a family of complete spaces indexed by a filter, if almost-everywhere |s_i|·dist(u_n i, u_{n+1} i) ≤ 1/2^n, then there exists a limit point y with the same bound.</p><p class="mean">Almost-everywhere convergent sequences in ultraproducts have explicit limit bounds.</p></div><div class="decl-meta small muted">lines 32–55 · proof 895 B · sig 273 B · tags: ultraproduct, completeness, filter, convergence</div></section><section class="decl" id="u260353" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260353">ultraproduct_complete_space</a><code class="decl-old">w357961.w606336.w395673</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M14327.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ultraproduct_complete_space [∀ i, CompleteSpace (X i)] : CompleteSpace (separation_quotient_weighted 𝒰 X o s)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w395673 [∀ i, CompleteSpace (X i)] : CompleteSpace (w758492 𝒰 X o s)</pre></details><div class="docstring"><p class="stmt">If each X_i is a complete space, then the ultraproduct of the X_i with respect to the given filter and weights is also complete.</p><p class="mean">Completeness is preserved under ultraproduct construction.</p></div><div class="decl-meta small muted">lines 57–76 · proof 1135 B · sig 82 B · tags: ultraproduct, completeness, metric space</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u260351" data-anchor="u260351">complete_seq_convergence_bound</a><a href="#u260352" data-anchor="u260352">ultraproduct_seq_convergence_bound</a><a href="#u260353" data-anchor="u260353">ultraproduct_complete_space</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

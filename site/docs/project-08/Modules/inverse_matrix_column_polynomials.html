@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/inverse_matrix_column_polynomials.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/inverse_matrix_column_polynomials.lean (project-08; old path P/M07587.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-08" data-file="P/M07587.lean" data-proposed="Modules/inverse_matrix_column_polynomials.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-08/index.html">project-08</a><span class="sep">/</span><span class="current">Modules/inverse_matrix_column_polynomials.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/inverse_matrix_column_polynomials.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-08&file=P/M07587.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-08/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/inverse_matrix_column_polynomials.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M07587.lean</code> · old module <code>P.M07587</code> · proposed module <code>Modules.inverse_matrix_column_polynomials</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">102 lines</span>
+    <span class="pill">4,994 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M07587.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-08/Modules/quadratic_form_to_polynomial_map.html">Modules/quadratic_form_to_polynomial_map.lean</a> <span class="small muted">old: P/M38815.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-08/Modules/projective_line_zmod.html">Modules/projective_line_zmod.lean</a> <span class="small muted">old: P/M62479.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u9339"><span class="mini-kind">theorem</span> inverse_matrix_column_polynomials</a></li><li><a href="#u9340"><span class="mini-kind">theorem</span> divisibility_product_minus_one</a></li><li><a href="#u9341"><span class="mini-kind">theorem</span> homogeneous_vector_existence</a></li><li><a href="#u9342"><span class="mini-kind">theorem</span> homogeneous_vector_delta_existence</a></li><li><a href="#u9343"><span class="mini-kind">theorem</span> matrix_inverse_existence_from_polynomials</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u9339" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u9339">inverse_matrix_column_polynomials</a><code class="decl-old">w357961.w080701.w097391.w291469</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M07587.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem inverse_matrix_column_polynomials {H : Matrix (Fin 3) (Fin 3) K} (hH : H.det ≠ 0) :
+    w324956 H (v957874 (H⁻¹ 0)) = X * C X ∧ w324956 H (v957874 (H⁻¹ 1)) = X ∧ w324956 H (v957874 (H⁻¹ 2)) = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w291469 {H : Matrix (Fin 3) (Fin 3) K} (hH : H.det ≠ 0) :
+    w324956 H (v957874 (H⁻¹ 0)) = X * C X ∧ w324956 H (v957874 (H⁻¹ 1)) = X ∧ w324956 H (v957874 (H⁻¹ 2)) = 1</pre></details><div class="docstring"><p class="stmt">For an invertible 3×3 matrix H, the polynomials from columns of H⁻¹ satisfy specific degree/divisibility conditions.</p><p class="mean">Describes polynomial structure of inverse matrix columns for 3×3 matrices.</p></div><div class="decl-meta small muted">lines 16–21 · proof 171 B · sig 191 B · tags: matrix, inverse, polynomial, divisibility</div></section><section class="decl" id="u9340" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u9340">divisibility_product_minus_one</a><code class="decl-old">w357961.w080701.w097391.w095724</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M07587.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem divisibility_product_minus_one {A : Type} [CommRing A] {t a b : A} (ha : t ∣ a - 1) (hb : t ∣ b - 1) : t ∣ a * b - 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w095724 {A : Type} [CommRing A] {t a b : A} (ha : t ∣ a - 1) (hb : t ∣ b - 1) : t ∣ a * b - 1</pre></details><div class="docstring"><p class="stmt">If t divides (a - 1) and t divides (b - 1), then t divides (a * b - 1).</p><p class="mean">Divisibility closure property for elements congruent to 1 modulo t.</p></div><div class="decl-meta small muted">lines 23–26 · proof 96 B · sig 108 B · tags: divisibility, commutative_ring, algebra</div></section><section class="decl" id="u9341" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u9341">homogeneous_vector_existence</a><code class="decl-old">w357961.w080701.w097391.w962943</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M07587.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_vector_existence {H H&#x27; : Matrix (Fin 3) (Fin 3) K} (hH : H.det ≠ 0) {l : Fin 3 → K}
+    (h₁ : Matrix.vecMul l H 2 = 1) (h₀ : Matrix.vecMul l H&#x27; 2 = 0) (q : ℕ) :
+    ∃ u : poly3 K, u.IsHomogeneous q ∧ X ^ q ∣ w324956 H u - 1 ∧ X ∣ w324956 H&#x27; u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w962943 {H H&#x27; : Matrix (Fin 3) (Fin 3) K} (hH : H.det ≠ 0) {l : Fin 3 → K}
+    (h₁ : Matrix.vecMul l H 2 = 1) (h₀ : Matrix.vecMul l H&#x27; 2 = 0) (q : ℕ) :
+    ∃ u : w239076 K, u.IsHomogeneous q ∧ X ^ q ∣ w324956 H u - 1 ∧ X ∣ w324956 H&#x27; u</pre></details><div class="docstring"><p class="stmt">Given conditions on vecMul with H and H&#x27;, there exists a homogeneous polynomial vector satisfying specific divisibility properties.</p><p class="mean">Constructs a homogeneous vector with prescribed divisibility from matrix data.</p></div><div class="decl-meta small muted">lines 28–40 · proof 609 B · sig 264 B · tags: polynomial, matrix, homogeneous, divisibility</div></section><section class="decl" id="u9342" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u9342">homogeneous_vector_delta_existence</a><code class="decl-old">w357961.w080701.w097391.w034299</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M07587.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_vector_delta_existence (q : ℕ) (x : P) : ∃ u : poly3 K, u.IsHomogeneous ((Fintype.card P - 1) * (q * q)) ∧
+    ∀ y, X ^ q ∣ w324956 (H y) u - if y = x then 1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w034299 (q : ℕ) (x : P) : ∃ u : w239076 K, u.IsHomogeneous ((Fintype.card P - 1) * (q * q)) ∧
+    ∀ y, X ^ q ∣ w324956 (H y) u - if y = x then 1 else 0</pre></details><div class="docstring"><p class="stmt">For each point x_algebraic_group_decomposition in a finite set P, there exists a homogeneous vector whose evaluation at_matrix_step_filtration_foundations each y is 1 if y=x_algebraic_group_decomposition and 0 otherwise, modulo X^q.</p><p class="mean">Constructs delta-like homogeneous vectors indexed by points of P.</p></div><div class="decl-meta small muted">lines 46–69 · proof 1103 B · sig 170 B · tags: polynomial, homogeneous, delta, existence</div></section><section class="decl" id="u9343" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u9343">matrix_inverse_existence_from_polynomials</a><code class="decl-old">w357961.w080701.w097391.w647890</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M07587.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_inverse_existence_from_polynomials (q : ℕ) {n : ℕ} (hn : (Fintype.card P - 1) * (q * q) + q ≤ n) :
+    ∃ S : P → Matrix (v174850 n) (w007973 q) K, ∀ x y, quadratic_form_monomial_coefficient_matrix (H x) q n * S y = if x = y then 1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w647890 (q : ℕ) {n : ℕ} (hn : (Fintype.card P - 1) * (q * q) + q ≤ n) :
+    ∃ S : P → Matrix (v174850 n) (w007973 q) K, ∀ x y, w010273 (H x) q n * S y = if x = y then 1 else 0</pre></details><div class="docstring"><p class="stmt">Given a degree bound, there exists a matrix-valued function on P whose product with a constructed matrix yields the identity.</p><p class="mean">Establishes existence of a matrix inverse using polynomial constructions.</p></div><div class="decl-meta small muted">lines 71–105 · proof 1572 B · sig 196 B · tags: matrix, inverse, polynomial, construction</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u9339" data-anchor="u9339">inverse_matrix_column_polynomials</a><a href="#u9340" data-anchor="u9340">divisibility_product_minus_one</a><a href="#u9341" data-anchor="u9341">homogeneous_vector_existence</a><a href="#u9342" data-anchor="u9342">homogeneous_vector_delta_existence</a><a href="#u9343" data-anchor="u9343">matrix_inverse_existence_from_polynomials</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

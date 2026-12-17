@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/weighted_integral_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/weighted_integral_identity.lean (project-01; old path P/M95866.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M95866.lean" data-proposed="Modules/weighted_integral_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/weighted_integral_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/weighted_integral_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M95866.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/weighted_integral_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M95866.lean</code> · old module <code>P.M95866</code> · proposed module <code>Modules.weighted_integral_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">109 lines</span>
+    <span class="pill">7,302 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/polynomial_integrability.html">Modules/polynomial_integrability.lean</a> <span class="small muted">old: P/M61198.lean</span></li><li><a href="../../../docs/project-01/Modules/measurable_bounded_entropy_decomposition_determinant.html">Modules/measurable_bounded_entropy_decomposition_determinant.lean</a> <span class="small muted">old: P/M26168.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/product_distribution_property.html">Modules/product_distribution_property.lean</a> <span class="small muted">old: P/M48660.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u122474"><span class="mini-kind">theorem</span> centered_integral_vanishes</a></li><li><a href="#u122475"><span class="mini-kind">theorem</span> squared_centered_integral</a></li><li><a href="#u122476"><span class="mini-kind">theorem</span> lindeberg_type_bound</a></li><li><a href="#u122477"><span class="mini-kind">theorem</span> measure_construction_for_clt</a></li><li><a href="#u122478"><span class="mini-kind">theorem</span> clt_error_bound_scaled</a></li><li><a href="#u122479"><span class="mini-kind">theorem</span> weighted_integral_identity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u122474" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u122474">centered_integral_vanishes</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w488932</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M95866.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem centered_integral_vanishes (j : σ) {F : ℝ → ℝ} (hF : measurable_bounded_entropy_decomposition_determinant F) : ∫ ω, X j ω * F (∑ i, X i ω - X j ω) ∂ν = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w488932 (j : σ) {F : ℝ → ℝ} (hF : w666622 F) : ∫ ω, X j ω * F (∑ i, X i ω - X j ω) ∂ν = 0</pre></details><div class="docstring"><p class="stmt">The integral of X_j(ω) * F(∑ X_i ω - X_j ω) with respect to ν is zero.</p><p class="mean">A centered random variable integral vanishes under symmetry conditions.</p></div><div class="decl-meta small muted">lines 25–32 · proof 476 B · sig 124 B · tags: integral, symmetry, probability</div></section><section class="decl" id="u122475" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u122475">squared_centered_integral</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w061859</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M95866.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem squared_centered_integral (hp : 3 ≤ p) (j : σ) {F : ℝ → ℝ} (hF : measurable_bounded_entropy_decomposition_determinant F) :
+    ∫ ω, X j ω ^ 2 * F (∑ i, X i ω - X j ω) ∂ν =
+      w225675 (D.w173384 (γ j) (E j)) ^ 2 * ∫ ω, F (∑ i, X i ω - X j ω) ∂ν</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w061859 (hp : 3 ≤ p) (j : σ) {F : ℝ → ℝ} (hF : w666622 F) :
+    ∫ ω, X j ω ^ 2 * F (∑ i, X i ω - X j ω) ∂ν =
+      w225675 (D.w173384 (γ j) (E j)) ^ 2 * ∫ ω, F (∑ i, X i ω - X j ω) ∂ν</pre></details><div class="docstring"><p class="stmt">The integral of X_j² * F(∑ X_i ω - X_j ω) equals σ_j² times the integral of F(∑ X_i ω - X_j ω).</p><p class="mean">Expresses the second moment of a centered variable in terms of its variance.</p></div><div class="decl-meta small muted">lines 34–41 · proof 347 B · sig 231 B · tags: integral, variance, moment</div></section><section class="decl" id="u122476" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u122476">lindeberg_type_bound</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w253701</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M95866.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem lindeberg_type_bound (hp : 3 ≤ p) {f f&#x27; : ℝ → ℝ} {L : ℝ} (h : lipschitz_deriv_bdd f f&#x27; L) :
+    |∫ ω, (∑ i, X i ω) * f (∑ i, X i ω) ∂ν - (∑ j, w225675 (D.w173384 (γ j) (E j)) ^ 2) * ∫ ω, f&#x27; (∑ i, X i ω) ∂ν| ≤
+      L * ∑ j, (∫ t, |t| ^ 3 ∂(D.w173384 (γ j) (E j)).v008408 +
+        w225675 (D.w173384 (γ j) (E j)) ^ 2 * ∫ t, |t| ∂(D.w173384 (γ j) (E j)).v008408)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w253701 (hp : 3 ≤ p) {f f&#x27; : ℝ → ℝ} {L : ℝ} (h : w990675 f f&#x27; L) :
+    |∫ ω, (∑ i, X i ω) * f (∑ i, X i ω) ∂ν - (∑ j, w225675 (D.w173384 (γ j) (E j)) ^ 2) * ∫ ω, f&#x27; (∑ i, X i ω) ∂ν| ≤
+      L * ∑ j, (∫ t, |t| ^ 3 ∂(D.w173384 (γ j) (E j)).v008408 +
+        w225675 (D.w173384 (γ j) (E j)) ^ 2 * ∫ t, |t| ∂(D.w173384 (γ j) (E j)).v008408)</pre></details><div class="docstring"><p class="stmt">The difference between ∫ s*f(s) d_langlands_T_sequence_boundsν and a variance-weighted ∫ f&#x27;(s) d_langlands_T_sequence_boundsν is bounded by L times a sum of third-moment and variance terms.</p><p class="mean">A Lindeberg-type estimate controlling the error in a central limit approximation.</p></div><div class="decl-meta small muted">lines 43–50 · proof 359 B · sig 402 B · tags: CLT, bound, Lindeberg, moment</div></section><section class="decl" id="u122477" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u122477">measure_construction_for_clt</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w235487</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M95866.lean&amp;line=54">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem measure_construction_for_clt {N q : ℕ} (hq : q = p ^ (2 * N)) : ∃ (E&#x27; : (Σ _ : σ, Fin q) → w131897 → ZMod p)
+    (_ : w369767 fun ω j =&gt; E&#x27; j ω) (ν : Measure ((Σ _ : σ, Fin q) → ℝ)) (_ : IsFiniteMeasure ν)
+    (Φ : w560912.Flat (W.M.Sub Unit) ν), (∀ j, Φ.Rep (fun ω =&gt; ω j) (D.w173384 (γ j.1) (E&#x27; j))) ∧
+      ∀ F : ℝ → ℝ, Measurable F → ∫ s, F s ∂(D.w228578 γ E).v008408 = ∫ ω, F (((p : ℝ) ^ N)⁻¹ * ∑ j, ω j) ∂ν</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w235487 {N q : ℕ} (hq : q = p ^ (2 * N)) : ∃ (E&#x27; : (Σ _ : σ, Fin q) → w131897 → ZMod p)
+    (_ : w369767 fun ω j =&gt; E&#x27; j ω) (ν : Measure ((Σ _ : σ, Fin q) → ℝ)) (_ : IsFiniteMeasure ν)
+    (Φ : w560912.Flat (W.M.Sub Unit) ν), (∀ j, Φ.Rep (fun ω =&gt; ω j) (D.w173384 (γ j.1) (E&#x27; j))) ∧
+      ∀ F : ℝ → ℝ, Measurable F → ∫ s, F s ∂(D.w228578 γ E).v008408 = ∫ ω, F (((p : ℝ) ^ N)⁻¹ * ∑ j, ω j) ∂ν</pre></details><div class="docstring"><p class="stmt">There exists a finite measure ν and flat representation Φ such that integrating against the target measure equals integrating a scaled sum against ν.</p><p class="mean">Constructs a probability measure enabling a CLT reduction via flat representations.</p></div><div class="decl-meta small muted">lines 54–76 · proof 1313 B · sig 467 B · tags: measure, CLT, construction, probability</div></section><section class="decl" id="u122478" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u122478">clt_error_bound_scaled</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w137451</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M95866.lean&amp;line=78">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem clt_error_bound_scaled (hp : 3 ≤ p) {f f&#x27; : ℝ → ℝ} {L : ℝ} (h : lipschitz_deriv_bdd f f&#x27; L) (N : ℕ) :
+    |∫ s, s * f s ∂(D.w228578 γ E).v008408 - (∑ α, w225675 (D.w173384 (γ α) (E α)) ^ 2) * ∫ s, f&#x27; s ∂(D.w228578 γ E).v008408| ≤
+      ((p : ℝ) ^ N)⁻¹ * (L * ∑ α, (∫ t, |t| ^ 3 ∂(D.w173384 (γ α) (E α)).v008408 +
+        w225675 (D.w173384 (γ α) (E α)) ^ 2 * ∫ t, |t| ∂(D.w173384 (γ α) (E α)).v008408))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w137451 (hp : 3 ≤ p) {f f&#x27; : ℝ → ℝ} {L : ℝ} (h : w990675 f f&#x27; L) (N : ℕ) :
+    |∫ s, s * f s ∂(D.w228578 γ E).v008408 - (∑ α, w225675 (D.w173384 (γ α) (E α)) ^ 2) * ∫ s, f&#x27; s ∂(D.w228578 γ E).v008408| ≤
+      ((p : ℝ) ^ N)⁻¹ * (L * ∑ α, (∫ t, |t| ^ 3 ∂(D.w173384 (γ α) (E α)).v008408 +
+        w225675 (D.w173384 (γ α) (E α)) ^ 2 * ∫ t, |t| ∂(D.w173384 (γ α) (E α)).v008408))</pre></details><div class="docstring"><p class="stmt">The CLT error on the target measure is bounded by p^{-N} times the per-coordinate Lindeberg-type bound.</p><p class="mean">Provides a scaled error bound for the central limit theorem approximation.</p></div><div class="decl-meta small muted">lines 78–106 · proof 1837 B · sig 447 B · tags: CLT, error bound, scaling</div></section><section class="decl" id="u122479" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u122479">weighted_integral_identity</a><code class="decl-old">w357961.w560388.w541537</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M95866.lean&amp;line=108">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_integral_identity (hp : 3 ≤ p) {f f&#x27; : ℝ → ℝ} {L : ℝ} (h : lipschitz_deriv_bdd f f&#x27; L) :
+    ∫ s, s * f s ∂(D.w228578 γ E).v008408 = (∑ α, w225675 (D.w173384 (γ α) (E α)) ^ 2) * ∫ s, f&#x27; s ∂(D.w228578 γ E).v008408</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w541537 (hp : 3 ≤ p) {f f&#x27; : ℝ → ℝ} {L : ℝ} (h : w990675 f f&#x27; L) :
+    ∫ s, s * f s ∂(D.w228578 γ E).v008408 = (∑ α, w225675 (D.w173384 (γ α) (E α)) ^ 2) * ∫ s, f&#x27; s ∂(D.w228578 γ E).v008408</pre></details><div class="docstring"><p class="stmt">Under hypothesis h_step_submodule_rank_defects relating f, f&#x27;, and L, the integral of s*f(s) equals a sum of squared terms times the integral of f&#x27;(s).</p><p class="mean">Integral identity relating weighted integral to a sum of squares.</p></div><div class="decl-meta small muted">lines 108–114 · proof 299 B · sig 225 B · tags: measure theory, integral, identity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u122474" data-anchor="u122474">centered_integral_vanishes</a><a href="#u122475" data-anchor="u122475">squared_centered_integral</a><a href="#u122476" data-anchor="u122476">lindeberg_type_bound</a><a href="#u122477" data-anchor="u122477">measure_construction_for_clt</a><a href="#u122478" data-anchor="u122478">clt_error_bound_scaled</a><a href="#u122479" data-anchor="u122479">weighted_integral_identity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

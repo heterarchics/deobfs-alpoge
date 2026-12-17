@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/constant_coeff_of_shifted_aeval.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/constant_coeff_of_shifted_aeval.lean (project-02; old path P/M07280.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M07280.lean" data-proposed="Modules/constant_coeff_of_shifted_aeval.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/constant_coeff_of_shifted_aeval.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/constant_coeff_of_shifted_aeval.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M07280.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/constant_coeff_of_shifted_aeval.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M07280.lean</code> · old module <code>P.M07280</code> · proposed module <code>Modules.constant_coeff_of_shifted_aeval</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">80 lines</span>
+    <span class="pill">3,906 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/approximation_by_surjective_eval.html">Modules/approximation_by_surjective_eval.lean</a> <span class="small muted">old: P/M28987.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/flat_two_instance.html">Modules/flat_two_instance.lean</a> <span class="small muted">old: P/M41233.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u140877"><span class="mini-kind">theorem</span> constant_coeff_of_shifted_aeval</a></li><li><a href="#u140878"><span class="mini-kind">theorem</span> linear_coeff_of_product</a></li><li><a href="#u140879"><span class="mini-kind">theorem</span> low_degree_monomial_classification</a></li><li><a href="#u140880"><span class="mini-kind">theorem</span> kahler_zero_implies_two_div_main</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u140877" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140877">constant_coeff_of_shifted_aeval</a><code class="decl-old">w439130.w906888.w699321.w701926</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M07280.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem constant_coeff_of_shifted_aeval (s : Fin r → R) (P : MvPolynomial (Fin r) ℤ) :
+    (aeval (fun i =&gt; C (s i) + X i : Fin r → MvPolynomial (Fin r) R) P).coeff 0 = aeval s P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w701926 (s : Fin r → R) (P : MvPolynomial (Fin r) ℤ) :
+    (aeval (fun i =&gt; C (s i) + X i : Fin r → MvPolynomial (Fin r) R) P).coeff 0 = aeval s P</pre></details><div class="docstring"><p class="stmt">The constant_polynomial_degree_bound_instances coefficient of evaluating P at_matrix_step_filtration_foundations (C_construction_and_lipschitz_estimates(s i) + X i) equals evaluating P at_matrix_step_filtration_foundations s.</p><p class="mean">Shifting variables by constants preserves the constant_polynomial_degree_bound_instances term of evaluation.</p></div><div class="decl-meta small muted">lines 11–20 · proof 432 B · sig 161 B · tags: multivariate polynomial, evaluation, constant coefficient</div></section><section class="decl" id="u140878" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140878">linear_coeff_of_product</a><code class="decl-old">w439130.w906888.w699321.w660548</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M07280.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_coeff_of_product (i : Fin r) (A B : MvPolynomial (Fin r) R) :
+    (A * B).coeff (Finsupp.single i 1) =
+      A.coeff 0 * B.coeff (Finsupp.single i 1) + A.coeff (Finsupp.single i 1) * B.coeff 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w660548 (i : Fin r) (A B : MvPolynomial (Fin r) R) :
+    (A * B).coeff (Finsupp.single i 1) =
+      A.coeff 0 * B.coeff (Finsupp.single i 1) + A.coeff (Finsupp.single i 1) * B.coeff 0</pre></details><div class="docstring"><p class="stmt">The coefficient of single i 1 in A*B equals A₀·B_{e_i} + A_{e_i}·B₀, a linearization formula.</p><p class="mean">Extracts the degree-1-in-one-variable coefficient of a product.</p></div><div class="decl-meta small muted">lines 22–27 · proof 107 B · sig 192 B · tags: multivariate polynomial, coefficient, product</div></section><section class="decl" id="u140879" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140879">low_degree_monomial_classification</a><code class="decl-old">w439130.w906888.w699321.w692298</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M07280.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem low_degree_monomial_classification {μ : Fin r →₀ ℕ} (hμ : μ.degree &lt; 2) :
+    μ = 0 ∨ ∃ i, μ = Finsupp.single i 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w692298 {μ : Fin r →₀ ℕ} (hμ : μ.degree &lt; 2) :
+    μ = 0 ∨ ∃ i, μ = Finsupp.single i 1</pre></details><div class="docstring"><p class="stmt">Any monomial of total degree less than 2 is either zero or a single-variable degree-1 monomial.</p><p class="mean">Classifies all monomials of degree at_matrix_step_filtration_foundations most 1.</p></div><div class="decl-meta small muted">lines 29–41 · proof 409 B · sig 110 B · tags: monomial, degree bound, classification</div></section><section class="decl" id="u140880" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u140880">kahler_zero_implies_two_div_main</a><code class="decl-old">w439130.w906888.w544317</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M07280.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem kahler_zero_implies_two_div_main : kahler_zero_implies_two_div</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w544317 : w699321</pre></details><div class="docstring"><p class="stmt">States the main theorem of module_canonical_heights M07280: if the Kähler differential of x_algebraic_group_decomposition vanishes, then x_algebraic_group_decomposition satisfies a 2-approximation_predicate_transfer_bounds property.</p><p class="mean">Top-level theorem entry point for module_canonical_heights M07280.</p></div><div class="decl-meta small muted">lines 46–83 · proof 2260 B · sig 26 B · tags: kahler-differential, main-result, commutative-algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u140877" data-anchor="u140877">constant_coeff_of_shifted_aeval</a><a href="#u140878" data-anchor="u140878">linear_coeff_of_product</a><a href="#u140879" data-anchor="u140879">low_degree_monomial_classification</a><a href="#u140880" data-anchor="u140880">kahler_zero_implies_two_div_main</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

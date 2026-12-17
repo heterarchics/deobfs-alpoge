@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/matrix_laurent_series_approximation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/matrix_laurent_series_approximation.lean (project-06; old path P/M35068.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M35068.lean" data-proposed="Modules/matrix_laurent_series_approximation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/matrix_laurent_series_approximation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/matrix_laurent_series_approximation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M35068.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/matrix_laurent_series_approximation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M35068.lean</code> · old module <code>P.M35068</code> · proposed module <code>Modules.matrix_laurent_series_approximation</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">104 lines</span>
+    <span class="pill">4,900 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-04/P/M35068.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/fourier_transform_on_matrices.html">Modules/fourier_transform_on_matrices.lean</a> <span class="small muted">old: P/M19468.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/finite_dimensional_alg_closure.html">Modules/finite_dimensional_alg_closure.lean</a> <span class="small muted">old: P/M55904.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u200527"><span class="mini-kind">theorem</span> laurent_series_scalar_coeff</a></li><li><a href="#u200528"><span class="mini-kind">theorem</span> laurent_series_product_vanishing</a></li><li><a href="#u200529"><span class="mini-kind">theorem</span> laurent_series_product_leading_coeff</a></li><li><a href="#u200530"><span class="mini-kind">theorem</span> laurent_series_power_coeff_vanishing</a></li><li><a href="#u200531"><span class="mini-kind">theorem</span> laurent_series_polynomial_approximation</a></li><li><a href="#u200532"><span class="mini-kind">theorem</span> matrix_laurent_series_approximation</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u200527" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200527">laurent_series_scalar_coeff</a><span class="pill private">private</span><code class="decl-old">w387988.w764445</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M35068.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem laurent_series_scalar_coeff {K : Type*} [Field K] (c : K) (x : LaurentSeries K) (n : ℤ) :
+    (algebraMap K (LaurentSeries K) c * x).coeff n = c * x.coeff n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w764445 {K : Type*} [Field K] (c : K) (x : LaurentSeries K) (n : ℤ) :
+    (algebraMap K (LaurentSeries K) c * x).coeff n = c * x.coeff n</pre></details><div class="docstring"><p class="stmt">The n-th coefficient of (c · x_algebraic_group_decomposition) in LaurentSeries K equals c times the n-th coefficient of x.</p><p class="mean">Scalar multiplication commutes with coefficient extraction in Laurent series.</p></div><div class="decl-meta small muted">lines 12–15 · proof 107 B · sig 155 B · tags: Laurent_series, coefficient, scalar</div></section><section class="decl" id="u200528" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200528">laurent_series_product_vanishing</a><span class="pill private">private</span><code class="decl-old">w387988.w496216</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M35068.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem laurent_series_product_vanishing {K : Type*} [Field K] {x y : LaurentSeries K} {a b : ℤ}
+    (hx : ∀ n &lt; a, x.coeff n = 0) (hy : ∀ n &lt; b, y.coeff n = 0) {n : ℤ} (hn : n &lt; a + b) :
+    (x * y).coeff n = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w496216 {K : Type*} [Field K] {x y : LaurentSeries K} {a b : ℤ}
+    (hx : ∀ n &lt; a, x.coeff n = 0) (hy : ∀ n &lt; b, y.coeff n = 0) {n : ℤ} (hn : n &lt; a + b) :
+    (x * y).coeff n = 0</pre></details><div class="docstring"><p class="stmt">If x_algebraic_group_decomposition has support bounded below by a and y by b, then (x_algebraic_group_decomposition·y) has support bounded below by a+b.</p><p class="mean">The product of Laurent series has valuation at_matrix_step_filtration_foundations least the sum of valuations.</p></div><div class="decl-meta small muted">lines 17–26 · proof 224 B · sig 203 B · tags: Laurent_series, valuation, product</div></section><section class="decl" id="u200529" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200529">laurent_series_product_leading_coeff</a><span class="pill private">private</span><code class="decl-old">w387988.w970724</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M35068.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem laurent_series_product_leading_coeff {K : Type*} [Field K] {x y : LaurentSeries K} {a b : ℤ}
+    (hx : ∀ n &lt; a, x.coeff n = 0) (hy : ∀ n &lt; b, y.coeff n = 0) :
+    (x * y).coeff (a + b) = x.coeff a * y.coeff b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w970724 {K : Type*} [Field K] {x y : LaurentSeries K} {a b : ℤ}
+    (hx : ∀ n &lt; a, x.coeff n = 0) (hy : ∀ n &lt; b, y.coeff n = 0) :
+    (x * y).coeff (a + b) = x.coeff a * y.coeff b</pre></details><div class="docstring"><p class="stmt">If x_algebraic_group_decomposition has support bounded below by a and y by b, then the (a+b)-th coefficient of x_algebraic_group_decomposition·y equals x.coeff(a)·y.coeff(b).</p><p class="mean">The leading coefficient of a Laurent series product is the product of leading coefficients.</p></div><div class="decl-meta small muted">lines 28–44 · proof 596 B · sig 202 B · tags: Laurent_series, valuation, product, leading_coefficient</div></section><section class="decl" id="u200530" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200530">laurent_series_power_coeff_vanishing</a><span class="pill private">private</span><code class="decl-old">w387988.w664167</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M35068.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem laurent_series_power_coeff_vanishing {K : Type*} [Field K] {J : LaurentSeries K}
+    (w513829 : J.coeff (-1) = 1) (hJ&#x27; : ∀ n &lt; -1, J.coeff n = 0) (k : ℕ) :
+    (∀ n &lt; -(k : ℤ), (J ^ k).coeff n = 0) ∧ (J ^ k).coeff (-(k : ℤ)) = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w664167 {K : Type*} [Field K] {J : LaurentSeries K}
+    (w513829 : J.coeff (-1) = 1) (hJ&#x27; : ∀ n &lt; -1, J.coeff n = 0) (k : ℕ) :
+    (∀ n &lt; -(k : ℤ), (J ^ k).coeff n = 0) ∧ (J ^ k).coeff (-(k : ℤ)) = 1</pre></details><div class="docstring"><p class="stmt">For a Laurent series J_universal_polynomial_resultant_and_growth_bounds with coeff(-1)=1 and zero coefficients below -1, J_universal_polynomial_resultant_and_growth_bounds^k_flat_polynomial_setup has zero coefficients below -k_flat_polynomial_setup and coeff(-k_flat_polynomial_setup)=1.</p><p class="mean">Leading coefficient behavior of powers of a normalized Laurent series.</p></div><div class="decl-meta small muted">lines 46–61 · proof 442 B · sig 228 B · tags: laurent_series, coefficients, power</div></section><section class="decl" id="u200531" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200531">laurent_series_polynomial_approximation</a><span class="pill private">private</span><code class="decl-old">w387988.w106769</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M35068.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem laurent_series_polynomial_approximation {K : Type*} [Field K] {J : LaurentSeries K}
+    (w513829 : J.coeff (-1) = 1) (hJ&#x27; : ∀ n &lt; -1, J.coeff n = 0) (k : ℕ) :
+    ∀ a : LaurentSeries K, (∀ n &lt; 1 - (k : ℤ), a.coeff n = 0) →
+      ∃ P : Polynomial K, ∀ n &lt; 1, (a - Polynomial.aeval J P).coeff n = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w106769 {K : Type*} [Field K] {J : LaurentSeries K}
+    (w513829 : J.coeff (-1) = 1) (hJ&#x27; : ∀ n &lt; -1, J.coeff n = 0) (k : ℕ) :
+    ∀ a : LaurentSeries K, (∀ n &lt; 1 - (k : ℤ), a.coeff n = 0) →
+      ∃ P : Polynomial K, ∀ n &lt; 1, (a - Polynomial.aeval J P).coeff n = 0</pre></details><div class="docstring"><p class="stmt">Given J_universal_polynomial_resultant_and_growth_bounds as above and a Laurent series a vanishing below 1-k_flat_polynomial_setup, there exists a polynomial P such that a - P(J_universal_polynomial_resultant_and_growth_bounds) vanishes below 1.</p><p class="mean">polynomial.coefficient_matrix approximation_predicate_transfer_bounds of Laurent series modulo low-order terms.</p></div><div class="decl-meta small muted">lines 63–80 · proof 741 B · sig 297 B · tags: laurent_series, polynomial, approximation</div></section><section class="decl" id="u200532" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u200532">matrix_laurent_series_approximation</a><code class="decl-old">w387988.w117912</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M35068.lean&amp;line=82">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_laurent_series_approximation {K : Type*} [Field K] {r : ℕ}
+    (Φ : Matrix (Fin r) (Fin r) (LaurentSeries K)) (hΦ : Φ.det ≠ 0) {J : LaurentSeries K}
+    (w513829 : J.coeff (-1) = 1) (hJ&#x27; : ∀ n &lt; -1, J.coeff n = 0) :
+    ∃ N : ℕ, ∀ v : Fin r → LaurentSeries K, ∃ P : Fin r → Polynomial K, ∀ i (n : ℤ),
+      n &lt; -(N : ℤ) → (v i - ∑ l, Polynomial.aeval J (P l) * Φ l i).coeff n = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w117912 {K : Type*} [Field K] {r : ℕ}
+    (Φ : Matrix (Fin r) (Fin r) (LaurentSeries K)) (hΦ : Φ.det ≠ 0) {J : LaurentSeries K}
+    (w513829 : J.coeff (-1) = 1) (hJ&#x27; : ∀ n &lt; -1, J.coeff n = 0) :
+    ∃ N : ℕ, ∀ v : Fin r → LaurentSeries K, ∃ P : Fin r → Polynomial K, ∀ i (n : ℤ),
+      n &lt; -(N : ℤ) → (v i - ∑ l, Polynomial.aeval J (P l) * Φ l i).coeff n = 0</pre></details><div class="docstring"><p class="stmt">For an invertible matrix of Laurent series Φ and J_universal_polynomial_resultant_and_growth_bounds as above, there exists N such that any vector can be approximated by polynomial combinations of Φ modulo terms below -N.</p><p class="mean">Simultaneous polynomial approximation_predicate_transfer_bounds for systems of Laurent series equations.</p></div><div class="decl-meta small muted">lines 82–109 · proof 1160 B · sig 399 B · tags: laurent_series, matrix, approximation, linear_system</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u200527" data-anchor="u200527">laurent_series_scalar_coeff</a><a href="#u200528" data-anchor="u200528">laurent_series_product_vanishing</a><a href="#u200529" data-anchor="u200529">laurent_series_product_leading_coeff</a><a href="#u200530" data-anchor="u200530">laurent_series_power_coeff_vanishing</a><a href="#u200531" data-anchor="u200531">laurent_series_polynomial_approximation</a><a href="#u200532" data-anchor="u200532">matrix_laurent_series_approximation</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

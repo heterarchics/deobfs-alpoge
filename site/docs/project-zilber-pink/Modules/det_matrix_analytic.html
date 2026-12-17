@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/det_matrix_analytic.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/det_matrix_analytic.lean (project-zilber-pink; old path P/M08131.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M08131.lean" data-proposed="Modules/det_matrix_analytic.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/det_matrix_analytic.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/det_matrix_analytic.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M08131.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/det_matrix_analytic.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08131.lean</code> · old module <code>P.M08131</code> · proposed module <code>Modules.det_matrix_analytic</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">112 lines</span>
+    <span class="pill">9,527 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/star_matrix_relations.html">Modules/star_matrix_relations.lean</a> <span class="small muted">old: P/M23222.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/main_conjunction_galois_descent_framework.html">Modules/main_conjunction_galois_descent_framework.lean</a> <span class="small muted">old: P/M76333.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u304553"><span class="mini-kind">theorem</span> det_matrix_analytic</a></li><li><a href="#u304554"><span class="mini-kind">theorem</span> surjective_map_from_nonvanishing</a></li><li><a href="#u304555"><span class="mini-kind">theorem</span> evaluation_transfer_between_bases</a></li><li><a href="#u304556"><span class="mini-kind">theorem</span> arc_relation_property_under_structural_hypotheses</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u304553" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u304553">det_matrix_analytic</a><code class="decl-old">w581521.w240050.S.w635735</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M08131.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem det_matrix_analytic (M : Matrix (Fin K.N) (Fin D.n) ℂ) (q : ℂ × (Fin K.N → ℂ)) : AnalyticAt ℂ (fun q =&gt; (M * K.v795964 q).det) q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w635735 (M : Matrix (Fin K.N) (Fin D.n) ℂ) (q : ℂ × (Fin K.N → ℂ)) : AnalyticAt ℂ (fun q =&gt; (M * K.v795964 q).det) q</pre></details><div class="docstring"><p class="stmt">The determinant of M times a certain vector-valued function is analytic at_matrix_step_filtration_foundations each point.</p><p class="mean">Establishes analyticity of a determinant expression.</p></div><div class="decl-meta small muted">lines 12–15 · proof 414 B · sig 136 B · tags: analytic, determinant, matrix, complex</div></section><section class="decl" id="u304554" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u304554">surjective_map_from_nonvanishing</a><code class="decl-old">w581521.w240050.S.v403300</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M08131.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem surjective_map_from_nonvanishing (w393737 : w950512) (s0 : s ≠ 0) (v : Fin K.N → ℂ) : Function.Surjective (K.V · (s, v))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v403300 (w393737 : w950512) (s0 : s ≠ 0) (v : Fin K.N → ℂ) : Function.Surjective (K.V · (s, v))</pre></details><div class="docstring"><p class="stmt">Under the given hypotheses, the map V(·)(s,v) is surjective.</p><p class="mean">Proves surjectivity of a constructed map.</p></div><div class="decl-meta small muted">lines 17–22 · proof 221 B · sig 111 B · tags: surjective, function, mapping</div></section><section class="decl" id="u304555" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u304555">evaluation_transfer_between_bases</a><code class="decl-old">w581521.w240050.S.w946033</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M08131.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem evaluation_transfer_between_bases (w266215 : analytic_continuation_relation) (w393737 : w950512) (w367541 : jet_bundle_axioms) (w764832 : w920562) (c : w773707 D) (w630743 : K.w031389 c k θ θ&#x27;)
+    (w030712 : ∀ a b, K.J c (k * m) (G · a b) (G&#x27; · a b)) (op : v522024 D S) (pc : IsPreconnected S) (m0 : c.y&#x27; ∈ S)
+    (ho : ∀ x ∈ S, (∀ i, analytic_at_point_galois_descent_framework D (θ&#x27; · i) x) ∧ ∀ a b, analytic_at_point_galois_descent_framework D (G&#x27; · a b) x) : ∀ q ∈ w915899 K S,
+    (∀ P, (∀ q ∈ w915899 K D.X, eval (fun i =&gt; K.hat k (θ · i) q) P = 0) → eval₂ (c.σ : ℂ →+* ℂ) (fun i =&gt; K.hat k (θ&#x27; · i) q) P = 0) ∧
+    ∀ Q, (∀ q ∈ w915899 K D.X, w718370 K Q k m (.id ℂ) 1 θ G (v407895 K · q) q) →
+      w718370 K Q k m c.σ c.h θ&#x27; G&#x27; (fun L =&gt; K.lam c * q.1⁻¹ * (L.map c.σ * c.h⁻¹ * K.v795964 q).det) q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w946033 (w266215 : w367718) (w393737 : w950512) (w367541 : w410158) (w764832 : w920562) (c : w773707 D) (w630743 : K.w031389 c k θ θ&#x27;)
+    (w030712 : ∀ a b, K.J c (k * m) (G · a b) (G&#x27; · a b)) (op : v522024 D S) (pc : IsPreconnected S) (m0 : c.y&#x27; ∈ S)
+    (ho : ∀ x ∈ S, (∀ i, w608761 D (θ&#x27; · i) x) ∧ ∀ a b, w608761 D (G&#x27; · a b) x) : ∀ q ∈ w915899 K S,
+    (∀ P, (∀ q ∈ w915899 K D.X, eval (fun i =&gt; K.hat k (θ · i) q) P = 0) → eval₂ (c.σ : ℂ →+* ℂ) (fun i =&gt; K.hat k (θ&#x27; · i) q) P = 0) ∧
+    ∀ Q, (∀ q ∈ w915899 K D.X, w718370 K Q k m (.id ℂ) 1 θ G (v407895 K · q) q) →
+      w718370 K Q k m c.σ c.h θ&#x27; G&#x27; (fun L =&gt; K.lam c * q.1⁻¹ * (L.map c.σ * c.h⁻¹ * K.v795964 q).det) q</pre></details><div class="docstring"><p class="stmt">Under extensive algebraic hypotheses, evaluation conditions on one basis imply corresponding conditions on another via a ring homomorphism.</p><p class="mean">Transfers polynomial evaluation conditions between different bases.</p></div><div class="decl-meta small muted">lines 25–58 · proof 2775 B · sig 753 B · tags: evaluation, algebraic_transfer, ring_homomorphism</div></section><section class="decl" id="u304556" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u304556">arc_relation_property_under_structural_hypotheses</a><code class="decl-old">w581521.w240050.S.w124419</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M08131.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem arc_relation_property_under_structural_hypotheses (ch : N.w722121) (w109143 : N.w781405) (w266215 : analytic_continuation_relation) (w393737 : w950512) (w367541 : jet_bundle_axioms) (w419095 : w777587) (it : analytic_function_axioms) (w764832 : w920562) : w830746</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w124419 (ch : N.w722121) (w109143 : N.w781405) (w266215 : w367718) (w393737 : w950512) (w367541 : w410158) (w419095 : w777587) (it : w291498) (w764832 : w920562) : w830746</pre></details><div class="docstring"><p class="stmt">Under structural hypotheses on F and related objects, the arc relation property holds_free_lattice_evaluation for the iterate step.</p><p class="mean">Derives arc relation property from structural hypotheses on F.</p></div><div class="decl-meta small muted">lines 60–115 · proof 4448 B · sig 180 B · tags: arc relations, structural hypotheses, property derivation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u304553" data-anchor="u304553">det_matrix_analytic</a><a href="#u304554" data-anchor="u304554">surjective_map_from_nonvanishing</a><a href="#u304555" data-anchor="u304555">evaluation_transfer_between_bases</a><a href="#u304556" data-anchor="u304556">arc_relation_property_under_structural_hypotheses</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

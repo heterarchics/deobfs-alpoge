@@ -1,0 +1,129 @@
+{
+ "spine": "project-03__UniformMordellCountSharp",
+ "project": "project-03",
+ "statement": "UniformMordellCountSharp",
+ "status": "ok",
+ "prompt_est_tokens": 4815,
+ "result": {
+  "statement_plain": "Uniform point-count bound (the `Count` half of the library): for every number field F and every smooth, proper, geometrically integral curve C of relative dimension 1 over F whose genus is at least 2, the number of F-rational points of C — the type `C.Point` of sections over the closed point of Spec O_F — is at most ack(11, genus(C) + [F : ℚ] + 5). Equivalently, `UniformMordellCountSharp.Count` holds, i.e. `Arithmetic.SmoothCurve.UniformPoints (fun b => ack 11 (b + 5))`. The companion `Model` statement (a uniform height bound via `Arithmetic.CurveBounds.strongBound`) is not addressed by this spine.",
+  "proof_sketch": "The spine proves `UniformMordellCountSharp.Count` by transporting the goal from the public curve structure to an internal twin, then lifting an abstract function-field bound to curves. All steps are term-level; the only genuine mathematics sits in the opaque leaves `w395860` and `w852761.degree`.\n\n1. **Definitional identification of the auxiliary data.** `w767795.w685450` (smooth_curve_field_correspondence) records, as a triple conjunction proved by `⟨rfl, rfl, rfl⟩`, that the public definitions `SmoothCurve.formsOn`, `SmoothCurve.constants`, `SmoothCurve.localRing` are definitionally equal to the internal twins `w439130.w285463.w334086`, `.v996365`, `.w461946`. Since `genus` is `finrank F C.forms` built from these, the genus and point data of a public curve and an internal curve coincide by unfolding. (This lemma is documentation-grade; the final proof does not syntactically invoke it.)\n\n2. **Repackaging conversions between the two curve structures.** `w767795.w479329` (to_external_smooth_curve) is an `abbrev` sending `C : SmoothCurve F` to `w439130.w285463.mk F _ C.X C.hom C.smooth C.proper C.integral`; `w767795.w804694` (of_external_smooth_curve) is the reverse `abbrev`. `w767795.inverse` (smooth_curve_inverse_inverse) proves that these conversions are mutually inverse on the nose (`⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩`) and that the complexity field is preserved: `(w479329 C).w236986 = C.genus` by `rfl`.\n\n3. **Transport of the point bound.** `w767795.points` (uniform_points_equivalence) proves `UniformPoints G ↔ w439130.w285463.w190998 G` for every bound function `G : ℕ → ℕ`, by the two-term proof `⟨fun h F _ _ C => @h F _ _ (w804694 C), fun h F _ _ C => @h F _ _ (w479329 C)⟩`: each direction just feeds the converted curve to the other predicate. The conversions are definitional, so no genus/cardinality rewriting is needed at this stage.\n\n4. **Specialization to the Ackermann bound.** `w767795.w118672` (uniform_mordell_count_sharp_iff_ackermann_growth) is exactly `points (fun b => ack 11 (b + 5))`, i.e. `Count ↔ w439130.w285463.w173159` (stated with a `type_of%` wrapper around the internal theorem's type).\n\n5. **The internal Ackermann bound.** `w439130.w285463.w173159` (ackermann_shifted_growth) is the one-line term `w616194 w002636.w540378`, composing the lifting lemma with the abstract Ackermann bound.\n\n6. **Lifting the abstract bound to curves.** `w439130.w285463.w616194` (growth_condition_implies_growth_condition2) proves `w101778 G → w190998 G`. Given `h : w101778 G`, a number field F, and a curve `C : w285463 F` with `two : 2 ≤ C.w236986`, it applies the translation lemma `w131481 C` to obtain `⟨w482450 : w030724 F C.field, gen : C.w236986 = w387988.w897473.w236986 F C.field, card : ENat.card C.v294081 = (v566686 F C.field).encard⟩`, rewrites `gen` in the hypothesis and goal, and closes with `card ▸ h F _ w482450 two`. This is the only step with real tactic content (`obtain`, `rw`, `▸`).\n\n7. **The translation lemma.** `w439130.w285463.w131481` (class_group_and_unit_rank_properties) derives the three translation facts from the conjunction `w395860 F C` (m16073_conjunction_holds, of type `w731238`, body not shown): it destructs `⟨h, w382262, -, e, -⟩ := w395860 F C` and returns `⟨h, congrArg (fun N : Submodule F _ => finrank F N) w382262, ENat.card_congr e⟩`. Thus the curve complexity equals the function-field genus via `congrArg finrank` on a submodule equality, and the point cardinality equals the encard of the small-valuation-subring set via an explicit type equivalence `e`.\n\n8. **The abstract Ackermann bound.** `w439130.w002636.w540378` (ack11_shift_degree) is the one-line term `w852761.degree`, establishing `w101778 (fun g => ack 11 (g + 5))`: for number fields F and extensions K with `w030724 F K` and genus ≥ 2, `(v566686 F K).encard ≤ ack 11 (genus + [F:ℚ] + 5)`. Its body is not provided; this is the only substantive analytic/combinatorial input and it is entirely hidden.\n\n9. **Assembly.** The final theorem `w767795.w765667` (uniform_mordell_count_sharp_holds) is the single term `w118672.mpr _root_.w439130.w285463.w173159`, completing the proof of `Count`.\n\nNote: the public file also defines `Model` and `Statement := Count ∧ Model`, but nothing in this spine proves `Model`; the target established here is only `Count`. The declarations from `w357961.*` (Skolem-problem machinery) appearing in the source dump are unrelated module noise and play no role.",
+  "key_lemmas": [
+   {
+    "lean": "w767795.w685450",
+    "claim": "The public definitions `SmoothCurve.formsOn`, `SmoothCurve.constants`, `SmoothCurve.localRing` are definitionally equal (`rfl`) to the internal twins `w439130.w285463.w334086`, `.v996365`, `.w461946`.",
+    "role": "Documents that genus/point data agree between the two curve structures; auxiliary, not invoked by the final term."
+   },
+   {
+    "lean": "w767795.w479329",
+    "claim": "`abbrev` converting `SmoothCurve F` to `w439130.w285463 F` by repackaging `X, hom, smooth, proper, integral`.",
+    "role": "Forward direction of the curve-structure equivalence used in `points`."
+   },
+   {
+    "lean": "w767795.w804694",
+    "claim": "`abbrev` converting `w439130.w285463 F` to `SmoothCurve F` by repackaging the same fields.",
+    "role": "Backward direction of the curve-structure equivalence used in `points`."
+   },
+   {
+    "lean": "w767795.inverse",
+    "claim": "The two conversions are mutually inverse on the nose (`rfl`), and `(w479329 C).w236986 = C.genus`.",
+    "role": "Confirms the structures are definitionally interchangeable; genus is preserved."
+   },
+   {
+    "lean": "w767795.points",
+    "claim": "For every `G : ℕ → ℕ`, `UniformPoints G ↔ w439130.w285463.w190998 G`.",
+    "role": "Transports the uniform point bound between public and internal formulations by feeding converted curves to each predicate."
+   },
+   {
+    "lean": "w767795.w118672",
+    "claim": "`Count ↔ w439130.w285463.w173159`, obtained as `points (fun b => ack 11 (b + 5))`.",
+    "role": "Reduces the goal `Count` to the internal Ackermann theorem."
+   },
+   {
+    "lean": "w439130.w285463.w173159",
+    "claim": "`w190998 (fun b => ack 11 (b + 5))`, proved as `w616194 w002636.w540378`.",
+    "role": "The internal uniform point bound for the Ackermann function."
+   },
+   {
+    "lean": "w439130.w285463.w616194",
+    "claim": "For any `G`, `w101778 G → w190998 G`: given a curve C of complexity ≥ 2, `w131481 C` rewrites complexity and point cardinality into function-field invariants, then applies the abstract bound.",
+    "role": "Lifts the abstract function-field bound to the curve-level statement; the only tactic-driven step in the chain."
+   },
+   {
+    "lean": "w439130.w285463.w131481",
+    "claim": "For `C : w285463 F` over a number field F: `w030724 F C.field`, `C.w236986 = w387988.w897473.w236986 F C.field` (via `congrArg finrank` on a submodule equality from `w395860 F C`), and `ENat.card C.v294081 = (v566686 F C.field).encard` (via `ENat.card_congr` of an equivalence from `w395860 F C`).",
+    "role": "Key translation from curve data to function-field invariants."
+   },
+   {
+    "lean": "w439130.w002636.w540378",
+    "claim": "`w101778 (fun g => ack 11 (g + 5))`, proved by `w852761.degree`.",
+    "role": "Establishes the abstract Ackermann bound at the function-field level; the sole substantive input, whose body is not shown."
+   },
+   {
+    "lean": "w767795.w765667",
+    "claim": "`UniformMordellCountSharp.Count`, proved as `w118672.mpr w439130.w285463.w173159`.",
+    "role": "Final theorem of the spine."
+   },
+   {
+    "lean": "w439130.w285463.w395860",
+    "claim": "A conjunction `w731238` supplying, among other components, the submodule equality `w382262` and the equivalence `e` used by `w131481`.",
+    "role": "Source of the translation data; body not provided."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding / `rfl` identification of duplicated structures and definitions (the two curve structures and the three auxiliary definitions are definitionally equal).",
+   "Structure repackaging via `abbrev` conversions, with mutual inverses proved by `rfl`.",
+   "Predicate transport: an iff between two universally quantified bounds, proved by applying each side to the converted curve.",
+   "Rewriting cardinalities and ranks: `congrArg finrank` on a submodule equality and `ENat.card_congr` on a type equivalence.",
+   "Composition of implications: `w616194 ∘ w540378` yields the internal bound; `.mpr` of an iff yields the final theorem.",
+   "Ackermann-function growth bound (opaque, hidden in `w852761.degree`)."
+  ],
+  "verbosity_notes": [
+   "`w767795.w118672` is literally `points _` — a pure restatement wrapper around the specialization.",
+   "`w767795.w765667` is a one-line term `w118672.mpr w173159`; the whole final theorem could be written as a direct composition.",
+   "`w439130.w285463.w173159` and `w439130.w002636.w540378` are one-line wrappers (`w616194 w540378` and `w852761.degree` respectively) that add naming but no content.",
+   "`w767795.w685450` and `w767795.inverse` are conjunctions of `rfl` facts — boilerplate documentation of definitional equality; `w685450` is not even used by the final proof term.",
+   "The `type_of%` wrapper in the statement of `w118672` is an elaboration artifact, not mathematics.",
+   "The genuinely mathematical content is concentrated in `w616194` (rewrite + `▸`), `w131481` (destructuring `w395860`), and the unseen leaves `w395860` and `w852761.degree`."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w767795.w118672",
+    "why": "It is exactly `points (fun b => ack 11 (b + 5))`; the final theorem could apply `points` directly instead of going through this iff."
+   },
+   {
+    "lean": "w767795.w765667",
+    "why": "One-line term wrapper; could be replaced by `(points _).mpr (w616194 w540378)` inline."
+   },
+   {
+    "lean": "w439130.w285463.w173159",
+    "why": "Pure alias for `w616194 w002636.w540378`; adds no content."
+   },
+   {
+    "lean": "w439130.w002636.w540378",
+    "why": "Pure alias for `w852761.degree`; adds no content."
+   },
+   {
+    "lean": "w767795.w685450",
+    "why": "Documentation-grade `rfl` conjunction not used by the final proof; could be deleted or kept only as a comment."
+   }
+  ],
+  "remaining_gaps": [
+   "The body of `w852761.degree` (which proves `w101778 (fun g => ack 11 (g+5))`, i.e. `ack11_shift_degree`) was not provided; the actual analytic/combinatorial content of the Ackermann bound is hidden there.",
+   "The body of `w439130.w285463.w395860` (of type `w731238`), the source of the translation lemma `w131481`, is not seen; in particular the explicit equivalence used for `ENat.card_congr` and the submodule equality used for `congrArg finrank` are open.",
+   "The definitions of `w030724` (transcendental extension with trivial residues), `v566686` (small valuation subrings), `w387988.w897473.w236986` (function-field genus), `w439130.w285463.w236986` (curve complexity), and `w439130.w285463.v294081` (sections over the closed point) are only signatures/prose; their Lean bodies are not seen.",
+   "The glossary names for `w131481` (class_group_and_unit_rank_properties) and `w395860` (m16073_conjunction_holds) suggest class-group/axiom content that does not obviously match the curve-to-function-field translation role; this naming mismatch is unresolved.",
+   "The `Model` half of `Statement` (uniform height bound via `Arithmetic.CurveBounds.strongBound = ack 18 (g+5)`) is not proved anywhere in this spine; it is unclear whether it is proved elsewhere or whether the intended target is only `Count`.",
+   "The `w357961.*` declarations (Skolem-problem machinery) appearing in the source dump are unrelated noise and were ignored."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 12855,
+  "total_tokens": 19067,
+  "completion_tokens": 6212,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1742
+  }
+ },
+ "finish_reason": "stop"
+}

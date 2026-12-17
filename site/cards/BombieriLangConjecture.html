@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BombieriLangConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Result card for BombieriLangConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Heights, Vojta &amp; Bombieri–Lang</span><span class="pill">score 2.90/5 · rank 16</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-01.html">project-01</a> · <a href="../dossiers/project-05.html">project-05</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-05__BombieriLangConjecture.html">project-05__BombieriLangConjecture</a> · <a href="../proofs/project-01__BombieriLangConjecture.html">project-01__BombieriLangConjecture</a></p>
+<p class="small"><a href="../glossary.html?q=BombieriLangConjecture">Glossary search</a> · <a href="../assets/files/statements/BombieriLangConjecture.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>BombieriLangConjecture</h1>
+<blockquote>
+<p>Bombieri–Lang bound (qualitative plus ack-17 effective form) and the Lang–Vojta finiteness conjunction.</p>
+</blockquote>
+
+<p><strong>Area:</strong> Heights, Vojta &amp; Bombieri–Lang · <strong>Non-triviality:</strong> 2.90/5 (rank 16 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-01, project-05</p>
+<h2>Plain statement</h2>
+<p>The public target <code>BombieriLangConjecture.Statement</code> is the conjunction <code>BombieriLangBound ∧ LangVojtaFiniteness</code>. The supplied spine proves the first conjunct, <code>BombieriLangBound</code> (glossary name <code>bombieri_lang_bound_from_fueter_polya</code>), which is itself the conjunction of: (1) a qualitative Bombieri–Lang/Vojta statement (<code>BombieriLang</code>, internal twin <code>property_v_valuation_ring_extension</code>): for every number field k, every projective variety V over k of general type (dimension n &gt; 0, <code>IsGeneralType</code>/<code>satisfies_global_condition</code>), and every number field F with a k-algebra structure, the F-rational points of V are not dense (<code>has_nullstellary_property</code>: some homogeneous form outside the ideal vanishes on all F-points); and (2) an effective version with explicit bound function G(g) = ack 17 (g + 5) (<code>BombieriLangWith</code> … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-01</code>, <code>project-05</code> (2 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-05__BombieriLangConjecture</code> (high; primary); <code>project-01__BombieriLangConjecture</code> (medium)</li>
+<li><strong>Coverage:</strong> project-05&#39;s spine proves the first conjunct <code>BombieriLangBound</code>; project-01&#39;s spine proves the second conjunct <code>LangVojtaFiniteness</code>. No supplied spine proves the full conjunction.</li>
+<li><strong>Variants:</strong> 2 alternative outline gloss(es) recorded; they may cover different conjuncts/projects.</li>
+<li>Outlines split conjuncts/projects; not independent proofs.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<p>Layer 2 — the Ackermann growth bound <code>w439130.w117275.w197047</code>. 6. Claim: for all i, g, <code>w126701^[i] w958404 g ≤ ack (14+i) (g+5)</code>. Induction on i. Base case: <code>w803773</code> (a monotone f with <code>x+5 ≤ f x</code> satisfies <code>f (b+5) ≤ f^[5] b</code>) applied to <code>ack 13</code>, using <code>ack_mono_right 13</code> and `x+5 … <em>(condensed)</em></p>
+<p>Layer 4 — assembly. 13. <code>w439130.w534333.w602599 : w610358 := w701184 _ w805179</code> instantiates the deduction at the Ackermann bound. Finally <code>w453711.w765667 : BombieriLangBound := w453711.iff.2 ⟨w602599, w805179⟩</code> proves the public conjunction. The remaining public conjunct <code>LangVojtaFiniteness</code> is not addressed by the spine.</p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 21 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w453711.w765667</code></td>
+<td>BombieriLangBound holds.</td>
+<td>Final assembly of the …</td>
+</tr>
+<tr>
+<td><code>w453711.iff</code></td>
+<td>BombieriLangBound ↔ (w610358 ∧ w513902 (fun g =&gt; …</td>
+<td>Reduces the public goal …</td>
+</tr>
+<tr>
+<td><code>w439130.w534333.v940478</code></td>
+<td>w451509, whose fourth component is w513902 w958404.</td>
+<td>Black-box source of the …</td>
+</tr>
+<tr>
+<td><code>w439130.V.w052580.w701184</code></td>
+<td>∀ G, w513902 G → w610358 (effective ⇒ …</td>
+<td>Main deduction: builds θ …</td>
+</tr>
+<tr>
+<td><code>w439130.w534333.w602599</code></td>
+<td>w610358 := w701184 _ w805179.</td>
+<td>Instantiates the deduction at …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional transport: twelve definitions matched by rfl; structure conversions field-by-field and mutually inverse by …</li>
+<li>Projection from a large conjunction (w451509) to extract the effective height bound at the …</li>
+<li>Monotonicity of degree/coefficient bounds (w586498, w175792) to upgrade Exceptional/AlgOfSize/QuotOfSize levels.</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.90 / 5</strong> (raw 2.261; rank 16 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>C</code> 0.75 (3.00; tower&gt;=4 / Ackermann 6-17 / iterated exponent / large constant chain)</li>
+<li><code>L</code> 0.54 (2.69; mean outline 4,306 chars)</li>
+<li>Components: L 2.69, S 2.15, N 1.16, D 3.50, C 3.00, P 1.67, X 1.35.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1, medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 12 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>The public target Statement includes LangVojtaFiniteness (LangVojtaGenerated ∧ HyperbolicFinite), but no supplied declaration proves …</li>
+<li>The glossary lists w941856 both as bounding w958404 g by the 16th Ackermann and …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/BombieriLangConjecture.lean">statements/statements_only/BombieriLangConjecture.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-05, high):</strong> <a href="../assets/files/outlines/project-05__BombieriLangConjecture.json">stage2b/run/outlines_refined/project-05__BombieriLangConjecture.json</a> · <a href="../assets/files/outlines/project-05__BombieriLangConjecture.md">.md</a></li>
+<li><strong>Outline (project-01, medium):</strong> <a href="../assets/files/outlines/project-01__BombieriLangConjecture.json">stage2b/run/outlines_refined/project-01__BombieriLangConjecture.json</a> · <a href="../assets/files/outlines/project-01__BombieriLangConjecture.md">.md</a></li>
+<li><strong>Proof read (project-05__BombieriLangConjecture):</strong> <a href="../proofs/project-05__BombieriLangConjecture.html">proof_read/project-05__BombieriLangConjecture.md</a> · <a href="../assets/files/proof_read/project-05__BombieriLangConjecture.json">.json</a></li>
+<li><strong>Proof read (project-01__BombieriLangConjecture):</strong> <a href="../proofs/project-01__BombieriLangConjecture.html">proof_read/project-01__BombieriLangConjecture.md</a> · <a href="../assets/files/proof_read/project-01__BombieriLangConjecture.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P2 — Heights, Vojta and Bombieri–Lang)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/function_field_mul_closed.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/function_field_mul_closed.lean (project-02; old path P/M92590.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M92590.lean" data-proposed="Modules/function_field_mul_closed.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/function_field_mul_closed.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/function_field_mul_closed.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M92590.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/function_field_mul_closed.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M92590.lean</code> · old module <code>P.M92590</code> · proposed module <code>Modules.function_field_mul_closed</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">110 lines</span>
+    <span class="pill">6,643 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/mv_polynomial_lift_succ.html">Modules/mv_polynomial_lift_succ.lean</a> <span class="small muted">old: P/M22969.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/derivation_nonzero_germ.html">Modules/derivation_nonzero_germ.lean</a> <span class="small muted">old: P/M96894.lean</span></li><li><a href="../../../docs/project-02/Modules/lemma_k_prop_a.html">Modules/lemma_k_prop_a.lean</a> <span class="small muted">old: P/M93272.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u182021"><span class="mini-kind">theorem</span> function_field_mul_closed</a></li><li><a href="#u182022"><span class="mini-kind">theorem</span> function_field_inv_closed</a></li><li><a href="#u182023"><span class="mini-kind">theorem</span> extended_scheme_derivation_jacobian_condition</a></li><li><a href="#u182024"><span class="mini-kind">theorem</span> prop_implication_chain_1_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u182021" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182021">function_field_mul_closed</a><code class="decl-old">w439130.w893729.w052580.w974365.v231634</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92590.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem function_field_mul_closed {y : 𝒳} {a b : 𝒳.functionField} (ha : w784698 y a) (hb : w784698 y b) : w784698 y (a * b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v231634 {y : 𝒳} {a b : 𝒳.functionField} (ha : w784698 y a) (hb : w784698 y b) : w784698 y (a * b)</pre></details><div class="docstring"><p class="stmt">If y satisfies the predicate regular_and_invertible for both a and b in the function field_witt_vector_filtration_main, then it also holds_free_lattice_evaluation for a * b.</p><p class="mean">Closure of a predicate on function fields under multiplication.</p></div><div class="decl-meta small muted">lines 13–15 · proof 103 B · sig 112 B · tags: function field, predicate, closure</div></section><section class="decl" id="u182022" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182022">function_field_inv_closed</a><code class="decl-old">w439130.w893729.w052580.w974365.w457840</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92590.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem function_field_inv_closed {y : 𝒳} {a : 𝒳.functionField} (ha : w784698 y a) : w784698 y a⁻¹</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w457840 {y : 𝒳} {a : 𝒳.functionField} (ha : w784698 y a) : w784698 y a⁻¹</pre></details><div class="docstring"><p class="stmt">If y satisfies the predicate regular_and_invertible for a in the function field_witt_vector_filtration_main, then it also holds_free_lattice_evaluation for a⁻¹.</p><p class="mean">Closure of a predicate on function fields under inversion.</p></div><div class="decl-meta small muted">lines 17–19 · proof 68 B · sig 90 B · tags: function field, predicate, inverse</div></section><section class="decl" id="u182023" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182023">extended_scheme_derivation_jacobian_condition</a><code class="decl-old">w439130.w893729.w052580.w974365.v092244</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92590.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem extended_scheme_derivation_jacobian_condition (w537204 : w032377) (f : 𝒳 ⟶ T) {U Z : 𝒳.Opens} {V W : T.Opens} (h : U ≤ f ⁻¹ᵁ V) (g : genericPoint 𝒳 ∈ U)
+    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (θ : Ω[𝒳.functionField⁄Base f]) (a : Γ(T, V)) (b : Γ(𝒳, U))
+    (hW : W = T.basicOpen a) (morphism_evaluation_at_points : Z = 𝒳.basicOpen b) (h&#x27; : Z ≤ f ⁻¹ᵁ W) (g&#x27; : genericPoint 𝒳 ∈ Z) (y : 𝒳)
+    (hy : y ∈ Z) (H : letI := (f.appLE V U h).hom.toAlgebra
+      ∃ δ : Derivation Γ(T, V) Γ(𝒳, U) Γ(𝒳, U), derivation_is_jacobian δ ∧ w300133 δ ∧ ∀ x, D (Base f) 𝒳.functionField
+        (𝒳.presheaf.germ U _ g x) = (𝒳.presheaf.germ U _ g (δ x) : 𝒳.functionField) • θ) :
+    letI</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v092244 (w537204 : w032377) (f : 𝒳 ⟶ T) {U Z : 𝒳.Opens} {V W : T.Opens} (h : U ≤ f ⁻¹ᵁ V) (g : genericPoint 𝒳 ∈ U)
+    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (θ : Ω[𝒳.functionField⁄Base f]) (a : Γ(T, V)) (b : Γ(𝒳, U))
+    (hW : W = T.basicOpen a) (w512847 : Z = 𝒳.basicOpen b) (h&#x27; : Z ≤ f ⁻¹ᵁ W) (g&#x27; : genericPoint 𝒳 ∈ Z) (y : 𝒳)
+    (hy : y ∈ Z) (H : letI := (f.appLE V U h).hom.toAlgebra
+      ∃ δ : Derivation Γ(T, V) Γ(𝒳, U) Γ(𝒳, U), w251316 δ ∧ w300133 δ ∧ ∀ x, D (Base f) 𝒳.functionField
+        (𝒳.presheaf.germ U _ g x) = (𝒳.presheaf.germ U _ g (δ x) : 𝒳.functionField) • θ) :
+    letI</pre></details><div class="docstring"><p class="stmt">Under affine-open hypotheses and a derivation condition, concludes an opaque property for extended schemes.</p><p class="mean">Links derivation/Jacobian conditions on extended scheme morphisms.</p></div><div class="decl-meta small muted">lines 21–62 · proof 2167 B · sig 695 B · tags: algebraic-geometry, extended-scheme, derivation, jacobian</div></section><section class="decl" id="u182024" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182024">prop_implication_chain_1_holds</a><code class="decl-old">w439130.w893729.w052580.w974365</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92590.lean&amp;line=67">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prop_implication_chain_1_holds : w666398</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w974365 : w666398</pre></details><div class="docstring"><p class="stmt">States that the opaque proposition prop_implication_chain_1 is provable.</p><p class="mean">Asserts provability of an opaque trace/graded-structure implication chain.</p></div><div class="decl-meta small muted">lines 67–113 · proof 3054 B · sig 26 B · tags: opaque, implication-chain, trace, graded-structure</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u182021" data-anchor="u182021">function_field_mul_closed</a><a href="#u182022" data-anchor="u182022">function_field_inv_closed</a><a href="#u182023" data-anchor="u182023">extended_scheme_derivation_jacobian_condition</a><a href="#u182024" data-anchor="u182024">prop_implication_chain_1_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

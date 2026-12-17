@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-07__FueterPolyaConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-07__FueterPolyaConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-07__FueterPolyaConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-07.html">project-07</a> ·
+<strong>Statement:</strong> <a href="../cards/FueterPolyaConjecture.html">FueterPolyaConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-07__FueterPolyaConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-07__FueterPolyaConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-07__FueterPolyaConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-07__FueterPolyaConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>FueterPolyaConjecture.Statement is the conjunction of IntegerStatement and RationalCase. IntegerStatement asserts three facts about bivariate polynomials (BinaryPolynomial = MvPolynomial (Fin 2) ℚ, evaluated at integer pairs by integerEvaluation): (1) PairingUnique — if a bivariate real polynomial f and an equivalence e : ℕ × ℕ ≃ ℕ satisfy eval f(x,y) = e(x,y) for all naturals x,y, then 2f is one of the two quadratics (X₀+X₁)² + 3X₀ + X₁ or (X₀+X₁)² + X₀ + 3X₁; (2) NotOntoNat — no bivariate rational polynomial has its set of integer-point values equal to ℕ (viewed inside ℚ); (3) NoIntPairing — no bivariate rational polynomial&#39;s integer-evaluation map is a bijection (Set.BijOn on Set.univ) onto the range of the coercion ℤ → ℚ. RationalCase asserts NoRatPairing (no bivariate rational polynomial gives a bijection ℚ × ℚ → ℚ) and RatInjective (24 + 2·termsConst) (for every odd n exceeding that constant, (x,y) ↦ xⁿ + 3yⁿ is injective on ℚ × ℚ). The supplied spine proves only the IntegerStatement half, via the depth-0 theorem w966573.w765667; the RationalCase half (built from the large kappa-family constants) is not addressed by any supplied declaration.</p>
+<h2>Proof sketch</h2>
+<h2>Integer half of <code>FueterPolyaConjecture.Statement</code></h2>
+<p>The public goal <code>Statement</code> splits into <code>IntegerStatement ∧ RationalCase</code>. The supplied material proves only <code>IntegerStatement</code>, assembled at depth 0 by <code>w966573.w765667</code>.</p>
+<ol>
+<li><p><strong>Unfolding the public names (boilerplate bridges).</strong> <code>w966573.w685450</code> records, as a six-fold <code>⟨rfl, rfl, rfl, rfl, rfl, rfl⟩</code>, that each public definition (<code>BinaryPolynomial</code>, <code>evaluation</code>, <code>integerEvaluation</code>, <code>NotOntoNat</code>, <code>PairingUnique</code>, <code>NoIntPairing</code>) is definitionally equal to its internal twin (<code>w260135</code>, <code>ev</code>, <code>val</code>, <code>w374878</code>, <code>w237231</code>, <code>w508086</code>). <code>w966573.w118672</code> then shows by <code>rfl</code> that <code>IntegerStatement</code> is literally the conjunction of the types of <code>w154633</code>, <code>w138156</code>, <code>w399849</code>. These are pure restatement lemmas; mathematically they are transparent.</p>
+</li>
+<li><p><strong>Hypothesis J — Wronskian subgrowth bound (<code>w141201</code>).</strong> Claim: for all bivariate rational polynomials g₁, g₂ and every ε &gt; 0 there exist a nonzero H and a constant C such that for every integer point z with H(z) ≠ 0, |W(g₁,g₂)(z)| ≤ C · height(z)^ε · |g₁(z)g₂(z)|, where W is the 2×2 Jacobian-determinant <code>pderiv 0 g₁ * pderiv 1 g₂ - pderiv 1 g₁ * pderiv 0 g₂</code>. This is <code>v511422</code>, whose body is <code>w063968 _ _ w585511</code>: the main theorem <code>w063968</code> (proving the auxiliary-height-bound proposition <code>w969234</code>) applied to the Ackermann-shifted height bound <code>w585511</code>.</p>
+<p>Inside <code>w063968</code> (the only substantial proof supplied): introduce the sequences e, the construction parameters, the opaque hypothesis <code>w102697</code>, and g₁, g₂, ε. Set W := the Wronskian. If W = 0, take H = 1, C = 0 and the bound is trivial. Otherwise g₁, g₂ ≠ 0; factor each as gᵢ = C Dᵢ · map Gᵢ with Gᵢ integral (<code>w899999</code>). Build four auxiliary integral polynomials P := v812463 G₁ G₂ and Q := Sum.elim X P, with coefficient-sum bounds A l and degree bounds Dg l. Choose a large integer g ≥ 6 with (i) all Pᵢ satisfying the growth predicate <code>v992012 g</code> (eventually true by <code>w692499</code>) and (ii) Σ Dg l ≤ ε(g+1) (take g ≥ ⌈ΣDg/ε⌉₊). Let hS := w998951 be the finite set of integral polynomials of size g, E the product of its nonzero elements, and H := g₁·g₂·W·E, C := exp(K₁+K₀) with K₁ = Σ log(1+A l) and K₀ a discriminant term. H ≠ 0 since all factors are nonzero. For z with H(z) ≠ 0, the opaque hypothesis <code>w102697</code> splits into two cases: either some R ∈ hS vanishes at z — then E(z) = 0, contradicting H(z) ≠ 0 (using <code>w435731</code>, <code>w172444</code>) — or the product formula <code>w264725</code> applies. In the second case, the 2×2 determinant identity <code>w112085</code> (via <code>w608367</code>, the unit-frame computations <code>w012822</code>, <code>hunit</code>, <code>w634368</code>) identifies the Weil-frame sum <code>w449595</code> with log |W(z)/(g₁(z)g₂(z))|; the product formula <code>w982989</code> evaluates the infinite-place sum. The finite-place contributions vanish. Height bounds <code>w160270</code> give Σ logHeight₁(x l) ≤ K₁ + (ΣDg)·log height(z), yielding the logarithmic bound log |W/(g₁g₂)| ≤ K₁ + K₀ + ε·log height(z) (<code>w137697</code>); exponentiating via <code>w354342</code> converts it into the rpow bound C·height^ε. This is the essential mathematics of the integer half.</p>
+</li>
+<li><p><strong>Hypothesis K — zero-set cardinality bound (<code>w227225</code>).</strong> Claim: for nonzero H and ε &gt; 0 there is C such that any finite set T of integer points of height ≤ Y on H = 0, none lying on a nonconstant polynomially parametrized curve contained in H = 0, has |T| ≤ C·Y^ε. This is <code>w305037</code>, whose body is <code>w455070 _ w439130.w538275.w305037</code>: the main theorem <code>w455070</code> (proving <code>w357914</code> from the counting bound <code>w798334</code>) applied to the counting bound established at the iterated Ackermann composite (<code>w305037 : w798334 w527032</code>, proved from <code>w997688</code> and <code>w708293</code>). Inside <code>w455070</code>: given K satisfying the counting bound, set n := max 2 (max H.totalDegree ⌈1/ε⌉₊); apply the counting bound with the singleton variety {H} (dimension 2, total degree ≤ n), the injective embedding f z = ![z.1, z.2], and the fact <code>w892457</code> that the quotient by a principal ideal has Krull dimension ≤ 1. This gives |T| ≤ K(n)·Y^(1/(n+1)); since ⌈1/ε⌉₊ ≤ n we have 1/(n+1) ≤ ε, and <code>gcongr</code> upgrades Y^(1/(n+1)) ≤ Y^ε.</p>
+</li>
+<li><p><strong>Master lemma.</strong> <code>w067306 (J : w141201) (K : w227225) : w374878 ∧ w678157 ∧ w237231 ∧ w508086</code>, with body <code>w652370.w067306 J K</code> (a one-line delegation; the actual derivation is not supplied). Applied to <code>v511422</code> (J) and <code>w305037</code> (K) it yields all three target properties plus the unused fourth component <code>w678157</code> (bounded-below implies the density bound <code>w856689</code>).</p>
+</li>
+<li><p><strong>Projection and assembly.</strong> <code>w138156 : w374878</code> is the first projection <code>.1</code>; <code>w154633 : w237231</code> is <code>.2.2.1</code>; <code>w399849 : w508086</code> is <code>.2.2.2</code>. Finally <code>w966573.w765667 : IntegerStatement := ⟨w154633, w138156, w399849⟩</code>, matching the order in the definition of <code>IntegerStatement</code> (PairingUnique ∧ NotOntoNat ∧ NoIntPairing).</p>
+</li>
+<li><p><strong>What is missing.</strong> The <code>RationalCase</code> half — <code>NoRatPairing</code> and <code>RatInjective (24 + 2·termsConst)</code>, where <code>termsConst</code> is built from the enormous <code>kappa1</code>–<code>kappa41</code> constant family — has no proof anywhere in the supplied material. A complete proof of <code>Statement</code> would need a separate file establishing these two rational-value facts.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w966573.w685450</code> — Each public definition (BinaryPolynomial, evaluation, integerEvaluation, NotOntoNat, PairingUnique, NoIntPairing) is definitionally equal to its internal twin (w260135, ev, val, w374878, w237231, w508086). <em>(rfl bridge identifying public names with internal names; pure boilerplate.)</em></li>
+<li><code>w966573.w118672</code> — IntegerStatement = (type of w154633 ∧ type of w138156 ∧ type of w399849). <em>(rfl unfolding bridge; pure boilerplate.)</em></li>
+<li><code>w439130.v648205.w626428.w141201</code> — Hypothesis J: for all g₁,g₂ and ε&gt;0 there exist nonzero H and C with |Wronskian(z)| ≤ C·height(z)^ε·|g₁(z)g₂(z)| whenever H(z)≠0. <em>(Statement of the Wronskian subgrowth bound consumed by the master lemma.)</em></li>
+<li><code>w439130.v648205.w626428.v511422</code> — w141201 holds, by w063968 applied to the Ackermann-shifted height bound w585511. <em>(Establishes hypothesis J.)</em></li>
+<li><code>w439130.v648205.w626428.w063968</code> — The auxiliary-height-bound proposition w969234: given e, construction parameters, the opaque hypothesis w102697, and g₁,g₂,ε, produce H,C with the Wronskian bound. <em>(Core analytic engine of the integer half: resultant factorization, finite set of auxiliary polynomials, product formula over places, height bounds, exponentiation.)</em></li>
+<li><code>w439130.v648205.w626428.w227225</code> — Hypothesis K: zero-set counting bound — points of height ≤ Y on H=0 not on polynomial curves number ≤ C·Y^ε. <em>(Statement of the counting hypothesis consumed by the master lemma.)</em></li>
+<li><code>w439130.v648205.w626428.w305037</code> — w227225 holds, by w455070 applied to the counting bound w439130.w538275.w305037 at the iterated Ackermann composite. <em>(Establishes hypothesis K.)</em></li>
+<li><code>w439130.v648205.w626428.w455070</code> — w357914: any K satisfying the counting bound w798334 yields the zero-set cardinality bound w227225. <em>(Main counting theorem: instantiate at n = max 2 (totalDegree, ⌈1/ε⌉₊), singleton {H}, injective embedding, Krull-dim ≤ 1 (w892457), then Y^(1/(n+1)) ≤ Y^ε.)</em></li>
+<li><code>w439130.w538275.w305037</code> — w798334 w527032: the counting bound holds at the iterated Ackermann composite (22nd iterate of b ↦ Ack(4b+21,b+5)). <em>(Supplies the concrete rapidly-growing K needed by w455070.)</em></li>
+<li><code>w439130.v648205.w626428.w067306</code> — J → K → (w374878 ∧ w678157 ∧ w237231 ∧ w508086). <em>(Master lemma producing all three target properties plus an unused fourth component; body is a one-line delegation to w652370.w067306.)</em></li>
+<li><code>w439130.v648205.w626428.w138156</code> — w374878 (NotOntoNat) = first projection of (w067306 v511422 w305037). <em>(Extracts NotOntoNat.)</em></li>
+<li><code>w439130.v648205.w626428.w154633</code> — w237231 (PairingUnique) = third projection (.2.2.1). <em>(Extracts PairingUnique.)</em></li>
+<li><code>w439130.v648205.w626428.w399849</code> — w508086 (NoIntPairing) = fourth projection (.2.2.2). <em>(Extracts NoIntPairing.)</em></li>
+<li><code>w966573.w765667</code> — IntegerStatement := ⟨w154633, w138156, w399849⟩. <em>(Top-level theorem of the supplied spine (integer half only).)</em></li>
+<li><code>w439130.v648205.w626428.w969234.w899999</code> — Every bivariate rational polynomial g factors as g = C D · map G with G integral and D ≠ 0. <em>(Integrality normalization used inside w063968.)</em></li>
+<li><code>w439130.V.w618655.w998951</code> — For each g, the set of integral polynomials satisfying the size predicate v992012 g is finite. <em>(Finiteness of the auxiliary-polynomial set E is built from.)</em></li>
+<li><code>w439130.V.w618655.w692499</code> — Eventually in g, every integral polynomial H satisfies v992012 g H. <em>(Provides the large g making all auxiliary polynomials grow.)</em></li>
+<li><code>w439130.v648205.w626428.w892457</code> — The quotient of MvPolynomial (Fin 2) ℚ by a principal ideal generated by a nonzero H has Krull dimension ≤ 1. <em>(Dimension input to the counting bound in w455070.)</em></li>
+<li><code>w439130.v648205.w626428.w969234.w982989</code> — Product formula: Σ over infinite places of mult(v)·log(v q) = log |q|. <em>(Converts the Weil-frame sum into log |W/(g₁g₂)| in w063968.)</em></li>
+<li><code>w439130.v648205.w626428.w969234.w160270</code> — If |n| ≤ A·s^D then logHeight₁(n) ≤ log(1+A) + D·log s. <em>(Height bound feeding the logarithmic estimate in w063968.)</em></li>
+<li><code>w439130.v648205.w626428.w969234.w608367</code> — For a unimodular frame I, the determinant w015344 x v I = 1/(x(I 0)·x(I 1)). <em>(Evaluates the frame appearing in the product-formula case split.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Defitional unfolding via rfl to identify public statement names with internal twins (w685450, w118672).</li>
+<li>Case analysis on whether the Wronskian W = pderiv 0 g₁ * pderiv 1 g₂ - pderiv 1 g₁ * pderiv 0 g₂ vanishes (trivial H=1, C=0 branch).</li>
+<li>Integrality normalization: factor each rational polynomial as a rational constant times the image of an integral polynomial (w899999).</li>
+<li>Construction of auxiliary polynomials P = v812463 G₁ G₂ and a finite set hS of integral polynomials of bounded size (w998951), with E their nonzero product.</li>
+<li>Choice of a sufficiently large parameter g via filter/eventually arguments (w692499) and a ceiling bound ⌈ΣDg/ε⌉₊.</li>
+<li>Case split via the opaque hypothesis w102697: either an auxiliary factor vanishes at z (contradiction with H(z)≠0) or the product formula w264725 applies.</li>
+<li>Arakelov-style product formula: sum over infinite places (w982989) plus vanishing finite-place contributions, evaluated through the 2×2 determinant identity w112085 and frame lemma w608367.</li>
+<li>Logarithmic height bounds (w160270) summed over the frame, then exponentiation (w354342) to convert a log-bound into the rpow bound C·height^ε.</li>
+<li>Counting-bound instantiation: choose n = max 2 (totalDegree, ⌈1/ε⌉₊), apply the counting bound to the singleton {H} with the injective embedding z ↦ ![z.1,z.2], using Krull dimension ≤ 1 (w892457), then monotonicity Y^(1/(n+1)) ≤ Y^ε via gcongr.</li>
+<li>Projection of a four-fold conjunction to extract the three target properties, then anonymous-constructor assembly of IntegerStatement.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w966573.w685450 and w966573.w118672 are pure rfl restatement bridges; they add no mathematical content and could be inlined or omitted.</li>
+<li>w067306 is a one-line wrapper delegating to w652370.w067306; the actual derivation of the three properties from J and K is hidden one level deeper and not supplied.</li>
+<li>The projection theorems w138156, w154633, w399849 are single-term projections (.1, .2.2.1, .2.2.2); they could be inlined into the final assembly.</li>
+<li>The master lemma returns a fourth component w678157 (bounded-below implies density bound) that IntegerStatement never uses — mild padding.</li>
+<li>The proof of w063968 is long and heavily wrapped in <code>set</code>/<code>have</code>/<code>obtain</code> with opaque numeric names (w275744, w063846, w137697, etc.); the mathematical skeleton is about ten steps but the source is padded with definitional bookkeeping.</li>
+<li>The statement file itself contains a huge unused constant family (kappa1–kappa41, comparisonConstant, auxiliaryConstant, etc.) that only feeds the unproved RationalCase half; none of it is touched by the integer-half proof.</li>
+<li>w966573.w765667 is a trivial anonymous-constructor assembly; the real content lives in w063968 and w455070.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w966573.w685450</code> — Pure rfl identification of six definitions; can be replaced by unfolding the public abbreviations/defs directly (they are definitionally equal by construction).</li>
+<li><code>w966573.w118672</code> — rfl unfolding of IntegerStatement into its three components; the final theorem could instead be stated directly as the conjunction of the three internal propositions.</li>
+<li><code>w439130.v648205.w626428.w067306</code> — One-line delegation to w652370.w067306; the wrapper adds a name but no content.</li>
+<li><code>w439130.v648205.w626428.w138156</code> — Single projection .1 of the master conjunction; could be inlined at the use site.</li>
+<li><code>w439130.v648205.w626428.w154633</code> — Single projection .2.2.1; could be inlined.</li>
+<li><code>w439130.v648205.w626428.w399849</code> — Single projection .2.2.2; could be inlined.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The RationalCase half of Statement (NoRatPairing and RatInjective (24 + 2·termsConst)) has no proof in the supplied material; the kappa-family constants are defined but never used by any supplied theorem.</li>
+<li>The body of the master lemma&#39;s delegate w652370.w067306 was not supplied, so the actual derivation of NotOntoNat, PairingUnique, and NoIntPairing from hypotheses J and K is not visible.</li>
+<li>The opaque propositions w969234, w357914, w798334, w811703 and the hypothesis w102697 are declared but their bodies are not shown; their exact shapes are inferred from usage in the proof bodies.</li>
+
+<li>The definitions of the auxiliary predicates v992012, v115716 (height), v076777, v812463, v466447, w015344, w449595, logHeight₁ are given only as signatures, so some steps of w063968 can only be described at the level of their stated types.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

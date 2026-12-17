@@ -1,0 +1,202 @@
+{
+ "spine": "project-05__EffectiveFaltingsCosets",
+ "project": "project-05",
+ "statement": "EffectiveFaltingsCosets",
+ "status": "ok",
+ "prompt_est_tokens": 147403,
+ "result": {
+  "statement_plain": "The public goal `EffectiveFaltingsCosets.Statement` is the conjunction of three assertions about effective Faltings-style coset bounds on abelian varieties over number fields. (1) `ExplicitWith vojtaConst`: for the explicit Vojta bound function `vojtaConst` (built as `jump^[7]` of `baseBound constantZero blockSize`, where `jump G b = G^[G^[99] b] b` and the constant tower is `constantZero = constantH (constantC (constantM comparisonConstantDiagonal auxiliaryConstant))`), every iterate `jump^[j] vojtaConst` is computable and dominated by `ack (12+j) (b+5)`; every closed subset X of an abelian variety (with charts) over a number field is cut out by homogeneous polynomials and admits addition laws (`AdditionLawsExist`); and three effective coset bounds hold with diagonal bound `B g d = jump^[k] (g+d)`: `OffCosetsWith` at `jump^[5]`, `CosetsUniform` at `jump^[4]`, `CosetListWith` at `jump^[6]`. Each of these says: given a point P on the variety cut out by homogeneous σ and addition laws `law`, either there is an infinite subgroup H whose translates stay in X (plus, in the cut-out version, H and its translate are cut out at weight `e g`), or `logHeight z` is bounded by `a g * (sum of coeff heights) + B g (finrank ℚ F) * (1 + log |disc F|)`. (2) `AckermannBounds`: the same `OffCosetsWith` and `CosetListWith` statements with crude Ackermann bounds `ack 17 (g+5)` / `ack 17 (g+d+5)` and `ack 18 (g+5)` / `ack 18 (g+d+5)`. (3) `CutOutInWeight`: the cut-out variant `OffCutCosetsWith` with Ackermann-17 bounds and cut-out weight `g ↦ (g+2)^(2*(g+2)^2)`. The final theorem `w601852.w765667` proves this conjunction by assembling three component theorems, each obtained by transporting a proved internal (obfuscated) statement across a public/internal dictionary of `rfl` identifications and predicate bridges.",
+  "proof_sketch": "The public theorem `w601852.w765667 : EffectiveFaltingsCosets.Statement` is literally the anonymous triple `⟨w955682, w314313, w754360⟩`, so the whole proof reduces to establishing the three components `ExplicitWith vojtaConst`, `AckermannBounds`, `CutOutInWeight`, each of which is obtained by rewriting the public predicate into its internal twin via an iff-bridge and then applying a proved internal theorem.\n\n1. **Dictionary layer (definitional identifications).** The file first records that every public definition is definitionally equal to its internal twin: `w601852.w685450` bundles `rfl` proofs for `Algebraic`, `Ground`, `specMap`, `value`, `jump`, `Bounded`, `Exceptional`, `AlgOfSize`, `Tangent`, `specialise`, `Homogeneous`, `Interior`, `logValue`, `Sized`, `coeffHeight`. The bound-constant tower is matched one step at a time: `w126571` (comparisonConstant, rfl), `w898795` (comparisonConstantDiagonal), `w550266` (auxiliaryConstant, rfl), `w712268` (constantM, rfl), `w402314` (constantC), `w585707` (constantH, rfl), `w164697` (derivativeConstant), `w094914` (constantZero), `w240895` (constantSizeC, rfl), `w195651` (normFormConstant, rfl), `w730607` (primitiveElementConstant, rfl), `w433037` (cRel, rfl), `w310562` (blockSize), `w942274` (baseBound, rfl), `w385146` (vojtaBound), and finally `w656226 : vojtaConst = defined_nat_function_instance` (delta + rewrite of the three tower lemmas). `w786824 : jump = iterated_99_composition` is `rfl`. Structure translations `w155577`/`w664189` (abelian varieties), `w073271`/`w864968` (charts), `w901453`/`w017726` (log forms), `w152740`/`w773117` (group laws) let the public predicates be re-expressed internally.\n\n2. **Predicate bridges.** `w517735 : OffCosetsWith a B ↔ w630365.w765373 a B`, `w601852.cut : OffCutCosetsWith a B e ↔ w630365.w877580 a B e`, `w601852.list : CosetListWith a B ↔ w387988.w430892.w517497 a B`, `w601852.uniform : CosetsUniform a B ↔ w387988.w430892.w256949 a B`, and `w727006 : AdditionLawsExist ↔ w630365.w881658`. Each is a two-line `constructor` whose two directions just re-apply the hypothesis after transporting the abelian variety / chart / log-form / group-law data through the abbreviations above. The diagonal specializations used by `ExplicitWith` are one-line corollaries: `w363207` (OffCosetsWith with `B g d = a (g+d)`), `w895303` (CosetsUniform), `w601852.listSum` (CosetListWith), each instantiating `B := fun g d => a (g+d)` (internal `w300917 a`).\n\n3. **Component 1: `ExplicitWith vojtaConst` (`w955682`).** `w284371` rewrites `ExplicitWith vojtaConst` (after `w656226`, unfolding `ExplicitWith`, and rewriting with `w786824`, `w727006`, `w363207`, `w895303`, `listSum`) into the conjunction of six internal propositions. `w955682 := w284371.mpr ⟨…⟩` supplies: computability of all iterates from `(w439130.w276051.w430892.w329724 j).1` (proved by induction via `w550411`), the Ackermann domination `w439130.w884085.w581994` (proved by rewriting `vojtaConst` as `jump^[7] (baseBound …)`, using `Function.iterate_add_apply`, `w069405`, `w120644`, and `ack_mono_left`), the internal addition-laws theorem `w630365.w284056` (= `w165217 w221444 w204600 (w525279 …)`), the internal `OffCosetsWith` at `jump^[5]` (`w630365.w000626`, a long application of the master construction `w862549`), the internal `CosetsUniform` at `jump^[4]` (`w439130.w276051.w430892.w159533 = w389673 _ w290243`), and the internal `CosetListWith` at `jump^[6]` (`w439130.w276051.w430892.w113449`, a long application of `w479402`).\n\n4. **Component 2: `AckermannBounds` (`w314313`).** `w357693` unfolds `AckermannBounds` and rewrites the two halves via `w517735` and `w601852.list`, giving the equivalence with `w630365.w120610 ∧ w439130.w276051.w430892.w219242`. Both internal theorems are proved by the same master construction (`w862549` / `w479402`) fed with Ackermann growth lemmas (`w540511`, `w581994`) and the iterate-comparison lemmas (`w812168`, `w564485`, `w661307`). `w314313 := w357693.mpr ⟨w630365.w120610, w439130.w276051.w430892.w219242⟩`.\n\n5. **Component 3: `CutOutInWeight` (`w754360`).** `w784237` unfolds `CutOutInWeight` and rewrites via `w601852.cut`, reducing to `w630365.w267846 : w877580 (ack 17 bounds) (cut weight)`. That internal theorem is `w091734 w221444 w120610`: it upgrades the Ackermann-bounded `OffCosetsWith` (`w120610`) to the cut-out version using the chart presentation `w221444` and the group-theoretic cut-out machinery (`w460800`, `w359048`, `w382262`). `w754360 := w784237.mpr w630365.w267846`.\n\n6. **Assembly.** `w765667 := ⟨w955682, w314313, w754360⟩` proves `Statement`. As a sanity check, `w118672` records the full logical decomposition `Statement ↔ (six internal props) ∧ (two Ackermann props) ∧ (one cut-out prop)` via `and_congr w284371 (and_congr w357693 w784237)`, confirming that every leaf of the proof tree is one of the internal theorems listed above.",
+  "key_lemmas": [
+   {
+    "lean": "w601852.w765667",
+    "claim": "EffectiveFaltingsCosets.Statement",
+    "role": "Final theorem: the triple ⟨vojta_constant_is_explicit, ackermann_bounds_hold, cut_out_in_weight⟩; the whole proof is this anonymous constructor."
+   },
+   {
+    "lean": "w601852.w955682",
+    "claim": "ExplicitWith Arithmetic.VojtaEffective.vojtaConst",
+    "role": "First component; `w284371.mpr` applied to six internal facts (computability, Ackermann domination, addition laws, and the three iterate bounds)."
+   },
+   {
+    "lean": "w601852.w314313",
+    "claim": "AckermannBounds",
+    "role": "Second component; `w357693.mpr ⟨w630365.w120610, w439130.w276051.w430892.w219242⟩`."
+   },
+   {
+    "lean": "w601852.w754360",
+    "claim": "CutOutInWeight",
+    "role": "Third component; `w784237.mpr w630365.w267846`."
+   },
+   {
+    "lean": "w601852.w284371",
+    "claim": "ExplicitWith vojtaConst ↔ (computability ∧ Ackermann domination ∧ w881658 ∧ w765373 at jump^[5] ∧ w256949 at jump^[4] ∧ w517497 at jump^[6])",
+    "role": "Unfolds ExplicitWith and rewrites each piece to its internal twin via w656226, w786824, w727006, w363207, w895303, listSum."
+   },
+   {
+    "lean": "w601852.w357693",
+    "claim": "AckermannBounds ↔ (w630365.w120610 ∧ w439130.w276051.w430892.w219242)",
+    "role": "Bridge for the Ackermann component via w517735 and w601852.list."
+   },
+   {
+    "lean": "w601852.w784237",
+    "claim": "CutOutInWeight ↔ w630365.w877580 (ack 17 bounds) (cut weight)",
+    "role": "Bridge for the cut-out component via w601852.cut."
+   },
+   {
+    "lean": "w601852.w517735",
+    "claim": "OffCosetsWith a B ↔ w630365.w765373 a B",
+    "role": "Main predicate bridge; two-line constructor transporting abelian varieties (w155577/w664189) and charts (w073271/w864968)."
+   },
+   {
+    "lean": "w601852.cut",
+    "claim": "OffCutCosetsWith a B e ↔ w630365.w877580 a B e",
+    "role": "Cut-out variant bridge, same transport pattern."
+   },
+   {
+    "lean": "w601852.list",
+    "claim": "CosetListWith a B ↔ w387988.w430892.w517497 a B",
+    "role": "Coset-list bridge; transports log forms (w901453/w017726) and group laws (w152740/w773117)."
+   },
+   {
+    "lean": "w601852.uniform",
+    "claim": "CosetsUniform a B ↔ w387988.w430892.w256949 a B",
+    "role": "Uniform-coset bridge."
+   },
+   {
+    "lean": "w601852.w727006",
+    "claim": "AdditionLawsExist ↔ w630365.w881658",
+    "role": "Bridge for the addition-laws existence statement."
+   },
+   {
+    "lean": "w601852.w656226",
+    "claim": "vojtaConst = w439130.w832602.w048771 (defined_nat_function_instance)",
+    "role": "Identifies the explicit bound function with its internal twin via the constant-tower chain w385146, w094914, w310562."
+   },
+   {
+    "lean": "w601852.w786824",
+    "claim": "jump = w439130.V.w618655.w126701",
+    "role": "rfl identification of the jump iterator."
+   },
+   {
+    "lean": "w601852.w685450",
+    "claim": "Conjunction of 15 rfl identifications of all basic definitions",
+    "role": "Dictionary bundle; mostly unused by the final proof (only w656226 and w786824 are needed downstream)."
+   },
+   {
+    "lean": "w601852.w118672",
+    "claim": "Statement ↔ conjunction of the nine internal propositions",
+    "role": "Sanity-check decomposition via and_congr of the three bridges; not used by w765667."
+   },
+   {
+    "lean": "w630365.w000626",
+    "claim": "w765373 (jump^[5] defined_nat_function_instance) (shifted bound)",
+    "role": "Internal OffCosetsWith at the 5th iterate; supplies the OffCosetsWith component of ExplicitWith via w862549."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w159533",
+    "claim": "w256949 (jump^[4] defined_nat_function_instance) (shifted bound)",
+    "role": "Internal CosetsUniform at the 4th iterate; `w389673 _ w290243`."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w113449",
+    "claim": "w517497 (jump^[6] defined_nat_function_instance) (shifted bound)",
+    "role": "Internal CosetListWith at the 6th iterate; long application of w479402."
+   },
+   {
+    "lean": "w630365.w120610",
+    "claim": "w765373 (fun g => ack 17 (g+5)) (fun g d => ack 17 (g+d+5))",
+    "role": "Internal OffCosetsWith with Ackermann bounds; first half of AckermannBounds and input to the cut-out upgrade."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w219242",
+    "claim": "w517497 (fun g => ack 18 (g+5)) (fun g d => ack 18 (g+d+5))",
+    "role": "Internal CosetListWith with Ackermann bounds; second half of AckermannBounds."
+   },
+   {
+    "lean": "w630365.w267846",
+    "claim": "w877580 (ack 17 bounds) (cut weight (g+2)^(2*(g+2)^2))",
+    "role": "Internal cut-out statement; `w091734 w221444 w120610`, supplies CutOutInWeight."
+   },
+   {
+    "lean": "w630365.w284056",
+    "claim": "w881658 (cone existence / addition laws)",
+    "role": "Internal AdditionLawsExist; `w165217 w221444 w204600 (w525279 …)`."
+   },
+   {
+    "lean": "w439130.w884085.w581994",
+    "claim": "∀ j b, jump^[j] defined_nat_function_instance b ≤ ack (12+j) (b+5)",
+    "role": "Ackermann domination of the iterates; second component of ExplicitWith."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w329724",
+    "claim": "∀ i, Computable (jump^[i] defined_nat_function_instance) ∧ Computable₂ (shifted bound)",
+    "role": "Computability of all iterates; first component of ExplicitWith via .1."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional identification: every public definition is matched to its internal twin by `rfl` (bundled in w685450) or by `delta` + `rw` through the constant tower (w656226).",
+   "Transport across structure translations: the bridges w517735/w601852.cut/w601852.list/w601852.uniform/w727006 are two-line `constructor` proofs that re-apply the hypothesis after converting abelian varieties, charts, log forms and group laws via the abbreviations w155577/w664189, w073271/w864968, w901453/w017726, w152740/w773117.",
+   "Iff-rewriting: each component is `bridge.mpr internal_theorem`; the diagonal bound `B g d = a (g+d)` is handled by the one-line specializations w363207, w895303, listSum.",
+   "Anonymous-constructor assembly: the final theorem is literally `⟨w955682, w314313, w754360⟩`.",
+   "Ackermann domination (w581994): rewrite `vojtaConst` as `jump^[7] (baseBound …)`, use `Function.iterate_add_apply`, the iterate bound `w069405`, the Ackermann iterate lemma `w120644`, and `ack_mono_left` with `omega`.",
+   "Computability by induction: `w550411` proves `Computable (jump^[i] G)` by induction on i using the closure property `w109543` of `jump`.",
+   "Internal master constructions: the real mathematical content lives in `w862549` (OffCosetsWith), `w479402`/`w711891` (CosetListWith), `w389673` (CosetsUniform), `w091734` (cut-out upgrade), `w165217` (addition laws), all fed by growth lemmas (`w812168`, `w564485`, `w540511`) and size lemmas (`w408763`, `w633299`, `w213527`, `w767199`, `w681055`, `w383827`, `w971785`, `w448166`, `w609185`, `w605013`, `w295096`, `w058790`, `w924362`, `w195353`, `w292743`, `w817469`, `w213527`)."
+  ],
+  "verbosity_notes": [
+   "The public file Statements/EffectiveFaltingsCosets.lean contains only definitions; all proofs live in the proved file and are a trivial triple of components.",
+   "The five predicate bridges are each a two-line `constructor` whose two directions are syntactically identical apart from the translation abbreviations; this is boilerplate forced by the public/internal duplication, not mathematics.",
+   "The constant-tower identification chain (w126571, w898795, w550266, w712268, w402314, w585707, w164697, w094914, w240895, w195651, w730607, w433037, w310562, w942274, w385146, w656226) is a long sequence of `rfl`/`delta`+`rw` steps; most are `rfl` and could be collapsed.",
+   "The `type_of%` wrappers appearing in w284371/w357693/w784237/w118672 are elaboration artifacts; the underlying propositions are the internal twins named above.",
+   "The huge explicit constants (comparisonConstant, auxiliaryConstant = 2^2^(100000m+100000), constantSizeC = 2^2^2^(k+4), jump with 99-fold iteration) are only needed as opaque growth data; the proof never manipulates them numerically.",
+   "w685450 (the 15-fold rfl bundle) and w118672 (the full decomposition) are not used by the final theorem w765667; they are documentation/sanity checks."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w601852.w118672",
+    "why": "Pure sanity-check decomposition; the final theorem does not reference it. Could be deleted or marked as a remark."
+   },
+   {
+    "lean": "w601852.w685450",
+    "why": "The 15-component rfl bundle is unused downstream; only w656226 and w786824 are needed. Could be replaced by those two lemmas alone."
+   },
+   {
+    "lean": "w601852.w363207",
+    "why": "One-line application `w601852.w517735 a _`; could be inlined at its single use site in w284371."
+   },
+   {
+    "lean": "w601852.w895303",
+    "why": "One-line application `w601852.uniform a _`; same as above."
+   },
+   {
+    "lean": "w601852.listSum",
+    "why": "One-line application `w601852.list a _`; same as above."
+   },
+   {
+    "lean": "w601852.w094914",
+    "why": "The chain w164697/w898795/w550266 etc. proving constantZero equals its twin could be a single `rfl` if the definitions were stated identically; currently padded by delta+rw steps."
+   },
+   {
+    "lean": "w601852.w517735",
+    "why": "The two directions are identical modulo the translation abbreviations; if the public and internal structures were made definitionally equal (or the bridges stated as `Iff.rfl` after unfolding), the constructor boilerplate would disappear."
+   }
+  ],
+  "remaining_gaps": [
+   "The internal master theorems (w862549, w479402, w711891, w389673, w091734, w165217, w204600, w525279, w221444, w290243, w113907, w069405, w120644, w540511, w812168, w564485, and the long chain w408763/w633299/w213527/w767199/w681055/w383827/w971785/w448166/w609185/w605013/w295096/w058790/w924362/w195353/w292743/w817469) are only sketched here; their internal proofs are the real mathematical content (Vojta-style height bounds, transcendence, derivation/log-form machinery) and were not re-derived.",
+   "Some internal Props (w881658, w765373, w877580, w517497, w256949) are shown only as definitions/signatures; their exact statements were read off the public definitions and the bridge theorems, which match definitionally.",
+   "The glossary's plain-language names for w765667 and w118672 mention the Fueter–Pólya conjecture, which conflicts with the EffectiveFaltingsCosets reading of `Statement`; the readable names appear to be mislabeled artifacts. The logical content used here follows the bridge equivalences, not the glossary prose.",
+   "The `type_of%` wrappers in w284371/w357693/w784237/w118672 are elaboration artifacts; the underlying propositions are the internal twins named above.",
+   "The identification of `height_bound_with_ackermann` (w630365.w267846) as the cut-out statement rests on the bridge w601852.cut and the signature of w877580; this was checked against the source but the glossary prose describes it differently."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 176664,
+  "total_tokens": 192306,
+  "completion_tokens": 15642,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1801
+  }
+ },
+ "finish_reason": "stop"
+}

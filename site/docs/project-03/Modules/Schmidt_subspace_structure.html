@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/Schmidt_subspace_structure.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/Schmidt_subspace_structure.lean (project-03; old path P/M23978.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M23978.lean" data-proposed="Modules/Schmidt_subspace_structure.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/Schmidt_subspace_structure.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/Schmidt_subspace_structure.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M23978.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/Schmidt_subspace_structure.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M23978.lean</code> · old module <code>P.M23978</code> · proposed module <code>Modules.Schmidt_subspace_structure</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">40 lines</span>
+    <span class="pill">2,590 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M23978.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/multivariable_exponential_character.html">Modules/multivariable_exponential_character.lean</a> <span class="small muted">old: P/M21499.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/denominator_lower_bound_on_reduced.html">Modules/denominator_lower_bound_on_reduced.lean</a> <span class="small muted">old: P/M14318.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u30043"><span class="mini-kind">structure</span> Schmidt_subspace_structure</a></li></ul></div><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u30044"><span class="mini-kind">def</span> weighted_product_evaluation_multivariable_power_series_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u30043" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u30043">Schmidt_subspace_structure</a><code class="decl-old">w277889.w650972</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M23978.lean&amp;line=6">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure Schmidt_subspace_structure (σ α β γ S : Type) [Fintype σ] [Fintype α] [Fintype β] (k m : ℕ) where
+  domain : Set (σ → ℂ)
+  reduced : Set (σ → ℂ)
+  base : S → (σ → ℂ) → α → ℂ
+  fibre : S → (σ → ℂ) → β → ℂ
+  form : S → (σ → ℂ) → ℂ
+  denominator : σ →₀ ℕ
+  w013419 : γ → α
+  isOpen : IsOpen domain
+  isPreconnected : IsPreconnected domain
+  w633720 : reduced ⊆ domain
+  floor_scaled_value_in_interval : ∀ ξ ∈ domain, ∀ t : ℂ, 0 ≤ t.im → (fun j =&gt; ξ j + t) ∈ domain
+  w102492 : ∀ s a, ∃ B, bounded_order_power_series_expansion domain B fun ξ =&gt; base s ξ a
+  w158924 : ∀ s b, ∃ B, bounded_order_power_series_expansion domain B fun ξ =&gt; w759223 denominator ξ * fibre s ξ b
+  w400264 : ∀ s, ∃ B, bounded_order_power_series_expansion domain B fun ξ =&gt; w759223 denominator ξ ^ m * form s ξ
+  conjugate : ∀ s s&#x27;, ∀ ξ ∈ domain, ∃ w005195 ∈ domain, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧ base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = c ^ k * d ^ m * form s&#x27; w005195
+  reduce : ∀ s, ∀ ξ ∈ domain, ∃ s&#x27;, ∃ w005195 ∈ reduced, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧ base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = c ^ k * d ^ m * form s&#x27; w005195
+  upper : ∃ (R : ℕ) (C : ℝ) (U : Set (σ → ℂ)), reduced ⊆ U ∧ U ⊆ domain ∧
+    (∀ ξ ∈ reduced, ∀ B : ℕ, R ≤ B → ∀ t : ℂ, t.im = -1 / B → (fun j =&gt; ξ j + t) ∈ U) ∧
+    ∀ s, ∀ ξ ∈ U, (∀ a, ‖base s ξ a‖ ≤ C) ∧ (∀ b, ‖fibre s ξ b‖ ≤ C) ∧ ‖form s ξ‖ ≤ C
+  lower : ∀ s, ∀ ξ ∈ reduced, (∃ a, 1 / 2 ≤ ‖base s ξ a‖) ∧ ∃ b, 1 / 2 ≤ ‖fibre s ξ b‖
+  compact : ∀ δ &gt; (0 : ℝ), ∃ K, IsCompact K ∧ K ⊆ domain ∧
+    ∀ s, ∀ ξ ∈ reduced, (∀ c, δ ≤ ‖base s ξ (w013419 c)‖) → ξ ∈ K
+  w586958 : ∃ s, ∃ ξ ∈ domain, ∀ c, base s ξ (w013419 c) ≠ 0
+  w232633 : ∀ s, ∀ ξ ∈ reduced, ∀ (c d : ℂ) (v : σ → ℂ),
+    (∀ a, HasDerivAt (fun t : ℂ =&gt; base s (ξ + t • v) a) (c * base s ξ a) 0) →
+    (∀ b, HasDerivAt (fun t : ℂ =&gt; fibre s (ξ + t • v) b) (d * fibre s ξ b) 0) → v = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w650972 (σ α β γ S : Type) [Fintype σ] [Fintype α] [Fintype β] (k m : ℕ) where
+  domain : Set (σ → ℂ)
+  reduced : Set (σ → ℂ)
+  base : S → (σ → ℂ) → α → ℂ
+  fibre : S → (σ → ℂ) → β → ℂ
+  form : S → (σ → ℂ) → ℂ
+  denominator : σ →₀ ℕ
+  w013419 : γ → α
+  isOpen : IsOpen domain
+  isPreconnected : IsPreconnected domain
+  w633720 : reduced ⊆ domain
+  w270036 : ∀ ξ ∈ domain, ∀ t : ℂ, 0 ≤ t.im → (fun j =&gt; ξ j + t) ∈ domain
+  w102492 : ∀ s a, ∃ B, w787938 domain B fun ξ =&gt; base s ξ a
+  w158924 : ∀ s b, ∃ B, w787938 domain B fun ξ =&gt; w759223 denominator ξ * fibre s ξ b
+  w400264 : ∀ s, ∃ B, w787938 domain B fun ξ =&gt; w759223 denominator ξ ^ m * form s ξ
+  conjugate : ∀ s s&#x27;, ∀ ξ ∈ domain, ∃ w005195 ∈ domain, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧ base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = c ^ k * d ^ m * form s&#x27; w005195
+  reduce : ∀ s, ∀ ξ ∈ domain, ∃ s&#x27;, ∃ w005195 ∈ reduced, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧ base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = c ^ k * d ^ m * form s&#x27; w005195
+  upper : ∃ (R : ℕ) (C : ℝ) (U : Set (σ → ℂ)), reduced ⊆ U ∧ U ⊆ domain ∧
+    (∀ ξ ∈ reduced, ∀ B : ℕ, R ≤ B → ∀ t : ℂ, t.im = -1 / B → (fun j =&gt; ξ j + t) ∈ U) ∧
+    ∀ s, ∀ ξ ∈ U, (∀ a, ‖base s ξ a‖ ≤ C) ∧ (∀ b, ‖fibre s ξ b‖ ≤ C) ∧ ‖form s ξ‖ ≤ C
+  lower : ∀ s, ∀ ξ ∈ reduced, (∃ a, 1 / 2 ≤ ‖base s ξ a‖) ∧ ∃ b, 1 / 2 ≤ ‖fibre s ξ b‖
+  compact : ∀ δ &gt; (0 : ℝ), ∃ K, IsCompact K ∧ K ⊆ domain ∧
+    ∀ s, ∀ ξ ∈ reduced, (∀ c, δ ≤ ‖base s ξ (w013419 c)‖) → ξ ∈ K
+  w586958 : ∃ s, ∃ ξ ∈ domain, ∀ c, base s ξ (w013419 c) ≠ 0
+  w232633 : ∀ s, ∀ ξ ∈ reduced, ∀ (c d : ℂ) (v : σ → ℂ),
+    (∀ a, HasDerivAt (fun t : ℂ =&gt; base s (ξ + t • v) a) (c * base s ξ a) 0) →
+    (∀ b, HasDerivAt (fun t : ℂ =&gt; fibre s (ξ + t • v) b) (d * fibre s ξ b) 0) → v = 0</pre></details><div class="docstring"><p class="stmt">A structure encoding data for a Schmidt-subspace-style argument: domain, base_lift_frame_transfer/fibre/form functions, conjugation, reduction, upper/lower bounds_semiabelian, compactness, and a rigidity condition.</p><p class="mean">Bundles all hypotheses needed for a parametric-geometry or Schmidt subspace theorem.</p></div><div class="decl-meta small muted">lines 6–35 · sig 2170 B · tags: Schmidt-subspace, parametric-geometry, structure</div></section><section class="decl" id="u30044" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u30044">weighted_product_evaluation_multivariable_power_series_bounds</a><code class="decl-old">w277889.w650972.w993968</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M23978.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def Schmidt_subspace_structure.weighted_product_evaluation_multivariable_power_series_bounds {σ α β γ S : Type} [Fintype σ] [Fintype α] [Fintype β] {k m : ℕ}
+    (X : Schmidt_subspace_structure σ α β γ S k m) (K L e : ℕ) (s : S) (ξ : σ → ℂ) (o : Option ((Fin K → α) × (Fin L → β))) : ℂ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def w650972.w993968 {σ α β γ S : Type} [Fintype σ] [Fintype α] [Fintype β] {k m : ℕ}
+    (X : w650972 σ α β γ S k m) (K L e : ℕ) (s : S) (ξ : σ → ℂ) (o : Option ((Fin K → α) × (Fin L → β))) : ℂ</pre></details><div class="docstring"><p class="stmt">Defines a complex-valued function as denominator^L times either form^e or a product of base_lift_frame_transfer and fibre values over given index tuples.</p><p class="mean">Constructs weighted products used in the Schmidt subspace argument.</p></div><div class="decl-meta small muted">lines 37–41 · proof 134 B · sig 238 B · tags: product, evaluation, Schmidt-subspace</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u30043" data-anchor="u30043">Schmidt_subspace_structure</a></div><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u30044" data-anchor="u30044">weighted_product_evaluation_multivariable_power_series_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

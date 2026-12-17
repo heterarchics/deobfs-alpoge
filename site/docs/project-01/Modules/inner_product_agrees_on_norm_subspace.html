@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/inner_product_agrees_on_norm_subspace.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/inner_product_agrees_on_norm_subspace.lean (project-01; old path P/M82392.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M82392.lean" data-proposed="Modules/inner_product_agrees_on_norm_subspace.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/inner_product_agrees_on_norm_subspace.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/inner_product_agrees_on_norm_subspace.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M82392.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/inner_product_agrees_on_norm_subspace.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M82392.lean</code> · old module <code>P.M82392</code> · proposed module <code>Modules.inner_product_agrees_on_norm_subspace</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">64 lines</span>
+    <span class="pill">3,257 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/matrix_to_euclidean_space_fock_space_operator_algebra.html">Modules/matrix_to_euclidean_space_fock_space_operator_algebra.lean</a> <span class="small muted">old: P/M42699.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/parameterized_hypothesis_scheme_instance.html">Modules/parameterized_hypothesis_scheme_instance.lean</a> <span class="small muted">old: P/M60323.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u105331"><span class="mini-kind">theorem</span> inner_product_agrees_on_norm_subspace</a></li><li><a href="#u105332"><span class="mini-kind">theorem</span> matrix_property_by_connectivity</a></li><li><a href="#u105333"><span class="mini-kind">theorem</span> substitution_norm_implies_equivariance</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u105331" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u105331">inner_product_agrees_on_norm_subspace</a><code class="decl-old">w341306.w776185.w672972.w455305</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M82392.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem inner_product_agrees_on_norm_subspace {V W : Type} [AddCommGroup V] [Module ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] (A B : V →ₗ[ℂ] W)
+    (S : Submodule ℂ V) (h : ∀ x ∈ S, ‖A x‖ = ‖B x‖) {x y : V} (hx : x ∈ S) (hy : y ∈ S) : ⟪A x, A y⟫_ℂ = ⟪B x, B y⟫_ℂ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w455305 {V W : Type} [AddCommGroup V] [Module ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] (A B : V →ₗ[ℂ] W)
+    (S : Submodule ℂ V) (h : ∀ x ∈ S, ‖A x‖ = ‖B x‖) {x y : V} (hx : x ∈ S) (hy : y ∈ S) : ⟪A x, A y⟫_ℂ = ⟪B x, B y⟫_ℂ</pre></details><div class="docstring"><p class="stmt">If two ℂ-linear maps A,B agree in norm on a subspace S, then their inner products also agree on S.</p><p class="mean">Norm agreement on a subspace implies inner product agreement there.</p></div><div class="decl-meta small muted">lines 14–19 · proof 248 B · sig 283 B · tags: inner_product, linear_map, norm, subspace</div></section><section class="decl" id="u105332" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u105332">matrix_property_by_connectivity</a><code class="decl-old">w341306.w776185.w672972.gen</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M82392.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem gen {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ → Prop)
+    (h : ∀ g : ℂ → Matrix (Fin n) (Fin n) ℂ, (∀ i j, Differentiable ℂ fun t =&gt; g t i j) → (∀ t, IsUnit (g t)) → g 0 = 1 → P (g 1))
+    (hm : ∀ A B, IsUnit A → P A → P B → P (A * B)) (M : Matrix (Fin n) (Fin n) ℂ) (hM : IsUnit M) : P M</pre><div class="docstring"><p class="stmt">A property P of invertible matrices holds_free_lattice_evaluation for all invertible matrices if it holds_free_lattice_evaluation along smooth paths from I and is multiplicative.</p><p class="mean">Proves a matrix property via path-connectedness and multiplicativity.</p></div><div class="decl-meta small muted">lines 21–51 · proof 1284 B · sig 329 B · tags: matrix, connectivity, invertible, induction</div></section><section class="decl" id="u105333" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u105333">substitution_norm_implies_equivariance</a><code class="decl-old">w341306.w776185.w315818</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M82392.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem substitution_norm_implies_equivariance : subst_properties → norm_invariance_under_gauge → v306242</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w315818 : w024822 → w770616 → v306242</pre></details><div class="docstring"><p class="stmt">Multivariate polynomial substitution properties and norm invariance under gauge together imply that a map preserves the group-action equivalence relation.</p><p class="mean">Links substitution algebra and gauge norm invariance to equivariance_probabilistic_independence_bounds preservation.</p></div><div class="decl-meta small muted">lines 55–66 · proof 858 B · sig 50 B · tags: algebra, group actions, norm invariance</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u105331" data-anchor="u105331">inner_product_agrees_on_norm_subspace</a><a href="#u105332" data-anchor="u105332">matrix_property_by_connectivity</a><a href="#u105333" data-anchor="u105333">substitution_norm_implies_equivariance</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

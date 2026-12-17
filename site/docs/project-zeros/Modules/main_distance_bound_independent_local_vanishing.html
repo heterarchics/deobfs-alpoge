@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/main_distance_bound_independent_local_vanishing.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/main_distance_bound_independent_local_vanishing.lean (project-zeros; old path P/M16491.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M16491.lean" data-proposed="Modules/main_distance_bound_independent_local_vanishing.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/main_distance_bound_independent_local_vanishing.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/main_distance_bound_independent_local_vanishing.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M16491.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/main_distance_bound_independent_local_vanishing.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M16491.lean</code> · old module <code>P.M16491</code> · proposed module <code>Modules.main_distance_bound_independent_local_vanishing</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">122 lines</span>
+    <span class="pill">8,267 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/scaled_vector_satisfies_bracket_operations_and_norm_bounds_2.html">Modules/scaled_vector_satisfies_bracket_operations_and_norm_bounds_2.lean</a> <span class="small muted">old: P/M19271.lean</span></li><li><a href="../../../docs/project-zeros/Modules/indep_pushforward_dist_bound.html">Modules/indep_pushforward_dist_bound.lean</a> <span class="small muted">old: P/M81768.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_inequality_bound_main_inequality_bound_3.html">Modules/main_inequality_bound_main_inequality_bound_3.lean</a> <span class="small muted">old: P/M94747.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u261221"><span class="mini-kind">theorem</span> indep_local_vanishing</a></li><li><a href="#u261222"><span class="mini-kind">theorem</span> main_distance_bound_independent_local_vanishing</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u261221" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261221">indep_local_vanishing</a><span class="pill private">private</span><code class="decl-old">w920300.v476208.w192588.w301130</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16491.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem indep_local_vanishing {Z : w131897 → Γ} {Z&#x27; : w131897 → Δ} (h : Indep Z Z&#x27;) (hZ&#x27; : Loc Z&#x27;) {y : A.M.F}
+    (hy : y.v463997 = 0) (hfix : stabilizer_of_coloring Z y) : inner_product_form y (kernel_quotient_path_construction A.tow058570 Z&#x27;) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w301130 {Z : w131897 → Γ} {Z&#x27; : w131897 → Δ} (h : Indep Z Z&#x27;) (hZ&#x27; : Loc Z&#x27;) {y : A.M.F}
+    (hy : y.v463997 = 0) (hfix : v050344 Z y) : w530770 y (w851296 A.tow058570 Z&#x27;) = 0</pre></details><div class="docstring"><p class="stmt">If Z and Z&#x27; are independent, Z&#x27; is local, y has neg_relation_norm_neg = 0, and y is fixed by Z, then inner_product_form y (Z&#x27;) = 0.</p><p class="mean">Independence and vanishing conditions force a certain pairing to be zero.</p></div><div class="decl-meta small muted">lines 20–27 · proof 302 B · sig 198 B · tags: independence, vanishing, local</div></section><section class="decl" id="u261222" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u261222">main_distance_bound_independent_local_vanishing</a><code class="decl-old">w920300.v476208.w192588.w503223</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M16491.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_distance_bound_independent_local_vanishing {X₀ : w131897 → Γ} {D : w131897 → Δ} {B&#x27; : w131897 → Θ} {B&#x27;&#x27; : w131897 → w223361}
+    (w640087 : Loc X₀) (hD : Loc D) (hB&#x27; : Loc B&#x27;) (w975661 : Loc B&#x27;&#x27;)
+    (hi₁ : Indep (v908891 X₀ D) B&#x27;) (hi₂ : Indep X₀ (v908891 B&#x27;&#x27; D))
+    (hf₁ : measurable_wrt (v908891 B&#x27;&#x27; X₀) (v908891 B&#x27; X₀)) (hf₂ : measurable_wrt (v908891 B&#x27; X₀) (v908891 B&#x27;&#x27; X₀))
+    {H₀ : ℝ} (w004413 : H X₀ ≤ H₀) (hH₁ : H B&#x27; ≤ H₀) (hH₂ : H B&#x27;&#x27; ≤ H₀)
+    {x f : A.M.F} (hx₀ : x.v463997 = 0) (w254376 : is_nonpositive_on_special_set x) (hx : stabilizer_of_coloring (v908891 X₀ D) x)
+    (hf₀ : f.v463997 = 0) (hf : stabilizer_of_coloring (v908891 B&#x27;&#x27; D) f)
+    {e₁ e&#x27; Λ : ℝ} (he₁ : 0 ≤ e₁) (w681963 : 0 ≤ e&#x27;) (hΛ : 1 ≤ Λ)
+    (hd : dist (x ⊞₂ kernel_quotient_path_construction A.tow058570 B&#x27;) (f ⊞₂ kernel_quotient_path_construction A.tow058570 B&#x27;) ≤ e₁)
+    (hfB : inner_product_form f (kernel_quotient_path_construction A.tow058570 B&#x27;&#x27;) ≤ e&#x27;) :
+    ∀ u : A.M.F, u.v463997 = 0 → stabilizer_of_coloring X₀ u →
+      inner_product_form x u ≤ (e₁ + Real.sqrt (2 * (2 * Λ * e&#x27; + H₀ / (2 * Λ) + e₁ * (1 + Λ) * Real.sqrt H₀) +
+        2 * e₁ * Real.sqrt H₀)) * w225675 u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w503223 {X₀ : w131897 → Γ} {D : w131897 → Δ} {B&#x27; : w131897 → Θ} {B&#x27;&#x27; : w131897 → w223361}
+    (w640087 : Loc X₀) (hD : Loc D) (hB&#x27; : Loc B&#x27;) (w975661 : Loc B&#x27;&#x27;)
+    (hi₁ : Indep (v908891 X₀ D) B&#x27;) (hi₂ : Indep X₀ (v908891 B&#x27;&#x27; D))
+    (hf₁ : w704569 (v908891 B&#x27;&#x27; X₀) (v908891 B&#x27; X₀)) (hf₂ : w704569 (v908891 B&#x27; X₀) (v908891 B&#x27;&#x27; X₀))
+    {H₀ : ℝ} (w004413 : H X₀ ≤ H₀) (hH₁ : H B&#x27; ≤ H₀) (hH₂ : H B&#x27;&#x27; ≤ H₀)
+    {x f : A.M.F} (hx₀ : x.v463997 = 0) (w254376 : w521195 x) (hx : v050344 (v908891 X₀ D) x)
+    (hf₀ : f.v463997 = 0) (hf : v050344 (v908891 B&#x27;&#x27; D) f)
+    {e₁ e&#x27; Λ : ℝ} (he₁ : 0 ≤ e₁) (w681963 : 0 ≤ e&#x27;) (hΛ : 1 ≤ Λ)
+    (hd : dist (x ⊞₂ w851296 A.tow058570 B&#x27;) (f ⊞₂ w851296 A.tow058570 B&#x27;) ≤ e₁)
+    (hfB : w530770 f (w851296 A.tow058570 B&#x27;&#x27;) ≤ e&#x27;) :
+    ∀ u : A.M.F, u.v463997 = 0 → v050344 X₀ u →
+      w530770 x u ≤ (e₁ + Real.sqrt (2 * (2 * Λ * e&#x27; + H₀ / (2 * Λ) + e₁ * (1 + Λ) * Real.sqrt H₀) +
+        2 * e₁ * Real.sqrt H₀)) * w225675 u</pre></details><div class="docstring"><p class="stmt">Under multiple locality, independence, and distance hypotheses, a distance bound involving e₁, e&#x27;, Λ, and H₀ is established.</p><p class="mean">A quantitative distance estimate combining several structural conditions.</p></div><div class="decl-meta small muted">lines 29–123 · proof 6342 B · sig 1078 B · tags: distance-bound, locality, independence, estimate</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u261221" data-anchor="u261221">indep_local_vanishing</a><a href="#u261222" data-anchor="u261222">main_distance_bound_independent_local_vanishing</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

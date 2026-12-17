@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/homogeneous_coefficient_property.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/homogeneous_coefficient_property.lean (project-01; old path P/M97741.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M97741.lean" data-proposed="Modules/homogeneous_coefficient_property.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/homogeneous_coefficient_property.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/homogeneous_coefficient_property.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M97741.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/homogeneous_coefficient_property.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M97741.lean</code> · old module <code>P.M97741</code> · proposed module <code>Modules.homogeneous_coefficient_property</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">63 lines</span>
+    <span class="pill">2,497 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/aeval_coeff_zero_commutes_graded_kernel_cone.html">Modules/aeval_coeff_zero_commutes_graded_kernel_cone.lean</a> <span class="small muted">old: P/M08028.lean</span></li><li><a href="../../../docs/project-01/Modules/trivial_cone_instance.html">Modules/trivial_cone_instance.lean</a> <span class="small muted">old: P/M18940.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/constant_auxiliary_function.html">Modules/constant_auxiliary_function.lean</a> <span class="small muted">old: P/M61718.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u124774"><span class="mini-kind">theorem</span> homogeneous_coefficient_property</a></li><li><a href="#u124775"><span class="mini-kind">theorem</span> bounded_size_condition_at_one</a></li><li><a href="#u124776"><span class="mini-kind">theorem</span> trivial_case_graded_kernel_cone</a></li><li><a href="#u124777"><span class="mini-kind">theorem</span> negation_at_one</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u124774" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u124774">homogeneous_coefficient_property</a><code class="decl-old">w439130.w611278.w451509.w007521</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M97741.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_coefficient_property {p : ℕ} [Fact p.Prime] {k D : Type} [Field k]
+    (x : D → w300491 p (trivial_cone_instance.θ ⊕ trivial_cone_instance.η) k) (g w : ℕ)
+    (hx : ∀ j, (x j (.inl ())).coeff 0 ^ w ≠ 0) :
+    trivial_cone_instance.cone_evaluation_cross_scale_structure x g w fun _ =&gt; rename (v545052 trivial_cone_instance) (X (.inl ()) ^ w) where
+  homogeneous _</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w007521 {p : ℕ} [Fact p.Prime] {k D : Type} [Field k]
+    (x : D → w300491 p (w526895.θ ⊕ w526895.η) k) (g w : ℕ)
+    (hx : ∀ j, (x j (.inl ())).coeff 0 ^ w ≠ 0) :
+    w526895.w894104 x g w fun _ =&gt; rename (v545052 w526895) (X (.inl ()) ^ w) where
+  homogeneous _</pre></details><div class="docstring"><p class="stmt">Under a nonvanishing constant_polynomial_degree_bound_instances-coefficient hypothesis, a certain polynomial construction yields a homogeneous element.</p><p class="mean">Establishes homogeneity_sieve_tower_construction of a polynomial construction under nonvanishing conditions.</p></div><div class="decl-meta small muted">lines 14–30 · proof 565 B · sig 286 B · tags: homogeneous, polynomial, prime, field</div></section><section class="decl" id="u124775" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u124775">bounded_size_condition_at_one</a><code class="decl-old">w439130.w611278.w451509.w689479</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M97741.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_size_condition_at_one : trivial_cone_instance.w016848 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w689479 : w526895.w016848 1</pre></details><div class="docstring"><p class="stmt">The bounded size condition holds_free_lattice_evaluation at_matrix_step_filtration_foundations the value 1.</p><p class="mean">Establishes a bounded size condition at_matrix_step_filtration_foundations the specific value 1.</p></div><div class="decl-meta small muted">lines 32–40 · proof 405 B · sig 36 B · tags: bounded, condition, opaque, specialization</div></section><section class="decl" id="u124776" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u124776">trivial_case_graded_kernel_cone</a><code class="decl-old">w439130.w611278.w451509.w756829</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M97741.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem trivial_case_graded_kernel_cone (g : ℕ) : trivial_cone_instance.cone_witt_vector_condition g 0 0 fun _ =&gt; 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w756829 (g : ℕ) : w526895.w276765 g 0 0 fun _ =&gt; 0</pre></details><div class="docstring"><p class="stmt">The property cone_witt_vector_condition holds_free_lattice_evaluation at_matrix_step_filtration_foundations parameters g, 0, 0 with the zero function.</p><p class="mean">Establishes a base_lift_frame_transfer or trivial case for property cone_witt_vector_condition.</p></div><div class="decl-meta small muted">lines 42–47 · proof 226 B · sig 61 B · tags: opaque, base-case</div></section><section class="decl" id="u124777" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u124777">negation_at_one</a><code class="decl-old">w439130.w611278.w451509.w441709</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M97741.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem negation_at_one (g : ℕ) (p₀ : ℕ → ℕ) :
+    ¬ trivial_cone_instance.cone_witt_vector_condition g 0 1 p₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w441709 (g : ℕ) (p₀ : ℕ → ℕ) :
+    ¬ w526895.w276765 g 0 1 p₀</pre></details><div class="docstring"><p class="stmt">The property cone_witt_vector_condition does not hold at_matrix_step_filtration_foundations parameters g, 0, 1 for any function p₀.</p><p class="mean">Shows a negative result for property cone_witt_vector_condition at_matrix_step_filtration_foundations a specific parameter.</p></div><div class="decl-meta small muted">lines 49–66 · proof 602 B · sig 83 B · tags: opaque, negation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u124774" data-anchor="u124774">homogeneous_coefficient_property</a><a href="#u124775" data-anchor="u124775">bounded_size_condition_at_one</a><a href="#u124776" data-anchor="u124776">trivial_case_graded_kernel_cone</a><a href="#u124777" data-anchor="u124777">negation_at_one</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

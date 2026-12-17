@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/closed_ball_is_closed.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/closed_ball_is_closed.lean (project-zeros; old path P/M13972.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M13972.lean" data-proposed="Modules/closed_ball_is_closed.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/closed_ball_is_closed.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/closed_ball_is_closed.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M13972.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/closed_ball_is_closed.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M13972.lean</code> · old module <code>P.M13972</code> · proposed module <code>Modules.closed_ball_is_closed</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">76 lines</span>
+    <span class="pill">4,317 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/uniform_average_convex_average_bounds.html">Modules/uniform_average_convex_average_bounds.lean</a> <span class="small muted">old: P/M79399.lean</span></li><li><a href="../../../docs/project-zeros/Modules/step_function_component_is_zero.html">Modules/step_function_component_is_zero.lean</a> <span class="small muted">old: P/M88122.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/lipschitz_bound_on_embedding.html">Modules/lipschitz_bound_on_embedding.lean</a> <span class="small muted">old: P/M61578.lean</span></li><li><a href="../../../docs/project-zeros/Modules/lipschitz_bilinear_form.html">Modules/lipschitz_bilinear_form.lean</a> <span class="small muted">old: P/M79283.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u260216"><span class="mini-kind">theorem</span> closed_ball_is_closed</a></li><li><a href="#u260217"><span class="mini-kind">theorem</span> weighted_barycenter_distance_bound</a></li><li><a href="#u260218"><span class="mini-kind">theorem</span> barycenter_bound_in_convex_set</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u260216" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260216">closed_ball_is_closed</a><code class="decl-old">w920300.v349236.w443555.w238791</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M13972.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem closed_ball_is_closed (x : X) {r : ℝ} (hr : 0 ≤ r) : closed_convex_nonempty (Metric.closedBall x r) where
+  closed</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w238791 (x : X) {r : ℝ} (hr : 0 ≤ r) : w248633 (Metric.closedBall x r) where
+  closed</pre></details><div class="docstring"><p class="stmt">The metric closed ball centered at_matrix_step_filtration_foundations x_algebraic_group_decomposition with radius r ≥ 0 is a closed set.</p><p class="mean">Basic metric space fact: closed balls are closed sets.</p></div><div class="decl-meta small muted">lines 17–31 · proof 734 B · sig 98 B · tags: metric, closed-ball, topology</div></section><section class="decl" id="u260217" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260217">weighted_barycenter_distance_bound</a><code class="decl-old">w920300.v349236.w443555.w371931</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M13972.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_barycenter_distance_bound {K : Set X} (hK : closed_convex_nonempty K) {s : Finset ι} (hs : s.Nonempty) {x : ι → X}
+    (hx : ∀ k ∈ s, x k ∈ K) {β : ι → X → ℝ} {ρ δ ε A : ℝ} (hρ : 0 ≤ ρ) (hδ : 0 &lt; δ) (hε : 0 ≤ ε) (hA : 0 ≤ A)
+    (hlip : ∀ k ∈ s, ∀ p ∈ K, ∀ q ∈ K, |β k p - β k q| ≤ Real.sqrt (ρ + δ) * dist p q)
+    (w850081 : ∑ k ∈ s, β k (v463997 s x) ≤ (s.card : ℝ) * ε) (hβ : ∀ k ∈ s, A * ρ - ε ≤ β k (x k))
+    {x&#x27; : X} (hx&#x27; : x&#x27; ∈ K) (hD : ∀ k ∈ s, dist x&#x27; (x k) ≤ A * Real.sqrt (ρ + δ)) :
+    dist (v463997 s x) x&#x27; ^ 2 ≤ 3 * A ^ 2 * δ + 4 * A * ε</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w371931 {K : Set X} (hK : w248633 K) {s : Finset ι} (hs : s.Nonempty) {x : ι → X}
+    (hx : ∀ k ∈ s, x k ∈ K) {β : ι → X → ℝ} {ρ δ ε A : ℝ} (hρ : 0 ≤ ρ) (hδ : 0 &lt; δ) (hε : 0 ≤ ε) (hA : 0 ≤ A)
+    (hlip : ∀ k ∈ s, ∀ p ∈ K, ∀ q ∈ K, |β k p - β k q| ≤ Real.sqrt (ρ + δ) * dist p q)
+    (w850081 : ∑ k ∈ s, β k (v463997 s x) ≤ (s.card : ℝ) * ε) (hβ : ∀ k ∈ s, A * ρ - ε ≤ β k (x k))
+    {x&#x27; : X} (hx&#x27; : x&#x27; ∈ K) (hD : ∀ k ∈ s, dist x&#x27; (x k) ≤ A * Real.sqrt (ρ + δ)) :
+    dist (v463997 s x) x&#x27; ^ 2 ≤ 3 * A ^ 2 * δ + 4 * A * ε</pre></details><div class="docstring"><p class="stmt">Under Lipschitz and averaging conditions, the squared distance from a weighted average to a point is bounded by 3A²δ + 4Aε.</p><p class="mean">Quantitative bound on distance from a weighted centroid in metric spaces.</p></div><div class="decl-meta small muted">lines 33–59 · proof 1345 B · sig 616 B · tags: metric, bound, barycenter</div></section><section class="decl" id="u260218" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u260218">barycenter_bound_in_convex_set</a><code class="decl-old">w920300.v349236.w443555.w307552</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M13972.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem barycenter_bound_in_convex_set {𝔏 : Type} [valued_complete_lattice 𝔏] (v : theory_with_continuous_lub 𝔏) [Nonempty v.T.tow738040.X] {s : Finset ι}
+    (hs : s.Nonempty) (c : ι → step_function_structure_entropy_decomposition_determinant 𝔏) (cm : step_function_structure_entropy_decomposition_determinant 𝔏) (x : ι → v.T.tow738040.X)
+    (hx : ∀ k ∈ s, x k ∈ v.B ∧ v.w907786 (x k) = 0) {ρ δ ε A : ℝ} (hρ : 0 ≤ ρ) (hδ : 0 &lt; δ) (hε : 0 ≤ ε)
+    (hA : 0 ≤ A) (hc : ∀ k ∈ s, dist (c k) cm ≤ Real.sqrt (ρ + δ))
+    (w850081 : ∑ k ∈ s, (v.b (c k) (v463997 s x) - v.b cm (v463997 s x)) ≤ (s.card : ℝ) * ε)
+    (hβ : ∀ k ∈ s, A * ρ - ε ≤ v.b (c k) (x k) - v.b cm (x k))
+    {x&#x27; : v.T.tow738040.X} (hx&#x27; : x&#x27; ∈ v.B ∧ v.w907786 x&#x27; = 0)
+    (hD : ∀ k ∈ s, dist x&#x27; (x k) ≤ A * Real.sqrt (ρ + δ)) :
+    dist (v463997 s x) x&#x27; ^ 2 ≤ 3 * A ^ 2 * δ + 4 * A * ε</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w307552 {𝔏 : Type} [w694147 𝔏] (v : w877358 𝔏) [Nonempty v.T.tow738040.X] {s : Finset ι}
+    (hs : s.Nonempty) (c : ι → w560912 𝔏) (cm : w560912 𝔏) (x : ι → v.T.tow738040.X)
+    (hx : ∀ k ∈ s, x k ∈ v.B ∧ v.w907786 (x k) = 0) {ρ δ ε A : ℝ} (hρ : 0 ≤ ρ) (hδ : 0 &lt; δ) (hε : 0 ≤ ε)
+    (hA : 0 ≤ A) (hc : ∀ k ∈ s, dist (c k) cm ≤ Real.sqrt (ρ + δ))
+    (w850081 : ∑ k ∈ s, (v.b (c k) (v463997 s x) - v.b cm (v463997 s x)) ≤ (s.card : ℝ) * ε)
+    (hβ : ∀ k ∈ s, A * ρ - ε ≤ v.b (c k) (x k) - v.b cm (x k))
+    {x&#x27; : v.T.tow738040.X} (hx&#x27; : x&#x27; ∈ v.B ∧ v.w907786 x&#x27; = 0)
+    (hD : ∀ k ∈ s, dist x&#x27; (x k) ≤ A * Real.sqrt (ρ + δ)) :
+    dist (v463997 s x) x&#x27; ^ 2 ≤ 3 * A ^ 2 * δ + 4 * A * ε</pre></details><div class="docstring"><p class="stmt">Analogous distance bound for barycenters constrained to a set B with a vanishing condition normalized_distance_w907786.</p><p class="mean">Extends barycenter distance bound to constrained settings with bilinear forms.</p></div><div class="decl-meta small muted">lines 61–76 · proof 415 B · sig 780 B · tags: metric, bound, barycenter, convexity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u260216" data-anchor="u260216">closed_ball_is_closed</a><a href="#u260217" data-anchor="u260217">weighted_barycenter_distance_bound</a><a href="#u260218" data-anchor="u260218">barycenter_bound_in_convex_set</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/det_schur_complement.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/det_schur_complement.lean (project-01; old path P/M52179.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M52179.lean" data-proposed="Modules/det_schur_complement.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/det_schur_complement.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/det_schur_complement.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M52179.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/det_schur_complement.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M52179.lean</code> · old module <code>P.M52179</code> · proposed module <code>Modules.det_schur_complement</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">122 lines</span>
+    <span class="pill">9,311 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/inner_product_def.html">Modules/inner_product_def.lean</a> <span class="small muted">old: P/M21129.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/gramian_properties_imply_determinant_bound.html">Modules/gramian_properties_imply_determinant_bound.lean</a> <span class="small muted">old: P/M97717.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u66579"><span class="mini-kind">theorem</span> det_schur_complement</a></li><li><a href="#u66580"><span class="mini-kind">theorem</span> block_diagonal_matrix_existence</a></li><li><a href="#u66581"><span class="mini-kind">theorem</span> orthogonal_basis_with_det_bound</a></li><li><a href="#u66582"><span class="mini-kind">theorem</span> hermitian_form_on_orthogonal_span</a></li><li><a href="#u66583"><span class="mini-kind">theorem</span> multi_submodule_determinant_factorization</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u66579" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u66579">det_schur_complement</a><code class="decl-old">w675311.w776185.w457163.w847524</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52179.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem det_schur_complement {n : ℕ} (Q : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (h : Q 0 0 = 1) :
+    Q.det = (Matrix.of fun j b : Fin n =&gt; Q j.succ b.succ - Q j.succ 0 * Q 0 b.succ).det</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w847524 {n : ℕ} (Q : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (h : Q 0 0 = 1) :
+    Q.det = (Matrix.of fun j b : Fin n =&gt; Q j.succ b.succ - Q j.succ 0 * Q 0 b.succ).det</pre></details><div class="docstring"><p class="stmt">For a matrix Q with Q(0,0)=1, det_growth_bound_algebra(Q) equals the determinant of the Schur complement Q(j+1,b+1) - Q(j+1,0)*Q(0,b+1).</p><p class="mean">Expresses determinant via Schur complement reduction.</p></div><div class="decl-meta small muted">lines 12–19 · proof 272 B · sig 178 B · tags: determinant, matrix, schur-complement</div></section><section class="decl" id="u66580" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u66580">block_diagonal_matrix_existence</a><code class="decl-old">w675311.w776185.w457163.v108763</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52179.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem block_diagonal_matrix_existence {r n : ℕ} (P : Fin r → w427199 n) : ∃ D : Matrix (Fin r × Fin n) (Fin r × Fin n) ℂ, D.det = ∏ i, (P i).det ∧
+    ∀ (M : Matrix (Fin r × Fin n) (Fin r × Fin n) ℂ) a b, (M * D) a b = ∑ j, M a (b.1, j) * P b.1 j b.2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v108763 {r n : ℕ} (P : Fin r → w427199 n) : ∃ D : Matrix (Fin r × Fin n) (Fin r × Fin n) ℂ, D.det = ∏ i, (P i).det ∧
+    ∀ (M : Matrix (Fin r × Fin n) (Fin r × Fin n) ℂ) a b, (M * D) a b = ∑ j, M a (b.1, j) * P b.1 j b.2</pre></details><div class="docstring"><p class="stmt">Given r matrices P_i of size n, there exists a block-diagonal matrix D with det_growth_bound_algebra(D)=∏det_growth_bound_algebra(P_i) and prescribed multiplication action.</p><p class="mean">Constructs a block-diagonal matrix from given blocks.</p></div><div class="decl-meta small muted">lines 21–26 · proof 237 B · sig 251 B · tags: matrix, block-diagonal, determinant, product</div></section><section class="decl" id="u66581" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u66581">orthogonal_basis_with_det_bound</a><code class="decl-old">w675311.w776185.w457163.v761929</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52179.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem orthogonal_basis_with_det_bound (gp : gramian_properties) {N n : ℕ} (x : E N) (T : Submodule ℂ (E N)) (hT : Module.finrank ℂ T = n + 1) (hx : x ∈ T) (h0 : x ≠ 0) :
+    ∃ (f : Fin (n + 1) → E N) (κ : ℝ), 0 &lt; κ ∧ κ ^ 2 ≤ N ∧ f 0 = x ∧ (∀ a, f a ∈ T) ∧ (∀ a b, w530770 (f a) (f b) = if a = b then w530770 x x else 0) ∧ w530770 x x ≠ 0 ∧
+      (∀ v ∈ T, ∃ m : Fin (n + 1) → ℂ, v = ∑ c, m c • f c) ∧
+      ∀ S : Fin (n + 1) → Fin N, ‖(Matrix.of fun a b =&gt; f a (S b)).det‖ ≤ (κ * ‖x‖) ^ (n + 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v761929 (gp : w804453) {N n : ℕ} (x : E N) (T : Submodule ℂ (E N)) (hT : Module.finrank ℂ T = n + 1) (hx : x ∈ T) (h0 : x ≠ 0) :
+    ∃ (f : Fin (n + 1) → E N) (κ : ℝ), 0 &lt; κ ∧ κ ^ 2 ≤ N ∧ f 0 = x ∧ (∀ a, f a ∈ T) ∧ (∀ a b, w530770 (f a) (f b) = if a = b then w530770 x x else 0) ∧ w530770 x x ≠ 0 ∧
+      (∀ v ∈ T, ∃ m : Fin (n + 1) → ℂ, v = ∑ c, m c • f c) ∧
+      ∀ S : Fin (n + 1) → Fin N, ‖(Matrix.of fun a b =&gt; f a (S b)).det‖ ≤ (κ * ‖x‖) ^ (n + 1)</pre></details><div class="docstring"><p class="stmt">In a subspace T of dimension n+1 containing nonzero x_algebraic_group_decomposition, there exists an orthogonal basis f with f(0)=x_algebraic_group_decomposition, spanning T, and determinant bounded by (κ‖x_algebraic_group_decomposition‖)^(n+1).</p><p class="mean">Constructs an orthogonal basis with controlled determinant growth.</p></div><div class="decl-meta small muted">lines 28–69 · proof 3107 B · sig 534 B · tags: orthogonal-basis, determinant-bound, submodule, hermitian</div></section><section class="decl" id="u66582" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u66582">hermitian_form_on_orthogonal_span</a><code class="decl-old">w675311.w776185.w457163.w390635</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52179.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem hermitian_form_on_orthogonal_span {N n : ℕ} (f : Fin (n + 1) → E N) (h : ∀ a b, w530770 (f a) (f b) = if a = b then w530770 (f 0) (f 0) else 0) (h0 : w530770 (f 0) (f 0) ≠ 0)
+    (m m&#x27; : Fin (n + 1) → ℂ) : fisher_metric_coefficient (f 0) (∑ c, m c • f c) (∑ c, m&#x27; c • f c) = ∑ j : Fin n, m j.succ * star (m&#x27; j.succ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w390635 {N n : ℕ} (f : Fin (n + 1) → E N) (h : ∀ a b, w530770 (f a) (f b) = if a = b then w530770 (f 0) (f 0) else 0) (h0 : w530770 (f 0) (f 0) ≠ 0)
+    (m m&#x27; : Fin (n + 1) → ℂ) : w815918 (f 0) (∑ c, m c • f c) (∑ c, m&#x27; c • f c) = ∑ j : Fin n, m j.succ * star (m&#x27; j.succ)</pre></details><div class="docstring"><p class="stmt">For orthogonal vectors f with nonzero f(0), the Hermitian form on linear combinations reduces to a sum over coefficients.</p><p class="mean">Simplifies Hermitian form evaluation on orthogonal bases.</p></div><div class="decl-meta small muted">lines 71–81 · proof 606 B · sig 302 B · tags: hermitian-form, orthogonal, linear-combination</div></section><section class="decl" id="u66583" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u66583">multi_submodule_determinant_factorization</a><code class="decl-old">w675311.w776185.w457163.v044035</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52179.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem multi_submodule_determinant_factorization (gp : gramian_properties) {N n r : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (φ : Fin r × Fin n ≃ ι) (x : Fin r → E N) (T : Fin r → Submodule ℂ (E N)) (A : Fin r → ι → E N)
+    (l : Fin r → Fin N) (S : Fin r → Fin n → Fin N) (hT : ∀ i, Module.finrank ℂ (T i) = n + 1 ∧ x i ∈ T i ∧ x i (l i) = 1 ∧ ∀ a, A i a ∈ T i ∧ A i a (l i) = 0) :
+    ∃ (w : Fin r → Fin (n + 1) → E N) (μ : ℝ), (∀ i, (∀ a, w i a ∈ T i) ∧ ∀ S&#x27; : Fin (n + 1) → Fin N, ‖(Matrix.of fun a b =&gt; w i a (S&#x27; b)).det‖ ≤ ‖x i‖ ^ (n + 1)) ∧
+      (∑ i, Matrix.of fun a b =&gt; fisher_metric_coefficient (x i) (A i a) (A i b)).det.re = μ ^ 2 ∧ ∃ κ : ℝ, κ ^ 2 ≤ N ^ ((n + 1) * r) ∧
+      ‖(Matrix.of fun a b : Fin r × Fin n =&gt; A b.1 (φ a) (S b.1 b.2)).det‖ =
+        κ * μ * ‖∏ i, (Matrix.of fun a b =&gt; w i a ((Fin.cons (l i) (S i) : Fin (n + 1) → _) b)).det‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 (gp : w804453) {N n r : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (φ : Fin r × Fin n ≃ ι) (x : Fin r → E N) (T : Fin r → Submodule ℂ (E N)) (A : Fin r → ι → E N)
+    (l : Fin r → Fin N) (S : Fin r → Fin n → Fin N) (hT : ∀ i, Module.finrank ℂ (T i) = n + 1 ∧ x i ∈ T i ∧ x i (l i) = 1 ∧ ∀ a, A i a ∈ T i ∧ A i a (l i) = 0) :
+    ∃ (w : Fin r → Fin (n + 1) → E N) (μ : ℝ), (∀ i, (∀ a, w i a ∈ T i) ∧ ∀ S&#x27; : Fin (n + 1) → Fin N, ‖(Matrix.of fun a b =&gt; w i a (S&#x27; b)).det‖ ≤ ‖x i‖ ^ (n + 1)) ∧
+      (∑ i, Matrix.of fun a b =&gt; w815918 (x i) (A i a) (A i b)).det.re = μ ^ 2 ∧ ∃ κ : ℝ, κ ^ 2 ≤ N ^ ((n + 1) * r) ∧
+      ‖(Matrix.of fun a b : Fin r × Fin n =&gt; A b.1 (φ a) (S b.1 b.2)).det‖ =
+        κ * μ * ‖∏ i, (Matrix.of fun a b =&gt; w i a ((Fin.cons (l i) (S i) : Fin (n + 1) → _) b)).det‖</pre></details><div class="docstring"><p class="stmt">Given r submodules with specified data, there exist bases and a scalar μ such that a determinant identity involving κ, μ, and basis determinants holds.</p><p class="mean">Factorizes a determinant across multiple submodules via bases.</p></div><div class="decl-meta small muted">lines 83–126 · proof 2747 B · sig 910 B · tags: determinant, submodule, factorization, basis</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u66579" data-anchor="u66579">det_schur_complement</a><a href="#u66580" data-anchor="u66580">block_diagonal_matrix_existence</a><a href="#u66581" data-anchor="u66581">orthogonal_basis_with_det_bound</a><a href="#u66582" data-anchor="u66582">hermitian_form_on_orthogonal_span</a><a href="#u66583" data-anchor="u66583">multi_submodule_determinant_factorization</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

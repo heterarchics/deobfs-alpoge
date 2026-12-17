@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/matrix_submatrix_product_identity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/matrix_submatrix_product_identity.lean (project-01; old path P/M90301.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M90301.lean" data-proposed="Modules/matrix_submatrix_product_identity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/matrix_submatrix_product_identity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/matrix_submatrix_product_identity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M90301.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/matrix_submatrix_product_identity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M90301.lean</code> · old module <code>P.M90301</code> · proposed module <code>Modules.matrix_submatrix_product_identity</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">71 lines</span>
+    <span class="pill">2,519 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/matrix_submatrix_truncation.html">Modules/matrix_submatrix_truncation.lean</a> <span class="small muted">old: P/M13966.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/matrix_vec_mul_valuation_bound_iff.html">Modules/matrix_vec_mul_valuation_bound_iff.lean</a> <span class="small muted">old: P/M00733.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u115221"><span class="mini-kind">theorem</span> matrix_submatrix_product_identity</a></li><li><a href="#u115222"><span class="mini-kind">theorem</span> fin_extension_exists</a></li><li><a href="#u115223"><span class="mini-kind">theorem</span> injective_mulvec_nonempty_index</a></li><li><a href="#u115224"><span class="mini-kind">theorem</span> fin_sum_reindex_matrix_submatrix_reindex</a></li><li><a href="#u115225"><span class="mini-kind">theorem</span> main_result_90301</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u115221" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u115221">matrix_submatrix_product_identity</a><code class="decl-old">w439130.w078010.w751225.w238415</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M90301.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_submatrix_product_identity [Fintype ι] (A : Matrix ι ι F) (V : Matrix ι (Fin s) F)
+    (C : Matrix (Fin s) (Fin s) F) (j : Fin (s + 1)) :
+    A * matrix_submatrix_truncation V C j = (A * (V * C)).submatrix id (Fin.castLE j.is_le)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w238415 [Fintype ι] (A : Matrix ι ι F) (V : Matrix ι (Fin s) F)
+    (C : Matrix (Fin s) (Fin s) F) (j : Fin (s + 1)) :
+    A * w849024 V C j = (A * (V * C)).submatrix id (Fin.castLE j.is_le)</pre></details><div class="docstring"><p class="stmt">A times a column-extended matrix equals the submatrix of A*(V*C_construction_and_lipschitz_estimates) restricted to the first j rows.</p><p class="mean">Relates matrix multiplication with submatrix extraction.</p></div><div class="decl-meta small muted">lines 12–17 · proof 52 B · sig 203 B · tags: matrix, submatrix, product</div></section><section class="decl" id="u115222" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u115222">fin_extension_exists</a><code class="decl-old">w439130.w078010.w751225.v230108</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M90301.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fin_extension_exists (τ₀ : Fin s → ι) (j : Fin (s + 1)) (τ : Fin j → ι) :
+    ∃ τ&#x27; : Fin s → ι, τ&#x27; ∘ Fin.castLE j.is_le = τ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v230108 (τ₀ : Fin s → ι) (j : Fin (s + 1)) (τ : Fin j → ι) :
+    ∃ τ&#x27; : Fin s → ι, τ&#x27; ∘ Fin.castLE j.is_le = τ</pre></details><div class="docstring"><p class="stmt">Any injection Fin j → ι with j ≤ s+1 extends to a function Fin s → ι.</p><p class="mean">Provides extension of finite-indexed injections.</p></div><div class="decl-meta small muted">lines 19–24 · proof 131 B · sig 139 B · tags: fin, extension, injection</div></section><section class="decl" id="u115223" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u115223">injective_mulvec_nonempty_index</a><code class="decl-old">w439130.w078010.w751225.w312212</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M90301.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem injective_mulvec_nonempty_index [Fintype ι] (V : Matrix ι (Fin s) F) (hV : Function.Injective V.mulVec) :
+    Nonempty (Fin s → ι)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w312212 [Fintype ι] (V : Matrix ι (Fin s) F) (hV : Function.Injective V.mulVec) :
+    Nonempty (Fin s → ι)</pre></details><div class="docstring"><p class="stmt">If V.mulVec is injective, then there exists a function Fin s → ι (nonempty type of indexings).</p><p class="mean">Injectivity of matrix-vector map implies existence of index selection.</p></div><div class="decl-meta small muted">lines 26–39 · proof 403 B · sig 120 B · tags: matrix, injective, nonempty</div></section><section class="decl" id="u115224" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u115224">fin_sum_reindex_matrix_submatrix_reindex</a><code class="decl-old">w439130.w078010.w751225.w470561</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M90301.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fin_sum_reindex_matrix_submatrix_reindex (j : Fin (s + 1)) (f : Fin s → ℝ) :
+    ∑ k : Fin j, f (Fin.castLE j.is_le k) = ∑ k : Fin s with k.val &lt; j.val, f k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w470561 (j : Fin (s + 1)) (f : Fin s → ℝ) :
+    ∑ k : Fin j, f (Fin.castLE j.is_le k) = ∑ k : Fin s with k.val &lt; j.val, f k</pre></details><div class="docstring"><p class="stmt">Summing f over Fin j via castLE equals summing f over Fin s with k.val &lt; j.val.</p><p class="mean">Reindexes a finite sum using Fin.castLE.</p></div><div class="decl-meta small muted">lines 41–53 · proof 348 B · sig 140 B · tags: fin, sum, reindex</div></section><section class="decl" id="u115225" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u115225">main_result_90301</a><code class="decl-old">w439130.w078010.w208643</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M90301.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_result_90301 : main_theorem_implication_witt_vector_valuation_filtration_3_2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w208643 : w751225</pre></details><div class="docstring"><p class="stmt">The main theorem main_theorem_implication_witt_vector_valuation_filtration_3_2 of module_canonical_heights M90301 holds.</p><p class="mean">Top-level result of the matrix/submatrix module.</p></div><div class="decl-meta small muted">lines 58–75 · proof 725 B · sig 26 B · tags: main, matrix</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u115221" data-anchor="u115221">matrix_submatrix_product_identity</a><a href="#u115222" data-anchor="u115222">fin_extension_exists</a><a href="#u115223" data-anchor="u115223">injective_mulvec_nonempty_index</a><a href="#u115224" data-anchor="u115224">fin_sum_reindex_matrix_submatrix_reindex</a><a href="#u115225" data-anchor="u115225">main_result_90301</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

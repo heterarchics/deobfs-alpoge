@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/eval_homomorphism_two_var.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/eval_homomorphism_two_var.lean (project-05; old path P/M45010.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M45010.lean" data-proposed="Modules/eval_homomorphism_two_var.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/eval_homomorphism_two_var.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/eval_homomorphism_two_var.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M45010.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/eval_homomorphism_two_var.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M45010.lean</code> · old module <code>P.M45010</code> · proposed module <code>Modules.eval_homomorphism_two_var</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">68 lines</span>
+    <span class="pill">2,435 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/diophantine_approximation_step_height_bound_framework_4.html">Modules/diophantine_approximation_step_height_bound_framework_4.lean</a> <span class="small muted">old: P/M37230.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/height_lower_bound_via_auxiliary_main.html">Modules/height_lower_bound_via_auxiliary_main.lean</a> <span class="small muted">old: P/M45581.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u210498"><span class="mini-kind">theorem</span> eval_homomorphism_two_var</a></li><li><a href="#u210499"><span class="mini-kind">theorem</span> eval_product_of_parts</a></li><li><a href="#u210500"><span class="mini-kind">theorem</span> eval_equals_resultant</a></li><li><a href="#u210501"><span class="mini-kind">theorem</span> eval_homomorphism_composition</a></li><li><a href="#u210502"><span class="mini-kind">theorem</span> main_theorem_m45010</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u210498" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u210498">eval_homomorphism_two_var</a><code class="decl-old">w439130.w000119.w796095.w486825</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M45010.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_homomorphism_two_var {S : Type} [CommRing S] {r : ℕ} (z : w667447 r → S) (G : MvPolynomial (Fin 2) S) :
+    eval z (subst_two_vars S r G) = w009707 G (z w667447.w136368) (z w667447.v198511)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w486825 {S : Type} [CommRing S] {r : ℕ} (z : w667447 r → S) (G : MvPolynomial (Fin 2) S) :
+    eval z (w011551 S r G) = w009707 G (z w667447.w136368) (z w667447.v198511)</pre></details><div class="docstring"><p class="stmt">Evaluating the mapped two-variable polynomial subst_two_vars S r G at_matrix_step_filtration_foundations z equals applying binary_form_value G to the two components of z.</p><p class="mean">Evaluating a transformed bivariate polynomial equals a composed evaluation.</p></div><div class="decl-meta small muted">lines 12–23 · proof 242 B · sig 182 B · tags: multivariate-polynomial, evaluation, ring-homomorphism</div></section><section class="decl" id="u210499" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u210499">eval_product_of_parts</a><code class="decl-old">w439130.w000119.w796095.w085888</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M45010.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_product_of_parts (R : number_field_data_structure_height_bound_framework_4 F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K&#x27; : ℕ) :
+    eval (R.w223371 G K&#x27;) (prod_X_pow_ex (𝓞 F) r) = ∏ j, R.part j ^ ex r j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w085888 (R : w826054 F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K&#x27; : ℕ) :
+    eval (R.w223371 G K&#x27;) (w737894 (𝓞 F) r) = ∏ j, R.part j ^ ex r j</pre></details><div class="docstring"><p class="stmt">Evaluating R.cons_ratio G K&#x27; at_matrix_step_filtration_foundations prod_X_pow_ex equals the product over j of R.part j raised to the exponent ex r j.</p><p class="mean">A polynomial evaluation equals a product of parts raised to exponents.</p></div><div class="decl-meta small muted">lines 27–30 · proof 51 B · sig 157 B · tags: valuation, product, exponent</div></section><section class="decl" id="u210500" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u210500">eval_equals_resultant</a><code class="decl-old">w439130.w000119.w796095.w198738</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M45010.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_equals_resultant (R : number_field_data_structure_height_bound_framework_4 F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K&#x27; : ℕ) :
+    eval (R.w223371 G K&#x27;) (prod_X_pow_ex_minus_one (𝓞 F) r) = R.w464261</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w198738 (R : w826054 F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K&#x27; : ℕ) :
+    eval (R.w223371 G K&#x27;) (w314870 (𝓞 F) r) = R.w464261</pre></details><div class="docstring"><p class="stmt">Evaluating R.cons_ratio G K&#x27; at_matrix_step_filtration_foundations prod_X_pow_ex_minus_one equals R.evaluate_at_flat.</p><p class="mean">A specific polynomial evaluation equals a resultant-like quantity.</p></div><div class="decl-meta small muted">lines 32–35 · proof 68 B · sig 142 B · tags: evaluation, resultant, valuation</div></section><section class="decl" id="u210501" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u210501">eval_homomorphism_composition</a><code class="decl-old">w439130.w000119.w796095.w381410</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M45010.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_homomorphism_composition (R : number_field_data_structure_height_bound_framework_4 F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K&#x27; : ℕ) :
+    eval (R.w223371 G K&#x27;) (subst_two_vars (𝓞 F) r (R.v489398 G)) = R.v080867 G</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w381410 (R : w826054 F r) (G : MvPolynomial (Fin 2) (𝓞 F)) (K&#x27; : ℕ) :
+    eval (R.w223371 G K&#x27;) (w011551 (𝓞 F) r (R.v489398 G)) = R.v080867 G</pre></details><div class="docstring"><p class="stmt">Evaluating R.cons_ratio G K&#x27; at_matrix_step_filtration_foundations subst_two_vars applied to R.h_equality_on_nonzero G equals R.quadratic_form_eval_v080867 G.</p><p class="mean">Composing a polynomial map with evaluation yields another invariant.</p></div><div class="decl-meta small muted">lines 37–41 · proof 28 B · sig 158 B · tags: evaluation, polynomial-map, composition</div></section><section class="decl" id="u210502" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u210502">main_theorem_m45010</a><code class="decl-old">w439130.w000119.w169983</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M45010.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_m45010 : w796095</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w169983 : w796095</pre></details><div class="docstring"><p class="stmt">The namespace evaluation_vanishing_condition holds_free_lattice_evaluation (i.e., the main result of this module_canonical_heights is established).</p><p class="mean">Top-level assembly of the M45010 module&#x27;s main theorem.</p></div><div class="decl-meta small muted">lines 46–72 · proof 1101 B · sig 26 B · tags: main-theorem, assembly</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u210498" data-anchor="u210498">eval_homomorphism_two_var</a><a href="#u210499" data-anchor="u210499">eval_product_of_parts</a><a href="#u210500" data-anchor="u210500">eval_equals_resultant</a><a href="#u210501" data-anchor="u210501">eval_homomorphism_composition</a><a href="#u210502" data-anchor="u210502">main_theorem_m45010</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

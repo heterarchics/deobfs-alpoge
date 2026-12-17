@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/lower_bound_cubic_expression.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/lower_bound_cubic_expression.lean (project-07; old path P/M28827.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M28827.lean" data-proposed="Modules/lower_bound_cubic_expression.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/lower_bound_cubic_expression.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/lower_bound_cubic_expression.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M28827.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/lower_bound_cubic_expression.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M28827.lean</code> · old module <code>P.M28827</code> · proposed module <code>Modules.lower_bound_cubic_expression</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">196 lines</span>
+    <span class="pill">11,666 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/test_matrix_r.html">Modules/test_matrix_r.lean</a> <span class="small muted">old: P/M16584.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/distinct_integers_separated.html">Modules/distinct_integers_separated.lean</a> <span class="small muted">old: P/M01818.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u219330"><span class="mini-kind">theorem</span> lower_bound_cubic_expression</a></li><li><a href="#u219331"><span class="mini-kind">theorem</span> existence_of_lower_bound_for_shifted_form</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u219330" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219330">lower_bound_cubic_expression</a><code class="decl-old">w439130.v648205.w626428.w362550.w834135</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M28827.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lower_bound_cubic_expression {r e M s u v m w φ ε₁ ε₂ a b c : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e)
+    (hM : 1 ≤ M) (hrM : r ≤ M) (hs : 1 ≤ s) (hu : e * s ^ 12 ≤ u) (boolean_component_weight : e * s ^ 18 ≤ v)
+    (hu&#x27; : |u| ≤ M * s ^ 12) (hv&#x27; : |v| ≤ M * s ^ 18) (hφ : |φ| ≤ M * s ^ 30)
+    (h₂ : |ε₂| ≤ M * s ^ 30) (h₁ : |ε₁| ≤ M * s ^ 36) (hw : |w| ≤ M * s ^ 36)
+    (hmw : |m * w| ≤ M * s ^ 42) (ha : |a| ≤ M * s ^ 24) (hb : |b| ≤ M * s ^ 18)
+    (hc : |c| ≤ M * s ^ 12) (w290478 : r * v ^ 2 = u ^ 3 - φ) (hwe : w = 2 * r * v ^ 2 + ε₂)
+    (w796687 : m * w = 3 * u ^ 2 * v + ε₁) (w657095 : 57 * M ^ 6 ≤ r * e ^ 7 * s ^ 6) :
+    2 * r * e ^ 7 / M ^ 2 * s ^ 30 ≤
+      |3 * u * v + a + (3 * u ^ 2 + b) * m + (-(3 * r * v) + c) * m ^ 2|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w834135 {r e M s u v m w φ ε₁ ε₂ a b c : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e)
+    (hM : 1 ≤ M) (hrM : r ≤ M) (hs : 1 ≤ s) (hu : e * s ^ 12 ≤ u) (w573381 : e * s ^ 18 ≤ v)
+    (hu&#x27; : |u| ≤ M * s ^ 12) (hv&#x27; : |v| ≤ M * s ^ 18) (hφ : |φ| ≤ M * s ^ 30)
+    (h₂ : |ε₂| ≤ M * s ^ 30) (h₁ : |ε₁| ≤ M * s ^ 36) (hw : |w| ≤ M * s ^ 36)
+    (hmw : |m * w| ≤ M * s ^ 42) (ha : |a| ≤ M * s ^ 24) (hb : |b| ≤ M * s ^ 18)
+    (hc : |c| ≤ M * s ^ 12) (w290478 : r * v ^ 2 = u ^ 3 - φ) (hwe : w = 2 * r * v ^ 2 + ε₂)
+    (w796687 : m * w = 3 * u ^ 2 * v + ε₁) (w657095 : 57 * M ^ 6 ≤ r * e ^ 7 * s ^ 6) :
+    2 * r * e ^ 7 / M ^ 2 * s ^ 30 ≤
+      |3 * u * v + a + (3 * u ^ 2 + b) * m + (-(3 * r * v) + c) * m ^ 2|</pre></details><div class="docstring"><p class="stmt">Under polynomial growth bounds_semiabelian and Diophantine relations, a cubic expression in u,v,m is bounded below by 2re^7s^30/M^2.</p><p class="mean">Key lower bound for a cubic form in a Diophantine approximation_predicate_transfer_bounds argument.</p></div><div class="decl-meta small muted">lines 11–109 · proof 5176 B · sig 761 B · tags: Diophantine, bound, polynomial, number theory</div></section><section class="decl" id="u219331" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219331">existence_of_lower_bound_for_shifted_form</a><code class="decl-old">w439130.v648205.w626428.w362550.w337773</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M28827.lean&amp;line=111">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem existence_of_lower_bound_for_shifted_form {γ : ℕ → ℕ → ℝ} (hγ : weighted_degree_bound_test_matrix_bilinear_expansion γ 48) {r e : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e) :
+    ∃ κ s₄ : ℝ, 0 &lt; κ ∧ 1 ≤ s₄ ∧ ∀ s u v m : ℝ, s₄ ≤ s →
+      sandwich_condition e s u v → |bilinear_form_eval_test_matrix_bilinear_expansion (test_matrix_r r + γ) u v| ≤ s ^ 27 →
+      |w593185 (test_matrix_r r + γ) 1 0 u v + w593185 (test_matrix_r r + γ) 0 1 u v * m| ≤
+        s ^ 33 →
+      κ * s ^ 30 ≤ |w593185 (test_matrix_r r + γ) 2 0 u v +
+        w593185 (test_matrix_r r + γ) 1 1 u v * m +
+        w593185 (test_matrix_r r + γ) 0 2 u v * m ^ 2|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w337773 {γ : ℕ → ℕ → ℝ} (hγ : w476273 γ 48) {r e : ℝ} (hr : 0 &lt; r) (he : 0 &lt; e) :
+    ∃ κ s₄ : ℝ, 0 &lt; κ ∧ 1 ≤ s₄ ∧ ∀ s u v m : ℝ, s₄ ≤ s →
+      w923736 e s u v → |w650713 (w529298 r + γ) u v| ≤ s ^ 27 →
+      |w593185 (w529298 r + γ) 1 0 u v + w593185 (w529298 r + γ) 0 1 u v * m| ≤
+        s ^ 33 →
+      κ * s ^ 30 ≤ |w593185 (w529298 r + γ) 2 0 u v +
+        w593185 (w529298 r + γ) 1 1 u v * m +
+        w593185 (w529298 r + γ) 0 2 u v * m ^ 2|</pre></details><div class="docstring"><p class="stmt">Given a function γ satisfying a condition, there exist κ&gt;0 and s₄≥1 giving a lower bound on a quadratic form in m.</p><p class="mean">Establishes existence of a uniform lower bound for a shifted quadratic form.</p></div><div class="decl-meta small muted">lines 111–197 · proof 5052 B · sig 518 B · tags: Diophantine, lower bound, existence, number theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u219330" data-anchor="u219330">lower_bound_cubic_expression</a><a href="#u219331" data-anchor="u219331">existence_of_lower_bound_for_shifted_form</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-03__EffectiveMordell · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-03__EffectiveMordell.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-03__EffectiveMordell</code> · <strong>Project:</strong> <a href="../dossiers/project-03.html">project-03</a> ·
+<strong>Statement:</strong> <a href="../cards/EffectiveMordell.html">EffectiveMordell</a></p>
+<p class="small"><a href="../assets/files/outlines/project-03__EffectiveMordell.md">Outline MD</a> · <a href="../assets/files/outlines/project-03__EffectiveMordell.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-03__EffectiveMordell.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-03__EffectiveMordell — proof reading</h1>
+<h2>Statement</h2>
+<p>The public target is EffectiveMordell.Statement, the conjunction of two assertions. (i) Arithmetic.CurveHeights.Plane — an effective Mordell-type height bound: for every number field K of degree d over ℚ, every bivariate polynomial G over K of total degree ≤ δ whose image under a ring homomorphism i : K → ℚ̄ (AlgebraicNumbers = AlgebraicClosure ℚ) has &#39;large height&#39; (irreducible and admitting a transcendental parametrization with a genus ≥ 2 rank condition), and every real H bounding the normalized absolute logarithmic heights absoluteLogHeight (logHeight₁ x / finrank ℚ F) of all coefficients of G, every K-point P = (P₀, P₁) of G satisfies, for each coordinate j, absoluteLogHeight (P j) ≤ (15δd)^(2·10^9·d)·(1 + H + log|disc K|) + (15δd)^(4·10^16·d). (ii) Arithmetic.SmoothCurve.PlaneGenus — a genus characterization: a bivariate polynomial G over ℚ̄ has large height iff G is irreducible and there exist a smooth proper geometrically integral curve C over ℚ̄ and points x, y of its function field with x transcendental, ℚ̄⟮x, y⟯ = ⊤, G(x, y) = 0, and genus(C) ≥ 2. The actually proved theorem is w739354.row : EffectiveMordell.JointStatement, the same height bound stated with the hypothesis HasModel (the curve-model form of &#39;large height&#39;) instead of HasLargeHeight; it is obtained from Statement by rewriting the hypothesis through the PlaneGenus equivalence.</p>
+<h2>Proof sketch</h2>
+<p>The reconstruction splits into two independent halves — the effective height bound and the genus characterization — glued together by definitional anchoring and a hypothesis-rewriting bridge.</p>
+<p><strong>Step 0 (definitional anchors).</strong> <code>w822756.w685450</code> (<code>effective_mordell_imports_equivalence</code>) is a 9-fold conjunction of <code>rfl</code> equalities identifying each public definition with its internal twin: <code>absoluteLogHeight = w351061.ht</code>, <code>AlgebraicNumbers = w439130.w845435.w340002</code>, <code>Place = w877358</code>, <code>Genus = w541206</code>, <code>HasLargeHeight = w650212</code>, <code>Plane = w439130.w180618.w209440</code>, <code>formsOn = w334086</code>, <code>constants = v996365</code>, <code>localRing = w461946</code>. Only the 6th projection (Plane = w209440) is used downstream, in <code>w739354.w118672</code>.</p>
+<p><strong>Half 1: the height bound (<code>w439130.w180618.w284285</code> : <code>w209440</code>, definitionally the public <code>Plane</code>).</strong></p>
+<ol>
+<li>Introduce all quantifiers (d, δ, K, i, G, H, hd : finrank ℚ K = d, hG : totalDegree ≤ δ, w534596 : HasLargeHeight (map i G), hH : coefficient-height bound, P, hP : eval P G = 0, j).</li>
+<li>Destructure the large-height hypothesis with the decomposition theorem <code>w439130.w577750.w415927</code> (<code>polynomial_factorization_height_bound</code> : <code>w632277</code>), which yields: a parameter N ≤ δ, a univariate polynomial G&#39;, coefficients α, β, a parameter lam, a size hypothesis <code>hD : v999155 (28·δ^9) N G&#39; α β lam</code>, a height hypothesis <code>hS : v152075 G&#39; + ht α + ht β + v088786 lam ≤ (δ·d+2)^200·(H+1)</code>, and a pointwise dichotomy <code>w167635</code> for each root P of G: either <code>ht (P j) ≤ (δ·d+2)^200·(H+1)</code>, or there exist s, t with <code>G&#39;.eval₂ (eval ![1,t]) s = 0</code> and <code>ht (P j) ≤ (δ+2)^6·(H+1+ht t)</code>. (<code>w415927</code> itself is the composition <code>w549000 w148654 w495891 (w571678 w654141 w389273 (w542308 w389273) w495891 w374670) w146727 v796865 w762389</code> — a long chain of auxiliary results; see the decomposition lemmas below.)</li>
+<li>The analytic core is <code>w439130.w180618.w238596</code> (<code>diophantine_approximation_bound_main</code> : <code>v406768</code>): for all a N d, <code>w371349 a N d ((15·a·N·d)^(16·10^7·d)) ((15·a·N·d)^(31·10^14·d))</code>. Its proof combines: <code>w336478</code> and <code>w302783</code> (size estimates, the latter giving <code>w183009 a N d ≤ 15^40·(a·N·d)^40</code>), <code>w137123</code> (<code>dual_bound_conjunction</code>: auxiliary <code>w098372</code> bounds), <code>w166170</code> (<code>number_field_smoothness_bound_existence</code>: the <code>w763284</code> data with explicit J₀, Q, via counting lemmas <code>w377850</code>, <code>w502942</code>), <code>w654211</code> (<code>bound_transfer_to_diophantine_height</code>: converts that data into <code>w371349 a N d (w183009·(Q+1)) J₀</code> by a Thue–Siegel-style contradiction using <code>w195046</code> and <code>w566367</code>), and <code>w777673</code> (<code>1 ≤ w593161</code>, positivity of the complexity measure).</li>
+<li><code>w284285</code> instantiates <code>w238596</code> at <code>a = 28·δ^9</code> (matching the size bound in <code>hD</code>), then runs a long chain of elementary real/natural-number estimates: <code>1 ≤ d</code>, <code>2 ≤ δ</code>, <code>0 ≤ H</code> (via <code>w552000</code>), <code>0 ≤ log|disc K|</code> (<code>w564298</code>), <code>δ ≤ δ·d</code>, <code>2 ≤ 15·δ·d</code>, <code>(δ·d+2)^200 ≤ (15δd)^200</code> and <code>(δ+2)^6 ≤ (15δd)^200</code> (<code>pow_le_pow_left₀</code>/<code>pow_le_pow_right₀</code>), the size bound <code>15·(28·δ^9)·N·d ≤ (15·δ·d)^10</code> (a <code>gcongr</code>/<code>ring</code>/<code>Nat.le_self_pow</code> calc), and the exponent inequalities <code>10·(16·10^7·d)+2·200+2 ≤ 2·10^9·d</code> and <code>10·(31·10^14·d)+200 ≤ 4·10^16·d</code> (both <code>omega</code>). After <code>generalize</code>-ing the repeated subexpressions (e, e&#39;, f, f&#39;, c, c&#39;, Y, X), it splits on the dichotomy <code>w167635 P hP j</code>:<ul>
+<li>Case 1 (<code>ht (P j) ≤ (δ·d+2)^200·(H+1)</code>): closed by multiplying the bounds (<code>mul_le_mul</code>) and absorbing the additive term (<code>le_add_of_nonneg_right</code>).</li>
+<li>Case 2 (witnesses s, t): closed by a final <code>transfer</code> lemma combining <code>hX</code>, <code>w152520</code>, <code>hL</code>, the power bounds <code>hY</code>, <code>hB</code>, the exponent inequalities <code>he</code>, <code>hf</code>, the height bound <code>hS</code>, the <code>v406768</code> instance <code>(hT s t hst)</code>, and the height bound on t (using <code>w552000 t</code>).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Half 2: the genus characterization (<code>w439130.w285463.w924706</code> : <code>w878431</code>).</strong>
+5. <code>w924706 := w246724 w067306</code>. <code>w067306</code> (<code>constructible_set_data_main</code>) supplies the large structure <code>w798481</code> (<code>constructible_set_conclusion_bundle</code>, 17 opaque fields) as <code>w652370.top w436464</code>.
+6. <code>w246724</code> (<code>constructible_set_zero_set_cardinality_bound</code>) proves <code>w878431</code> from T : <code>w798481</code> by <code>and_congr_right</code> (irreducibility handled by <code>w403806</code>, <code>irreducible_of_monic_mod_maximal</code>) and then both directions of the existential:</p>
+<ul>
+<li>Forward: from (Ω, x, y, g) with transcendental x, ℚ̄⟮x,y⟯ = ⊤, G(x,y) = 0, 2 ≤ g, Genus Ω g, it uses <code>w051918</code> (<code>transcendental_aeval_nonzero_w051918</code>) to show y is algebraic over ℚ̄⟮x⟯ (so ℚ̄⟮x,y⟯ is finite-dimensional over ℚ̄⟮x⟯, giving <code>w199692</code>/<code>v510282</code>), then <code>T.w101694</code> (<code>curve_existence_property</code>) to produce a curve C and an isomorphism e, <code>T.transport</code> to move the data to <code>C.field</code>, and computes the genus: <code>w141246</code> (<code>frame_dimension_equivalence</code>: <code>w541206 Ω g ↔ w563048.V.w541206 w340002 Ω g</code>, by rewriting the Riemann–Roch submodule span) plus <code>w985665</code> (<code>alg_closed_degree_equals_g</code>, via <code>w394388</code> = <code>canonical_galois_element_satisfies_property</code>) gives <code>w563048.V.w236986 = g</code>, hence <code>2 ≤ C.w236986</code>.</li>
+<li>Backward: from a curve model (C, x, y) it recovers the genus data via <code>T.standard</code>, <code>w123913</code> (<code>alg_closed_extension_implies_bound</code>), <code>w985665</code>, <code>w394388</code>, and <code>(w141246 _).2</code>.</li>
+</ul>
+<ol start="7">
+<li>Transfer to the public form: <code>w822756.w479329</code>/<code>w822756.w804694</code> convert between <code>EffectiveMordell.Arithmetic.SmoothCurve</code> and <code>w439130.w285463</code> (the two structures have literally the same fields), and <code>w822756.model</code> packages this into an iff for the existential. Then <code>w739354.w924706</code> (<code>plane_genus_iff</code>) proves <code>PlaneGenus ↔ w878431</code> by <code>forall_congr&#39; fun G =&gt; iff_congr Iff.rfl (and_congr Iff.rfl (w822756.model G))</code>.</li>
+</ol>
+<p><strong>Assembly.</strong>
+8. <code>w739354.w118672</code> (<code>statement_decomposition_w118672</code>): <code>Statement ↔ (type_of% w284285 ∧ type_of% w924706)</code> via <code>and_congr (Iff.of_eq w822756.w685450.2.2.2.2.2.1) w924706</code> — the Plane component is identified by the 6th rfl anchor, the PlaneGenus component by step 7.
+9. <code>w739354.w765667</code> (<code>effective_mordell_statement_proved</code>): <code>Statement := w118672.mpr ⟨w284285, w924706⟩</code>.
+10. <code>w822756.row</code> (<code>row_from_statement</code>): <code>Statement → JointStatement</code>. The only difference is that <code>JointStatement</code> assumes <code>HasModel (map i G)</code> rather than <code>HasLargeHeight</code>; since <code>HasModel</code> is definitionally the right-hand side of the <code>PlaneGenus</code> equivalence, <code>(h.2 _).2 hG</code> converts <code>HasModel</code> to <code>HasLargeHeight</code> before <code>h.1</code> (the height bound) is applied: <code>fun d δ K _ _ i G H hd hδ hG =&gt; @h.1 d δ K _ _ i G H hd hδ ((h.2 _).2 hG)</code>.
+11. Final theorem: <code>w739354.row : JointStatement := w822756.row w765667</code>.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w822756.w685450</code> — A 9-fold conjunction of definitional equalities (all rfl) identifying each public EffectiveMordell definition with its internal twin (absoluteLogHeight = w351061.ht, AlgebraicNumbers = w340002, Place = w877358, Genus = w541206, HasLargeHeight = w650212, Plane = w209440, formsOn = w334086, constants = v996365, localRing = w461946). <em>(Anchor bundle; its 6th projection (Plane = w209440) is used by w739354.w118672 to transport the goal to the internal height-bound statement.)</em></li>
+<li><code>w439130.w577750.w415927</code> — w632277 (factorization_bound_statement): for a bivariate G with bounded coefficient heights and large height, there exist N ≤ δ, a univariate G&#39;, coefficients α β, a parameter lam, a size bound v999155 (28·δ^9), a height bound (δ·d+2)^200·(H+1), and a pointwise dichotomy for each root P of G. <em>(Decomposition step of the height bound; its output feeds the analytic estimate w238596 and the case split in w284285. Proved as w549000 w148654 w495891 (w571678 w654141 w389273 (w542308 w389273) w495891 w374670) w146727 v796865 w762389.)</em></li>
+<li><code>w439130.w180618.w238596</code> — v406768 (diophantine_approximation_bound_v406768): ∀ a N d, w371349 a N d ((15·a·N·d)^(16·10^7·d)) ((15·a·N·d)^(31·10^14·d)). <em>(The analytic core of the height bound; instantiated at a = 28·δ^9 inside w284285.)</em></li>
+<li><code>w439130.w180618.w654211</code> — From the w763284 (number_field_smoothness) data for J₀, Q, derive w371349 a N d (w183009 a N d·(Q+1)) J₀, by contradiction using w195046 (auxiliary_prop_v849713_4_theorem) and a Thue–Siegel-style auxiliary construction (w566367, w017148). <em>(Converts the combinatorial smoothness data into the height estimate used by w238596.)</em></li>
+<li><code>w439130.w180618.w166170</code> — number_field_smoothness_bound_existence: w763284 d (Fin 5) (Fin 2) 2 1 (w040448 a N d) (max (max (w989985 a N d) (w560409 a N d)) ((10^4·w210927 a N d^8·(w560409 a N d+1))^2)) ((w560409 a N d+2)·w210927 a N d), via counting arguments (w377850, w502942). <em>(Supplies the combinatorial data feeding w654211.)</em></li>
+<li><code>w439130.w180618.w137123</code> — dual_bound_conjunction: from w098372 X 288 (2k+2) derive two simultaneous w098372 bounds with explicit exponential thresholds (3100000000000000·d and 154000000·d). <em>(Auxiliary w098372 bounds used inside w238596.)</em></li>
+<li><code>w439130.w577750.w777673</code> — 1 ≤ w593161 G α β lam (complexity_measure_w593161), from nonnegativity of the height sums (w552000, w564298). <em>(Positivity input to w654211 and w238596.)</em></li>
+<li><code>w439130.w180618.w284285</code> — w209440 (height_bound_bivariate_coefficient), definitionally the public Arithmetic.CurveHeights.Plane: the effective height bound for roots of bivariate polynomials with bounded coefficients and large height. <em>(First component of Statement; the analytic heart of the proof.)</em></li>
+<li><code>w439130.w285463.w067306</code> — w798481 (constructible_set_conclusion_bundle), proved as w652370.top w436464. <em>(The deep geometric input (17-field structure: curve existence, transport, standard genus, etc.) for the genus characterization.)</em></li>
+<li><code>w439130.w285463.w246724</code> — From T : w798481 derive w878431 (irreducibility_criterion_prop): converts a large-height parametrization (Ω, x, y, g) into a smooth curve C with points of genus ≥ 2, and conversely recovers the genus data from a curve model. <em>(Main theorem converting abstract curve data into the public genus equivalence; proved as w924706.)</em></li>
+<li><code>w439130.w285463.w051918</code> — If G ≠ 0, x transcendental, ℚ̄⟮x,y⟯ = ⊤ and G(x,y) = 0, then y is algebraic over ℚ̄⟮x⟯, so ℚ̄⟮x,y⟯ is finite-dimensional over ℚ̄⟮x⟯ (v510282, transcendental_extension_v510282). <em>(Geometric finiteness step inside w246724 (forward direction).)</em></li>
+<li><code>w439130.w285463.w141246</code> — frame_dimension_equivalence: w541206 Ω g ↔ w563048.V.w541206 w340002 Ω g, by rewriting the Riemann–Roch submodule span (w563048.V.w169090.span_eq). <em>(Identifies the two genus predicates used in w246724.)</em></li>
+<li><code>w439130.w285463.w985665</code> — alg_closed_degree_equals_g: given w739279 : w508443 (transcendental_valuation_structure) and h : w782387 (transcendental_growth_condition) k L g, w563048.V.w236986 k L = g (via w394388 and a valuation-theoretic degree computation). <em>(Computes the genus of the constructed curve, giving 2 ≤ C.genus in w246724.)</em></li>
+<li><code>w563048.V.w394388</code> — canonical_galois_element_satisfies_property: w541206 k F (w236986 k F), i.e. the canonical genus satisfies the asymptotic dimension property (via w685223.choose_spec). <em>(Key input to w985665.)</em></li>
+<li><code>w439130.w285463.w924706</code> — w878431 (irreducibility_criterion_prop) := w246724 w067306. <em>(Supplies the second component of Statement (after transfer through w739354.w924706).)</em></li>
+<li><code>w822756.model</code> — model_existence_equivalence: for G : MvPolynomial (Fin 2) ℚ̄, the existential over EffectiveMordell.Arithmetic.SmoothCurve is iff the existential over w439130.w285463, by repackaging via w479329/w804694. <em>(Shows the two SmoothCurve structures are interchangeable, so HasModel and the internal genus statement agree.)</em></li>
+<li><code>w739354.w924706</code> — plane_genus_iff: EffectiveMordell.Arithmetic.SmoothCurve.PlaneGenus ↔ w439130.w285463.w878431, by forall_congr&#39; and w822756.model. <em>(Transports the public PlaneGenus to the internal statement proved elsewhere.)</em></li>
+<li><code>w739354.w118672</code> — statement_decomposition_w118672: Statement ↔ (type_of% w284285 ∧ type_of% w924706), via and_congr (Iff.of_eq of the Plane anchor) and w924706. <em>(Re-expresses Statement as the conjunction of the two internal theorems.)</em></li>
+<li><code>w739354.w765667</code> — effective_mordell_statement_proved: EffectiveMordell.Statement := w118672.mpr ⟨w284285, w924706⟩. <em>(Assembles the public Statement from the two components.)</em></li>
+<li><code>w822756.row</code> — row_from_statement: Statement → JointStatement, by applying h.1 (the height bound) after converting the HasModel hypothesis to HasLargeHeight with (h.2 _).2. <em>(Bridges the hypothesis-form difference between Statement and JointStatement.)</em></li>
+<li><code>w739354.row</code> — effective_mordell_joint_statement_proved: EffectiveMordell.JointStatement := w822756.row w765667. <em>(The final proved theorem.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional anchoring: a bundle of rfl equalities (w822756.w685450) identifies public definitions with internal twins, letting the public goal be discharged by internal theorems via Iff.of_eq / and_congr.</li>
+<li>Hypothesis rewriting: the only difference between Statement and JointStatement is HasLargeHeight vs HasModel; the PlaneGenus equivalence (w739354.w924706) converts between them, and w822756.row applies the height bound after this conversion.</li>
+<li>Decomposition theorem: w415927 reduces the large-height hypothesis to a univariate G&#39;, coefficients, a size bound, a height bound, and a two-case dichotomy for each root.</li>
+<li>Thue–Siegel-style auxiliary construction: w654211 proves the height estimate by contradiction, building auxiliary polynomials via w195046/w566367 and deriving a contradiction from the smoothness data w763284.</li>
+<li>Monotonicity of powers and explicit exponent arithmetic: w284285 converts the generic v406768 bound into the exact stated inequality via pow_le_pow_left₀, pow_le_pow_right₀, gcongr, ring, and omega on the exponents 2·10^9·d and 4·10^16·d.</li>
+<li>Genus computation via asymptotic Riemann–Roch: w141246 identifies the two genus predicates, w394388 shows the canonical genus satisfies the asymptotic property, and w985665 computes the genus of the constructed curve.</li>
+<li>Curve-structure interchangeability: the two SmoothCurve structures have identical fields, so w479329/w804694 repackage and w822756.model gives an iff.</li>
+<li>Case analysis on the root dichotomy: the first case is a direct multiplication of bounds; the second case uses a final transfer lemma combining the height bound, the v406768 instance, and the height of the auxiliary t.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w822756.w685450 is a 9-fold conjunction of rfl&#39;s, but only its 6th component (Plane = w209440) is used downstream; the other 8 anchors are dead weight at the top level.</li>
+<li>w739354.w118672 wraps the two component theorems in type_of% @... terms; these are term-level wrappers that could be replaced by direct references.</li>
+<li>w822756.model is a trivial repackaging: the two SmoothCurve structures (EffectiveMordell.Arithmetic.SmoothCurve and w439130.w285463) have literally the same fields, so the iff is essentially Iff.rfl after unfolding; w479329/w804694 are just structure.mk wrappers.</li>
+<li>w739354.w924706 uses forall_congr&#39; + iff_congr Iff.rfl + and_congr Iff.rfl to peel the definitional layers; this is boilerplate forced by the definitional mismatch between HasLargeHeight (Ω, x, y, g form) and HasModel (curve C form).</li>
+<li>w439130.w180618.w284285 contains a long generalize chain (e, e&#39;, f, f&#39;, c, c&#39;, Y, X) and repeated positivity/linarith calls; much of this is tactic-level padding to make the monotonicity chain go through, not mathematical content.</li>
+<li>w439130.w285463.w246724 opens with and_congr_right fun w403806 =&gt; ... where w403806 is a one-line lemma (irreducible_of_monic_mod_maximal); the irreducibility half is a single application.</li>
+<li>The decomposition w415927 is a 9-term composition (w549000 w148654 w495891 (w571678 ...) w146727 v796865 w762389); the individual terms are deep but each is a black box at this level.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w822756.w685450</code> — Only the 6th projection is used; one could state a single anchor <code>Iff.of_eq (rfl : EffectiveMordell.Arithmetic.CurveHeights.Plane = w439130.w180618.w209440)</code> (or just use <code>Iff.rfl</code>/<code>rfl</code> directly at the use site in w118672) instead of a 9-fold conjunction.</li>
+<li><code>w739354.w118672</code> — The type_of% wrappers are unnecessary; the statement could be written directly as <code>Statement ↔ (w209440 ∧ w878431)</code> and proved by <code>and_congr (Iff.of_eq rfl) w924706</code>.</li>
+<li><code>w822756.model</code> — Since the two SmoothCurve structures are definitionally identical (same fields, same instance arguments), the existential iff should be provable by <code>Iff.rfl</code> after unfolding; the explicit ⟨fun ... =&gt; w479329, fun ... =&gt; w804694⟩ is redundant repackaging.</li>
+<li><code>w739354.w765667</code> — Could be written as <code>⟨w284285, w924706⟩</code> with the definitions unfolded (since Statement is definitionally the conjunction), avoiding the w118672.mpr detour.</li>
+<li><code>w439130.w180618.w284285</code> — The generalize chain and repeated positivity calls could be compressed by proving the monotonicity estimates as a single named lemma about the exponents, rather than inline tactic padding.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+
+
+
+
+
+<li>Resolved: the previously ambiguous lemma w403806 is identified as w439130.w285463.w332161.w403806 (irreducible_of_monic_mod_maximal), used only inside w246724 and not affecting the top-level assembly.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

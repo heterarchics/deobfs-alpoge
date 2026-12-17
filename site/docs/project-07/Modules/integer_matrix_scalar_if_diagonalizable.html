@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/integer_matrix_scalar_if_diagonalizable.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/integer_matrix_scalar_if_diagonalizable.lean (project-07; old path P/M66887.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M66887.lean" data-proposed="Modules/integer_matrix_scalar_if_diagonalizable.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/integer_matrix_scalar_if_diagonalizable.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/integer_matrix_scalar_if_diagonalizable.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M66887.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/integer_matrix_scalar_if_diagonalizable.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M66887.lean</code> · old module <code>P.M66887</code> · proposed module <code>Modules.integer_matrix_scalar_if_diagonalizable</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">93 lines</span>
+    <span class="pill">3,870 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-04/P/M66887.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/height_one_good_set.html">Modules/height_one_good_set.lean</a> <span class="small muted">old: P/M66912.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/main_existential_construction_under_all_hypotheses.html">Modules/main_existential_construction_under_all_hypotheses.lean</a> <span class="small muted">old: P/M53005.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u203539"><span class="mini-kind">theorem</span> integer_matrix_scalar_if_diagonalizable</a></li><li><a href="#u203540"><span class="mini-kind">theorem</span> nonvanishing_of_R_at_psi</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u203539" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203539">integer_matrix_scalar_if_diagonalizable</a><code class="decl-old">w387988.w228478</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M66887.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integer_matrix_scalar_if_diagonalizable {F : Type} [Field F] (W : WeierstrassCurve F) (σ₀ : F →+* ℂ)
+    (h : has_complex_multiplication W σ₀) (Λ : PeriodPair) (hΛ : period_pair_matches_invariants (W.map σ₀) Λ) (τ : ℍ)
+    (hτ : (τ : ℂ) = Λ.ω₁ / Λ.ω₂) (X : Matrix (Fin 2) (Fin 2) ℤ) (hX : w891620 X τ τ) :
+    ∃ k : ℤ, X = k • 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w228478 {F : Type} [Field F] (W : WeierstrassCurve F) (σ₀ : F →+* ℂ)
+    (h : w188622 W σ₀) (Λ : PeriodPair) (hΛ : w266749 (W.map σ₀) Λ) (τ : ℍ)
+    (hτ : (τ : ℂ) = Λ.ω₁ / Λ.ω₂) (X : Matrix (Fin 2) (Fin 2) ℤ) (hX : w891620 X τ τ) :
+    ∃ k : ℤ, X = k • 1</pre></details><div class="docstring"><p class="stmt">If an integer 2×2 matrix X satisfies a certain condition at_matrix_step_filtration_foundations τ (from a period pair_smooth_curve_4 of a Weierstrass curve), then X is a scalar multiple of the identity.</p><p class="mean">Shows certain integer matrices at_matrix_step_filtration_foundations CM points must be scalar.</p></div><div class="decl-meta small muted">lines 12–58 · proof 1686 B · sig 304 B · tags: matrix, CM, Weierstrass curve, scalar</div></section><section class="decl" id="u203540" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u203540">nonvanishing_of_R_at_psi</a><code class="decl-old">w387988.w303842</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M66887.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nonvanishing_of_R_at_psi {p : ℕ} [Fact p.Prime] {t : ZMod p} {N A r : ℕ} {b : Fin r → ℍ → ℂ}
+    {β : Fin r → ℕ → cyclotomic_subring p} {n : ℕ}
+    {m : Matrix (Fin 2) (Fin 2) (ZMod p) → Fin r → Fin r → cyclotomic_subring p}
+    {R : Matrix (Fin 2) (Fin 2) (ZMod p) → ℍ → ℍ → ℂ} (hR : w076961 t N A r b β n m R)
+    (ψ : Matrix (Fin 2) (Fin 2) (ZMod p)) (hψ : ψ.det = t) (w592256 : ψ.trace ≠ 0)
+    (hns : ∀ s : ZMod p, ψ ≠ s • 1) (τ : ℍ)
+    (hτ : ∀ X : Matrix (Fin 2) (Fin 2) ℤ, w891620 X τ τ → ∃ k : ℤ, X = k • 1) : R ψ τ τ ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w303842 {p : ℕ} [Fact p.Prime] {t : ZMod p} {N A r : ℕ} {b : Fin r → ℍ → ℂ}
+    {β : Fin r → ℕ → w012249 p} {n : ℕ}
+    {m : Matrix (Fin 2) (Fin 2) (ZMod p) → Fin r → Fin r → w012249 p}
+    {R : Matrix (Fin 2) (Fin 2) (ZMod p) → ℍ → ℍ → ℂ} (hR : w076961 t N A r b β n m R)
+    (ψ : Matrix (Fin 2) (Fin 2) (ZMod p)) (hψ : ψ.det = t) (w592256 : ψ.trace ≠ 0)
+    (hns : ∀ s : ZMod p, ψ ≠ s • 1) (τ : ℍ)
+    (hτ : ∀ X : Matrix (Fin 2) (Fin 2) ℤ, w891620 X τ τ → ∃ k : ℤ, X = k • 1) : R ψ τ τ ≠ 0</pre></details><div class="docstring"><p class="stmt">Under the given hypotheses on a matrix ψ over zmod_gauss_sum p (nonscalar, nonzero trace) and analytic data R, the evaluation R(ψ,τ,τ) is nonzero.</p><p class="mean">Key nonvanishing result for a modular-form-like function at_matrix_step_filtration_foundations a CM point.</p></div><div class="decl-meta small muted">lines 60–94 · proof 1104 B · sig 576 B · tags: nonvanishing, matrix, modular form, CM</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u203539" data-anchor="u203539">integer_matrix_scalar_if_diagonalizable</a><a href="#u203540" data-anchor="u203540">nonvanishing_of_R_at_psi</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

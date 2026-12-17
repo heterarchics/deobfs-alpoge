@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/relprime_divisibility_exponent_comparison.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/relprime_divisibility_exponent_comparison.lean (project-01; old path P/M51435.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M51435.lean" data-proposed="Modules/relprime_divisibility_exponent_comparison.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/relprime_divisibility_exponent_comparison.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/relprime_divisibility_exponent_comparison.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M51435.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/relprime_divisibility_exponent_comparison.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M51435.lean</code> · old module <code>P.M51435</code> · proposed module <code>Modules.relprime_divisibility_exponent_comparison</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">54 lines</span>
+    <span class="pill">4,136 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/pullback_composition_of_powers.html">Modules/pullback_composition_of_powers.lean</a> <span class="small muted">old: P/M16985.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/implication_a_c_to_k_approximation_germ_main_2.html">Modules/implication_a_c_to_k_approximation_germ_main_2.lean</a> <span class="small muted">old: P/M00418.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u65637"><span class="mini-kind">theorem</span> relprime_divisibility_exponent_comparison</a></li><li><a href="#u65638"><span class="mini-kind">theorem</span> product_divisibility_power_bound</a></li><li><a href="#u65639"><span class="mini-kind">theorem</span> dependent_homogeneous_factorization</a></li><li><a href="#u65640"><span class="mini-kind">theorem</span> coprime_divisors_factorization_existence</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u65637" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65637">relprime_divisibility_exponent_comparison</a><code class="decl-old">w901613.w546555.w148462</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M51435.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem relprime_divisibility_exponent_comparison {S : Type} [CommRing S] [IsDomain S] [DecompositionMonoid S] {H : Fin 4 → S} (H0 : ∀ i, H i ≠ 0)
+    (H1 : ∀ i j, i ≠ j → IsRelPrime (H i) (H j)) (H2 : ∀ i, ¬ IsUnit (H i)) {s t : ℕ} (α β : Fin 3 → ℕ)
+    (d : H 0 ^ s * ∏ i : Fin 3, H i.succ ^ α i ∣ H 0 ^ t * ∏ i : Fin 3, H i.succ ^ β i) (i : Fin 3) : α i ≤ β i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w148462 {S : Type} [CommRing S] [IsDomain S] [DecompositionMonoid S] {H : Fin 4 → S} (H0 : ∀ i, H i ≠ 0)
+    (H1 : ∀ i j, i ≠ j → IsRelPrime (H i) (H j)) (H2 : ∀ i, ¬ IsUnit (H i)) {s t : ℕ} (α β : Fin 3 → ℕ)
+    (d : H 0 ^ s * ∏ i : Fin 3, H i.succ ^ α i ∣ H 0 ^ t * ∏ i : Fin 3, H i.succ ^ β i) (i : Fin 3) : α i ≤ β i</pre></details><div class="docstring"><p class="stmt">In a decomposition_valuation_height_approximation monoid, if pairwise coprime H₀,…,H₃ satisfy a divisibility of products of their powers, then each exponent αᵢ ≤ βᵢ.</p><p class="mean">Extracts per-exponent inequalities from a divisibility relation among coprime factors.</p></div><div class="decl-meta small muted">lines 11–20 · proof 630 B · sig 364 B · tags: divisibility, coprime, exponent, decomposition monoid</div></section><section class="decl" id="u65638" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65638">product_divisibility_power_bound</a><code class="decl-old">w901613.w546555.w264429</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M51435.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_divisibility_power_bound {S : Type} [CommMonoid S] {H : Fin 4 → S} {G : S} (hG : ∀ i, H i ∣ G) (s : ℕ) (α : Fin 3 → ℕ) :
+    H 0 ^ s * ∏ i : Fin 3, H i.succ ^ α i ∣ G ^ (s + ∑ i, α i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w264429 {S : Type} [CommMonoid S] {H : Fin 4 → S} {G : S} (hG : ∀ i, H i ∣ G) (s : ℕ) (α : Fin 3 → ℕ) :
+    H 0 ^ s * ∏ i : Fin 3, H i.succ ^ α i ∣ G ^ (s + ∑ i, α i)</pre></details><div class="docstring"><p class="stmt">If each Hᵢ divides G, then H₀^s · ∏ Hᵢ₊₁^αᵢ divides G^(s + Σ αᵢ).</p><p class="mean">Bounds a product of powers of divisors by a power_smooth_curve_4 of the common multiple.</p></div><div class="decl-meta small muted">lines 22–26 · proof 182 B · sig 196 B · tags: divisibility, comm monoid, power, product</div></section><section class="decl" id="u65639" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65639">dependent_homogeneous_factorization</a><code class="decl-old">w901613.w546555.w923793</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M51435.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem dependent_homogeneous_factorization (w942729 : w179820 f T O) {ι : Type} [Fintype ι] {m : ℕ} {v : ι → w704041 κ 2} (dep : ¬ LinearIndependent κ v)
+    (hom : ∀ α, (v α).IsHomogeneous m) (v0 : ∀ α, v α ≠ 0) (v1 : ∀ α β, v α ∣ v β → v β ∣ v α → α = β)
+    (v2 : ∀ α A, A ∣ v α → A ∈ T) :
+    ∃ A B : w704041 κ 2, A.IsHomogeneous m ∧ B.IsHomogeneous m ∧ B ≠ 0 ∧ v099498 A B ∈ O ∧ ∀ a : κ, A ≠ C a * B</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w923793 (w942729 : w179820 f T O) {ι : Type} [Fintype ι] {m : ℕ} {v : ι → w704041 κ 2} (dep : ¬ LinearIndependent κ v)
+    (hom : ∀ α, (v α).IsHomogeneous m) (v0 : ∀ α, v α ≠ 0) (v1 : ∀ α β, v α ∣ v β → v β ∣ v α → α = β)
+    (v2 : ∀ α A, A ∣ v α → A ∈ T) :
+    ∃ A B : w704041 κ 2, A.IsHomogeneous m ∧ B.IsHomogeneous m ∧ B ≠ 0 ∧ v099498 A B ∈ O ∧ ∀ a : κ, A ≠ C a * B</pre></details><div class="docstring"><p class="stmt">Given dependent homogeneous polynomials with divisors in T, there exist homogeneous A, B with B≠0 such that v₀₉₉₄₉₈ A B ∈ O and A is not a scalar multiple of B.</p><p class="mean">Produces a non-proportional factorization from a linear dependence.</p></div><div class="decl-meta small muted">lines 29–45 · proof 1025 B · sig 446 B · tags: polynomial, factorization, linear dependence, homogeneous</div></section><section class="decl" id="u65640" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u65640">coprime_divisors_factorization_existence</a><code class="decl-old">w901613.w546555.w136836</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M51435.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coprime_divisors_factorization_existence (w942729 : w179820 f T O) {m : ℕ} {H : Fin 4 → w704041 κ 2} (hh : ∀ i, (H i).IsHomogeneous m) (H0 : ∀ i, H i ≠ 0)
+    (H1 : ∀ i j, i ≠ j → IsRelPrime (H i) (H j)) (H2 : ∀ i, ¬ IsUnit (H i)) {G : w704041 κ 2} (hG : ∀ i, H i ∣ G)
+    (hT : ∀ A n, A ∣ G ^ n → A ∈ T) :
+    ∃ (m : ℕ) (A B : w704041 κ 2), A.IsHomogeneous m ∧ B.IsHomogeneous m ∧ B ≠ 0 ∧ v099498 A B ∈ O ∧ ∀ a : κ, A ≠ C a * B</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w136836 (w942729 : w179820 f T O) {m : ℕ} {H : Fin 4 → w704041 κ 2} (hh : ∀ i, (H i).IsHomogeneous m) (H0 : ∀ i, H i ≠ 0)
+    (H1 : ∀ i j, i ≠ j → IsRelPrime (H i) (H j)) (H2 : ∀ i, ¬ IsUnit (H i)) {G : w704041 κ 2} (hG : ∀ i, H i ∣ G)
+    (hT : ∀ A n, A ∣ G ^ n → A ∈ T) :
+    ∃ (m : ℕ) (A B : w704041 κ 2), A.IsHomogeneous m ∧ B.IsHomogeneous m ∧ B ≠ 0 ∧ v099498 A B ∈ O ∧ ∀ a : κ, A ≠ C a * B</pre></details><div class="docstring"><p class="stmt">Given pairwise coprime, non-unit, homogeneous divisors H₀–H₃ of G with all divisors of powers of G in T, there exist homogeneous A, B with B≠0, v₀₉₉₄₉₈ A B ∈ O, and A not a scalar multiple of B.</p><p class="mean">Establishes existence of a non-proportional factorization from coprime divisors.</p></div><div class="decl-meta small muted">lines 47–57 · proof 514 B · sig 459 B · tags: polynomial, coprime, factorization, homogeneous</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u65637" data-anchor="u65637">relprime_divisibility_exponent_comparison</a><a href="#u65638" data-anchor="u65638">product_divisibility_power_bound</a><a href="#u65639" data-anchor="u65639">dependent_homogeneous_factorization</a><a href="#u65640" data-anchor="u65640">coprime_divisors_factorization_existence</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

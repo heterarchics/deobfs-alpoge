@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/finset_bijective_enumeration.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/finset_bijective_enumeration.lean (project-zeros; old path P/M09338.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M09338.lean" data-proposed="Modules/finset_bijective_enumeration.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/finset_bijective_enumeration.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/finset_bijective_enumeration.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M09338.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/finset_bijective_enumeration.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M09338.lean</code> · old module <code>P.M09338</code> · proposed module <code>Modules.finset_bijective_enumeration</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">45 lines</span>
+    <span class="pill">2,139 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/truncated_product_def.html">Modules/truncated_product_def.lean</a> <span class="small muted">old: P/M91226.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/coefficient_zero_index_is_zero.html">Modules/coefficient_zero_index_is_zero.lean</a> <span class="small muted">old: P/M21049.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u258153"><span class="mini-kind">theorem</span> finset_bijective_enumeration</a></li><li><a href="#u258154"><span class="mini-kind">theorem</span> reindex_finset_enumeration_bijection</a></li><li><a href="#u258155"><span class="mini-kind">theorem</span> enumeration_injective_finset_enumeration_bijection</a></li><li><a href="#u258156"><span class="mini-kind">theorem</span> enumeration_mem_finset_enumeration_bijection</a></li><li><a href="#u258157"><span class="mini-kind">theorem</span> enumeration_surjective_finset_enumeration_bijection</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u258153" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258153">finset_bijective_enumeration</a><code class="decl-old">w920300.v705012.w755770.w916380</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09338.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finset_bijective_enumeration {α : Type} (s : Finset α) :
+    ∃ σ : Fin s.card → α, (Finset.univ : Finset (Fin s.card)).toList.map σ = s.toList</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w916380 {α : Type} (s : Finset α) :
+    ∃ σ : Fin s.card → α, (Finset.univ : Finset (Fin s.card)).toList.map σ = s.toList</pre></details><div class="docstring"><p class="stmt">Every finset s of cardinality n admits a bijection from Fin n whose list image equals s.toList.</p><p class="mean">Provides an explicit enumeration of a finset via Fin n.</p></div><div class="decl-meta small muted">lines 12–21 · proof 528 B · sig 139 B · tags: finset, enumeration, bijection</div></section><section class="decl" id="u258154" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258154">reindex_finset_enumeration_bijection</a><code class="decl-old">w920300.v705012.w755770.w657532</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09338.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem reindex_finset_enumeration_bijection {X : Type} [MetricSpace X] [normed_smul_metric_space X] [katet_metric_space X] {α : Type} {s : Finset α} {n : ℕ}
+    {σ : Fin n → α} (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) (u : α → X) :
+    w381257 s u = w381257 Finset.univ (u ∘ σ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w657532 {X : Type} [MetricSpace X] [w903466 X] [v767560 X] {α : Type} {s : Finset α} {n : ℕ}
+    {σ : Fin n → α} (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) (u : α → X) :
+    w381257 s u = w381257 Finset.univ (u ∘ σ)</pre></details><div class="docstring"><p class="stmt">If σ enumerates finset s via Fin n, then the quantity span_of_finset_pairwise over s equals span_of_finset_pairwise over Fin n composed with σ.</p><p class="mean">Reindexes a finset sum/product through an enumeration bijection.</p></div><div class="decl-meta small muted">lines 23–28 · proof 51 B · sig 257 B · tags: finset, reindex, enumeration</div></section><section class="decl" id="u258155" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258155">enumeration_injective_finset_enumeration_bijection</a><code class="decl-old">w920300.v705012.w755770.w241888</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09338.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem enumeration_injective_finset_enumeration_bijection {α : Type} {s : Finset α} {n : ℕ} {σ : Fin n → α}
+    (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) : Function.Injective σ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w241888 {α : Type} {s : Finset α} {n : ℕ} {σ : Fin n → α}
+    (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) : Function.Injective σ</pre></details><div class="docstring"><p class="stmt">If σ : Fin n → α maps Finset.univ.toList to s.toList, then σ is injective.</p><p class="mean">An enumeration of a finset via Fin n is necessarily injective.</p></div><div class="decl-meta small muted">lines 30–36 · proof 247 B · sig 164 B · tags: finset, injective, enumeration</div></section><section class="decl" id="u258156" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258156">enumeration_mem_finset_enumeration_bijection</a><code class="decl-old">w920300.v705012.w755770.w814385</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09338.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem enumeration_mem_finset_enumeration_bijection {α : Type} {s : Finset α} {n : ℕ} {σ : Fin n → α}
+    (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) (i : Fin n) : σ i ∈ s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w814385 {α : Type} {s : Finset α} {n : ℕ} {σ : Fin n → α}
+    (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) (i : Fin n) : σ i ∈ s</pre></details><div class="docstring"><p class="stmt">If σ enumerates finset s via Fin n, then each σ i belongs to s.</p><p class="mean">Every element in the enumeration lies in the original finset.</p></div><div class="decl-meta small muted">lines 38–42 · proof 113 B · sig 165 B · tags: finset, membership, enumeration</div></section><section class="decl" id="u258157" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u258157">enumeration_surjective_finset_enumeration_bijection</a><code class="decl-old">w920300.v705012.w755770.w807667</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M09338.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem enumeration_surjective_finset_enumeration_bijection {α : Type} {s : Finset α} {n : ℕ} {σ : Fin n → α}
+    (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) {a : α} (ha : a ∈ s) : ∃ i, σ i = a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w807667 {α : Type} {s : Finset α} {n : ℕ} {σ : Fin n → α}
+    (h : (Finset.univ : Finset (Fin n)).toList.map σ = s.toList) {a : α} (ha : a ∈ s) : ∃ i, σ i = a</pre></details><div class="docstring"><p class="stmt">If σ enumerates finset s via Fin n, then every element a ∈ s equals σ i for some i.</p><p class="mean">The enumeration covers every element of the finset (surjectivity).</p></div><div class="decl-meta small muted">lines 44–49 · proof 113 B · sig 182 B · tags: finset, surjective, enumeration</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u258153" data-anchor="u258153">finset_bijective_enumeration</a><a href="#u258154" data-anchor="u258154">reindex_finset_enumeration_bijection</a><a href="#u258155" data-anchor="u258155">enumeration_injective_finset_enumeration_bijection</a><a href="#u258156" data-anchor="u258156">enumeration_mem_finset_enumeration_bijection</a><a href="#u258157" data-anchor="u258157">enumeration_surjective_finset_enumeration_bijection</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

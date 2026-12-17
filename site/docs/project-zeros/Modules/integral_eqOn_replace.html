@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/integral_eqOn_replace.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/integral_eqOn_replace.lean (project-zeros; old path P/M42210.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M42210.lean" data-proposed="Modules/integral_eqOn_replace.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/integral_eqOn_replace.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/integral_eqOn_replace.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M42210.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/integral_eqOn_replace.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M42210.lean</code> · old module <code>P.M42210</code> · proposed module <code>Modules.integral_eqOn_replace</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">105 lines</span>
+    <span class="pill">4,577 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/finset_grid_indices.html">Modules/finset_grid_indices.lean</a> <span class="small muted">old: P/M39422.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/bounded_variation_approximation_construction.html">Modules/bounded_variation_approximation_construction.lean</a> <span class="small muted">old: P/M77031.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u273198"><span class="mini-kind">theorem</span> integral_eqOn_replace</a></li><li><a href="#u273199"><span class="mini-kind">theorem</span> measurable_bounded_implies_interval_integrable</a></li><li><a href="#u273200"><span class="mini-kind">theorem</span> integral_split_over_subintervals</a></li><li><a href="#u273201"><span class="mini-kind">theorem</span> partitioned_sum_collapses_to_one_term</a></li><li><a href="#u273202"><span class="mini-kind">theorem</span> partitioned_sum_vanishes_outside_support</a></li><li><a href="#u273203"><span class="mini-kind">theorem</span> piecewise_integral_average_on_subinterval</a></li><li><a href="#u273204"><span class="mini-kind">theorem</span> piecewise_integral_average_vanishes_outside_support</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u273198" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273198">integral_eqOn_replace</a><code class="decl-old">w920300.w124839.w611427</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_eqOn_replace {a b : ℝ} (hab : a ≤ b) {g g&#x27; : ℝ → ℝ} (hg : Set.EqOn g g&#x27; (Set.Ioo a b)) :
+    ∫ u in a..b, g u = ∫ u in a..b, g&#x27; u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w611427 {a b : ℝ} (hab : a ≤ b) {g g&#x27; : ℝ → ℝ} (hg : Set.EqOn g g&#x27; (Set.Ioo a b)) :
+    ∫ u in a..b, g u = ∫ u in a..b, g&#x27; u</pre></details><div class="docstring"><p class="stmt">If g and g&#x27; agree on the open interval (a,b), then their integrals from a to b are equal.</p><p class="mean">Integrals are unchanged when the integrand is modified on the interior of the interval.</p></div><div class="decl-meta small muted">lines 14–19 · proof 202 B · sig 147 B · tags: integration, interval, equality</div></section><section class="decl" id="u273199" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273199">measurable_bounded_implies_interval_integrable</a><code class="decl-old">w920300.w124839.w914678</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem measurable_bounded_implies_interval_integrable {g : ℝ → ℝ} (hg : Measurable g) {K : ℝ} (hK : ∀ u, |g u| ≤ K)
+    (a b : ℝ) : IntervalIntegrable g volume a b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w914678 {g : ℝ → ℝ} (hg : Measurable g) {K : ℝ} (hK : ∀ u, |g u| ≤ K)
+    (a b : ℝ) : IntervalIntegrable g volume a b</pre></details><div class="docstring"><p class="stmt">A measurable function g bounded by K on ℝ is interval-integrable on any interval [a,b].</p><p class="mean">Bounded measurable functions are interval-integrable.</p></div><div class="decl-meta small muted">lines 21–28 · proof 223 B · sig 140 B · tags: measure, integrability, bounded</div></section><section class="decl" id="u273200" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273200">integral_split_over_subintervals</a><code class="decl-old">w920300.w124839.w181754</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_split_over_subintervals {g : ℝ → ℝ} {T Δ : ℝ} {R : ℕ} (hΔ : 0 &lt; Δ) (hRT : (R : ℝ) * Δ ≤ T)
+    (hg : ∀ a b, IntervalIntegrable g volume a b) (h0 : ∀ u, (R : ℝ) * Δ ≤ u → u ≤ T → g u = 0) :
+    ∫ u in (0 : ℝ)..T, g u = ∑ r ∈ Finset.range R, ∫ u in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, g u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w181754 {g : ℝ → ℝ} {T Δ : ℝ} {R : ℕ} (hΔ : 0 &lt; Δ) (hRT : (R : ℝ) * Δ ≤ T)
+    (hg : ∀ a b, IntervalIntegrable g volume a b) (h0 : ∀ u, (R : ℝ) * Δ ≤ u → u ≤ T → g u = 0) :
+    ∫ u in (0 : ℝ)..T, g u = ∑ r ∈ Finset.range R, ∫ u in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, g u</pre></details><div class="docstring"><p class="stmt">If g vanishes beyond R*Δ, the integral from 0 to T equals the sum of integrals over subintervals [rΔ,(r+1)Δ].</p><p class="mean">Splits an integral into a sum over equally-spaced subintervals.</p></div><div class="decl-meta small muted">lines 30–44 · proof 568 B · sig 324 B · tags: integral, partition, sum</div></section><section class="decl" id="u273201" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273201">partitioned_sum_collapses_to_one_term</a><code class="decl-old">w920300.w124839.w262723</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partitioned_sum_collapses_to_one_term {Δ : ℝ} (hΔ : 0 &lt; Δ) {R r : ℕ} (hr : r &lt; R) (h : ℕ → ℝ → ℝ) (c : ℕ → ℝ)
+    (w136683 : ∀ (r : ℕ) (u : ℝ), u ∉ Set.Ico ((r : ℝ) * Δ) ((r : ℝ) * Δ + Δ) → h r u = 0) {u : ℝ}
+    (hu1 : (r : ℝ) * Δ ≤ u) (hu2 : u &lt; (r : ℝ) * Δ + Δ) :
+    ∑ r&#x27; ∈ Finset.range R, c r&#x27; * h r&#x27; u = c r * h r u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w262723 {Δ : ℝ} (hΔ : 0 &lt; Δ) {R r : ℕ} (hr : r &lt; R) (h : ℕ → ℝ → ℝ) (c : ℕ → ℝ)
+    (w136683 : ∀ (r : ℕ) (u : ℝ), u ∉ Set.Ico ((r : ℝ) * Δ) ((r : ℝ) * Δ + Δ) → h r u = 0) {u : ℝ}
+    (hu1 : (r : ℝ) * Δ ≤ u) (hu2 : u &lt; (r : ℝ) * Δ + Δ) :
+    ∑ r&#x27; ∈ Finset.range R, c r&#x27; * h r&#x27; u = c r * h r u</pre></details><div class="docstring"><p class="stmt">If each h_r vanishes outside its interval [rΔ,(r+1)Δ), the sum over r&#x27; of c_{r&#x27;}*h_{r&#x27;}(u) equals c_r*h_r(u) for u in that interval.</p><p class="mean">A partitioned sum collapses to a single nonzero term.</p></div><div class="decl-meta small muted">lines 46–63 · proof 482 B · sig 355 B · tags: partition, sum, support</div></section><section class="decl" id="u273202" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273202">partitioned_sum_vanishes_outside_support</a><code class="decl-old">w920300.w124839.w063249</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partitioned_sum_vanishes_outside_support {Δ : ℝ} (hΔ : 0 &lt; Δ) {R : ℕ} (h : ℕ → ℝ → ℝ) (c : ℕ → ℝ)
+    (w136683 : ∀ (r : ℕ) (u : ℝ), u ∉ Set.Ico ((r : ℝ) * Δ) ((r : ℝ) * Δ + Δ) → h r u = 0) {u : ℝ}
+    (hu : u &lt; 0 ∨ (R : ℝ) * Δ ≤ u) : ∑ r ∈ Finset.range R, c r * h r u = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w063249 {Δ : ℝ} (hΔ : 0 &lt; Δ) {R : ℕ} (h : ℕ → ℝ → ℝ) (c : ℕ → ℝ)
+    (w136683 : ∀ (r : ℕ) (u : ℝ), u ∉ Set.Ico ((r : ℝ) * Δ) ((r : ℝ) * Δ + Δ) → h r u = 0) {u : ℝ}
+    (hu : u &lt; 0 ∨ (R : ℝ) * Δ ≤ u) : ∑ r ∈ Finset.range R, c r * h r u = 0</pre></details><div class="docstring"><p class="stmt">If each h_r vanishes outside its interval [rΔ,(r+1)Δ), the sum over r&#x27; of c_{r&#x27;}*h_{r&#x27;}(u) is zero for u outside [0,RΔ).</p><p class="mean">A partitioned sum is zero outside the union of supports.</p></div><div class="decl-meta small muted">lines 65–77 · proof 335 B · sig 300 B · tags: partition, sum, support</div></section><section class="decl" id="u273203" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273203">piecewise_integral_average_on_subinterval</a><code class="decl-old">w920300.w124839.w197536</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=79">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem piecewise_integral_average_on_subinterval {γ : ℝ} {ψ : G → ℂ} {u0 T Δ : ℝ} (hΔ : 0 &lt; Δ) {R r : ℕ} (hr : r &lt; R) (τ : G)
+    {u : ℝ} (hu1 : (r : ℝ) * Δ ≤ u) (hu2 : u &lt; ((r : ℝ) + 1) * Δ) :
+    piecewise_integral_average γ ψ u0 T Δ R τ u = (∫ v in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, target γ ψ u0 T τ v) / Δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w197536 {γ : ℝ} {ψ : G → ℂ} {u0 T Δ : ℝ} (hΔ : 0 &lt; Δ) {R r : ℕ} (hr : r &lt; R) (τ : G)
+    {u : ℝ} (hu1 : (r : ℝ) * Δ ≤ u) (hu2 : u &lt; ((r : ℝ) + 1) * Δ) :
+    w211789 γ ψ u0 T Δ R τ u = (∫ v in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, target γ ψ u0 T τ v) / Δ</pre></details><div class="docstring"><p class="stmt">For u in [rΔ,(r+1)Δ), the piecewise integral average equals the integral of target over that subinterval divided by Δ.</p><p class="mean">Evaluates the piecewise-constant_polynomial_degree_bound_instances average on a specific subinterval.</p></div><div class="decl-meta small muted">lines 79–97 · proof 515 B · sig 299 B · tags: integration, piecewise-constant, averaging</div></section><section class="decl" id="u273204" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u273204">piecewise_integral_average_vanishes_outside_support</a><code class="decl-old">w920300.w124839.w381067</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M42210.lean&amp;line=99">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem piecewise_integral_average_vanishes_outside_support {γ : ℝ} {ψ : G → ℂ} {u0 T Δ : ℝ} (hΔ : 0 &lt; Δ) {R : ℕ} (τ : G) {u : ℝ}
+    (hu : u &lt; 0 ∨ (R : ℝ) * Δ ≤ u) : piecewise_integral_average γ ψ u0 T Δ R τ u = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w381067 {γ : ℝ} {ψ : G → ℂ} {u0 T Δ : ℝ} (hΔ : 0 &lt; Δ) {R : ℕ} (τ : G) {u : ℝ}
+    (hu : u &lt; 0 ∨ (R : ℝ) * Δ ≤ u) : w211789 γ ψ u0 T Δ R τ u = 0</pre></details><div class="docstring"><p class="stmt">The piecewise integral average is zero when u &lt; 0 or u ≥ R·Δ.</p><p class="mean">Shows the piecewise average vanishes outside its support.</p></div><div class="decl-meta small muted">lines 99–111 · proof 337 B · sig 181 B · tags: piecewise-constant, support, vanishing</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u273198" data-anchor="u273198">integral_eqOn_replace</a><a href="#u273199" data-anchor="u273199">measurable_bounded_implies_interval_integrable</a><a href="#u273200" data-anchor="u273200">integral_split_over_subintervals</a><a href="#u273201" data-anchor="u273201">partitioned_sum_collapses_to_one_term</a><a href="#u273202" data-anchor="u273202">partitioned_sum_vanishes_outside_support</a><a href="#u273203" data-anchor="u273203">piecewise_integral_average_on_subinterval</a><a href="#u273204" data-anchor="u273204">piecewise_integral_average_vanishes_outside_support</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

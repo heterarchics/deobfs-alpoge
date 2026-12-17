@@ -1,0 +1,210 @@
+{
+ "spine": "project-04__BombieriLangHeights",
+ "project": "project-04",
+ "statement": "BombieriLangHeights",
+ "status": "ok",
+ "prompt_est_tokens": 37710,
+ "result": {
+  "statement_plain": "The public target is `BombieriLangHeights.FromEquations`: a seven-fold conjunction of effective Vojta/height inequalities, each with an explicitly computed Ackermann-type bound G. (1) ProjectiveHeights.Level (G g = ack 19 (g+5)): for a 'site' X (a characteristic-0 field K with points x : Fin (M+1) → K generating K over ℚ, a distinguished subset T : Fin n → Fin (M+1) whose x-coordinates form a transcendence basis, and a basis D of derivations dual to x ∘ T), divisorial data B of degrees e, and sections f of level m (0 < m ≤ g), every number-field specialisation y of X.x is either 'exceptional' at level G g (some nonzero bounded polynomial vanishes at y ∘ T) or satisfies logHeight y ≤ G g * count B e y + G (g + [F:ℚ]) * (1 + log |disc F|). (2) ProjectiveHeights.General (ack 19): the same conclusion without the counting term when X is of general type. (3) ProjectiveHeights.Special (ack 21): a point y with y 0 = 1 satisfies the bound, or specialises to a positive-dimensional site X that is not of general type. (4) ProjectiveHeights.Hyperbolic (ack 21 (g+6)): a hyperbolicity alternative (NoEntireCurve, or a form h giving HyperbolicModulo on the zero set) forces the bound. (5)-(7) LogarithmicHeights.General/Special/Hyperbolic (ack 19, ack 21, ack 21): the logarithmic analogues, where the forms are logarithmic (IsLogGeneralType) and the counting term is count B (fun _ => e) or Brody's boundary.",
+  "proof_sketch": "The proof of `BombieriLangHeights.FromEquations` (theorem `w623813.w765667`, in `Statements/BombieriLangHeightsProvedA.lean`) has three layers: a definitional dictionary, statement transfer, and the seven internal theorems.\n\n**Step 1 — Dictionary (boilerplate).** `w623813.w685450` (`definitions_match_external_library`) records 23 `rfl`-equalities identifying each public definition with its internal twin: `Bounded = w439130.V.w618655.v992012`, `Exceptional = w536890`, `AlgOfSize = w854558`, `Specialises = w440010`, `wedgeD = w172914`, `PluriForm = w187923`, `IsRegularOn = w818004`, `HasTrdeg = w502629`, `IsDivisorial = w556954`, `IndependentRatios = w816067`, `IsGeneralType = w776944`, `count = w439130.v518328.v655071`, `Data = v999155`, `Space = w439130.w772194.v506607`, `NoEntireCurve = w450912`, `OffBoundary = w193029`, `IsLogOn = w311490`, `IsLogGeneralType = w015583`, `value = w080867`, `IsForm = w232148`, `cone = v439092`, `boundary = v064836`, `zerosAt = w097496`. The `Site` structure is interchangeable with the internal `w439130.v518328.w379801` via the repackaging maps `w623813.w434703` (`external_data_to_site`) and `w623813.w620983` (`site_to_external_data`), mutually inverse by `w623813.inverse` (`site_external_inverse`, both `rfl`). The Brody chain relation is interchangeable with `w439130.w772194.v887503` by `w623813.w872054` (`chain_iff_external`, proved by induction on the inductive `Chain` predicate in both directions), and `HyperbolicModulo` with `w439130.w772194.w910908` by `w623813.w103298` (`hyperbolic_modulo_iff_external`), which routes through `w872054`.\n\n**Step 2 — Statement transfer.** Seven term-mode `↔` lemmas translate each public schema into its internal twin, moving the `Site` argument through `w434703`/`w620983` (and the `HyperbolicModulo` hypothesis through `w103298`): `w623813.w128829` (`level_with_iff_external`: `LevelWith G ↔ w439130.w680124.w175543 G`), `w623813.w981896` (`general_with_iff_external`: `GeneralWith G ↔ w439130.w680124.w535252 G`), `w623813.w642704` (`projective_special_iff`: `SpecialWith G ↔ w439130.w680124.w062880 G`), `w623813.w240635` (`projective_hyperbolic_iff`: `HyperbolicWith G ↔ w439130.w680124.w588208 G`), and `w623813.w195689`, `w623813.w570619`, `w623813.w060825` for the logarithmic versions (`↔ w439130.w101341.w535252/w062880/w588208`). `w623813.iff` (`from_equations_iff_conjunction`) combines the seven with nested `and_congr` to give `FromEquations ↔` the conjunction of the seven internal Props.\n\n**Step 3 — Projective side.** (a) `w439130.w680124.w107715` (`bounded_degree_algebraic_independence_assertion`) proves the key 'sections multiply' property `w504285`: given sections `f i` of level m with algebraically independent ratios `f i.succ / f 0`, for every L it constructs `j = L+1`, the monomial family `F t = f 0^(n*j) * aeval z (monomial (e (σ t)) 1)` (with `z i = f i.succ / f 0`), and shows linear independence via `w439130.w680124.w546874` (`alg_indep_monomials_linear_independent`, from `basisMonomials` and `LinearMap.ker_eq_bot`) composed with injective reindexings, and section-hood via `w884518.mul`/`w884518.pow` and `w439130.w680124.w884518.v227210` (`relation_finset_prod`), with the degree bookkeeping `m*(n*j - ∑ a i) + ∑ m*(a i) = m*(n*j)`. (b) `w439130.w680124.w414964` (`iterated_ack_dominates_threshold`) iterates the 'next' operator 99 times on `(ack m)^[5]` to reach the Level schema `w175543`; `w439130.w680124.w660083` (`ack_shifted_satisfies_property`) packages this into `w175543 (G := ack (m+3) ∘ (+5))` for `16 ≤ m` via `(w414964 mono hm).next (w747633 hm).good _ (w468199 ...)` (`w747633` = `iterated_ack_satisfies_full_closure_structure`, `w468199` = `double_iterated_ack_bound`). (c) `w439130.w680124.v538031 := w660083 w107715 (le_refl 16)` proves ProjectiveHeights.Level at `ack 19`. (d) `w439130.w680124.v232528` supplies `algebraic_elements_in_adjoin (ack 9 ∘ +1)` from `w258468.Top.w703992` (`top_level_lemma_12`). (e) `w439130.w680124.w846923` (`main_conclusion_with_ackermann_dichotomy`) then produces `(schanuel_condition ∧ dichotomy_ackermann_21 ∧ effective_nullstellensatz ∧ sign_type_decomposition) ∧ height_growth_or_bad_system_prop (ack 21)` via the lifting theorem `w439130.w680124.w353519` (`ackermann_hierarchy_properties`, which converts a 'levels' hypothesis `w057328` into Ackermann-bounded conclusions using the `w126701`/`Lift`/`w767388` machinery) and the general-type transfer `w439130.w680124.w555940` (`transcendence_degree_implies_schanuel_condition`, via `w901016`, `w735244`, `w284468`). The projections `w439130.w680124.w225906`, `w439130.w680124.w156835`, `w439130.w680124.w942444` give ProjectiveHeights.General, Special, Hyperbolic.\n\n**Step 4 — Logarithmic side.** (a) `w439130.w101341.w140197` (`tower_double_exponential`) supplies `transcendence_basis_derivations_property (2^2^(n+12))` from `w439130.w101341.w872511.w593097` (`uniform_bound_to_conclusion`). (b) `w439130.w101341.w256568` (`conditional_main_result`) transfers a general-type structure along a field embedding `ev` (built from `w439130.V.w052580.w665327`, `property_v_evaluation_determinant`, whose key computation is `w146622`: the evaluation sends `wedgeD` to the Jacobian determinant), using `w439130.w101341.v983619` for the valuation comparison. (c) `w439130.w101341.w713605` (`homogeneous_case_parametrization_implication`) transfers logarithmic-general-type data into the good-parametrization property by a valuation comparison (`w736132` for homogeneous evaluation, `w718339` for algebraic elements in valuation subrings). (d) `w439130.w101341.w772872` (`height_growth_iteration_property`) is the core hyperbolic proof: it picks a coordinate `b` with `y b ≠ 0`, applies the coordinate change `w844399.lift M g b θ y` (with `w844399.v159054` re-indexing the polynomials, `w421225` for evaluations, `w879398` for `logHeight y ≤ logHeight (lift ...)`), reduces to a level statement at bound `(g+2)^(g+3)` via `w196031`/`v022012`, applies the level inequality, and compares bounds using monotonicity of G and the iterate bound `G^[99] g ≤ G' g` (`w736210`, via `monotone_iterate_of_le_map`), with `v708517` comparing the counting terms. (e) `w439130.w101341.w846923` (`main_conclusion_from_valuation_and_schanuel_hypotheses`) combines these with the lifting theorem `w439130.w101341.w581994` (`ackermann_growth_step`) to produce `schanuel_condition ∧ dichotomy_ackermann_21 ∧ effective_nullstellensatz`; the projections `w439130.w101341.w225906`, `w439130.w101341.w156835`, `w439130.w101341.w942444` give the logarithmic General, Special, Hyperbolic statements.\n\n**Step 5 — Assembly.** `w623813.w765667 := w623813.iff.2 ⟨w439130.w680124.v538031, w439130.w680124.w225906, w439130.w680124.w156835, w439130.w680124.w942444, w439130.w101341.w225906, w439130.w101341.w156835, w439130.w101341.w942444⟩` is the public theorem `BombieriLangHeights.FromEquations`.",
+  "key_lemmas": [
+   {
+    "lean": "w623813.w685450",
+    "claim": "23 definitional equalities (all by rfl) identifying each public definition (Bounded, Exceptional, AlgOfSize, Specialises, wedgeD, PluriForm, IsRegularOn, HasTrdeg, IsDivisorial, IndependentRatios, IsGeneralType, count, Data, Space, NoEntireCurve, OffBoundary, IsLogOn, IsLogGeneralType, value, IsForm, cone, boundary, zerosAt) with its internal twin.",
+    "role": "Dictionary layer: justifies treating public and internal names interchangeably."
+   },
+   {
+    "lean": "w623813.w434703",
+    "claim": "Re-packages an internal `w439130.v518328.w379801 M` into a `BombieriLangHeights.Arithmetic.HeightTransfer.Site M` (and `w623813.w620983` is the inverse; `w623813.inverse` proves both are mutually inverse by rfl).",
+    "role": "Site dictionary used by every statement-transfer lemma."
+   },
+   {
+    "lean": "w623813.w872054",
+    "claim": "Chain S L p q ↔ w439130.w772194.v887503 S L p q, by induction on the inductive Chain predicate in both directions.",
+    "role": "Brody-chain dictionary."
+   },
+   {
+    "lean": "w623813.w103298",
+    "claim": "HyperbolicModulo S Δ ↔ w439130.w772194.w910908 S Δ, via w872054.",
+    "role": "HyperbolicModulo dictionary."
+   },
+   {
+    "lean": "w623813.w128829",
+    "claim": "ProjectiveHeights.LevelWith G ↔ w439130.w680124.w175543 G, moving the Site argument through w434703/w620983.",
+    "role": "Transfers the Level statement."
+   },
+   {
+    "lean": "w623813.w981896",
+    "claim": "ProjectiveHeights.GeneralWith G ↔ w439130.w680124.w535252 G.",
+    "role": "Transfers the projective General statement."
+   },
+   {
+    "lean": "w623813.w642704",
+    "claim": "ProjectiveHeights.SpecialWith G ↔ w439130.w680124.w062880 G.",
+    "role": "Transfers the projective Special statement."
+   },
+   {
+    "lean": "w623813.w240635",
+    "claim": "ProjectiveHeights.HyperbolicWith G ↔ w439130.w680124.w588208 G, using w103298 to move the HyperbolicModulo hypothesis.",
+    "role": "Transfers the projective Hyperbolic statement."
+   },
+   {
+    "lean": "w623813.w195689",
+    "claim": "LogarithmicHeights.GeneralWith G ↔ w439130.w101341.w535252 G.",
+    "role": "Transfers the logarithmic General statement."
+   },
+   {
+    "lean": "w623813.w570619",
+    "claim": "LogarithmicHeights.SpecialWith G ↔ w439130.w101341.w062880 G.",
+    "role": "Transfers the logarithmic Special statement."
+   },
+   {
+    "lean": "w623813.w060825",
+    "claim": "LogarithmicHeights.HyperbolicWith G ↔ w439130.w101341.w588208 G, via w103298.",
+    "role": "Transfers the logarithmic Hyperbolic statement."
+   },
+   {
+    "lean": "w623813.iff",
+    "claim": "FromEquations ↔ (w439130.w680124.v538031 ∧ w439130.w680124.w225906 ∧ w439130.w680124.w156835 ∧ w439130.w680124.w942444 ∧ w439130.w101341.w225906 ∧ w439130.w101341.w156835 ∧ w439130.w101341.w942444), by nested and_congr of the seven transfer lemmas.",
+    "role": "Reduces the goal to the seven internal theorems."
+   },
+   {
+    "lean": "w439130.w680124.w107715",
+    "claim": "The 'sections multiply' property w504285: if the ratios f i.succ / f 0 are algebraically independent and each f i is a section of level m, then the quantitative section property w329431 X B ((n*m)^n) holds, via monomials in the ratios.",
+    "role": "Essential hypothesis for the Level inequality."
+   },
+   {
+    "lean": "w439130.w680124.w546874",
+    "claim": "If z is algebraically independent over ℚ then the evaluated monomials aeval z (monomial s 1) are linearly independent over ℚ (via basisMonomials and LinearMap.ker_eq_bot).",
+    "role": "Linear-independence engine inside w107715."
+   },
+   {
+    "lean": "w439130.w680124.w884518.v227210",
+    "claim": "If the section relation holds for each (w i, g i), it holds for the sum of the w i's and the product of the g i's over a finite set (Finset induction).",
+    "role": "Multiplicativity of section-hood inside w107715."
+   },
+   {
+    "lean": "w439130.w680124.w414964",
+    "claim": "From mono : w504285 and 16 ≤ m, the 99^1-fold iterate of the 'next' operator on (ack m)^[5] satisfies the Level schema w175543 (iterated_ack_dominates_threshold).",
+    "role": "Iterative growth step for the Level bound."
+   },
+   {
+    "lean": "w439130.w680124.w660083",
+    "claim": "From mono and 16 ≤ m, obtains w175543 (G := ack (m+3) ∘ (+5)) via (w414964 mono hm).next (w747633 hm).good _ (w468199 ...).",
+    "role": "Level inequality at an Ackermann bound."
+   },
+   {
+    "lean": "w439130.w680124.v538031",
+    "claim": "Level at ack 19: := w660083 w107715 (le_refl 16).",
+    "role": "Proves ProjectiveHeights.Level."
+   },
+   {
+    "lean": "w439130.w680124.v232528",
+    "claim": "algebraic_elements_in_adjoin at G = ack 9 ∘ (+1), from w258468.Top.w703992 (top_level_lemma_12).",
+    "role": "Hypothesis for the projective master theorem."
+   },
+   {
+    "lean": "w439130.w680124.w353519",
+    "claim": "From mono, j ≤ m, 16 ≤ m and a 'levels' hypothesis w057328, produces w900408 (ack (m+3)), w659887 (ack (m+5)) and a conditional w064727 (ack (m+5)) via the w747633/w660315 good-bound machinery and the lifting theorem w310231.",
+    "role": "Master lifting theorem for the projective side."
+   },
+   {
+    "lean": "w439130.w680124.w555940",
+    "claim": "IsGeneralType ℚ X.K X.n implies the derivation-basis Schanuel condition w872232 (via w901016, w735244, w284468).",
+    "role": "General-type transfer step on the projective side."
+   },
+   {
+    "lean": "w439130.w680124.w846923",
+    "claim": "From algebraic_elements_in_adjoin (ack 9 ∘ +1), produces (schanuel_condition ∧ dichotomy_ackermann_21 ∧ effective_nullstellensatz ∧ sign_type_decomposition) ∧ height_growth_or_bad_system_prop (ack 21).",
+    "role": "Master theorem for projective General/Special/Hyperbolic."
+   },
+   {
+    "lean": "w439130.w101341.w140197",
+    "claim": "transcendence_basis_derivations_property at G = 2^2^(n+12), from w439130.w101341.w872511.w593097 (uniform_bound_to_conclusion).",
+    "role": "Hypothesis for the logarithmic master theorem."
+   },
+   {
+    "lean": "w439130.w101341.w256568",
+    "claim": "conditional_main_result: transfers a general-type structure along a field embedding ev (from property_v_evaluation_determinant w665327, whose key computation w146622 sends wedgeD to the Jacobian determinant), using v983619 for valuation comparison.",
+    "role": "General-type transfer step on the logarithmic side."
+   },
+   {
+    "lean": "w439130.w101341.w713605",
+    "claim": "homogeneous_case_parametrization_implication: transfers logarithmic-general-type data into the good-parametrization property w166620, via a valuation comparison (w736132, w718339).",
+    "role": "Specialisation transfer step on the logarithmic side."
+   },
+   {
+    "lean": "w439130.w101341.w772872",
+    "claim": "height_growth_iteration_property: reduces the cone statement to a level statement at bound (g+2)^(g+3) via the coordinate change w844399.lift M g b θ y, applies the level inequality, and compares bounds using monotonicity of G and the iterate bound G^[99] g ≤ G' g.",
+    "role": "Core proof of the logarithmic Hyperbolic statement."
+   },
+   {
+    "lean": "w439130.w101341.w581994",
+    "claim": "ackermann_growth_step: converts a 'levels' hypothesis w057328 into Ackermann-bounded conclusions w900408, w659887 and a step-closure P at ack (m+5).",
+    "role": "Lifting theorem for the logarithmic side."
+   },
+   {
+    "lean": "w439130.w101341.w846923",
+    "claim": "From transcendence_basis_derivations_property (2^2^(n+12)), produces schanuel_condition ∧ dichotomy_ackermann_21 ∧ effective_nullstellensatz via w256568, w581994, w772872 and w713605.",
+    "role": "Master theorem for logarithmic General/Special/Hyperbolic."
+   },
+   {
+    "lean": "w623813.w765667",
+    "claim": "BombieriLangHeights.FromEquations := iff.2 ⟨the seven internal theorems⟩.",
+    "role": "Final assembly of the public theorem."
+   }
+  ],
+  "proof_techniques": [
+   "Defitional unfolding: the whole dictionary layer (w685450, w434703/w620983, w872054) is rfl or induction on an inductive predicate.",
+   "Nested and_congr to combine seven iff lemmas into one iff (w623813.iff).",
+   "Term-mode transfer lemmas that re-package structure fields (Site ↔ w379801) and route hypotheses through the Chain/HyperbolicModulo dictionaries.",
+   "Monomial construction with algebraic independence: w107715 builds F t = f 0^(n*j) * aeval z (monomial ...) and proves linear independence via basisMonomials + LinearMap.ker_eq_bot (w546874).",
+   "Finset induction for multiplicativity of section-hood (w884518.v227210) and degree bookkeeping m*(n*j - ∑ a i) + ∑ m*(a i) = m*(n*j).",
+   "Ackermann growth machinery: iterated composition w126701^[5], the 'next' operator, good-bound structures w767388, Lift, and iterate domination (w414964, w468199, w258389, w422317).",
+   "Coordinate change and height comparison on the logarithmic side: w844399.lift, w421225 (evaluation formula), w879398 (logHeight monotonicity), v708517 (counting-term comparison), monotone_iterate_of_le_map for G^[99] g ≤ G' g.",
+   "Valuation comparison arguments: w718339 (algebraic elements lie in valuation subrings), w736132 (homogeneous evaluation under division), v983619.",
+   "Jacobian-determinant evaluation map: w665327/w146622 send wedgeD to det(D j (z i)), enabling transfer of pluri-forms along field embeddings."
+  ],
+  "verbosity_notes": [
+   "w623813.w685450 is a 23-fold conjunction of rfl's — pure boilerplate; one could instead unfold definitions at each use site or mark the public defs as abbreviations/reducible.",
+   "The seven transfer lemmas (w128829, w981896, w642704, w240635, w195689, w570619, w060825) are short term-mode wrappers whose only content is repackaging the Site argument; they exist solely because the public names differ from the internal ones.",
+   "w623813.inverse is not used in the final assembly (it is just ⟨rfl, rfl⟩); w623813.w765667 is a one-line anonymous-constructor assembly.",
+   "The Ackermann machinery (w126701, w767388, Lift, w858901, w111181, w032377) is heavily opaque and the lifting theorems w353519/w581994 are long tactic/term chains; the mathematical content is 'iterated Ackermann bounds dominate the required thresholds', but the formal proof is padded with many intermediate growth comparisons.",
+   "The projections w225906/w156835/w942444 on both sides are trivial tuple projections of the master theorems."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w623813.w685450",
+    "why": "The 23 rfl-equalities are only needed to justify name interchange; the transfer lemmas could instead be stated by definitional unfolding (e.g. via `show`/`unfold`) without a monolithic rfl conjunction."
+   },
+   {
+    "lean": "w623813.inverse",
+    "why": "Unused in the final assembly; both directions are rfl, so it could be inlined or dropped."
+   },
+   {
+    "lean": "w623813.w128829",
+    "why": "Representative of the seven transfer lemmas: each is a two-line term-mode wrapper; they could be merged into a single `from_equations_iff` proof that unfolds all definitions at once."
+   },
+   {
+    "lean": "w439130.w680124.w353519",
+    "why": "The lifting theorem chains many growth comparisons (w258389, w422317, w412452, w660315); a single packaged 'Ackermann dominance' lemma would shorten both w353519 and w581994."
+   }
+  ],
+  "remaining_gaps": [
+   "Several auxiliary identifiers remain opaque: w282382 (the main theorem type instantiated by w735244), w767388 (the 'good' property in w660315), w542752 (the valuation in v983619), w498322 (the indexing in w987200), and the module w824234 / structure w258468.C themselves.",
+   "The lifting theorems w581994 (ackermann_growth_step) and w353519 (ackermann_hierarchy_properties) convert a 'levels' hypothesis (w057328 = step_finite_decomposition) into Ackermann-bounded conclusions; the exact mechanism (the w126701/Lift/good-bound machinery) is only partially visible.",
+   "The public file also defines Statement := WithForms ∧ FromEquations ∧ ExplicitlyComputed; the given spine only proves FromEquations, so the WithForms (LangVojtaWith + LogFormsAreDivisorial) and ExplicitlyComputed (HyperbolicAlgorithm) components are not covered here.",
+   "The glossary describes w623813.w765667 as proving the 'UniformBombieriLang statement'; it is not fully confirmed that this is the public `BombieriLangHeights.FromEquations` target, though the reconstruction assumes it (the statement of w765667 in the source does match FromEquations)."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 63670,
+  "total_tokens": 74295,
+  "completion_tokens": 10625,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2437
+  }
+ },
+ "finish_reason": "stop"
+}

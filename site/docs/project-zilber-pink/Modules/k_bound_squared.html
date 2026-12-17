@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/k_bound_squared.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/k_bound_squared.lean (project-zilber-pink; old path P/M59742.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M59742.lean" data-proposed="Modules/k_bound_squared.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/k_bound_squared.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/k_bound_squared.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M59742.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/k_bound_squared.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M59742.lean</code> · old module <code>P.M59742</code> · proposed module <code>Modules.k_bound_squared</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">104 lines</span>
+    <span class="pill">5,683 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/single_label_weight.html">Modules/single_label_weight.lean</a> <span class="small muted">old: P/M94884.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/exists_compatible_approximation_ultrafilter_limit_independence.html">Modules/exists_compatible_approximation_ultrafilter_limit_independence.lean</a> <span class="small muted">old: P/M26283.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u334108"><span class="mini-kind">theorem</span> k_bound_squared</a></li><li><a href="#u334109"><span class="mini-kind">theorem</span> update_distance_bound_kernel_distance_bounds</a></li><li><a href="#u334110"><span class="mini-kind">theorem</span> telescoping_distance_bound_kernel_distance_bounds_3</a></li><li><a href="#u334111"><span class="mini-kind">theorem</span> dist_bound_via_exponent_weighted_kernels</a></li><li><a href="#u334112"><span class="mini-kind">theorem</span> exists_delta_quadratic_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u334108" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u334108">k_bound_squared</a><code class="decl-old">w357961.w075803.w046331.w000884</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59742.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem k_bound_squared {Z : σ → indexed_integer_family_abbrev} (h : w889322 R Z) (o : σ → Fin R.n) {t : σ → ℝ≥0}
+    {b : ℝ} (ht : ∀ α, (t α : ℝ) ≤ b) :
+    w225675 (W.K Z (indicator_offset_lift o t)) ^ 2 ≤ Fintype.card σ * (b ^ 2 * W.w020316)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w000884 {Z : σ → w453644} (h : w889322 R Z) (o : σ → Fin R.n) {t : σ → ℝ≥0}
+    {b : ℝ} (ht : ∀ α, (t α : ℝ) ≤ b) :
+    w225675 (W.K Z (w308083 o t)) ^ 2 ≤ Fintype.card σ * (b ^ 2 * W.w020316)</pre></details><div class="docstring"><p class="stmt">The square of the K-functional is bounded by the cardinality of σ times b² times a constant.</p><p class="mean">Provides a squared upper bound for a K-functional.</p></div><div class="decl-meta small muted">lines 16–30 · proof 678 B · sig 227 B · tags: bound, k-functional, inequality</div></section><section class="decl" id="u334109" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u334109">update_distance_bound_kernel_distance_bounds</a><code class="decl-old">w357961.w075803.w046331.w153243</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59742.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem update_distance_bound_kernel_distance_bounds (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.w247121 i) (hg : W.w767388 𝔖 P)
+    (hz : ∀ α, v298554 R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ) (h : R.indexed_family_independence A z) {α : σ}
+    {X : indexed_integer_family_abbrev} (h&#x27; : R.indexed_family_independence (Function.update A α X) z)
+    (hc : R.v341837 (fun i =&gt; P i ^ k α) (A α) X) {δ N : ℝ} (w522544 : 0 ≤ δ)
+    (hδ : (32 * R.n * k α + 64 * R.n ^ 2) * W.w020316 ≤ δ ^ 2)
+    (hN : w225675 (W.K A (indicator_offset_lift o fun α =&gt; k α)) ≤ N) :
+    dist (W.ν (.fin P) (W.K A (indicator_offset_lift o fun α =&gt; k α)))
+      (W.ν (.fin P) (W.K (Function.update A α X) (indicator_offset_lift o fun α =&gt; k α))) ^ 2 ≤
+      8 * δ * N + 4 * δ ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w153243 (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.w247121 i) (hg : W.w767388 𝔖 P)
+    (hz : ∀ α, v298554 R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ) (h : R.v490046 A z) {α : σ}
+    {X : w453644} (h&#x27; : R.v490046 (Function.update A α X) z)
+    (hc : R.v341837 (fun i =&gt; P i ^ k α) (A α) X) {δ N : ℝ} (w522544 : 0 ≤ δ)
+    (hδ : (32 * R.n * k α + 64 * R.n ^ 2) * W.w020316 ≤ δ ^ 2)
+    (hN : w225675 (W.K A (w308083 o fun α =&gt; k α)) ≤ N) :
+    dist (W.ν (.fin P) (W.K A (w308083 o fun α =&gt; k α)))
+      (W.ν (.fin P) (W.K (Function.update A α X) (w308083 o fun α =&gt; k α))) ^ 2 ≤
+      8 * δ * N + 4 * δ ^ 2</pre></details><div class="docstring"><p class="stmt">The squared distance between ν-evaluations before and after updating A at_matrix_step_filtration_foundations α is bounded by 8δN + 4δ².</p><p class="mean">Bounds the change in ν under a single update to A.</p></div><div class="decl-meta small muted">lines 34–50 · proof 364 B · sig 664 B · tags: distance, bound, update, filter</div></section><section class="decl" id="u334110" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u334110">telescoping_distance_bound_kernel_distance_bounds_3</a><code class="decl-old">w357961.w075803.w046331.w681194</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59742.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem telescoping_distance_bound_kernel_distance_bounds_3 {𝔭 : v921748} (a : σ × Fin R.n → ℝ≥0) {e : ℝ}
+    (step : ∀ (s : Finset σ) (α : σ), α ∉ s →
+      dist (W.ν 𝔭 (W.K (s.piecewise C A) a)) (W.ν 𝔭 (W.K ((insert α s).piecewise C A) a)) ≤ e) :
+    dist (W.ν 𝔭 (W.K A a)) (W.ν 𝔭 (W.K C a)) ≤ Fintype.card σ * e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w681194 {𝔭 : v921748} (a : σ × Fin R.n → ℝ≥0) {e : ℝ}
+    (step : ∀ (s : Finset σ) (α : σ), α ∉ s →
+      dist (W.ν 𝔭 (W.K (s.piecewise C A) a)) (W.ν 𝔭 (W.K ((insert α s).piecewise C A) a)) ≤ e) :
+    dist (W.ν 𝔭 (W.K A a)) (W.ν 𝔭 (W.K C a)) ≤ Fintype.card σ * e</pre></details><div class="docstring"><p class="stmt">The total distance between ν-evaluations for A and C_construction_and_lipschitz_estimates is at_matrix_step_filtration_foundations most the cardinality of σ times e.</p><p class="mean">Bounds total distance via a telescoping sum over steps.</p></div><div class="decl-meta small muted">lines 52–65 · proof 476 B · sig 316 B · tags: distance, telescoping, bound, cardinality</div></section><section class="decl" id="u334111" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u334111">dist_bound_via_exponent_weighted_kernels</a><code class="decl-old">w357961.w075803.w046331.w852496</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59742.lean&amp;line=67">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem dist_bound_via_exponent_weighted_kernels (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.w247121 i) (hg : W.w767388 𝔖 P)
+    (hz : ∀ α, v298554 R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ)
+    (h : ∀ s : Finset σ, R.indexed_family_independence (s.piecewise C A) z)
+    (hc : ∀ α, R.v341837 (fun i =&gt; P i ^ k α) (A α) (C α)) {b δ e : ℝ} (hk : ∀ α, (k α : ℝ) ≤ b)
+    (w522544 : 0 ≤ δ) (hδ : (32 * R.n * b + 64 * R.n ^ 2) * W.w020316 ≤ δ ^ 2) (he0 : 0 ≤ e)
+    (he : 8 * δ * √(Fintype.card σ * (b ^ 2 * W.w020316)) + 4 * δ ^ 2 ≤ e ^ 2) :
+    dist (W.ν (.fin P) (W.K A (indicator_offset_lift o fun α =&gt; k α)))
+      (W.ν (.fin P) (W.K C (indicator_offset_lift o fun α =&gt; k α))) ≤ Fintype.card σ * e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w852496 (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.w247121 i) (hg : W.w767388 𝔖 P)
+    (hz : ∀ α, v298554 R 𝔖 (z α)) (o : σ → Fin R.n) (k : σ → ℕ)
+    (h : ∀ s : Finset σ, R.v490046 (s.piecewise C A) z)
+    (hc : ∀ α, R.v341837 (fun i =&gt; P i ^ k α) (A α) (C α)) {b δ e : ℝ} (hk : ∀ α, (k α : ℝ) ≤ b)
+    (w522544 : 0 ≤ δ) (hδ : (32 * R.n * b + 64 * R.n ^ 2) * W.w020316 ≤ δ ^ 2) (he0 : 0 ≤ e)
+    (he : 8 * δ * √(Fintype.card σ * (b ^ 2 * W.w020316)) + 4 * δ ^ 2 ≤ e ^ 2) :
+    dist (W.ν (.fin P) (W.K A (w308083 o fun α =&gt; k α)))
+      (W.ν (.fin P) (W.K C (w308083 o fun α =&gt; k α))) ≤ Fintype.card σ * e</pre></details><div class="docstring"><p class="stmt">Under growth, convergence, and inequality_vojta_tower_bounds hypotheses on parameters b, δ, e, the distance between two ν-evaluated kernel constructions is at_matrix_step_filtration_foundations most |σ|·e.</p><p class="mean">Main distance estimate for kernel constructions indexed by exponent functions.</p></div><div class="decl-meta small muted">lines 67–85 · proof 600 B · sig 682 B · tags: distance, kernel, bound, asymptotic</div></section><section class="decl" id="u334112" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u334112">exists_delta_quadratic_bound</a><code class="decl-old">w357961.w075803.w046331.w122926</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M59742.lean&amp;line=87">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_delta_quadratic_bound (c c&#x27; : ℝ) {M η : ℝ} (hM : 0 ≤ M) (hη : 0 &lt; η) :
+    ∀ᶠ r : ℕ in atTop, ∃ δ, 0 ≤ δ ∧ c * r + c&#x27; ≤ δ ^ 2 ∧
+      8 * δ * (M * r) + 4 * δ ^ 2 ≤ (η * r) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w122926 (c c&#x27; : ℝ) {M η : ℝ} (hM : 0 ≤ M) (hη : 0 &lt; η) :
+    ∀ᶠ r : ℕ in atTop, ∃ δ, 0 ≤ δ ∧ c * r + c&#x27; ≤ δ ^ 2 ∧
+      8 * δ * (M * r) + 4 * δ ^ 2 ≤ (η * r) ^ 2</pre></details><div class="docstring"><p class="stmt">For any reals c, c&#x27;, M≥0, η&gt;0, eventually_neron_3 in r there exists δ≥0 with c·r+c&#x27;≤δ² and 8δ(Mr)+4δ²≤(ηr)².</p><p class="mean">Auxiliary existence of δ satisfying coupled quadratic inequalities for large r.</p></div><div class="decl-meta small muted">lines 87–108 · proof 1058 B · sig 203 B · tags: quadratic, inequality, asymptotic, delta</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u334108" data-anchor="u334108">k_bound_squared</a><a href="#u334109" data-anchor="u334109">update_distance_bound_kernel_distance_bounds</a><a href="#u334110" data-anchor="u334110">telescoping_distance_bound_kernel_distance_bounds_3</a><a href="#u334111" data-anchor="u334111">dist_bound_via_exponent_weighted_kernels</a><a href="#u334112" data-anchor="u334112">exists_delta_quadratic_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

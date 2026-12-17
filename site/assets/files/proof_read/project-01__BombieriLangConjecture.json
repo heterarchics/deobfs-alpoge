@@ -1,0 +1,167 @@
+{
+ "spine": "project-01__BombieriLangConjecture",
+ "project": "project-01",
+ "statement": "BombieriLangConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 16796,
+ "result": {
+  "statement_plain": "The public goal `BombieriLangConjecture.Statement` is the conjunction of two packages: (1) `BombieriLangBound` — the Bombieri–Lang conjecture for general-type projective varieties over number fields (`BombieriLang`) together with an effective form (`BombieriLangWith`) whose exceptional-set bound is `g ↦ ack 17 (g + 5)`; and (2) `LangVojtaFiniteness` — the conjunction of `LangVojtaGenerated` (for every model Y of a characteristic-0 function field K/k with log-general-type data: homogeneous boundary polynomials g of degree d, some nonvanishing at Y.x, plus n+1 pluri-forms with algebraically independent ratios that are log-regular over every valuation subring containing k, there exists a homogeneous G nonvanishing at Y.x such that the special points of Y off the boundary divisors, over any k-algebra F with finitely generated top intermediate field, form a finite set) and `HyperbolicFinite` (if a homogeneous system G is uniformized by a differentiable map f : ℂ → (ℂ^*)^N with multiplicative coordinate ratios f z i * f w j = f z j * f w i, then for every number field F over k the projectivized common zero locus of G is finite). The supplied Lean spine proves only the second conjunct `LangVojtaFiniteness` (theorem `w692440.w765667`); no proof of `BombieriLangBound` appears in the given material.",
+  "proof_sketch": "The supplied spine proves only the second conjunct of `Statement`, namely `LangVojtaFiniteness` (theorem `w692440.w765667`). The first conjunct `BombieriLangBound` is not proved anywhere in the given material.\n\n**Step 0 — Definitional anchoring (boilerplate).** `w692440.w685450` records eight `rfl` equalities identifying the public definitions (`wedgeD`, `PluriForm`, `HasTrdeg`, `IndependentRatios`, `OffBoundary`, `IsLogOn`, `IsLogGeneralType`, `HyperbolicFinite`) with their internal twins (`w172914`, `w187923`, `w502629`, `w816067`, `w193029`, `w311490`, `w015583`, `w536342`). This lets the proof work entirely with internal names.\n\n**Step 1 — Model transport and goal reduction.** The public `Model k K` and the internal `w439130.V.w052580.v827334 k K` have the same fields; `w692440.w093495` and `w692440.w885852` copy fields across, and `w692440.inverse` shows they are mutually inverse (both `rfl`). Hence `w692440.w609177` proves `LangVojtaGenerated ↔ w439130.w772194.v795747.w360671` by re-indexing the model, and `w692440.iff` (`and_congr w609177 Iff.rfl`) reduces `LangVojtaFiniteness` to the conjunction `w101065 ∧ w323190`.\n\n**Step 2 — The key function-field inequality.** `w439130.w733592.v881502 : w665913 ∧ w315966 ∧ w563874` is obtained by a single long application `w267020 w883855 … w368335` of sixteen internal theorems (opaque hypotheses of types v249888, v893284, v719383, v071225, w376600, w170853, w049730, w807599, w112945, w993690, w483625, w698835, w288496, w095685, w370111, w354198). Its first component, extracted as `w439130.w733592.w297123 : w665913`, is the crucial statement: for a model Y, valuation data Δ (`w546665`), a transcendence basis τ, functions f satisfying Δ's solution property `w778047`, and homogeneous polynomials q_i with aeval Y.x (q i) = c * f i (c ≠ 0), the set of ratio vectors v : Fin p → F satisfying the specialization condition `w405265`, the valuation condition `Δ.w119656 T`, and the ratio equations v i * aeval y (q 0) = aeval y (q i.succ) is finite.\n\n**Step 3 — The Lang–Vojta half (`w101065`).** `w101065 := w283276 w297123`. The proof of `w439130.w772194.v795747.w283276` proceeds:\n(a) Destructure the `IsLogGeneralType` hypothesis into a transcendence-basis witness, m, the pluri-forms ω, the independent-ratio data, and the regularity hypothesis.\n(b) `w811989` packages the homogeneous boundary polynomials g (degree d, some nonvanishing at Y.x) into valuation data Δ := ⟨1, s, g, d, 1, 0, one_pos, hg, h⟩.\n(c) `w322330` converts each `IsLogOn` hypothesis into Δ's regularity predicate `v024771` by case analysis on `OffBoundary`: if the point is off the boundary, the `IsLogOn` witnesses have unit valuations and the boundary slot is `none`; otherwise some coordinate b with x b ≠ 0 and all ratios integral exists, and a valuation-maximizing index l (via `Finset.exists_max_image`) supplies the boundary witness `some (0, aeval Y.x (g l) / Y.x b ^ d)`.\n(d) `w088089` (the main engine) applies the key inequality `w665913`: it represents ω 0 as `v440608 k m s f₀` via `w401239` (Kähler differential representation over a transcendence basis), builds f : Fin (n+1) → K from the independent ratios g, lifts f to polynomials P, Q with aeval Y.x (P i) = aeval Y.x Q * f i via `w387302`, homogenizes via `w557218` to get q_i, and feeds all of this to `w665913` to obtain a homogeneous G nonvanishing at Y.x with finitely many normalized special points. It then bounds the remaining coordinates: minimal polynomials R j of the coordinates over the algebraically independent tuple g (`w131308`), the division identity `w184141` producing H j l with aeval z (H j l) = aeval z (P 0)^D * A(ratios), the relations Rel j := ∑_l H j l * X j^l (vanishing at Y.x since R j (g) = 0, via `w660088`), and W := P 0 * ∏_j H j (R j).natDegree (nonzero at Y.x). The final witness is G times a homogenization of W; finiteness follows because each solution is determined by its ratio vector v (a point of the finite set from `w665913`) and then lies in the finite fiber `{r | Poly j v ≠ 0 ∧ (Poly j v).eval (r j) = 0}` (`w986784`, polynomial root counting).\n(e) Back in `w283276`, projective points are normalized by φ(x) = (x.rep 0)⁻¹ • x.rep. The witness is `G * X 0` of degree e + 1 (nonvanishing at Y.x since Y.x 0 = 1). `Set.Finite.of_finite_image` transfers finiteness: the image lands in the finite normalized set from `w088089` (special-point-ness is preserved by scaling via `w280190`, nonzero evaluation via the homogeneous scaling lemma `w013223.w306198`, and `OffBoundary` is preserved by `mul_div_mul_left`), and φ is injective on the relevant set by `Projectivization.mk_eq_mk_iff'` with scalar `x.rep 0 * (x'.rep 0)⁻¹`.\n\n**Step 4 — The hyperbolicity half (`w323190`).** `w323190 : w536342` (the internal `HyperbolicFinite`) is a thin wrapper: it derives `FiniteDimensional k F` from `Module.Finite.of_restrictScalars_finite ℚ k F` and applies `w294528`. The latter, `w294528 : w840785`, is `w029232 w352206 w119210 w036514`, where `w352206 : w563874 := v881502.2.2` (homogeneous-polynomial finiteness, third component of the conjunction), `w119210 : v442897` (infinite-set ideal approximation), and `w036514 : w197764 := (w333453 w652370 w900663).1` (ideal membership).\nThe core is `w029232 : w273732`, proved by contradiction. Given the Lang–Vojta-style statement `w482950`, the construction `hC` of a ProjVariety from an infinite locus, and the hyperbolicity input `hHG`, assume the projective zero set of G over F is infinite (the N = 0 case is trivial). Then `hC` yields a ProjVariety V, an integer n > 0, an infinite subset Q, and an ideal correspondence `key`: for homogeneous g, (∀ x ∈ Q, aeval x.rep g = 0) ↔ g ∈ V.ideal. The uniformization f : ℂ → (ℂ^*)^N (hypothesis `hG`) is transported along `φ : F →ₐ[k] ℂ` (`IsAlgClosed.lift`) to show the locus satisfies the abstracted uniformization property `w450912` (`w986768`). The hyperbolicity input `hHG` then produces the Lang–Vojta data, and `w482950` (applied with `(⊤ : IntermediateField ℚ F).FG` from `w283196`) yields a homogeneous G' with finite zero locus. But Q is infinite, so `{x ∈ Q | aeval x.rep G' = 0}` is infinite (otherwise Q would be contained in a union of two finite sets, using `key` and `w100318`), forcing G' ∈ V.ideal by the correspondence — contradicting G''s nonvanishing.\nThe approximation input `w119210` builds, from an infinite projective set P: an infinite subset Q with maximal ideal `w714054 Q` (`v067215`), primality of that ideal (`w356080`), closure under homogeneous components (`w165331`), a coordinate b with X b ∉ ideal (finiteness of `{x ∈ Q | x.rep b = 0}` via `w564268`), a transcendence degree n (`w991367`), and the ProjVariety `w316977`.\n\n**Step 5 — Assembly.** `w692440.w765667 : LangVojtaFiniteness := w692440.iff.2 ⟨w101065, w323190⟩`.\n\n**Gap.** Nothing in the supplied material proves `BombieriLangBound`; the full `Statement` cannot be concluded from this spine alone.",
+  "key_lemmas": [
+   {
+    "lean": "w692440.w685450",
+    "claim": "scheme_setting_identification: the eight public definitions (wedgeD, PluriForm, HasTrdeg, IndependentRatios, OffBoundary, IsLogOn, IsLogGeneralType, HyperbolicFinite) are definitionally equal (rfl) to their internal twins.",
+    "role": "Anchor: lets the proof work with internal names."
+   },
+   {
+    "lean": "w692440.w609177",
+    "claim": "LangVojtaGenerated ↔ w439130.w772194.v795747.w360671, by transporting the model through w885852/w093495.",
+    "role": "Reduce the public Lang–Vojta half to the internal theorem."
+   },
+   {
+    "lean": "w692440.iff",
+    "claim": "LangVojtaFiniteness ↔ (w101065 ∧ w323190) via and_congr w609177 Iff.rfl.",
+    "role": "Split the goal into the two internal theorems."
+   },
+   {
+    "lean": "w439130.w733592.v881502",
+    "claim": "w665913 ∧ w315966 ∧ w563874, proved by one long application w267020 … w368335.",
+    "role": "Supplies the key function-field inequality w665913 and homogeneous-polynomial finiteness w563874."
+   },
+   {
+    "lean": "w439130.w733592.w297123",
+    "claim": "w665913 := v881502.1.",
+    "role": "Input to the Lang–Vojta derivation."
+   },
+   {
+    "lean": "w439130.w772194.v795747.w811989",
+    "claim": "construct_homogeneous_tuple: packages homogeneous g (degree d, some nonvanishing at Y.x) into valuation data Δ := ⟨1, s, g, d, 1, 0, one_pos, hg, h⟩.",
+    "role": "Builds Δ from the log-general-type data."
+   },
+   {
+    "lean": "w439130.w772194.v795747.w322330",
+    "claim": "Converts IsLogOn g d Y.x O ω into Δ.v024771 O ω by case analysis on OffBoundary (off-boundary: unit valuations; otherwise a Finset.exists_max_image maximizing index supplies the boundary witness).",
+    "role": "Transfers log-regularity into Δ's regularity predicate."
+   },
+   {
+    "lean": "w439130.w733592.w214604.w088089",
+    "claim": "finite_solution_set_with_valuation_constraint: from w665913, CharZero k, FG, 0 < n, trdeg, IndependentRatios and Δ-regularity, produces homogeneous G nonvanishing at Y.x such that normalized (r 0 = 1) special points off the boundary are finite; builds f via w401239, lifts via w387302/w557218, applies w665913, then bounds coordinates via w131308/w184141/w660088 and counts roots via w986784.",
+    "role": "Main finiteness engine for the Lang–Vojta half."
+   },
+   {
+    "lean": "w439130.w772194.v795747.w283276",
+    "claim": "Derives w360671 from w665913: builds Δ (w811989), transfers regularity (w322330), applies w088089, normalizes projective points by dividing by coordinate 0 (w280190, w013223.w306198, Projectivization.mk_eq_mk_iff'), and returns G * X 0 of degree e + 1.",
+    "role": "Derivation of the internal LangVojtaGenerated."
+   },
+   {
+    "lean": "w439130.w772194.v795747.w101065",
+    "claim": "w360671 := w283276 w297123.",
+    "role": "First conjunct of the reduced goal."
+   },
+   {
+    "lean": "w439130.w772194.w029232",
+    "claim": "w273732: by contradiction, an infinite projective zero set yields a ProjVariety V and infinite Q with ideal correspondence key; the uniformization gives w450912; the Lang–Vojta statement produces homogeneous G' whose infinite vanishing on Q forces G' ∈ V.ideal, contradicting nonvanishing.",
+    "role": "Core of the hyperbolic half."
+   },
+   {
+    "lean": "w439130.w772194.w119210",
+    "claim": "v442897: from an infinite projective set, builds a maximal-ideal subset Q (v067215), prime ideal (w356080), homogeneous-component closure (w165331), coordinate b with X b ∉ ideal, trdeg n (w991367), and ProjVariety w316977.",
+    "role": "Ideal-approximation input to w029232."
+   },
+   {
+    "lean": "w439130.w772194.w036514",
+    "claim": "w197764 := (w333453 w652370 w900663).1.",
+    "role": "Ideal-membership input to w029232."
+   },
+   {
+    "lean": "w439130.w772194.w294528",
+    "claim": "w840785 := w029232 w352206 w119210 w036514.",
+    "role": "Assembles the CharZero hyperbolic implication."
+   },
+   {
+    "lean": "w439130.w772194.w323190",
+    "claim": "w536342 (internal HyperbolicFinite): derives FiniteDimensional k F via Module.Finite.of_restrictScalars_finite ℚ k F and applies w294528.",
+    "role": "Second conjunct of the reduced goal."
+   },
+   {
+    "lean": "w692440.w765667",
+    "claim": "LangVojtaFiniteness := iff.2 ⟨w101065, w323190⟩.",
+    "role": "Final theorem of the supplied spine."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding / rfl identification of duplicated definitions (w685450).",
+   "Transport of structure between two definitionally identical formulations (model coercion w093495/w885852).",
+   "Proof by contradiction (by_contra) in the hyperbolic half (w029232).",
+   "Case analysis on OffBoundary with a valuation-maximizing index via Finset.exists_max_image (w322330).",
+   "Representation of Kähler differential forms over a transcendence basis (w401239).",
+   "Clearing denominators / lifting field elements to polynomials (w387302) and homogenization (w557218).",
+   "Minimal polynomials of algebraically independent coordinates (w131308) and division-free representation via ratios (w184141).",
+   "Polynomial root counting / fiber finiteness (w986784).",
+   "Normalization of projective points by dividing by coordinate 0, with homogeneous scaling aeval (c·v) H = c^d aeval v H (w013223.w306198) and scalar invariance (w280190).",
+   "Ideal correspondence between an infinite projective set and a prime homogeneous ideal (w607584, w356080, w165331)."
+  ],
+  "verbosity_notes": [
+   "The eight rfl identifications in w692440.w685450 and the model-transport layer (w093495, w885852, inverse, w609177, iff) are pure boilerplate: they restate the public definitions in internal names and could be eliminated by working directly with the public definitions.",
+   "w101065, w297123, w352206 and w036514 are one-line projections/applications; they add no mathematical content.",
+   "w323190 is a thin wrapper that only supplies FiniteDimensional k F (via Module.Finite.of_restrictScalars_finite) and IntermediateField.fg_of_noetherian.",
+   "v881502 is a single opaque application of w267020 to sixteen hypotheses; the entire mathematical content of the key inequality w665913 is hidden behind opaque proposition types (v249888, v893284, v719383, v071225, w376600, w170853, w049730, w807599, w112945, w993690, w483625, w698835, w288496, w095685, w370111, w354198).",
+   "w088089 is the only genuinely long proof; its internal steps (f₀ construction, Rel/W construction, fiber counting) carry the real mathematics, while w283276 and w029232 are mostly bookkeeping around it."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w692440.w685450",
+    "why": "All eight components are rfl; the identification can be discharged by definitional unfolding at use sites instead of a global theorem."
+   },
+   {
+    "lean": "w692440.w093495",
+    "why": "Field-copy wrapper; unnecessary if the internal theorem were stated directly with the public Model."
+   },
+   {
+    "lean": "w692440.w885852",
+    "why": "Field-copy wrapper; unnecessary if the internal theorem were stated directly with the public Model."
+   },
+   {
+    "lean": "w692440.w609177",
+    "why": "Trivial re-indexing; collapses once the internal statement uses Model."
+   },
+   {
+    "lean": "w692440.iff",
+    "why": "Trivial and_congr wrapper; collapses once the internal statement uses Model."
+   },
+   {
+    "lean": "w439130.w772194.v795747.w101065",
+    "why": "One-liner w283276 w297123; inline into w765667."
+   },
+   {
+    "lean": "w439130.w733592.w297123",
+    "why": "Trivial projection v881502.1; inline."
+   },
+   {
+    "lean": "w439130.w772194.w323190",
+    "why": "Thin wrapper; could be merged into w294528 by adding the FiniteDimensional/FG hypotheses there."
+   },
+   {
+    "lean": "w439130.w772194.w036514",
+    "why": "Projection (w333453 w652370 w900663).1; inline."
+   }
+  ],
+  "remaining_gaps": [
+   "BombieriLangBound (both BombieriLang and BombieriLangWith with the Ackermann bound ack 17 (g + 5)) is not proved by the spine; the full Statement cannot be concluded.",
+   "The bodies of several predicates are not shown: w546665.v024771, w546665.w778047, w546665.w119656, w450912, w197764, w273732, w563874, w315966, v442897, v506607; their exact content is inferred only from usage.",
+   "The sixteen hypotheses of w267020 (and hence the proof of the key inequality w665913) are opaque; the chain w883855 … w368335 is not elaborated.",
+   "Minor auxiliary facts used inside the big proofs (w100318, w353932, w494266, w579314, w283196, v381762, v067215, w356080, w564268, w991367, w820092) are only available as signatures or are used opaquely.",
+   "Whether w442593 in w029232 is exactly 'G' ∉ V.ideal' (as the final application suggests) is inferred from usage, not confirmed."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 33085,
+  "total_tokens": 56117,
+  "completion_tokens": 23032,
+  "completion_tokens_details": {
+   "reasoning_tokens": 16713
+  }
+ },
+ "finish_reason": "stop"
+}

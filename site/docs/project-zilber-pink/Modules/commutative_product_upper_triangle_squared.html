@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/commutative_product_upper_triangle_squared.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/commutative_product_upper_triangle_squared.lean (project-zilber-pink; old path P/M34439.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M34439.lean" data-proposed="Modules/commutative_product_upper_triangle_squared.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/commutative_product_upper_triangle_squared.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/commutative_product_upper_triangle_squared.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M34439.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/commutative_product_upper_triangle_squared.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M34439.lean</code> · old module <code>P.M34439</code> · proposed module <code>Modules.commutative_product_upper_triangle_squared</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">100 lines</span>
+    <span class="pill">7,499 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/dimension_and_determinant_identity_holds.html">Modules/dimension_and_determinant_identity_holds.lean</a> <span class="small muted">old: P/M63974.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u320248"><span class="mini-kind">abbrev</span> complex_matrix_abbrev</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u320247"><span class="mini-kind">theorem</span> commutative_product_upper_triangle_squared</a></li><li><a href="#u320249"><span class="mini-kind">theorem</span> symmetric_matrix_linear_map_determinant</a></li><li><a href="#u320250"><span class="mini-kind">theorem</span> posdef_inverse_sum_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u320247" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u320247">commutative_product_upper_triangle_squared</a><code class="decl-old">w175273.v074069.w886607.w594090</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M34439.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem commutative_product_upper_triangle_squared {M : Type} [CommMonoid M] {G : ℕ} (f : Fin G → Fin G → M) (h : ∀ i j, f i j = f j i) :
+    (∏ p : {p : Fin G × Fin G // p.1 ≤ p.2}, f p.1.1 p.1.2) ^ 2 = (∏ i, ∏ j, f i j) * ∏ i, f i i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w594090 {M : Type} [CommMonoid M] {G : ℕ} (f : Fin G → Fin G → M) (h : ∀ i j, f i j = f j i) :
+    (∏ p : {p : Fin G × Fin G // p.1 ≤ p.2}, f p.1.1 p.1.2) ^ 2 = (∏ i, ∏ j, f i j) * ∏ i, f i i</pre></details><div class="docstring"><p class="stmt">For a symmetric G×G matrix over a commutative monoid, the square of the product over upper-triangular entries equals the full double product times the diagonal product.</p><p class="mean">Relates upper-triangular product to full product for symmetric matrices.</p></div><div class="decl-meta small muted">lines 9–23 · proof 713 B · sig 219 B · tags: commutative-monoid, product, symmetric-matrix</div></section><section class="decl" id="u320248" data-kind="abbrev"><div class="decl-head"><span class="kind-pill kind-abbrev">abbrev</span><a class="decl-name" href="#u320248">complex_matrix_abbrev</a><code class="decl-old">w175273.v074069.w886607.w599178</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M34439.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">abbrev complex_matrix_abbrev (G : ℕ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">abbrev w599178 (G : ℕ)</pre></details><div class="docstring"><p class="stmt">Defines an abbreviation for G×G matrices over the complex numbers.</p><p class="mean">Shorthand for complex square matrices of size G.</p></div><div class="decl-meta small muted">lines 25–25 · proof 30 B · sig 25 B · tags: matrix, complex, abbreviation</div></section><section class="decl" id="u320249" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u320249">symmetric_matrix_linear_map_determinant</a><code class="decl-old">w175273.v074069.w886607.w241018</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M34439.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem symmetric_matrix_linear_map_determinant {G N : ℕ} (l : complex_matrix_abbrev G →ₗ[ℂ] Fin N → ℂ) (l&#x27; : (Fin N → ℂ) →ₗ[ℂ] complex_matrix_abbrev G) (h1 : ∀ w, l (l&#x27; w) = w ∧ (l&#x27; w).IsSymm)
+    (h2 : ∀ S : complex_matrix_abbrev G, S.IsSymm → l&#x27; (l S) = S) : N = G * (G + 1) / 2 ∧
+      ∀ d : complex_matrix_abbrev G, (of fun i =&gt; l (dᵀ * l&#x27; (Pi.single i 1) * d)).det ^ 2 = d.det ^ (2 * (G + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w241018 {G N : ℕ} (l : w599178 G →ₗ[ℂ] Fin N → ℂ) (l&#x27; : (Fin N → ℂ) →ₗ[ℂ] w599178 G) (h1 : ∀ w, l (l&#x27; w) = w ∧ (l&#x27; w).IsSymm)
+    (h2 : ∀ S : w599178 G, S.IsSymm → l&#x27; (l S) = S) : N = G * (G + 1) / 2 ∧
+      ∀ d : w599178 G, (of fun i =&gt; l (dᵀ * l&#x27; (Pi.single i 1) * d)).det ^ 2 = d.det ^ (2 * (G + 1))</pre></details><div class="docstring"><p class="stmt">For linear maps between complex matrices and vectors with adjoint-like properties, N = G(G+1)/2 and a determinant identity holds.</p><p class="mean">Establishes dimension formula and determinant relation for symmetric matrix maps.</p></div><div class="decl-meta small muted">lines 27–82 · proof 4479 B · sig 347 B · tags: linear-algebra, determinant, symmetric-matrix</div></section><section class="decl" id="u320250" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u320250">posdef_inverse_sum_bound</a><code class="decl-old">w175273.v074069.w886607.w098123</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M34439.lean&amp;line=84">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem posdef_inverse_sum_bound {G : ℕ} {Y : Matrix (Fin G) (Fin G) ℝ} (h : Y.PosDef) {X : ℝ} (x : 0 &lt; X) (e : ∑ i, ∑ j, |Y⁻¹ i j| ≤ X) (m : Fin G → ℝ) :
+    m ⬝ᵥ m ≤ X * (m ⬝ᵥ Y *ᵥ m)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w098123 {G : ℕ} {Y : Matrix (Fin G) (Fin G) ℝ} (h : Y.PosDef) {X : ℝ} (x : 0 &lt; X) (e : ∑ i, ∑ j, |Y⁻¹ i j| ≤ X) (m : Fin G → ℝ) :
+    m ⬝ᵥ m ≤ X * (m ⬝ᵥ Y *ᵥ m)</pre></details><div class="docstring"><p class="stmt">For a positive-definite real matrix Y with inverse entry sum bounded by X, the dot product m·m ≤ X·(m·Y·m).</p><p class="mean">Bounds the squared norm via the quadratic form and inverse entry sum.</p></div><div class="decl-meta small muted">lines 84–103 · proof 1343 B · sig 200 B · tags: positive-definite, inequality, matrix, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u320248" data-anchor="u320248">complex_matrix_abbrev</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u320247" data-anchor="u320247">commutative_product_upper_triangle_squared</a><a href="#u320249" data-anchor="u320249">symmetric_matrix_linear_map_determinant</a><a href="#u320250" data-anchor="u320250">posdef_inverse_sum_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

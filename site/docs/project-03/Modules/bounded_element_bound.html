@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bounded_element_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bounded_element_bound.lean (project-03; old path P/M11370.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M11370.lean" data-proposed="Modules/bounded_element_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/bounded_element_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bounded_element_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M11370.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bounded_element_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M11370.lean</code> · old module <code>P.M11370</code> · proposed module <code>Modules.bounded_element_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">10 declarations</span>
+    <span class="pill">175 lines</span>
+    <span class="pill">10,879 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/derivation_height_bound_existence.html">Modules/derivation_height_bound_existence.lean</a> <span class="small muted">old: P/M20973.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/absval_log_mul.html">Modules/absval_log_mul.lean</a> <span class="small muted">old: P/M77151.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u187051"><span class="mini-kind">def</span> slack_variable</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">9</span></h3><ul><li><a href="#u187047"><span class="mini-kind">theorem</span> bounded_element_bound</a></li><li><a href="#u187048"><span class="mini-kind">theorem</span> weighted_sum_min_max_bound</a></li><li><a href="#u187049"><span class="mini-kind">theorem</span> linear_combination_bound_slack_variable_bounds</a></li><li><a href="#u187050"><span class="mini-kind">theorem</span> max_difference_bound</a></li><li><a href="#u187052"><span class="mini-kind">theorem</span> slack_nonneg</a></li><li><a href="#u187053"><span class="mini-kind">theorem</span> slack_weighted_sum_identity</a></li><li><a href="#u187054"><span class="mini-kind">theorem</span> pointwise_slack_bound</a></li><li><a href="#u187055"><span class="mini-kind">theorem</span> max_difference_of_two_omegas_bound</a></li><li><a href="#u187056"><span class="mini-kind">theorem</span> final_cost_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u187047" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187047">bounded_element_bound</a><code class="decl-old">w439130.w843312.w448691.w253781.w908447</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_element_bound {M : Type} [Fintype M] (X : M → ℝ) {E lo : ℝ} (hlo : 0 ≤ lo) (hX : ∑ i, X i ≤ E)
+    (hX&#x27; : ∀ i, -lo ≤ X i) (i : M) : X i ≤ E + Fintype.card M * lo</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w908447 {M : Type} [Fintype M] (X : M → ℝ) {E lo : ℝ} (hlo : 0 ≤ lo) (hX : ∑ i, X i ≤ E)
+    (hX&#x27; : ∀ i, -lo ≤ X i) (i : M) : X i ≤ E + Fintype.card M * lo</pre></details><div class="docstring"><p class="stmt">If each X i ≥ -lo and the sum of X i is ≤ E, then each X i ≤ E + |M| * lo.</p><p class="mean">Individual terms in a bounded-sum family are themselves bounded above.</p></div><div class="decl-meta small muted">lines 12–17 · proof 214 B · sig 182 B · tags: inequality, finite-sum, bound</div></section><section class="decl" id="u187048" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187048">weighted_sum_min_max_bound</a><code class="decl-old">w439130.w843312.w448691.w253781.w373176</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weighted_sum_min_max_bound {M : Type} [Fintype M] (hwt : ∀ w, 0 ≤ wt w) (lF w635617 : M → W → ℝ) {E lo : ℝ} (hlo : 0 ≤ lo)
+    (hF : ∑ i, ∑ w, wt w * lF i w ≤ E) (hB : ∑ i, ∑ w, wt w * w635617 i w ≤ E)
+    (w159613 : ∀ i, -lo ≤ ∑ w, wt w * min (lF i w) (w635617 i w)) (i : M) :
+    ∑ w, wt w * lF i w ≤ E + Fintype.card M * lo ∧
+      ∑ w, wt w * max (lF i w) (w635617 i w) ≤ 2 * E + (2 * Fintype.card M + 1) * lo</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w373176 {M : Type} [Fintype M] (hwt : ∀ w, 0 ≤ wt w) (lF w635617 : M → W → ℝ) {E lo : ℝ} (hlo : 0 ≤ lo)
+    (hF : ∑ i, ∑ w, wt w * lF i w ≤ E) (hB : ∑ i, ∑ w, wt w * w635617 i w ≤ E)
+    (w159613 : ∀ i, -lo ≤ ∑ w, wt w * min (lF i w) (w635617 i w)) (i : M) :
+    ∑ w, wt w * lF i w ≤ E + Fintype.card M * lo ∧
+      ∑ w, wt w * max (lF i w) (w635617 i w) ≤ 2 * E + (2 * Fintype.card M + 1) * lo</pre></details><div class="docstring"><p class="stmt">Under bounded weighted sums and lower bounds_semiabelian on weighted minima, each weighted sum and weighted max are bounded above.</p><p class="mean">Provides upper bounds_semiabelian on weighted sums and maxima given sum and minimum constraints.</p></div><div class="decl-meta small muted">lines 19–39 · proof 894 B · sig 445 B · tags: inequality, weighted-sum, bound, min-max</div></section><section class="decl" id="u187049" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187049">linear_combination_bound_slack_variable_bounds</a><code class="decl-old">w439130.w843312.w448691.w253781.w389699</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_combination_bound_slack_variable_bounds {A : Type} [Fintype A] (r ℓ : W → ℝ) (lam : A → W → ℝ)
+    (e : A → ℝ) (m η ρ U V : ℝ) (hr : ∑ w, wt w * r w = ρ) (hρ : 0 ≤ ρ) (hm : 1 ≤ m) (hη : 0 ≤ η)
+    (he : ∀ b, 0 ≤ e b ∧ e b ≤ 2 ^ Fintype.card A * m) (hU : 0 ≤ U) (w605702 : ∀ b, ∑ w, wt w * lam b w ≤ U)
+    (hℓ : ∑ w, wt w * ℓ w ≤ V) :
+    (∑ w, wt w * (r w + ∑ b, e b * lam b w + η * m * ℓ w)) / m ≤
+      ρ + Fintype.card A * 2 ^ Fintype.card A * U + η * V</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w389699 {A : Type} [Fintype A] (r ℓ : W → ℝ) (lam : A → W → ℝ)
+    (e : A → ℝ) (m η ρ U V : ℝ) (hr : ∑ w, wt w * r w = ρ) (hρ : 0 ≤ ρ) (hm : 1 ≤ m) (hη : 0 ≤ η)
+    (he : ∀ b, 0 ≤ e b ∧ e b ≤ 2 ^ Fintype.card A * m) (hU : 0 ≤ U) (w605702 : ∀ b, ∑ w, wt w * lam b w ≤ U)
+    (hℓ : ∑ w, wt w * ℓ w ≤ V) :
+    (∑ w, wt w * (r w + ∑ b, e b * lam b w + η * m * ℓ w)) / m ≤
+      ρ + Fintype.card A * 2 ^ Fintype.card A * U + η * V</pre></details><div class="docstring"><p class="stmt">A weighted average of a linear combination involving r, lam, and ell is bounded by rho + |A|*2^|A|*U + eta*V.</p><p class="mean">Bounds a weighted average of a linear combination of functions by given parameters.</p></div><div class="decl-meta small muted">lines 41–64 · proof 1030 B · sig 502 B · tags: inequality, weighted-sum, linear-combination, bound</div></section><section class="decl" id="u187050" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187050">max_difference_bound</a><code class="decl-old">w439130.w843312.w448691.w253781.w611502</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem max_difference_bound (w502249 : weighted_bilinear_form_bound) (hwt : ∀ w, 0 ≤ wt w) {A I : Type} [Fintype A] [Fintype I]
+    (L : A → I → W → ℝ) (lam : I → W → ℝ) (c R : A → W → ℝ) (m : A → ℝ) (Q U : ℝ) (hm : ∀ a, 0 &lt; m a)
+    (hc : ∀ a, ∑ w, wt w * c a w = 0) (hL : ∀ a i, ∑ w, wt w * L a i w = 0)
+    (hloc : ∀ a i w, c a w + m a * (L a i w - lam i w) ≤ R a w) (hQ : ∀ a, (∑ w, wt w * R a w) / m a ≤ Q)
+    (hU : ∀ i, ∑ w, wt w * lam i w ≤ U) (a a₀ : A) (i o : I) :
+    ∑ w, wt w * max 0 (L a i w - L a o w - L a₀ i w + L a₀ o w) ≤ 2 * Q + 2 * U</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w611502 (w502249 : w024890) (hwt : ∀ w, 0 ≤ wt w) {A I : Type} [Fintype A] [Fintype I]
+    (L : A → I → W → ℝ) (lam : I → W → ℝ) (c R : A → W → ℝ) (m : A → ℝ) (Q U : ℝ) (hm : ∀ a, 0 &lt; m a)
+    (hc : ∀ a, ∑ w, wt w * c a w = 0) (hL : ∀ a i, ∑ w, wt w * L a i w = 0)
+    (hloc : ∀ a i w, c a w + m a * (L a i w - lam i w) ≤ R a w) (hQ : ∀ a, (∑ w, wt w * R a w) / m a ≤ Q)
+    (hU : ∀ i, ∑ w, wt w * lam i w ≤ U) (a a₀ : A) (i o : I) :
+    ∑ w, wt w * max 0 (L a i w - L a o w - L a₀ i w + L a₀ o w) ≤ 2 * Q + 2 * U</pre></details><div class="docstring"><p class="stmt">The weighted sum of max 0 of a four-term difference of L values is at_matrix_step_filtration_foundations most 2*Q + 2*U.</p><p class="mean">Bounds the positive part of a second-order difference of Lagrangian-type terms.</p></div><div class="decl-meta small muted">lines 66–74 · proof 114 B · sig 588 B · tags: inequality, weighted-sum, bound, lagrangian</div></section><section class="decl" id="u187051" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u187051">slack_variable</a><code class="decl-old">w439130.w843312.w448691.w253781.w521834</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">def slack_variable {A I : Type} (L : A → I → W → ℝ) (lam : I → W → ℝ) (c R : A → W → ℝ) (m : A → ℝ) (a : A) (i : I)
+    (w : W) : ℝ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w521834 {A I : Type} (L : A → I → W → ℝ) (lam : I → W → ℝ) (c R : A → W → ℝ) (m : A → ℝ) (a : A) (i : I)
+    (w : W) : ℝ</pre></details><div class="docstring"><p class="stmt">Defines the slack variable (R a w - c a w)/m a - (L a i w - lam i w).</p><p class="mean">Defines a nonneg slack quantity arising from a local constraint.</p></div><div class="decl-meta small muted">lines 77–80 · proof 50 B · sig 151 B · tags: definition, slack-variable, optimization</div></section><section class="decl" id="u187052" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187052">slack_nonneg</a><code class="decl-old">w439130.w843312.w448691.w253781.w558024</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem slack_nonneg {A I : Type} {L : A → I → W → ℝ} {lam : I → W → ℝ} {c R : A → W → ℝ} {m : A → ℝ} {a : A}
+    {i : I} {w : W} (hm : 0 &lt; m a) (h : c a w + m a * (L a i w - lam i w) ≤ R a w) : 0 ≤ slack_variable L lam c R m a i w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w558024 {A I : Type} {L : A → I → W → ℝ} {lam : I → W → ℝ} {c R : A → W → ℝ} {m : A → ℝ} {a : A}
+    {i : I} {w : W} (hm : 0 &lt; m a) (h : c a w + m a * (L a i w - lam i w) ≤ R a w) : 0 ≤ w521834 L lam c R m a i w</pre></details><div class="docstring"><p class="stmt">Under the local constraint c + m*(L - lam) ≤ R and m &gt; 0, the slack variable is nonneg.</p><p class="mean">The slack variable defined from a local constraint is nonneg.</p></div><div class="decl-meta small muted">lines 83–88 · proof 71 B · sig 248 B · tags: nonnegativity, slack-variable, constraint</div></section><section class="decl" id="u187053" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187053">slack_weighted_sum_identity</a><code class="decl-old">w439130.w843312.w448691.w253781.w242380</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=90">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem slack_weighted_sum_identity {A I : Type} (L : A → I → W → ℝ) (lam : I → W → ℝ) (c R : A → W → ℝ)
+    (m : A → ℝ) (a : A) (i : I) (hc : ∑ w, wt w * c a w = 0) (hL : ∑ w, wt w * L a i w = 0) :
+    ∑ w, wt w * slack_variable L lam c R m a i w = (∑ w, wt w * R a w) / m a + ∑ w, wt w * lam i w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w242380 {A I : Type} (L : A → I → W → ℝ) (lam : I → W → ℝ) (c R : A → W → ℝ)
+    (m : A → ℝ) (a : A) (i : I) (hc : ∑ w, wt w * c a w = 0) (hL : ∑ w, wt w * L a i w = 0) :
+    ∑ w, wt w * w521834 L lam c R m a i w = (∑ w, wt w * R a w) / m a + ∑ w, wt w * lam i w</pre></details><div class="docstring"><p class="stmt">The weighted sum of the slack variable equals (∑ wt*R)/m + ∑ wt*lam, given zero-mean conditions on c and L.</p><p class="mean">Expresses the weighted sum of the slack variable in closed form.</p></div><div class="decl-meta small muted">lines 90–98 · proof 283 B · sig 305 B · tags: identity, weighted-sum, slack-variable</div></section><section class="decl" id="u187054" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187054">pointwise_slack_bound</a><code class="decl-old">w439130.w843312.w448691.w253781.w708999</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=101">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem pointwise_slack_bound {A I : Type} {L : A → I → W → ℝ} {lam : I → W → ℝ} {c R : A → W → ℝ} {m : A → ℝ}
+    {a₀ a₁ : A} {o i : I} {w : W} {Ω : ℝ} (hm : ∀ a, 0 &lt; m a)
+    (hloc : ∀ a i, c a w + m a * (L a i w - lam i w) ≤ R a w)
+    (h : Ω ≤ lam i w + L a₁ i w - L a₁ o w - 2 * L a₀ i w + L a₀ o w ∨
+      Ω ≤ L a₀ o w - L a₁ o w + (R a₀ w - c a₀ w) / m a₀ + (R a₁ w - c a₁ w) / m a₁ + 3 * lam i w -
+        3 * L a₀ i w) :
+    Ω + (R a₀ w - c a₀ w) / m a₀ ≤ 3 * slack_variable L lam c R m a₀ i w + slack_variable L lam c R m a₁ o w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w708999 {A I : Type} {L : A → I → W → ℝ} {lam : I → W → ℝ} {c R : A → W → ℝ} {m : A → ℝ}
+    {a₀ a₁ : A} {o i : I} {w : W} {Ω : ℝ} (hm : ∀ a, 0 &lt; m a)
+    (hloc : ∀ a i, c a w + m a * (L a i w - lam i w) ≤ R a w)
+    (h : Ω ≤ lam i w + L a₁ i w - L a₁ o w - 2 * L a₀ i w + L a₀ o w ∨
+      Ω ≤ L a₀ o w - L a₁ o w + (R a₀ w - c a₀ w) / m a₀ + (R a₁ w - c a₁ w) / m a₁ + 3 * lam i w -
+        3 * L a₀ i w) :
+    Ω + (R a₀ w - c a₀ w) / m a₀ ≤ 3 * w521834 L lam c R m a₀ i w + w521834 L lam c R m a₁ o w</pre></details><div class="docstring"><p class="stmt">Under a disjunctive upper bound on Ω, Ω plus a slack term is bounded by a sum of two slack variables.</p><p class="mean">Pointwise bound relating Ω to slack variables under case-split hypotheses.</p></div><div class="decl-meta small muted">lines 101–113 · proof 220 B · sig 595 B · tags: inequality, pointwise-bound, slack-variable</div></section><section class="decl" id="u187055" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187055">max_difference_of_two_omegas_bound</a><code class="decl-old">w439130.w843312.w448691.w253781.w161788</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=115">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem max_difference_of_two_omegas_bound (w784412 : weighted_max_zero_difference_bound) (hwt : ∀ w, 0 ≤ wt w) {A I : Type} (L : A → I → W → ℝ) (lam : I → W → ℝ)
+    (c R : A → W → ℝ) (m : A → ℝ) (Q U : ℝ) (a₀ a₁ : A) (o i i&#x27; : I) (Ω Ω&#x27; : W → ℝ) (hm : ∀ a, 0 &lt; m a)
+    (hc : ∀ a, ∑ w, wt w * c a w = 0) (hL : ∀ a i, ∑ w, wt w * L a i w = 0)
+    (hloc : ∀ a i w, c a w + m a * (L a i w - lam i w) ≤ R a w) (hQ : ∀ a, (∑ w, wt w * R a w) / m a ≤ Q)
+    (hU : ∀ i, ∑ w, wt w * lam i w ≤ U) (w976298 : ∑ w, wt w * Ω w = 0) (w492681 : ∑ w, wt w * Ω&#x27; w = 0)
+    (w721173 : ∀ w, Ω w ≤ lam i w + L a₁ i w - L a₁ o w - 2 * L a₀ i w + L a₀ o w ∨
+      Ω w ≤ L a₀ o w - L a₁ o w + (R a₀ w - c a₀ w) / m a₀ + (R a₁ w - c a₁ w) / m a₁ + 3 * lam i w -
+        3 * L a₀ i w)
+    (hsl&#x27; : ∀ w, Ω&#x27; w ≤ lam i&#x27; w + L a₁ i&#x27; w - L a₁ o w - 2 * L a₀ i&#x27; w + L a₀ o w ∨
+      Ω&#x27; w ≤ L a₀ o w - L a₁ o w + (R a₀ w - c a₀ w) / m a₀ + (R a₁ w - c a₁ w) / m a₁ + 3 * lam i&#x27; w -
+        3 * L a₀ i&#x27; w) :
+    ∑ w, wt w * max 0 (Ω w - Ω&#x27; w) ≤ 8 * (Q + U) + U</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w161788 (w784412 : w989307) (hwt : ∀ w, 0 ≤ wt w) {A I : Type} (L : A → I → W → ℝ) (lam : I → W → ℝ)
+    (c R : A → W → ℝ) (m : A → ℝ) (Q U : ℝ) (a₀ a₁ : A) (o i i&#x27; : I) (Ω Ω&#x27; : W → ℝ) (hm : ∀ a, 0 &lt; m a)
+    (hc : ∀ a, ∑ w, wt w * c a w = 0) (hL : ∀ a i, ∑ w, wt w * L a i w = 0)
+    (hloc : ∀ a i w, c a w + m a * (L a i w - lam i w) ≤ R a w) (hQ : ∀ a, (∑ w, wt w * R a w) / m a ≤ Q)
+    (hU : ∀ i, ∑ w, wt w * lam i w ≤ U) (w976298 : ∑ w, wt w * Ω w = 0) (w492681 : ∑ w, wt w * Ω&#x27; w = 0)
+    (w721173 : ∀ w, Ω w ≤ lam i w + L a₁ i w - L a₁ o w - 2 * L a₀ i w + L a₀ o w ∨
+      Ω w ≤ L a₀ o w - L a₁ o w + (R a₀ w - c a₀ w) / m a₀ + (R a₁ w - c a₁ w) / m a₁ + 3 * lam i w -
+        3 * L a₀ i w)
+    (hsl&#x27; : ∀ w, Ω&#x27; w ≤ lam i&#x27; w + L a₁ i&#x27; w - L a₁ o w - 2 * L a₀ i&#x27; w + L a₀ o w ∨
+      Ω&#x27; w ≤ L a₀ o w - L a₁ o w + (R a₀ w - c a₀ w) / m a₀ + (R a₁ w - c a₁ w) / m a₁ + 3 * lam i&#x27; w -
+        3 * L a₀ i&#x27; w) :
+    ∑ w, wt w * max 0 (Ω w - Ω&#x27; w) ≤ 8 * (Q + U) + U</pre></details><div class="docstring"><p class="stmt">The weighted sum of max 0 (Ω - Ω&#x27;) is at_matrix_step_filtration_foundations most 8*(Q+U) + U under the given hypotheses.</p><p class="mean">Bounds the positive part of the difference of two zero-mean functions Ω and Ω&#x27;.</p></div><div class="decl-meta small muted">lines 115–150 · proof 1488 B · sig 1125 B · tags: inequality, weighted-sum, bound, optimization</div></section><section class="decl" id="u187056" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u187056">final_cost_bound</a><code class="decl-old">w439130.w843312.w448691.w253781.w754256</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M11370.lean&amp;line=152">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem final_cost_bound {w229605 g₂ G E η H ρ n V U Q : ℝ} (w406952 : 0 ≤ w229605) (hg : 0 ≤ g₂) (hG : 0 ≤ G) (hE : 0 ≤ E)
+    (hη : 0 ≤ η) (hH : 0 ≤ H) (hρ : 0 ≤ ρ) (hn : 0 &lt; n) (hV : V ≤ G * H) (hV0 : 0 ≤ V)
+    (hU : U = 2 * E + (2 * w229605 + 1) * (η * V + ρ / n)) (hQ : Q = ρ + g₂ * U + η * V) :
+    8 * (Q + U) + U ≤ (16 + (8 * g₂ + 9) * (2 * w229605 + 2)) * (1 + G) * (E + η * H) +
+      (16 + (8 * g₂ + 9) * (2 * w229605 + 2)) * (ρ + ρ / n)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w754256 {w229605 g₂ G E η H ρ n V U Q : ℝ} (w406952 : 0 ≤ w229605) (hg : 0 ≤ g₂) (hG : 0 ≤ G) (hE : 0 ≤ E)
+    (hη : 0 ≤ η) (hH : 0 ≤ H) (hρ : 0 ≤ ρ) (hn : 0 &lt; n) (hV : V ≤ G * H) (hV0 : 0 ≤ V)
+    (hU : U = 2 * E + (2 * w229605 + 1) * (η * V + ρ / n)) (hQ : Q = ρ + g₂ * U + η * V) :
+    8 * (Q + U) + U ≤ (16 + (8 * g₂ + 9) * (2 * w229605 + 2)) * (1 + G) * (E + η * H) +
+      (16 + (8 * g₂ + 9) * (2 * w229605 + 2)) * (ρ + ρ / n)</pre></details><div class="docstring"><p class="stmt">Under nonnegativity and parameter relations, 8*(Q+U)+U is bounded by a product of constants and (E + eta*H) plus a rho term.</p><p class="mean">Provides a final composite upper bound in terms of problem parameters.</p></div><div class="decl-meta small muted">lines 152–184 · proof 1620 B · sig 486 B · tags: inequality, bound, cost-analysis</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u187051" data-anchor="u187051">slack_variable</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u187047" data-anchor="u187047">bounded_element_bound</a><a href="#u187048" data-anchor="u187048">weighted_sum_min_max_bound</a><a href="#u187049" data-anchor="u187049">linear_combination_bound_slack_variable_bounds</a><a href="#u187050" data-anchor="u187050">max_difference_bound</a><a href="#u187052" data-anchor="u187052">slack_nonneg</a><a href="#u187053" data-anchor="u187053">slack_weighted_sum_identity</a><a href="#u187054" data-anchor="u187054">pointwise_slack_bound</a><a href="#u187055" data-anchor="u187055">max_difference_of_two_omegas_bound</a><a href="#u187056" data-anchor="u187056">final_cost_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

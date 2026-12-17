@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/midpoint_preserving_map_distance_bound_nat.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/midpoint_preserving_map_distance_bound_nat.lean (project-13; old path P/M69968.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-13" data-file="P/M69968.lean" data-proposed="Modules/midpoint_preserving_map_distance_bound_nat.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-13/index.html">project-13</a><span class="sep">/</span><span class="current">Modules/midpoint_preserving_map_distance_bound_nat.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/midpoint_preserving_map_distance_bound_nat.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-13&file=P/M69968.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-13/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/midpoint_preserving_map_distance_bound_nat.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M69968.lean</code> · old module <code>P.M69968</code> · proposed module <code>Modules.midpoint_preserving_map_distance_bound_nat</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">71 lines</span>
+    <span class="pill">4,025 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M69968.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-13/Modules/normed_lattice_class.html">Modules/normed_lattice_class.lean</a> <span class="small muted">old: P/M27881.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-13/Modules/nonneg_indexed_family_kernel.html">Modules/nonneg_indexed_family_kernel.lean</a> <span class="small muted">old: P/M64188.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u89812"><span class="mini-kind">theorem</span> midpoint_preserving_map_distance_bound_nat</a></li><li><a href="#u89813"><span class="mini-kind">theorem</span> midpoint_preserving_map_distance_bound_fin</a></li><li><a href="#u89814"><span class="mini-kind">theorem</span> orthogonal_comb_norm_squared_additive</a></li><li><a href="#u89815"><span class="mini-kind">theorem</span> comb_orthogonal_distance_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u89812" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u89812">midpoint_preserving_map_distance_bound_nat</a><code class="decl-old">w357961.w075803.w376541.w860586</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M69968.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem midpoint_preserving_map_distance_bound_nat {E E&#x27; B : Type*} [AddCommMonoid E] [Module ℝ≥0 E] [AddCommMonoid E&#x27;] [Module ℝ≥0 E&#x27;]
+    [MetricSpace B] [katet_metric_space B] {f : E → B} {f&#x27; : E&#x27; → B}
+    (hf : ∀ a b, f ((1 / 2 : ℝ≥0) • (a + b)) = katet_metric_space.mid (f a) (f b))
+    (hf&#x27; : ∀ a b, f&#x27; ((1 / 2 : ℝ≥0) • (a + b)) = katet_metric_space.mid (f&#x27; a) (f&#x27; b)) {e : ℝ} (j : ℕ) (w : ℕ → E)
+    (w&#x27; : ℕ → E&#x27;) (h : ∀ l &lt; 2 ^ j, dist (f (w l)) (f&#x27; (w&#x27; l)) ≤ e) :
+    dist (f ((1 / 2 : ℝ≥0) ^ j • ∑ l ∈ Finset.range (2 ^ j), w l))
+      (f&#x27; ((1 / 2 : ℝ≥0) ^ j • ∑ l ∈ Finset.range (2 ^ j), w&#x27; l)) ≤ e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w860586 {E E&#x27; B : Type*} [AddCommMonoid E] [Module ℝ≥0 E] [AddCommMonoid E&#x27;] [Module ℝ≥0 E&#x27;]
+    [MetricSpace B] [v767560 B] {f : E → B} {f&#x27; : E&#x27; → B}
+    (hf : ∀ a b, f ((1 / 2 : ℝ≥0) • (a + b)) = v767560.mid (f a) (f b))
+    (hf&#x27; : ∀ a b, f&#x27; ((1 / 2 : ℝ≥0) • (a + b)) = v767560.mid (f&#x27; a) (f&#x27; b)) {e : ℝ} (j : ℕ) (w : ℕ → E)
+    (w&#x27; : ℕ → E&#x27;) (h : ∀ l &lt; 2 ^ j, dist (f (w l)) (f&#x27; (w&#x27; l)) ≤ e) :
+    dist (f ((1 / 2 : ℝ≥0) ^ j • ∑ l ∈ Finset.range (2 ^ j), w l))
+      (f&#x27; ((1 / 2 : ℝ≥0) ^ j • ∑ l ∈ Finset.range (2 ^ j), w&#x27; l)) ≤ e</pre></details><div class="docstring"><p class="stmt">For midpoint-preserving maps f, f&#x27;, if pointwise distances are ≤ e, then the distance of their dyadic averages is also ≤ e.</p><p class="mean">Bounds the distance between dyadic averages of midpoint-preserving maps.</p></div><div class="decl-meta small muted">lines 12–28 · proof 532 B · sig 608 B · tags: midpoint, metric, dyadic, bound</div></section><section class="decl" id="u89813" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u89813">midpoint_preserving_map_distance_bound_fin</a><code class="decl-old">w357961.w075803.w376541.w402552</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M69968.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem midpoint_preserving_map_distance_bound_fin {E E&#x27; B : Type*} [AddCommMonoid E] [Module ℝ≥0 E] [AddCommMonoid E&#x27;] [Module ℝ≥0 E&#x27;]
+    [MetricSpace B] [katet_metric_space B] {f : E → B} {f&#x27; : E&#x27; → B}
+    (hf : ∀ a b, f ((1 / 2 : ℝ≥0) • (a + b)) = katet_metric_space.mid (f a) (f b))
+    (hf&#x27; : ∀ a b, f&#x27; ((1 / 2 : ℝ≥0) • (a + b)) = katet_metric_space.mid (f&#x27; a) (f&#x27; b)) {e : ℝ} (j : ℕ) (w : Fin (2 ^ j) → E)
+    (w&#x27; : Fin (2 ^ j) → E&#x27;) (h : ∀ l, dist (f (w l)) (f&#x27; (w&#x27; l)) ≤ e) :
+    dist (f ((1 / 2 : ℝ≥0) ^ j • ∑ l, w l)) (f&#x27; ((1 / 2 : ℝ≥0) ^ j • ∑ l, w&#x27; l)) ≤ e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w402552 {E E&#x27; B : Type*} [AddCommMonoid E] [Module ℝ≥0 E] [AddCommMonoid E&#x27;] [Module ℝ≥0 E&#x27;]
+    [MetricSpace B] [v767560 B] {f : E → B} {f&#x27; : E&#x27; → B}
+    (hf : ∀ a b, f ((1 / 2 : ℝ≥0) • (a + b)) = v767560.mid (f a) (f b))
+    (hf&#x27; : ∀ a b, f&#x27; ((1 / 2 : ℝ≥0) • (a + b)) = v767560.mid (f&#x27; a) (f&#x27; b)) {e : ℝ} (j : ℕ) (w : Fin (2 ^ j) → E)
+    (w&#x27; : Fin (2 ^ j) → E&#x27;) (h : ∀ l, dist (f (w l)) (f&#x27; (w&#x27; l)) ≤ e) :
+    dist (f ((1 / 2 : ℝ≥0) ^ j • ∑ l, w l)) (f&#x27; ((1 / 2 : ℝ≥0) ^ j • ∑ l, w&#x27; l)) ≤ e</pre></details><div class="docstring"><p class="stmt">Same as the nat.prime_sum_bounds-indexed version but with Fin (2^j) indexing for the sequences w and w&#x27;.</p><p class="mean">Fin-indexed variant of the dyadic-average distance bound.</p></div><div class="decl-meta small muted">lines 30–39 · proof 295 B · sig 560 B · tags: midpoint, metric, dyadic, bound</div></section><section class="decl" id="u89814" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u89814">orthogonal_comb_norm_squared_additive</a><code class="decl-old">w357961.w075803.w376541.w021525</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M69968.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem orthogonal_comb_norm_squared_additive {κ : Type*} [Fintype κ] (b : κ → ι → ℝ≥0)
+    (w775305 : Pairwise fun k l =&gt; inner_product_form (c.comb (b k)) (c.comb (b l)) = 0) :
+    w225675 (c.comb (∑ k, b k)) ^ 2 = ∑ k, w225675 (c.comb (b k)) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w021525 {κ : Type*} [Fintype κ] (b : κ → ι → ℝ≥0)
+    (w775305 : Pairwise fun k l =&gt; w530770 (c.comb (b k)) (c.comb (b l)) = 0) :
+    w225675 (c.comb (∑ k, b k)) ^ 2 = ∑ k, w225675 (c.comb (b k)) ^ 2</pre></details><div class="docstring"><p class="stmt">If comb images of b_k are pairwise orthogonal, then the squared norm of their sum equals the sum of squared norms.</p><p class="mean">Pythagorean identity for pairwise orthogonal combinatorial elements.</p></div><div class="decl-meta small muted">lines 43–52 · proof 373 B · sig 224 B · tags: orthogonality, norm, pythagorean</div></section><section class="decl" id="u89815" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u89815">comb_orthogonal_distance_bound</a><code class="decl-old">w357961.w075803.w376541.w880192</code><a class="decl-src" href="../../../source.html?project=project-13&amp;file=P/M69968.lean&amp;line=54">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem comb_orthogonal_distance_bound (j : ℕ) (a : ι → ℝ≥0) (b : Fin (2 ^ j) → ι → ℝ≥0) {N : ℝ}
+    (hN : ∀ l, w225675 (c.comb (b l)) ≤ N) (w775305 : Pairwise fun k l =&gt; inner_product_form (c.comb (b k)) (c.comb (b l)) = 0) :
+    dist (c.comb a) (c.comb ((1 / 2 : ℝ≥0) ^ j • ∑ l, (a + b l))) ≤ √((1 / 2) ^ j * N ^ 2)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w880192 (j : ℕ) (a : ι → ℝ≥0) (b : Fin (2 ^ j) → ι → ℝ≥0) {N : ℝ}
+    (hN : ∀ l, w225675 (c.comb (b l)) ≤ N) (w775305 : Pairwise fun k l =&gt; w530770 (c.comb (b k)) (c.comb (b l)) = 0) :
+    dist (c.comb a) (c.comb ((1 / 2 : ℝ≥0) ^ j • ∑ l, (a + b l))) ≤ √((1 / 2) ^ j * N ^ 2)</pre></details><div class="docstring"><p class="stmt">Under orthogonality and a uniform bound N, the distance between comb a and a dyadic average of shifted combs is ≤ √((1/2)^j·N²).</p><p class="mean">Provides a distance estimate for perturbed combinatorial configurations.</p></div><div class="decl-meta small muted">lines 54–74 · proof 852 B · sig 320 B · tags: orthogonality, distance, bound, dyadic</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u89812" data-anchor="u89812">midpoint_preserving_map_distance_bound_nat</a><a href="#u89813" data-anchor="u89813">midpoint_preserving_map_distance_bound_fin</a><a href="#u89814" data-anchor="u89814">orthogonal_comb_norm_squared_additive</a><a href="#u89815" data-anchor="u89815">comb_orthogonal_distance_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

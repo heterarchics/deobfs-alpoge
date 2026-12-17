@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exterior_power_basis_change.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exterior_power_basis_change.lean (project-01; old path P/M43419.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M43419.lean" data-proposed="Modules/exterior_power_basis_change.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/exterior_power_basis_change.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exterior_power_basis_change.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M43419.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exterior_power_basis_change.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M43419.lean</code> · old module <code>P.M43419</code> · proposed module <code>Modules.exterior_power_basis_change</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">88 lines</span>
+    <span class="pill">4,394 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/aeval_algebra.html">Modules/aeval_algebra.lean</a> <span class="small muted">old: P/M27724.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/mem_span_of_set_in_exterior_power.html">Modules/mem_span_of_set_in_exterior_power.lean</a> <span class="small muted">old: P/M40873.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u54449"><span class="mini-kind">theorem</span> exterior_power_basis_change</a></li><li><a href="#u54450"><span class="mini-kind">theorem</span> wronskian_scaling_identity_vandermonde_exterior_span</a></li><li><a href="#u54451"><span class="mini-kind">theorem</span> vandermonde_transcendence_basis_det</a></li><li><a href="#u54452"><span class="mini-kind">theorem</span> tprod_vandermonde_nonzero</a></li><li><a href="#u54453"><span class="mini-kind">theorem</span> vandermonde_expansion_formula</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u54449" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u54449">exterior_power_basis_change</a><code class="decl-old">w439130.w772194.w015177.w438899</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M43419.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exterior_power_basis_change {V : Type} [AddCommGroup V] [Module K V] (b : Module.Basis (Fin n) K V)
+    (v : Fin n → V) : exteriorPower.ιMulti K n v = b.det v • exteriorPower.ιMulti K n b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w438899 {V : Type} [AddCommGroup V] [Module K V] (b : Module.Basis (Fin n) K V)
+    (v : Fin n → V) : exteriorPower.ιMulti K n v = b.det v • exteriorPower.ιMulti K n b</pre></details><div class="docstring"><p class="stmt">The n-fold exterior product of vectors v equals the determinant of basis b applied to v, times the exterior product of b.</p><p class="mean">Relates exterior product under change of basis via determinant.</p></div><div class="decl-meta small muted">lines 12–20 · proof 369 B · sig 182 B · tags: exterior algebra, basis, determinant, module</div></section><section class="decl" id="u54450" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u54450">wronskian_scaling_identity_vandermonde_exterior_span</a><code class="decl-old">w439130.w772194.w015177.w887663</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M43419.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem wronskian_scaling_identity_vandermonde_exterior_span {N : ℕ} (x : Fin N → K) (D : Fin n → Derivation k K K) (b : Fin N)
+    (hb : x b ≠ 0) (α : Fin (n + 1) → Fin N) :
+    v015178 (derivation_extension_main_multivariable_approximation x D) α = x b ^ (n + 1) * v015178 (derivation_extension_main_multivariable_approximation (fun i =&gt; x i / x b) D) α</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w887663 {N : ℕ} (x : Fin N → K) (D : Fin n → Derivation k K K) (b : Fin N)
+    (hb : x b ≠ 0) (α : Fin (n + 1) → Fin N) :
+    v015178 (w540563 x D) α = x b ^ (n + 1) * v015178 (w540563 (fun i =&gt; x i / x b) D) α</pre></details><div class="docstring"><p class="stmt">A Wronskian-type expression scales by x_b^(n+1) when dividing each coordinate by x_b.</p><p class="mean">Shows how a determinant-like expression transforms under coordinate rescaling.</p></div><div class="decl-meta small muted">lines 22–50 · proof 1367 B · sig 232 B · tags: derivation, Wronskian, scaling, identity</div></section><section class="decl" id="u54451" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u54451">vandermonde_transcendence_basis_det</a><code class="decl-old">w439130.w772194.w015177.w147676</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M43419.lean&amp;line=54">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem vandermonde_transcendence_basis_det (hξ : IsTranscendenceBasis k ξ)
+    (hD : ∀ i j, D j (ξ i) = if i = j then 1 else 0)
+    (z : Fin n → K) : kaehler_differential_wedge k n z = (Matrix.of fun i j =&gt; D i (z j)).det • kaehler_differential_wedge k n ξ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w147676 (hξ : IsTranscendenceBasis k ξ)
+    (hD : ∀ i j, D j (ξ i) = if i = j then 1 else 0)
+    (z : Fin n → K) : w172914 k n z = (Matrix.of fun i j =&gt; D i (z j)).det • w172914 k n ξ</pre></details><div class="docstring"><p class="stmt">The Vandermonde-type determinant for z equals the Jacobian determinant times that for the transcendence basis ξ.</p><p class="mean">Relates Vandermonde determinants via the Jacobian matrix of derivations.</p></div><div class="decl-meta small muted">lines 54–65 · proof 389 B · sig 202 B · tags: transcendence basis, determinant, derivation, Jacobian</div></section><section class="decl" id="u54452" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u54452">tprod_vandermonde_nonzero</a><code class="decl-old">w439130.w772194.w015177.w119602</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M43419.lean&amp;line=67">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tprod_vandermonde_nonzero (hξ : IsTranscendenceBasis k ξ) (m : ℕ) :
+    (PiTensorProduct.tprod K fun _ : Fin m =&gt; kaehler_differential_wedge k n ξ : tensor_exterior_power k K n m) ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w119602 (hξ : IsTranscendenceBasis k ξ) (m : ℕ) :
+    (PiTensorProduct.tprod K fun _ : Fin m =&gt; w172914 k n ξ : w187923 k K n m) ≠ 0</pre></details><div class="docstring"><p class="stmt">The tensor product of Vandermonde determinants over a transcendence basis is nonzero.</p><p class="mean">Establishes nonvanishing of a tensor product involving Vandermonde determinants.</p></div><div class="decl-meta small muted">lines 67–81 · proof 724 B · sig 148 B · tags: tensor product, transcendence basis, nonvanishing, Vandermonde</div></section><section class="decl" id="u54453" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u54453">vandermonde_expansion_formula</a><code class="decl-old">w439130.w772194.w015177.w789679</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M43419.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem vandermonde_expansion_formula (hξ : IsTranscendenceBasis k ξ)
+    (hD : ∀ i j, D j (ξ i) = if i = j then 1 else 0)
+    {N : ℕ} (y : Fin N → K) (α : Fin (n + 1) → Fin N) :
+    v015178 (derivation_extension_main_multivariable_approximation y D) α • kaehler_differential_wedge k n ξ = ∑ c : Fin (n + 1),
+      ((-1) ^ (c : ℕ) * y (α c)) • kaehler_differential_wedge k n (fun i =&gt; y (α (c.succAbove i)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w789679 (hξ : IsTranscendenceBasis k ξ)
+    (hD : ∀ i j, D j (ξ i) = if i = j then 1 else 0)
+    {N : ℕ} (y : Fin N → K) (α : Fin (n + 1) → Fin N) :
+    v015178 (w540563 y D) α • w172914 k n ξ = ∑ c : Fin (n + 1),
+      ((-1) ^ (c : ℕ) * y (α c)) • w172914 k n (fun i =&gt; y (α (c.succAbove i)))</pre></details><div class="docstring"><p class="stmt">A Wronskian-type scalar times the Vandermonde determinant expands as an alternating sum over cofactor positions.</p><p class="mean">Provides a cofactor expansion formula for a determinant involving derivations.</p></div><div class="decl-meta small muted">lines 83–92 · proof 186 B · sig 326 B · tags: determinant, expansion, derivation, alternating sum</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u54449" data-anchor="u54449">exterior_power_basis_change</a><a href="#u54450" data-anchor="u54450">wronskian_scaling_identity_vandermonde_exterior_span</a><a href="#u54451" data-anchor="u54451">vandermonde_transcendence_basis_det</a><a href="#u54452" data-anchor="u54452">tprod_vandermonde_nonzero</a><a href="#u54453" data-anchor="u54453">vandermonde_expansion_formula</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

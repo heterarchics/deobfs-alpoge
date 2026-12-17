@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/convolution_associativity_main_equidistribution_and_entropy_bounds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/convolution_associativity_main_equidistribution_and_entropy_bounds.lean (project-zeros; old path P/M07286.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M07286.lean" data-proposed="Modules/convolution_associativity_main_equidistribution_and_entropy_bounds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/convolution_associativity_main_equidistribution_and_entropy_bounds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/convolution_associativity_main_equidistribution_and_entropy_bounds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M07286.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/convolution_associativity_main_equidistribution_and_entropy_bounds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M07286.lean</code> · old module <code>P.M07286</code> · proposed module <code>Modules.convolution_associativity_main_equidistribution_and_entropy_bounds</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">140 lines</span>
+    <span class="pill">7,160 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/box_shift_up.html">Modules/box_shift_up.lean</a> <span class="small muted">old: P/M34857.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/zero_add_eq_62bc41da.html">Modules/zero_add_eq_62bc41da.lean</a> <span class="small muted">old: P/M65725.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u257026"><span class="mini-kind">theorem</span> convolution_associativity_main_equidistribution_and_entropy_bounds</a></li><li><a href="#u257027"><span class="mini-kind">theorem</span> foldr_y_congruence</a></li><li><a href="#u257028"><span class="mini-kind">theorem</span> dist_foldr_bound_by_single</a></li><li><a href="#u257029"><span class="mini-kind">theorem</span> dist_box_shift_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u257026" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257026">convolution_associativity_main_equidistribution_and_entropy_bounds</a><code class="decl-old">w920300.w502244.w894803.w509691</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M07286.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem convolution_associativity_main_equidistribution_and_entropy_bounds {β : w131897 → Δ} (hβ : Loc β) {Z : w131897 → Δ&#x27;} (h : Indep β Z) {y y&#x27; : w.A.M.F}
+    (hy : stabilizer_of_coloring Z y) (hy&#x27; : stabilizer_of_coloring Z y&#x27;) :
+    kernel_quotient_path_construction w.A.tow058570 β ⊞₂ (y ⊞₂ y&#x27;) = (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ y) ⊞₂ y&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w509691 {β : w131897 → Δ} (hβ : Loc β) {Z : w131897 → Δ&#x27;} (h : Indep β Z) {y y&#x27; : w.A.M.F}
+    (hy : v050344 Z y) (hy&#x27; : v050344 Z y&#x27;) :
+    w851296 w.A.tow058570 β ⊞₂ (y ⊞₂ y&#x27;) = (w851296 w.A.tow058570 β ⊞₂ y) ⊞₂ y&#x27;</pre></details><div class="docstring"><p class="stmt">Convolution with a localized function is associative: convolving with y then y&#x27; equals convolving with their sum.</p><p class="mean">Establishes associativity of convolution operations in the box module.</p></div><div class="decl-meta small muted">lines 21–25 · proof 55 B · sig 253 B · tags: convolution, associativity, module</div></section><section class="decl" id="u257027" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257027">foldr_y_congruence</a><code class="decl-old">w920300.w502244.w894803.w651924</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M07286.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem foldr_y_congruence {ι : Type} (P : ι → w889322 w Γ) {B B&#x27; : w131897 → Γ} :
+    ∀ l : List ι, (∀ j ∈ l, (P j).Y B = (P j).Y B&#x27;) →
+      ((l.map P).foldr add v665726).Y B = ((l.map P).foldr add v665726).Y B&#x27;
+  | [], _ =&gt; rfl
+  | j :: l, h =&gt; by
+    simp only [List.map_cons, List.foldr_cons]
+    show (P j).Y B ⊞₂ _ = (P j).Y B&#x27; ⊞₂ _
+    rw [h j List.mem_cons_self, foldr_y_congruence P l fun k hk =&gt; h k (List.mem_cons_of_mem _ hk)]</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w651924 {ι : Type} (P : ι → w889322 w Γ) {B B&#x27; : w131897 → Γ} :
+    ∀ l : List ι, (∀ j ∈ l, (P j).Y B = (P j).Y B&#x27;) →
+      ((l.map P).foldr add v665726).Y B = ((l.map P).foldr add v665726).Y B&#x27;
+  | [], _ =&gt; rfl
+  | j :: l, h =&gt; by
+    simp only [List.map_cons, List.foldr_cons]
+    show (P j).Y B ⊞₂ _ = (P j).Y B&#x27; ⊞₂ _
+    rw [h j List.mem_cons_self, w651924 P l fun k hk =&gt; h k (List.mem_cons_of_mem _ hk)]</pre></details><div class="docstring"><p class="stmt">If each P j has equal Y-values at_matrix_step_filtration_foundations B and B&#x27;, then the foldr-add of mapped P also has equal Y-values.</p><p class="mean">Propagates Y-value equality through list fold operations.</p></div><div class="decl-meta small muted">lines 27–35 · sig 444 B · tags: list, fold, congruence</div></section><section class="decl" id="u257028" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257028">dist_foldr_bound_by_single</a><code class="decl-old">w920300.w502244.w894803.w765402</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M07286.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem dist_foldr_bound_by_single {ι : Type} {β : w131897 → Δ} (hβ : Loc β) (P : ι → w889322 w Γ) {B B&#x27; : w131897 → Γ}
+    (hB : uniform_random_variable B) (hB&#x27; : uniform_random_variable B&#x27;) (w117570 : Indep β B) (w055530 : Indep β B&#x27;) (i₀ : ι)
+    (hP : ∀ i, i ≠ i₀ → (P i).Y B = (P i).Y B&#x27;) :
+    ∀ l : List ι, l.Nodup →
+      dist (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ ((l.map P).foldr add v665726).Y B)
+          (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ ((l.map P).foldr add v665726).Y B&#x27;) ≤
+        dist (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ (P i₀).Y B) (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ (P i₀).Y B&#x27;)
+  | [], _ =&gt; by
+    show dist (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ (0 : w.A.M.F)) (kernel_quotient_path_construction w.A.tow058570 β ⊞₂ (0 : w.A.M.F)) ≤ _
+    rw [dist_self]
+    exact dist_nonneg
+  | i :: l, hl =&gt; by
+    obtain ⟨w425870, hnd⟩</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w765402 {ι : Type} {β : w131897 → Δ} (hβ : Loc β) (P : ι → w889322 w Γ) {B B&#x27; : w131897 → Γ}
+    (hB : w369767 B) (hB&#x27; : w369767 B&#x27;) (w117570 : Indep β B) (w055530 : Indep β B&#x27;) (i₀ : ι)
+    (hP : ∀ i, i ≠ i₀ → (P i).Y B = (P i).Y B&#x27;) :
+    ∀ l : List ι, l.Nodup →
+      dist (w851296 w.A.tow058570 β ⊞₂ ((l.map P).foldr add v665726).Y B)
+          (w851296 w.A.tow058570 β ⊞₂ ((l.map P).foldr add v665726).Y B&#x27;) ≤
+        dist (w851296 w.A.tow058570 β ⊞₂ (P i₀).Y B) (w851296 w.A.tow058570 β ⊞₂ (P i₀).Y B&#x27;)
+  | [], _ =&gt; by
+    show dist (w851296 w.A.tow058570 β ⊞₂ (0 : w.A.M.F)) (w851296 w.A.tow058570 β ⊞₂ (0 : w.A.M.F)) ≤ _
+    rw [dist_self]
+    exact dist_nonneg
+  | i :: l, hl =&gt; by
+    obtain ⟨w425870, hnd⟩</pre></details><div class="docstring"><p class="stmt">Distance of folded Y-values is bounded by the distance at_matrix_step_filtration_foundations a single index i₀ where they differ.</p><p class="mean">Reduces multi-index distance bound to a single-index estimate.</p></div><div class="decl-meta small muted">lines 37–67 · proof 912 B · sig 799 B · tags: distance, bound, fold, triangle-inequality</div></section><section class="decl" id="u257029" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u257029">dist_box_shift_bound</a><code class="decl-old">w920300.w502244.w894803.w375314</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M07286.lean&amp;line=75">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem dist_box_shift_bound (w468052 : e.w077896 a Q) (J&#x27; : ∀ α, w889322 w (ZMod (e.rescale_modulus a Q α)))
+    (w757713 : ∀ π, w889322 w (ZMod (Q (e.lo π)))) {Δ : Type} {β : w131897 → Δ} (hβ : Loc β) {B B&#x27; : w131897 → Box (e.rescale_modulus a Q)}
+    (hB : uniform_random_variable B) (hB&#x27; : uniform_random_variable B&#x27;) (w117570 : Indep β B) (w055530 : Indep β B&#x27;) (π₀ : Pl) (k : Δ → ℤ)
+    (hk : ∀ d, (a : ℤ) ∣ k d)
+    (w446106 : B&#x27; = fun o =&gt; w137891 e 0 (fun π =&gt; if π = π₀ then k (β o) else 0) (B o)) :
+    dist ((encoding_sum_construction e w468052 J&#x27; w757713).Y B ⊞₂ kernel_quotient_path_construction w.A.tow058570 β)
+        ((encoding_sum_construction e w468052 J&#x27; w757713).Y B&#x27; ⊞₂ kernel_quotient_path_construction w.A.tow058570 β) ≤
+      dist ((J&#x27; (e.up π₀)).Y (v156606 (fun o =&gt; B o (e.up π₀)) (k ∘ β)) ⊞₂ kernel_quotient_path_construction w.A.tow058570 β)
+        ((J&#x27; (e.up π₀)).Y (fun o =&gt; B o (e.up π₀)) ⊞₂ kernel_quotient_path_construction w.A.tow058570 β)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w375314 (w468052 : e.w077896 a Q) (J&#x27; : ∀ α, w889322 w (ZMod (e.w342685 a Q α)))
+    (w757713 : ∀ π, w889322 w (ZMod (Q (e.lo π)))) {Δ : Type} {β : w131897 → Δ} (hβ : Loc β) {B B&#x27; : w131897 → Box (e.w342685 a Q)}
+    (hB : w369767 B) (hB&#x27; : w369767 B&#x27;) (w117570 : Indep β B) (w055530 : Indep β B&#x27;) (π₀ : Pl) (k : Δ → ℤ)
+    (hk : ∀ d, (a : ℤ) ∣ k d)
+    (w446106 : B&#x27; = fun o =&gt; w137891 e 0 (fun π =&gt; if π = π₀ then k (β o) else 0) (B o)) :
+    dist ((w655110 e w468052 J&#x27; w757713).Y B ⊞₂ w851296 w.A.tow058570 β)
+        ((w655110 e w468052 J&#x27; w757713).Y B&#x27; ⊞₂ w851296 w.A.tow058570 β) ≤
+      dist ((J&#x27; (e.up π₀)).Y (v156606 (fun o =&gt; B o (e.up π₀)) (k ∘ β)) ⊞₂ w851296 w.A.tow058570 β)
+        ((J&#x27; (e.up π₀)).Y (fun o =&gt; B o (e.up π₀)) ⊞₂ w851296 w.A.tow058570 β)</pre></details><div class="docstring"><p class="stmt">Distance after shifting box coordinates by a divisibility-constrained integer map is bounded by the single-place distance.</p><p class="mean">Bounds distance change under box-coordinate shifts in the sieve setup.</p></div><div class="decl-meta small muted">lines 75–141 · proof 3173 B · sig 852 B · tags: distance, box, shift, sieve</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u257026" data-anchor="u257026">convolution_associativity_main_equidistribution_and_entropy_bounds</a><a href="#u257027" data-anchor="u257027">foldr_y_congruence</a><a href="#u257028" data-anchor="u257028">dist_foldr_bound_by_single</a><a href="#u257029" data-anchor="u257029">dist_box_shift_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/taylor_series_finite_for_polynomial_growth.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/taylor_series_finite_for_polynomial_growth.lean (project-02; old path P/M96316.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M96316.lean" data-proposed="Modules/taylor_series_finite_for_polynomial_growth.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/taylor_series_finite_for_polynomial_growth.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/taylor_series_finite_for_polynomial_growth.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M96316.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/taylor_series_finite_for_polynomial_growth.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M96316.lean</code> · old module <code>P.M96316</code> · proposed module <code>Modules.taylor_series_finite_for_polynomial_growth</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">68 lines</span>
+    <span class="pill">4,195 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/nonneg_real_part_sum.html">Modules/nonneg_real_part_sum.lean</a> <span class="small muted">old: P/M43332.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/liouville_condition_assertion.html">Modules/liouville_condition_assertion.lean</a> <span class="small muted">old: P/M87811.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u183655"><span class="mini-kind">theorem</span> iterated_deriv_vanishes_for_polynomial_growth</a></li><li><a href="#u183656"><span class="mini-kind">theorem</span> taylor_series_finite_for_polynomial_growth</a></li><li><a href="#u183657"><span class="mini-kind">theorem</span> continuous_multilinear_map_is_polynomial</a></li><li><a href="#u183658"><span class="mini-kind">theorem</span> analytic_polynomial_growth_implies_polynomial</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u183655" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u183655">iterated_deriv_vanishes_for_polynomial_growth</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v776857.w859958.w646878</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M96316.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem iterated_deriv_vanishes_for_polynomial_growth {φ : ℂ → ℂ} (hφ : Differentiable ℂ φ) {m : ℕ} {C : ℝ}
+    (h : ∀ t, ‖φ t‖ ^ 2 ≤ C * (1 + ‖t‖ ^ 2) ^ m) {k : ℕ} (hk : m &lt; k) : iteratedDeriv k φ 0 = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w646878 {φ : ℂ → ℂ} (hφ : Differentiable ℂ φ) {m : ℕ} {C : ℝ}
+    (h : ∀ t, ‖φ t‖ ^ 2 ≤ C * (1 + ‖t‖ ^ 2) ^ m) {k : ℕ} (hk : m &lt; k) : iteratedDeriv k φ 0 = 0</pre></details><div class="docstring"><p class="stmt">If a differentiable φ satisfies |φ(t)|² ≤ C_construction_and_lipschitz_estimates(1+|t|²)^m, then its k_flat_polynomial_setup-th iterated derivative at_matrix_step_filtration_foundations 0 vanishes for k_flat_polynomial_setup &gt; m.</p><p class="mean">polynomial.coefficient_matrix growth bounds_semiabelian force high-order derivatives to vanish.</p></div><div class="decl-meta small muted">lines 12–31 · proof 1197 B · sig 205 B · tags: complex-analysis, derivative, growth-bound</div></section><section class="decl" id="u183656" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u183656">taylor_series_finite_for_polynomial_growth</a><code class="decl-old">w439130.w705092.v776857.w859958.w887996</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M96316.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem taylor_series_finite_for_polynomial_growth {φ : ℂ → ℂ} (hφ : Differentiable ℂ φ) {m : ℕ} {C : ℝ}
+    (h : ∀ t, ‖φ t‖ ^ 2 ≤ C * (1 + ‖t‖ ^ 2) ^ m) :
+    φ 1 = ∑ k ∈ Finset.range (m + 1), (k.factorial : ℂ)⁻¹ * iteratedDeriv k φ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w887996 {φ : ℂ → ℂ} (hφ : Differentiable ℂ φ) {m : ℕ} {C : ℝ}
+    (h : ∀ t, ‖φ t‖ ^ 2 ≤ C * (1 + ‖t‖ ^ 2) ^ m) :
+    φ 1 = ∑ k ∈ Finset.range (m + 1), (k.factorial : ℂ)⁻¹ * iteratedDeriv k φ 0</pre></details><div class="docstring"><p class="stmt">If φ is differentiable with |φ(t)|² ≤ C_construction_and_lipschitz_estimates(1+|t|²)^m, then φ(1) equals its truncated Taylor series up to order m.</p><p class="mean">polynomial.coefficient_matrix growth implies φ is a polynomial of degree at_matrix_step_filtration_foundations most m.</p></div><div class="decl-meta small muted">lines 33–40 · proof 242 B · sig 240 B · tags: complex-analysis, taylor-series, polynomial-growth</div></section><section class="decl" id="u183657" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u183657">continuous_multilinear_map_is_polynomial</a><code class="decl-old">w439130.w705092.v776857.w859958.w275907</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M96316.lean&amp;line=42">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem continuous_multilinear_map_is_polynomial {n k : ℕ} (L : ContinuousMultilinearMap ℂ (fun _ : Fin k =&gt; v506607 n) ℂ) :
+    ∃ Q : MvPolynomial (Fin n) ℂ, Q.totalDegree ≤ k ∧ ∀ ξ, L (fun _ =&gt; ξ) = MvPolynomial.eval ξ Q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w275907 {n k : ℕ} (L : ContinuousMultilinearMap ℂ (fun _ : Fin k =&gt; v506607 n) ℂ) :
+    ∃ Q : MvPolynomial (Fin n) ℂ, Q.totalDegree ≤ k ∧ ∀ ξ, L (fun _ =&gt; ξ) = MvPolynomial.eval ξ Q</pre></details><div class="docstring"><p class="stmt">Every continuous multilinear map on k_flat_polynomial_setup copies of ℂ^n equals evaluation of a multivariate polynomial of total degree ≤ k.</p><p class="mean">Identifies continuous multilinear maps with multivariate polynomials.</p></div><div class="decl-meta small muted">lines 42–50 · proof 604 B · sig 209 B · tags: multilinear-map, polynomial, complex-analysis</div></section><section class="decl" id="u183658" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u183658">analytic_polynomial_growth_implies_polynomial</a><code class="decl-old">w439130.w705092.v776857.w859958.w753212</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M96316.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem analytic_polynomial_growth_implies_polynomial {n m : ℕ} {g : v506607 n → ℂ} (hg : AnalyticOnNhd ℂ g univ) {C : ℝ}
+    (h : ∀ ξ, ‖g ξ‖ ^ 2 ≤ C * (1 + squared_norm_sum_main_multivariable_approximation ξ) ^ m) :
+    ∃ Q : MvPolynomial (Fin n) ℂ, Q.totalDegree ≤ m ∧ ∀ ξ, g ξ = MvPolynomial.eval ξ Q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w753212 {n m : ℕ} {g : v506607 n → ℂ} (hg : AnalyticOnNhd ℂ g univ) {C : ℝ}
+    (h : ∀ ξ, ‖g ξ‖ ^ 2 ≤ C * (1 + w142498 ξ) ^ m) :
+    ∃ Q : MvPolynomial (Fin n) ℂ, Q.totalDegree ≤ m ∧ ∀ ξ, g ξ = MvPolynomial.eval ξ Q</pre></details><div class="docstring"><p class="stmt">An analytic function on ℂ^n with polynomial growth bound of degree m is a multivariate polynomial of total degree ≤ m.</p><p class="mean">Analyticity plus polynomial growth forces the function to be a polynomial.</p></div><div class="decl-meta small muted">lines 52–71 · proof 1016 B · sig 258 B · tags: analytic, polynomial-growth, multivariate-polynomial</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u183655" data-anchor="u183655">iterated_deriv_vanishes_for_polynomial_growth</a><a href="#u183656" data-anchor="u183656">taylor_series_finite_for_polynomial_growth</a><a href="#u183657" data-anchor="u183657">continuous_multilinear_map_is_polynomial</a><a href="#u183658" data-anchor="u183658">analytic_polynomial_growth_implies_polynomial</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

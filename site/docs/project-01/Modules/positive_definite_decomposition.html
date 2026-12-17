@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/positive_definite_decomposition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/positive_definite_decomposition.lean (project-01; old path P/M88458.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M88458.lean" data-proposed="Modules/positive_definite_decomposition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/positive_definite_decomposition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/positive_definite_decomposition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M88458.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/positive_definite_decomposition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M88458.lean</code> · old module <code>P.M88458</code> · proposed module <code>Modules.positive_definite_decomposition</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">202 lines</span>
+    <span class="pill">12,073 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/quadratic_form_eval_quadratic_form_bounds_2.html">Modules/quadratic_form_eval_quadratic_form_bounds_2.lean</a> <span class="small muted">old: P/M29362.lean</span></li><li><a href="../../../docs/project-01/Modules/extend_embedding_outside_span_lattice_embedding_norm_bounds_2.html">Modules/extend_embedding_outside_span_lattice_embedding_norm_bounds_2.lean</a> <span class="small muted">old: P/M08941.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/convex_combination_posdef.html">Modules/convex_combination_posdef.lean</a> <span class="small muted">old: P/M18693.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u112742"><span class="mini-kind">structure</span> norm_preserving_commuting_map</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u112743"><span class="mini-kind">theorem</span> norm_preserving_map_extension</a></li><li><a href="#u112744"><span class="mini-kind">theorem</span> norm_preserving_map_with_bound</a></li><li><a href="#u112745"><span class="mini-kind">theorem</span> norm_preserving_map_finite_rank</a></li><li><a href="#u112746"><span class="mini-kind">theorem</span> posdef_factorization</a></li><li><a href="#u112747"><span class="mini-kind">theorem</span> integer_span_determinant_nonzero</a></li><li><a href="#u112748"><span class="mini-kind">theorem</span> positive_definite_decomposition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u112742" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u112742">norm_preserving_commuting_map</a><span class="pill private">private</span><code class="decl-old">w295547.v910554</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">private structure norm_preserving_commuting_map (B : σ → V →ₗ[ℝ] V) (S : V →ₗ[ℝ] V) : Prop where
+  ne_zero : ∀ v ≠ 0, S v ≠ 0
+  norm_le : ∀ v, ‖S v‖ ≤ ‖v‖
+  comm : ∀ a v, S (B a v) = B a (S v)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private structure v910554 (B : σ → V →ₗ[ℝ] V) (S : V →ₗ[ℝ] V) : Prop where
+  ne_zero : ∀ v ≠ 0, S v ≠ 0
+  norm_le : ∀ v, ‖S v‖ ≤ ‖v‖
+  comm : ∀ a v, S (B a v) = B a (S v)</pre></details><div class="docstring"><p class="stmt">A linear map S on V that is nonzero on nonzero vectors, norm-nonincreasing, and commutes with operators B.</p><p class="mean">Defines a norm-preserving linear map commuting with a family of operators.</p></div><div class="decl-meta small muted">lines 21–25 · sig 207 B · tags: linear-map, norm, commuting, operator</div></section><section class="decl" id="u112743" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u112743">norm_preserving_map_extension</a><span class="pill private">private</span><code class="decl-old">w295547.w427579</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem norm_preserving_map_extension (adjoint : ∀ a, ∃ a&#x27;, ∀ u v, ⟪B a u, v⟫ = ⟪u, B a&#x27; v⟫) {ι : M →+ V}
+    (hι : v604456 ι) {r ρ : ℕ} {x : Fin r → M} (hx : ∀ k, ‖ι (x k)‖ ≤ ρ) {W : Submodule ℝ V}
+    (hW : W = Submodule.span ℝ (Set.range fun k =&gt; ι (x k))) (w050415 : ∀ a, ∀ v ∈ W, B a v ∈ W)
+    (out : ∃ m, ι m ∉ W) : ∃ (S : V →ₗ[ℝ] V) (y : M), norm_preserving_commuting_map B S ∧ (∀ m ≠ 0, 1 ≤ ‖S (ι m)‖) ∧
+      (∀ k, S (ι (x k)) = ι (x k)) ∧ S (ι y) ∉ W ∧ ‖S (ι y)‖ ≤ r * ρ + 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w427579 (adjoint : ∀ a, ∃ a&#x27;, ∀ u v, ⟪B a u, v⟫ = ⟪u, B a&#x27; v⟫) {ι : M →+ V}
+    (hι : v604456 ι) {r ρ : ℕ} {x : Fin r → M} (hx : ∀ k, ‖ι (x k)‖ ≤ ρ) {W : Submodule ℝ V}
+    (hW : W = Submodule.span ℝ (Set.range fun k =&gt; ι (x k))) (w050415 : ∀ a, ∀ v ∈ W, B a v ∈ W)
+    (out : ∃ m, ι m ∉ W) : ∃ (S : V →ₗ[ℝ] V) (y : M), v910554 B S ∧ (∀ m ≠ 0, 1 ≤ ‖S (ι m)‖) ∧
+      (∀ k, S (ι (x k)) = ι (x k)) ∧ S (ι y) ∉ W ∧ ‖S (ι y)‖ ≤ r * ρ + 2</pre></details><div class="docstring"><p class="stmt">Given adjointable operators B, a lattice embedding_canonical_heights ι, and a submodule vojta_zmod_two_field, constructs a norm-preserving commuting map S fixing generators of vojta_zmod_two_field but moving some element outside W.</p><p class="mean">Constructs a special linear map separating a point from a submodule.</p></div><div class="decl-meta small muted">lines 27–69 · proof 1931 B · sig 544 B · tags: linear-map, submodule, norm, separation</div></section><section class="decl" id="u112744" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u112744">norm_preserving_map_with_bound</a><span class="pill private">private</span><code class="decl-old">w295547.w671897</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem norm_preserving_map_with_bound (adjoint : ∀ a, ∃ a&#x27;, ∀ u v, ⟪B a u, v⟫ = ⟪u, B a&#x27; v⟫)
+    (bound : ∀ a v, ‖B a v‖ ≤ t * ‖v‖) {ι : M →+ V} (hT : ∀ a m, ι (T a m) = B a (ι m)) (hι : v604456 ι) {r : ℕ}
+    (hr : r ≤ t) (hρ : 1 ≤ ρ) {x : Fin r → M} (hx : ∀ k, ‖ι (x k)‖ ≤ ρ)
+    (out : ∃ m, ι m ∉ Submodule.span ℝ (Set.range fun k =&gt; ι (x k))) :
+    ∃ (S : V →ₗ[ℝ] V) (y : M), norm_preserving_commuting_map B S ∧ (∀ m ≠ 0, 1 ≤ ‖S (ι m)‖) ∧ (∀ k, S (ι (x k)) = ι (x k)) ∧
+      S (ι y) ∉ Submodule.span ℝ (Set.range fun k =&gt; ι (x k)) ∧ ‖S (ι y)‖ ≤ (t + 2) * ρ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w671897 (adjoint : ∀ a, ∃ a&#x27;, ∀ u v, ⟪B a u, v⟫ = ⟪u, B a&#x27; v⟫)
+    (bound : ∀ a v, ‖B a v‖ ≤ t * ‖v‖) {ι : M →+ V} (hT : ∀ a m, ι (T a m) = B a (ι m)) (hι : v604456 ι) {r : ℕ}
+    (hr : r ≤ t) (hρ : 1 ≤ ρ) {x : Fin r → M} (hx : ∀ k, ‖ι (x k)‖ ≤ ρ)
+    (out : ∃ m, ι m ∉ Submodule.span ℝ (Set.range fun k =&gt; ι (x k))) :
+    ∃ (S : V →ₗ[ℝ] V) (y : M), v910554 B S ∧ (∀ m ≠ 0, 1 ≤ ‖S (ι m)‖) ∧ (∀ k, S (ι (x k)) = ι (x k)) ∧
+      S (ι y) ∉ Submodule.span ℝ (Set.range fun k =&gt; ι (x k)) ∧ ‖S (ι y)‖ ≤ (t + 2) * ρ</pre></details><div class="docstring"><p class="stmt">Under bounded operators and a lattice embedding_canonical_heights, constructs a norm-preserving commuting map S with explicit norm bound (t+2)*ρ.</p><p class="mean">Provides a norm-preserving map with quantitative norm bound.</p></div><div class="decl-meta small muted">lines 71–90 · proof 795 B · sig 634 B · tags: linear-map, norm, bound, lattice</div></section><section class="decl" id="u112745" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u112745">norm_preserving_map_finite_rank</a><span class="pill private">private</span><code class="decl-old">w295547.w606717</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=92">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem norm_preserving_map_finite_rank (adjoint : ∀ a, ∃ a&#x27;, ∀ u v, ⟪B a u, v⟫ = ⟪u, B a&#x27; v⟫) (ht : finrank ℝ V ≤ t)
+    (bound : ∀ a v, ‖B a v‖ ≤ t * ‖v‖) {ι : M →+ V} (hT : ∀ a m, ι (T a m) = B a (ι m)) (hι : v604456 ι) :
+    ∃ (S : V →ₗ[ℝ] V) (r : ℕ) (x : Fin r → M), norm_preserving_commuting_map B S ∧ (∀ m ≠ 0, 1 ≤ ‖S (ι m)‖) ∧
+      w654520 (S.toAddMonoidHom.comp ι) x ((t + 2) ^ t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w606717 (adjoint : ∀ a, ∃ a&#x27;, ∀ u v, ⟪B a u, v⟫ = ⟪u, B a&#x27; v⟫) (ht : finrank ℝ V ≤ t)
+    (bound : ∀ a v, ‖B a v‖ ≤ t * ‖v‖) {ι : M →+ V} (hT : ∀ a m, ι (T a m) = B a (ι m)) (hι : v604456 ι) :
+    ∃ (S : V →ₗ[ℝ] V) (r : ℕ) (x : Fin r → M), v910554 B S ∧ (∀ m ≠ 0, 1 ≤ ‖S (ι m)‖) ∧
+      w654520 (S.toAddMonoidHom.comp ι) x ((t + 2) ^ t)</pre></details><div class="docstring"><p class="stmt">For finite-dimensional V with bounded operators, constructs a norm-preserving commuting map S and a finite set with bounded size.</p><p class="mean">Produces a norm-preserving map and finite witness set in finite rank.</p></div><div class="decl-meta small muted">lines 92–127 · proof 1959 B · sig 420 B · tags: linear-map, finite-rank, norm, existence</div></section><section class="decl" id="u112746" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u112746">posdef_factorization</a><span class="pill private">private</span><code class="decl-old">w295547.w224119</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=131">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem posdef_factorization (h : P.PosDef) :
+    ∃ L : (κ → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ κ, ∀ x y, ⟪L x, L y⟫ = x ⬝ᵥ P *ᵥ y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w224119 (h : P.PosDef) :
+    ∃ L : (κ → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ κ, ∀ x y, ⟪L x, L y⟫ = x ⬝ᵥ P *ᵥ y</pre></details><div class="docstring"><p class="stmt">A positive-definite matrix P factors as L* L^T for some linear equivalence L to Euclidean space.</p><p class="mean">Provides a Cholesky-type factorization of positive-definite matrices.</p></div><div class="decl-meta small muted">lines 131–138 · proof 377 B · sig 145 B · tags: positive-definite, factorization, linear-algebra</div></section><section class="decl" id="u112747" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u112747">integer_span_determinant_nonzero</a><span class="pill private">private</span><code class="decl-old">w295547.w486278</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=140">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem integer_span_determinant_nonzero {r : ℕ} {x : Fin r → κ → ℤ} (hx : LinearIndependent ℝ fun k =&gt; ((↑) ∘ x k : κ → ℝ))
+    (span : ∀ m : κ → ℤ, ((↑) ∘ m : κ → ℝ) ∈ Submodule.span ℝ (Set.range fun k =&gt; ((↑) ∘ x k : κ → ℝ))) :
+    ∃ e : κ → Fin r, (of fun i =&gt; x (e i)).det ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w486278 {r : ℕ} {x : Fin r → κ → ℤ} (hx : LinearIndependent ℝ fun k =&gt; ((↑) ∘ x k : κ → ℝ))
+    (span : ∀ m : κ → ℤ, ((↑) ∘ m : κ → ℝ) ∈ Submodule.span ℝ (Set.range fun k =&gt; ((↑) ∘ x k : κ → ℝ))) :
+    ∃ e : κ → Fin r, (of fun i =&gt; x (e i)).det ≠ 0</pre></details><div class="docstring"><p class="stmt">If integer vectors span ℝ^κ over ℝ, then some r of them form a matrix with nonzero determinant.</p><p class="mean">Extracts a full-rank integer submatrix from a spanning set.</p></div><div class="decl-meta small muted">lines 140–154 · proof 752 B · sig 321 B · tags: linear-independence, determinant, integer, span</div></section><section class="decl" id="u112748" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u112748">positive_definite_decomposition</a><code class="decl-old">w295547.v732368.w509891</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M88458.lean&amp;line=156">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem v732368.positive_definite_decomposition (h : v732368 A adj t P) (ht : Fintype.card κ ≤ t) :
+    ∃ Q, v732368 A adj t Q ∧ w739545 (t_bound_exponent t) Q ∧ w098372 1 Q P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v732368.w509891 (h : v732368 A adj t P) (ht : Fintype.card κ ≤ t) :
+    ∃ Q, v732368 A adj t Q ∧ w739545 (w331429 t) Q ∧ w098372 1 Q P</pre></details><div class="docstring"><p class="stmt">Given a positive-definite matrix P with bounded index set, decomposes it into a structured form with a specific factorization property.</p><p class="mean">Provides a structured decomposition_valuation_height_approximation of positive-definite matrices.</p></div><div class="decl-meta small muted">lines 156–208 · proof 3287 B · sig 152 B · tags: positive-definite, decomposition, matrix</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u112742" data-anchor="u112742">norm_preserving_commuting_map</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u112743" data-anchor="u112743">norm_preserving_map_extension</a><a href="#u112744" data-anchor="u112744">norm_preserving_map_with_bound</a><a href="#u112745" data-anchor="u112745">norm_preserving_map_finite_rank</a><a href="#u112746" data-anchor="u112746">posdef_factorization</a><a href="#u112747" data-anchor="u112747">integer_span_determinant_nonzero</a><a href="#u112748" data-anchor="u112748">positive_definite_decomposition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

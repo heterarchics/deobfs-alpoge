@@ -1,0 +1,171 @@
+{
+ "spine": "project-05__BombieriLangConjecture",
+ "project": "project-05",
+ "statement": "BombieriLangConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 16700,
+ "result": {
+  "statement_plain": "The public file's target `BombieriLangConjecture.Statement` is the conjunction `BombieriLangBound ∧ LangVojtaFiniteness`. The supplied spine proves only the first conjunct, `BombieriLangBound` (theorem `w453711.w765667`). `BombieriLangBound` asserts two things: (1) the qualitative Bombieri–Lang/Vojta statement `BombieriLang` (internal twin `w439130.V.w052580.w610358`): for every number field k, every projective scheme V over k of general type (dimension n > 0, `IsGeneralType`), and every number field F with a k-algebra structure, the F-points of V are not dense — there is a homogeneous form not in V's ideal that vanishes at every F-point (`PointsNotDense`); and (2) the effective version `BombieriLangWith (fun g => ack 17 (g + 5))` (internal twin `w439130.V.w052580.w513902`): under the listed hypotheses (primitive element θ generating k over ℚ, a coordinate subset T whose ratio values form a transcendence basis, size bounds `AlgOfSize`/`QuotOfSize`, and `BigDivisorial`), every F-point x with x b ≠ 0 satisfies either `Exceptional (G g)` on the ratios x(T l)/x b, or `Height.logHeight x / finrank ℚ F ≤ G (g + finrank ℚ F) * (1 + Real.log |discr F|)`. The second public conjunct `LangVojtaFiniteness` (`LangVojtaGenerated ∧ HyperbolicFinite`) is not covered by any supplied declaration.",
+  "proof_sketch": "## Layer 0 — definitional bridge (all `rfl` / field-by-field)\n\n1. `w453711.w685450` proves that all twelve effective-form and scheme-setting definitions (`Bounded`, `Exceptional`, `AlgOfSize`, `QuotOfSize`, `wedgeD`, `PluriForm`, `IsRegularOn`, `HasTrdeg`, `IsDivisorial`, `IndependentRatios`, `IsGeneralType`, `BigDivisorial`) are *definitionally equal* to their internal twins (`v992012`, `w536890`, `w854558`, `w913216`, `w172914`, `w187923`, `w818004`, `w502629`, `w556954`, `w816067`, `w776944`, `w736076`); the proof is `⟨rfl, …, rfl⟩`.\n2. The only genuine mismatch is the `ProjVariety` structure versus the internal `w439130.V.w052580.w475708`. `w453711.w093495` and `w453711.w885852` convert field-by-field (M, ideal, isPrime, homogeneous, relevant); `w453711.inverse` shows the two conversions are mutually inverse, both by `rfl`.\n3. Re-indexing the variety argument through these conversions gives `w453711.w727051 : BombieriLang ↔ w610358` and `w453711.w219360 (G) : BombieriLangWith G ↔ w513902 G`. `and_congr` combines them into `w453711.iff : BombieriLangBound ↔ (w610358 ∧ w513902 (fun g => ack 17 (g+5)))` (the `type_of%` wrappers are noise).\n\n## Layer 1 — the effective theorem `w439130.w534333.w805179 : w513902 (fun g => ack 17 (g+5))`\n\n4. `w439130.w534333.v940478 : w451509 := w507086 w652370`. The type `w451509` is a conjunction whose fourth component is `w513902 w958404`, where `w958404 = w126701^[3] w214750.w958404` (the \"iterated triple composition\" bound function). The proof projects `.1.2.2.2` to extract `w513902 w958404` and then upgrades the bound function pointwise from `w958404` to `ack 17 (g+5)`.\n5. The upgrade uses `w439130.w534333.w941856 (g) : w958404 g ≤ ack 17 (g+5)`, which is `w439130.w117275.w197047 3 g`. For the left disjunct (`Exceptional`), monotonicity `w439130.w056610.w637777.w211533 (w941856 g)` lifts a bounded dependence at level `w958404 g` to level `ack 17 (g+5)`; this rests on polynomial monotonicity `w439130.w056610.w637777.w586498` (degree ≤ g ≤ g' and coefficient-sum ≤ 2^g ≤ 2^g'). For the right disjunct (height), `h.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (w941856 _)) (add_nonneg zero_le_one (w439130.w056610.w637777.w441119 F)))` multiplies the Ackermann inequality by the nonnegative factor `1 + log |discr F|`; `w441119` proves `0 ≤ log |discr F|` because `|discr F| ≥ 1` (`Int.one_le_abs (discr_ne_zero F)`).\n\n## Layer 2 — the Ackermann growth bound `w439130.w117275.w197047`\n\n6. Claim: for all i, g, `w126701^[i] w958404 g ≤ ack (14+i) (g+5)`. Induction on i. Base case: `w803773` (a monotone f with `x+5 ≤ f x` satisfies `f (b+5) ≤ f^[5] b`) applied to `ack 13`, using `ack_mono_right 13` and `x+5 ≤ ack 13 x` (from `add_add_one_le_ack 13 x`). Inductive step: `w439130.V.w618655.w258389` (if `G b ≤ (ack m)^[5] b` and `4 ≤ m` then `w126701 G b ≤ (ack (m+1))^[5] b`). Final conversion: `w439130.V.w618655.w120644` (`(ack m)^[n] b ≤ ack (m+1) (n+b)`). At `i = 3` this yields exactly `w941856`.\n\n## Layer 3 — effective ⇒ qualitative: `w439130.V.w052580.w701184 : w471591 = ∀ G, w513902 G → w610358`\n\nGiven any bound function G satisfying `w513902 G`, the proof derives `PointsNotDense` for every F:\n\n7. Destructure `IsGeneralType` into a transcendence-basis size, m, the proportional family ω, `IndependentRatios`, and valuation regularity; pick a relevant coordinate b (`X b ∉ V.ideal`); pick a primitive element θ with `adjoin ℚ {θ} = ⊤` (`Field.exists_primitive_element ℚ k`).\n8. `w439130.V.w052580.w935262` produces `T : Fin n → Fin (M+1)` whose ratio values `w223371 V θ hb (some (T l))` form a transcendence basis over k; since k is a number field (algebraic over ℚ), `Algebra.IsAlgebraic.isTranscendenceBasis_iff ℚ k` converts this to a ℚ-transcendence basis `w082438`.\n9. `w439130.V.w052580.w987132` (via a derivation basis `w183720` and an evaluation map `w665327`) produces `f : Fin (n+1) → K` with `BigDivisorial` (`w736076`): set `f i = ev (ω i)`; injectivity of ev and `ev(tprod) = 1` give `ω i = f i • tprod`.\n10. Size bounds: `w439130.V.w052580.w929589` gives, for each `o`, a level `ga o` with `AlgOfSize (ga o)` (adjoining y to a transcendence basis forces algebraic dependence over ℤ, then bound the dependence polynomial via `w387994`); `w439130.V.w052580.w057245` (using `w544594 : adjoin ℚ (range w) = ⊤`) gives, for each i, a level `w341874 i` with `QuotOfSize` (write f i as a fraction of polynomials and bound numerator/denominator, taking the max).\n11. Set `g := V.M + m + ∑ o, ga o + ∑ i, w341874 i`. Then `V.M + m ≤ g` and each `ga o ≤ g`, `w341874 i ≤ g` (omega). Monotonicity lemmas `w298764` and `w647596` (via `w175792`) lift the size bounds to level g, and `hG` (the effective hypothesis) yields the dichotomy at level `G g` for every F-point x with `x b ≠ 0`.\n12. `w439130.V.w052580.w805278` converts the dichotomy into `PointsNotDense`: it builds the homogeneous witness `X b * Q` (degree D+1) where `w439130.V.w052580.w729539` lifts an n-variable polynomial H to a homogeneous Q with `aeval x Q = x b^D * aeval (ratios) H`. The polynomial is `aeval (X l₀) p * ∏ H∈S map H`, with S the finite set of bounded integer polynomials (`w601495`) and p the product of minpoly's over the finite set U of elements of F with `logHeight₁ ≤ C` (`NumberField.finite_setOfPred_logHeight₁_le`). Non-vanishing at the coordinate point uses transcendence of `coord l₀`; vanishing at every point splits into `x b = 0`, some H∈S vanishing on the ratios, or the ratio lying in U (via `w838940 : logHeight₁ (x i / x b) ≤ logHeight x`). The height side multiplies by `finrank ℚ F > 0` using `div_le_iff₀`.\n\n## Layer 4 — assembly\n\n13. `w439130.w534333.w602599 : w610358 := w701184 _ w805179` instantiates the deduction at the Ackermann bound. Finally `w453711.w765667 : BombieriLangBound := w453711.iff.2 ⟨w602599, w805179⟩` proves the public conjunction. The remaining public conjunct `LangVojtaFiniteness` is not addressed by the spine.",
+  "key_lemmas": [
+   {
+    "lean": "w453711.w765667",
+    "claim": "BombieriLangBound holds.",
+    "role": "Final assembly of the public effective/qualitative conjunction."
+   },
+   {
+    "lean": "w453711.iff",
+    "claim": "BombieriLangBound ↔ (w610358 ∧ w513902 (fun g => ack 17 (g+5))).",
+    "role": "Reduces the public goal to the two internal theorems via and_congr."
+   },
+   {
+    "lean": "w453711.w727051",
+    "claim": "BombieriLang ↔ w610358.",
+    "role": "Transport of the qualitative statement across the ProjVariety conversions."
+   },
+   {
+    "lean": "w453711.w219360",
+    "claim": "For every G, BombieriLangWith G ↔ w513902 G.",
+    "role": "Transport of the effective statement across the ProjVariety conversions."
+   },
+   {
+    "lean": "w453711.w685450",
+    "claim": "All twelve effective/scheme definitions are definitionally equal to their internal twins.",
+    "role": "Definitional bridge, proved by rfl."
+   },
+   {
+    "lean": "w453711.w093495",
+    "claim": "Field-by-field conversion ProjVariety → internal w475708.",
+    "role": "Transport map; inverse is w453711.w885852, mutually inverse by w453711.inverse (rfl)."
+   },
+   {
+    "lean": "w439130.w534333.w805179",
+    "claim": "w513902 (fun g => ack 17 (g+5)).",
+    "role": "Main effective theorem; projects height_bound at w958404 from v940478 and upgrades to ack 17."
+   },
+   {
+    "lean": "w439130.w534333.v940478",
+    "claim": "w451509, whose fourth component is w513902 w958404.",
+    "role": "Black-box source of the effective bound at the iterated-triple-composition level."
+   },
+   {
+    "lean": "w439130.w534333.w941856",
+    "claim": "w958404 g ≤ ack 17 (g+5).",
+    "role": "Pointwise Ackermann upgrade; equals w197047 3 g."
+   },
+   {
+    "lean": "w439130.w117275.w197047",
+    "claim": "w126701^[i] w958404 g ≤ ack (14+i) (g+5).",
+    "role": "Key Ackermann induction (base via ack_mono_right/add_add_one_le_ack, step via w258389, finish via w120644)."
+   },
+   {
+    "lean": "w439130.w056610.w637777.w211533",
+    "claim": "If e ≤ e' and Exceptional e t, then Exceptional e' t.",
+    "role": "Upgrades the left disjunct from w958404 to ack 17; rests on w586498."
+   },
+   {
+    "lean": "w439130.w056610.w637777.w586498",
+    "claim": "Bounded g p and g ≤ g' imply Bounded g' p.",
+    "role": "Polynomial degree/coefficient monotonicity."
+   },
+   {
+    "lean": "w439130.w056610.w637777.w441119",
+    "claim": "0 ≤ Real.log |discr F| for a number field F.",
+    "role": "Nonnegativity allowing multiplication of the height inequality."
+   },
+   {
+    "lean": "w439130.V.w052580.w701184",
+    "claim": "∀ G, w513902 G → w610358 (effective ⇒ qualitative).",
+    "role": "Main deduction: builds θ, T, f, size bounds, sets g, applies hG, concludes PointsNotDense."
+   },
+   {
+    "lean": "w439130.V.w052580.w935262",
+    "claim": "Produces T whose ratio values form a k-transcendence basis.",
+    "role": "Coordinate selection via exists_isTranscendenceBasis_subset and a cardinality argument."
+   },
+   {
+    "lean": "w439130.V.w052580.w987132",
+    "claim": "From a ℚ-transcendence basis and regularity, produces f with BigDivisorial.",
+    "role": "Supplies the BigDivisorial hypothesis via derivation basis w183720 and evaluation w665327."
+   },
+   {
+    "lean": "w439130.V.w052580.w929589",
+    "claim": "Each element adjoined to a transcendence basis has a bounded algebraic dependence.",
+    "role": "Supplies the AlgOfSize bounds ga o."
+   },
+   {
+    "lean": "w439130.V.w052580.w057245",
+    "claim": "If adjoin ℚ (range w) = ⊤, every x is a bounded rational expression in w.",
+    "role": "Supplies the QuotOfSize bounds w341874 i."
+   },
+   {
+    "lean": "w439130.V.w052580.w805278",
+    "claim": "From the height dichotomy, constructs the homogeneous vanishing form X b * Q.",
+    "role": "Converts the effective dichotomy into PointsNotDense (finite S of bounded polys + minpoly product over low-height elements)."
+   },
+   {
+    "lean": "w439130.V.w052580.w729539",
+    "claim": "Lifts an n-variable H to a homogeneous Q with aeval x Q = x b^D * aeval (ratios) H.",
+    "role": "Dehomogenization step inside w805278."
+   },
+   {
+    "lean": "w439130.w534333.w602599",
+    "claim": "w610358 := w701184 _ w805179.",
+    "role": "Instantiates the deduction at the Ackermann bound."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional transport: twelve definitions matched by rfl; structure conversions field-by-field and mutually inverse by rfl.",
+   "Projection from a large conjunction (w451509) to extract the effective height bound at the iterated-triple-composition level.",
+   "Monotonicity of degree/coefficient bounds (w586498, w175792) to upgrade Exceptional/AlgOfSize/QuotOfSize levels.",
+   "Ackermann-function induction: base via monotonicity and x+5 ≤ ack 13 x, step via w258389, finish via w120644.",
+   "Primitive element (Field.exists_primitive_element) and transcendence-basis subset selection (exists_isTranscendenceBasis_subset) with a cardinality argument.",
+   "Derivation-basis/Jacobian evaluation (w183720, w665327) to produce the BigDivisorial scalars f i = ev (ω i).",
+   "Finite-set construction: bounded integer polynomials (w601495) times a product of minpoly's over the finite low-height set (NumberField.finite_setOfPred_logHeight₁_le), then dehomogenization (w729539).",
+   "Real-arithmetic bookkeeping: div_le_iff₀ with finrank ℚ F > 0, mul_le_mul_of_nonneg_right, log_nonneg from |discr| ≥ 1."
+  ],
+  "verbosity_notes": [
+   "w453711.w685450 is a 12-fold conjunction of rfl's; it is pure padding since the definitions are defeq and could be used directly.",
+   "w453711.w093495 / w885852 / inverse are field-by-field rfl wrappers; they exist only because the public ProjVariety is a separate structure from the internal w475708.",
+   "w439130.w534333.w652370 is a 27-component anonymous-constructor instance of the opaque structure w836271; w507086/w034730 are large opaque applications. These are used only as black boxes feeding v940478.",
+   "The `type_of%` wrappers in w453711.iff are tactic-internal noise; the statement is just the conjunction of the two internal propositions.",
+   "w439130.w534333.w805179 is a compact term proof but leans entirely on the opaque v940478 for the substantive height bound; only the Ackermann upgrade and discriminant nonnegativity are visible.",
+   "The public target Statement also contains LangVojtaFiniteness, which no supplied declaration addresses; the spine proves only BombieriLangBound."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w453711.w685450",
+    "why": "All components are rfl; the equalities can be discharged inline (or the definitions unified), removing a 12-fold conjunction."
+   },
+   {
+    "lean": "w453711.w093495",
+    "why": "If the public and internal ProjVariety structures were made definitionally equal (or one were used throughout), the conversion maps and w453711.inverse become unnecessary."
+   },
+   {
+    "lean": "w439130.w534333.w652370",
+    "why": "A 27-field opaque structure instance; it could be replaced by a single reference/axiom since only its type w836271 is consumed by w507086."
+   },
+   {
+    "lean": "w453711.iff",
+    "why": "The type_of% wrappers add no content; the iff is just and_congr of the two transports and could be stated without them."
+   }
+  ],
+  "remaining_gaps": [
+   "The public target Statement includes LangVojtaFiniteness (LangVojtaGenerated ∧ HyperbolicFinite), but no supplied declaration proves it; the spine only establishes BombieriLangBound. It is unclear whether the intended theorem is Statement or BombieriLangBound.",
+   "The glossary lists w941856 both as bounding w958404 g by the 16th Ackermann and (in the iterated-triple variant) by the 17th; the supplied source uses w197047 3 g giving ack 17, so the 16th-Ackermann entry appears to be a different instantiation.",
+   "The exact definitions of w126701 (iterated_99_composition), w214750.w958404 (ackermann_based_bound), w386600, w910345, w622430, w625251, w704379 and the components of w836271 are only known at signature level; they are used as black boxes.",
+   "w665327 (evaluation map ev), w034730, and the 27 components of w652370 are opaque; the substantive content of v940478 is not visible in the supplied spine.",
+   "The glossary reading of w223371 (cons_ratio) as prepending u₀ differs from the source, where w223371 is exactly indeterminateValues: Option.elim θ (coord i / coord b); the source reading is the one used here."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 29196,
+  "total_tokens": 48028,
+  "completion_tokens": 18832,
+  "completion_tokens_details": {
+   "reasoning_tokens": 12942
+  }
+ },
+ "finish_reason": "stop"
+}

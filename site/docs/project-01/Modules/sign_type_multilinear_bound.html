@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sign_type_multilinear_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sign_type_multilinear_bound.lean (project-01; old path P/M86212.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M86212.lean" data-proposed="Modules/sign_type_multilinear_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/sign_type_multilinear_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sign_type_multilinear_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M86212.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sign_type_multilinear_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M86212.lean</code> · old module <code>P.M86212</code> · proposed module <code>Modules.sign_type_multilinear_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">35 lines</span>
+    <span class="pill">1,526 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/zmod_two.html">Modules/zmod_two.lean</a> <span class="small muted">old: P/M95262.lean</span></li><li><a href="../../../docs/project-01/Modules/is_diagonal_indicator.html">Modules/is_diagonal_indicator.lean</a> <span class="small muted">old: P/M13128.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/non_covering_implies_approximation.html">Modules/non_covering_implies_approximation.lean</a> <span class="small muted">old: P/M84683.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u109768"><span class="mini-kind">theorem</span> four_fold_sum_reindex</a></li><li><a href="#u109769"><span class="mini-kind">theorem</span> sign_type_multilinear_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u109768" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u109768">four_fold_sum_reindex</a><span class="pill private">private</span><code class="decl-old">w357961.v816579.v179275.w734935</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M86212.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem four_fold_sum_reindex {β : Fin 4 → Type} [∀ e, Fintype (β e)] (f : β 0 → β 1 → β 2 → β 3 → ℤ) :
+    ∑ y : ∀ e, β e, f (y 0) (y 1) (y 2) (y 3) = ∑ a, ∑ b, ∑ c, ∑ d, f a b c d</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w734935 {β : Fin 4 → Type} [∀ e, Fintype (β e)] (f : β 0 → β 1 → β 2 → β 3 → ℤ) :
+    ∑ y : ∀ e, β e, f (y 0) (y 1) (y 2) (y 3) = ∑ a, ∑ b, ∑ c, ∑ d, f a b c d</pre></details><div class="docstring"><p class="stmt">A sum over a 4-tuple of dependent types equals a nested sum over each component.</p><p class="mean">Reindexing a multi-dimensional sum as iterated single-index sums.</p></div><div class="decl-meta small muted">lines 14–23 · proof 403 B · sig 209 B · tags: sum, reindex, fintype</div></section><section class="decl" id="u109769" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u109769">sign_type_multilinear_bound</a><code class="decl-old">w357961.v816579.v179275.w518273</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M86212.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sign_type_multilinear_bound {X : Type} {p q : ℕ} (T : Fin 4 → X → Fin (2 ^ p) → Fin (2 ^ q) → SignType) :
+    tensor_sign_decomposition (w651222 := fun _ =&gt; X) v992182 ![p, p, q, q] (v606587 T)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w518273 {X : Type} {p q : ℕ} (T : Fin 4 → X → Fin (2 ^ p) → Fin (2 ^ q) → SignType) :
+    w262327 (w651222 := fun _ =&gt; X) v992182 ![p, p, q, q] (v606587 T)</pre></details><div class="docstring"><p class="stmt">A 4-indexed sign-type tensor satisfies property tensor_sign_decomposition with dimensions [p, p, q, q].</p><p class="mean">Establishes a multilinear bound for sign-type valued tensors.</p></div><div class="decl-meta small muted">lines 25–36 · proof 570 B · sig 174 B · tags: sign_type, multilinear, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u109768" data-anchor="u109768">four_fold_sum_reindex</a><a href="#u109769" data-anchor="u109769">sign_type_multilinear_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

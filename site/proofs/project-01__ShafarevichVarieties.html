@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-01__ShafarevichVarieties · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-01__ShafarevichVarieties.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-01__ShafarevichVarieties</code> · <strong>Project:</strong> <a href="../dossiers/project-01.html">project-01</a> ·
+<strong>Statement:</strong> <a href="../cards/ShafarevichVarieties.html">ShafarevichVarieties</a></p>
+<p class="small"><a href="../assets/files/outlines/project-01__ShafarevichVarieties.md">Outline MD</a> · <a href="../assets/files/outlines/project-01__ShafarevichVarieties.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-01__ShafarevichVarieties.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-01__ShafarevichVarieties — proof reading</h1>
+<h2>Statement</h2>
+<p>The public goal <code>ShafarevichVarieties.Statement</code> is the conjunction of two packages. <code>Hypersurfaces</code> asserts the effective <code>Count</code> and <code>Szpiro</code> statements for smooth homogeneous hypersurfaces over number fields: there is a computable <code>G</code> such that for degree <code>d ≥ 3</code>, a number field <code>K</code>, a finite set <code>S</code> of height-one places and a homogeneous form <code>F</code> with good reduction outside <code>S</code>, one can scale by a unit <code>a ∈ Kˣ</code> and linearly change variables by <code>g ∈ GL</code> so that (Szpiro) every coefficient of <code>C a * subst g F</code> has logarithmic height at most <code>(2·[K:ℚ])^{G(n+d)}·cond S</code>, and (Count) the set of such transformed forms is captured by a finite set of cardinality at most <code>exp</code> of that same bound. <code>Varieties</code> is the <code>General</code> statement for projective varieties: there is a computable <code>G</code> such that, with <code>κ = (2·[K:ℚ])^{G(N+d)}</code>, every ideal <code>I</code> that is <code>IsGeneral n d</code> and has good reduction outside <code>S</code> admits a number-field extension <code>L</code> with <code>finrank ℚ L ≤ κ</code> and a function-field model carrying a nonzero polynomial <code>χ</code> of total degree <code>≤ κ</code> whose coefficient heights are <code>≤ κ·cond S</code>; moreover the birational classes of such <code>I</code>, and the isomorphism classes of <code>IsRigid n d</code> ones, are each parametrised by finitely many ideals of cardinality <code>≤ exp(κ·cond S)</code>.</p>
+<h2>Proof sketch</h2>
+<p><strong>Step 0 (definitions).</strong> <code>Statement := Hypersurfaces ∧ Varieties</code>, <code>Hypersurfaces := Count ∧ Szpiro</code>, <code>Varieties := GeneralCase.General</code>. The whole proof is a chain of definitional unfoldings plus two substantive theorems.</p>
+<p><strong>Step 1 (Hypersurfaces unfolds).</strong> <code>w190838.w118672 : Hypersurfaces = (type_of% @w099622.v655071 ∧ type_of% @w099622.w408426)</code> is proved by <code>rfl</code>. The companion <code>w190838.w685450</code> records, as a 6-tuple of <code>rfl</code>s, that <code>IsSmoothForm = w209013</code>, <code>subst = subst</code>, <code>GoodReduction = w060234</code>, <code>cond = v966035</code>, <code>Szpiro = w321121</code>, <code>Count = v028199</code>. So the goal reduces to the internal conjunction <code>w321121 ∧ v028199</code>.</p>
+<p><strong>Step 2 (Szpiro component).</strong> <code>w099622.w408426 : w341306.w063834.w321121 := w341306.w063834.w408426</code>, and <code>w341306.w063834.w408426 : w321121 := w618655.w408426</code>, and finally <code>w618655.w408426 : w321121 := w067306.2.2.1</code>, where <code>w067306 : w441542 ∧ w476367 ∧ w321121 ∧ v028199</code>. Thus Szpiro is literally the third conjunct of the 4-fold conjunction <code>w067306</code> (note: the first-pass outline&#39;s claim that this route was &#39;refuted&#39; is wrong — <code>w067306</code> here is the conjunction theorem, not <code>extend_nnreal_function</code>).</p>
+<p><strong>Step 3 (Count component).</strong> Symmetrically, <code>w099622.v655071 := w341306.w063834.v655071 := w618655.v655071 := w067306.2.2.2</code>, the fourth conjunct of <code>w067306</code>. So both effective statements are projections of a single opaque conjunction.</p>
+<p><strong>Step 4 (package Hypersurfaces).</strong> <code>w190838.w765667 : Hypersurfaces := w190838.w118672.mpr ⟨w099622.v655071, w099622.w408426⟩</code> — transport along the <code>rfl</code> equality and pair the two components.</p>
+<p><strong>Step 5 (Varieties: definitional bridge).</strong> <code>w836680.w685450</code> records 15 <code>rfl</code>-equalities identifying every public projective-variety predicate (<code>Regular</code>, <code>GeneralType</code>, <code>IsSaturated</code>, <code>tangent</code>, <code>move</code>, <code>IsFunctionField</code>, <code>Birational</code>, <code>FieldCase.Smooth</code>, <code>GoodOutside</code>, <code>Local</code>, <code>SameModel</code>, <code>Generate</code>, <code>Isomorphic</code>, …) with its internal counterpart (<code>GT.v703907</code>, <code>GT.w909576</code>, <code>w675311.v795985</code>, …).</p>
+<p><strong>Step 6 (predicate congruences).</strong> <code>w836680.w029661 : SmoothCase.IsSmooth n I ↔ w675311.w403748.w755449 n I</code> by <code>⟨fun h =&gt; ⟨h.1,h.2⟩, fun h =&gt; ⟨h.1,h.2⟩⟩</code> (structure fields match definitionally). <code>w836680.w716942 : FieldCase.IsGeneral n d I ↔ w675311.w335229.w692003 n d I := and_congr (w029661 n I) Iff.rfl</code>. <code>w836680.w143099 : IsCanonicallyPolarised ↔ w329193 := and_congr (w029661 n I) Iff.rfl</code>. <code>w836680.w711183 : IsMinimalSurface d I ↔ w039790 d I := and_congr (w716942 2 d I) Iff.rfl</code>. <code>w836680.w596304 : IsRigid n d I ↔ w833705 n d I := or_congr (w143099 n d I) (and_congr Iff.rfl (w711183 d I))</code>.</p>
+<p><strong>Step 7 (General ↔ internal statement).</strong> <code>w836680.w981896 : GeneralCase.General ↔ w675311.w300371.w206673</code> by an explicit <code>constructor</code>: in each direction, destructure <code>⟨G, hG, h⟩</code>, then re-apply <code>h</code> at the same <code>N n d K S κ hκ</code>, transporting the <code>IsGeneral</code> hypotheses through <code>(w716942 n d I).2</code> (forward) / <code>.1</code> (backward) and the <code>IsRigid</code> hypotheses through <code>(w596304 n d I).2</code> / <code>.1</code>. Then <code>w836680.iff : Varieties ↔ w206673 := w981896</code> (definitional, since <code>Varieties</code> is <code>General</code>).</p>
+<p><strong>Step 8 (the deep theorem).</strong> <code>w685619.w705080 : w206673 := w675311.w300371.w225906</code>. The body of <code>w225906</code> assembles hypotheses and feeds them to the master construction <code>w675311.L.w286931</code>:</p>
+<ul>
+<li><code>o := w675311.K.w633128 : G.w369354</code> (built from <code>w464381</code>, <code>w017008.w192397 w570199</code>, <code>w017008.w716370 …</code>);</li>
+<li><code>q := w675311.K.w730225 : G.w177677</code> (a 10-field structure instance);</li>
+<li><code>l := q.w045861 o</code>, <code>c := q.chartAt o l</code>;</li>
+<li><code>w675311.K.w813672 : C.w725441</code> (a ~25-field record built from <code>w570199</code>, <code>E.w790781</code>, <code>E.w428584</code>, <code>B.w599342</code>, <code>B.w162649</code>, <code>w258468.Top.w246096</code>, …);</li>
+<li><code>w675311.K.w243513 : C.w202431</code> (from <code>E.w164224</code> and <code>E.w428584</code>);</li>
+<li><code>w675311.K.w230611 : C.w858958</code> (25-field record);</li>
+<li><code>w675311.L.w461674 : w364609</code> (9-field record);</li>
+<li><code>(w675311.E.w428584.search, w675311.E.w164224) : E.v587365</code>;</li>
+<li><code>w675311.B.w024736 : w557887</code>, <code>w675311.K.v559844 : K.w446166</code>, <code>w675311.K.w318524 : w579518</code>, <code>w675311.K.w078059 : w181619</code>, <code>w675311.F.v547234 : F.w818322</code>;</li>
+<li>plus the projections <code>q.w327172 o l c (q.w617139 o l c)</code>, <code>q.w770324 …</code>, <code>q.w367024 o l</code>, <code>q.pick o</code> supplying the five trailing propositions <code>F.w818322 → G.w655487 → G.w873875 → G.w310076 → G.w147839 → w206673</code>.</li>
+</ul>
+<p><strong>Step 9 (inside the master construction).</strong> <code>w675311.L.w286931</code> sets <code>ga := c.gauge o</code>, then <code>sz := q.w626159 o (q.w108424 o (c.w002549 o ga (c.w663125 o)) (c.w844190 o) ch (q.w699102 o) (c.w269352 o) (c.w911928 o))</code>, and concludes via <code>q.w225906 o sz (q.countP o (q.w695078 o sz) (q.w166689 o) (q.w687636 o (q.w318482 o)) (c.w500150 o))</code>. All intermediate objects (<code>ga</code>, <code>sz</code>, …) are opaque structure projections.</p>
+<p><strong>Step 10 (conclude Varieties).</strong> <code>w836680.w765667 : Varieties := iff.2 w685619.w705080</code>.</p>
+<p><strong>Step 11 (final assembly).</strong> <code>Statement</code> is <code>Hypersurfaces ∧ Varieties</code>; the final theorem <code>⟨w190838.w765667, w836680.w765667⟩</code> is not present in the supplied spine and is inferred from the definition (marked as a gap).</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w190838.w118672</code> — Hypersurfaces = (type_of% @w099622.v655071 ∧ type_of% @w099622.w408426), by rfl. <em>(Unfolds the public Hypersurfaces into the two internal effective statements.)</em></li>
+<li><code>w190838.w685450</code> — Six rfl-equalities: IsSmoothForm = w209013, subst = subst, GoodReduction = w060234, cond = v966035, Szpiro = w321121, Count = v028199. <em>(Definitional identification of all hypersurface predicates with internal names.)</em></li>
+<li><code>w099622.w408426</code> — w341306.w063834.w321121 (Szpiro), via w341306.w063834.w408426 := w618655.w408426 := w067306.2.2.1. <em>(Supplies the effective height bound (third conjunct of w067306).)</em></li>
+<li><code>w099622.v655071</code> — w341306.w063834.v028199 (Count), via w618655.v655071 := w067306.2.2.2. <em>(Supplies the finite representative set (fourth conjunct of w067306).)</em></li>
+<li><code>w190838.w765667</code> — Hypersurfaces, via w190838.w118672.mpr ⟨w099622.v655071, w099622.w408426⟩. <em>(First half of the final conjunction.)</em></li>
+<li><code>w836680.w685450</code> — Fifteen rfl-equalities identifying every public projective-variety predicate with its internal counterpart. <em>(Definitional bridge for the Varieties half.)</em></li>
+<li><code>w836680.w029661</code> — SmoothCase.IsSmooth n I ↔ w675311.w403748.w755449 n I, by anonymous-constructor both ways. <em>(Base congruence for smoothness.)</em></li>
+<li><code>w836680.w716942</code> — FieldCase.IsGeneral n d I ↔ w675311.w335229.w692003 n d I := and_congr (w029661 n I) Iff.rfl. <em>(Transports IsGeneral.)</em></li>
+<li><code>w836680.w143099</code> — IsCanonicallyPolarised n d I ↔ w675311.w124916.w329193 n d I. <em>(Transports the canonically-polarised predicate.)</em></li>
+<li><code>w836680.w711183</code> — IsMinimalSurface d I ↔ w675311.w124916.w039790 d I := and_congr (w716942 2 d I) Iff.rfl. <em>(Transports the minimal-surface predicate.)</em></li>
+<li><code>w836680.w596304</code> — IsRigid n d I ↔ w675311.w124916.w833705 n d I := or_congr (w143099 n d I) (and_congr Iff.rfl (w711183 d I)). <em>(Transports IsRigid.)</em></li>
+<li><code>w836680.w981896</code> — GeneralCase.General ↔ w675311.w300371.w206673, by explicit constructor transporting hypotheses through w716942 and w596304. <em>(Main equivalence for the Varieties half.)</em></li>
+<li><code>w836680.iff</code> — Varieties ↔ w675311.w300371.w206673 := w981896. <em>(Identifies public Varieties with the internal statement.)</em></li>
+<li><code>w685619.w705080</code> — w675311.w300371.w206673 := w675311.w300371.w225906. <em>(Wrapper delivering the deep theorem.)</em></li>
+<li><code>w675311.w300371.w225906</code> — Proves w206673 by assembling o, q, l, c and eleven hypothesis theorems and applying w675311.L.w286931. <em>(The actual construction behind Varieties.)</em></li>
+<li><code>w675311.L.w286931</code> — From o : w725441, f : w202431, c : w858958, q : w364609, w302158 : E.v587365, fb : w557887, w589363 : K.w446166, w249014 : w579518, ch : w181619 and five trailing props, builds ga := c.gauge o, sz := q.w626159 o (…) and concludes via q.w225906 o sz (q.countP o …). <em>(Master specialization/implication chain producing w206673.)</em></li>
+<li><code>w836680.w765667</code> — Varieties := iff.2 w685619.w705080. <em>(Second half of the final conjunction.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding: all public predicates are definitionally equal to internal ones, discharged by <code>rfl</code> (w190838.w118672, w190838.w685450, w836680.w685450).</li>
+<li>Conjunction projection: Szpiro and Count are obtained as <code>.2.2.1</code> and <code>.2.2.2</code> of the 4-fold conjunction <code>w067306 : w441542 ∧ w476367 ∧ w321121 ∧ v028199</code>.</li>
+<li>Iff congruence transport: <code>and_congr</code>/<code>or_congr</code> combine the base congruence <code>w029661</code> with <code>Iff.rfl</code> to move between public and internal predicates.</li>
+<li>Manual re-application: <code>w981896</code> destructures the existential/implication structure and re-feeds it after transporting hypotheses.</li>
+<li>Structure-instance assembly: large records (<code>C.w725441</code>, <code>C.w858958</code>, <code>w364609</code>, <code>G.w177677</code>) are built field-by-field from smaller theorems.</li>
+<li>Opaque hypothesis chaining: the final conclusion is produced by applying a master theorem to many opaque props, with intermediate objects (<code>ga</code>, <code>sz</code>) hidden inside structure projections.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The chain w099622.w408426 → w341306.w063834.w408426 → w618655.w408426 → w067306.2.2.1 (and symmetrically for Count) consists of pure one-line renaming wrappers; each could be collapsed into a single theorem.</li>
+<li>w190838.w685450 and w836680.w685450 are long <code>rfl</code>-conjunctions restating definitional equalities; they are bookkeeping and could be replaced by <code>rfl</code> at the use sites.</li>
+<li>w029661 is proved by <code>⟨fun h =&gt; ⟨h.1,h.2⟩, fun h =&gt; ⟨h.1,h.2⟩⟩</code>, which is essentially <code>Iff.rfl</code> since the structure fields match definitionally; similarly w716942/w143099/w711183 are <code>and_congr … Iff.rfl</code> wrappers.</li>
+<li>w981896 is a verbose manual transport; since all predicates are definitionally equal, the whole equivalence should be provable by <code>Iff.rfl</code> or a short <code>simp</code>.</li>
+<li>w675311.K.w813672 and w675311.K.w230611 are ~25-field record constructions; w675311.w300371.w225906 is a single long application. These are the genuinely deep parts but are opaque at this level.</li>
+<li>The glossary&#39;s claim of an explicit bound <code>7·2^(2^((d+3)!^160·(36m+42)²)) + 72</code> does not appear anywhere in the supplied source; it is only glossary-level information and should not be relied on.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w099622.w408426</code> — Pure wrapper: its type and body are definitionally the same statement as w618655.w408426; the two-level wrapper chain could be one declaration.</li>
+<li><code>w099622.v655071</code> — Same as above for the Count component.</li>
+<li><code>w685619.w705080</code> — One-line wrapper around w675311.w300371.w225906; redundant.</li>
+<li><code>w836680.w029661</code> — The anonymous-constructor proof is definitionally <code>Iff.rfl</code>; the congruence lemmas built on it are likewise trivial.</li>
+<li><code>w836680.w981896</code> — The manual <code>constructor</code> transport is unnecessary if the predicates are definitionally equal; <code>Iff.rfl</code> should suffice.</li>
+<li><code>w190838.w685450</code> — A 6-component <code>rfl</code> conjunction used only for documentation; the equalities hold by <code>rfl</code> inline.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The final theorem assembling <code>Statement = Hypersurfaces ∧ Varieties</code> from <code>w190838.w765667</code> and <code>w836680.w765667</code> is not present in the supplied spine; it is inferred from the definition <code>Statement := Hypersurfaces ∧ Varieties</code>.</li>
+<li>The proof of <code>w067306 : w441542 ∧ w476367 ∧ w321121 ∧ v028199</code> is not shown (signature only), so the actual content of the Szpiro/Count bounds is opaque.</li>
+<li><code>w675311.E.w428584.search</code> is used in <code>w225906</code>, but the supplied source only shows <code>w675311.E.w428584 : w225322 where w569898</code>; the <code>search</code> field of <code>w225322</code> is not exhibited, so this argument is only partially verified.</li>
+<li>The five trailing hypotheses <code>F.w818322 → G.w655487 → G.w873875 → G.w310076 → G.w147839 → w206673</code> expected by <code>w675311.L.w286931</code> are supplied via opaque projections of <code>q</code> (<code>q.w327172</code>, <code>q.w770324</code>, <code>q.w367024</code>, <code>q.pick</code>); their mathematical content is unknown at this level.</li>
+<li>All intermediate objects inside <code>w675311.L.w286931</code> (<code>ga</code>, <code>sz</code>, and the many <code>C.*</code>/<code>L.*</code> fields) are opaque structure projections; the proof is faithful but the deep mathematics is hidden behind them.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

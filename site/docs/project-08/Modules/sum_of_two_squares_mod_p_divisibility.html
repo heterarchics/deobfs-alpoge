@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/sum_of_two_squares_mod_p_divisibility.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/sum_of_two_squares_mod_p_divisibility.lean (project-08; old path P/M41892.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-08" data-file="P/M41892.lean" data-proposed="Modules/sum_of_two_squares_mod_p_divisibility.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-08/index.html">project-08</a><span class="sep">/</span><span class="current">Modules/sum_of_two_squares_mod_p_divisibility.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/sum_of_two_squares_mod_p_divisibility.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-08&file=P/M41892.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-08/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/sum_of_two_squares_mod_p_divisibility.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M41892.lean</code> · old module <code>P.M41892</code> · proposed module <code>Modules.sum_of_two_squares_mod_p_divisibility</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">116 lines</span>
+    <span class="pill">5,039 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-08/Modules/weierstrass_curve_j0_t.html">Modules/weierstrass_curve_j0_t.lean</a> <span class="small muted">old: P/M49856.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-08/Modules/implies_prop_implication_chain_c.html">Modules/implies_prop_implication_chain_c.lean</a> <span class="small muted">old: P/M95812.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u222520"><span class="mini-kind">lemma</span> sum_of_two_squares_mod_p_divisibility</a></li><li><a href="#u222521"><span class="mini-kind">lemma</span> bounded_representatives_mod_prime</a></li><li><a href="#u222522"><span class="mini-kind">lemma</span> eisenstein_norm_representing_prime</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u222520" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222520">sum_of_two_squares_mod_p_divisibility</a><code class="decl-old">w387988.w660059.w255789</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M41892.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma sum_of_two_squares_mod_p_divisibility (p : ℕ) (hp : p.Prime) (l : ℤ) (hl : (p : ℤ) ∣ l ^ 2 + 1) :
+    ∃ a b : ℤ, a ^ 2 + b ^ 2 = p ∧ (p : ℤ) ∣ a + b * l</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w255789 (p : ℕ) (hp : p.Prime) (l : ℤ) (hl : (p : ℤ) ∣ l ^ 2 + 1) :
+    ∃ a b : ℤ, a ^ 2 + b ^ 2 = p ∧ (p : ℤ) ∣ a + b * l</pre></details><div class="docstring"><p class="stmt">If prime p divides l²+1, then there exist integers a,b with a²+b²=p and p divides a+bl.</p><p class="mean">Constructs a sum-of-two-squares representation of p with a divisibility condition.</p></div><div class="decl-meta small muted">lines 15–35 · proof 881 B · sig 147 B · tags: number theory, sum of squares, prime, divisibility</div></section><section class="decl" id="u222521" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222521">bounded_representatives_mod_prime</a><span class="pill private">private</span><code class="decl-old">w387988.w660059.w353245</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M41892.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma bounded_representatives_mod_prime (p : ℕ) (hp : p.Prime) (l : ℤ) :
+    ∃ (a b : ℤ) (s : ℕ), (a ≠ 0 ∨ b ≠ 0) ∧ (s * s : ℤ) &lt; p ∧ a ≤ s ∧ -(s : ℤ) ≤ a ∧ b ≤ s ∧
+      -(s : ℤ) ≤ b ∧ (p : ℤ) ∣ a - l * b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w353245 (p : ℕ) (hp : p.Prime) (l : ℤ) :
+    ∃ (a b : ℤ) (s : ℕ), (a ≠ 0 ∨ b ≠ 0) ∧ (s * s : ℤ) &lt; p ∧ a ≤ s ∧ -(s : ℤ) ≤ a ∧ b ≤ s ∧
+      -(s : ℤ) ≤ b ∧ (p : ℤ) ∣ a - l * b</pre></details><div class="docstring"><p class="stmt">For prime p and integer l, there exist nonzero integers a,b bounded by √p with p dividing a−lb.</p><p class="mean">Finds small integer solutions to a linear congruence modulo a prime.</p></div><div class="decl-meta small muted">lines 37–66 · proof 1391 B · sig 234 B · tags: number theory, lattice reduction, prime, bounded solution</div></section><section class="decl" id="u222522" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u222522">eisenstein_norm_representing_prime</a><code class="decl-old">w387988.w660059.w470964</code><a class="decl-src" href="../../../source.html?project=project-08&amp;file=P/M41892.lean&amp;line=68">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma eisenstein_norm_representing_prime (p : ℕ) (hp : p.Prime) (w729210 : 5 ≤ p) (l : ℤ)
+    (hl : (p : ℤ) ∣ l ^ 2 + l + 1) :
+    ∃ a b : ℤ, a ^ 2 - a * b + b ^ 2 = p ∧ (p : ℤ) ∣ a + b * l</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w470964 (p : ℕ) (hp : p.Prime) (w729210 : 5 ≤ p) (l : ℤ)
+    (hl : (p : ℤ) ∣ l ^ 2 + l + 1) :
+    ∃ a b : ℤ, a ^ 2 - a * b + b ^ 2 = p ∧ (p : ℤ) ∣ a + b * l</pre></details><div class="docstring"><p class="stmt">If prime p≥5 divides l²+l+1, then there exist integers a,b with a²−ab+b²=p and p divides a+bl.</p><p class="mean">Represents a prime as an Eisenstein norm with a divisibility condition.</p></div><div class="decl-meta small muted">lines 68–116 · proof 2000 B · sig 183 B · tags: number theory, Eisenstein integer, prime, norm</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u222520" data-anchor="u222520">sum_of_two_squares_mod_p_divisibility</a><a href="#u222521" data-anchor="u222521">bounded_representatives_mod_prime</a><a href="#u222522" data-anchor="u222522">eisenstein_norm_representing_prime</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

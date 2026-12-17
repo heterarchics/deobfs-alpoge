@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/slice_weight_sum.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/slice_weight_sum.lean (project-04; old path P/M07608.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M07608.lean" data-proposed="Modules/slice_weight_sum.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/slice_weight_sum.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/slice_weight_sum.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M07608.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/slice_weight_sum.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M07608.lean</code> · old module <code>P.M07608</code> · proposed module <code>Modules.slice_weight_sum</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">76 lines</span>
+    <span class="pill">4,326 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M07608.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/exists_balanced_coloring.html">Modules/exists_balanced_coloring.lean</a> <span class="small muted">old: P/M28709.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/main_existence_theorem_circuit_complexity_encoding_3.html">Modules/main_existence_theorem_circuit_complexity_encoding_3.lean</a> <span class="small muted">old: P/M44042.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u9362"><span class="mini-kind">def</span> slice_weight_sum</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u9363"><span class="mini-kind">lemma</span> slice_weight_sum_total</a></li><li><a href="#u9364"><span class="mini-kind">lemma</span> exists_dyadic_partition</a></li><li><a href="#u9365"><span class="mini-kind">theorem</span> main_compression_bound_multiround_protocol_coloring</a></li><li><a href="#u9366"><span class="mini-kind">lemma</span> recursive_bound_step_multiround_protocol_coloring</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u9362" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u9362">slice_weight_sum</a><code class="decl-old">w357961.v810778.w102351.v844005</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M07608.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">def slice_weight_sum {T : ℕ} {Q : Type} [Fintype Q] (S : bool_vec T × Q → F) (g : bool_vec T) : ℕ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def v844005 {T : ℕ} {Q : Type} [Fintype Q] (S : v188849 T × Q → F) (g : v188849 T) : ℕ</pre></details><div class="docstring"><p class="stmt">Defines the sum of S(g, q) over all q in a finite type Q, for a fixed g, yielding a natural number.</p><p class="mean">Sums a function over the second coordinate while fixing the first.</p></div><div class="decl-meta small muted">lines 19–20 · proof 25 B · sig 94 B · tags: finite_sum, combinatorics, slicing</div></section><section class="decl" id="u9363" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u9363">slice_weight_sum_total</a><code class="decl-old">w357961.v810778.w102351.w480486</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M07608.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma slice_weight_sum_total {T : ℕ} {Q : Type} [Fintype Q] (S : bool_vec T × Q → F) : ∑ g, slice_weight_sum S g = wt S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w480486 {T : ℕ} {Q : Type} [Fintype Q] (S : v188849 T × Q → F) : ∑ g, v844005 S g = wt S</pre></details><div class="docstring"><p class="stmt">The sum over all g of the sliced sums equals the total sum of S over the product type.</p><p class="mean">Establishes that slicing and summing recovers the total sum.</p></div><div class="decl-meta small muted">lines 22–24 · proof 69 B · sig 102 B · tags: finite_sum, combinatorics, partition</div></section><section class="decl" id="u9364" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u9364">exists_dyadic_partition</a><code class="decl-old">w357961.v810778.w102351.w124642</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M07608.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma exists_dyadic_partition (T : ℕ) : ∃ (T₁ T₂ : ℕ) (ι₁ : bool_vec T₁ → bool_vec T) (ι₂ : bool_vec T₂ → bool_vec T), T₁ ≤ T / 2 + 1 ∧
+    T₂ ≤ T / 2 + 1 ∧ T₁ + T₂ = T ∧ ∀ (n : bool_vec T → ℕ) (g : bool_vec T), ∑ e, ∑ d, n (g - ι₂ e - ι₁ d) = ∑ g, n g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w124642 (T : ℕ) : ∃ (T₁ T₂ : ℕ) (ι₁ : v188849 T₁ → v188849 T) (ι₂ : v188849 T₂ → v188849 T), T₁ ≤ T / 2 + 1 ∧
+    T₂ ≤ T / 2 + 1 ∧ T₁ + T₂ = T ∧ ∀ (n : v188849 T → ℕ) (g : v188849 T), ∑ e, ∑ d, n (g - ι₂ e - ι₁ d) = ∑ g, n g</pre></details><div class="docstring"><p class="stmt">For any T, there exist T₁, T₂ ≤ T/2+1 with T₁+T₂=T and embeddings ι₁, ι₂ enabling a double-sum reindexing identity.</p><p class="mean">Provides a balanced partition of a grid into two halves with reindexing.</p></div><div class="decl-meta small muted">lines 26–35 · proof 514 B · sig 291 B · tags: combinatorics, partition, reindexing</div></section><section class="decl" id="u9365" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u9365">main_compression_bound_multiround_protocol_coloring</a><code class="decl-old">w357961.v810778.w102351.w767405</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M07608.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_compression_bound_multiround_protocol_coloring : ∃ c, 0 &lt; c ∧ ∀ (T : ℕ) (Q Kv : Type) [Fintype Q] [Fintype Kv] (t : ℕ) (ι : bool_vec t → bool_vec T)
+    (j a k : ℕ), card Q ≤ 2 ^ j * a → 2 ^ j * a ≤ 2 ^ k → 2 ^ t ≤ a →
+    ∃ (Q&#x27; : Type) (_ : Fintype Q&#x27;) (G : (bool_vec T × Q → F) → Prop) (ν : (bool_vec T × Q → F) → bool_vec T × Q → bool_vec T × Q&#x27;),
+      card Q&#x27; ≤ c * (j + 1) * (2 ^ j * a) ∧ (∀ S, G S) ∧
+      multiround_protocol_group (c * (j + 1) ^ 2 * (2 ^ j * a) * (card Kv + k + j + 1)) Kv G ν ∧
+      ∀ S g, 2 ^ t * slice_weight_sum (indicator_weighted_sum_circuit_complexity_encoding S (ν S) S) g ≤ c * (j + 1) * (2 * ∑ d, slice_weight_sum S (g - ι d) + 2 ^ t * a)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w767405 : ∃ c, 0 &lt; c ∧ ∀ (T : ℕ) (Q Kv : Type) [Fintype Q] [Fintype Kv] (t : ℕ) (ι : v188849 t → v188849 T)
+    (j a k : ℕ), card Q ≤ 2 ^ j * a → 2 ^ j * a ≤ 2 ^ k → 2 ^ t ≤ a →
+    ∃ (Q&#x27; : Type) (_ : Fintype Q&#x27;) (G : (v188849 T × Q → F) → Prop) (ν : (v188849 T × Q → F) → v188849 T × Q → v188849 T × Q&#x27;),
+      card Q&#x27; ≤ c * (j + 1) * (2 ^ j * a) ∧ (∀ S, G S) ∧
+      w274766 (c * (j + 1) ^ 2 * (2 ^ j * a) * (card Kv + k + j + 1)) Kv G ν ∧
+      ∀ S g, 2 ^ t * v844005 (w043798 S (ν S) S) g ≤ c * (j + 1) * (2 * ∑ d, v844005 S (g - ι d) + 2 ^ t * a)</pre></details><div class="docstring"><p class="stmt">There exists a constant_polynomial_degree_bound_instances c such that under cardinality and dimension constraints, a compression map ν exists with controlled size and a key inequality_vojta_tower_bounds bounding 2^t times a sliced sum.</p><p class="mean">Central compression theorem with explicit size and approximation_predicate_transfer_bounds bounds.</p></div><div class="decl-meta small muted">lines 39–56 · proof 675 B · sig 623 B · tags: compression, bound, cardinality, combinatorics</div></section><section class="decl" id="u9366" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u9366">recursive_bound_step_multiround_protocol_coloring</a><code class="decl-old">w357961.v810778.w102351.w905417</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M07608.lean&amp;line=59">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma recursive_bound_step_multiround_protocol_coloring {T T₁ T₂ b a a&#x27; w : ℕ} {ι₁ : bool_vec T₁ → bool_vec T} {ι₂ : bool_vec T₂ → bool_vec T} (hT : T₁ + T₂ = T)
+    {n₀ n₁ n₂ : bool_vec T → ℕ} (g : bool_vec T) (hs : ∑ e, ∑ d, n₀ (g - ι₂ e - ι₁ d) = w) (hw : w ≤ 2 * a&#x27; * 2 ^ T)
+    (ha : a ≤ a&#x27;) (h₁ : ∀ g, 2 ^ T₁ * n₁ g ≤ b * (2 * ∑ d, n₀ (g - ι₁ d) + 2 ^ T₁ * a))
+    (h₂ : 2 ^ T₂ * n₂ g ≤ b * (2 * ∑ e, n₁ (g - ι₂ e) + 2 ^ T₂ * (b * a))) : n₂ g ≤ 11 * b ^ 2 * a&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w905417 {T T₁ T₂ b a a&#x27; w : ℕ} {ι₁ : v188849 T₁ → v188849 T} {ι₂ : v188849 T₂ → v188849 T} (hT : T₁ + T₂ = T)
+    {n₀ n₁ n₂ : v188849 T → ℕ} (g : v188849 T) (hs : ∑ e, ∑ d, n₀ (g - ι₂ e - ι₁ d) = w) (hw : w ≤ 2 * a&#x27; * 2 ^ T)
+    (ha : a ≤ a&#x27;) (h₁ : ∀ g, 2 ^ T₁ * n₁ g ≤ b * (2 * ∑ d, n₀ (g - ι₁ d) + 2 ^ T₁ * a))
+    (h₂ : 2 ^ T₂ * n₂ g ≤ b * (2 * ∑ e, n₁ (g - ι₂ e) + 2 ^ T₂ * (b * a))) : n₂ g ≤ 11 * b ^ 2 * a&#x27;</pre></details><div class="docstring"><p class="stmt">Under a partition T=T₁+T₂ and recursive bounds_semiabelian on n₁ and n₂, the value n₂(g) is at_matrix_step_filtration_foundations most 11·b²·a&#x27;.</p><p class="mean">Closes a recursive induction step with a concrete numerical bound.</p></div><div class="decl-meta small muted">lines 59–78 · proof 999 B · sig 509 B · tags: induction, bound, combinatorics</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u9362" data-anchor="u9362">slice_weight_sum</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u9363" data-anchor="u9363">slice_weight_sum_total</a><a href="#u9364" data-anchor="u9364">exists_dyadic_partition</a><a href="#u9365" data-anchor="u9365">main_compression_bound_multiround_protocol_coloring</a><a href="#u9366" data-anchor="u9366">recursive_bound_step_multiround_protocol_coloring</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

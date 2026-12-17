@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/integral_sum_inequality.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/integral_sum_inequality.lean (project-zeros; old path P/M47327.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M47327.lean" data-proposed="Modules/integral_sum_inequality.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/integral_sum_inequality.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/integral_sum_inequality.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M47327.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/integral_sum_inequality.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M47327.lean</code> · old module <code>P.M47327</code> · proposed module <code>Modules.integral_sum_inequality</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">137 lines</span>
+    <span class="pill">6,692 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/integral_shift_identity_additive_combinatorics_sieve.html">Modules/integral_shift_identity_additive_combinatorics_sieve.lean</a> <span class="small muted">old: P/M77103.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/riemann_hypothesis_from_conditions.html">Modules/riemann_hypothesis_from_conditions.lean</a> <span class="small muted">old: P/M62467.lean</span></li><li><a href="../../../docs/project-zeros/Modules/vector_entries_positive.html">Modules/vector_entries_positive.lean</a> <span class="small muted">old: P/M79093.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u275821"><span class="mini-kind">theorem</span> integral_sum_inequality</a></li><li><a href="#u275822"><span class="mini-kind">theorem</span> delta_condition_implies_property</a></li><li><a href="#u275823"><span class="mini-kind">theorem</span> exponential_decay_bound_additive_combinatorics_sieve</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u275821" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u275821">integral_sum_inequality</a><code class="decl-old">w883580.w929388</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M47327.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_sum_inequality {x x&#x27; : ℝ} (hx : 1 ≤ x) (hxx : x ≤ x&#x27;) {N : ℕ}
+    (hN : 1 ≤ N) :
+    ∫ v in Ioi (Real.log x),
+        (weighted_exponential_kernel (Real.log x) v - weighted_exponential_kernel (Real.log x&#x27;) v) * chebyshev_theta_sum (rexp v) ≤
+      ∑ p ∈ primes_up_to_additive_combinatorics_sieve_3 N, Real.log p *
+          (integrated_cutoff_function (x / p) / x - integrated_cutoff_function (x&#x27; / p) / x&#x27;) +
+        12 * Real.log 4 * x&#x27; / N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w929388 {x x&#x27; : ℝ} (hx : 1 ≤ x) (hxx : x ≤ x&#x27;) {N : ℕ}
+    (hN : 1 ≤ N) :
+    ∫ v in Ioi (Real.log x),
+        (w300364 (Real.log x) v - w300364 (Real.log x&#x27;) v) * w943886 (rexp v) ≤
+      ∑ p ∈ w943650 N, Real.log p *
+          (w873176 (x / p) / x - w873176 (x&#x27; / p) / x&#x27;) +
+        12 * Real.log 4 * x&#x27; / N</pre></details><div class="docstring"><p class="stmt">An integral over (log x_algebraic_group_decomposition, ∞) involving w₃₀₀₃₆₄ is bounded by a prime sum plus 12 log(4) x&#x27;/N.</p><p class="mean">Provides an upper bound for an integral in terms of a sum over primes and an error term.</p></div><div class="decl-meta small muted">lines 12–50 · proof 1705 B · sig 336 B · tags: integral_bound, prime_sum, analytic_number_theory</div></section><section class="decl" id="u275822" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u275822">delta_condition_implies_property</a><code class="decl-old">w883580.w866482</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M47327.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem delta_condition_implies_property {δ : ℝ} (hδ : δ ≤ 1) (h : prime_sum_log_difference_bound δ) : prime_sum_smooth_error_bound δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w866482 {δ : ℝ} (hδ : δ ≤ 1) (h : w870938 δ) : w598519 δ</pre></details><div class="docstring"><p class="stmt">If δ ≤ 1 and w₈₇₀₉₃₈ δ holds_free_lattice_evaluation, then w₅₉₈₁₉ δ holds.</p><p class="mean">Establishes that one condition on δ implies another under a boundedness assumption.</p></div><div class="decl-meta small muted">lines 52–101 · proof 2582 B · sig 74 B · tags: implication, condition, real_parameter</div></section><section class="decl" id="u275823" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u275823">exponential_decay_bound_additive_combinatorics_sieve</a><code class="decl-old">w883580.w335584</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M47327.lean&amp;line=103">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exponential_decay_bound_additive_combinatorics_sieve {δ : ℝ} (w840034 : δ ≤ 1) (h : prime_sum_smooth_error_bound δ) :
+    ∃ C : ℝ, ∀ᶠ t in atTop, ∃ t&#x27; ≥ t + Real.log 2,
+      specific_real_function_via_integral_transform t&#x27; - specific_real_function_via_integral_transform t ≤ C * rexp (-δ * t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w335584 {δ : ℝ} (w840034 : δ ≤ 1) (h : w598519 δ) :
+    ∃ C : ℝ, ∀ᶠ t in atTop, ∃ t&#x27; ≥ t + Real.log 2,
+      w630800 t&#x27; - w630800 t ≤ C * rexp (-δ * t)</pre></details><div class="docstring"><p class="stmt">For δ ≤ 1 satisfying a predicate, there exists C_construction_and_lipschitz_estimates such that for large t, the increment of specific_real_function_via_integral_transform over [t, t+log 2] is bounded by C_construction_and_lipschitz_estimates·exp(-δ·t).</p><p class="mean">Asymptotic exponential decay bound on increments of a real-valued function.</p></div><div class="decl-meta small muted">lines 103–139 · proof 1679 B · sig 182 B · tags: asymptotics, exponential decay, real analysis</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u275821" data-anchor="u275821">integral_sum_inequality</a><a href="#u275822" data-anchor="u275822">delta_condition_implies_property</a><a href="#u275823" data-anchor="u275823">exponential_decay_bound_additive_combinatorics_sieve</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/finset_support_sum.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/finset_support_sum.lean (project-zeros; old path P/M65946.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M65946.lean" data-proposed="Modules/finset_support_sum.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/finset_support_sum.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/finset_support_sum.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M65946.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/finset_support_sum.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M65946.lean</code> · old module <code>P.M65946</code> · proposed module <code>Modules.finset_support_sum</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">143 lines</span>
+    <span class="pill">7,596 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/composition_of_bounded_functions.html">Modules/composition_of_bounded_functions.lean</a> <span class="small muted">old: P/M76094.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/main_existence_theorem_circuit_complexity_encoding_7.html">Modules/main_existence_theorem_circuit_complexity_encoding_7.lean</a> <span class="small muted">old: P/M22174.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u84404"><span class="mini-kind">def</span> finset_support_sum</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u284792"><span class="mini-kind">lemma</span> monotone_preserved_under_inclusion</a></li><li><a href="#u284793"><span class="mini-kind">lemma</span> projection_is_monotone</a></li><li><a href="#u284794"><span class="mini-kind">lemma</span> monotone_composition_with_shift</a></li><li><a href="#u284795"><span class="mini-kind">lemma</span> monotone_composition_without_fintype_filter</a></li><li><a href="#u284796"><span class="mini-kind">lemma</span> monotone_shift_consistency</a></li><li><a href="#u284797"><span class="mini-kind">theorem</span> monotone_equivariant_swap</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u84404" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u84404">finset_support_sum</a><code class="decl-old">w357961.v810778.w381882</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">def finset_support_sum {l : ℕ} (L : Finset (Fin l)) (s : bool_vec l) : bool_vec l</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w381882 {l : ℕ} (L : Finset (Fin l)) (s : v188849 l) : v188849 l</pre></details><div class="docstring"><p class="stmt">For a finset L of Fin l and s : bool_vec l, the sum over L of Pi.single i (s i) defines an element of bool_vec l.</p><p class="mean">Constructs an element supported on L from s via single-coordinate embeddings.</p></div><div class="decl-meta small muted">lines 16–17 · proof 35 B · sig 71 B · tags: finset, pi_single, support</div></section><section class="decl" id="u284792" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u284792">monotone_preserved_under_inclusion</a><span class="pill private">private</span><code class="decl-old">w357961.v810778.w695412</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma monotone_preserved_under_inclusion {ι B : Type} {f : (ι → F) → F} (h : depends_on_single_coord f) : depends_on_single_coord fun y : ι ⊕ B → F =&gt; f fun j =&gt; y (.inl j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w695412 {ι B : Type} {f : (ι → F) → F} (h : w843220 f) : w843220 fun y : ι ⊕ B → F =&gt; f fun j =&gt; y (.inl j)</pre></details><div class="docstring"><p class="stmt">If f is monotone_iterated_sumset_valuation_filtration, then composing with the left-inclusion map ι→ι⊕B preserves monotonicity.</p><p class="mean">Shows monotonicity is preserved under sum-type left injection.</p></div><div class="decl-meta small muted">lines 19–22 · proof 79 B · sig 133 B · tags: monotone, sum_type, preservation</div></section><section class="decl" id="u284793" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u284793">projection_is_monotone</a><span class="pill private">private</span><code class="decl-old">w357961.v810778.w605358</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma projection_is_monotone {ι : Type} (i : ι) : depends_on_single_coord fun x : ι → F =&gt; x i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w605358 {ι : Type} (i : ι) : w843220 fun x : ι → F =&gt; x i</pre></details><div class="docstring"><p class="stmt">For any index i, the projection map x_algebraic_group_decomposition ↦ x_algebraic_group_decomposition i is monotone.</p><p class="mean">Establishes that coordinate projections are monotone_iterated_sumset_valuation_filtration functions.</p></div><div class="decl-meta small muted">lines 24–25 · proof 30 B · sig 77 B · tags: monotone, projection, function_type</div></section><section class="decl" id="u284794" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u284794">monotone_composition_with_shift</a><code class="decl-old">w357961.v810778.w533135</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma monotone_composition_with_shift {l : ℕ} {Q K : Type} [Fintype Q] [Fintype K] (r : K → bool_vec l × Q) (L : Finset (Fin l)) :
+    ∀ {ι : Type} {s : (ι → F) → bool_vec l} {u : (ι → F) → bool_vec l × Q → F} {v : (ι → F) → K → F},
+      (∀ i, depends_on_single_coord (s · i)) → (∀ p, depends_on_single_coord (u · p)) → (∀ k, depends_on_single_coord (v · k)) →
+      expressible_by_small_circuit (129 * #L * card (bool_vec l × Q) + card K) fun x =&gt;
+        v777704 (∀ k, v x k = u x ((r k).1 + finset_support_sum L (s x), (r k).2))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w533135 {l : ℕ} {Q K : Type} [Fintype Q] [Fintype K] (r : K → v188849 l × Q) (L : Finset (Fin l)) :
+    ∀ {ι : Type} {s : (ι → F) → v188849 l} {u : (ι → F) → v188849 l × Q → F} {v : (ι → F) → K → F},
+      (∀ i, w843220 (s · i)) → (∀ p, w843220 (u · p)) → (∀ k, w843220 (v · k)) →
+      w516496 (129 * #L * card (v188849 l × Q) + card K) fun x =&gt;
+        v777704 (∀ k, v x k = u x ((r k).1 + w381882 L (s x), (r k).2))</pre></details><div class="docstring"><p class="stmt">Under monotonicity of s, u, v, a composed function with a shifted index is monotone_iterated_sumset_valuation_filtration with a bounded complexity.</p><p class="mean">Bounds complexity of a monotone_iterated_sumset_valuation_filtration composition_multivariate_poly_family_3 involving index shifts.</p></div><div class="decl-meta small muted">lines 27–69 · proof 2021 B · sig 471 B · tags: monotone, composition, complexity_bound</div></section><section class="decl" id="u284795" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u284795">monotone_composition_without_fintype_filter</a><code class="decl-old">w357961.v810778.w793540</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma monotone_composition_without_fintype_filter {l : ℕ} {Q K ι : Type} [Fintype Q] [Fintype K] (r : K → bool_vec l × Q) {s : (ι → F) → bool_vec l}
+    {u : (ι → F) → bool_vec l × Q → F} {v : (ι → F) → K → F} (hs : ∀ i, depends_on_single_coord (s · i)) (hu : ∀ p, depends_on_single_coord (u · p))
+    (boolean_component_weight : ∀ k, depends_on_single_coord (v · k)) :
+    expressible_by_small_circuit (129 * l * card (bool_vec l × Q) + card K) fun x =&gt; v777704 (∀ k, v x k = u x ((r k).1 + s x, (r k).2))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w793540 {l : ℕ} {Q K ι : Type} [Fintype Q] [Fintype K] (r : K → v188849 l × Q) {s : (ι → F) → v188849 l}
+    {u : (ι → F) → v188849 l × Q → F} {v : (ι → F) → K → F} (hs : ∀ i, w843220 (s · i)) (hu : ∀ p, w843220 (u · p))
+    (w573381 : ∀ k, w843220 (v · k)) :
+    w516496 (129 * l * card (v188849 l × Q) + card K) fun x =&gt; v777704 (∀ k, v x k = u x ((r k).1 + s x, (r k).2))</pre></details><div class="docstring"><p class="stmt">Same as monotone_composition_with_shift but without the Finset filter on L, using l directly in the complexity bound.</p><p class="mean">Simplifies the shift-composition_multivariate_poly_family_3 monotone_iterated_sumset_valuation_filtration bound without a filter.</p></div><div class="decl-meta small muted">lines 71–76 · proof 91 B · sig 419 B · tags: monotone, composition, complexity_bound</div></section><section class="decl" id="u284796" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u284796">monotone_shift_consistency</a><code class="decl-old">w357961.v810778.w806685</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=78">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma monotone_shift_consistency {l T : ℕ} (τ : bool_vec l → bool_vec T) (Q K : Type) [Fintype Q] [Fintype K] (r : K → bool_vec l × Q) :
+    expressible_by_small_shifted_circuit (card (bool_vec l × Q) + ((129 * l * card (bool_vec l × Q) + card (bool_vec l × Q)) +
+      (129 * l * card (bool_vec l × Q) + card K))) fun z : bool_vec T → Fin l ⊕ bool_vec l × Q ⊕ K → F =&gt;
+      v777704 (∀ g k, ∀ d, d = (r k).1 + (fun i =&gt; z g (.inl i)) →
+        z g (.inr (.inr k)) = z (g + τ d) (.inr (.inl (d + fun i =&gt; z (g + τ d) (.inl i), (r k).2))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w806685 {l T : ℕ} (τ : v188849 l → v188849 T) (Q K : Type) [Fintype Q] [Fintype K] (r : K → v188849 l × Q) :
+    w851932 (card (v188849 l × Q) + ((129 * l * card (v188849 l × Q) + card (v188849 l × Q)) +
+      (129 * l * card (v188849 l × Q) + card K))) fun z : v188849 T → Fin l ⊕ v188849 l × Q ⊕ K → F =&gt;
+      v777704 (∀ g k, ∀ d, d = (r k).1 + (fun i =&gt; z g (.inl i)) →
+        z g (.inr (.inr k)) = z (g + τ d) (.inr (.inl (d + fun i =&gt; z (g + τ d) (.inl i), (r k).2))))</pre></details><div class="docstring"><p class="stmt">A function satisfying a shift-consistency condition is monotone_iterated_sumset_valuation_filtration with a specified complexity bound.</p><p class="mean">Establishes monotonicity from a shift-consistency functional equation.</p></div><div class="decl-meta small muted">lines 78–104 · proof 1234 B · sig 511 B · tags: monotone, shift, consistency</div></section><section class="decl" id="u284797" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u284797">monotone_equivariant_swap</a><code class="decl-old">w357961.v810778.w683190</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M65946.lean&amp;line=106">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem monotone_equivariant_swap {T&#x27; l T : ℕ} (ε : bool_vec T&#x27; × bool_vec l ≃+ bool_vec T) (Q : Type) [Fintype Q] (S : bool_vec l → Prop) :
+    expressible_by_small_shifted_circuit_single (1000 * (l + 1) * 2 ^ l * card Q) T fun x : bool_vec T → bool_vec l × Q ⊕ Q × {j // S j} → F =&gt;
+      v777704 (∀ g&#x27; a q j, x (ε (g&#x27;, a)) (.inr (q, j)) = x (ε (g&#x27;, j.1)) (.inl (a, q)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w683190 {T&#x27; l T : ℕ} (ε : v188849 T&#x27; × v188849 l ≃+ v188849 T) (Q : Type) [Fintype Q] (S : v188849 l → Prop) :
+    w152878 (1000 * (l + 1) * 2 ^ l * card Q) T fun x : v188849 T → v188849 l × Q ⊕ Q × {j // S j} → F =&gt;
+      v777704 (∀ g&#x27; a q j, x (ε (g&#x27;, a)) (.inr (q, j)) = x (ε (g&#x27;, j.1)) (.inl (a, q)))</pre></details><div class="docstring"><p class="stmt">Given an additive equivalence, a function satisfying a swap-equivariance_probabilistic_independence_bounds condition is monotone_iterated_sumset_valuation_filtration with bounded complexity.</p><p class="mean">Proves monotonicity for functions with equivariance_probabilistic_independence_bounds under an equivalence.</p></div><div class="decl-meta small muted">lines 106–148 · proof 1770 B · sig 333 B · tags: monotone, equivariance, additive_equiv</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u84404" data-anchor="u84404">finset_support_sum</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u284792" data-anchor="u284792">monotone_preserved_under_inclusion</a><a href="#u284793" data-anchor="u284793">projection_is_monotone</a><a href="#u284794" data-anchor="u284794">monotone_composition_with_shift</a><a href="#u284795" data-anchor="u284795">monotone_composition_without_fintype_filter</a><a href="#u284796" data-anchor="u284796">monotone_shift_consistency</a><a href="#u284797" data-anchor="u284797">monotone_equivariant_swap</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

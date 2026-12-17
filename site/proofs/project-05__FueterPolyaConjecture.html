@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-05__FueterPolyaConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-05__FueterPolyaConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-05__FueterPolyaConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-05.html">project-05</a> ·
+<strong>Statement:</strong> <a href="../cards/FueterPolyaConjecture.html">FueterPolyaConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-05__FueterPolyaConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-05__FueterPolyaConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-05__FueterPolyaConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-05__FueterPolyaConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>FueterPolyaConjecture.Statement is the conjunction of IntegerStatement and RationalCase. IntegerStatement asserts three facts about binary polynomials evaluated at integer pairs: (a) PairingUnique — any real binary polynomial f whose values enumerate ℕ×ℕ via a bijection e must satisfy 2f = (X0+X1)² + 3X0 + X1 or 2f = (X0+X1)² + X0 + 3X1; (b) NotOntoNat — no binary polynomial over ℚ has integer-evaluation range equal to the range of ℕ → ℚ; (c) NoIntPairing — no binary polynomial gives a bijection ℤ×ℤ onto the range of ℤ → ℚ. RationalCase = RationalStatement termsConst, where termsConst = subspaceConstant 2 1 0 + subspaceConstant 3 1 0 is an explicit (astronomically large) natural-number constant built from the kappa tower; it asserts (a) NoRatPairing — no binary polynomial over ℚ is a bijection ℚ×ℚ onto its image in ℚ, and (b) for every A equal to termsConst, the map (x,y) ↦ x^n + 3y^n is injective on ℚ×ℚ for every odd n &gt; 24 + 2A.</p>
+<h2>Proof sketch</h2>
+<p><strong>Step 0 — top-level glue.</strong> <code>w484705.w012600</code> (fueter_polya_integer_implies_full) takes the integer half as a hypothesis <code>h : IntegerStatement</code> and returns <code>⟨h, w484705.w765667⟩ : Statement</code>. So the spine only proves the rational half; <code>IntegerStatement</code> is assumed, not proved here.</p>
+<p><strong>Step 1 — the rational case.</strong> <code>w484705.w765667</code> (fueter_polya_rational_case_holds) is <code>w484705.w118672.mpr ⟨@w439130.v648205.w308999.w574012, @w439130.v648205.w308999.w106459⟩</code>. The bridge <code>w484705.w118672</code> (fueter_polya_rational_case_conjunction) rewrites <code>RationalCase</code> into the internal conjunction <code>(type_of% w574012 ∧ type_of% w106459)</code> as <code>(congrArg RationalStatement w484705.termsConst).trans w484705.w690410</code>. Here <code>w484705.w690410</code> is the <code>rfl</code>-level equality <code>RationalStatement w971689 = (type_of% w574012 ∧ type_of% w106459)</code>, and <code>w484705.termsConst</code> identifies the public constant <code>termsConst</code> with the internal <code>w971689</code> by <code>delta</code> plus the rewrites <code>w484705.w131799</code> and <code>w484705.w036539</code>.</p>
+<p><strong>Step 2 — constant identification.</strong> <code>w484705.w036539</code> (sum_of_two_bounds_eq_reference) is <code>rfl</code>. <code>w484705.w131799</code> (subspace_constant_eq_reference) unfolds <code>subspaceConstant = kappa40 (kappa39 kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36)</code> down to the internal <code>w131799</code> by <code>delta</code> and a rewrite chain through the whole kappa tower: <code>w426207, w326984, w029046, w004418, w112560, w662709, w645805, w994648</code>, each of which is itself a <code>rfl</code> or <code>delta</code>+<code>rw</code> lemma (e.g. <code>w854341</code> for kappa28, <code>w135238</code> for kappa29, <code>w761581</code> for kappa30, <code>w893043</code> for kappa31, <code>w858269</code> for constantZero, <code>w949398</code> for blockSize, <code>w645805</code> for kappa40, <code>w994648</code> for kappa41), recursively down to kappa2…kappa22 and the base constants (<code>w468242</code>, <code>w472919</code>, <code>w780137</code>, <code>w815907</code>, <code>w305122</code>, <code>w295084</code>, <code>w963279</code>, <code>w933082</code>, <code>w066321</code>, <code>w148855</code>, <code>cRel</code>). The recursion <code>kappa18</code> is handled by the pointwise lemma <code>w494067</code>/<code>w499053</code> (induction on the recursion index via <code>funext</code> + equation rewriting). <code>w484705.w685450</code> records <code>NoRatPairing = w906681 ∧ RatInjective = w061301</code> by <code>⟨rfl, rfl⟩</code>.</p>
+<p><strong>Step 3 — NoRatPairing via a Roth/Vojta-style chain.</strong> <code>w574012 : w906681</code> is <code>w089265 w993062 w963168 w199792</code>, where <code>w089265 : w902384 → w306930 → v209832 → w906681</code> is the master implication (body <code>w652370.top</code>, opaque). Its three arguments:</p>
+<ol>
+<li><code>w993062 : w902384 := w039471 _ (w966908.2 w966908.1).2.2</code>. <code>w039471</code> proves the parameterized height-finiteness <code>w462503</code>: it builds the auxiliary polynomial product <code>∏ H ∈ w357067, w947326 H</code>, uses <code>Northcott.finite_le</code> to bound heights, and runs a case analysis (either a contradiction via the product vanishing, or a height inequality closed by <code>w244254</code>). <code>w966908</code> supplies the data <code>w394550 ∧ ∀ h, w393565 h</code> via <code>w420099 v925712</code>.</li>
+<li><code>w963168 : w306930 := w522608 w873343 w925191 w810044 w865944</code>. <code>w522608</code> proves the parameterized derivation lemma <code>w485810</code> by a short argument: extract the witness <code>Ξ</code> from the hypothesis and convert <code>D g / g ∈ O</code> into <code>D z / z ∈ O</code> via <code>valuation_le_one_iff</code>. The four hypotheses are proved elsewhere: <code>w873343</code> (strong induction on the minpoly degree, factoring <code>F = (X - C x) * ∏(X - C y)</code> and a valuation-minimality case split), <code>w925191</code> (valuation transfer using the expansion <code>w696646</code> for <code>D x / x</code>), <code>w810044</code> (coefficient valuation bound via <code>w160095</code>), <code>w865944</code> (critical-point existence via a Hensel-type polynomial <code>G = X * ∏(1 + C (e y) X)</code> and <code>w696538</code>).</li>
+<li><code>w199792 : v209832 := w642079 w963168 (w830669 w165410 v394382) v394382 (w836144 v394382)</code>. <code>w642079</code> proves the parameterized basis dichotomy <code>w302292</code> by a case split on <code>Subsingleton 𝓑.v185394</code>: the subsingleton case gives the integral basis via <code>w958785</code>; otherwise a nontrivial pair <code>![a, b]</code> yields the Roth-type alternative via <code>w042857</code>. Its inputs: <code>w830669</code> (integral basis to valuation existence, using the dual basis <code>w716823</code> and <code>w027036</code>), <code>w165410</code> (integral basis existence, via <code>w656368</code>, <code>w283501</code>, <code>w310928</code>, <code>w476036</code> and a swap argument <code>w627431</code>), <code>v394382</code> (Kähler trace equivalence, <code>w783389</code> applied to a list of inputs), <code>w836144</code> (the Kaehler-trace dimension count via <code>w375223</code>, <code>v361618</code>, <code>w109827</code>).</li>
+</ol>
+<p><strong>Step 4 — RatInjective via the explicit constant.</strong> <code>w106459 : ∀ A, A = w971689 → w061301 (24 + 2 * A)</code> is <code>fun A h =&gt; w462419 A (h ▸ w982453)</code>. The needed hypothesis <code>w982453 : w487288 w971689</code> is <code>Eq.mpr (congrArg w487288 (w347676 w131799)) (w635857 w131799 w824832)</code>: <code>w347676</code> is <code>rfl</code> (sum_two_evals_unfold), <code>w635857</code> proves <code>w010373</code> (any <code>A</code> with property <code>w518217</code> yields <code>w487288 (A 2 1 0 + A 3 1 0)</code>) by splitting <code>r = 3 ∨ r = 4</code>, applying the per-<code>n</code> bound <code>w125221</code>, and comparing exponents with <code>w714934</code> and <code>w893186</code> (radical ≥ 1); <code>w824832</code> verifies that the explicit constant has property <code>w518217</code> via <code>w972596</code> applied to <code>w779158, w797762, w021305, w650896, w645750</code>.</p>
+<p><strong>Step 5 — from the Diophantine bound to injectivity.</strong> <code>w462419</code> proves <code>w349447</code>: given rational pairs <code>(u,v), (u&#39;,v&#39;)</code> with <code>u^n + 3v^n = u&#39;^n + 3v&#39;^n</code>, set <code>D</code> = product of the four denominators, use <code>w242572</code> to write <code>u*D = a</code>, <code>v*D = b</code>, <code>u&#39;*D = c</code>, <code>v&#39;*D = e</code> in ℤ, derive <code>a^n + 3b^n = c^n + 3e^n</code> by <code>linear_combination (D:ℚ)^n * hzw</code>, apply the integer lemma <code>w372016</code> (needs <code>w487288 A</code>, <code>24 + 2A &lt; n</code>, <code>Odd n</code>) to get <code>a = c ∧ b = e</code>, then cancel <code>D ≠ 0</code> with <code>mul_right_cancel₀</code>. <code>w372016</code> itself: if all four are zero, done; otherwise factor out <code>G = gcd(a,b,c,e)</code> via <code>Finset.extract_gcd</code>, cancel <code>G^n</code>, and apply the coprime core <code>w450191</code>.</p>
+<p><strong>Step 6 — assembly.</strong> <code>w765667</code> pairs the two rational components into <code>RationalCase</code>; <code>w012600</code> pairs that with the <code>IntegerStatement</code> hypothesis to give <code>Statement</code>. All kappa-constant identifications are pure <code>delta</code>/<code>rfl</code>/<code>rw</code> bookkeeping showing the public constant tower is definitionally equal to the internal one.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w484705.w012600</code> — Given h : IntegerStatement, conclude Statement := ⟨h, w484705.w765667⟩. <em>(Top-level glue; the integer half is a hypothesis, the spine proves only the rational half.)</em></li>
+<li><code>w484705.w765667</code> — RationalCase := w484705.w118672.mpr ⟨w574012, w106459⟩. <em>(Establishes the rational half from the two internal components.)</em></li>
+<li><code>w484705.w118672</code> — RationalCase = (type_of% w574012 ∧ type_of% w106459) := (congrArg RationalStatement w484705.termsConst).trans w484705.w690410. <em>(Bridge rewriting the public RationalCase into the internal conjunction.)</em></li>
+<li><code>w484705.w690410</code> — RationalStatement w971689 = (type_of% w574012 ∧ type_of% w106459) := rfl. <em>(Definitional unfolding at the internal constant.)</em></li>
+<li><code>w484705.termsConst</code> — termsConst = w971689 := delta; rw [w484705.w131799, w484705.w036539]. <em>(Identifies the public constant with its internal twin.)</em></li>
+<li><code>w484705.w131799</code> — subspaceConstant = w131799 by delta and a rewrite chain through kappa28…kappa41, constantZero, blockSize. <em>(Unfolds the kappa tower to the internal version.)</em></li>
+<li><code>w484705.w036539</code> — sumOfTwoBounds = w036539 := rfl. <em>(Identifies the two-point sum of bounds.)</em></li>
+<li><code>w484705.w685450</code> — NoRatPairing = w906681 ∧ RatInjective = w061301 := ⟨rfl, rfl⟩. <em>(Identifies the two rational predicates with their internal twins.)</em></li>
+<li><code>w439130.v648205.w308999.w574012</code> — w906681 := w089265 w993062 w963168 w199792. <em>(Assembles NoRatPairing from the three internal props.)</em></li>
+<li><code>w439130.v648205.w308999.w089265</code> — w902384 → w306930 → v209832 → w906681 := w652370.top. <em>(Master implication (opaque body).)</em></li>
+<li><code>w439130.v648205.w308999.w993062</code> — w902384 := w039471 _ (w966908.2 w966908.1).2.2. <em>(Specializes the parameterized height-finiteness theorem.)</em></li>
+<li><code>w439130.v648205.w308999.w039471</code> — w462503, proved via Northcott.finite_le and an auxiliary polynomial product ∏ w947326 H. <em>(Parameterized height-finiteness theorem.)</em></li>
+<li><code>w439130.v648205.w308999.w963168</code> — w306930 := w522608 w873343 w925191 w810044 w865944. <em>(Applies the parameterized derivation lemma to four V-family theorems.)</em></li>
+<li><code>w439130.v648205.w308999.w522608</code> — w485810, proved by extracting the witness Ξ and converting via valuation_le_one_iff. <em>(Parameterized derivation lemma.)</em></li>
+<li><code>w439130.v648205.w308999.w199792</code> — v209832 := w642079 w963168 (w830669 w165410 v394382) v394382 (w836144 v394382). <em>(Applies the parameterized basis-dichotomy theorem.)</em></li>
+<li><code>w439130.v648205.w308999.w642079</code> — w302292, proved by a case split on Subsingleton 𝓑.v185394. <em>(Parameterized basis-dichotomy theorem.)</em></li>
+<li><code>w439130.v648205.w308999.w106459</code> — ∀ A, A = w971689 → w061301 (24 + 2A) := fun A h =&gt; w462419 A (h ▸ w982453). <em>(The RatInjective half of RationalCase.)</em></li>
+<li><code>w439130.v648205.w308999.w982453</code> — w487288 w971689 := Eq.mpr (congrArg w487288 (w347676 w131799)) (w635857 w131799 w824832). <em>(Shows the explicit constant satisfies the Diophantine hypothesis.)</em></li>
+<li><code>w439130.v648205.w308999.w635857</code> — w010373: from w518217 A deduce w487288 (A 2 1 0 + A 3 1 0), splitting r = 3 or 4 via w125221, w714934, w893186. <em>(Turns the subspace-constant property into the Diophantine bound.)</em></li>
+<li><code>w439130.v447140.v804606.w824832</code> — w518217 (explicit constant) := w972596 w779158 w797762 w021305 w650896 w645750. <em>(Verifies the explicit subspace constant has the required property.)</em></li>
+<li><code>w439130.v648205.w308999.w462419</code> — w349447: clears denominators via w242572, linear_combination, then applies w372016 and cancels D. <em>(Reduces rational injectivity of x^n + 3y^n to the integer uniqueness lemma.)</em></li>
+<li><code>w439130.v648205.w308999.w372016</code> — For w487288 A, odd n &gt; 24 + 2A, a^n + 3b^n = c^n + 3e^n imply a = c ∧ b = e, via Finset.extract_gcd and w450191. <em>(Core number-theoretic uniqueness lemma.)</em></li>
+<li><code>w439130.v648205.w308999.w347676</code> — w036539 A = A 2 1 0 + A 3 1 0 := rfl. <em>(Unfolds the two-point sum (used in w982453).)</em></li>
+<li><code>w439130.v648205.w308999.w242572</code> — If q.den ∣ m then ∃ k : ℤ, (k : ℚ) = q * m. <em>(Denominator-clearing helper in w462419.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding: delta/rfl/rw chains identify the public kappa tower with the internal constants (w131799, termsConst, w036539, w685450).</li>
+<li>Transport along equalities: congrArg RationalStatement / congrArg w487288 and Eq.mpr to move between public and internal statements.</li>
+<li>Master implication chain: w089265 combines height-finiteness, the derivation lemma, and the basis dichotomy into NoRatPairing.</li>
+<li>Northcott height finiteness (Northcott.finite_le) plus an auxiliary polynomial product to prove the parameterized height-finiteness w039471.</li>
+<li>Valuation/derivation transfer: strong induction on minpoly degree (w873343), valuation-minimality case splits, Hensel-type root lifting (w865944, w696538).</li>
+<li>Case split on Subsingleton basis to prove the basis dichotomy w642079.</li>
+<li>Denominator clearing with linear_combination (w462419) and gcd reduction via Finset.extract_gcd (w372016).</li>
+<li>Recursion-by-equation proofs for the recursive constant kappa18 (w499053, induction on the index).</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>Roughly 50 declarations (w484705.cRel, w004418, w029046, w051587, w066321, w087953, w112560, w148855, w235643, w248940, w295084, w305122, w326709, w326984, w376178, w391680, w414760, w420466, w426207, w435140, w457337, w465163, w468242, w472919, w493496, w494067, w530183, w540520, w645805, w662709, w710829, w712664, w761581, w780044, w780137, w786239, w815907, w818331, w823957, w851471, w852908, w854341, w858269, w893043, w898457, w907265, w933082, w949398, w951485, w963279, w970884, w994648) are pure rfl/delta bookkeeping showing the public constant tower is definitionally equal to the internal one; they carry no mathematical content.</li>
+<li>w484705.w685450, w484705.w036539, w484705.w690410 and w347676 are trivial restatement lemmas (rfl-level); they exist only to bridge public and internal names.</li>
+<li>The actual mathematical content is concentrated in w039471, w873343, w925191, w810044, w865944, w522608, w642079, w830669, w165410, w836144, w635857, w462419 and w372016.</li>
+<li>The constants themselves (comparisonConstant, auxiliaryConstant, kappa1…kappa41) are enormous nested exponentials; their size is irrelevant to the proof structure since everything is definitional.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w484705.w118672</code> — Since termsConst, sumOfTwoBounds, subspaceConstant and the internal w971689/w036539/w131799 are all plain defs, the whole bridge RationalCase = (type_of% w574012 ∧ type_of% w106459) is likely provable by a single rfl/delta, collapsing w118672, w690410, termsConst, w131799 and w036539 into one step.</li>
+<li><code>w484705.w685450</code> — A conjunction of two rfl equalities; the two predicates are literally the same definition, so this lemma could be inlined wherever used.</li>
+<li><code>w484705.w131799</code> — The 8-lemma rewrite chain (and the ~40 kappa identifications beneath it) only re-proves definitional equality; a single delta/rfl (or <code>unfold</code> + <code>rfl</code>) would replace the entire tower of restatement lemmas.</li>
+<li><code>w439130.v648205.w308999.w347676</code> — Pure rfl wrapper around the definition of sumOfTwoBounds; unnecessary as a named theorem.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+
+<li>The body of w652370.top (the actual proof of the master implication w902384 → w306930 → v209832 → w906681) is opaque, so the precise way the three props combine into NoRatPairing is not reconstructed.</li>
+<li>Several statements are defined via opaque predicates: w518217 (computable_bound_family), w485810 (the hypothesis of w522608), w302292 (hypotheses of w642079), w462503 (property of G in w039471), w010373 (property in w635857), and the internals of w971689 (natural_number_from_triple_eval).</li>
+<li>Auxiliary opaque identifiers remain unresolved: w820413, w224273, w285502, w260052, check_decode_match, and the evaluation predicate inside w982453.</li>
+<li>The exact argument shapes of w966908 and the projections used to instantiate w039471 are only partially unpacked.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

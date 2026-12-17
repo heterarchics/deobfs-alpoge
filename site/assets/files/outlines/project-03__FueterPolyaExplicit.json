@@ -1,0 +1,170 @@
+{
+ "spine": "project-03__FueterPolyaExplicit",
+ "project": "project-03",
+ "statement": "FueterPolyaExplicit",
+ "status": "ok",
+ "glossary_refs": 47,
+ "result": {
+  "statement_plain": "For every odd natural number n with (fun x => 2^x)^[6](421) ≤ n — i.e. n at least the six-fold iterated exponential tower 2^(2^(2^(2^(2^(2^421))))) — the map (a, b) ↦ a^n + 3·b^n from ℚ × ℚ to ℚ is injective.",
+  "definitions": [
+   {
+    "lean": "FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom",
+    "proposed_name": "InjectiveFrom",
+    "meaning": "InjectiveFrom z: for every odd n with (fun x => 2^x)^[6](z) ≤ n, the map p ↦ p.1^n + 3·p.2^n on ℚ × ℚ is injective."
+   },
+   {
+    "lean": "FueterPolyaExplicit.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The public goal: InjectiveFrom 421."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w920831",
+    "proposed_name": "injective_power_sum_property",
+    "meaning": "For z, for all odd n with iterated 2^x applied 6 times to z ≤ n, the map (p,q) ↦ p^n + 3q^n is injective on ℚ×ℚ (internal twin of InjectiveFrom, definitionally identical)."
+   },
+   {
+    "lean": "w351061.w719260",
+    "proposed_name": "iterated_power_tower_w719260",
+    "meaning": "Tower-of-exponentials function: f(0,x)=x, f(h+1,x)=2^f(h,x)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w645805",
+    "proposed_name": "bound_A_shifted",
+    "meaning": "Computes a bound by evaluating A at a shifted argument plus a quadratic term: A n d ((t+1)*(C(n,2)+1)) + 2n²."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w487288",
+    "proposed_name": "sum_zero_integer_bound",
+    "meaning": "Diophantine bound: for integer vectors of length 3 or 4 summing to zero with no proper subsum equal to zero and gcd 1, each entry is bounded by exp(A) times the product of prime factors of the total product, raised to the 4th power."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w349447",
+    "proposed_name": "diophantine_implies_main_w349447",
+    "meaning": "For every natural number A, if the integer bound condition sum_zero_integer_bound A holds, then the main statement w061301 holds at parameter 24 + 2A."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w518217",
+    "proposed_name": "computable_bound_family",
+    "meaning": "A function A : ℕ → ℕ → ℕ → ℕ satisfies a uniform bound property P for all n ≥ 2, where P depends on n, d, t, and A n d t."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w634511",
+    "proposed_name": "uniform_height_bound_w634511",
+    "meaning": "A function A : ℕ→ℕ→ℕ→ℕ gives, for each n≥2, d, t, a valid constant in the height bound property."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w372016",
+    "proposed_name": "unique_decomposition",
+    "meaning": "If a^n + 3b^n = c^n + 3e^n with odd n, then a=c and b=e (no coprimality needed)."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w223513.w685450",
+    "claim": "FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom = w439130.v648205.w308999.w920831, by rfl.",
+    "role": "Anchor identifying the public predicate with its internal twin (fueter_polya_def_matches_reference)."
+   },
+   {
+    "lean": "w223513.w118672",
+    "claim": "FueterPolyaExplicit.Statement = (type_of% @w439130.v648205.w308999.w884596), via congrFun w223513.w685450 421.",
+    "role": "Rewrites the public goal at 421 into the internal proposition injective_power_sum_property 421 (fueter_polya_statement_unfolds)."
+   },
+   {
+    "lean": "w223513.w765667",
+    "claim": "FueterPolyaExplicit.Statement := w223513.w118672.mpr w439130.v648205.w308999.w884596.",
+    "role": "Final glue theorem (fueter_polya_proved)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w884596",
+    "claim": "injective_power_sum_property 421 := injective_property_for_large_z 421 le_rfl.",
+    "role": "Instantiates the general lemma at z = 421 (injective_property_at_421)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w711713",
+    "claim": "For all z ≥ 421, injective_power_sum_property z: writing z = y + 401, applies diophantine_main_result_instance at the tower height 2^2^iterated_power_tower_w719260 4 (y+400), fed by bounded_triple_implies_property (transformed_array_property bound_A_shifted applied to uniform_height_bound_via_composition, sum_zero_vector_height_bound_w797762, height_drop_coordinate_bound_main, discriminant_log_identity_main_result, main_theorem_instance_m50041) with the numeric bound from nested_level4_400_bound, and converts the iterate bound via iterate_pow_two_eq, nat_leq_tower_function, tower_function_add_monotonicity, double_exponential_inequality_w389733.",
+    "role": "Main workhorse: reduces the goal to a large explicit tower and invokes the deep injectivity machinery (injective_property_for_large_z)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w462419",
+    "claim": "diophantine_implies_main_w349447: given a bound B with sum_zero_integer_bound B, for every odd n ≥ B the map (a,b) ↦ a^n + 3b^n on ℚ × ℚ is injective. Proof: clear denominators to a common D, lift u,v,u',v' to integers a,b,c,e with a^n + 3b^n = c^n + 3e^n, apply the integer-uniqueness theorem unique_decomposition to get a = c, b = e, then cancel D.",
+    "role": "The deep rational injectivity theorem; reduces rational solutions to integer solutions (diophantine_main_result_instance)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w634733",
+    "claim": "From computable_bound_family A and the small bound ∀ n ≤ 3, A n 1 0 ≤ B, produces sum_zero_integer_bound B (the hypothesis needed by diophantine_main_result_instance).",
+    "role": "Bridge converting the constructed family A into the numeric bound B (bounded_triple_implies_property)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w972596",
+    "claim": "From uniform_height_bound_w634511 A, sum_zero_vector_height_bound_w108576, height_drop_coordinate_bound_w112082, discriminant_log_identity_statement, some_nonnegativity_property, produces computable_bound_family (bound_A_shifted A): a height/degree bound for the shifted family over number fields, proved by a case split on a key inequality involving degree_weight_finsupp, Real.log and the discriminant.",
+    "role": "Builds the structured family needed by bounded_triple_implies_property from five base facts (transformed_array_property)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w645837",
+    "claim": "For 20 ≤ y, n ≤ y, d ≤ y: equiv_structure 4 y 400 (bound_A_shifted (helper_composition_with_zero_function five_arg_natural_function_composition six_times_product_bound two_d_times_d_plus_one cubic_exp_bound six_times_product_bound two_d_plus_two) n d 0).",
+    "role": "Key numeric estimate supplying the bound hypothesis of bounded_triple_implies_property (nested_level4_400_bound)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w582772",
+    "claim": "uniform_height_bound_w634511 (helper_composition_with_zero_function five_arg_natural_function_composition six_times_product_bound two_d_times_d_plus_one cubic_exp_bound six_times_product_bound two_d_plus_two), assembled from a long list of base results.",
+    "role": "Base fact: the constructed family satisfies uniform_height_bound_w634511 (uniform_height_bound_via_composition)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w797762",
+    "claim": "sum_zero_vector_height_bound_w108576: for a number field K with n≥2 and a sum-zero vector satisfying no proper subsum vanishes, there exist T and index shifts giving a log-discriminant identity and a height inequality (via product/sum formulas over infinite and finite places).",
+    "role": "Base fact supplying the w108576 hypothesis of transformed_array_property (sum_zero_vector_height_bound_w797762)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w021305",
+    "claim": "height_drop_coordinate_bound_w112082: for a sum-zero vector x of length n+1 satisfying w820413, comparing heights height_product_w126728/degree_weight_finsupp of x and its shifted tail over infinite and finite places changes height by at most log n.",
+    "role": "Base fact supplying the w112082 hypothesis of transformed_array_property (height_drop_coordinate_bound_main)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w650896",
+    "claim": "discriminant_log_identity_statement: height_bound_with_discriminant_w767044 (unit_vector_matrix (K := K) n) = 1 + Real.log |(discr K : ℝ)| (the sup_height_over_rows correction term vanishes).",
+    "role": "Base fact supplying the w602839 hypothesis of transformed_array_property (discriminant_log_identity_main_result)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w645750",
+    "claim": "some_nonnegativity_property: existence of a nonnegative quantity bounded by the place-wise suprema, using |discr K| ≥ 1 and absolute norms ≥ 1.",
+    "role": "Base fact supplying the w672945 hypothesis of transformed_array_property (main_theorem_instance_m50041)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w168711",
+    "claim": "(fun x => 2^x)^[h] z = iterated_power_tower_w719260 h z, by induction on h.",
+    "role": "Identifies the Lean iterate in the goal with the explicit tower function (iterate_pow_two_eq)."
+   },
+   {
+    "lean": "w439130.E.w980052.w742445",
+    "claim": "y ≤ iterated_power_tower_w719260 h y.",
+    "role": "Lower bound on the tower, used in the omega chain (nat_leq_tower_function)."
+   },
+   {
+    "lean": "w439130.E.w980052.w808776",
+    "claim": "iterated_power_tower_w719260 h y + c ≤ iterated_power_tower_w719260 h (y + c), by induction on h using c < 2^c.",
+    "role": "Monotonicity of the tower in its argument, comparing y+400 with z = y+401 (tower_function_add_monotonicity)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w389733",
+    "claim": "If 2 ≤ u and u + 1 ≤ v then 24 + 2·2^2^u < 2^2^v.",
+    "role": "Final arithmetic gap showing n exceeds the tower height supplied to diophantine_main_result_instance (double_exponential_inequality_w389733)."
+   }
+  ],
+  "proof_outline": "The public goal `FueterPolyaExplicit.Statement` is by definition `InjectiveFrom 421`: for every odd n with (fun x => 2^x)^[6](421) ≤ n, the map (a,b) ↦ a^n + 3b^n on ℚ × ℚ is injective.\n\n1. **Unfolding to the internal twin.** The anchor `w223513.w685450` (proved by `rfl`) identifies `InjectiveFrom` with the internal definition `w439130.v648205.w308999.w920831` (`injective_power_sum_property`). Applying `congrFun ... 421` gives `w223513.w118672 : Statement = (type_of% @w439130.v648205.w308999.w884596)`, so the goal is equivalent to the internal proposition `injective_power_sum_property 421`. The glue theorem `w223513.w765667` (`fueter_polya_proved`) then closes the public statement via `w223513.w118672.mpr w884596`.\n\n2. **The internal proof at 421.** `w439130.v648205.w308999.w884596 : injective_power_sum_property 421` is just the general lemma `w439130.v648205.w308999.w711713` (`injective_property_for_large_z`) instantiated at `z = 421` with `le_rfl`.\n\n3. **The workhorse lemma.** `w711713 (z) (hz : 421 ≤ z) : injective_power_sum_property z` takes an odd n with `(fun x => 2^x)^[6] z ≤ n`, writes `z = y + 401`, and must produce injectivity. It invokes the deep theorem `w439130.v648205.w308999.w462419` (`diophantine_main_result_instance`) at the explicit tower height `B := 2 ^ 2 ^ iterated_power_tower_w719260 4 (y + 400)`. From its body we now see that `w462419` proves `w349447` (`diophantine_implies_main_w349447`), which reads: given `B` with `sum_zero_integer_bound B`, for every odd `n ≥ B` the rational map is injective — its proof clears denominators to a common `D`, lifts the two rational pairs to integers `a,b,c,e` with `a^n + 3b^n = c^n + 3e^n`, applies the integer-uniqueness theorem `w372016` (`unique_decomposition`: a^n + 3b^n = c^n + 3e^n with odd n ⇒ a = c ∧ b = e, no coprimality needed) to conclude `a = c`, `b = e`, and cancels `D`.\n\n4. **Producing the bound `sum_zero_integer_bound B`.** This is `w634733` (`bounded_triple_implies_property`), which converts a structured family `A` with `computable_bound_family A` plus the small bound `∀ n ≤ 3, A n 1 0 ≤ B` into `sum_zero_integer_bound B`. The family is the shifted construction `bound_A_shifted A` (with `bound_A_shifted A n d t = A n d ((t+1)·(n.choose 2 + 1)) + 2·n·n`), and `computable_bound_family (bound_A_shifted A)` is built by `w972596` (`transformed_array_property`) from five base facts: `w582772 : uniform_height_bound_w634511 A`, `w797762 : sum_zero_vector_height_bound_w108576`, `w021305 : height_drop_coordinate_bound_w112082`, `w650896 : discriminant_log_identity_statement`, `w645750 : some_nonnegativity_property`. The small bound comes from `w363232.w645837` (`nested_level4_400_bound`), the numeric estimate `equiv_structure 4 y 400 (bound_A_shifted (...) n d 0)` valid for `20 ≤ y`, `n ≤ y`, `d ≤ y` (side conditions discharged by `omega`).\n\n5. **Matching the iterate bound.** The hypothesis `(fun x => 2^x)^[6] z ≤ n` is rewritten via `w168711` (`iterate_pow_two_eq`) into `iterated_power_tower_w719260 6 z ≤ n`. Since `z = y + 401`, monotonicity `w808776` (`tower_function_add_monotonicity`) and the lower bound `w742445` (`nat_leq_tower_function`) place the height-4 tower over `y + 400` below the relevant level, and the strict gap `w389733` (`double_exponential_inequality_w389733`, valid for `2 ≤ u`, `u + 1 ≤ v`) shows `24 + 2·2^2^u < 2^2^v`, exactly the inequality `diophantine_main_result_instance` needs on n. The final term is `(w389733 (le_trans (by omega) (w742445 4 (y+400))) (w808776 4 (y+400) 1)).trans_le le`.\n\nIn summary: the public theorem is the internal proposition `injective_power_sum_property 421` up to `rfl`, proved by the general `z ≥ 421` lemma `injective_property_for_large_z`, which reduces the problem to the deep rational injectivity theorem `diophantine_main_result_instance` (itself a denominator-clearing lift of the integer uniqueness `unique_decomposition`) at an explicit iterated-exponential tower, with all side conditions supplied by the tower lemmas `iterate_pow_two_eq`/`iterated_power_tower_w719260`/`nat_leq_tower_function`/`tower_function_add_monotonicity`/`double_exponential_inequality_w389733` and the base-fact chain `uniform_height_bound_via_composition, sum_zero_vector_height_bound_w797762, height_drop_coordinate_bound_main, discriminant_log_identity_main_result, main_theorem_instance_m50041 → transformed_array_property → bounded_triple_implies_property` together with the numeric estimate `nested_level4_400_bound`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "The definitions of the opaque predicates w061301 (the 'main statement' in diophantine_implies_main_w349447), w820413 (the side condition on sum-zero vectors in the height lemmas), w387988.w729694 (the Ramsey-type conclusion of ramsey_property_upper_bound), and w285502 were not provided; they are only visible at their usage sites.",
+   "The precise quantifier structure of nat_leq_tower_function (whether h ranges over all ℕ) is assumed from its signature.",
+   "The exact body of unique_decomposition (w372016) was not requested; its statement is taken from the glossary entry."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 8942,
+  "total_tokens": 18810,
+  "completion_tokens": 9868,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5034
+  }
+ }
+}

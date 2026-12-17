@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/mv_poly_ring_hom_ext_3vars.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/mv_poly_ring_hom_ext_3vars.lean (project-05; old path P/M51430.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M51430.lean" data-proposed="Modules/mv_poly_ring_hom_ext_3vars.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/mv_poly_ring_hom_ext_3vars.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/mv_poly_ring_hom_ext_3vars.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M51430.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/mv_poly_ring_hom_ext_3vars.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M51430.lean</code> · old module <code>P.M51430</code> · proposed module <code>Modules.mv_poly_ring_hom_ext_3vars</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">114 lines</span>
+    <span class="pill">6,357 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/no_bivariate_bijection.html">Modules/no_bivariate_bijection.lean</a> <span class="small muted">old: P/M89084.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/derivation_from_split_ring_hom.html">Modules/derivation_from_split_ring_hom.lean</a> <span class="small muted">old: P/M50050.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u211088"><span class="mini-kind">theorem</span> mv_poly_ring_hom_ext_3vars</a></li><li><a href="#u211089"><span class="mini-kind">theorem</span> poly_eval_degree_lt_3_expansion</a></li><li><a href="#u211090"><span class="mini-kind">theorem</span> multivariate_aeval_transfer</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u211088" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u211088">mv_poly_ring_hom_ext_3vars</a><code class="decl-old">w439130.v648205.w308999.v748001.w561601</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M51430.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem mv_poly_ring_hom_ext_3vars {S : Type*} [Semiring S] {g h : MvPolynomial (Fin 3) ℚ →+* S}
+    (h₀ : g (.X 0) = h (.X 0)) (h₁ : g (.X 1) = h (.X 1)) (h₂ : g (.X 2) = h (.X 2)) : g = h</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w561601 {S : Type*} [Semiring S] {g h : MvPolynomial (Fin 3) ℚ →+* S}
+    (h₀ : g (.X 0) = h (.X 0)) (h₁ : g (.X 1) = h (.X 1)) (h₂ : g (.X 2) = h (.X 2)) : g = h</pre></details><div class="docstring"><p class="stmt">Two ring homomorphisms from multivariate polynomials in 3 variables over ℚ agreeing on all generators X₀, X₁, X₂ are equal.</p><p class="mean">Extensionality of ring homomorphisms from 3-variable polynomial rings.</p></div><div class="decl-meta small muted">lines 14–18 · proof 175 B · sig 181 B · tags: mv_polynomial, ring_homomorphism, extensionality</div></section><section class="decl" id="u211089" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u211089">poly_eval_degree_lt_3_expansion</a><code class="decl-old">w439130.v648205.w308999.v748001.w088762</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M51430.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem poly_eval_degree_lt_3_expansion {K : Type} [Field K] (φ : E →+* K) (s : K) (r : E[X])
+    (hr : r.degree &lt; 3) :
+    r.eval₂ φ s = ∑ i ∈ Finset.range 3, φ (r.coeff i) * s ^ i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w088762 {K : Type} [Field K] (φ : E →+* K) (s : K) (r : E[X])
+    (hr : r.degree &lt; 3) :
+    r.eval₂ φ s = ∑ i ∈ Finset.range 3, φ (r.coeff i) * s ^ i</pre></details><div class="docstring"><p class="stmt">For a polynomial r of degree &lt; 3 over E mapped via φ into K, evaluating at_matrix_step_filtration_foundations s equals the sum of φ(coeff_i)·s^i for i = 0,1,2.</p><p class="mean">Expands evaluation of a low-degree polynomial via ring homomorphism.</p></div><div class="decl-meta small muted">lines 20–26 · proof 118 B · sig 169 B · tags: polynomial, evaluation, ring_homomorphism</div></section><section class="decl" id="u211090" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u211090">multivariate_aeval_transfer</a><code class="decl-old">w439130.v648205.w308999.v748001.v748800</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M51430.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem multivariate_aeval_transfer {K : Type} [Field K] [CharZero K] (f : bivariate_poly_over_rat) (a b : ℚ) (hab : a ≠ b) (φ : E →+* K)
+    (s : K) (hs : s ^ 3 * φ (ι (f - C (C b))) = φ (ι (f - C (C a))))
+    (hind : ∀ r : E[X], r.degree &lt; 3 → r.eval₂ φ s = 0 → r = 0) (F : Type) [Field F] [CharZero F]
+    (p : Fin 3 → F) (hp : p 2 ^ 3 * (aevalAeval (p 0) (p 1) f - b) = aevalAeval (p 0) (p 1) f - a)
+    (R : MvPolynomial (Fin 3) ℚ) (hR : MvPolynomial.aeval ![φ (ι (C X)), φ (ι X), s] R = 0) :
+    MvPolynomial.aeval p R = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v748800 {K : Type} [Field K] [CharZero K] (f : w260135) (a b : ℚ) (hab : a ≠ b) (φ : E →+* K)
+    (s : K) (hs : s ^ 3 * φ (ι (f - C (C b))) = φ (ι (f - C (C a))))
+    (hind : ∀ r : E[X], r.degree &lt; 3 → r.eval₂ φ s = 0 → r = 0) (F : Type) [Field F] [CharZero F]
+    (p : Fin 3 → F) (hp : p 2 ^ 3 * (aevalAeval (p 0) (p 1) f - b) = aevalAeval (p 0) (p 1) f - a)
+    (R : MvPolynomial (Fin 3) ℚ) (hR : MvPolynomial.aeval ![φ (ι (C X)), φ (ι X), s] R = 0) :
+    MvPolynomial.aeval p R = 0</pre></details><div class="docstring"><p class="stmt">If a multivariate polynomial R over ℚ vanishes at_matrix_step_filtration_foundations a certain evaluation in field_witt_vector_filtration_main K, then it also vanishes at_matrix_step_filtration_foundations a corresponding evaluation in field_witt_vector_filtration_main F.</p><p class="mean">Transfers polynomial vanishing from one field_witt_vector_filtration_main to another via shared algebraic relations.</p></div><div class="decl-meta small muted">lines 28–114 · proof 4984 B · sig 521 B · tags: multivariate-polynomial, aeval, field-transfer, algebraic</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u211088" data-anchor="u211088">mv_poly_ring_hom_ext_3vars</a><a href="#u211089" data-anchor="u211089">poly_eval_degree_lt_3_expansion</a><a href="#u211090" data-anchor="u211090">multivariate_aeval_transfer</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

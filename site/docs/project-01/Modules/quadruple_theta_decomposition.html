@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/quadruple_theta_decomposition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/quadruple_theta_decomposition.lean (project-01; old path P/M52658.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M52658.lean" data-proposed="Modules/quadruple_theta_decomposition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/quadruple_theta_decomposition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/quadruple_theta_decomposition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M52658.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/quadruple_theta_decomposition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M52658.lean</code> · old module <code>P.M52658</code> · proposed module <code>Modules.quadruple_theta_decomposition</code></p>
+  <div class="module-badges">
+    <span class="pill">18 declarations</span>
+    <span class="pill">279 lines</span>
+    <span class="pill">15,597 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/cyclotomic_subalgebra.html">Modules/cyclotomic_subalgebra.lean</a> <span class="small muted">old: P/M00652.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/canonical_derivation.html">Modules/canonical_derivation.lean</a> <span class="small muted">old: P/M23187.lean</span></li><li><a href="../../../docs/project-01/Modules/lift_preserves_existence_root_main.html">Modules/lift_preserves_existence_root_main.lean</a> <span class="small muted">old: P/M70243.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u67050"><span class="mini-kind">def</span> sign_vector_def_gaussian_theta_transformations</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">17</span></h3><ul><li><a href="#u67038"><span class="mini-kind">theorem</span> measure_reindexing</a></li><li><a href="#u67039"><span class="mini-kind">theorem</span> even_sum_sign_flip</a></li><li><a href="#u67040"><span class="mini-kind">theorem</span> sum_first_component_even</a></li><li><a href="#u67041"><span class="mini-kind">theorem</span> sum_second_component_even</a></li><li><a href="#u67042"><span class="mini-kind">theorem</span> shifted_theta_identity</a></li><li><a href="#u67043"><span class="mini-kind">theorem</span> product_shifted_theta_identity</a></li><li><a href="#u67044"><span class="mini-kind">theorem</span> main_decomposition_existence_gaussian_theta_transformations</a></li><li><a href="#u67045"><span class="mini-kind">theorem</span> bilinear_sum_identity</a></li><li><a href="#u67046"><span class="mini-kind">theorem</span> triple_sum_identity_gaussian_theta_transformations</a></li><li><a href="#u67047"><span class="mini-kind">theorem</span> vec4_index_access</a></li><li><a href="#u67048"><span class="mini-kind">theorem</span> weighted_bilinear_sum_identity</a></li><li><a href="#u67049"><span class="mini-kind">theorem</span> triple_sum_exchange_gaussian_theta_transformations</a></li><li><a href="#u67051"><span class="mini-kind">theorem</span> sign_vector_entries_are_pm_one</a></li><li><a href="#u67052"><span class="mini-kind">theorem</span> sign_sum_product_identity</a></li><li><a href="#u67053"><span class="mini-kind">theorem</span> sign_sum_scaled_identity</a></li><li><a href="#u67054"><span class="mini-kind">theorem</span> quadruple_theta_decomposition</a></li><li><a href="#u67055"><span class="mini-kind">theorem</span> quadruple_theta_vanishing_identity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u67038" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67038">measure_reindexing</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w100396</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem measure_reindexing {ι Q : Type*} [Fintype ι] [Fintype Q] {M : ℕ} (q : ι → Q) (l : ι → ℂ)
+    (hl : ∀ p, l p ∈ cyclotomic_subalgebra M) :
+    ∃ L : Q → ℂ, (∀ x, L x ∈ cyclotomic_subalgebra M) ∧ ∀ F : Q → ℂ, ∑ p, l p * F (q p) = ∑ x, L x * F x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w100396 {ι Q : Type*} [Fintype ι] [Fintype Q] {M : ℕ} (q : ι → Q) (l : ι → ℂ)
+    (hl : ∀ p, l p ∈ w010622 M) :
+    ∃ L : Q → ℂ, (∀ x, L x ∈ w010622 M) ∧ ∀ F : Q → ℂ, ∑ p, l p * F (q p) = ∑ x, L x * F x</pre></details><div class="docstring"><p class="stmt">Given weights l on ι valued in cyclotomic_subalgebra M, there exists a reindexed measure L on Q preserving the summation identity.</p><p class="mean">Allows reindexing weighted sums through a map q : ι → Q.</p></div><div class="decl-meta small muted">lines 15–25 · proof 274 B · sig 257 B · tags: measure, reindexing, summation</div></section><section class="decl" id="u67039" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67039">even_sum_sign_flip</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w255978</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem even_sum_sign_flip (ε n : Fin 4 → ℤ) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hn : Even (∑ i, n i)) :
+    Even (∑ i, ε i * n i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w255978 (ε n : Fin 4 → ℤ) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hn : Even (∑ i, n i)) :
+    Even (∑ i, ε i * n i)</pre></details><div class="docstring"><p class="stmt">If ∑ n_i is even and each ε_i = ±1, then ∑ ε_i · n_i is also even.</p><p class="mean">Flipping signs of even-sum integers preserves parity.</p></div><div class="decl-meta small muted">lines 27–41 · proof 461 B · sig 141 B · tags: parity, even, sign_flip</div></section><section class="decl" id="u67040" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67040">sum_first_component_even</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w586508</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem sum_first_component_even {M : ℕ} {a b c d : w935068 g M} (h : even_sum_of_four_quadruples a b c d) (j : Fin g) :
+    Even (∑ i, ((((![a, b, c, d] : Fin 4 → w935068 g M) i).1 j : ℕ) : ℤ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w586508 {M : ℕ} {a b c d : w935068 g M} (h : w974279 a b c d) (j : Fin g) :
+    Even (∑ i, ((((![a, b, c, d] : Fin 4 → w935068 g M) i).1 j : ℕ) : ℤ))</pre></details><div class="docstring"><p class="stmt">Under hypothesis h_step_submodule_rank_defects on a,b,c,d_langlands_T_sequence_bounds, the sum over i of the j-th first-component of ![a,b,c,d_langlands_T_sequence_bounds] is even.</p><p class="mean">Parity lemma for first components of a quadruple.</p></div><div class="decl-meta small muted">lines 43–47 · proof 84 B · sig 176 B · tags: parity, even, components</div></section><section class="decl" id="u67041" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67041">sum_second_component_even</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w200886</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem sum_second_component_even {M : ℕ} {a b c d : w935068 g M} (h : even_sum_of_four_quadruples a b c d) (j : Fin g) :
+    Even (∑ i, ((((![a, b, c, d] : Fin 4 → w935068 g M) i).2 j : ℕ) : ℤ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w200886 {M : ℕ} {a b c d : w935068 g M} (h : w974279 a b c d) (j : Fin g) :
+    Even (∑ i, ((((![a, b, c, d] : Fin 4 → w935068 g M) i).2 j : ℕ) : ℤ))</pre></details><div class="docstring"><p class="stmt">Under hypothesis h_step_submodule_rank_defects on a,b,c,d_langlands_T_sequence_bounds, the sum over i of the j-th second-component of ![a,b,c,d_langlands_T_sequence_bounds] is even.</p><p class="mean">Parity lemma for second components of a quadruple.</p></div><div class="decl-meta small muted">lines 49–53 · proof 84 B · sig 176 B · tags: parity, even, components</div></section><section class="decl" id="u67042" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67042">shifted_theta_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w078322</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem shifted_theta_identity {M : ℕ} (s : Multiset (Fin g)) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (c : w935068 g M) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) (z : Fin g → ℂ) :
+    shifted_lattice_sum s τ (fun j =&gt; ((ε * ((c.1 j : ℕ) : ℤ) : ℤ) : ℝ) / M)
+        (fun j =&gt; z j + ((ε * ((c.2 j : ℕ) : ℤ) : ℤ) : ℂ) / M) =
+      (ε : ℂ) ^ s.card * rational_point_lattice_term s M τ ((ε : ℂ) • z) c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w078322 {M : ℕ} (s : Multiset (Fin g)) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (c : w935068 g M) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) (z : Fin g → ℂ) :
+    w909634 s τ (fun j =&gt; ((ε * ((c.1 j : ℕ) : ℤ) : ℤ) : ℝ) / M)
+        (fun j =&gt; z j + ((ε * ((c.2 j : ℕ) : ℤ) : ℤ) : ℂ) / M) =
+      (ε : ℂ) ^ s.card * w970752 s M τ ((ε : ℂ) • z) c</pre></details><div class="docstring"><p class="stmt">A theta-like function with shifted arguments equals ε^|s| times another function evaluated at_matrix_step_filtration_foundations scaled input.</p><p class="mean">Relates shifted theta functions to scaled versions.</p></div><div class="decl-meta small muted">lines 55–74 · proof 569 B · sig 386 B · tags: theta, shift, identity</div></section><section class="decl" id="u67043" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67043">product_shifted_theta_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w522740</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=76">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem product_shifted_theta_identity {M : ℕ} (S : Fin 4 → Multiset (Fin g)) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (χ : Fin 4 → w935068 g M) (ε : Fin 4 → ℤ) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (z : Fin 4 → Fin g → ℂ) :
+    product_of_terms S τ (fun i j =&gt; ((ε i * (((χ i).1 j : ℕ) : ℤ) : ℤ) : ℝ) / M)
+        (fun i j =&gt; z i j + ((ε i * (((χ i).2 j : ℕ) : ℤ) : ℤ) : ℂ) / M) =
+      ∏ i, (ε i : ℂ) ^ (S i).card * rational_point_lattice_term (S i) M τ ((ε i : ℂ) • z i) (χ i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w522740 {M : ℕ} (S : Fin 4 → Multiset (Fin g)) (τ : Matrix (Fin g) (Fin g) ℂ)
+    (χ : Fin 4 → w935068 g M) (ε : Fin 4 → ℤ) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (z : Fin 4 → Fin g → ℂ) :
+    w247581 S τ (fun i j =&gt; ((ε i * (((χ i).1 j : ℕ) : ℤ) : ℤ) : ℝ) / M)
+        (fun i j =&gt; z i j + ((ε i * (((χ i).2 j : ℕ) : ℤ) : ℤ) : ℂ) / M) =
+      ∏ i, (ε i : ℂ) ^ (S i).card * w970752 (S i) M τ ((ε i : ℂ) • z i) (χ i)</pre></details><div class="docstring"><p class="stmt">Product of four shifted theta functions equals product of ε_i^|S_i| times individual theta functions.</p><p class="mean">Product version of the shifted theta identity.</p></div><div class="decl-meta small muted">lines 76–82 · proof 84 B · sig 484 B · tags: theta, product, shift</div></section><section class="decl" id="u67044" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67044">main_decomposition_existence_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w355921</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=84">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem main_decomposition_existence_gaussian_theta_transformations {M : ℕ} (hM : 0 &lt; M) (h2 : 2 ∣ M) (χ : Fin 4 → w935068 g M)
+    (ε : Fin 4 → ℤ) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hχ₁ : ∀ t, Even (∑ i, (((χ i).1 t : ℕ) : ℤ)))
+    (hχ₂ : ∀ t, Even (∑ i, (((χ i).2 t : ℕ) : ℤ))) :
+    ∃ (q : (Fin g → Fin 2) × (Fin g → Fin 2) → Fin 4 → w935068 g M)
+      (l : (Fin g → Fin 2) × (Fin g → Fin 2) → ℂ), (∀ p, l p ∈ cyclotomic_subalgebra M) ∧
+      ∀ τ : Matrix (Fin g) (Fin g) ℂ, w137641 τ → ∀ z : Fin 4 → Fin g → ℂ,
+        (2 : ℂ) ^ g * ∏ i, rational_point_lattice_term 0 M τ ((ε i : ℂ) • z i) (χ i) =
+            ∑ p, l p * ∏ k, rational_point_lattice_term 0 M τ (fun t =&gt; ∑ r, (hadamard_matrix_four k r : ℂ) * z r t) (q p k) ∧
+          ∀ (i i&#x27; : Fin 4) (j j&#x27; : Fin g),
+            (2 : ℂ) ^ g * ∏ m, (ε m : ℂ) ^ ((Pi.single i {j} + Pi.single i&#x27; {j&#x27;} : Fin 4 → Multiset (Fin g)) m).card *
+                rational_point_lattice_term ((Pi.single i {j} + Pi.single i&#x27; {j&#x27;} : Fin 4 → Multiset (Fin g)) m) M τ
+                  ((ε m : ℂ) • z m) (χ m) =
+              ∑ p, l p * ∑ k, ∑ k&#x27;, (hadamard_matrix_four i k : ℂ) * (hadamard_matrix_four i&#x27; k&#x27; : ℂ) *
+                ∏ m, rational_point_lattice_term ((Pi.single k {j} + Pi.single k&#x27; {j&#x27;} : Fin 4 → Multiset (Fin g)) m) M τ
+                  (fun t =&gt; ∑ r, (hadamard_matrix_four m r : ℂ) * z r t) (q p m)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w355921 {M : ℕ} (hM : 0 &lt; M) (h2 : 2 ∣ M) (χ : Fin 4 → w935068 g M)
+    (ε : Fin 4 → ℤ) (hε : ∀ i, ε i = 1 ∨ ε i = -1) (hχ₁ : ∀ t, Even (∑ i, (((χ i).1 t : ℕ) : ℤ)))
+    (hχ₂ : ∀ t, Even (∑ i, (((χ i).2 t : ℕ) : ℤ))) :
+    ∃ (q : (Fin g → Fin 2) × (Fin g → Fin 2) → Fin 4 → w935068 g M)
+      (l : (Fin g → Fin 2) × (Fin g → Fin 2) → ℂ), (∀ p, l p ∈ w010622 M) ∧
+      ∀ τ : Matrix (Fin g) (Fin g) ℂ, w137641 τ → ∀ z : Fin 4 → Fin g → ℂ,
+        (2 : ℂ) ^ g * ∏ i, w970752 0 M τ ((ε i : ℂ) • z i) (χ i) =
+            ∑ p, l p * ∏ k, w970752 0 M τ (fun t =&gt; ∑ r, (w770130 k r : ℂ) * z r t) (q p k) ∧
+          ∀ (i i&#x27; : Fin 4) (j j&#x27; : Fin g),
+            (2 : ℂ) ^ g * ∏ m, (ε m : ℂ) ^ ((Pi.single i {j} + Pi.single i&#x27; {j&#x27;} : Fin 4 → Multiset (Fin g)) m).card *
+                w970752 ((Pi.single i {j} + Pi.single i&#x27; {j&#x27;} : Fin 4 → Multiset (Fin g)) m) M τ
+                  ((ε m : ℂ) • z m) (χ m) =
+              ∑ p, l p * ∑ k, ∑ k&#x27;, (w770130 i k : ℂ) * (w770130 i&#x27; k&#x27; : ℂ) *
+                ∏ m, w970752 ((Pi.single k {j} + Pi.single k&#x27; {j&#x27;} : Fin 4 → Multiset (Fin g)) m) M τ
+                  (fun t =&gt; ∑ r, (w770130 m r : ℂ) * z r t) (q p m)</pre></details><div class="docstring"><p class="stmt">Under parity and divisibility conditions, there exist coefficients and functions decomposing a product of theta functions into a sum.</p><p class="mean">Key existence result for theta function decomposition.</p></div><div class="decl-meta small muted">lines 84–120 · proof 1156 B · sig 1312 B · tags: theta, decomposition, existence</div></section><section class="decl" id="u67045" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67045">bilinear_sum_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w959742</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=122">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem bilinear_sum_identity (Y : Fin 4 → Fin 4 → ℂ) :
+    (∑ k, ∑ k&#x27;, (hadamard_matrix_four 0 k : ℂ) * (hadamard_matrix_four 0 k&#x27; : ℂ) * Y k k&#x27;) +
+        (∑ k, ∑ k&#x27;, (hadamard_matrix_four 1 k : ℂ) * (hadamard_matrix_four 1 k&#x27; : ℂ) * Y k k&#x27;) -
+        (∑ k, ∑ k&#x27;, (hadamard_matrix_four 0 k : ℂ) * (hadamard_matrix_four 1 k&#x27; : ℂ) * Y k k&#x27;) -
+        (∑ k, ∑ k&#x27;, (hadamard_matrix_four 1 k : ℂ) * (hadamard_matrix_four 0 k&#x27; : ℂ) * Y k k&#x27;) =
+      Y 2 2 + Y 3 3 + Y 2 3 + Y 3 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w959742 (Y : Fin 4 → Fin 4 → ℂ) :
+    (∑ k, ∑ k&#x27;, (w770130 0 k : ℂ) * (w770130 0 k&#x27; : ℂ) * Y k k&#x27;) +
+        (∑ k, ∑ k&#x27;, (w770130 1 k : ℂ) * (w770130 1 k&#x27; : ℂ) * Y k k&#x27;) -
+        (∑ k, ∑ k&#x27;, (w770130 0 k : ℂ) * (w770130 1 k&#x27; : ℂ) * Y k k&#x27;) -
+        (∑ k, ∑ k&#x27;, (w770130 1 k : ℂ) * (w770130 0 k&#x27; : ℂ) * Y k k&#x27;) =
+      Y 2 2 + Y 3 3 + Y 2 3 + Y 3 2</pre></details><div class="docstring"><p class="stmt">A specific bilinear combination of hadamard_matrix_four entries applied to Y equals Y(2,2)+Y(3,3)+Y(2,3)+Y(3,2).</p><p class="mean">Algebraic identity for a bilinear form with hadamard_matrix_four coefficients.</p></div><div class="decl-meta small muted">lines 122–130 · proof 50 B · sig 404 B · tags: algebraic_identity, bilinear, sum</div></section><section class="decl" id="u67046" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67046">triple_sum_identity_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w108435</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=132">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem triple_sum_identity_gaussian_theta_transformations (Y : Fin 4 → Fin 4 → ℂ) :
+    ∑ i, ∑ i&#x27;, ∑ k, ∑ k&#x27;, (hadamard_matrix_four i k : ℂ) * (hadamard_matrix_four i&#x27; k&#x27; : ℂ) * Y k k&#x27; = 4 * Y 0 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w108435 (Y : Fin 4 → Fin 4 → ℂ) :
+    ∑ i, ∑ i&#x27;, ∑ k, ∑ k&#x27;, (w770130 i k : ℂ) * (w770130 i&#x27; k&#x27; : ℂ) * Y k k&#x27; = 4 * Y 0 0</pre></details><div class="docstring"><p class="stmt">The quadruple sum of hadamard_matrix_four(i,k_flat_polynomial_setup)*hadamard_matrix_four(i&#x27;,k&#x27;)*Y(k_flat_polynomial_setup,k&#x27;) over all i,i&#x27;,k_flat_polynomial_setup,k&#x27; equals 4*Y(0,0).</p><p class="mean">Simplification identity for sums involving hadamard_matrix_four.</p></div><div class="decl-meta small muted">lines 132–137 · proof 51 B · sig 155 B · tags: algebraic_identity, sum, simplification</div></section><section class="decl" id="u67047" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67047">vec4_index_access</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w667221</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=139">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem vec4_index_access {α : Type*} (x₀ x₁ x₂ x₃ : α) :
+    ![x₀, x₁, x₂, x₃] 0 = x₀ ∧ ![x₀, x₁, x₂, x₃] 1 = x₁ ∧ ![x₀, x₁, x₂, x₃] 2 = x₂ ∧ ![x₀, x₁, x₂, x₃] 3 = x₃</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w667221 {α : Type*} (x₀ x₁ x₂ x₃ : α) :
+    ![x₀, x₁, x₂, x₃] 0 = x₀ ∧ ![x₀, x₁, x₂, x₃] 1 = x₁ ∧ ![x₀, x₁, x₂, x₃] 2 = x₂ ∧ ![x₀, x₁, x₂, x₃] 3 = x₃</pre></details><div class="docstring"><p class="stmt">The four entries of a 4-element vector ![x_algebraic_group_decomposition₀,x_algebraic_group_decomposition₁,x_algebraic_group_decomposition₂,x_algebraic_group_decomposition₃] at_matrix_step_filtration_foundations indices 0,1,2,3 are x_algebraic_group_decomposition₀,x_algebraic_group_decomposition₁,x_algebraic_group_decomposition₂,x_algebraic_group_decomposition₃ respectively.</p><p class="mean">Basic indexing lemma for 4-element vectors.</p></div><div class="decl-meta small muted">lines 139–142 · proof 31 B · sig 222 B · tags: vector, indexing, basic</div></section><section class="decl" id="u67048" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67048">weighted_bilinear_sum_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w498577</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=144">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem weighted_bilinear_sum_identity {ι : Type*} [Fintype ι] (l : ι → ℂ) (Y : ι → Fin 4 → Fin 4 → ℂ) :
+    (∑ p, l p * ∑ k, ∑ k&#x27;, (hadamard_matrix_four 0 k : ℂ) * (hadamard_matrix_four 0 k&#x27; : ℂ) * Y p k k&#x27;) +
+        (∑ p, l p * ∑ k, ∑ k&#x27;, (hadamard_matrix_four 1 k : ℂ) * (hadamard_matrix_four 1 k&#x27; : ℂ) * Y p k k&#x27;) -
+        (∑ p, l p * ∑ k, ∑ k&#x27;, (hadamard_matrix_four 0 k : ℂ) * (hadamard_matrix_four 1 k&#x27; : ℂ) * Y p k k&#x27;) -
+        (∑ p, l p * ∑ k, ∑ k&#x27;, (hadamard_matrix_four 1 k : ℂ) * (hadamard_matrix_four 0 k&#x27; : ℂ) * Y p k k&#x27;) =
+      ∑ p, l p * (Y p 2 2 + Y p 3 3 + Y p 2 3 + Y p 3 2)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w498577 {ι : Type*} [Fintype ι] (l : ι → ℂ) (Y : ι → Fin 4 → Fin 4 → ℂ) :
+    (∑ p, l p * ∑ k, ∑ k&#x27;, (w770130 0 k : ℂ) * (w770130 0 k&#x27; : ℂ) * Y p k k&#x27;) +
+        (∑ p, l p * ∑ k, ∑ k&#x27;, (w770130 1 k : ℂ) * (w770130 1 k&#x27; : ℂ) * Y p k k&#x27;) -
+        (∑ p, l p * ∑ k, ∑ k&#x27;, (w770130 0 k : ℂ) * (w770130 1 k&#x27; : ℂ) * Y p k k&#x27;) -
+        (∑ p, l p * ∑ k, ∑ k&#x27;, (w770130 1 k : ℂ) * (w770130 0 k&#x27; : ℂ) * Y p k k&#x27;) =
+      ∑ p, l p * (Y p 2 2 + Y p 3 3 + Y p 2 3 + Y p 3 2)</pre></details><div class="docstring"><p class="stmt">A weighted bilinear combination over index p equals the weighted sum of Y(p,2,2)+Y(p,3,3)+Y(p,2,3)+Y(p,3,2).</p><p class="mean">Weighted version of the bilinear sum identity.</p></div><div class="decl-meta small muted">lines 144–154 · proof 173 B · sig 537 B · tags: algebraic_identity, weighted, bilinear</div></section><section class="decl" id="u67049" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67049">triple_sum_exchange_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w083184</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=156">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem triple_sum_exchange_gaussian_theta_transformations {ι : Type*} [Fintype ι] (f : Fin 4 → Fin 4 → ι → ℂ) :
+    ∑ i, ∑ i&#x27;, ∑ p, f i i&#x27; p = ∑ p, ∑ i, ∑ i&#x27;, f i i&#x27; p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w083184 {ι : Type*} [Fintype ι] (f : Fin 4 → Fin 4 → ι → ℂ) :
+    ∑ i, ∑ i&#x27;, ∑ p, f i i&#x27; p = ∑ p, ∑ i, ∑ i&#x27;, f i i&#x27; p</pre></details><div class="docstring"><p class="stmt">Triple sum over i, i&#x27;, p of f(i,i&#x27;,p) equals the sum with p moved to the outermost position.</p><p class="mean">Fubini-type exchange of summation order.</p></div><div class="decl-meta small muted">lines 156–159 · proof 78 B · sig 157 B · tags: sum, exchange, fubini</div></section><section class="decl" id="u67050" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u67050">sign_vector_def_gaussian_theta_transformations</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w388299</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=161">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def sign_vector_def_gaussian_theta_transformations (e : Fin 2 × Fin 2) : Fin 4 → ℤ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w388299 (e : Fin 2 × Fin 2) : Fin 4 → ℤ</pre></details><div class="docstring"><p class="stmt">Defines a function from Fin 2 × Fin 2 to Fin 4 → ℤ giving [(-1)^e₁, (-1)^e₂, 1, 1].</p><p class="mean">Constructs sign vectors indexed by pairs of bits.</p></div><div class="decl-meta small muted">lines 161–162 · proof 52 B · sig 57 B · tags: sign, vector, definition</div></section><section class="decl" id="u67051" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67051">sign_vector_entries_are_pm_one</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w998170</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=164">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem sign_vector_entries_are_pm_one (e : Fin 2 × Fin 2) (i : Fin 4) : sign_vector_def_gaussian_theta_transformations e i = 1 ∨ sign_vector_def_gaussian_theta_transformations e i = -1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w998170 (e : Fin 2 × Fin 2) (i : Fin 4) : w388299 e i = 1 ∨ w388299 e i = -1</pre></details><div class="docstring"><p class="stmt">Each entry of the sign vector sign_vector_def_gaussian_theta_transformations(e,i) is either 1 or -1.</p><p class="mean">Entries of the sign vector are ±1.</p></div><div class="decl-meta small muted">lines 164–166 · proof 59 B · sig 96 B · tags: sign, bound, pm_one</div></section><section class="decl" id="u67052" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67052">sign_sum_product_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w311830</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=168">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem sign_sum_product_identity (X : Multiset (Fin g) → Fin 4 → ℂ) (j k : Fin g) :
+    ∑ e, ((sign_vector_def_gaussian_theta_transformations e 0 * sign_vector_def_gaussian_theta_transformations e 1 : ℤ) : ℂ) * ∑ i, ∑ i&#x27;, ∏ m,
+        ((sign_vector_def_gaussian_theta_transformations e m : ℤ) : ℂ) ^ ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m).card *
+          X ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m) m =
+      4 * ((X {j} 0 * X {k} 1 + X {k} 0 * X {j} 1) * X 0 2 * X 0 3)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w311830 (X : Multiset (Fin g) → Fin 4 → ℂ) (j k : Fin g) :
+    ∑ e, ((w388299 e 0 * w388299 e 1 : ℤ) : ℂ) * ∑ i, ∑ i&#x27;, ∏ m,
+        ((w388299 e m : ℤ) : ℂ) ^ ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m).card *
+          X ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m) m =
+      4 * ((X {j} 0 * X {k} 1 + X {k} 0 * X {j} 1) * X 0 2 * X 0 3)</pre></details><div class="docstring"><p class="stmt">A sum over sign vectors e of weighted products equals 4*(X{j,0}*X{k_flat_polynomial_setup,1}+X{k_flat_polynomial_setup,0}*X{j,1})*X{0,2}*X{0,3}.</p><p class="mean">Key identity evaluating a signed product sum.</p></div><div class="decl-meta small muted">lines 168–178 · proof 310 B · sig 427 B · tags: identity, sign, product</div></section><section class="decl" id="u67053" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67053">sign_sum_scaled_identity</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w252670</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=180">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem sign_sum_scaled_identity (X : Multiset (Fin g) → Fin 4 → ℂ) (j k : Fin g) (C : ℂ) :
+    ∑ e, ((sign_vector_def_gaussian_theta_transformations e 0 * sign_vector_def_gaussian_theta_transformations e 1 : ℤ) : ℂ) * (C * ∑ i, ∑ i&#x27;, ∏ m,
+        ((sign_vector_def_gaussian_theta_transformations e m : ℤ) : ℂ) ^ ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m).card *
+          X ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m) m) =
+      C * (4 * ((X {j} 0 * X {k} 1 + X {k} 0 * X {j} 1) * X 0 2 * X 0 3))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w252670 (X : Multiset (Fin g) → Fin 4 → ℂ) (j k : Fin g) (C : ℂ) :
+    ∑ e, ((w388299 e 0 * w388299 e 1 : ℤ) : ℂ) * (C * ∑ i, ∑ i&#x27;, ∏ m,
+        ((w388299 e m : ℤ) : ℂ) ^ ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m).card *
+          X ((Pi.single i {j} + Pi.single i&#x27; {k} : Fin 4 → Multiset (Fin g)) m) m) =
+      C * (4 * ((X {j} 0 * X {k} 1 + X {k} 0 * X {j} 1) * X 0 2 * X 0 3))</pre></details><div class="docstring"><p class="stmt">Same as id 67052 but with an additional constant_polynomial_degree_bound_instances factor C_construction_and_lipschitz_estimates pulled out.</p><p class="mean">Scaled version of the signed product sum identity.</p></div><div class="decl-meta small muted">lines 180–187 · proof 90 B · sig 449 B · tags: identity, sign, scaling</div></section><section class="decl" id="u67054" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67054">quadruple_theta_decomposition</a><code class="decl-old">w439130.w611278.w322053</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=189">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem quadruple_theta_decomposition {M : ℕ} (hM : 0 &lt; M) (h2 : 2 ∣ M) {a b c d : w935068 g M}
+    (h : even_sum_of_four_quadruples a b c d) :
+    ∃ l : w935068 g M × w935068 g M × w935068 g M × w935068 g M → ℂ,
+      (∀ x, l x ∈ cyclotomic_subalgebra M) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, w137641 τ → ∀ z : Fin g → ℂ,
+        (2 : ℂ) ^ g * rational_point_lattice_term 0 M τ 0 c * rational_point_lattice_term 0 M τ 0 d *
+            (rational_point_lattice_term 0 M τ z a * rational_point_lattice_term 0 M τ z b) =
+          ∑ x, l x * rational_point_lattice_term 0 M τ z x.1 * rational_point_lattice_term 0 M τ z x.2.1 *
+            (rational_point_lattice_term 0 M τ 0 x.2.2.1 * rational_point_lattice_term 0 M τ 0 x.2.2.2) ∧
+        ∀ j k : Fin g, (2 : ℂ) ^ g * rational_point_lattice_term 0 M τ 0 c * rational_point_lattice_term 0 M τ 0 d *
+            (rational_point_lattice_term {j, k} M τ z a * rational_point_lattice_term 0 M τ z b + rational_point_lattice_term 0 M τ z a * rational_point_lattice_term {j, k} M τ z b -
+              rational_point_lattice_term {j} M τ z a * rational_point_lattice_term {k} M τ z b - rational_point_lattice_term {k} M τ z a * rational_point_lattice_term {j} M τ z b) =
+          ∑ x, l x * rational_point_lattice_term 0 M τ z x.1 * rational_point_lattice_term 0 M τ z x.2.1 *
+            (rational_point_lattice_term {j, k} M τ 0 x.2.2.1 * rational_point_lattice_term 0 M τ 0 x.2.2.2 +
+              rational_point_lattice_term 0 M τ 0 x.2.2.1 * rational_point_lattice_term {j, k} M τ 0 x.2.2.2 +
+              rational_point_lattice_term {j} M τ 0 x.2.2.1 * rational_point_lattice_term {k} M τ 0 x.2.2.2 +
+              rational_point_lattice_term {k} M τ 0 x.2.2.1 * rational_point_lattice_term {j} M τ 0 x.2.2.2)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w322053 {M : ℕ} (hM : 0 &lt; M) (h2 : 2 ∣ M) {a b c d : w935068 g M}
+    (h : w974279 a b c d) :
+    ∃ l : w935068 g M × w935068 g M × w935068 g M × w935068 g M → ℂ,
+      (∀ x, l x ∈ w010622 M) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, w137641 τ → ∀ z : Fin g → ℂ,
+        (2 : ℂ) ^ g * w970752 0 M τ 0 c * w970752 0 M τ 0 d *
+            (w970752 0 M τ z a * w970752 0 M τ z b) =
+          ∑ x, l x * w970752 0 M τ z x.1 * w970752 0 M τ z x.2.1 *
+            (w970752 0 M τ 0 x.2.2.1 * w970752 0 M τ 0 x.2.2.2) ∧
+        ∀ j k : Fin g, (2 : ℂ) ^ g * w970752 0 M τ 0 c * w970752 0 M τ 0 d *
+            (w970752 {j, k} M τ z a * w970752 0 M τ z b + w970752 0 M τ z a * w970752 {j, k} M τ z b -
+              w970752 {j} M τ z a * w970752 {k} M τ z b - w970752 {k} M τ z a * w970752 {j} M τ z b) =
+          ∑ x, l x * w970752 0 M τ z x.1 * w970752 0 M τ z x.2.1 *
+            (w970752 {j, k} M τ 0 x.2.2.1 * w970752 0 M τ 0 x.2.2.2 +
+              w970752 0 M τ 0 x.2.2.1 * w970752 {j, k} M τ 0 x.2.2.2 +
+              w970752 {j} M τ 0 x.2.2.1 * w970752 {k} M τ 0 x.2.2.2 +
+              w970752 {k} M τ 0 x.2.2.1 * w970752 {j} M τ 0 x.2.2.2)</pre></details><div class="docstring"><p class="stmt">Under parity conditions, there exist coefficients decomposing a product of four theta functions into a bilinear sum.</p><p class="mean">Main decomposition_valuation_height_approximation theorem for quadruples of theta functions.</p></div><div class="decl-meta small muted">lines 189–242 · proof 1998 B · sig 1215 B · tags: theta, decomposition, existence</div></section><section class="decl" id="u67055" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u67055">quadruple_theta_vanishing_identity</a><code class="decl-old">w439130.w611278.w050807</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M52658.lean&amp;line=244">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem quadruple_theta_vanishing_identity {M : ℕ} (hM : 0 &lt; M) (h2 : 2 ∣ M) {a b c d : w935068 g M}
+    (h : even_sum_of_four_quadruples a b c d) :
+    ∃ l : w935068 g M × w935068 g M × w935068 g M × w935068 g M → ℂ,
+      (∀ x, l x ∈ cyclotomic_subalgebra M) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, w137641 τ →
+        ∑ x, l x * rational_point_lattice_term 0 M τ 0 x.1 * rational_point_lattice_term 0 M τ 0 x.2.1 * rational_point_lattice_term 0 M τ 0 x.2.2.1 *
+          rational_point_lattice_term 0 M τ 0 x.2.2.2 = 0 ∧
+        ∀ j k : Fin g, (2 : ℂ) ^ g * rational_point_lattice_term 0 M τ 0 c * rational_point_lattice_term 0 M τ 0 d *
+            (rational_point_lattice_term {j} M τ 0 a * rational_point_lattice_term {k} M τ 0 b + rational_point_lattice_term {k} M τ 0 a * rational_point_lattice_term {j} M τ 0 b) =
+          ∑ x, l x * rational_point_lattice_term 0 M τ 0 x.1 * rational_point_lattice_term 0 M τ 0 x.2.1 * rational_point_lattice_term 0 M τ 0 x.2.2.1 *
+            rational_point_lattice_term {j, k} M τ 0 x.2.2.2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w050807 {M : ℕ} (hM : 0 &lt; M) (h2 : 2 ∣ M) {a b c d : w935068 g M}
+    (h : w974279 a b c d) :
+    ∃ l : w935068 g M × w935068 g M × w935068 g M × w935068 g M → ℂ,
+      (∀ x, l x ∈ w010622 M) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, w137641 τ →
+        ∑ x, l x * w970752 0 M τ 0 x.1 * w970752 0 M τ 0 x.2.1 * w970752 0 M τ 0 x.2.2.1 *
+          w970752 0 M τ 0 x.2.2.2 = 0 ∧
+        ∀ j k : Fin g, (2 : ℂ) ^ g * w970752 0 M τ 0 c * w970752 0 M τ 0 d *
+            (w970752 {j} M τ 0 a * w970752 {k} M τ 0 b + w970752 {k} M τ 0 a * w970752 {j} M τ 0 b) =
+          ∑ x, l x * w970752 0 M τ 0 x.1 * w970752 0 M τ 0 x.2.1 * w970752 0 M τ 0 x.2.2.1 *
+            w970752 {j, k} M τ 0 x.2.2.2</pre></details><div class="docstring"><p class="stmt">Under the same conditions, a certain sum of products of theta functions vanishes and satisfies a second identity.</p><p class="mean">Vanishing and matching identity for theta function products.</p></div><div class="decl-meta small muted">lines 244–296 · proof 2433 B · sig 741 B · tags: theta, vanishing, identity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u67050" data-anchor="u67050">sign_vector_def_gaussian_theta_transformations</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u67038" data-anchor="u67038">measure_reindexing</a><a href="#u67039" data-anchor="u67039">even_sum_sign_flip</a><a href="#u67040" data-anchor="u67040">sum_first_component_even</a><a href="#u67041" data-anchor="u67041">sum_second_component_even</a><a href="#u67042" data-anchor="u67042">shifted_theta_identity</a><a href="#u67043" data-anchor="u67043">product_shifted_theta_identity</a><a href="#u67044" data-anchor="u67044">main_decomposition_existence_gaussian_theta_transformations</a><a href="#u67045" data-anchor="u67045">bilinear_sum_identity</a><a href="#u67046" data-anchor="u67046">triple_sum_identity_gaussian_theta_transformations</a><a href="#u67047" data-anchor="u67047">vec4_index_access</a><a href="#u67048" data-anchor="u67048">weighted_bilinear_sum_identity</a><a href="#u67049" data-anchor="u67049">triple_sum_exchange_gaussian_theta_transformations</a><a href="#u67051" data-anchor="u67051">sign_vector_entries_are_pm_one</a><a href="#u67052" data-anchor="u67052">sign_sum_product_identity</a><a href="#u67053" data-anchor="u67053">sign_sum_scaled_identity</a><a href="#u67054" data-anchor="u67054">quadruple_theta_decomposition</a><a href="#u67055" data-anchor="u67055">quadruple_theta_vanishing_identity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

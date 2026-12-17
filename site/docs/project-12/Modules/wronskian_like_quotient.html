@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/wronskian_like_quotient.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/wronskian_like_quotient.lean (project-12; old path P/M37825.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-12" data-file="P/M37825.lean" data-proposed="Modules/wronskian_like_quotient.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-12/index.html">project-12</a><span class="sep">/</span><span class="current">Modules/wronskian_like_quotient.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/wronskian_like_quotient.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-12&file=P/M37825.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-12/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/wronskian_like_quotient.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M37825.lean</code> · old module <code>P.M37825</code> · proposed module <code>Modules.wronskian_like_quotient</code></p>
+  <div class="module-badges">
+    <span class="pill">13 declarations</span>
+    <span class="pill">316 lines</span>
+    <span class="pill">19,141 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-12/Modules/polynomial_degree_sum_bound.html">Modules/polynomial_degree_sum_bound.lean</a> <span class="small muted">old: P/M60413.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-12/Modules/kaehler_rank_formula_under_quadratic_extension.html">Modules/kaehler_rank_formula_under_quadratic_extension.lean</a> <span class="small muted">old: P/M07758.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u240557"><span class="mini-kind">def</span> wronskian_like_quotient</a></li><li><a href="#u240558"><span class="mini-kind">def</span> quadratic_form_with_derivations</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">11</span></h3><ul><li><a href="#u240559"><span class="mini-kind">lemma</span> equals_wronskian_quotient_and_derivation_identities_2</a></li><li><a href="#u240560"><span class="mini-kind">lemma</span> equals_wronskian_quotient_and_derivation_identities_3</a></li><li><a href="#u240561"><span class="mini-kind">lemma</span> telescoping_quadratic_identity</a></li><li><a href="#u240562"><span class="mini-kind">lemma</span> derivation_sum_identity_wronskian_quotient_and_derivation_identities</a></li><li><a href="#u240563"><span class="mini-kind">lemma</span> derivation_negation_conversion</a></li><li><a href="#u240564"><span class="mini-kind">lemma</span> derivation_unit_negation</a></li><li><a href="#u240565"><span class="mini-kind">lemma</span> valuation_quotient_bound_wronskian_quotient_and_derivation_identities</a></li><li><a href="#u240566"><span class="mini-kind">lemma</span> valuation_product_bound_wronskian_quotient_and_derivation_identities</a></li><li><a href="#u240567"><span class="mini-kind">lemma</span> valuation_triple_product_bound_wronskian_quotient_and_derivation_identities</a></li><li><a href="#u240568"><span class="mini-kind">lemma</span> valuation_large_expression_bound</a></li><li><a href="#u240569"><span class="mini-kind">theorem</span> main_theorem_m37825_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u240557" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u240557">wronskian_like_quotient</a><code class="decl-old">w439130.w559789.w265259.w825404</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">def wronskian_like_quotient {F : Type} [Field F] (δ w387423 : F → F) (g h : F) : F</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w825404 {F : Type} [Field F] (δ w387423 : F → F) (g h : F) : F</pre></details><div class="docstring"><p class="stmt">Defines (δ(g)·ψ(h_step_submodule_rank_defects) - δ(h_step_submodule_rank_defects)·ψ(g)) / (g·h_step_submodule_rank_defects) / 2 for field_witt_vector_filtration_main elements g, h_step_submodule_rank_defects and maps δ, ψ.</p><p class="mean">Defines a Wronskian-like antisymmetric quotient used in derivation identities.</p></div><div class="decl-meta small muted">lines 13–15 · proof 58 B · sig 70 B · tags: derivation, wronskian, field, definition</div></section><section class="decl" id="u240558" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u240558">quadratic_form_with_derivations</a><code class="decl-old">w439130.w559789.w265259.w357546</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">def quadratic_form_with_derivations {F : Type} [Field F] (δ q w387423 : F → F) (g h : F) : F</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w357546 {F : Type} [Field F] (δ q w387423 : F → F) (g h : F) : F</pre></details><div class="docstring"><p class="stmt">Defines a quadratic expression combining wronskian_like_quotient, q, and ψ evaluated at_matrix_step_filtration_foundations g and h_step_submodule_rank_defects with normalization by g² and h_step_submodule_rank_defects².</p><p class="mean">Defines a composite quadratic form involving two derivations and a quadratic function.</p></div><div class="decl-meta small muted">lines 17–20 · proof 143 B · sig 72 B · tags: derivation, quadratic-form, definition</div></section><section class="decl" id="u240559" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240559">equals_wronskian_quotient_and_derivation_identities_2</a><code class="decl-old">w439130.w559789.w265259.w326862</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=22">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma equals_wronskian_quotient_and_derivation_identities_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
+    (δ q : F → F) (g h : F) : v489398 D δ q g h = quadratic_form_with_derivations δ q D g h</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w326862 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
+    (δ q : F → F) (g h : F) : v489398 D δ q g h = w357546 δ q D g h</pre></details><div class="docstring"><p class="stmt">For a derivation D and maps δ, q, the expression h_equality_on_nonzero D δ q g h_step_submodule_rank_defects equals teichmuller_rep_eval δ q D g h.</p><p class="mean">Shows two seemingly different expressions for the same quadratic form coincide.</p></div><div class="decl-meta small muted">lines 22–24 · proof 8 B · sig 157 B · tags: derivation, equality, quadratic-form</div></section><section class="decl" id="u240560" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240560">equals_wronskian_quotient_and_derivation_identities_3</a><code class="decl-old">w439130.w559789.w265259.w638516</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma equals_wronskian_quotient_and_derivation_identities_3 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
+    (δ : F → F) (g h : F) : w403562 D δ g h = wronskian_like_quotient δ D g h</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w638516 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
+    (δ : F → F) (g h : F) : w403562 D δ g h = w825404 δ D g h</pre></details><div class="docstring"><p class="stmt">For a derivation D and map δ, valuation_of_le_two D δ g h_step_submodule_rank_defects equals wronskian_like_quotient δ D g h.</p><p class="mean">Shows two expressions for the Wronskian-like quotient coincide when one argument is a derivation.</p></div><div class="decl-meta small muted">lines 26–28 · proof 8 B · sig 151 B · tags: derivation, equality, wronskian</div></section><section class="decl" id="u240561" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240561">telescoping_quadratic_identity</a><code class="decl-old">w439130.w559789.w265259.v867707</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma telescoping_quadratic_identity {F : Type} [Field F] (δ q w387423 : F → F) (x0 x1 z : F) (h2 : (2 : F) ≠ 0)
+    (h0 : x0 ≠ 0) (h1 : x1 ≠ 0) (hz : z ≠ 0) (hs : x0 + x1 + z = 1)
+    (hD : w387423 z = -(w387423 x0 + w387423 x1)) (w866059 : w387423 (-1) = 0) (hq : q (x0 + x1 + z + -1) = 0)
+    (hδ : δ (x0 + x1 + z + -1) = 0) :
+    x0 ^ 2 * quadratic_form_with_derivations δ q w387423 x0 z + x1 ^ 2 * quadratic_form_with_derivations δ q w387423 x1 z -
+        x0 * x1 * (w387423 z / z) * ((w387423 x0 / x0 - w387423 x1 / x1) + w387423 z / z) =
+      -((w387423 z / z) ^ 2 * (q (x0 + x1) - q x0 - q x1 - x0 * x1 -
+          ((δ (x0 + x1) - δ x0 - δ x1) / 2) ^ 2))
+      - (w387423 z / z) ^ 2 * (q (x0 + x1 + z) - q (x0 + x1) - q z - (x0 + x1) * z -
+          ((δ (x0 + x1 + z) - δ (x0 + x1) - δ z) / 2) ^ 2)
+      - (w387423 z / z) ^ 2 * (q (x0 + x1 + z + -1) - q (x0 + x1 + z) - q (-1) -
+          (x0 + x1 + z) * -1 - ((δ (x0 + x1 + z + -1) - δ (x0 + x1 + z) - δ (-1)) / 2) ^ 2)
+      - (quadratic_form_with_derivations δ q w387423 (-1) z - (w387423 z / z) ^ 2)
+      - 2 * (x0 * wronskian_like_quotient δ w387423 x0 z * (x1 * wronskian_like_quotient δ w387423 x1 z) + x0 * wronskian_like_quotient δ w387423 x0 z * (-1 * wronskian_like_quotient δ w387423 (-1) z)
+          + x1 * wronskian_like_quotient δ w387423 x1 z * (-1 * wronskian_like_quotient δ w387423 (-1) z)
+          - (w387423 z / z) ^ 2 * ((δ (x0 + x1) - δ x0 - δ x1) / 2 *
+              ((δ (x0 + x1 + z) - δ (x0 + x1) - δ z) / 2)
+            + (δ (x0 + x1) - δ x0 - δ x1) / 2 *
+              ((δ (x0 + x1 + z + -1) - δ (x0 + x1 + z) - δ (-1)) / 2)
+            + (δ (x0 + x1 + z) - δ (x0 + x1) - δ z) / 2 *
+              ((δ (x0 + x1 + z + -1) - δ (x0 + x1 + z) - δ (-1)) / 2))
+          + q z / z ^ 2 * w387423 x0 * w387423 x1 + (w387423 z / z) ^ 2 * (x0 * x1 + z * (x0 + x1))
+          + w387423 z / z * x1 * w387423 x0)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma v867707 {F : Type} [Field F] (δ q w387423 : F → F) (x0 x1 z : F) (h2 : (2 : F) ≠ 0)
+    (h0 : x0 ≠ 0) (h1 : x1 ≠ 0) (hz : z ≠ 0) (hs : x0 + x1 + z = 1)
+    (hD : w387423 z = -(w387423 x0 + w387423 x1)) (w866059 : w387423 (-1) = 0) (hq : q (x0 + x1 + z + -1) = 0)
+    (hδ : δ (x0 + x1 + z + -1) = 0) :
+    x0 ^ 2 * w357546 δ q w387423 x0 z + x1 ^ 2 * w357546 δ q w387423 x1 z -
+        x0 * x1 * (w387423 z / z) * ((w387423 x0 / x0 - w387423 x1 / x1) + w387423 z / z) =
+      -((w387423 z / z) ^ 2 * (q (x0 + x1) - q x0 - q x1 - x0 * x1 -
+          ((δ (x0 + x1) - δ x0 - δ x1) / 2) ^ 2))
+      - (w387423 z / z) ^ 2 * (q (x0 + x1 + z) - q (x0 + x1) - q z - (x0 + x1) * z -
+          ((δ (x0 + x1 + z) - δ (x0 + x1) - δ z) / 2) ^ 2)
+      - (w387423 z / z) ^ 2 * (q (x0 + x1 + z + -1) - q (x0 + x1 + z) - q (-1) -
+          (x0 + x1 + z) * -1 - ((δ (x0 + x1 + z + -1) - δ (x0 + x1 + z) - δ (-1)) / 2) ^ 2)
+      - (w357546 δ q w387423 (-1) z - (w387423 z / z) ^ 2)
+      - 2 * (x0 * w825404 δ w387423 x0 z * (x1 * w825404 δ w387423 x1 z) + x0 * w825404 δ w387423 x0 z * (-1 * w825404 δ w387423 (-1) z)
+          + x1 * w825404 δ w387423 x1 z * (-1 * w825404 δ w387423 (-1) z)
+          - (w387423 z / z) ^ 2 * ((δ (x0 + x1) - δ x0 - δ x1) / 2 *
+              ((δ (x0 + x1 + z) - δ (x0 + x1) - δ z) / 2)
+            + (δ (x0 + x1) - δ x0 - δ x1) / 2 *
+              ((δ (x0 + x1 + z + -1) - δ (x0 + x1 + z) - δ (-1)) / 2)
+            + (δ (x0 + x1 + z) - δ (x0 + x1) - δ z) / 2 *
+              ((δ (x0 + x1 + z + -1) - δ (x0 + x1 + z) - δ (-1)) / 2))
+          + q z / z ^ 2 * w387423 x0 * w387423 x1 + (w387423 z / z) ^ 2 * (x0 * x1 + z * (x0 + x1))
+          + w387423 z / z * x1 * w387423 x0)</pre></details><div class="docstring"><p class="stmt">Under constraints x0+x1+z=1, ψ(-1)=0, and vanishing of q and δ at_matrix_step_filtration_foundations 0, a long identity relating quadratic forms and Wronskian terms holds.</p><p class="mean">Establishes a telescoping identity for quadratic forms across a partition of unity.</p></div><div class="decl-meta small muted">lines 30–58 · proof 145 B · sig 1749 B · tags: derivation, quadratic-form, telescoping, identity</div></section><section class="decl" id="u240562" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240562">derivation_sum_identity_wronskian_quotient_and_derivation_identities</a><code class="decl-old">w439130.w559789.w265259.w279000</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma derivation_sum_identity_wronskian_quotient_and_derivation_identities {F : Type} [Field F] (δ w387423 : F → F) (a b c : F) (h2 : (2 : F) ≠ 0)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hD : w387423 c = -(w387423 a + w387423 b)) :
+    b * wronskian_like_quotient δ w387423 b c + a * wronskian_like_quotient δ w387423 a c = w387423 c / c * ((δ a + δ b + δ c) / 2)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w279000 {F : Type} [Field F] (δ w387423 : F → F) (a b c : F) (h2 : (2 : F) ≠ 0)
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hD : w387423 c = -(w387423 a + w387423 b)) :
+    b * w825404 δ w387423 b c + a * w825404 δ w387423 a c = w387423 c / c * ((δ a + δ b + δ c) / 2)</pre></details><div class="docstring"><p class="stmt">For a field_witt_vector_filtration_main F with char≠2, nonzero a,b,c, and derivation D with D(c)=-(D(a)+D(b)), a weighted identity involving a bilinear operator equals D(c)/c times the mean of δ(a),δ(b),δ(c).</p><p class="mean">Key algebraic identity relating a bilinear derivation operator to a mean of derivation values.</p></div><div class="decl-meta small muted">lines 60–67 · proof 59 B · sig 291 B · tags: field, derivation, algebraic-identity</div></section><section class="decl" id="u240563" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240563">derivation_negation_conversion</a><code class="decl-old">w439130.w559789.w265259.conv</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=69">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma conv {F : Type} [Field F] (δ w387423 : F → F) (U a c : F) (h2 : (2 : F) ≠ 0)
+    (ha : a ≠ 0) (hc : c ≠ 0) (w838079 : w387423 (-a) = -w387423 a) (w058356 : w387423 (-c) = -w387423 c) :
+    U * (-a * wronskian_like_quotient δ w387423 (-a) (-c)) = -(U * a * wronskian_like_quotient δ w387423 a c
+      - (δ (-a) + δ a) / 2 * (U * (w387423 c / c)) + (δ (-c) + δ c) / 2 / c * (U * a * (w387423 a / a)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma conv {F : Type} [Field F] (δ w387423 : F → F) (U a c : F) (h2 : (2 : F) ≠ 0)
+    (ha : a ≠ 0) (hc : c ≠ 0) (w838079 : w387423 (-a) = -w387423 a) (w058356 : w387423 (-c) = -w387423 c) :
+    U * (-a * w825404 δ w387423 (-a) (-c)) = -(U * a * w825404 δ w387423 a c
+      - (δ (-a) + δ a) / 2 * (U * (w387423 c / c)) + (δ (-c) + δ c) / 2 / c * (U * a * (w387423 a / a)))</pre></details><div class="docstring"><p class="stmt">Under oddness conditions on D at_matrix_step_filtration_foundations -a and -c, a signed expression involving the bilinear operator at_matrix_step_filtration_foundations (-a,-c) equals a combination of terms at_matrix_step_filtration_foundations (a,c) involving δ and D values.</p><p class="mean">Conversion formula for the bilinear operator under sign negation of arguments.</p></div><div class="decl-meta small muted">lines 69–76 · proof 67 B · sig 388 B · tags: field, derivation, negation, conversion</div></section><section class="decl" id="u240564" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240564">derivation_unit_negation</a><code class="decl-old">w439130.w559789.w265259.w351873</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=78">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma derivation_unit_negation {F : Type} [Field F] (δ w387423 : F → F) (U c : F) (h2 : (2 : F) ≠ 0)
+    (hc : c ≠ 0) (w866059 : w387423 (-1) = 0) (w058356 : w387423 (-c) = -w387423 c) :
+    U * (-1 * wronskian_like_quotient δ w387423 (-1) (-c)) = δ (-1) / 2 * (U * (w387423 c / c))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w351873 {F : Type} [Field F] (δ w387423 : F → F) (U c : F) (h2 : (2 : F) ≠ 0)
+    (hc : c ≠ 0) (w866059 : w387423 (-1) = 0) (w058356 : w387423 (-c) = -w387423 c) :
+    U * (-1 * w825404 δ w387423 (-1) (-c)) = δ (-1) / 2 * (U * (w387423 c / c))</pre></details><div class="docstring"><p class="stmt">If D(-1)=0 and D is odd at_matrix_step_filtration_foundations -c, then U times the bilinear operator at_matrix_step_filtration_foundations (-1,-c) equals δ(-1)/2 times U*(D(c)/c).</p><p class="mean">Special case of the bilinear operator identity at_matrix_step_filtration_foundations the unit element -1.</p></div><div class="decl-meta small muted">lines 78–85 · proof 68 B · sig 259 B · tags: field, derivation, unit-element</div></section><section class="decl" id="u240565" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240565">valuation_quotient_bound_wronskian_quotient_and_derivation_identities</a><code class="decl-old">w439130.w559789.w265259.w178411</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=90">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_quotient_bound_wronskian_quotient_and_derivation_identities {X Y : F} {r : Γ} (hY : Y ≠ 0) (h : w X ≤ w Y * r) : w (X / Y) ≤ r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w178411 {X Y : F} {r : Γ} (hY : Y ≠ 0) (h : w X ≤ w Y * r) : w (X / Y) ≤ r</pre></details><div class="docstring"><p class="stmt">If w(X) ≤ w(Y)*r and Y≠0, then w(X/Y) ≤ r.</p><p class="mean">Valuation bound on a quotient given a weighted inequality.</p></div><div class="decl-meta small muted">lines 90–96 · proof 275 B · sig 88 B · tags: valuation, quotient, bound</div></section><section class="decl" id="u240566" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240566">valuation_product_bound_wronskian_quotient_and_derivation_identities</a><code class="decl-old">w439130.w559789.w265259.w632640</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_product_bound_wronskian_quotient_and_derivation_identities {A B : F} {R : Γ} (hA : w A ≤ 1) (hB : w B ≤ R) : w (A * B) ≤ R</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w632640 {A B : F} {R : Γ} (hA : w A ≤ 1) (hB : w B ≤ R) : w (A * B) ≤ R</pre></details><div class="docstring"><p class="stmt">If w(A) ≤ 1 and w(B) ≤ R, then w(A*B) ≤ R.</p><p class="mean">Valuation bound on a product when one factor has valuation at_matrix_step_filtration_foundations most 1.</p></div><div class="decl-meta small muted">lines 98–102 · proof 93 B · sig 85 B · tags: valuation, product, bound</div></section><section class="decl" id="u240567" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240567">valuation_triple_product_bound_wronskian_quotient_and_derivation_identities</a><code class="decl-old">w439130.w559789.w265259.v042171</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=104">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_triple_product_bound_wronskian_quotient_and_derivation_identities {P Q C : F} {R : Γ} (hP : w P ≤ R) (hQ : w Q ≤ R) (hC : w C ≤ 1) :
+    w (P * Q * C) ≤ R ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma v042171 {P Q C : F} {R : Γ} (hP : w P ≤ R) (hQ : w Q ≤ R) (hC : w C ≤ 1) :
+    w (P * Q * C) ≤ R ^ 2</pre></details><div class="docstring"><p class="stmt">If w(P) ≤ R, w(Q) ≤ R, and w(C_construction_and_lipschitz_estimates) ≤ 1, then w(P*Q*C_construction_and_lipschitz_estimates) ≤ R².</p><p class="mean">Valuation bound on a triple product with two bounded and one unit-like factor.</p></div><div class="decl-meta small muted">lines 104–109 · proof 137 B · sig 116 B · tags: valuation, product, bound</div></section><section class="decl" id="u240568" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u240568">valuation_large_expression_bound</a><code class="decl-old">w439130.w559789.w265259.v760076</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=111">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_large_expression_bound (U ω A1 A2 w800264 E2 w253539 parameter_y_at_least_one w501625 e1 e2 ratio_bilinear_derivation_difference w196408 d0 d1 x0 x1 z : F) (R : Γ)
+    (hω : w (U * ω) ≤ R) (hy0 : w (U * w253539) ≤ R) (hy1 : w (U * parameter_y_at_least_one) ≤ R) (w722886 : w (U * w501625) ≤ R)
+    (w579870 : w (U * d0) ≤ R) (w110546 : w (U * d1) ≤ R) (he1 : w e1 ≤ 1) (w441559 : w e2 ≤ 1)
+    (w166399 : w ratio_bilinear_derivation_difference ≤ 1) (hQ : w w196408 ≤ 1) (hx0 : w x0 ≤ 1) (hx1 : w x1 ≤ 1) (hz : w z ≤ 1)
+    (hA1 : w A1 ≤ w 2) (hA2 : w A2 ≤ w 2) (w427030 : w w800264 ≤ w 2) (hE : w E2 ≤ w 2 * w ω ^ 2) :
+    w (U ^ 2 * (-(ω ^ 2 * A1) - ω ^ 2 * A2 - ω ^ 2 * w800264 - E2 -
+      2 * (w253539 * parameter_y_at_least_one + w253539 * w501625 + parameter_y_at_least_one * w501625 - ω ^ 2 * (e1 * e2 + e1 * ratio_bilinear_derivation_difference + e2 * ratio_bilinear_derivation_difference) + w196408 * d0 * d1 +
+        ω ^ 2 * (x0 * x1 + z * (x0 + x1)) + ω * x1 * d0))) ≤ w 2 * R ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma v760076 (U ω A1 A2 w800264 E2 w253539 w223984 w501625 e1 e2 w694113 w196408 d0 d1 x0 x1 z : F) (R : Γ)
+    (hω : w (U * ω) ≤ R) (hy0 : w (U * w253539) ≤ R) (hy1 : w (U * w223984) ≤ R) (w722886 : w (U * w501625) ≤ R)
+    (w579870 : w (U * d0) ≤ R) (w110546 : w (U * d1) ≤ R) (he1 : w e1 ≤ 1) (w441559 : w e2 ≤ 1)
+    (w166399 : w w694113 ≤ 1) (hQ : w w196408 ≤ 1) (hx0 : w x0 ≤ 1) (hx1 : w x1 ≤ 1) (hz : w z ≤ 1)
+    (hA1 : w A1 ≤ w 2) (hA2 : w A2 ≤ w 2) (w427030 : w w800264 ≤ w 2) (hE : w E2 ≤ w 2 * w ω ^ 2) :
+    w (U ^ 2 * (-(ω ^ 2 * A1) - ω ^ 2 * A2 - ω ^ 2 * w800264 - E2 -
+      2 * (w253539 * w223984 + w253539 * w501625 + w223984 * w501625 - ω ^ 2 * (e1 * e2 + e1 * w694113 + e2 * w694113) + w196408 * d0 * d1 +
+        ω ^ 2 * (x0 * x1 + z * (x0 + x1)) + ω * x1 * d0))) ≤ w 2 * R ^ 2</pre></details><div class="docstring"><p class="stmt">Under numerous valuation hypotheses on U, ω, A1, A2, E2, and other variables, a large polynomial expression multiplied by U² has valuation at_matrix_step_filtration_foundations most w(2)*R².</p><p class="mean">Technical valuation bound on a complicated polynomial expression arising in the main proof.</p></div><div class="decl-meta small muted">lines 111–154 · proof 2763 B · sig 847 B · tags: valuation, bound, polynomial, technical</div></section><section class="decl" id="u240569" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u240569">main_theorem_m37825_holds</a><code class="decl-old">w439130.w559789.w265259</code><a class="decl-src" href="../../../source.html?project=project-12&amp;file=P/M37825.lean&amp;line=160">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_m37825_holds : w052174</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w265259 : w052174</pre></details><div class="docstring"><p class="stmt">The main theorem of file M37825, asserting an implication between two opaque propositions, holds.</p><p class="mean">States the principal result of the M37825 development.</p></div><div class="decl-meta small muted">lines 160–328 · proof 10764 B · sig 26 B · tags: main theorem, implication, opaque</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u240557" data-anchor="u240557">wronskian_like_quotient</a><a href="#u240558" data-anchor="u240558">quadratic_form_with_derivations</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u240559" data-anchor="u240559">equals_wronskian_quotient_and_derivation_identities_2</a><a href="#u240560" data-anchor="u240560">equals_wronskian_quotient_and_derivation_identities_3</a><a href="#u240561" data-anchor="u240561">telescoping_quadratic_identity</a><a href="#u240562" data-anchor="u240562">derivation_sum_identity_wronskian_quotient_and_derivation_identities</a><a href="#u240563" data-anchor="u240563">derivation_negation_conversion</a><a href="#u240564" data-anchor="u240564">derivation_unit_negation</a><a href="#u240565" data-anchor="u240565">valuation_quotient_bound_wronskian_quotient_and_derivation_identities</a><a href="#u240566" data-anchor="u240566">valuation_product_bound_wronskian_quotient_and_derivation_identities</a><a href="#u240567" data-anchor="u240567">valuation_triple_product_bound_wronskian_quotient_and_derivation_identities</a><a href="#u240568" data-anchor="u240568">valuation_large_expression_bound</a><a href="#u240569" data-anchor="u240569">main_theorem_m37825_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

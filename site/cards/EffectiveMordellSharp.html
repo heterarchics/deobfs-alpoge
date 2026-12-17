@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffectiveMordellSharp · Deobfs Alpöge</title>
+<meta name="description" content="Result card for EffectiveMordellSharp.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html" class="active">Result cards</a><a href="../proofs/index.html">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<div><span class="pill area">Mordell–Faltings–Shafarevich</span><span class="pill">score 2.75/5 · rank 21</span><span class="pill">outline high</span></div>
+<p class="small mt0"><strong>Projects:</strong> <a href="../dossiers/project-03.html">project-03</a> · <a href="../dossiers/project-06.html">project-06</a></p>
+<p class="small"><strong>Proof readings:</strong> <a href="../proofs/project-06__EffectiveMordellSharp.html">project-06__EffectiveMordellSharp</a> · <a href="../proofs/project-03__EffectiveMordellSharp.html">project-03__EffectiveMordellSharp</a></p>
+<p class="small"><a href="../glossary.html?q=EffectiveMordellSharp">Glossary search</a> · <a href="../assets/files/statements/EffectiveMordellSharp.lean">Lean statement file</a> · <a href="../catalogue.html">Catalogue</a> · <a href="index.html">All cards</a></p>
+</div><article class="prose"><h1>EffectiveMordellSharp</h1>
+<blockquote>
+<p>Sharp effective Mordell/Siegel bounds (AllDegrees) and smooth-plane/superelliptic effective abc bounds (Special).</p>
+</blockquote>
+
+<p><strong>Area:</strong> Mordell–Faltings–Shafarevich · <strong>Non-triviality:</strong> 2.75/5 (rank 21 of 41) · <strong>Outline confidence:</strong> high · <strong>Projects:</strong> project-03, project-06</p>
+<h2>Plain statement</h2>
+<p>The public file defines EffectiveMordellSharp.Statement as the conjunction of <code>Special</code> (smooth-plane and superelliptic effective ABC bounds) and <code>AllDegrees</code> (Mordell and Siegel effective bounds for integral points on plane curves of all degrees). The supplied spine proves only the <code>AllDegrees</code> half: (Mordell, <code>root_height_bound_statement</code> w092545) For every δ, number field K, ring homomorphism i : K → AlgebraicClosure ℚ, bivariate polynomial G over K of total degree ≤ δ whose image has large height (irreducible with a transcendental point (x,y) generating a genus ≥ 2 field), and coefficient absolute-log-heights ≤ H, every K-point P with G(P)=0 satisfies ht(P_j) ≤ δ^(2^420)·(H + number_field_height_complexity … <em>(condensed)</em></p>
+<h2>Variants &amp; projects</h2>
+<ul>
+<li><strong>Projects:</strong> <code>project-03</code>, <code>project-06</code> (2 outline(s))</li>
+<li><strong>Outlines:</strong> <code>project-06__EffectiveMordellSharp</code> (high; primary); <code>project-03__EffectiveMordellSharp</code> (medium)</li>
+<li><strong>Coverage:</strong> project-06&#39;s spine proves the <code>AllDegrees</code> half (Mordell and Siegel); project-03&#39;s spine proves the <code>Special</code> half (SmoothPlane and Superelliptic). Neither proves the full conjunction.</li>
+<li><strong>Variants:</strong> 2 alternative outline gloss(es) recorded; they may cover different conjuncts/projects.</li>
+<li>Outlines split conjuncts/projects; not independent proofs.</li>
+</ul>
+<h2>Proof-sketch summary</h2>
+<ol start="0">
+<li>What is actually proved. The only top-level result in the supplied material is</li>
+</ol>
+<p>5c. The Siegel main theorem <code>w680702 (hC hSM hW) : w137641</code>. 1. Unpack <code>Type&#39;</code> (<code>w722735</code>) into irreducibility, <code>Ω</code>, <code>x</code>, <code>y</code>, transcendence, generation, <code>G(x,y)=0</code>, <code>2 ≤ g</code>, and the place count <code>n</code>. 2. Apply <code>hSM</code> to get <code>M</code>, <code>C</code>, <code>κ</code>, <code>a₀</code> with <code>C.t = x - κ y</code> and the vanishing … <em>(condensed)</em></p>
+
+<h2>Key lemmas</h2>
+<p><em>Selected 5 of 32 key lemmas from the proof read.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Claim</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w439130.w660845.w517469.w029065</code></td>
+<td>From hM : v827334 and hE : w703221 …</td>
+<td>Derives the Siegel height …</td>
+</tr>
+<tr>
+<td><code>w439130.w660845.w517469.w252265</code></td>
+<td>Real collapse lemma: under exponent hypotheses e + …</td>
+<td>Converts the intermediate height …</td>
+</tr>
+<tr>
+<td><code>w439130.w660845.w118774.v537254</code></td>
+<td>diophantine_approximation_existence: produces the monic model M, point C …</td>
+<td>Core construction inside hSM …</td>
+</tr>
+<tr>
+<td><code>w439130.w660845.w517469.w196672</code></td>
+<td>main_contradiction: from hE and hC and the auxiliary …</td>
+<td>Final step of w029065 …</td>
+</tr>
+<tr>
+<td><code>w439130.w660845.w517469.w077420</code></td>
+<td>w697787 F ≤ w093581 F (height_bound_constant ≤ number_field_height_complexity).</td>
+<td>Allows replacing the smaller …</td>
+</tr>
+</tbody></table></div>
+<h2>Proof techniques</h2>
+<ul>
+<li>Definitional transport: the public conjunction is proved by Eq.mpr of an rfl equality applied …</li>
+<li>Case split on a degenerate/generic alternative produced by the large-height construction (w557215 in w839472).</li>
+<li>Proof by contradiction for the Siegel root-height hypothesis (w029065 assumes the bound fails and …</li>
+</ul>
+<h2>Non-triviality</h2>
+<p><strong>Score 2.75 / 5</strong> (raw 2.177; rank 21 of 41). Top weighted contributors:</p>
+<ul>
+<li><code>L</code> 0.63 (3.13; mean outline 5,008.5 chars)</li>
+<li><code>C</code> 0.50 (2.00; explicit exponential / tower height 2-3)</li>
+<li>Components: L 3.13, S 1.45, N 1.39, D 3.00, C 2.00, P 1.67, X 3.08.</li>
+</ul>
+<p>Relative evidence/formalization-burden score, not mathematical depth or importance; <code>C</code> is a syntax heuristic and <code>X</code> is anchor-shared coupling, not logical implication.</p>
+<h2>Confidence and remaining gaps</h2>
+<ul>
+<li><strong>Outline confidence:</strong> high (high 1, medium 1); model self-report, not verification.</li>
+<li><strong>Proof-read confidence:</strong> high; model self-report.</li>
+<li><strong>Remaining gaps:</strong> 11 in the catalogue, 5 in the proof read. Key items:<ul>
+<li>The Special half of Statement (Arithmetic.CurveHeights.SmoothPlane ∧ Superelliptic) is not covered by any declaration …</li>
+<li>The exact statements of the deeper opaque Props are not given: w509073 (nonzero_element_reduction_property), w703221 …</li>
+<li>Full lists: catalogue and proof read.</li>
+</ul>
+</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><strong>Statement:</strong> <a href="../assets/files/statements/EffectiveMordellSharp.lean">statements/statements_only/EffectiveMordellSharp.lean</a></li>
+<li><strong>Catalogue:</strong> <a href="../catalogue.html">paperization/statement-catalogue.json</a> · <a href="../catalogue.html">paperization/statement-catalogue.md</a></li>
+<li><strong>Outline (project-06, high):</strong> <a href="../assets/files/outlines/project-06__EffectiveMordellSharp.json">stage2b/run/outlines_refined/project-06__EffectiveMordellSharp.json</a> · <a href="../assets/files/outlines/project-06__EffectiveMordellSharp.md">.md</a></li>
+<li><strong>Outline (project-03, medium):</strong> <a href="../assets/files/outlines/project-03__EffectiveMordellSharp.json">stage2b/run/outlines_refined/project-03__EffectiveMordellSharp.json</a> · <a href="../assets/files/outlines/project-03__EffectiveMordellSharp.md">.md</a></li>
+<li><strong>Proof read (project-06__EffectiveMordellSharp):</strong> <a href="../proofs/project-06__EffectiveMordellSharp.html">proof_read/project-06__EffectiveMordellSharp.md</a> · <a href="../assets/files/proof_read/project-06__EffectiveMordellSharp.json">.json</a></li>
+<li><strong>Proof read (project-03__EffectiveMordellSharp):</strong> <a href="../proofs/project-03__EffectiveMordellSharp.html">proof_read/project-03__EffectiveMordellSharp.md</a> · <a href="../assets/files/proof_read/project-03__EffectiveMordellSharp.json">.json</a></li>
+<li><strong>Paper context:</strong> <a href="../meta.html#methodology">artifact-paper.md</a> §4 (P3 — Effective Mordell, Faltings and Shafarevich)</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/composed_evaluation_norm_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/composed_evaluation_norm_bound.lean (project-11; old path P/M47878.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M47878.lean" data-proposed="Modules/composed_evaluation_norm_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/composed_evaluation_norm_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/composed_evaluation_norm_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M47878.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/composed_evaluation_norm_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M47878.lean</code> · old module <code>P.M47878</code> · proposed module <code>Modules.composed_evaluation_norm_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">19 declarations</span>
+    <span class="pill">517 lines</span>
+    <span class="pill">35,291 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/truncate_commutes_with_map.html">Modules/truncate_commutes_with_map.lean</a> <span class="small muted">old: P/M64709.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/approximation_span_property_polynomial_system_degree_bounds_2.html">Modules/approximation_span_property_polynomial_system_degree_bounds_2.lean</a> <span class="small muted">old: P/M82449.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">19</span></h3><ul><li><a href="#u232310"><span class="mini-kind">theorem</span> evaluation_preserves_norm_bound</a></li><li><a href="#u232311"><span class="mini-kind">theorem</span> truncate_map_evaluation_identity</a></li><li><a href="#u232312"><span class="mini-kind">theorem</span> mapped_witt_vector_coefficient_bound</a></li><li><a href="#u232313"><span class="mini-kind">theorem</span> composed_evaluation_norm_bound</a></li><li><a href="#u232314"><span class="mini-kind">theorem</span> determinant_is_unit_under_ring_map</a></li><li><a href="#u232315"><span class="mini-kind">theorem</span> mapped_determinant_constant_term_nonzero</a></li><li><a href="#u232316"><span class="mini-kind">theorem</span> witt_vector_coefficient_divisibility</a></li><li><a href="#u232317"><span class="mini-kind">theorem</span> witt_vector_coeff_norm_bound</a></li><li><a href="#u232318"><span class="mini-kind">theorem</span> witt_vector_entry_coeff_norm_bound</a></li><li><a href="#u232319"><span class="mini-kind">theorem</span> combined_witt_vector_coeff_bound</a></li><li><a href="#u232320"><span class="mini-kind">theorem</span> scaled_witt_vector_coeff_bound</a></li><li><a href="#u232321"><span class="mini-kind">theorem</span> matrix_inverse_sum_decomposition_polynomial_system_degree_bounds</a></li><li><a href="#u232322"><span class="mini-kind">theorem</span> teichmuller_expansion_coefficient</a></li><li><a href="#u232323"><span class="mini-kind">theorem</span> truncate_expansion_polynomial_system_degree_bounds_2</a></li><li><a href="#u232324"><span class="mini-kind">theorem</span> truncate_expansion_polynomial_system_degree_bounds_3</a></li><li><a href="#u232325"><span class="mini-kind">theorem</span> decompose_polynomial_system_degree_bounds</a></li><li><a href="#u232326"><span class="mini-kind">theorem</span> map_sum_commute_witt</a></li><li><a href="#u232327"><span class="mini-kind">theorem</span> divisibility_bound_polynomial_system_degree_bounds</a></li><li><a href="#u232328"><span class="mini-kind">theorem</span> coeff_p_adic_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u232310" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232310">evaluation_preserves_norm_bound</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w872616</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem evaluation_preserves_norm_bound {ι&#x27; : Type} [Fintype ι&#x27;] [DecidableEq ι&#x27;] {m : ℕ}
+    (z : w300491 p ι (v129527 K fun _ : ι&#x27; =&gt; m + 1)) (c : ℕ)
+    (hz : ∀ l, w548559.coeff_in_filter_scaled (w100584 p (fun _ : ι&#x27; =&gt; m + 1) K (m + 1) Finset.univ) (c : ℤ) m (z l))
+    {Q : v129527 K fun _ : ι =&gt; m + 1} {γ : ℝ} (hQ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : ι =&gt; m + 1) K 1 γ) :
+    ev K (fun _ : ι =&gt; m + 1) z Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : ι&#x27; =&gt; m + 1) K 1 (c * γ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w872616 {ι&#x27; : Type} [Fintype ι&#x27;] [DecidableEq ι&#x27;] {m : ℕ}
+    (z : w300491 p ι (v129527 K fun _ : ι&#x27; =&gt; m + 1)) (c : ℕ)
+    (hz : ∀ l, w548559.w265716 (w100584 p (fun _ : ι&#x27; =&gt; m + 1) K (m + 1) Finset.univ) (c : ℤ) m (z l))
+    {Q : v129527 K fun _ : ι =&gt; m + 1} {γ : ℝ} (hQ : Q ∈ w271546 p (fun _ : ι =&gt; m + 1) K 1 γ) :
+    ev K (fun _ : ι =&gt; m + 1) z Q ∈ w271546 p (fun _ : ι&#x27; =&gt; m + 1) K 1 (c * γ)</pre></details><div class="docstring"><p class="stmt">If Q has norm-bound γ and z satisfies a coefficient condition, then evaluating Q at_matrix_step_filtration_foundations z yields an element with norm-bound c*γ.</p><p class="mean">Shows Witt vector evaluation preserves controlled norm bounds_semiabelian up to scaling.</p></div><div class="decl-meta small muted">lines 12–51 · proof 2138 B · sig 444 B · tags: Witt vectors, evaluation, norm bound, p-adic</div></section><section class="decl" id="u232311" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232311">truncate_map_evaluation_identity</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w817833</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem truncate_map_evaluation_identity {S : Type} [CommRing S] [Algebra K S] (m N : ℕ) (e : Fin
+    N → ℕ)
+    (w201609 : Matrix (Fin N) (Fin N) (WittVector p K)) (z : w300491 p (Fin (N + 1)) S) (j : Fin N) :
+    WittVector.truncate (m + 1)
+        (WittVector.map (ev K (fun _ : Fin (N + 1) =&gt; m + 1) z : v129527 K (fun _ : Fin (N + 1) =&gt; m +
+            1) →+* S)
+          (WittVector.map (ev K (fun _ : Fin N =&gt; m + 1) (monomial_witt_vector p K m N e) :
+              v129527 K (fun _ : Fin N =&gt; m + 1) →+* v129527 K (fun _ : Fin (N + 1) =&gt; m + 1))
+            (matrix_witt_vector_eval p K m N w201609 j))) =
+      WittVector.truncate (m + 1) (∑ k, WittVector.map (algebraMap K S) (w201609 j k) * (z 0 ^ e k * z
+          k.succ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w817833 {S : Type} [CommRing S] [Algebra K S] (m N : ℕ) (e : Fin
+    N → ℕ)
+    (w201609 : Matrix (Fin N) (Fin N) (WittVector p K)) (z : w300491 p (Fin (N + 1)) S) (j : Fin N) :
+    WittVector.truncate (m + 1)
+        (WittVector.map (ev K (fun _ : Fin (N + 1) =&gt; m + 1) z : v129527 K (fun _ : Fin (N + 1) =&gt; m +
+            1) →+* S)
+          (WittVector.map (ev K (fun _ : Fin N =&gt; m + 1) (w486480 p K m N e) :
+              v129527 K (fun _ : Fin N =&gt; m + 1) →+* v129527 K (fun _ : Fin (N + 1) =&gt; m + 1))
+            (w258180 p K m N w201609 j))) =
+      WittVector.truncate (m + 1) (∑ k, WittVector.map (algebraMap K S) (w201609 j k) * (z 0 ^ e k * z
+          k.succ))</pre></details><div class="docstring"><p class="stmt">The truncation of a composed Witt vector map equals a truncated sum involving matrix entries and powers of z.</p><p class="mean">Relates truncated Witt vector map composition_multivariate_poly_family_3 to an explicit polynomial sum.</p></div><div class="decl-meta small muted">lines 58–94 · proof 1542 B · sig 703 B · tags: Witt vectors, truncation, matrix, identity</div></section><section class="decl" id="u232312" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232312">mapped_witt_vector_coefficient_bound</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w015193</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem mapped_witt_vector_coefficient_bound {m N : ℕ} (r : ℕ) (e : Fin N → ℕ) (he : ∀ k, e k ≤ r)
+    (w201609 : Matrix (Fin N) (Fin N) (WittVector p K)) (l : Fin N) :
+    w548559.coeff_in_filter_scaled (w100584 p (fun _ : Fin (N + 1) =&gt; m + 1) K (m + 1) Finset.univ) ((r + 1 : ℕ) : ℤ) m
+      (w300491.map (ev K (fun _ : Fin N =&gt; m + 1) (monomial_witt_vector p K m N e) :
+          v129527 K (fun _ : Fin N =&gt; m + 1) →+* v129527 K (fun _ : Fin (N + 1) =&gt; m + 1)) (matrix_witt_vector_eval p K m N
+                    w201609) l)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w015193 {m N : ℕ} (r : ℕ) (e : Fin N → ℕ) (he : ∀ k, e k ≤ r)
+    (w201609 : Matrix (Fin N) (Fin N) (WittVector p K)) (l : Fin N) :
+    w548559.w265716 (w100584 p (fun _ : Fin (N + 1) =&gt; m + 1) K (m + 1) Finset.univ) ((r + 1 : ℕ) : ℤ) m
+      (w300491.map (ev K (fun _ : Fin N =&gt; m + 1) (w486480 p K m N e) :
+          v129527 K (fun _ : Fin N =&gt; m + 1) →+* v129527 K (fun _ : Fin (N + 1) =&gt; m + 1)) (w258180 p K m N
+                    w201609) l)</pre></details><div class="docstring"><p class="stmt">A mapped Witt vector component satisfies a divisibility condition by p^r+1 in the ideal graded_filtration_on_mv_polynomials.</p><p class="mean">Establishes a p-adic divisibility bound on mapped Witt vector entries.</p></div><div class="decl-meta small muted">lines 98–115 · proof 528 B · sig 483 B · tags: Witt vectors, divisibility, p-adic, coefficient bound</div></section><section class="decl" id="u232313" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232313">composed_evaluation_norm_bound</a><code class="decl-old">w403962.w560503.w098278</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=122">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem composed_evaluation_norm_bound {K : Type} [Field K] (m : ℕ) (e : Fin N → ℕ) (he : ∀ k, e k ≤ squared_growth_rate_bound N t)
+    (w201609 : Matrix (Fin N) (Fin N) (WittVector p K)) {Q : v129527 K fun _ : Fin N =&gt; m + 1} {γ : ℝ}
+    (hQ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : Fin N =&gt; m + 1) K 1 γ) :
+    ev K (fun _ : Fin N =&gt; m + 1) (monomial_witt_vector p K m N e) (ev K (fun _ : Fin N =&gt; m + 1) (matrix_witt_vector_eval p K
+        m N w201609) Q) ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : Fin (N + 1) =&gt; m + 1) K 1 ((squared_growth_rate_bound N t + 1) * γ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w098278 {K : Type} [Field K] (m : ℕ) (e : Fin N → ℕ) (he : ∀ k, e k ≤ w818331 N t)
+    (w201609 : Matrix (Fin N) (Fin N) (WittVector p K)) {Q : v129527 K fun _ : Fin N =&gt; m + 1} {γ : ℝ}
+    (hQ : Q ∈ w271546 p (fun _ : Fin N =&gt; m + 1) K 1 γ) :
+    ev K (fun _ : Fin N =&gt; m + 1) (w486480 p K m N e) (ev K (fun _ : Fin N =&gt; m + 1) (w258180 p K
+        m N w201609) Q) ∈
+      w271546 p (fun _ : Fin (N + 1) =&gt; m + 1) K 1 ((w818331 N t + 1) * γ)</pre></details><div class="docstring"><p class="stmt">Composing two Witt vector evaluations maps a γ-norm element to a (d_langlands_T_sequence_bounds+1)*γ-norm element.</p><p class="mean">Bounds the norm of a composed Witt vector evaluation by scaling γ.</p></div><div class="decl-meta small muted">lines 122–132 · proof 209 B · sig 470 B · tags: Witt vectors, evaluation, norm bound, composition</div></section><section class="decl" id="u232314" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232314">determinant_is_unit_under_ring_map</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w963925</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=134">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem determinant_is_unit_under_ring_map (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w557112 : ∀ i f, (σ i (B f).det).coeff 0 ≠ 0) (i : Fin
+        d) (f : Fin q) :
+    IsUnit ((B f).map (σ i)).det</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w963925 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w557112 : ∀ i f, (σ i (B f).det).coeff 0 ≠ 0) (i : Fin
+        d) (f : Fin q) :
+    IsUnit ((B f).map (σ i)).det</pre></details><div class="docstring"><p class="stmt">If the 0-th coefficient of σ i (det_growth_bound_algebra B f) is nonzero, then the determinant of B f mapped via σ i is a unit.</p><p class="mean">A nonzero constant_polynomial_degree_bound_instances term ensures the mapped matrix determinant is invertible.</p></div><div class="decl-meta small muted">lines 134–141 · proof 162 B · sig 249 B · tags: determinant, unit, Witt vectors, ring homomorphism</div></section><section class="decl" id="u232315" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232315">mapped_determinant_constant_term_nonzero</a><code class="decl-old">w403962.w560503.w941220</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=143">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem mapped_determinant_constant_term_nonzero (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w557112 : ∀ i f, (σ i (B f).det).coeff 0 ≠ 0) (i : Fin
+        d) (f : Fin q) :
+    (mapped_matrix_inverse p N q d σ B i f).det.coeff 0 ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w941220 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w557112 : ∀ i f, (σ i (B f).det).coeff 0 ≠ 0) (i : Fin
+        d) (f : Fin q) :
+    (w784456 p N q d σ B i f).det.coeff 0 ≠ 0</pre></details><div class="docstring"><p class="stmt">Under the same hypothesis, the 0-th coefficient of the determinant of the mapped matrix mapped_matrix_inverse is nonzero.</p><p class="mean">Confirms the constant_polynomial_degree_bound_instances term of a mapped determinant remains nonzero.</p></div><div class="decl-meta small muted">lines 143–154 · proof 311 B · sig 256 B · tags: determinant, Witt vectors, constant term, nonzero</div></section><section class="decl" id="u232316" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232316">witt_vector_coefficient_divisibility</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w074833</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=156">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem witt_vector_coefficient_divisibility (M : ℤ) (i : Fin d) (g : index_type_q_r N q (squared_growth_rate_bound N t))
+    (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (k : Fin (N + 1)) :
+    w548559.coeff_in_filter_scaled (w100584 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)
+        (power_of_four_bound N q t + 1)
+      Finset.univ) 1 (power_of_four_bound N q t) (witt_vector_matrix_entry_n_plus_one p N q d t M i g a k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w074833 (M : ℤ) (i : Fin d) (g : w111218 N q (w818331 N t))
+    (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (k : Fin (N + 1)) :
+    w548559.w265716 (w100584 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p)
+        (w907265 N q t + 1)
+      Finset.univ) 1 (w907265 N q t) (w700831 p N q d t M i g a k)</pre></details><div class="docstring"><p class="stmt">Each coefficient of witt_vector_matrix_entry_n_plus_one satisfies a divisibility condition by p^1 in the relevant Witt vector ideal.</p><p class="mean">Establishes a p-adic divisibility property for coefficients of a constructed Witt vector.</p></div><div class="decl-meta small muted">lines 156–166 · proof 225 B · sig 371 B · tags: Witt vectors, divisibility, p-adic, coefficient</div></section><section class="decl" id="u232317" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232317">witt_vector_coeff_norm_bound</a><code class="decl-old">w403962.w560503.w646626</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=168">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem witt_vector_coeff_norm_bound (M : ℤ) (i : Fin d) (g : index_type_q_r N q (squared_growth_rate_bound N t))
+    (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (k : Fin (N + 1)) {l : ℕ} (hl : l &lt; power_of_four_bound N q
+        t + 1) :
+    (witt_vector_matrix_entry_n_plus_one p N q d t M i g a k).coeff l ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound
+        N q t + 1)
+      (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) 1 ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (power_of_four_bound N q t + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w646626 (M : ℤ) (i : Fin d) (g : w111218 N q (w818331 N t))
+    (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (k : Fin (N + 1)) {l : ℕ} (hl : l &lt; w907265 N q
+        t + 1) :
+    (w700831 p N q d t M i g a k).coeff l ∈ w271546 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265
+        N q t + 1)
+      (w080701.w702044 p) 1 ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (w907265 N q t + 1))</pre></details><div class="docstring"><p class="stmt">Each l-th coefficient of witt_vector_matrix_entry_n_plus_one lies in the ideal with norm-bound p^(l+1)/p^(t+1).</p><p class="mean">Bounds Witt vector coefficients by a p-adic norm estimate.</p></div><div class="decl-meta small muted">lines 168–176 · proof 104 B · sig 412 B · tags: Witt vectors, norm bound, p-adic, coefficient</div></section><section class="decl" id="u232318" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232318">witt_vector_entry_coeff_norm_bound</a><code class="decl-old">w403962.w560503.w661582</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=178">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem witt_vector_entry_coeff_norm_bound (i : Fin d) (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin
+    N) {l : ℕ}
+    (hl : l &lt; power_of_four_bound N q t + 1) :
+    (witt_vector_linear_combination_polynomial_system_degree_bounds_3 p N q d t (power_of_four_bound N q t + 1) i a j).coeff l ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) 1
+        ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (power_of_four_bound N q t + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w661582 (i : Fin d) (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin
+    N) {l : ℕ}
+    (hl : l &lt; w907265 N q t + 1) :
+    (w678172 p N q d t (w907265 N q t + 1) i a j).coeff l ∈
+      w271546 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) 1
+        ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (w907265 N q t + 1))</pre></details><div class="docstring"><p class="stmt">Each l-th coefficient of witt_vector_linear_combination_polynomial_system_degree_bounds_3 lies in the ideal with norm-bound p^(l+1)/p^(t+1).</p><p class="mean">Bounds coefficients of another constructed Witt vector by a p-adic estimate.</p></div><div class="decl-meta small muted">lines 178–188 · proof 250 B · sig 376 B · tags: Witt vectors, norm bound, p-adic, coefficient</div></section><section class="decl" id="u232319" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232319">combined_witt_vector_coeff_bound</a><code class="decl-old">w403962.w560503.w343885</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=190">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem combined_witt_vector_coeff_bound (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (M : ℤ) (i : Fin d) (g : index_type_q_r N q (squared_growth_rate_bound N t))
+    (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin N) {l : ℕ} (hl : l &lt; power_of_four_bound N q t + 1) :
+    (witt_vector_matrix_entry_alt_index p N q d t σ B M i g a j).coeff l ∈
+      weight_eq_submodule p (fun _ : variable_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) 1
+        ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (power_of_four_bound N q t + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w343885 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (M : ℤ) (i : Fin d) (g : w111218 N q (w818331 N t))
+    (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin N) {l : ℕ} (hl : l &lt; w907265 N q t + 1) :
+    (w869240 p N q d t σ B M i g a j).coeff l ∈
+      w548977 p (fun _ : w813276 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) 1
+        ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (w907265 N q t + 1))</pre></details><div class="docstring"><p class="stmt">Each l-th coefficient of witt_vector_matrix_entry_alt_index lies in the ideal weight_eq_submodule with norm-bound p^(l+1)/p^(t+1).</p><p class="mean">Provides a norm bound for coefficients of a combined Witt vector construction.</p></div><div class="decl-meta small muted">lines 190–203 · proof 459 B · sig 508 B · tags: Witt vectors, norm bound, p-adic, coefficient</div></section><section class="decl" id="u232320" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232320">scaled_witt_vector_coeff_bound</a><code class="decl-old">w403962.w560503.w188264</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=205">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem scaled_witt_vector_coeff_bound (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (M : ℤ) (i : Fin d) (g : index_type_q_r N q (squared_growth_rate_bound N t))
+    (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin N) {l : ℕ} (hl : l &lt; power_of_four_bound N q t + 1) :
+    (witt_vector_matrix_entry_n p N q d t σ B M i g a j).coeff l ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) 1
+        ((squared_growth_rate_bound N t + 1) * ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (power_of_four_bound N q t + 1)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w188264 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (M : ℤ) (i : Fin d) (g : w111218 N q (w818331 N t))
+    (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin N) {l : ℕ} (hl : l &lt; w907265 N q t + 1) :
+    (w050026 p N q d t σ B M i g a j).coeff l ∈
+      w271546 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) 1
+        ((w818331 N t + 1) * ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (w907265 N q t + 1)))</pre></details><div class="docstring"><p class="stmt">Each l-th coefficient of witt_vector_matrix_entry_n lies in the ideal with norm-bound (d_langlands_T_sequence_bounds+1)*p^(l+1)/p^(t+1).</p><p class="mean">Gives a scaled p-adic norm bound for coefficients of a Witt vector.</p></div><div class="decl-meta small muted">lines 205–243 · proof 1865 B · sig 530 B · tags: Witt vectors, norm bound, p-adic, coefficient</div></section><section class="decl" id="u232321" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232321">matrix_inverse_sum_decomposition_polynomial_system_degree_bounds</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w267056</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=245">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem matrix_inverse_sum_decomposition_polynomial_system_degree_bounds {A : Type} [CommRing A] {N n : ℕ} (c : Fin N → A) (β : Fin N → Fin
+    N → A)
+    (w552650 w290106 u : A) (e : Fin N → ℕ) (a : Fin n → A) (y : Fin n → Fin N → A) (y&#x27; : Fin N → Fin n →
+             A) (j : Fin N)
+    (hm : w552650 * w290106 = 1) (w690522 : ∀ l, ∑ k, c k * β k l = if j = l then 1 else 0) :
+    ∑ b, a b * y b j = ∑ k, c k * (u ^ e k * ∑ b, w552650 * a b * y&#x27; k b) +
+      ∑ k, c k * w552650 * ∑ b, a b * (w290106 * ∑ l, β k l * y b l - u ^ e k * y&#x27; k b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w267056 {A : Type} [CommRing A] {N n : ℕ} (c : Fin N → A) (β : Fin N → Fin
+    N → A)
+    (w552650 w290106 u : A) (e : Fin N → ℕ) (a : Fin n → A) (y : Fin n → Fin N → A) (y&#x27; : Fin N → Fin n →
+             A) (j : Fin N)
+    (hm : w552650 * w290106 = 1) (w690522 : ∀ l, ∑ k, c k * β k l = if j = l then 1 else 0) :
+    ∑ b, a b * y b j = ∑ k, c k * (u ^ e k * ∑ b, w552650 * a b * y&#x27; k b) +
+      ∑ k, c k * w552650 * ∑ b, a b * (w290106 * ∑ l, β k l * y b l - u ^ e k * y&#x27; k b)</pre></details><div class="docstring"><p class="stmt">Given a left inverse relation and an orthogonality condition, a bilinear sum decomposes into two terms involving the inverse and correction.</p><p class="mean">Decomposes a matrix-weighted sum using an inverse and a correction term.</p></div><div class="decl-meta small muted">lines 245–281 · proof 1590 B · sig 535 B · tags: linear algebra, matrix inverse, sum identity, algebraic</div></section><section class="decl" id="u232322" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232322">teichmuller_expansion_coefficient</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w403407</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=283">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem teichmuller_expansion_coefficient (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : index_type_q_r N q (squared_growth_rate_bound N t)) (k : Fin N) (b : Fin (N - 1)) :
+    witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1) (sum_type_injection_right_right_right_left N q d t g k b, i) =
+      (M : WittVector p (v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t +
+          1)) ^ squared_growth_rate_bound N t *
+          ∑ l, WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)
+              fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (σ i (B g.1 k l)) *
+            w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2
+                    p) (case_sum_type.y b l, i) -
+        w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (case_sum_type.u g,
+                i) ^ (g.2 k : ℕ) *
+          w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (case_sum_type.y&#x27;
+                  g k b, i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w403407 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : w111218 N q (w818331 N t)) (k : Fin N) (b : Fin (N - 1)) :
+    w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1) (w654190 N q d t g k b, i) =
+      (M : WittVector p (v129527 (w080701.w702044 p) fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t +
+          1)) ^ w818331 N t *
+          ∑ l, WittVector.map (C : w080701.w702044 p →+* v129527 (w080701.w702044 p)
+              fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (σ i (B g.1 k l)) *
+            w317477 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044
+                    p) (w549288.y b l, i) -
+        w317477 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (w549288.u g,
+                i) ^ (g.2 k : ℕ) *
+          w317477 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (w549288.y&#x27;
+                  g k b, i)</pre></details><div class="docstring"><p class="stmt">Coefficient of witt_poly_eval_construction at_matrix_step_filtration_foundations a specific index equals M^t times a sum involving sigma, B, and Teichmuller terms minus a power_smooth_curve_4 term.</p><p class="mean">Expands a Witt vector coefficient into explicit Teichmuller and matrix entries.</p></div><div class="decl-meta small muted">lines 283–302 · proof 195 B · sig 1199 B · tags: Witt vectors, Teichmuller, coefficient expansion, p-adic</div></section><section class="decl" id="u232323" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232323">truncate_expansion_polynomial_system_degree_bounds_2</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w546917</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=304">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem truncate_expansion_polynomial_system_degree_bounds_2 (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (M : ℤ) (i : Fin d) (g : index_type_q_r N q (squared_growth_rate_bound N t))
+    (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin N) :
+    WittVector.truncate (power_of_four_bound N q t + 1) (witt_vector_matrix_entry_n p N q d t σ B M i g a j) =
+      WittVector.truncate (power_of_four_bound N q t + 1) (∑ k, WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527
+          (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (mapped_matrix_inverse p N q
+              d σ B i g.1 j k) *
+        (w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (case_sum_type.u
+            g, i) ^ (g.2 k : ℕ) *
+          ∑ b, WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound
+              N t) × Fin d =&gt; power_of_four_bound N q t + 1) (witt_vector_ring_inverse_power p N t M) * WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p
+                  →+* v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound N
+                      t) × Fin d =&gt; power_of_four_bound N q t + 1) (a b) * w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) ×
+                          Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (case_sum_type.y&#x27; g k b, i)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w546917 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (M : ℤ) (i : Fin d) (g : w111218 N q (w818331 N t))
+    (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin N) :
+    WittVector.truncate (w907265 N q t + 1) (w050026 p N q d t σ B M i g a j) =
+      WittVector.truncate (w907265 N q t + 1) (∑ k, WittVector.map (C : w080701.w702044 p →+* v129527
+          (w080701.w702044 p) fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w784456 p N q
+              d σ B i g.1 j k) *
+        (w317477 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (w549288.u
+            g, i) ^ (g.2 k : ℕ) *
+          ∑ b, WittVector.map (C : w080701.w702044 p →+* v129527 (w080701.w702044 p) fun _ : w549288 N q d (w818331
+              N t) × Fin d =&gt; w907265 N q t + 1) (w887179 p N t M) * WittVector.map (C : w080701.w702044 p
+                  →+* v129527 (w080701.w702044 p) fun _ : w549288 N q d (w818331 N
+                      t) × Fin d =&gt; w907265 N q t + 1) (a b) * w317477 p (fun _ : w549288 N q d (w818331 N t) ×
+                          Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (w549288.y&#x27; g k b, i)))</pre></details><div class="docstring"><p class="stmt">Truncation of witt_vector_matrix_entry_n equals a truncated sum over k_flat_polynomial_setup and b of mapped Witt vectors times Teichmuller powers.</p><p class="mean">Gives explicit truncated expansion of the auxiliary Witt vector witt_vector_matrix_entry_n.</p></div><div class="decl-meta small muted">lines 304–346 · proof 2307 B · sig 1268 B · tags: Witt vectors, truncation, expansion, Teichmuller</div></section><section class="decl" id="u232324" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232324">truncate_expansion_polynomial_system_degree_bounds_3</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w606133</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=348">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem truncate_expansion_polynomial_system_degree_bounds_3 (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : index_type_q_r N q (squared_growth_rate_bound N t)) (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin N) :
+    WittVector.truncate (power_of_four_bound N q t + 1) (witt_vector_matrix_entry_composed p N q d t σ B w546357 M M₀ w403562 j₁ j₂ i g a j) =
+      WittVector.truncate (power_of_four_bound N q t + 1) (∑ k, WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527
+          (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (mapped_matrix_inverse p N q
+              d σ B i g.1 j k) * WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ :
+                  case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (witt_vector_ring_inverse_power p N t M) *
+        ∑ b, WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound N
+            t) × Fin d =&gt; power_of_four_bound N q t + 1) (a b) * ((M : WittVector p (v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ :
+                case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1)) ^ squared_growth_rate_bound N t *
+          ∑ l, WittVector.map (C : w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p →+* v129527 (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) fun _ : case_sum_type N q d (squared_growth_rate_bound
+              N t) × Fin d =&gt; power_of_four_bound N q t + 1) (σ i (B g.1 k l)) * w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N
+                  t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (case_sum_type.y b l, i) -
+            w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2
+                    p) (case_sum_type.u g, i) ^ (g.2 k : ℕ) * w317477 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt;
+                        power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (case_sum_type.y&#x27; g k b, i)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w606133 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : w111218 N q (w818331 N t)) (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin N) :
+    WittVector.truncate (w907265 N q t + 1) (w896612 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ i g a j) =
+      WittVector.truncate (w907265 N q t + 1) (∑ k, WittVector.map (C : w080701.w702044 p →+* v129527
+          (w080701.w702044 p) fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w784456 p N q
+              d σ B i g.1 j k) * WittVector.map (C : w080701.w702044 p →+* v129527 (w080701.w702044 p) fun _ :
+                  w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w887179 p N t M) *
+        ∑ b, WittVector.map (C : w080701.w702044 p →+* v129527 (w080701.w702044 p) fun _ : w549288 N q d (w818331 N
+            t) × Fin d =&gt; w907265 N q t + 1) (a b) * ((M : WittVector p (v129527 (w080701.w702044 p) fun _ :
+                w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1)) ^ w818331 N t *
+          ∑ l, WittVector.map (C : w080701.w702044 p →+* v129527 (w080701.w702044 p) fun _ : w549288 N q d (w818331
+              N t) × Fin d =&gt; w907265 N q t + 1) (σ i (B g.1 k l)) * w317477 p (fun _ : w549288 N q d (w818331 N
+                  t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) (w549288.y b l, i) -
+            w317477 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044
+                    p) (w549288.u g, i) ^ (g.2 k : ℕ) * w317477 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt;
+                        w907265 N q t + 1) (w080701.w702044 p) (w549288.y&#x27; g k b, i)))</pre></details><div class="docstring"><p class="stmt">Truncation of witt_vector_matrix_entry_composed equals a truncated double sum involving mapped Witt vectors, Teichmuller powers, and M^t.</p><p class="mean">Provides explicit truncated formula for the Witt vector witt_vector_matrix_entry_composed.</p></div><div class="decl-meta small muted">lines 348–395 · proof 2817 B · sig 1835 B · tags: Witt vectors, truncation, expansion, Teichmuller</div></section><section class="decl" id="u232325" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232325">decompose_polynomial_system_degree_bounds</a><code class="decl-old">w403962.w560503.w486384</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=397">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem decompose_polynomial_system_degree_bounds (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin N)
+    (hM : ¬ (p : ℤ) ∣ M) (w557112 : ∀ i f, (σ i (B f).det).coeff 0 ≠ 0) (i : Fin d) (g : index_type_q_r N q
+        (squared_growth_rate_bound N t))
+    (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin N) :
+    WittVector.truncate (power_of_four_bound N q t + 1) (witt_vector_linear_combination_polynomial_system_degree_bounds_3 p N q d t (power_of_four_bound N q t + 1) i a j) =
+      WittVector.truncate (power_of_four_bound N q t + 1)
+        ((witt_vector_matrix_entry_n p N q d t σ B M i g a + witt_vector_matrix_entry_composed p N q d t σ B w546357 M M₀ w403562 j₁ j₂ i g a) j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w486384 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin N)
+    (hM : ¬ (p : ℤ) ∣ M) (w557112 : ∀ i f, (σ i (B f).det).coeff 0 ≠ 0) (i : Fin d) (g : w111218 N q
+        (w818331 N t))
+    (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin N) :
+    WittVector.truncate (w907265 N q t + 1) (w678172 p N q d t (w907265 N q t + 1) i a j) =
+      WittVector.truncate (w907265 N q t + 1)
+        ((w050026 p N q d t σ B M i g a + w896612 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ i g a) j)</pre></details><div class="docstring"><p class="stmt">Under p not dividing M and nonzero det_growth_bound_algebra conditions, truncation of witt_vector_linear_combination_polynomial_system_degree_bounds_3 equals sum of witt_vector_matrix_entry_n and witt_vector_matrix_entry_composed applied at_matrix_step_filtration_foundations j.</p><p class="mean">Decomposes witt_vector_linear_combination_polynomial_system_degree_bounds_3 into two auxiliary Witt vectors under coprimality hypotheses.</p></div><div class="decl-meta small muted">lines 397–470 · proof 5924 B · sig 654 B · tags: Witt vectors, decomposition, coprimality, truncation</div></section><section class="decl" id="u232326" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232326">map_sum_commute_witt</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w150309</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=472">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem map_sum_commute_witt {K : Type} [Field K] {ι ι&#x27; κ : Type} [Fintype κ] (dep : ι →
+    ℕ) (w103486 : ι&#x27; → ℕ)
+    (z : w300491 p ι (v129527 K w103486)) (c : κ → WittVector p K) (w : κ → WittVector p (v129527 K dep)) :
+    WittVector.map (ev K dep z : v129527 K dep →+* v129527 K w103486) (∑ b, WittVector.map (C : K →+* v129527 K dep) (c
+        b) * w b) =
+      ∑ b, WittVector.map (C : K →+* v129527 K w103486) (c b) * WittVector.map (ev K dep z : v129527 K dep →+* v129527
+          K w103486) (w b)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w150309 {K : Type} [Field K] {ι ι&#x27; κ : Type} [Fintype κ] (dep : ι →
+    ℕ) (w103486 : ι&#x27; → ℕ)
+    (z : w300491 p ι (v129527 K w103486)) (c : κ → WittVector p K) (w : κ → WittVector p (v129527 K dep)) :
+    WittVector.map (ev K dep z : v129527 K dep →+* v129527 K w103486) (∑ b, WittVector.map (C : K →+* v129527 K dep) (c
+        b) * w b) =
+      ∑ b, WittVector.map (C : K →+* v129527 K w103486) (c b) * WittVector.map (ev K dep z : v129527 K dep →+* v129527
+          K w103486) (w b)</pre></details><div class="docstring"><p class="stmt">Mapping the evaluation homomorphism over a sum of mapped Witt vectors distributes over the sum.</p><p class="mean">Shows Witt vector map commutes with finite sums under ring evaluation.</p></div><div class="decl-meta small muted">lines 472–480 · proof 75 B · sig 537 B · tags: Witt vectors, ring homomorphism, sum, functoriality</div></section><section class="decl" id="u232327" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232327">divisibility_bound_polynomial_system_degree_bounds</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w495154</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=482">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem divisibility_bound_polynomial_system_degree_bounds (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : index_type_q_r N q (squared_growth_rate_bound N t)) (k : Fin N) (b : Fin (N - 1)) :
+    w548559.coeff_in_filter_scaled (w100584 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)
+        (power_of_four_bound N q t + 1)
+      Finset.univ) ((squared_growth_rate_bound N t + 1 : ℕ) : ℤ) (power_of_four_bound N q t)
+      (witt_poly_eval_construction p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (power_of_four_bound N q t + 1) (sum_type_injection_right_right_right_left N q d t g k b, i))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w495154 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : w111218 N q (w818331 N t)) (k : Fin N) (b : Fin (N - 1)) :
+    w548559.w265716 (w100584 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p)
+        (w907265 N q t + 1)
+      Finset.univ) ((w818331 N t + 1 : ℕ) : ℤ) (w907265 N q t)
+      (w825996 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ (w907265 N q t + 1) (w654190 N q d t g k b, i))</pre></details><div class="docstring"><p class="stmt">The quantity coeff_in_filter_scaled applied to witt_poly_eval_construction at_matrix_step_filtration_foundations specific parameters satisfies a divisibility or bound condition.</p><p class="mean">Establishes a p-adic divisibility or norm bound on witt_poly_eval_construction coefficients.</p></div><div class="decl-meta small muted">lines 482–512 · proof 1368 B · sig 621 B · tags: Witt vectors, divisibility, p-adic bound, coefficient</div></section><section class="decl" id="u232328" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232328">coeff_p_adic_bound</a><code class="decl-old">w403962.w560503.w270980</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47878.lean&amp;line=514">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coeff_p_adic_bound (σ : Fin d → (R →+* WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : index_type_q_r N q (squared_growth_rate_bound N t)) (a : Fin (N - 1) → WittVector p (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (j : Fin N) {l :
+        ℕ}
+    (hl : l &lt; power_of_four_bound N q t + 1) :
+    (witt_vector_matrix_entry_composed p N q d t σ B w546357 M M₀ w403562 j₁ j₂ i g a j).coeff l ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (fun _ : case_sum_type N q d (squared_growth_rate_bound N t) × Fin d =&gt; power_of_four_bound N q t + 1) (w080701.algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) 1
+        ((squared_growth_rate_bound N t + 1) * ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (power_of_four_bound N q t + 1)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w270980 (σ : Fin d → (R →+* WittVector p (w080701.w702044 p)))
+    (B : Fin q → Matrix (Fin N) (Fin N) R) (w546357 : Fin d → Fin q) (M M₀ : ℤ) (w403562 : ℕ) (j₁ j₂ : Fin
+        N) (i : Fin d)
+    (g : w111218 N q (w818331 N t)) (a : Fin (N - 1) → WittVector p (w080701.w702044 p)) (j : Fin N) {l :
+        ℕ}
+    (hl : l &lt; w907265 N q t + 1) :
+    (w896612 p N q d t σ B w546357 M M₀ w403562 j₁ j₂ i g a j).coeff l ∈
+      w271546 p (fun _ : w549288 N q d (w818331 N t) × Fin d =&gt; w907265 N q t + 1) (w080701.w702044 p) 1
+        ((w818331 N t + 1) * ((p : ℝ) ^ (l + 1) / (p : ℝ) ^ (w907265 N q t + 1)))</pre></details><div class="docstring"><p class="stmt">The l-th coefficient of witt_vector_matrix_entry_composed lies in a p-adic ball of radius p^(l+1)/p^(power_of_four_bound+1) times 1.</p><p class="mean">Gives a p-adic size bound on coefficients of the Witt vector witt_vector_matrix_entry_composed.</p></div><div class="decl-meta small muted">lines 514–533 · proof 649 B · sig 650 B · tags: Witt vectors, p-adic bound, coefficient, valuation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u232310" data-anchor="u232310">evaluation_preserves_norm_bound</a><a href="#u232311" data-anchor="u232311">truncate_map_evaluation_identity</a><a href="#u232312" data-anchor="u232312">mapped_witt_vector_coefficient_bound</a><a href="#u232313" data-anchor="u232313">composed_evaluation_norm_bound</a><a href="#u232314" data-anchor="u232314">determinant_is_unit_under_ring_map</a><a href="#u232315" data-anchor="u232315">mapped_determinant_constant_term_nonzero</a><a href="#u232316" data-anchor="u232316">witt_vector_coefficient_divisibility</a><a href="#u232317" data-anchor="u232317">witt_vector_coeff_norm_bound</a><a href="#u232318" data-anchor="u232318">witt_vector_entry_coeff_norm_bound</a><a href="#u232319" data-anchor="u232319">combined_witt_vector_coeff_bound</a><a href="#u232320" data-anchor="u232320">scaled_witt_vector_coeff_bound</a><a href="#u232321" data-anchor="u232321">matrix_inverse_sum_decomposition_polynomial_system_degree_bounds</a><a href="#u232322" data-anchor="u232322">teichmuller_expansion_coefficient</a><a href="#u232323" data-anchor="u232323">truncate_expansion_polynomial_system_degree_bounds_2</a><a href="#u232324" data-anchor="u232324">truncate_expansion_polynomial_system_degree_bounds_3</a><a href="#u232325" data-anchor="u232325">decompose_polynomial_system_degree_bounds</a><a href="#u232326" data-anchor="u232326">map_sum_commute_witt</a><a href="#u232327" data-anchor="u232327">divisibility_bound_polynomial_system_degree_bounds</a><a href="#u232328" data-anchor="u232328">coeff_p_adic_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

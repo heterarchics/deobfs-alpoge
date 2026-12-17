@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/conditional_sum_reindex.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/conditional_sum_reindex.lean (project-11; old path P/M92760.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M92760.lean" data-proposed="Modules/conditional_sum_reindex.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/conditional_sum_reindex.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/conditional_sum_reindex.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M92760.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/conditional_sum_reindex.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M92760.lean</code> · old module <code>P.M92760</code> · proposed module <code>Modules.conditional_sum_reindex</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">73 lines</span>
+    <span class="pill">3,884 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M92760.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/single_level_coloring_weight.html">Modules/single_level_coloring_weight.lean</a> <span class="small muted">old: P/M33708.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/midpoint_log_inequality.html">Modules/midpoint_log_inequality.lean</a> <span class="small muted">old: P/M21882.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u118331"><span class="mini-kind">theorem</span> conditional_sum_reindex</a></li><li><a href="#u118332"><span class="mini-kind">theorem</span> indicator_constant_on_erase</a></li><li><a href="#u118333"><span class="mini-kind">theorem</span> val_bound_with_galois_correction</a></li><li><a href="#u118334"><span class="mini-kind">theorem</span> val_bound_simplified</a></li><li><a href="#u118335"><span class="mini-kind">theorem</span> entropy_bound_with_log_card_group_action_coloring_valuation</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u118331" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u118331">conditional_sum_reindex</a><code class="decl-old">w357961.v174784.w647763.w288494</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M92760.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem conditional_sum_reindex {W Y M : Type} [Fintype W] [DecidableEq W] [Fintype Y] [Fintype M] [DecidableEq M]
+    (S : (W → Y) → ℚ) (j : (W → Y) → M) (q : W) :
+    v949032 S fun z : W → Y × M =&gt; if j (fun v =&gt; (z v).1) = (z q).2 then S fun v =&gt; (z v).1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w288494 {W Y M : Type} [Fintype W] [DecidableEq W] [Fintype Y] [Fintype M] [DecidableEq M]
+    (S : (W → Y) → ℚ) (j : (W → Y) → M) (q : W) :
+    v949032 S fun z : W → Y × M =&gt; if j (fun v =&gt; (z v).1) = (z q).2 then S fun v =&gt; (z v).1 else 0</pre></details><div class="docstring"><p class="stmt">A conditional sum over functions vojta_zmod_two_field→Y×M equals a sum with a guard on the M-component at_matrix_step_filtration_foundations coordinate q.</p><p class="mean">Reindexes a sum by splitting off a conditional term.</p></div><div class="decl-meta small muted">lines 14–21 · proof 166 B · sig 262 B · tags: sum, reindex, function</div></section><section class="decl" id="u118332" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u118332">indicator_constant_on_erase</a><code class="decl-old">w357961.v174784.w647763.w531588</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M92760.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem indicator_constant_on_erase {W M : Type} [Fintype W] [DecidableEq W] [DecidableEq M] {p u : W} (hu : u ≠ p) (z : W → M) :
+    w472680 (univ.erase p) z = if ∀ a, a ≠ p → z a = z u then 1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w531588 {W M : Type} [Fintype W] [DecidableEq W] [DecidableEq M] {p u : W} (hu : u ≠ p) (z : W → M) :
+    w472680 (univ.erase p) z = if ∀ a, a ≠ p → z a = z u then 1 else 0</pre></details><div class="docstring"><p class="stmt">An indicator function on univ.erase p equals 1 iff z is constant_polynomial_degree_bound_instances off p, else 0.</p><p class="mean">Evaluates an indicator condition on a punctured universe.</p></div><div class="decl-meta small muted">lines 23–29 · proof 288 B · sig 191 B · tags: indicator, constant, finset</div></section><section class="decl" id="u118333" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u118333">val_bound_with_galois_correction</a><code class="decl-old">w357961.v174784.w647763.w788612</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M92760.lean&amp;line=33">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem val_bound_with_galois_correction (o : Option (Option V)) {b : P}
+    (h : (Set.range fun v : (univ.erase o : Finset _) =&gt; double_option_elim_q_p_y q p y v) = Set.range (option_elim_p_y b y)) :
+    F.val (mk_valuation_data_entropy_decomposition_determinant (w595371 (v224196 T u c) (w472680 (A := J) (univ.erase o))) (double_option_elim_q_p_y q p y)) ≤
+      F.val (mk_valuation_data_entropy_decomposition_determinant (v224196 T u c) (double_option_elim_q_p_y q p y)) + F.g (option_elim_p_y b y) * Real.log (Fintype.card J)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w788612 (o : Option (Option V)) {b : P}
+    (h : (Set.range fun v : (univ.erase o : Finset _) =&gt; w166104 q p y v) = Set.range (w935739 b y)) :
+    F.val (w156992 (w595371 (v224196 T u c) (w472680 (A := J) (univ.erase o))) (w166104 q p y)) ≤
+      F.val (w156992 (v224196 T u c) (w166104 q p y)) + F.g (w935739 b y) * Real.log (Fintype.card J)</pre></details><div class="docstring"><p class="stmt">A val bound with a correction term involving F.g and log of the cardinality of J.</p><p class="mean">Bounds a valuation with a Galois-orbit correction term.</p></div><div class="decl-meta small muted">lines 33–39 · proof 81 B · sig 353 B · tags: bound, valuation, galois, correction</div></section><section class="decl" id="u118334" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u118334">val_bound_simplified</a><code class="decl-old">w357961.v174784.w647763.w066829</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M92760.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem val_bound_simplified :
+    F.val (mk_valuation_data_entropy_decomposition_determinant (v224228 w T u c) (double_option_elim_q_p_y q p y)) ≤
+      F.val (mk_valuation_data_entropy_decomposition_determinant (v224196 T u c) (double_option_elim_q_p_y q p y)) + F.g (option_elim_p_y q y) * Real.log (Fintype.card J)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w066829 :
+    F.val (w156992 (v224228 w T u c) (w166104 q p y)) ≤
+      F.val (w156992 (v224196 T u c) (w166104 q p y)) + F.g (w935739 q y) * Real.log (Fintype.card J)</pre></details><div class="docstring"><p class="stmt">A simplified version of the valuation bound with correction term F.g(q,y)*log|J_universal_polynomial_resultant_and_growth_bounds|.</p><p class="mean">Final valuation bound after simplification of correction terms.</p></div><div class="decl-meta small muted">lines 41–57 · proof 832 B · sig 178 B · tags: bound, valuation, simplification</div></section><section class="decl" id="u118335" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u118335">entropy_bound_with_log_card_group_action_coloring_valuation</a><code class="decl-old">w357961.v174784.w647763.w880274</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M92760.lean&amp;line=59">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem entropy_bound_with_log_card_group_action_coloring_valuation (hG : w492574 G T u c) :
+    F.val (mk_valuation_data_entropy_decomposition_determinant (v224228 w T u c) (double_option_elim_q_p_y q p y)) ≤
+      F.val (mk_valuation_data_entropy_decomposition_determinant (v224196 T u c) (double_option_elim_q_p_y q p y)) + F.g (option_elim_p_y p y) * Real.log (Fintype.card J)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w880274 (hG : w492574 G T u c) :
+    F.val (w156992 (v224228 w T u c) (w166104 q p y)) ≤
+      F.val (w156992 (v224196 T u c) (w166104 q p y)) + F.g (w935739 p y) * Real.log (Fintype.card J)</pre></details><div class="docstring"><p class="stmt">Under hypothesis hG, F.val of one expression is bounded by another plus F.g times log of the cardinality of a finite type J.</p><p class="mean">Entropy or information-theoretic upper bound involving log of cardinality.</p></div><div class="decl-meta small muted">lines 59–77 · proof 913 B · sig 201 B · tags: entropy, bound, logarithm, finite-type</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u118331" data-anchor="u118331">conditional_sum_reindex</a><a href="#u118332" data-anchor="u118332">indicator_constant_on_erase</a><a href="#u118333" data-anchor="u118333">val_bound_with_galois_correction</a><a href="#u118334" data-anchor="u118334">val_bound_simplified</a><a href="#u118335" data-anchor="u118335">entropy_bound_with_log_card_group_action_coloring_valuation</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

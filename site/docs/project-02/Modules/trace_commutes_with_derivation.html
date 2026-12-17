@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/trace_commutes_with_derivation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/trace_commutes_with_derivation.lean (project-02; old path P/M93686.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M93686.lean" data-proposed="Modules/trace_commutes_with_derivation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/trace_commutes_with_derivation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/trace_commutes_with_derivation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M93686.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/trace_commutes_with_derivation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M93686.lean</code> · old module <code>P.M93686</code> · proposed module <code>Modules.trace_commutes_with_derivation</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">127 lines</span>
+    <span class="pill">7,718 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/gen_valuation_ring_axioms.html">Modules/gen_valuation_ring_axioms.lean</a> <span class="small muted">old: P/M58254.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/valuation_zero_on_linear_map.html">Modules/valuation_zero_on_linear_map.lean</a> <span class="small muted">old: P/M75754.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u182467"><span class="mini-kind">theorem</span> trace_commutes_with_derivation</a></li><li><a href="#u182468"><span class="mini-kind">theorem</span> trace_preserves_valuation_bound</a></li><li><a href="#u182469"><span class="mini-kind">theorem</span> existence_of_compatible_operator</a></li><li><a href="#u182470"><span class="mini-kind">theorem</span> element_is_polynomial_in_transcendental</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u182467" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182467">trace_commutes_with_derivation</a><code class="decl-old">w439130.v240138.w692647.w868606.w760066</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M93686.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem trace_commutes_with_derivation (F : IntermediateField K L) [FiniteDimensional F L] (δ : Derivation K L L)
+    (hδ : ∀ a ∈ F, δ a ∈ F) (y : L) : (Algebra.trace F L (δ y) : L) = δ (Algebra.trace F L y)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w760066 (F : IntermediateField K L) [FiniteDimensional F L] (δ : Derivation K L L)
+    (hδ : ∀ a ∈ F, δ a ∈ F) (y : L) : (Algebra.trace F L (δ y) : L) = δ (Algebra.trace F L y)</pre></details><div class="docstring"><p class="stmt">For a derivation δ preserving intermediate field_witt_vector_filtration_main F, the trace of δ(y) equals δ applied to the trace of y.</p><p class="mean">Shows trace and derivation commute when derivation preserves the base_lift_frame_transfer field.</p></div><div class="decl-meta small muted">lines 10–35 · proof 1363 B · sig 196 B · tags: trace, derivation, intermediate-field, commutativity</div></section><section class="decl" id="u182468" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182468">trace_preserves_valuation_bound</a><code class="decl-old">w439130.v240138.w692647.w868606.w227072</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M93686.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem trace_preserves_valuation_bound (F : IntermediateField K L) [FiniteDimensional F L] [Algebra.IsSeparable F L] {s y : L} (hs : s ∈ F)
+    (s0 : s ≠ 0) (hy : ∀ Q : v921748 K L, Q.1 s &lt; 1 → Q.1 y &lt; 1) (P : v921748 K L) (hP : P.1 s &lt; 1) :
+    P.1 (Algebra.trace F L y : L) &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w227072 (F : IntermediateField K L) [FiniteDimensional F L] [Algebra.IsSeparable F L] {s y : L} (hs : s ∈ F)
+    (s0 : s ≠ 0) (hy : ∀ Q : v921748 K L, Q.1 s &lt; 1 → Q.1 y &lt; 1) (P : v921748 K L) (hP : P.1 s &lt; 1) :
+    P.1 (Algebra.trace F L y : L) &lt; 1</pre></details><div class="docstring"><p class="stmt">If s∈F is nonzero and all valuations of y below 1 imply valuations of ay below 1, then trace(y) also satisfies the bound.</p><p class="mean">Proves trace preserves a valuation bound under separability assumptions.</p></div><div class="decl-meta small muted">lines 39–71 · proof 1915 B · sig 265 B · tags: trace, valuation, separable, bound</div></section><section class="decl" id="u182469" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182469">existence_of_compatible_operator</a><code class="decl-old">w439130.v240138.w692647.w868606.w686094</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M93686.lean&amp;line=73">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem existence_of_compatible_operator [CharZero K] {t : L} (ht : Transcendental K t) (δ : Derivation K L L) (hδ : δ t = 1) :
+    ∃ (T : L →ₗ[K] L) (n : K), n ≠ 0 ∧ (∀ y, T y ∈ K⟮t⟯) ∧ (∀ a ∈ K⟮t⟯, T a = n • a) ∧ (∀ y, T (δ y) = δ (T y)) ∧
+      ∀ s ∈ K⟮t⟯, s ≠ 0 → ∀ a ∈ K⟮t⟯, ∀ y, (∀ Q : v921748 K L, Q.1 s &lt; 1 → Q.1 (a * y) &lt; 1) →
+        ∀ P : v921748 K L, P.1 s &lt; 1 → P.1 (a * T y) &lt; 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w686094 [CharZero K] {t : L} (ht : Transcendental K t) (δ : Derivation K L L) (hδ : δ t = 1) :
+    ∃ (T : L →ₗ[K] L) (n : K), n ≠ 0 ∧ (∀ y, T y ∈ K⟮t⟯) ∧ (∀ a ∈ K⟮t⟯, T a = n • a) ∧ (∀ y, T (δ y) = δ (T y)) ∧
+      ∀ s ∈ K⟮t⟯, s ≠ 0 → ∀ a ∈ K⟮t⟯, ∀ y, (∀ Q : v921748 K L, Q.1 s &lt; 1 → Q.1 (a * y) &lt; 1) →
+        ∀ P : v921748 K L, P.1 s &lt; 1 → P.1 (a * T y) &lt; 1</pre></details><div class="docstring"><p class="stmt">For transcendental t with δ(t)=1, there exists a K-linear operator T on K⟮t⟯ scaling by n, commuting with δ, preserving valuation bounds.</p><p class="mean">Constructs a derivation-compatible linear operator on a transcendental subfield.</p></div><div class="decl-meta small muted">lines 73–93 · proof 1133 B · sig 441 B · tags: derivation, transcendental, linear-operator, valuation</div></section><section class="decl" id="u182470" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182470">element_is_polynomial_in_transcendental</a><code class="decl-old">w439130.v240138.w692647.w868606.w913582</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M93686.lean&amp;line=95">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem element_is_polynomial_in_transcendental {t r : L} (ht : Transcendental K t) (hr : r ∈ K⟮t⟯) (h : ∀ (a : K) (P : v921748 K L),
+    P.1 (t - algebraMap K L a) &lt; 1 → P.1 ((t - algebraMap K L a) * r) &lt; 1) : ∃ p : K[X], r = aeval t p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w913582 {t r : L} (ht : Transcendental K t) (hr : r ∈ K⟮t⟯) (h : ∀ (a : K) (P : v921748 K L),
+    P.1 (t - algebraMap K L a) &lt; 1 → P.1 ((t - algebraMap K L a) * r) &lt; 1) : ∃ p : K[X], r = aeval t p</pre></details><div class="docstring"><p class="stmt">If r∈K⟮t⟯ satisfies a valuation condition relative to t-a for all a∈K, then r is a polynomial in t over K.</p><p class="mean">Characterizes elements of a transcendental extension as polynomials via valuation bounds.</p></div><div class="decl-meta small muted">lines 95–130 · proof 1913 B · sig 217 B · tags: transcendental, polynomial, valuation, characterization</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u182467" data-anchor="u182467">trace_commutes_with_derivation</a><a href="#u182468" data-anchor="u182468">trace_preserves_valuation_bound</a><a href="#u182469" data-anchor="u182469">existence_of_compatible_operator</a><a href="#u182470" data-anchor="u182470">element_is_polynomial_in_transcendental</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

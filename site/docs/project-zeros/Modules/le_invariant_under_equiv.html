@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/le_invariant_under_equiv.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/le_invariant_under_equiv.lean (project-zeros; old path P/M56669.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M56669.lean" data-proposed="Modules/le_invariant_under_equiv.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/le_invariant_under_equiv.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/le_invariant_under_equiv.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M56669.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/le_invariant_under_equiv.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M56669.lean</code> · old module <code>P.M56669</code> · proposed module <code>Modules.le_invariant_under_equiv</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">171 lines</span>
+    <span class="pill">9,519 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/box_sum_elim_swap_equiv.html">Modules/box_sum_elim_swap_equiv.lean</a> <span class="small muted">old: P/M00198.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/existence_of_structured_object_asymptotic_complexity_existence.html">Modules/existence_of_structured_object_asymptotic_complexity_existence.lean</a> <span class="small muted">old: P/M12658.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u280367"><span class="mini-kind">theorem</span> le_invariant_under_equiv</a></li><li><a href="#u280368"><span class="mini-kind">theorem</span> le_implies_nonneg_delta</a></li><li><a href="#u280369"><span class="mini-kind">theorem</span> prod_distribution_reindex</a></li><li><a href="#u280370"><span class="mini-kind">theorem</span> sqrt_sum_simplified</a></li><li><a href="#u280371"><span class="mini-kind">theorem</span> main_le_bound_pair</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u280367" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u280367">le_invariant_under_equiv</a><code class="decl-old">w920300.v468098.w167928.w817360.w431368.w014474</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M56669.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem le_invariant_under_equiv {Γ Δ Γ&#x27; Δ&#x27; : Type} [Fintype Γ] [Fintype Δ] [Fintype Γ&#x27;] [Fintype Δ&#x27;]
+    {act : Γ → Δ → Γ} {ξ : w889322 w Γ} {y : w889322 w Δ} {δ : ℝ} (h : Le act ξ y δ)
+    (e : Γ&#x27; ≃ Γ) (f : Δ&#x27; ≃ Δ) {act&#x27; : Γ&#x27; → Δ&#x27; → Γ&#x27;} {w005195 : w889322 w Γ&#x27;} {y&#x27; : w889322 w Δ&#x27;}
+    (hact : ∀ a d, e (act&#x27; a d) = act (e a) (f d))
+    (hξ : ∀ A : w131897 → Γ&#x27;, uniform_random_variable A → w005195.Y A = ξ.Y fun o =&gt; e (A o))
+    (hy : ∀ X : w131897 → Δ&#x27;, uniform_random_variable X → y&#x27;.Y X = y.Y fun o =&gt; f (X o)) : Le act&#x27; w005195 y&#x27; δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w014474 {Γ Δ Γ&#x27; Δ&#x27; : Type} [Fintype Γ] [Fintype Δ] [Fintype Γ&#x27;] [Fintype Δ&#x27;]
+    {act : Γ → Δ → Γ} {ξ : w889322 w Γ} {y : w889322 w Δ} {δ : ℝ} (h : Le act ξ y δ)
+    (e : Γ&#x27; ≃ Γ) (f : Δ&#x27; ≃ Δ) {act&#x27; : Γ&#x27; → Δ&#x27; → Γ&#x27;} {w005195 : w889322 w Γ&#x27;} {y&#x27; : w889322 w Δ&#x27;}
+    (hact : ∀ a d, e (act&#x27; a d) = act (e a) (f d))
+    (hξ : ∀ A : w131897 → Γ&#x27;, w369767 A → w005195.Y A = ξ.Y fun o =&gt; e (A o))
+    (hy : ∀ X : w131897 → Δ&#x27;, w369767 X → y&#x27;.Y X = y.Y fun o =&gt; f (X o)) : Le act&#x27; w005195 y&#x27; δ</pre></details><div class="docstring"><p class="stmt">If Le act ξ y δ holds_free_lattice_evaluation and types are related by equivs preserving actions and distributions, then Le act&#x27; ξ&#x27; y&#x27; δ.</p><p class="mean">Le predicate is invariant under type equivalences preserving action and distribution.</p></div><div class="decl-meta small muted">lines 18–53 · proof 1460 B · sig 551 B · tags: invariance, equivalence, group-action, distribution</div></section><section class="decl" id="u280368" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u280368">le_implies_nonneg_delta</a><code class="decl-old">w920300.v468098.w167928.w817360.w431368.w856013</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M56669.lean&amp;line=55">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem le_implies_nonneg_delta {Γ Δ : Type} [Fintype Γ] [Fintype Δ] [Nonempty Γ] [Nonempty Δ] {act : Γ → Δ → Γ}
+    {ξ : w889322 w Γ} {y : w889322 w Δ} {δ : ℝ} (h : Le act ξ y δ) : 0 ≤ δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w856013 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] [Nonempty Γ] [Nonempty Δ] {act : Γ → Δ → Γ}
+    {ξ : w889322 w Γ} {y : w889322 w Δ} {δ : ℝ} (h : Le act ξ y δ) : 0 ≤ δ</pre></details><div class="docstring"><p class="stmt">If Le act ξ y δ holds_free_lattice_evaluation for nonempty finite types, then δ ≥ 0.</p><p class="mean">The delta parameter in the Le predicate is necessarily nonnegative.</p></div><div class="decl-meta small muted">lines 55–59 · proof 136 B · sig 196 B · tags: nonnegativity, bound, group-action</div></section><section class="decl" id="u280369" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u280369">prod_distribution_reindex</a><code class="decl-old">w920300.v468098.w167928.w817360.w431368.w829394</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M56669.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prod_distribution_reindex {σ : Type} [Fintype σ] [DecidableEq σ] (N : ℕ) {Γ : σ × Fin N → Type}
+    [∀ k, Fintype (Γ k)] (F : ∀ k, w889322 w (Γ k)) (X : w131897 → ∀ k, Γ k) (hX : uniform_random_variable X) :
+    (w889322.v361912 fun l : Fin N =&gt; w889322.v361912 fun i : σ =&gt; F (i, l)).Y (fun o l i =&gt; X o (i, l)) = (w889322.v361912 F).Y X</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w829394 {σ : Type} [Fintype σ] [DecidableEq σ] (N : ℕ) {Γ : σ × Fin N → Type}
+    [∀ k, Fintype (Γ k)] (F : ∀ k, w889322 w (Γ k)) (X : w131897 → ∀ k, Γ k) (hX : w369767 X) :
+    (w889322.v361912 fun l : Fin N =&gt; w889322.v361912 fun i : σ =&gt; F (i, l)).Y (fun o l i =&gt; X o (i, l)) = (w889322.v361912 F).Y X</pre></details><div class="docstring"><p class="stmt">The product distribution over σ × Fin N reindexed equals the iterated product distribution over Fin N then σ.</p><p class="mean">Product distributions commute with reindexing of product types.</p></div><div class="decl-meta small muted">lines 61–72 · proof 549 B · sig 335 B · tags: product-distribution, reindex, fintype</div></section><section class="decl" id="u280370" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u280370">sqrt_sum_simplified</a><code class="decl-old">w920300.v468098.w167928.w817360.w431368.w290026</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M56669.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sqrt_sum_simplified (σ : Type) [Fintype σ] (N : ℕ) (δ : ℝ) :
+    Real.sqrt (∑ _l : Fin N, (δ * Real.sqrt (Fintype.card σ)) ^ 2) =
+      |δ| * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w290026 (σ : Type) [Fintype σ] (N : ℕ) (δ : ℝ) :
+    Real.sqrt (∑ _l : Fin N, (δ * Real.sqrt (Fintype.card σ)) ^ 2) =
+      |δ| * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ)</pre></details><div class="docstring"><p class="stmt">sqrt(∑_{l:Fin N} (δ·sqrt(|σ|))²) = |δ|·sqrt(|σ|·N) as real numbers.</p><p class="mean">Closed-form simplification of a sum of squared scaled square roots.</p></div><div class="decl-meta small muted">lines 74–81 · proof 310 B · sig 196 B · tags: sqrt, sum, cardinality, real-analysis</div></section><section class="decl" id="u280371" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u280371">main_le_bound_pair</a><code class="decl-old">w920300.v468098.w167928.w817360.w297026</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M56669.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_le_bound_pair {sc : sieve_parameter_context} {h η : ℝ} {σ : Type} [Fintype σ] [DecidableEq σ] {θ : ℝ≥0} {K P : σ → grid_function_type}
+    {e ex e₃ : ℕ} {D R o ε S Λ em lo U δ δ₁ : ℝ}
+    (w415444 : sigma_sieve_data w sc h η σ θ K P e ex e₃ D R o ε S Λ em lo U δ δ₁) (N : ℕ) :
+    (∀ (Q : σ × Fin N → ℕ) [∀ k, NeZero (Q k)], (∀ k, ((2 ^ ex : ℕ) : ℝ) * sc.T ^ 10 ≤ Q k) →
+        (∀ k, lo ≤ Real.log (Q k) ∧ Real.log (Q k) ≤ U) → ∀ J : ∀ k, w.w514595 sc (Q k) (approx_bound_fn h η P k.1),
+          Le v717220.zmod_add_projection (w889322.v361912 fun k =&gt; (J k).tow223076.tow889322)
+            (w545507 N (box_sum_elim_swap_map (fun _ : σ =&gt; 2 ^ e) (fun _ : σ =&gt; 2 ^ ex) w415444.st.y))
+            (δ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ))) ∧
+      ∀ ζ : ∀ k : σ × Fin N, structure_with_cell_distance_bound w sc (2 ^ e₃) (approx_bound_fn h η P k.1), (∀ k, w648824.approximation_structure_zmod_equidistribution_main (ζ k)) →
+        Le (shift_by_integer_map (v717220.extend_by_zero_to_sum (σ₀ := σ) fun (d : ∀ k : σ × Fin N, ZMod (2 ^ e₃)) k =&gt; ((d k).val : ℤ)))
+          (w545507 N (box_sum_elim_swap_map (fun _ : σ =&gt; 2 ^ e) (fun _ : σ =&gt; 2 ^ ex) w415444.st.y)) (w889322.v361912 fun k =&gt; (ζ k).tow889322)
+          (δ₁ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w297026 {sc : w816080} {h η : ℝ} {σ : Type} [Fintype σ] [DecidableEq σ] {θ : ℝ≥0} {K P : σ → w189047}
+    {e ex e₃ : ℕ} {D R o ε S Λ em lo U δ δ₁ : ℝ}
+    (w415444 : w045493 w sc h η σ θ K P e ex e₃ D R o ε S Λ em lo U δ δ₁) (N : ℕ) :
+    (∀ (Q : σ × Fin N → ℕ) [∀ k, NeZero (Q k)], (∀ k, ((2 ^ ex : ℕ) : ℝ) * sc.T ^ 10 ≤ Q k) →
+        (∀ k, lo ≤ Real.log (Q k) ∧ Real.log (Q k) ≤ U) → ∀ J : ∀ k, w.w514595 sc (Q k) (w858600 h η P k.1),
+          Le v717220.w481745 (w889322.v361912 fun k =&gt; (J k).tow223076.tow889322)
+            (w545507 N (w449164 (fun _ : σ =&gt; 2 ^ e) (fun _ : σ =&gt; 2 ^ ex) w415444.st.y))
+            (δ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ))) ∧
+      ∀ ζ : ∀ k : σ × Fin N, w551197 w sc (2 ^ e₃) (w858600 h η P k.1), (∀ k, w648824.w464626 (ζ k)) →
+        Le (w603319 (v717220.w282623 (σ₀ := σ) fun (d : ∀ k : σ × Fin N, ZMod (2 ^ e₃)) k =&gt; ((d k).val : ℤ)))
+          (w545507 N (w449164 (fun _ : σ =&gt; 2 ^ e) (fun _ : σ =&gt; 2 ^ ex) w415444.st.y)) (w889322.v361912 fun k =&gt; (ζ k).tow889322)
+          (δ₁ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ))</pre></details><div class="docstring"><p class="stmt">Under hypothesis sigma_sieve_data, two Le bounds_semiabelian hold simultaneously: one for J_universal_polynomial_resultant_and_growth_bounds-constructed objects and one for ζ-constructed objects, each with δ·sqrt(|σ|·N) error.</p><p class="mean">Main theorem providing paired Le bounds_semiabelian for two families of constructions.</p></div><div class="decl-meta small muted">lines 91–175 · proof 4016 B · sig 1205 B · tags: bound, Le, product-type, main-theorem</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u280367" data-anchor="u280367">le_invariant_under_equiv</a><a href="#u280368" data-anchor="u280368">le_implies_nonneg_delta</a><a href="#u280369" data-anchor="u280369">prod_distribution_reindex</a><a href="#u280370" data-anchor="u280370">sqrt_sum_simplified</a><a href="#u280371" data-anchor="u280371">main_le_bound_pair</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

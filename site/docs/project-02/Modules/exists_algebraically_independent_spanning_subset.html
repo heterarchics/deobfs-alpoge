@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exists_algebraically_independent_spanning_subset.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exists_algebraically_independent_spanning_subset.lean (project-02; old path P/M92176.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M92176.lean" data-proposed="Modules/exists_algebraically_independent_spanning_subset.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/exists_algebraically_independent_spanning_subset.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exists_algebraically_independent_spanning_subset.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M92176.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exists_algebraically_independent_spanning_subset.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M92176.lean</code> · old module <code>P.M92176</code> · proposed module <code>Modules.exists_algebraically_independent_spanning_subset</code></p>
+  <div class="module-badges">
+    <span class="pill">17 declarations</span>
+    <span class="pill">490 lines</span>
+    <span class="pill">25,639 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (10)</summary><div class="external-list"><code>Mathlib.Algebra.MvPolynomial.Funext</code> <code>Mathlib.Analysis.CStarAlgebra.Classes</code> <code>Mathlib.Analysis.Complex.Polynomial.Basic</code> <code>Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed</code> <code>Mathlib.FieldTheory.PurelyInseparable.Basic</code> <code>Mathlib.LinearAlgebra.Vandermonde</code> <code>Mathlib.Order.CompletePartialOrder</code> <code>Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic</code> <code>Mathlib.RingTheory.Polynomial.RationalRoot</code> <code>Mathlib.RingTheory.SimpleRing.Principal</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/pairing_smul_left_matrix_quadratic_forms.html">Modules/pairing_smul_left_matrix_quadratic_forms.lean</a> <span class="small muted">old: P/M88298.lean</span></li><li><a href="../../../docs/project-02/Modules/integrality_from_homogeneous_vanishing_matrix_quadratic_forms_3.html">Modules/integrality_from_homogeneous_vanishing_matrix_quadratic_forms_3.lean</a> <span class="small muted">old: P/M58607.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">17</span></h3><ul><li><a href="#u181901"><span class="mini-kind">theorem</span> product_polynomial_degree_bound_matrix_quadratic_forms</a></li><li><a href="#u64725"><span class="mini-kind">theorem</span> eval_monomial_homogeneous_component</a></li><li><a href="#u181902"><span class="mini-kind">theorem</span> aeval_degree_and_leading_coeff</a></li><li><a href="#u181903"><span class="mini-kind">theorem</span> integrality_from_vanishing_matrix_quadratic_forms</a></li><li><a href="#u165398"><span class="mini-kind">theorem</span> integral_transitivity_matrix_quadratic_forms</a></li><li><a href="#u64729"><span class="mini-kind">theorem</span> top_homogeneous_component_nonzero_matrix_quadratic_forms</a></li><li><a href="#u181904"><span class="mini-kind">theorem</span> aeval_linear_coefficient</a></li><li><a href="#u181905"><span class="mini-kind">theorem</span> aeval_linear_eval_commute</a></li><li><a href="#u181906"><span class="mini-kind">theorem</span> eval_homogeneous_component_equals_coeff</a></li><li><a href="#u181907"><span class="mini-kind">theorem</span> eval_homogeneous_scaling_matrix_quadratic_forms_6</a></li><li><a href="#u165399"><span class="mini-kind">theorem</span> monic_polynomial_from_algebraic_dependence</a></li><li><a href="#u165400"><span class="mini-kind">theorem</span> cardinality_bound_algebraic_independence_matrix_quadratic_forms</a></li><li><a href="#u181908"><span class="mini-kind">theorem</span> linear_map_from_degree_one_polynomials</a></li><li><a href="#u181909"><span class="mini-kind">theorem</span> exists_algebraically_independent_spanning_subset</a></li><li><a href="#u181910"><span class="mini-kind">theorem</span> homogeneous_dependence_from_prime_filter</a></li><li><a href="#u181911"><span class="mini-kind">theorem</span> ring_aut_orbit_finite_linear_combination</a></li><li><a href="#u181912"><span class="mini-kind">theorem</span> galois_module_invariant_span</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u181901" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181901">product_polynomial_degree_bound_matrix_quadratic_forms</a><span class="pill private">private</span><code class="decl-old">w595962.w478020</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem product_polynomial_degree_bound_matrix_quadratic_forms {S : Type} [CommRing S] (s : Finset σ) (f : σ →
+    Polynomial S) (n : σ → ℕ)
+    (h : ∀ i, (f i).natDegree ≤ n i) :
+    (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, n i ∧
+      (∏ i ∈ s, f i).coeff (∑ i ∈ s, n i) = ∏ i ∈ s, (f i).coeff (n i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w478020 {S : Type} [CommRing S] (s : Finset σ) (f : σ →
+    Polynomial S) (n : σ → ℕ)
+    (h : ∀ i, (f i).natDegree ≤ n i) :
+    (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, n i ∧
+      (∏ i ∈ s, f i).coeff (∑ i ∈ s, n i) = ∏ i ∈ s, (f i).coeff (n i)</pre></details><div class="docstring"><p class="stmt">The natDegree of a product of polynomials is at_matrix_step_filtration_foundations most the sum of individual degree bounds_semiabelian, and the top coefficient equals the product of top coefficients.</p><p class="mean">Bounds the degree and computes the leading coefficient of a product of polynomials.</p></div><div class="decl-meta small muted">lines 20–32 · proof 332 B · sig 295 B · tags: polynomial, degree, product, leading-coefficient</div></section><section class="decl" id="u64725" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u64725">eval_monomial_homogeneous_component</a><span class="pill private">private</span><code class="decl-old">w595962.w620856</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_monomial_homogeneous_component (z : σ → ℂ) (m : σ →₀ ℕ) (c : ℂ) (n : ℕ) :
+    eval z (homogeneousComponent n (monomial m c)) =
+      if n = m.degree then c * ∏ i ∈ m.support, z i ^ m i else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w620856 (z : σ → ℂ) (m : σ →₀ ℕ) (c : ℂ) (n : ℕ) :
+    eval z (homogeneousComponent n (monomial m c)) =
+      if n = m.degree then c * ∏ i ∈ m.support, z i ^ m i else 0</pre></details><div class="docstring"><p class="stmt">Evaluating the degree-n homogeneous component of a monomial at_matrix_step_filtration_foundations z gives c times the product of z_i^{m_i} if n equals the monomial degree, else 0.</p><p class="mean">Explicit evaluation of homogeneous components of monomials.</p></div><div class="decl-meta small muted">lines 34–41 · proof 140 B · sig 205 B · tags: multivariate, monomial, evaluation</div></section><section class="decl" id="u181902" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181902">aeval_degree_and_leading_coeff</a><span class="pill private">private</span><code class="decl-old">w595962.w480768</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem aeval_degree_and_leading_coeff (a : σ → R) (z : σ → ℂ) (P : MvPolynomial σ ℂ) {d : ℕ}
+    (hd : P.totalDegree ≤ d) :
+    (aeval (fun i =&gt; Polynomial.C (a i) + Polynomial.C (algebraMap ℂ R (z i)) * Polynomial.X)
+      P).natDegree ≤ d ∧
+      (aeval (fun i =&gt; Polynomial.C (a i) + Polynomial.C (algebraMap ℂ R (z i)) * Polynomial.X)
+        P).coeff d =
+        algebraMap ℂ R (eval z (homogeneousComponent d P))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w480768 (a : σ → R) (z : σ → ℂ) (P : MvPolynomial σ ℂ) {d : ℕ}
+    (hd : P.totalDegree ≤ d) :
+    (aeval (fun i =&gt; Polynomial.C (a i) + Polynomial.C (algebraMap ℂ R (z i)) * Polynomial.X)
+      P).natDegree ≤ d ∧
+      (aeval (fun i =&gt; Polynomial.C (a i) + Polynomial.C (algebraMap ℂ R (z i)) * Polynomial.X)
+        P).coeff d =
+        algebraMap ℂ R (eval z (homogeneousComponent d P))</pre></details><div class="docstring"><p class="stmt">Evaluating a multivariate polynomial P of total degree ≤ d_langlands_T_sequence_bounds at_matrix_step_filtration_foundations affine-linear polynomials yields a polynomial of degree ≤ d_langlands_T_sequence_bounds with leading coefficient given by the homogeneous component.</p><p class="mean">Computes degree and leading coefficient of a multivariate polynomial evaluated at_matrix_step_filtration_foundations linear forms.</p></div><div class="decl-meta small muted">lines 43–79 · proof 1719 B · sig 430 B · tags: polynomial, evaluation, degree, homogeneous-component</div></section><section class="decl" id="u181903" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181903">integrality_from_vanishing_matrix_quadratic_forms</a><span class="pill private">private</span><code class="decl-old">w595962.w725050</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=81">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem integrality_from_vanishing_matrix_quadratic_forms (x : σ → R) (t : R) (z : σ → ℂ) {P : MvPolynomial σ ℂ}
+    {d : ℕ}
+    (hd : P.totalDegree ≤ d) (zero : aeval x P = 0) (ne : eval z (homogeneousComponent d P) ≠ 0) :
+    IsIntegral (Algebra.adjoin ℂ (Set.range fun i =&gt; x i - z i • t)) t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w725050 (x : σ → R) (t : R) (z : σ → ℂ) {P : MvPolynomial σ ℂ}
+    {d : ℕ}
+    (hd : P.totalDegree ≤ d) (zero : aeval x P = 0) (ne : eval z (homogeneousComponent d P) ≠ 0) :
+    IsIntegral (Algebra.adjoin ℂ (Set.range fun i =&gt; x i - z i • t)) t</pre></details><div class="docstring"><p class="stmt">If aeval_integral_symplectic_embedding x_algebraic_group_decomposition P = 0 and the degree-d_langlands_T_sequence_bounds homogeneous component is nonzero at_matrix_step_filtration_foundations z, then t is integral over the adjoin of shifted generators.</p><p class="mean">Derives an integrality condition from a vanishing evaluation and nonvanishing top component.</p></div><div class="decl-meta small muted">lines 81–101 · proof 941 B · sig 282 B · tags: integrality, algebra-adjoin, vanishing</div></section><section class="decl" id="u165398" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165398">integral_transitivity_matrix_quadratic_forms</a><span class="pill private">private</span><code class="decl-old">w595962.w707222</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=103">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem integral_transitivity_matrix_quadratic_forms {B : Type} [CommRing B] [Algebra ℂ B] [Algebra B R]
+    [IsScalarTower ℂ B R]
+    {s : Set R} (hs : ∀ x ∈ s, IsIntegral B x) {t : R} (ht : IsIntegral (Algebra.adjoin ℂ s) t) :
+    IsIntegral B t</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w707222 {B : Type} [CommRing B] [Algebra ℂ B] [Algebra B R]
+    [IsScalarTower ℂ B R]
+    {s : Set R} (hs : ∀ x ∈ s, IsIntegral B x) {t : R} (ht : IsIntegral (Algebra.adjoin ℂ s) t) :
+    IsIntegral B t</pre></details><div class="docstring"><p class="stmt">If every element of s is integral over B and t is integral over the adjunction of s over ℂ, then t is integral over B.</p><p class="mean">Transitivity of integrality through an intermediate ℂ-algebra extension.</p></div><div class="decl-meta small muted">lines 103–111 · proof 291 B · sig 229 B · tags: integrality, algebra, transitivity</div></section><section class="decl" id="u64729" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u64729">top_homogeneous_component_nonzero_matrix_quadratic_forms</a><span class="pill private">private</span><code class="decl-old">w595962.w998907</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=113">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem top_homogeneous_component_nonzero_matrix_quadratic_forms {P : MvPolynomial σ ℂ} (h : P ≠ 0) :
+    homogeneousComponent P.totalDegree P ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w998907 {P : MvPolynomial σ ℂ} (h : P ≠ 0) :
+    homogeneousComponent P.totalDegree P ≠ 0</pre></details><div class="docstring"><p class="stmt">For a nonzero multivariate polynomial P over ℂ, its homogeneous component at_matrix_step_filtration_foundations totalDegree is nonzero.</p><p class="mean">The top-degree homogeneous part of a nonzero polynomial is nonzero.</p></div><div class="decl-meta small muted">lines 113–119 · proof 238 B · sig 113 B · tags: multivariate, homogeneous, nonzero</div></section><section class="decl" id="u181904" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181904">aeval_linear_coefficient</a><span class="pill private">private</span><code class="decl-old">w595962.w500480</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=121">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem aeval_linear_coefficient (v : σ → ℂ) (Q : MvPolynomial σ ℂ) (n : ℕ) :
+    (aeval (fun i =&gt; Polynomial.C (v i) * Polynomial.X) Q).coeff n = eval v
+      (homogeneousComponent n Q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w500480 (v : σ → ℂ) (Q : MvPolynomial σ ℂ) (n : ℕ) :
+    (aeval (fun i =&gt; Polynomial.C (v i) * Polynomial.X) Q).coeff n = eval v
+      (homogeneousComponent n Q)</pre></details><div class="docstring"><p class="stmt">The n-th coefficient of evaluating Q at_matrix_step_filtration_foundations (v_i * X) equals eval v of the n-th homogeneous component of Q.</p><p class="mean">Relates polynomial coefficients after linear substitution to homogeneous components.</p></div><div class="decl-meta small muted">lines 121–133 · proof 485 B · sig 188 B · tags: polynomial, coefficient, homogeneous-component, substitution</div></section><section class="decl" id="u181905" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181905">aeval_linear_eval_commute</a><span class="pill private">private</span><code class="decl-old">w595962.w119673</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=135">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem aeval_linear_eval_commute (v : σ → ℂ) (Q : MvPolynomial σ ℂ) (c : ℂ) :
+    (aeval (fun i =&gt; Polynomial.C (v i) * Polynomial.X) Q).eval c = eval (c • v) Q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w119673 (v : σ → ℂ) (Q : MvPolynomial σ ℂ) (c : ℂ) :
+    (aeval (fun i =&gt; Polynomial.C (v i) * Polynomial.X) Q).eval c = eval (c • v) Q</pre></details><div class="docstring"><p class="stmt">Evaluating Q at_matrix_step_filtration_foundations (v_i * X) then at_matrix_step_filtration_foundations c equals evaluating Q at_matrix_step_filtration_foundations (c • v).</p><p class="mean">Shows that scaling the substitution variables commutes with polynomial evaluation.</p></div><div class="decl-meta small muted">lines 135–144 · proof 320 B · sig 164 B · tags: polynomial, evaluation, scaling, commutation</div></section><section class="decl" id="u181906" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181906">eval_homogeneous_component_equals_coeff</a><span class="pill private">private</span><code class="decl-old">w595962.w424670</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=146">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_homogeneous_component_equals_coeff {v : σ → ℂ} {Q : MvPolynomial σ ℂ} {F : Polynomial ℂ}
+    (h : ∀ c : ℂ, eval (c • v) Q = F.eval c) (n : ℕ) :
+      eval v (homogeneousComponent n Q) = F.coeff n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w424670 {v : σ → ℂ} {Q : MvPolynomial σ ℂ} {F : Polynomial ℂ}
+    (h : ∀ c : ℂ, eval (c • v) Q = F.eval c) (n : ℕ) :
+      eval v (homogeneousComponent n Q) = F.coeff n</pre></details><div class="docstring"><p class="stmt">If evaluating Q at_matrix_step_filtration_foundations scaled vectors c•v gives F(c) for all c, then the n-th homogeneous component of Q evaluated at_matrix_step_filtration_foundations v equals the n-th coefficient of F.</p><p class="mean">Connects homogeneous components of a multivariate polynomial to coefficients of a univariate polynomial.</p></div><div class="decl-meta small muted">lines 146–150 · proof 91 B · sig 203 B · tags: homogeneous, polynomial, evaluation, coefficients</div></section><section class="decl" id="u181907" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181907">eval_homogeneous_scaling_matrix_quadratic_forms_6</a><span class="pill private">private</span><code class="decl-old">w595962.w493848</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=152">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_homogeneous_scaling_matrix_quadratic_forms_6 {Q : MvPolynomial σ ℂ} {n : ℕ} (h : Q.IsHomogeneous n)
+    (v : σ → ℂ) (c : ℂ) :
+    eval (c • v) Q = c ^ n * eval v Q</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w493848 {Q : MvPolynomial σ ℂ} {n : ℕ} (h : Q.IsHomogeneous n)
+    (v : σ → ℂ) (c : ℂ) :
+    eval (c • v) Q = c ^ n * eval v Q</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial Q of degree n, evaluating at_matrix_step_filtration_foundations c•v equals c^n times evaluating at_matrix_step_filtration_foundations v.</p><p class="mean">Homogeneous polynomials scale_admissible_path_inner_product by c^n under scalar multiplication of variables.</p></div><div class="decl-meta small muted">lines 152–163 · proof 335 B · sig 157 B · tags: homogeneous, polynomial, evaluation, scaling</div></section><section class="decl" id="u165399" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165399">monic_polynomial_from_algebraic_dependence</a><span class="pill private">private</span><code class="decl-old">w595962.w581460</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=165">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem monic_polynomial_from_algebraic_dependence [IsDomain R] {w : σ → R} (hw : AlgebraicIndependent ℂ w)
+    {t : R}
+    (ht : IsIntegral (Algebra.adjoin ℂ (Set.range w)) t) {Q : MvPolynomial (Option σ) ℂ}
+      (ne : Q ≠ 0) {r : ℕ}
+    (deg : Q.totalDegree ≤ r) (zero : aeval (fun o =&gt; o.elim t w) Q = 0) :
+    ∃ G : Polynomial (MvPolynomial σ ℂ), G.Monic ∧ G.natDegree ≤ r ∧
+      G.eval₂ (aeval w : MvPolynomial σ ℂ →ₐ[ℂ] R).toRingHom t = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w581460 [IsDomain R] {w : σ → R} (hw : AlgebraicIndependent ℂ w)
+    {t : R}
+    (ht : IsIntegral (Algebra.adjoin ℂ (Set.range w)) t) {Q : MvPolynomial (Option σ) ℂ}
+      (ne : Q ≠ 0) {r : ℕ}
+    (deg : Q.totalDegree ≤ r) (zero : aeval (fun o =&gt; o.elim t w) Q = 0) :
+    ∃ G : Polynomial (MvPolynomial σ ℂ), G.Monic ∧ G.natDegree ≤ r ∧
+      G.eval₂ (aeval w : MvPolynomial σ ℂ →ₐ[ℂ] R).toRingHom t = 0</pre></details><div class="docstring"><p class="stmt">Given algebraically independent w and integral t, a multivariate relation yields a monic polynomial of bounded degree vanishing at_matrix_step_filtration_foundations t.</p><p class="mean">Constructs a monic polynomial from an algebraic dependence relation.</p></div><div class="decl-meta small muted">lines 165–194 · proof 1191 B · sig 458 B · tags: integrality, monic-polynomial, algebraic-independence</div></section><section class="decl" id="u165400" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165400">cardinality_bound_algebraic_independence_matrix_quadratic_forms</a><span class="pill private">private</span><code class="decl-old">w595962.w747149</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=196">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem cardinality_bound_algebraic_independence_matrix_quadratic_forms [IsDomain R] [Fintype σ] {m : ℕ} {w : Fin m → R}
+    (hw : ∀ x : R, IsIntegral (Algebra.adjoin ℂ (Set.range w)) x) {v : σ →
+      R} (w573381 : AlgebraicIndependent ℂ v) :
+    Fintype.card σ ≤ m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w747149 [IsDomain R] [Fintype σ] {m : ℕ} {w : Fin m → R}
+    (hw : ∀ x : R, IsIntegral (Algebra.adjoin ℂ (Set.range w)) x) {v : σ →
+      R} (w573381 : AlgebraicIndependent ℂ v) :
+    Fintype.card σ ≤ m</pre></details><div class="docstring"><p class="stmt">If every element of R is integral over the adjunction of m elements, then any algebraically independent set has cardinality at_matrix_step_filtration_foundations most m.</p><p class="mean">Bounds the size of algebraically independent sets by the transcendence degree.</p></div><div class="decl-meta small muted">lines 196–204 · proof 240 B · sig 236 B · tags: algebraic-independence, cardinality, transcendence-degree</div></section><section class="decl" id="u181908" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181908">linear_map_from_degree_one_polynomials</a><span class="pill private">private</span><code class="decl-old">w595962.w081945</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=206">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem linear_map_from_degree_one_polynomials {κ : Type} (l : κ → MvPolynomial σ ℂ)
+    (h : ∀ k, (l k).IsHomogeneous 1) :
+      ∃ L : (σ → ℂ) →ₗ[ℂ] (κ → ℂ), ∀ v k, L v k = eval v (l k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w081945 {κ : Type} (l : κ → MvPolynomial σ ℂ)
+    (h : ∀ k, (l k).IsHomogeneous 1) :
+      ∃ L : (σ → ℂ) →ₗ[ℂ] (κ → ℂ), ∀ v k, L v k = eval v (l k)</pre></details><div class="docstring"><p class="stmt">Given a family of degree-1 multivariate polynomials, there exists a linear map whose components are given by evaluating those polynomials.</p><p class="mean">Degree-1 multivariate polynomials naturally define a linear map via evaluation.</p></div><div class="decl-meta small muted">lines 206–226 · proof 807 B · sig 193 B · tags: linear_map, homogeneous, polynomial, evaluation</div></section><section class="decl" id="u181909" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181909">exists_algebraically_independent_spanning_subset</a><code class="decl-old">w595962.w401794</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=232">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_algebraically_independent_spanning_subset {R : Type} [CommRing R] [Nontrivial R] [Algebra ℂ R] (n : ℕ)
+    (u : Fin n → R) :
+    ∃ (m : ℕ) (w : Fin m → R), (∀ j, w j ∈ Submodule.span ℂ (Set.range u)) ∧
+      AlgebraicIndependent ℂ w ∧ ∀ i, IsIntegral (Algebra.adjoin ℂ (Set.range w)) (u i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w401794 {R : Type} [CommRing R] [Nontrivial R] [Algebra ℂ R] (n : ℕ)
+    (u : Fin n → R) :
+    ∃ (m : ℕ) (w : Fin m → R), (∀ j, w j ∈ Submodule.span ℂ (Set.range u)) ∧
+      AlgebraicIndependent ℂ w ∧ ∀ i, IsIntegral (Algebra.adjoin ℂ (Set.range w)) (u i)</pre></details><div class="docstring"><p class="stmt">For any finite tuple in a nontrivial ℂ-algebra, there exists an algebraically independent subtuple whose adjunction makes each original element integral.</p><p class="mean">Any finite set in a ℂ-algebra is integral over an algebraically independent subset.</p></div><div class="decl-meta small muted">lines 232–268 · proof 1702 B · sig 292 B · tags: algebraic_independence, integral, algebra, span</div></section><section class="decl" id="u181910" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181910">homogeneous_dependence_from_prime_filter</a><code class="decl-old">w595962.w810094</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=270">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_dependence_from_prime_filter (a₀ : A)
+    (prime : ∀ Q Q&#x27; : MvPolynomial ι ℂ, (∀ a (c : ℂ), eval (c • p a) (Q * Q&#x27;) = 0) →
+      (∀ a (c : ℂ), eval (c • p a) Q = 0) ∨ ∀ a (c : ℂ), eval (c • p a) Q&#x27; = 0)
+    {e : τ → ι} (free : ∀ (Q : MvPolynomial τ ℂ) n, Q.IsHomogeneous n →
+      (∀ a, eval (p a ∘ e) Q = 0) → Q = 0)
+    (dependent : ∀ L : (ι → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ Q : MvPolynomial (Option τ) ℂ, Q ≠ 0 ∧
+      Q.IsHomogeneous r ∧
+      ∀ a, eval (L (p a)) Q = 0)
+    {y : ι → ℂ} {P : MvPolynomial ι ℂ} {d : ℕ} (hP : P.IsHomogeneous d) (zero : ∀ a,
+      eval (p a) P = 0)
+    (ne : eval y P ≠ 0) : ∃ Q : MvPolynomial ι ℂ, Q.IsHomogeneous r ∧ (∀ a, eval (p a) Q = 0) ∧
+      eval y Q ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w810094 (a₀ : A)
+    (prime : ∀ Q Q&#x27; : MvPolynomial ι ℂ, (∀ a (c : ℂ), eval (c • p a) (Q * Q&#x27;) = 0) →
+      (∀ a (c : ℂ), eval (c • p a) Q = 0) ∨ ∀ a (c : ℂ), eval (c • p a) Q&#x27; = 0)
+    {e : τ → ι} (free : ∀ (Q : MvPolynomial τ ℂ) n, Q.IsHomogeneous n →
+      (∀ a, eval (p a ∘ e) Q = 0) → Q = 0)
+    (dependent : ∀ L : (ι → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ Q : MvPolynomial (Option τ) ℂ, Q ≠ 0 ∧
+      Q.IsHomogeneous r ∧
+      ∀ a, eval (L (p a)) Q = 0)
+    {y : ι → ℂ} {P : MvPolynomial ι ℂ} {d : ℕ} (hP : P.IsHomogeneous d) (zero : ∀ a,
+      eval (p a) P = 0)
+    (ne : eval y P ≠ 0) : ∃ Q : MvPolynomial ι ℂ, Q.IsHomogeneous r ∧ (∀ a, eval (p a) Q = 0) ∧
+      eval y Q ≠ 0</pre></details><div class="docstring"><p class="stmt">Under primality, freeness, and dependence hypotheses on polynomial evaluations, a homogeneous polynomial vanishing on all p(a) but nonzero at_matrix_step_filtration_foundations y yields a degree-r homogeneous polynomial vanishing on all p(a) yet nonzero at_matrix_step_filtration_foundations y.</p><p class="mean">Constructs a specific-degree homogeneous polynomial from evaluation-vanishing and nonvanishing conditions.</p></div><div class="decl-meta small muted">lines 270–416 · proof 6981 B · sig 786 B · tags: homogeneous, polynomial, evaluation, algebraic_dependence</div></section><section class="decl" id="u181911" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181911">ring_aut_orbit_finite_linear_combination</a><code class="decl-old">w595962.w348589</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=424">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ring_aut_orbit_finite_linear_combination {ω ω&#x27; : ℂ} {B : ℕ} (h : (Set.range fun σ : RingAut ℂ =&gt;
+    σ ω).encard ≤ B)
+    (h&#x27; : (Set.range fun σ : RingAut ℂ =&gt; σ ω&#x27;).encard ≤ B) : ∃ t ≤ B * B,
+      (Set.range fun σ : RingAut ℂ =&gt; σ (ω + t * ω&#x27;)).encard ≤ (B * B : ℕ) ∧
+        ∀ σ : RingAut ℂ, σ (ω + t * ω&#x27;) = ω + t * ω&#x27; → σ ω = ω ∧ σ ω&#x27; = ω&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w348589 {ω ω&#x27; : ℂ} {B : ℕ} (h : (Set.range fun σ : RingAut ℂ =&gt;
+    σ ω).encard ≤ B)
+    (h&#x27; : (Set.range fun σ : RingAut ℂ =&gt; σ ω&#x27;).encard ≤ B) : ∃ t ≤ B * B,
+      (Set.range fun σ : RingAut ℂ =&gt; σ (ω + t * ω&#x27;)).encard ≤ (B * B : ℕ) ∧
+        ∀ σ : RingAut ℂ, σ (ω + t * ω&#x27;) = ω + t * ω&#x27; → σ ω = ω ∧ σ ω&#x27; = ω&#x27;</pre></details><div class="docstring"><p class="stmt">If ω and ω&#x27; each have at_matrix_step_filtration_foundations most B distinct images under ring automorphisms of ℂ, then some t ≤ B² makes ω + tω&#x27; have at_matrix_step_filtration_foundations most B² images and its stabilizer fixes both ω and ω&#x27;.</p><p class="mean">A generic linear combination of two elements with finite orbits has controlled orbit size and stabilizer.</p></div><div class="decl-meta small muted">lines 424–458 · proof 1542 B · sig 376 B · tags: ring_automorphism, orbit, stabilizer, linear_combination</div></section><section class="decl" id="u181912" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u181912">galois_module_invariant_span</a><code class="decl-old">w595962.w578874</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M92176.lean&amp;line=460">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem galois_module_invariant_span {Γ : Subgroup (RingAut ℂ)} {ω : ℂ} {B : ℕ} (h : (Set.range fun σ : Γ =&gt;
+    σ.1 ω).encard ≤ B) :
+    ∃ r ≤ B, ∃ s : Fin r → Γ, ∀ (W : Type) [AddCommGroup W] [Module ℂ W] (a : Γ → W →+ W),
+      (∀ σ τ w, a (σ * τ) w = a σ (a τ w)) → (∀ σ (c : ℂ) w, a σ (c • w) = σ.1 c • a σ w) →
+      ∀ w, (∀ σ : Γ, σ.1 ω = ω → a σ w = w) →
+        (∀ (i : ℕ) τ, a τ (∑ j, (s j).1 ω ^ i • a (s j) w) = ∑ j, (s j).1 ω ^ i • a (s j) w) ∧
+          w ∈ Submodule.span ℂ (Set.range fun i : Fin r =&gt; ∑ j,
+            (s j).1 ω ^ (i : ℕ) • a (s j) w)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w578874 {Γ : Subgroup (RingAut ℂ)} {ω : ℂ} {B : ℕ} (h : (Set.range fun σ : Γ =&gt;
+    σ.1 ω).encard ≤ B) :
+    ∃ r ≤ B, ∃ s : Fin r → Γ, ∀ (W : Type) [AddCommGroup W] [Module ℂ W] (a : Γ → W →+ W),
+      (∀ σ τ w, a (σ * τ) w = a σ (a τ w)) → (∀ σ (c : ℂ) w, a σ (c • w) = σ.1 c • a σ w) →
+      ∀ w, (∀ σ : Γ, σ.1 ω = ω → a σ w = w) →
+        (∀ (i : ℕ) τ, a τ (∑ j, (s j).1 ω ^ i • a (s j) w) = ∑ j, (s j).1 ω ^ i • a (s j) w) ∧
+          w ∈ Submodule.span ℂ (Set.range fun i : Fin r =&gt; ∑ j,
+            (s j).1 ω ^ (i : ℕ) • a (s j) w)</pre></details><div class="docstring"><p class="stmt">If ω has at_matrix_step_filtration_foundations most B distinct images under a subgroup Γ of ring automorphisms of ℂ, then there exist finitely many group elements whose orbit-power_smooth_curve_4-weighted sums span all Γ-invariant vectors fixed by ω&#x27;s stabilizer.</p><p class="mean">Constructs explicit spanning vectors for invariant subspaces under group actions on ℂ-modules.</p></div><div class="decl-meta small muted">lines 460–506 · proof 2284 B · sig 645 B · tags: group_action, invariant, span, representation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u181901" data-anchor="u181901">product_polynomial_degree_bound_matrix_quadratic_forms</a><a href="#u64725" data-anchor="u64725">eval_monomial_homogeneous_component</a><a href="#u181902" data-anchor="u181902">aeval_degree_and_leading_coeff</a><a href="#u181903" data-anchor="u181903">integrality_from_vanishing_matrix_quadratic_forms</a><a href="#u165398" data-anchor="u165398">integral_transitivity_matrix_quadratic_forms</a><a href="#u64729" data-anchor="u64729">top_homogeneous_component_nonzero_matrix_quadratic_forms</a><a href="#u181904" data-anchor="u181904">aeval_linear_coefficient</a><a href="#u181905" data-anchor="u181905">aeval_linear_eval_commute</a><a href="#u181906" data-anchor="u181906">eval_homogeneous_component_equals_coeff</a><a href="#u181907" data-anchor="u181907">eval_homogeneous_scaling_matrix_quadratic_forms_6</a><a href="#u165399" data-anchor="u165399">monic_polynomial_from_algebraic_dependence</a><a href="#u165400" data-anchor="u165400">cardinality_bound_algebraic_independence_matrix_quadratic_forms</a><a href="#u181908" data-anchor="u181908">linear_map_from_degree_one_polynomials</a><a href="#u181909" data-anchor="u181909">exists_algebraically_independent_spanning_subset</a><a href="#u181910" data-anchor="u181910">homogeneous_dependence_from_prime_filter</a><a href="#u181911" data-anchor="u181911">ring_aut_orbit_finite_linear_combination</a><a href="#u181912" data-anchor="u181912">galois_module_invariant_span</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

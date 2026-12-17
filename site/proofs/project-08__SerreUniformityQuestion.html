@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-08__SerreUniformityQuestion · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-08__SerreUniformityQuestion.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-08__SerreUniformityQuestion</code> · <strong>Project:</strong> <a href="../dossiers/project-08.html">project-08</a> ·
+<strong>Statement:</strong> <a href="../cards/SerreUniformityQuestion.html">SerreUniformityQuestion</a></p>
+<p class="small"><a href="../assets/files/outlines/project-08__SerreUniformityQuestion.md">Outline MD</a> · <a href="../assets/files/outlines/project-08__SerreUniformityQuestion.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-08__SerreUniformityQuestion.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-08__SerreUniformityQuestion — proof reading</h1>
+<h2>Statement</h2>
+<p>Serre&#39;s uniformity theorem, formalized as <code>SerreUniformityQuestion.SerreUniformity</code>: For every number field F, every Weierstrass curve W over F with nonzero discriminant (W.Δ ≠ 0), and every natural number p, assume (i) the analytic &#39;no complex multiplication&#39; hypothesis — for every ring embedding σ : F → ℂ and every period pair L with L.g₂ = c₄(W.map σ)/12 and L.g₃ = c₆(W.map σ)/216, any α ∈ ℂ with α·L.lattice ⊆ L.lattice is an integer; (ii) p is prime; (iii) the explicit bound 2^(2^(252500·2^[F:ℚ]+8)) · (2 + log₂|disc F|)^120 &lt; p; and (iv) p does not divide disc F. Then there exists an injective additive map e : (Fin 2 → ZMod p) →+ (points of W over the algebraic closure Ā_F) whose range is exactly the p-torsion points (every T with p•T = 0 lies in e.range), and such that every g ∈ GL₂(F_p) is realized by the Galois action: there is σ ∈ Gal(Ā_F/F) with σ(e v) = e(g·v) for all v ∈ (Fin 2 → ZMod p). (The surrounding file also defines StrongUniformity, SerreUniformityRatAbove, LargeImageAbove and their conjunction <code>Statement</code>, but the given proof spine only addresses <code>SerreUniformity</code>.)</p>
+<h2>Proof sketch</h2>
+<p>The public theorem is <code>w245239.w765667 : SerreUniformityQuestion.SerreUniformity</code>. Its proof is a four-layer chain of definitional wrappers around a single application of a master uniformity theorem, plus one bound-comparison lemma.</p>
+<p><strong>Step 1 — Definitional anchor (<code>w245239.w685450</code>).</strong> Claim: <code>@SerreUniformityQuestion.SerreUniformity = @_root_.w231594</code>, proved by <code>rfl</code>. Both sides are the very same ∀-proposition: <code>SerreUniformity</code> is a <code>def</code> whose body is syntactically the body of the internal twin <code>w231594</code> (same quantifiers, same no-CM hypothesis, same explicit bound <code>2 ^ 2 ^ (252500 * 2 ^ finrank ℚ F + 8) * (2 + Nat.log 2 (discr F).natAbs) ^ 120</code>, same conclusion). This anchor lets the public statement be treated as the internal one.</p>
+<p><strong>Step 2 — Restatement (<code>w245239.w118672</code>).</strong> Claim: <code>SerreUniformity = (type_of% @w853550)</code>. Its proof is literally <code>w245239.w685450</code>: since <code>w853550 : w231594</code>, the type <code>type_of% @w853550</code> reduces to <code>w231594</code>, so this is the same equality as Step 1. Pure boilerplate — a restatement lemma with no new content.</p>
+<p><strong>Step 3 — Transport (<code>w245239.w765667</code>).</strong> Claim: <code>SerreUniformity</code>, proved as <code>w245239.w118672.mpr @w853550</code>. This is the top-level assembly: it re-types the proof term <code>w853550 : w231594</code> across the equality of Step 2. Because everything is definitional, <code>w245239.w765667</code> is just <code>w853550</code> in disguise.</p>
+<p><strong>Step 4 — The proof term (<code>w853550</code>).</strong> <code>w853550 : w231594 := w439130.v850939.w270966.w257527</code> — a one-line alias passing to the real content.</p>
+<p><strong>Step 5 — Instantiating the general bound predicate at the explicit Serre bound (<code>w439130.v850939.w270966.w257527</code>).</strong> Claim: <code>w716228 w598257</code>. Here <code>w716228 (B : ℕ → ℕ → ℕ)</code> is the predicate: for every number field F, curve W with W.Δ ≠ 0, no-CM hypothesis <code>w182528 W</code>, prime p, bound hypothesis <code>B (finrank ℚ F) (discr F).natAbs &lt; p</code>, and <code>¬(p:ℤ) ∣ discr F</code>, the conclusion <code>w728100 W p</code> holds (the ∃-statement about the Galois-equivariant parametrization of p-torsion). <code>w598257 d D = 2 ^ 2 ^ (252500 * 2 ^ d + 8) * (2 + Nat.log 2 D) ^ 120</code> is exactly the bound appearing in the public statement. The proof is a term-mode lambda: given <code>F, W, p, hΔ, w624850</code> (the no-CM hypothesis), <code>hp, hB, hD</code>, it applies the master theorem <code>w903491 : w716228 bound</code> for the reference bound <code>bound</code>, converting the hypothesis <code>hB : w598257 d D &lt; p</code> into the required <code>bound d D &lt; p</code> via <code>(w015361 d D).trans_lt hB</code> (monotonicity of ≤ combined with &lt;).</p>
+<p><strong>Step 6 — Bound comparison (<code>w439130.v850939.w270966.w015361</code>).</strong> Claim: <code>bound d D ≤ w598257 d D</code> for all d D. Proof: first <code>hd : d &lt; 2 ^ d</code> from <code>Nat.lt_two_pow_self</code>; then <code>hA : w387805 d 99 = w159316 (252500 * 2 ^ d)</code> by <code>congrArg w159316</code> applied to the <code>ring</code> identity <code>2500 * 2 ^ d * (99 + 2) = 252500 * 2 ^ d</code> (so <code>w387805 d 99</code> and <code>w159316</code> are tower-of-two functions, <code>w159316 k</code> behaving like <code>2 ^ 2 ^ k</code>); then <code>unfold bound; rw [hA]</code> and <code>exact w093230 …</code>. The lemma <code>w093230</code> concludes <code>w266255 c 120 d (w159316 E) D ≤ w159316 (E + 8) * (2 + Nat.log 2 D) ^ 120</code> with <code>E = 252500 * 2 ^ d</code>; its <code>E + 8</code> matches the <code>+ 8</code> in the exponent of <code>w598257</code>. Its four numeric side conditions — <code>(c * 2^120 * (42*120)^(21*120))^2 ≤ w159316 17</code>, <code>c ≤ w159316 17</code>, <code>2170 ≤ E</code>, <code>120 * d + 1 ≤ E</code> — are discharged by <code>decide +kernel</code> (closed computations involving the constant <code>w159316 17</code>) and <code>omega</code> (linear arithmetic over the atoms <code>d</code> and <code>2 ^ d</code>, using <code>hd</code>). This lemma is the only gap between the reference bound <code>bound</code> and the explicit Serre bound.</p>
+<p><strong>Step 7 — Master theorem (<code>w439130.v850939.w270966.w903491</code>).</strong> Claim: <code>w716228 bound</code>, proved as <code>(w144476 w012455 w927069 w115672 w776687).1</code>. The theorem <code>w144476</code> takes four inputs — <code>w012455 : w311023</code>, <code>w927069 : w212785</code>, <code>w115672 : w731494</code>, <code>w776687 : w482588</code> — and returns the conjunction <code>w716228 bound ∧ w856922 (bound 1 1)</code>; the projection <code>.1</code> keeps the uniformity statement and discards the second conjunct. The four inputs and <code>w144476</code> itself are opaque at this depth; they carry the real mathematics (the effective-bound theorem, the convergence/height inputs, the large-prime Galois-surjectivity implication, and the prime-polynomial bound).</p>
+<p><strong>Step 8 — Conclusion.</strong> <code>w728100 W p</code> unfolds to the ∃-statement of the public goal (injective additive <code>e</code> with full p-torsion range and Galois realization of every <code>g ∈ GL₂(ZMod p)</code>). Since Steps 1–4 are all definitional, the chain <code>w245239.w765667 ← w853550 ← w257527 ← w903491</code> plus the bound comparison <code>w015361</code> proves the public statement. In short: the public theorem is a bound-comparison corollary of the master theorem <code>w903491</code> for the reference bound <code>bound</code>.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w245239.w685450</code> — @SerreUniformityQuestion.SerreUniformity = @<em>root</em>.w231594, by rfl. <em>(Definitional anchor identifying the public proposition with its internal twin; everything else is transport across this equality.)</em></li>
+<li><code>w245239.w118672</code> — SerreUniformityQuestion.SerreUniformity = (type_of% @w853550); proved by w245239.w685450. <em>(Restatement lemma (boilerplate): identifies the public statement with the type of the proof term w853550.)</em></li>
+<li><code>w245239.w765667</code> — SerreUniformityQuestion.SerreUniformity, via w245239.w118672.mpr @w853550. <em>(Top-level assembly: transports the internal proof w853550 across the anchor equality to conclude the public statement.)</em></li>
+<li><code>w853550</code> — w231594, defined as w439130.v850939.w270966.w257527. <em>(Alias passing from the internal twin to the instantiated bound theorem.)</em></li>
+<li><code>w439130.v850939.w270966.w257527</code> — w716228 w598257: given F, W, p, hΔ, no-CM hypothesis w182528 W, hp, hB : w598257 d D &lt; p, hD, produce w728100 W p by applying w903491 with the bound weakened along w015361. _(Instantiates the general bound-function uniformity predicate at the explicit Serre bound w598257; the only step is a hypothesis conversion via (w015361 _ <em>).trans_lt hB.)</em></li>
+<li><code>w439130.v850939.w270966.w015361</code> — bound d D ≤ w598257 d D, proved via Nat.lt_two_pow_self, congrArg w159316 (ring identity 2500<em>2^d</em>(99+2) = 252500*2^d), unfold bound, rw, and w093230 with decide+kernel/omega side conditions. <em>(Bound comparison: shows the reference bound is pointwise ≤ the explicit Serre bound, so the hypothesis hB transfers to the reference-bound hypothesis required by the master theorem.)</em></li>
+<li><code>w439130.v850939.w270966.w903491</code> — w716228 bound, obtained as the first projection (.1) of (w144476 w012455 w927069 w115672 w776687). <em>(Master theorem: Serre-type uniformity holds for the reference bound function; the real mathematical content of the file.)</em></li>
+<li><code>w439130.v850939.w270966.w144476</code> — Given hS : w311023, hI : w212785, hF : w731494, hE : w482588, returns w716228 bound ∧ w856922 (bound 1 1). <em>(Combines the four component theorems into the conjunction whose first half is the uniformity statement; opaque at this depth.)</em></li>
+<li><code>w439130.v850939.w270966.w093230</code> — w266255 c 120 d (w159316 E) D ≤ w159316 (E + 8) * (2 + Nat.log 2 D) ^ 120, given four numeric side conditions on c, d, E. <em>(Numeric comparison lemma used inside w015361 to bound the reference expression by the explicit tower-of-two bound.)</em></li>
+<li><code>w439130.v850939.w270966.w598257</code> — w598257 d D = 2 ^ 2 ^ (252500 * 2 ^ d + 8) * (2 + Nat.log 2 D) ^ 120. <em>(The explicit Serre bound appearing in the public statement; the point at which the general predicate w716228 is specialized.)</em></li>
+<li><code>w387988.w716228</code> — Predicate on bound functions B : ℕ → ℕ → ℕ: for all F, W (W.Δ ≠ 0), no-CM W, prime p, B (finrank ℚ F) (discr F).natAbs &lt; p, ¬(p:ℤ) ∣ discr F, the conclusion w728100 W p holds. <em>(Packages the uniformity statement as a predicate on bound functions, enabling the bound-comparison transfer.)</em></li>
+<li><code>w387988.w728100</code> — The conclusion property: existence of an injective additive map on p-torsion points such that every element of GL₂(Z/p) arises from some Galois automorphism. <em>(The final goal shape; unfolds definitionally to the ∃-statement of the public theorem.)</em></li>
+<li><code>w387988.w182528</code> — The no-CM hypothesis on W: for every embedding σ and period pair L, any complex α scaling the lattice into itself is an integer. <em>(The analytic hypothesis consumed by w716228; definitionally the same as the hypothesis in the public statement.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional anchoring: the public proposition is proved equal to the internal twin by rfl (w245239.w685450), so all subsequent steps are definitional transport.</li>
+<li>Eq.mpr transport: w245239.w765667 re-types the proof term w853550 across the equality (w245239.w118672.mpr @w853550).</li>
+<li>Term-mode lambda proof: w257527 is a direct fun … =&gt; … application, no tactics.</li>
+<li>Bound monotonicity: (w015361 _ _).trans_lt hB converts the explicit-bound hypothesis into the reference-bound hypothesis (Nat.le.trans_lt).</li>
+<li>Nat.lt_two_pow_self (d &lt; 2^d) as the only order-theoretic input to the bound comparison.</li>
+<li>congrArg + ring to rewrite 2500 * 2^d * (99 + 2) as 252500 * 2^d inside the tower function w159316.</li>
+<li>decide +kernel for closed numeric inequalities involving the constant w159316 17; omega for linear arithmetic over the atoms d and 2^d.</li>
+<li>Conjunction projection (.1) to extract w716228 bound from the conjunction produced by w144476.</li>
+<li>Definitional unfolding of the predicate defs w716228, w728100, w182528 and the bound def w598257 to match the public goal.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w245239.w118672 is a pure restatement: its proof is literally w245239.w685450, adding no content.</li>
+<li>w853550 is a one-line alias of w439130.v850939.w270966.w257527.</li>
+<li>w245239.w765667 is a one-line transport; since the anchor equality is rfl, the theorem could be stated as @w853550 directly.</li>
+<li>w903491 discards half of w144476&#39;s conclusion (the conjunct w856922 (bound 1 1)) via .1.</li>
+<li>The chain w765667 → w118672/w685450 → w853550 → w257527 consists of four wrapper layers around a single application of w903491; only w257527 and w015361 contain visible proof structure.</li>
+<li>The heavy mathematical content (the four inputs w012455, w927069, w115672, w776687 and the combination theorem w144476) is entirely opaque at this depth; the visible spine is bookkeeping plus one numeric comparison.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w245239.w118672</code> — Redundant restatement of w245239.w685450; its proof is the anchor theorem itself. One could work directly with w685450.</li>
+<li><code>w853550</code> — Pure alias of w439130.v850939.w270966.w257527; could be inlined.</li>
+<li><code>w245239.w765667</code> — Since @SerreUniformity = @w231594 is rfl and w853550 : w231594, the public theorem is definitionally just @w853550; the Eq.mpr transport is unnecessary.</li>
+<li><code>w439130.v850939.w270966.w903491</code> — A one-line projection wrapper around (w144476 …).1; could be inlined into w257527.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The body of the reference bound function <code>bound</code> is not shown; its shape is inferred from w015361 (unfold bound, rewrite w387805 d 99 to w159316 (252500 * 2^d), then apply w093230), suggesting bound d D = w266255 c 120 d (w387805 d 99) D for some constant c.</li>
+<li>The definitions of w266255, w159316, w387805, w728100, w182528 are not shown; their defeq unfolding to the public goal is assumed from the rfl anchor and the type of w257527.</li>
+<li>The proofs of the four master-theorem inputs (w012455 : w311023, w927069 : w212785, w115672 : w731494, w776687 : w482588) and of w144476 are not expanded; the mathematical strategy inside the master theorem is invisible at this depth.</li>
+<li>In w015361, the side condition hE : 2170 ≤ E with E = 252500 * 2^d mentions the variable d, yet the visible proof supplies three <code>decide +kernel</code> and one <code>omega</code>; exactly which hypothesis each tactic discharges is not fully determined by the source shown.</li>
+<li>The other three components of <code>Statement</code> (LargeImageAbove (2^2^2^20), StrongUniformity, SerreUniformityRatAbove (2^2^161)) defined in the public file are not addressed by this proof spine.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

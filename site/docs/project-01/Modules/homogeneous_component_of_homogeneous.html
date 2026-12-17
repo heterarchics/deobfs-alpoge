@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/homogeneous_component_of_homogeneous.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/homogeneous_component_of_homogeneous.lean (project-01; old path P/M80723.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M80723.lean" data-proposed="Modules/homogeneous_component_of_homogeneous.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/homogeneous_component_of_homogeneous.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/homogeneous_component_of_homogeneous.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M80723.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/homogeneous_component_of_homogeneous.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M80723.lean</code> · old module <code>P.M80723</code> · proposed module <code>Modules.homogeneous_component_of_homogeneous</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">102 lines</span>
+    <span class="pill">7,162 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/antisymmetric_commutator.html">Modules/antisymmetric_commutator.lean</a> <span class="small muted">old: P/M76435.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/zero_set_stability_derivations_and_polynomial_descent.html">Modules/zero_set_stability_derivations_and_polynomial_descent.lean</a> <span class="small muted">old: P/M64256.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u103112"><span class="mini-kind">theorem</span> homogeneous_component_of_homogeneous</a></li><li><a href="#u103113"><span class="mini-kind">theorem</span> decompose_homogeneous_matrix_step</a></li><li><a href="#u103114"><span class="mini-kind">theorem</span> homogeneous_degree2_matrix_is_bilinear</a></li><li><a href="#u103115"><span class="mini-kind">theorem</span> solve_linear_system_homogeneous</a></li><li><a href="#u103116"><span class="mini-kind">theorem</span> solve_matrix_equation_homogeneous</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u103112" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u103112">homogeneous_component_of_homogeneous</a><code class="decl-old">w901613.w885523.w038918</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M80723.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_component_of_homogeneous {P : MvPolynomial ι k} {n : ℕ} (h : P.IsHomogeneous n) : homogeneousComponent n P = P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w038918 {P : MvPolynomial ι k} {n : ℕ} (h : P.IsHomogeneous n) : homogeneousComponent n P = P</pre></details><div class="docstring"><p class="stmt">If a multivariate polynomial P is homogeneous of degree n, then its homogeneous component of degree n equals P.</p><p class="mean">Extracting the degree-n component of a degree-n homogeneous polynomial returns it unchanged.</p></div><div class="decl-meta small muted">lines 14–15 · proof 91 B · sig 105 B · tags: polynomial, homogeneous, component</div></section><section class="decl" id="u103113" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u103113">decompose_homogeneous_matrix_step</a><code class="decl-old">w901613.w885523.w187348</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M80723.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem decompose_homogeneous_matrix_step {n : ℕ} (h : v838904 (n + 1) F) (B w : Matrix ι ι (MvPolynomial ι k)) (c : k) (w093081 : w ∈ w142759 X)
+    (hB : ∀ i j, (B i j).IsHomogeneous ((n + 1) * 2)) (e : w.map (bind₁ F) = B + c • (w874362 F * w * (w874362 F)ᵀ)) :
+    ∃ w : Matrix ι ι (MvPolynomial ι k), (∀ i j, (w i j).IsHomogeneous 2) ∧ w ∈ w142759 X ∧
+      w.map (bind₁ F) = B + c • (w874362 F * w * (w874362 F)ᵀ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w187348 {n : ℕ} (h : v838904 (n + 1) F) (B w : Matrix ι ι (MvPolynomial ι k)) (c : k) (w093081 : w ∈ w142759 X)
+    (hB : ∀ i j, (B i j).IsHomogeneous ((n + 1) * 2)) (e : w.map (bind₁ F) = B + c • (w874362 F * w * (w874362 F)ᵀ)) :
+    ∃ w : Matrix ι ι (MvPolynomial ι k), (∀ i j, (w i j).IsHomogeneous 2) ∧ w ∈ w142759 X ∧
+      w.map (bind₁ F) = B + c • (w874362 F * w * (w874362 F)ᵀ)</pre></details><div class="docstring"><p class="stmt">Given a degree-(n+1) condition and a homogeneous matrix equation, there exists a degree-2 homogeneous matrix satisfying a similar equation.</p><p class="mean">Reduces a higher-degree matrix decomposition_valuation_height_approximation to a degree-2 homogeneous matrix solution.</p></div><div class="decl-meta small muted">lines 18–36 · proof 1054 B · sig 428 B · tags: matrix, homogeneous, decomposition</div></section><section class="decl" id="u103114" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u103114">homogeneous_degree2_matrix_is_bilinear</a><code class="decl-old">w901613.w885523.w597767</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M80723.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_degree2_matrix_is_bilinear [Nonempty ι] (w : Matrix ι ι (MvPolynomial ι k)) (w132972 : ∀ i j, (w i j).IsHomogeneous 2) (w093081 : w ∈ w142759 X) :
+    ∃ η : ι → MvPolynomial ι k, (∀ i, (η i).IsHomogeneous 1) ∧ w = antisymmetric_commutator X η</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w597767 [Nonempty ι] (w : Matrix ι ι (MvPolynomial ι k)) (w132972 : ∀ i j, (w i j).IsHomogeneous 2) (w093081 : w ∈ w142759 X) :
+    ∃ η : ι → MvPolynomial ι k, (∀ i, (η i).IsHomogeneous 1) ∧ w = w814908 X η</pre></details><div class="docstring"><p class="stmt">Any matrix with all entries homogeneous of degree 2 can be expressed as a bilinear form in degree-1 homogeneous polynomials.</p><p class="mean">Characterizes degree-2 homogeneous matrices as bilinear forms over degree-1 polynomials.</p></div><div class="decl-meta small muted">lines 39–56 · proof 1472 B · sig 236 B · tags: matrix, homogeneous, bilinear form</div></section><section class="decl" id="u103115" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u103115">solve_linear_system_homogeneous</a><code class="decl-old">w901613.w885523.w489343</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M80723.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem solve_linear_system_homogeneous [Nontrivial ι] {n : ℕ} (h : v838904 (n + 1) F) (B η : ι → MvPolynomial ι k) (hB : ∀ i, (B i).IsHomogeneous (n + 1))
+    (h1 : ∀ i, (η i).IsHomogeneous 1) (e : (antisymmetric_commutator X η).map (bind₁ F) = antisymmetric_commutator F (B + w874362 F *ᵥ η)) :
+    ∃ η : ι → MvPolynomial ι k, (∀ i, (η i).IsHomogeneous 1) ∧ ∀ i, B i + (w874362 F *ᵥ η) i = bind₁ F (η i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w489343 [Nontrivial ι] {n : ℕ} (h : v838904 (n + 1) F) (B η : ι → MvPolynomial ι k) (hB : ∀ i, (B i).IsHomogeneous (n + 1))
+    (h1 : ∀ i, (η i).IsHomogeneous 1) (e : (w814908 X η).map (bind₁ F) = w814908 F (B + w874362 F *ᵥ η)) :
+    ∃ η : ι → MvPolynomial ι k, (∀ i, (η i).IsHomogeneous 1) ∧ ∀ i, B i + (w874362 F *ᵥ η) i = bind₁ F (η i)</pre></details><div class="docstring"><p class="stmt">Given a homogeneous degree-(n+1) vector B and a linear relation, there exists a degree-1 solution vector η satisfying the system.</p><p class="mean">Guarantees existence of a degree-1 solution to a homogeneous polynomial linear system.</p></div><div class="decl-meta small muted">lines 58–94 · proof 2044 B · sig 387 B · tags: linear system, homogeneous, existence</div></section><section class="decl" id="u103116" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u103116">solve_matrix_equation_homogeneous</a><code class="decl-old">w901613.w885523.v838904.v185148</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M80723.lean&amp;line=96">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem v838904.solve_matrix_equation_homogeneous [Nontrivial ι] (h : v838904 d F) (B : ι → MvPolynomial ι k) (hB : ∀ i, (B i).IsHomogeneous d)
+    (w : Matrix ι ι (MvPolynomial ι k)) (w093081 : w ∈ w142759 X) (e : w.map (bind₁ F) = antisymmetric_commutator F B + (d : k)⁻¹ • (w874362 F * w * (w874362 F)ᵀ)) :
+    ∃ η : ι → MvPolynomial ι k, (∀ i, (η i).IsHomogeneous 1) ∧ ∀ i, B i + (w874362 F *ᵥ η) i = bind₁ F (η i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v838904.v185148 [Nontrivial ι] (h : v838904 d F) (B : ι → MvPolynomial ι k) (hB : ∀ i, (B i).IsHomogeneous d)
+    (w : Matrix ι ι (MvPolynomial ι k)) (w093081 : w ∈ w142759 X) (e : w.map (bind₁ F) = w814908 F B + (d : k)⁻¹ • (w874362 F * w * (w874362 F)ᵀ)) :
+    ∃ η : ι → MvPolynomial ι k, (∀ i, (η i).IsHomogeneous 1) ∧ ∀ i, B i + (w874362 F *ᵥ η) i = bind₁ F (η i)</pre></details><div class="docstring"><p class="stmt">Given a degree-d_langlands_T_sequence_bounds homogeneous vector B and a matrix equation, there exists a degree-1 vector η solving the associated system.</p><p class="mean">Solves a matrix equation by reducing it to a degree-1 homogeneous vector solution.</p></div><div class="decl-meta small muted">lines 96–105 · proof 398 B · sig 417 B · tags: matrix equation, homogeneous, existence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u103112" data-anchor="u103112">homogeneous_component_of_homogeneous</a><a href="#u103113" data-anchor="u103113">decompose_homogeneous_matrix_step</a><a href="#u103114" data-anchor="u103114">homogeneous_degree2_matrix_is_bilinear</a><a href="#u103115" data-anchor="u103115">solve_linear_system_homogeneous</a><a href="#u103116" data-anchor="u103116">solve_matrix_equation_homogeneous</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

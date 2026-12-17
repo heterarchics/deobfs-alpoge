@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/poly_map_explicit_form.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/poly_map_explicit_form.lean (project-02; old path P/M23308.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M23308.lean" data-proposed="Modules/poly_map_explicit_form.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/poly_map_explicit_form.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/poly_map_explicit_form.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M23308.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/poly_map_explicit_form.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M23308.lean</code> · old module <code>P.M23308</code> · proposed module <code>Modules.poly_map_explicit_form</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">90 lines</span>
+    <span class="pill">3,952 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/hyperelliptic_polynomial_condition.html">Modules/hyperelliptic_polynomial_condition.lean</a> <span class="small muted">old: P/M73269.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/conjunction_and_mordell_heights_and_laurent_derivatives.html">Modules/conjunction_and_mordell_heights_and_laurent_derivatives.lean</a> <span class="small muted">old: P/M42385.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u149159"><span class="mini-kind">lemma</span> poly_map_explicit_form</a></li><li><a href="#u149160"><span class="mini-kind">lemma</span> poly_derivative_explicit_form</a></li><li><a href="#u149161"><span class="mini-kind">lemma</span> poly_coprime_with_derivative</a></li><li><a href="#u149162"><span class="mini-kind">lemma</span> nonzero_factor_of_product</a></li><li><a href="#u149163"><span class="mini-kind">lemma</span> valuation_bound_composition</a></li><li><a href="#u149164"><span class="mini-kind">theorem</span> main_theorem_m23308</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u149159" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u149159">poly_map_explicit_form</a><code class="decl-old">w439130.w705092.w113691.w228965.w416154</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M23308.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma poly_map_explicit_form : specific_quartic_polynomial.map (Int.castRingHom κ) =
+    25 * X ^ 4 + 127 * X ^ 3 + 240 * X ^ 2 + 200 * X + 62</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w416154 : w324735.map (Int.castRingHom κ) =
+    25 * X ^ 4 + 127 * X ^ 3 + 240 * X ^ 2 + 200 * X + 62</pre></details><div class="docstring"><p class="stmt">The image of polynomial specific_quartic_polynomial under Int.castRingHom κ equals 25X⁴+127X³+240X²+200X+62.</p><p class="mean">Gives explicit coefficients of a mapped polynomial.</p></div><div class="decl-meta small muted">lines 16–19 · proof 24 B · sig 109 B · tags: polynomial, computation, explicit</div></section><section class="decl" id="u149160" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u149160">poly_derivative_explicit_form</a><code class="decl-old">w439130.w705092.w113691.w228965.w419079</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M23308.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma poly_derivative_explicit_form : derivative (specific_quartic_polynomial.map (Int.castRingHom κ)) =
+    100 * X ^ 3 + 381 * X ^ 2 + 480 * X + 200</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w419079 : derivative (w324735.map (Int.castRingHom κ)) =
+    100 * X ^ 3 + 381 * X ^ 2 + 480 * X + 200</pre></details><div class="docstring"><p class="stmt">The derivative of the mapped polynomial equals 100X³+381X²+480X+200.</p><p class="mean">Computes the derivative of the mapped polynomial explicitly.</p></div><div class="decl-meta small muted">lines 21–27 · proof 153 B · sig 110 B · tags: polynomial, derivative, computation</div></section><section class="decl" id="u149161" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u149161">poly_coprime_with_derivative</a><code class="decl-old">w439130.w705092.w113691.w228965.w794796</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M23308.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma poly_coprime_with_derivative (w911673 : (6 : κ) ≠ 0) : IsCoprime (specific_quartic_polynomial.map (Int.castRingHom κ))
+    (derivative (specific_quartic_polynomial.map (Int.castRingHom κ)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w794796 (w911673 : (6 : κ) ≠ 0) : IsCoprime (w324735.map (Int.castRingHom κ))
+    (derivative (w324735.map (Int.castRingHom κ)))</pre></details><div class="docstring"><p class="stmt">The mapped polynomial and its derivative are coprime when 6≠0 in κ.</p><p class="mean">Establishes coprimality for separability.</p></div><div class="decl-meta small muted">lines 29–37 · proof 315 B · sig 140 B · tags: polynomial, coprime, separability</div></section><section class="decl" id="u149162" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u149162">nonzero_factor_of_product</a><code class="decl-old">w439130.w705092.w113691.w228965.w460746</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M23308.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma nonzero_factor_of_product {a b c : κ} (h : c ≠ 0) (e : c = a * b) : a ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w460746 {a b c : κ} (h : c ≠ 0) (e : c = a * b) : a ≠ 0</pre></details><div class="docstring"><p class="stmt">If c=a*b and c≠0, then a≠0.</p><p class="mean">A nonzero product implies each factor is nonzero.</p></div><div class="decl-meta small muted">lines 39–42 · proof 52 B · sig 67 B · tags: integral-domain, nonzero, product</div></section><section class="decl" id="u149163" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u149163">valuation_bound_composition</a><code class="decl-old">w439130.w705092.w113691.w228965.w589676</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M23308.lean&amp;line=44">source ↗</a></div><pre class="sig lean-code" data-lean="1">lemma valuation_bound_composition (r : ℕ) (hr : 0 &lt; r) (h : (930 : κ) * r ≠ 0) :
+    v407544 (2 * r - 1) ((specific_quartic_polynomial.map (Int.castRingHom κ)).comp (X ^ r))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">lemma w589676 (r : ℕ) (hr : 0 &lt; r) (h : (930 : κ) * r ≠ 0) :
+    v407544 (2 * r - 1) ((w324735.map (Int.castRingHom κ)).comp (X ^ r))</pre></details><div class="docstring"><p class="stmt">Under positivity_hilbert_nullstellensatz_core and nonvanishing conditions, a valuation bound holds_free_lattice_evaluation for the composition_multivariate_poly_family_3 with X^r.</p><p class="mean">Bounds the valuation of a composed polynomial.</p></div><div class="decl-meta small muted">lines 44–79 · proof 1848 B · sig 140 B · tags: valuation, polynomial, composition</div></section><section class="decl" id="u149164" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u149164">main_theorem_m23308</a><code class="decl-old">w439130.w705092.w113691.w228965</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M23308.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_m23308 : v665085</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w228965 : v665085</pre></details><div class="docstring"><p class="stmt">Proves the main proposition charts_cover_domain for module_canonical_heights P/M23308.</p><p class="mean">Top-level theorem of this file.</p></div><div class="decl-meta small muted">lines 83–95 · proof 635 B · sig 26 B · tags: main-theorem, polynomial</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u149159" data-anchor="u149159">poly_map_explicit_form</a><a href="#u149160" data-anchor="u149160">poly_derivative_explicit_form</a><a href="#u149161" data-anchor="u149161">poly_coprime_with_derivative</a><a href="#u149162" data-anchor="u149162">nonzero_factor_of_product</a><a href="#u149163" data-anchor="u149163">valuation_bound_composition</a><a href="#u149164" data-anchor="u149164">main_theorem_m23308</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

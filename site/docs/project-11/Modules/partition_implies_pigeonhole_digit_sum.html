@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/partition_implies_pigeonhole_digit_sum.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/partition_implies_pigeonhole_digit_sum.lean (project-11; old path P/M56745.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M56745.lean" data-proposed="Modules/partition_implies_pigeonhole_digit_sum.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/partition_implies_pigeonhole_digit_sum.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/partition_implies_pigeonhole_digit_sum.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M56745.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/partition_implies_pigeonhole_digit_sum.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M56745.lean</code> · old module <code>P.M56745</code> · proposed module <code>Modules.partition_implies_pigeonhole_digit_sum</code></p>
+  <div class="module-badges">
+    <span class="pill">19 declarations</span>
+    <span class="pill">466 lines</span>
+    <span class="pill">25,275 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/base_p_expansion.html">Modules/base_p_expansion.lean</a> <span class="small muted">old: P/M42929.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/poly_growth_condition_holds.html">Modules/poly_growth_condition_holds.lean</a> <span class="small muted">old: P/M50883.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u232945"><span class="mini-kind">def</span> gaussian_weight_fn</a></li><li><a href="#u232946"><span class="mini-kind">def</span> boltzmann_weight</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">17</span></h3><ul><li><a href="#u232947"><span class="mini-kind">lemma</span> tsum_prod_eq_prod_tsum_fin</a></li><li><a href="#u232948"><span class="mini-kind">lemma</span> ncard_as_tsum_indicator</a></li><li><a href="#u232949"><span class="mini-kind">lemma</span> component_le_weight</a></li><li><a href="#u232950"><span class="mini-kind">lemma</span> fiber_of_weight_sum_is_finite</a></li><li><a href="#u232951"><span class="mini-kind">lemma</span> product_exp_formula_witt_vector_filtration_2</a></li><li><a href="#u232952"><span class="mini-kind">lemma</span> product_weight_equals_boltzmann</a></li><li><a href="#u232953"><span class="mini-kind">lemma</span> sum_card_times_eval_eq_tsum</a></li><li><a href="#u232954"><span class="mini-kind">lemma</span> exp_inequality_split</a></li><li><a href="#u232955"><span class="mini-kind">lemma</span> exp_inequality_convex_split</a></li><li><a href="#u232956"><span class="mini-kind">lemma</span> exp_bound_by_two_pow</a></li><li><a href="#u232957"><span class="mini-kind">lemma</span> n_power_exp_bound</a></li><li><a href="#u232958"><span class="mini-kind">lemma</span> finset_sum_distrib_c</a></li><li><a href="#u232959"><span class="mini-kind">lemma</span> single_component_bound_tsum</a></li><li><a href="#u232960"><span class="mini-kind">lemma</span> total_weight_bound_tsum</a></li><li><a href="#u232961"><span class="mini-kind">lemma</span> fiber_sum_bound_by_K</a></li><li><a href="#u232962"><span class="mini-kind">lemma</span> cardinality_sum_bound</a></li><li><a href="#u232963"><span class="mini-kind">theorem</span> partition_implies_pigeonhole_digit_sum</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u232945" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u232945">gaussian_weight_fn</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w629505</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def gaussian_weight_fn (p m : ℕ) (θ c : ℝ) (α : Fin (m + 1) → ℕ) : ℝ≥0∞</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w629505 (p m : ℕ) (θ c : ℝ) (α : Fin (m + 1) → ℕ) : ℝ≥0∞</pre></details><div class="docstring"><p class="stmt">Defines a nonnegative extended-real value as exp(-(c * base_p_expansion p α) / (θ * p^m)).</p><p class="mean">Defines an exponential weight function used in sieve or counting arguments.</p></div><div class="decl-meta small muted">lines 9–11 · proof 69 B · sig 85 B · tags: exponential, weight, sieve, real analysis</div></section><section class="decl" id="u232946" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u232946">boltzmann_weight</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w033361</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def boltzmann_weight (p m : ℕ) (θ : ℝ) (S : ℕ) : ℝ≥0∞</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w033361 (p m : ℕ) (θ : ℝ) (S : ℕ) : ℝ≥0∞</pre></details><div class="docstring"><p class="stmt">Defines a non-negative extended real value as exp(-(S / (θ * p^m))) for parameters p, m, θ, S.</p><p class="mean">Boltzmann-like weight used in partition function bounds.</p></div><div class="decl-meta small muted">lines 13–15 · proof 66 B · sig 66 B · tags: exponential, weight, partition-function</div></section><section class="decl" id="u232947" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232947">tsum_prod_eq_prod_tsum_fin</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w560068</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma tsum_prod_eq_prod_tsum_fin {β : Type*} : ∀ (n : ℕ) (f : Fin n → β → ℝ≥0∞),
+    ∑&#x27; a : Fin n → β, ∏ k, f k (a k) = ∏ k, ∑&#x27; b, f k b
+  | 0, f =&gt; by
+    simp only [Finset.univ_eq_empty, Finset.prod_empty]
+    exact tsum_eq_single (Fin.elim0 : Fin 0 → β) fun b hb =&gt; absurd (funext fun i =&gt; i.elim0) hb
+  | n + 1, f =&gt; by
+    rw [← (Fin.consEquiv fun _ : Fin (n + 1) =&gt; β).tsum_eq, ENNReal.tsum_prod&#x27;]
+    simp only [Fin.consEquiv_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ,
+      ENNReal.tsum_mul_left, ENNReal.tsum_mul_right, tsum_prod_eq_prod_tsum_fin n fun k =&gt; f k.succ]</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w560068 {β : Type*} : ∀ (n : ℕ) (f : Fin n → β → ℝ≥0∞),
+    ∑&#x27; a : Fin n → β, ∏ k, f k (a k) = ∏ k, ∑&#x27; b, f k b
+  | 0, f =&gt; by
+    simp only [Finset.univ_eq_empty, Finset.prod_empty]
+    exact tsum_eq_single (Fin.elim0 : Fin 0 → β) fun b hb =&gt; absurd (funext fun i =&gt; i.elim0) hb
+  | n + 1, f =&gt; by
+    rw [← (Fin.consEquiv fun _ : Fin (n + 1) =&gt; β).tsum_eq, ENNReal.tsum_prod&#x27;]
+    simp only [Fin.consEquiv_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ,
+      ENNReal.tsum_mul_left, ENNReal.tsum_mul_right, w560068 n fun k =&gt; f k.succ]</pre></details><div class="docstring"><p class="stmt">For a finite index set Fin n, the sum over functions of a product equals the product of sums (Fubini for finite products).</p><p class="mean">Interchanges finite product and infinite sum over function spaces.</p></div><div class="decl-meta small muted">lines 17–26 · sig 595 B · tags: fubini, product, tsum, fin</div></section><section class="decl" id="u232948" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232948">ncard_as_tsum_indicator</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w524765</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma ncard_as_tsum_indicator {γ : Type*} (D : γ → ℕ) (P : γ → Prop) [DecidablePred P] (S : ℕ)
+    (hs : {a | D a = S ∧ P a}.Finite) :
+    ({a | D a = S ∧ P a}.ncard : ℝ≥0∞) = ∑&#x27; a, if D a = S ∧ P a then 1 else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w524765 {γ : Type*} (D : γ → ℕ) (P : γ → Prop) [DecidablePred P] (S : ℕ)
+    (hs : {a | D a = S ∧ P a}.Finite) :
+    ({a | D a = S ∧ P a}.ncard : ℝ≥0∞) = ∑&#x27; a, if D a = S ∧ P a then 1 else 0</pre></details><div class="docstring"><p class="stmt">The ncard of a finite set {a | D a = S ∧ P a} equals the tsum of its indicator function.</p><p class="mean">Expresses set cardinality as an infinite sum of indicators.</p></div><div class="decl-meta small muted">lines 28–36 · proof 331 B · sig 230 B · tags: ncard, tsum, indicator, finite-set</div></section><section class="decl" id="u232949" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232949">component_le_weight</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w060050</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma component_le_weight {p m : ℕ} (hp : 0 &lt; p) (α : Fin (m + 1) → ℕ) (j : Fin (m + 1)) :
+    α j ≤ w355209 p α</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w060050 {p m : ℕ} (hp : 0 &lt; p) (α : Fin (m + 1) → ℕ) (j : Fin (m + 1)) :
+    α j ≤ w355209 p α</pre></details><div class="docstring"><p class="stmt">Each component α j of a multi-index α is bounded above by the weighted sum base_p_expansion p α.</p><p class="mean">A single coordinate cannot exceed the total weighted sum.</p></div><div class="decl-meta small muted">lines 38–46 · proof 310 B · sig 120 B · tags: bound, multi-index, component</div></section><section class="decl" id="u232950" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232950">fiber_of_weight_sum_is_finite</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w178913</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma fiber_of_weight_sum_is_finite (p m N S : ℕ) (hp : 0 &lt; p) :
+    {a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S}.Finite</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w178913 (p m N S : ℕ) (hp : 0 &lt; p) :
+    {a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S}.Finite</pre></details><div class="docstring"><p class="stmt">The set of functions a : Fin N → Fin (m+1) → ℕ with ∑_k base_p_expansion p (a k_flat_polynomial_setup) = S is finite.</p><p class="mean">Fibers of the weight-sum map are finite, enabling counting arguments.</p></div><div class="decl-meta small muted">lines 48–64 · proof 518 B · sig 129 B · tags: finiteness, fiber, weight-sum</div></section><section class="decl" id="u232951" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232951">product_exp_formula_witt_vector_filtration_2</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w818129</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma product_exp_formula_witt_vector_filtration_2 (p m N : ℕ) (θ c : ℝ) (a : Fin N → Fin (m + 1) → ℕ) :
+    ∏ k, gaussian_weight_fn p m θ c (a k) =
+      ENNReal.ofReal (Real.exp (-(c * ((∑ k, w355209 p (a k) : ℕ) : ℝ) / (θ * p ^ m))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w818129 (p m N : ℕ) (θ c : ℝ) (a : Fin N → Fin (m + 1) → ℕ) :
+    ∏ k, w629505 p m θ c (a k) =
+      ENNReal.ofReal (Real.exp (-(c * ((∑ k, w355209 p (a k) : ℕ) : ℝ) / (θ * p ^ m))))</pre></details><div class="docstring"><p class="stmt">The product of vertex_weight_fn over k_flat_polynomial_setup equals exp(-(c * (∑ base_p_expansion) / (θ * p^m))).</p><p class="mean">Rewrites a product of per-component weights as a single exponential.</p></div><div class="decl-meta small muted">lines 66–77 · proof 423 B · sig 218 B · tags: product, exponential, partition-function</div></section><section class="decl" id="u232952" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232952">product_weight_equals_boltzmann</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w801075</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=79">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma product_weight_equals_boltzmann (p m N : ℕ) (θ : ℝ) (a : Fin N → Fin (m + 1) → ℕ) :
+    ∏ k, gaussian_weight_fn p m θ 1 (a k) = boltzmann_weight p m θ (∑ k, w355209 p (a k))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w801075 (p m N : ℕ) (θ : ℝ) (a : Fin N → Fin (m + 1) → ℕ) :
+    ∏ k, w629505 p m θ 1 (a k) = w033361 p m θ (∑ k, w355209 p (a k))</pre></details><div class="docstring"><p class="stmt">The product of vertex_weight_fn with c=1 over k_flat_polynomial_setup equals boltzmann_weight p m θ (∑ base_p_expansion).</p><p class="mean">Specializes the product formula to recover the Boltzmann weight.</p></div><div class="decl-meta small muted">lines 79–82 · proof 31 B · sig 161 B · tags: product, boltzmann-weight, specialization</div></section><section class="decl" id="u232953" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232953">sum_card_times_eval_eq_tsum</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w850073</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=84">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma sum_card_times_eval_eq_tsum {γ : Type*} (D : γ → ℕ) (P : γ → Prop) [DecidablePred P] (F : γ → ℝ≥0∞)
+    (e : ℕ → ℝ≥0∞) (hF : ∀ a, F a = e (D a)) (V : ℕ) (hfin : ∀ S, {a | D a = S ∧ P a}.Finite) :
+    ∑ S ∈ Finset.range (V + 1), e S * ({a | D a = S ∧ P a}.ncard : ℝ≥0∞) =
+      ∑&#x27; a, if D a ≤ V ∧ P a then F a else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w850073 {γ : Type*} (D : γ → ℕ) (P : γ → Prop) [DecidablePred P] (F : γ → ℝ≥0∞)
+    (e : ℕ → ℝ≥0∞) (hF : ∀ a, F a = e (D a)) (V : ℕ) (hfin : ∀ S, {a | D a = S ∧ P a}.Finite) :
+    ∑ S ∈ Finset.range (V + 1), e S * ({a | D a = S ∧ P a}.ncard : ℝ≥0∞) =
+      ∑&#x27; a, if D a ≤ V ∧ P a then F a else 0</pre></details><div class="docstring"><p class="stmt">A sum over S of e(S) times the cardinality of a fiber equals a tsum of F over the indexed set.</p><p class="mean">Reindexes a fiber-counted sum as a single infinite sum.</p></div><div class="decl-meta small muted">lines 84–104 · proof 819 B · sig 364 B · tags: reindexing, cardinality, tsum, fiber</div></section><section class="decl" id="u232954" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232954">exp_inequality_split</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w880825</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=106">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma exp_inequality_split {x n d T : ℝ} (hx : 0 ≤ x) (hT : 0 &lt; T) (hd : d &lt; n * (1 - x) * T) :
+    Real.exp (-(1 * d / T)) ≤ Real.exp (x * (n * (1 - x))) * Real.exp (-((1 + x) * d / T))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w880825 {x n d T : ℝ} (hx : 0 ≤ x) (hT : 0 &lt; T) (hd : d &lt; n * (1 - x) * T) :
+    Real.exp (-(1 * d / T)) ≤ Real.exp (x * (n * (1 - x))) * Real.exp (-((1 + x) * d / T))</pre></details><div class="docstring"><p class="stmt">Under d_langlands_T_sequence_bounds &lt; n(1-x_algebraic_group_decomposition)T, exp(-d_langlands_T_sequence_bounds/T) ≤ exp(x_algebraic_group_decomposition·n(1-x_algebraic_group_decomposition)) · exp(-(1+x_algebraic_group_decomposition)d_langlands_T_sequence_bounds/T).</p><p class="mean">Splits an exponential decay into a growth and a stronger decay factor.</p></div><div class="decl-meta small muted">lines 106–116 · proof 260 B · sig 188 B · tags: exponential, inequality, decay</div></section><section class="decl" id="u232955" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232955">exp_inequality_convex_split</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w183359</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=118">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma exp_inequality_convex_split {x s U T : ℝ} (hx : 0 ≤ x) (hT : 0 &lt; T) (hs : U ≤ s) :
+    Real.exp (-(1 * s / T)) ≤ Real.exp (-(x * U / T)) * Real.exp (-((1 - x) * s / T))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w183359 {x s U T : ℝ} (hx : 0 ≤ x) (hT : 0 &lt; T) (hs : U ≤ s) :
+    Real.exp (-(1 * s / T)) ≤ Real.exp (-(x * U / T)) * Real.exp (-((1 - x) * s / T))</pre></details><div class="docstring"><p class="stmt">Under U ≤ s, exp(-s/T) ≤ exp(-xU/T) · exp(-(1-x_algebraic_group_decomposition)s/T).</p><p class="mean">Splits exponential decay using a convex combination of rates.</p></div><div class="decl-meta small muted">lines 118–127 · proof 257 B · sig 171 B · tags: exponential, inequality, convexity</div></section><section class="decl" id="u232956" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232956">exp_bound_by_two_pow</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w745615</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=129">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma exp_bound_by_two_pow {x θ : ℝ} {m b : ℕ} (hx : 0 &lt; x) (hx1 : x ≤ 1 / 16) (hθ : 8 ≤ θ)
+    (hb : ((m : ℝ) + 1) * x ^ 2 = 2 * b) :
+    Real.exp (x * (((m : ℝ) + 1) * (1 - x))) * (Real.exp (2 * (1 + x) / θ) / (1 + x) ^ (m + 1)) ≤
+      2 / 2 ^ b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w745615 {x θ : ℝ} {m b : ℕ} (hx : 0 &lt; x) (hx1 : x ≤ 1 / 16) (hθ : 8 ≤ θ)
+    (hb : ((m : ℝ) + 1) * x ^ 2 = 2 * b) :
+    Real.exp (x * (((m : ℝ) + 1) * (1 - x))) * (Real.exp (2 * (1 + x) / θ) / (1 + x) ^ (m + 1)) ≤
+      2 / 2 ^ b</pre></details><div class="docstring"><p class="stmt">Under x_algebraic_group_decomposition ≤ 1/16, θ ≥ 8, and (m+1)x_algebraic_group_decomposition² = 2b, the expression exp(x_algebraic_group_decomposition(m+1)(1-x_algebraic_group_decomposition))·exp(2(1+x_algebraic_group_decomposition)/θ)/(1+x_algebraic_group_decomposition)^(m+1) ≤ 2/2^b.</p><p class="mean">Key analytic bound controlling a product of exponentials by a power_smooth_curve_4 of 2.</p></div><div class="decl-meta small muted">lines 129–177 · proof 2388 B · sig 262 B · tags: exponential, bound, analytic-estimate</div></section><section class="decl" id="u232957" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232957">n_power_exp_bound</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w788938</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=179">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma n_power_exp_bound {x θ : ℝ} {m b N : ℕ} (hx : 0 &lt; x) (hx1 : x ≤ 1 / 16) (hθ : 8 ≤ θ)
+    (hb : ((m : ℝ) + 1) * x ^ 2 = 2 * b) (w924906 : 3 ≤ b) (hN : 1 ≤ N) :
+    Real.exp (-(x * (N * ((m : ℝ) + 1) * (1 + 2 * x)))) *
+      (Real.exp (2 * (1 - x) / θ) / (1 - x) ^ (m + 1)) ^ N ≤ 1 / 4</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w788938 {x θ : ℝ} {m b N : ℕ} (hx : 0 &lt; x) (hx1 : x ≤ 1 / 16) (hθ : 8 ≤ θ)
+    (hb : ((m : ℝ) + 1) * x ^ 2 = 2 * b) (w924906 : 3 ≤ b) (hN : 1 ≤ N) :
+    Real.exp (-(x * (N * ((m : ℝ) + 1) * (1 + 2 * x)))) *
+      (Real.exp (2 * (1 - x) / θ) / (1 - x) ^ (m + 1)) ^ N ≤ 1 / 4</pre></details><div class="docstring"><p class="stmt">Under the same conditions plus b ≥ 3, N ≥ 1, a related N-th power_smooth_curve_4 expression is bounded by 1/4.</p><p class="mean">Provides a uniform bound for the N-th power_smooth_curve_4 of a per-component factor.</p></div><div class="decl-meta small muted">lines 179–230 · proof 2643 B · sig 310 B · tags: exponential, bound, power, analytic-estimate</div></section><section class="decl" id="u232958" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232958">finset_sum_distrib_c</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w663235</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=232">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma finset_sum_distrib_c {ι κ : Type*} (s : Finset κ) (t : Finset ι) (e : κ → ℝ≥0∞) (c : ℝ≥0∞)
+    (B : ι → κ → ℝ≥0∞) :
+    ∑ S ∈ s, e S * (c * ∑ i ∈ t, B i S) = c * ∑ i ∈ t, ∑ S ∈ s, e S * B i S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w663235 {ι κ : Type*} (s : Finset κ) (t : Finset ι) (e : κ → ℝ≥0∞) (c : ℝ≥0∞)
+    (B : ι → κ → ℝ≥0∞) :
+    ∑ S ∈ s, e S * (c * ∑ i ∈ t, B i S) = c * ∑ i ∈ t, ∑ S ∈ s, e S * B i S</pre></details><div class="docstring"><p class="stmt">A double sum over finsets with a constant_polynomial_degree_bound_instances factor c can pull c outside the sums.</p><p class="mean">Algebraic identity distributing a constant_polynomial_degree_bound_instances across nested finset sums.</p></div><div class="decl-meta small muted">lines 232–242 · proof 384 B · sig 240 B · tags: finset, sum, distributivity</div></section><section class="decl" id="u232959" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232959">single_component_bound_tsum</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w381810</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=244">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma single_component_bound_tsum (p m N : ℕ) (θ c L : ℝ) (K R : ℝ≥0∞) (i : Fin N)
+    (hw : ∀ α : Fin (m + 1) → ℕ, (w355209 p α : ℝ) &lt; L → gaussian_weight_fn p m θ 1 α ≤
+        K * gaussian_weight_fn p m θ c α)
+    (w406952 : gaussian_sum_partition p m θ c ≤ R * gaussian_sum_partition p m θ 1) :
+    ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+        (if (w355209 p (a i) : ℝ) &lt; L then ∏ k, gaussian_weight_fn p m θ 1 (a k) else 0) ≤
+      K * R * gaussian_sum_partition p m θ 1 ^ N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w381810 (p m N : ℕ) (θ c L : ℝ) (K R : ℝ≥0∞) (i : Fin N)
+    (hw : ∀ α : Fin (m + 1) → ℕ, (w355209 p α : ℝ) &lt; L → w629505 p m θ 1 α ≤
+        K * w629505 p m θ c α)
+    (w406952 : w424600 p m θ c ≤ R * w424600 p m θ 1) :
+    ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+        (if (w355209 p (a i) : ℝ) &lt; L then ∏ k, w629505 p m θ 1 (a k) else 0) ≤
+      K * R * w424600 p m θ 1 ^ N</pre></details><div class="docstring"><p class="stmt">A tsum restricted by a single-component condition is bounded by K·R·(gaussian_sum_partition)^N.</p><p class="mean">Bounds a partial partition function sum using per-component and global estimates.</p></div><div class="decl-meta small muted">lines 244–280 · proof 1530 B · sig 434 B · tags: partition-function, bound, tsum</div></section><section class="decl" id="u232960" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232960">total_weight_bound_tsum</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w976352</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=282">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma total_weight_bound_tsum (p m N V : ℕ) (θ c : ℝ) (K R : ℝ≥0∞)
+    (hw : ∀ a : Fin N → Fin (m + 1) → ℕ, V &lt; ∑ k, w355209 p (a k) →
+      ∏ k, gaussian_weight_fn p m θ 1 (a k) ≤ K * ∏ k, gaussian_weight_fn p m θ c (a k))
+    (w406952 : gaussian_sum_partition p m θ c ≤ R * gaussian_sum_partition p m θ 1) :
+    ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+        (if ∑ k, w355209 p (a k) ≤ V ∧ True then 0 else ∏ k, gaussian_weight_fn p m θ 1 (a k)) ≤
+      K * R ^ N * gaussian_sum_partition p m θ 1 ^ N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w976352 (p m N V : ℕ) (θ c : ℝ) (K R : ℝ≥0∞)
+    (hw : ∀ a : Fin N → Fin (m + 1) → ℕ, V &lt; ∑ k, w355209 p (a k) →
+      ∏ k, w629505 p m θ 1 (a k) ≤ K * ∏ k, w629505 p m θ c (a k))
+    (w406952 : w424600 p m θ c ≤ R * w424600 p m θ 1) :
+    ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+        (if ∑ k, w355209 p (a k) ≤ V ∧ True then 0 else ∏ k, w629505 p m θ 1 (a k)) ≤
+      K * R ^ N * w424600 p m θ 1 ^ N</pre></details><div class="docstring"><p class="stmt">A tsum excluding low-weight configurations is bounded by K·R^N·(gaussian_sum_partition)^N.</p><p class="mean">Bounds the tail of a partition function sum by a product of estimates.</p></div><div class="decl-meta small muted">lines 282–302 · proof 678 B · sig 465 B · tags: partition-function, bound, tsum</div></section><section class="decl" id="u232961" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232961">fiber_sum_bound_by_K</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w848579</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=304">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma fiber_sum_bound_by_K (p m N V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0 &lt; p) (i : Fin N)
+    (w531659 : ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+      (if (w355209 p (a i) : ℝ) &lt; L then ∏ k, gaussian_weight_fn p m θ 1 (a k) else 0) ≤ K) :
+    ∑ S ∈ Finset.range (V + 1), boltzmann_weight p m θ S *
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S ∧
+            (w355209 p (a i) : ℝ) &lt; L}.ncard : ℝ≥0∞) ≤
+      K</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w848579 (p m N V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0 &lt; p) (i : Fin N)
+    (w531659 : ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+      (if (w355209 p (a i) : ℝ) &lt; L then ∏ k, w629505 p m θ 1 (a k) else 0) ≤ K) :
+    ∑ S ∈ Finset.range (V + 1), w033361 p m θ S *
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S ∧
+            (w355209 p (a i) : ℝ) &lt; L}.ncard : ℝ≥0∞) ≤
+      K</pre></details><div class="docstring"><p class="stmt">A sum over S of Boltzmann weights times fiber cardinalities (with a component constraint) is bounded by K.</p><p class="mean">Combines fiber counting with weight bounds_semiabelian to yield a uniform estimate.</p></div><div class="decl-meta small muted">lines 304–322 · proof 491 B · sig 443 B · tags: fiber, cardinality, bound, boltzmann-weight</div></section><section class="decl" id="u232962" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u232962">cardinality_sum_bound</a><span class="pill private">private</span><code class="decl-old">w403962.w560503.w338905.w158559</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=324">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma cardinality_sum_bound (p m N q V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0 &lt; p)
+    (hcon : ∀ S ≤ V, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S}.ncard ≤
+      q * ∑ i : Fin N, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S ∧
+        (w355209 p (a i) : ℝ) &lt; L}.ncard)
+    (w531659 : ∀ i : Fin N, ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+      (if (w355209 p (a i) : ℝ) &lt; L then ∏ k, gaussian_weight_fn p m θ 1 (a k) else 0) ≤ K) :
+    ∑ S ∈ Finset.range (V + 1), boltzmann_weight p m θ S *
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S ∧ True}.ncard : ℝ≥0∞) ≤
+      q * (N * K)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w158559 (p m N q V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0 &lt; p)
+    (hcon : ∀ S ≤ V, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S}.ncard ≤
+      q * ∑ i : Fin N, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S ∧
+        (w355209 p (a i) : ℝ) &lt; L}.ncard)
+    (w531659 : ∀ i : Fin N, ∑&#x27; a : Fin N → Fin (m + 1) → ℕ,
+      (if (w355209 p (a i) : ℝ) &lt; L then ∏ k, w629505 p m θ 1 (a k) else 0) ≤ K) :
+    ∑ S ∈ Finset.range (V + 1), w033361 p m θ S *
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, w355209 p (a k) = S ∧ True}.ncard : ℝ≥0∞) ≤
+      q * (N * K)</pre></details><div class="docstring"><p class="stmt">Under a local density condition and a per-coordinate bound, a sum over S ≤ V of weighted cardinalities is at most q * (N * K).</p><p class="mean">Bounds a weighted cardinality sum by q times N times K under density hypotheses.</p></div><div class="decl-meta small muted">lines 324–351 · proof 1260 B · sig 660 B · tags: cardinality, density, combinatorics, bound</div></section><section class="decl" id="u232963" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232963">partition_implies_pigeonhole_digit_sum</a><code class="decl-old">w403962.w560503.w338905.w148056</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M56745.lean&amp;line=353">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partition_implies_pigeonhole_digit_sum : partition_bound_implies_pigeonhole_digit_sum</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w148056 : w889990</pre></details><div class="docstring"><p class="stmt">The partition function bound conjecture implies the pigeonhole digit sum conjecture.</p><p class="mean">Establishes a logical implication between two conjectures in additive number theory.</p></div><div class="decl-meta small muted">lines 353–484 · proof 7475 B · sig 26 B · tags: number theory, conjectures, implication, digit sums</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u232945" data-anchor="u232945">gaussian_weight_fn</a><a href="#u232946" data-anchor="u232946">boltzmann_weight</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u232947" data-anchor="u232947">tsum_prod_eq_prod_tsum_fin</a><a href="#u232948" data-anchor="u232948">ncard_as_tsum_indicator</a><a href="#u232949" data-anchor="u232949">component_le_weight</a><a href="#u232950" data-anchor="u232950">fiber_of_weight_sum_is_finite</a><a href="#u232951" data-anchor="u232951">product_exp_formula_witt_vector_filtration_2</a><a href="#u232952" data-anchor="u232952">product_weight_equals_boltzmann</a><a href="#u232953" data-anchor="u232953">sum_card_times_eval_eq_tsum</a><a href="#u232954" data-anchor="u232954">exp_inequality_split</a><a href="#u232955" data-anchor="u232955">exp_inequality_convex_split</a><a href="#u232956" data-anchor="u232956">exp_bound_by_two_pow</a><a href="#u232957" data-anchor="u232957">n_power_exp_bound</a><a href="#u232958" data-anchor="u232958">finset_sum_distrib_c</a><a href="#u232959" data-anchor="u232959">single_component_bound_tsum</a><a href="#u232960" data-anchor="u232960">total_weight_bound_tsum</a><a href="#u232961" data-anchor="u232961">fiber_sum_bound_by_K</a><a href="#u232962" data-anchor="u232962">cardinality_sum_bound</a><a href="#u232963" data-anchor="u232963">partition_implies_pigeonhole_digit_sum</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

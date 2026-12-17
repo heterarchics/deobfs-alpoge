@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/frobenius_component_formula.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/frobenius_component_formula.lean (project-11; old path P/M98116.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M98116.lean" data-proposed="Modules/frobenius_component_formula.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/frobenius_component_formula.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/frobenius_component_formula.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M98116.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/frobenius_component_formula.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M98116.lean</code> · old module <code>P.M98116</code> · proposed module <code>Modules.frobenius_component_formula</code></p>
+  <div class="module-badges">
+    <span class="pill">13 declarations</span>
+    <span class="pill">216 lines</span>
+    <span class="pill">12,897 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/evaluation_membership_span_ideal.html">Modules/evaluation_membership_span_ideal.lean</a> <span class="small muted">old: P/M93339.lean</span></li><li><a href="../../../docs/project-11/Modules/reindex_dependency_map.html">Modules/reindex_dependency_map.lean</a> <span class="small muted">old: P/M81211.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/homogeneous_poly_filtration_membership.html">Modules/homogeneous_poly_filtration_membership.lean</a> <span class="small muted">old: P/M08841.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u236633"><span class="mini-kind">def</span> frobenius_substitution_pair</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">12</span></h3><ul><li><a href="#u236632"><span class="mini-kind">theorem</span> frobenius_component_formula</a></li><li><a href="#u236634"><span class="mini-kind">theorem</span> frobenius_on_variable_coeff</a></li><li><a href="#u236635"><span class="mini-kind">theorem</span> ev_frobenius_on_variable</a></li><li><a href="#u236636"><span class="mini-kind">theorem</span> ev_frobenius_eq_aeval_substitution</a></li><li><a href="#u236637"><span class="mini-kind">theorem</span> frobenius_substitution_in_ideal</a></li><li><a href="#u236638"><span class="mini-kind">theorem</span> frobenius_substitution_pair_in_ideal</a></li><li><a href="#u236639"><span class="mini-kind">theorem</span> frobenius_aeval_difference_in_ideal</a></li><li><a href="#u236640"><span class="mini-kind">theorem</span> ideal_membership_weighted_bound</a></li><li><a href="#u236641"><span class="mini-kind">theorem</span> frobenius_component_ideal_membership</a></li><li><a href="#u236642"><span class="mini-kind">theorem</span> evaluation_in_span_module</a></li><li><a href="#u236643"><span class="mini-kind">theorem</span> polynomial_eval_in_module</a></li><li><a href="#u236644"><span class="mini-kind">theorem</span> eval_in_span_or_module</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u236632" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236632">frobenius_component_formula</a><code class="decl-old">w403962.w278415.w095608</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem frobenius_component_formula (K : Type) [Field K] (d r : ℕ) (h : MvPolynomial (Fin 2) K)
+    (i : Fin d) :
+    substitute_two_var_witt_vector_polynomial_bounds_2 K d r h i =
+      rename (fun y =&gt; (y, i))
+        (aeval (![X w439130.v896959.index_type_height_bound_monomial_system.a, X w439130.v896959.index_type_height_bound_monomial_system.c - X w439130.v896959.index_type_height_bound_monomial_system.a]  :
+          Fin 2 → MvPolynomial (w439130.v896959.index_type_height_bound_monomial_system r) K)
+          h)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w095608 (K : Type) [Field K] (d r : ℕ) (h : MvPolynomial (Fin 2) K)
+    (i : Fin d) :
+    w298893 K d r h i =
+      rename (fun y =&gt; (y, i))
+        (aeval (![X w439130.v896959.v574918.a, X w439130.v896959.v574918.c - X w439130.v896959.v574918.a]  :
+          Fin 2 → MvPolynomial (w439130.v896959.v574918 r) K)
+          h)</pre></details><div class="docstring"><p class="stmt">The i-th component of a Frobenius-type map equals a rename of the algebraic evaluation of h_step_submodule_rank_defects at_matrix_step_filtration_foundations specific polynomial substitutions.</p><p class="mean">Expresses a Frobenius map component via rename and aeval.</p></div><div class="decl-meta small muted">lines 14–23 · proof 120 B · sig 337 B · tags: frobenius, mv_polynomial, algebra_map</div></section><section class="decl" id="u236633" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u236633">frobenius_substitution_pair</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w871386</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def frobenius_substitution_pair (K : Type) [Field K] (r : ℕ) : Fin 2 → MvPolynomial (w439130.v896959.index_type_height_bound_monomial_system r) K</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w871386 (K : Type) [Field K] (r : ℕ) : Fin 2 → MvPolynomial (w439130.v896959.v574918 r) K</pre></details><div class="docstring"><p class="stmt">Defines a pair_smooth_curve_4 of multivariate polynomials used as substitution variables in Frobenius-related constructions.</p><p class="mean">Provides the substitution pair_smooth_curve_4 for Frobenius map evaluations.</p></div><div class="decl-meta small muted">lines 29–32 · proof 164 B · sig 106 B · tags: frobenius, substitution, mv_polynomial</div></section><section class="decl" id="u236634" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236634">frobenius_on_variable_coeff</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w744804</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem frobenius_on_variable_coeff (y : w439130.v896959.index_type_height_bound_monomial_system r) :
+    w199037 p (constant_dim_single_value r m) K (X y) = (w317477 p (constant_dim_single_value r m) K y).coeff 0 ^ p ^ m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w744804 (y : w439130.v896959.v574918 r) :
+    w199037 p (w732678 r m) K (X y) = (w317477 p (w732678 r m) K y).coeff 0 ^ p ^ m</pre></details><div class="docstring"><p class="stmt">The Frobenius map applied to a variable X y equals the p^m-th power_smooth_curve_4 of the constant_polynomial_degree_bound_instances coefficient of y.</p><p class="mean">Computes the Frobenius image of a single variable.</p></div><div class="decl-meta small muted">lines 34–37 · proof 51 B · sig 142 B · tags: frobenius, variable, coefficient</div></section><section class="decl" id="u236635" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236635">ev_frobenius_on_variable</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w523075</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ev_frobenius_on_variable {ι S : Type} [CommRing S] [Algebra K S] (ζ : w300491 p ι S) (x : ι) :
+    ev K (fun _ : ι =&gt; m + 1) ζ (w199037 p (fun _ : ι =&gt; m + 1) K (X x)) = (ζ x).coeff 0 ^ p ^ m</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w523075 {ι S : Type} [CommRing S] [Algebra K S] (ζ : w300491 p ι S) (x : ι) :
+    ev K (fun _ : ι =&gt; m + 1) ζ (w199037 p (fun _ : ι =&gt; m + 1) K (X x)) = (ζ x).coeff 0 ^ p ^ m</pre></details><div class="docstring"><p class="stmt">The evaluation map applied to the Frobenius of X x_algebraic_group_decomposition equals (ζ x_algebraic_group_decomposition) raised to the p^m-th power.</p><p class="mean">Evaluating Frobenius of a variable gives the p^m-th power_smooth_curve_4 of its image.</p></div><div class="decl-meta small muted">lines 39–45 · proof 310 B · sig 199 B · tags: frobenius, evaluation, variable</div></section><section class="decl" id="u236636" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236636">ev_frobenius_eq_aeval_substitution</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w018057</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ev_frobenius_eq_aeval_substitution [Fact p.Prime] (h : MvPolynomial (Fin 2) K) :
+    ev K (const_fin_fun 2 (m + 1)) (pair_of_polynomials_vector p K r m) (w199037 p (const_fin_fun 2 (m + 1)) K h) =
+      w199037 p (constant_dim_single_value r m) K (aeval (frobenius_substitution_pair K r) h)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w018057 [Fact p.Prime] (h : MvPolynomial (Fin 2) K) :
+    ev K (w158898 2 (m + 1)) (w921325 p K r m) (w199037 p (w158898 2 (m + 1)) K h) =
+      w199037 p (w732678 r m) K (aeval (w871386 K r) h)</pre></details><div class="docstring"><p class="stmt">Evaluating the Frobenius of a polynomial h_step_submodule_rank_defects equals the Frobenius of h_step_submodule_rank_defects evaluated at_matrix_step_filtration_foundations a specific substitution pair.</p><p class="mean">Relates two ways of computing the Frobenius image of a polynomial.</p></div><div class="decl-meta small muted">lines 47–59 · proof 396 B · sig 211 B · tags: frobenius, evaluation, substitution</div></section><section class="decl" id="u236637" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236637">frobenius_substitution_in_ideal</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w613268</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem frobenius_substitution_in_ideal [Fact p.Prime] (j : Fin 2) :
+    w199037 p (constant_dim_single_value r m) K ((![X w439130.v896959.index_type_height_bound_monomial_system.a, X w439130.v896959.index_type_height_bound_monomial_system.c - X w439130.v896959.index_type_height_bound_monomial_system.a] :
+            Fin 2 → MvPolynomial (w439130.v896959.index_type_height_bound_monomial_system r) K) j) ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K 1 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w613268 [Fact p.Prime] (j : Fin 2) :
+    w199037 p (w732678 r m) K ((![X w439130.v896959.v574918.a, X w439130.v896959.v574918.c - X w439130.v896959.v574918.a] :
+            Fin 2 → MvPolynomial (w439130.v896959.v574918 r) K) j) ∈
+      w271546 p (w732678 r m) K 1 1</pre></details><div class="docstring"><p class="stmt">The Frobenius images of the basic substitution polynomials X_a and X_c − X_a lie in a specified ideal.</p><p class="mean">Shows Frobenius images of substitution variables belong to a given ideal.</p></div><div class="decl-meta small muted">lines 61–71 · proof 373 B · sig 286 B · tags: frobenius, ideal, substitution</div></section><section class="decl" id="u236638" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236638">frobenius_substitution_pair_in_ideal</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w443784</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=73">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem frobenius_substitution_pair_in_ideal [Fact p.Prime] (j : Fin 2) :
+    w199037 p (constant_dim_single_value r m) K (frobenius_substitution_pair K r j) ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K 1 ((r : ℝ) + 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w443784 [Fact p.Prime] (j : Fin 2) :
+    w199037 p (w732678 r m) K (w871386 K r j) ∈ w271546 p (w732678 r m) K 1 ((r : ℝ) + 1)</pre></details><div class="docstring"><p class="stmt">The Frobenius images of the substitution pair_smooth_curve_4 from frobenius_substitution_pair lie in a specified ideal with bound r+1.</p><p class="mean">Bounds the ideal membership of Frobenius images of the substitution pair.</p></div><div class="decl-meta small muted">lines 73–78 · proof 214 B · sig 147 B · tags: frobenius, ideal, bound</div></section><section class="decl" id="u236639" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236639">frobenius_aeval_difference_in_ideal</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w618990</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=80">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem frobenius_aeval_difference_in_ideal [Fact p.Prime] {k : ℕ} (hk : 1 ≤ k)
+    (h : MvPolynomial (Fin 2) (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) {δ : ℕ} (hh : h.totalDegree ≤ δ) :
+    w199037 p (constant_dim_single_value r m) _
+              (aeval (![X w439130.v896959.index_type_height_bound_monomial_system.a, X w439130.v896959.index_type_height_bound_monomial_system.c - X w439130.v896959.index_type_height_bound_monomial_system.a] : Fin 2 →
+                  MvPolynomial (w439130.v896959.index_type_height_bound_monomial_system r) (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) h) -
+            w199037 p (constant_dim_single_value r m) _ (aeval (frobenius_substitution_pair (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) r) h) ∈
+      evaluation_submodule_from_relations p (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) _ 1 (δ * ((r : ℝ) + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w618990 [Fact p.Prime] {k : ℕ} (hk : 1 ≤ k)
+    (h : MvPolynomial (Fin 2) (w702044 p)) {δ : ℕ} (hh : h.totalDegree ≤ δ) :
+    w199037 p (w732678 r m) _
+              (aeval (![X w439130.v896959.v574918.a, X w439130.v896959.v574918.c - X w439130.v896959.v574918.a] : Fin 2 →
+                  MvPolynomial (w439130.v896959.v574918 r) (w702044 p)) h) -
+            w199037 p (w732678 r m) _ (aeval (w871386 (w702044 p) r) h) ∈
+      w433691 p (w702044 p) r m k * w271546 p (w732678 r m) _ 1 (δ * ((r : ℝ) + 1))</pre></details><div class="docstring"><p class="stmt">The difference between two Frobenius evaluations of a polynomial lies in a scaled ideal, given a degree bound.</p><p class="mean">Controls the difference of two Frobenius evaluation methods via ideal membership.</p></div><div class="decl-meta small muted">lines 80–107 · proof 1075 B · sig 542 B · tags: frobenius, ideal, degree_bound</div></section><section class="decl" id="u236640" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236640">ideal_membership_weighted_bound</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w251128</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_membership_weighted_bound [Fact p.Prime] {Q : v129527 K (constant_dim_single_value r m)}
+    (τ : w439130.v896959.index_type_height_bound_monomial_system r → ℝ) (hτ : ∀ x, 0 ≤ τ x) {A B : ℝ}
+    (h₁ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K (indicator_function_graded_ideal_witt_constructions {w439130.v896959.index_type_height_bound_monomial_system.index_two}) A)
+    (h₂ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K (indicator_function_graded_ideal_witt_constructions {w439130.v896959.index_type_height_bound_monomial_system.index_three}) A)
+    (h₃ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K (indicator_function_graded_ideal_witt_constructions {w439130.v896959.index_type_height_bound_monomial_system.index_zero_index_type_convenience}) B)
+    (h₄ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K (indicator_function_graded_ideal_witt_constructions {w439130.v896959.index_type_height_bound_monomial_system.index_one_index_type_convenience}) B)
+    (h₅ : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K (indicator_function_graded_ideal_witt_constructions ({w439130.v896959.index_type_height_bound_monomial_system.index_two, w439130.v896959.index_type_height_bound_monomial_system.index_three,
+        w439130.v896959.index_type_height_bound_monomial_system.index_zero_index_type_convenience, w439130.v896959.index_type_height_bound_monomial_system.index_one_index_type_convenience}ᶜ)) 0) :
+    Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K τ (τ w439130.v896959.index_type_height_bound_monomial_system.index_two * A + τ w439130.v896959.index_type_height_bound_monomial_system.index_three * A + τ
+        w439130.v896959.index_type_height_bound_monomial_system.index_zero_index_type_convenience * B + τ w439130.v896959.index_type_height_bound_monomial_system.index_one_index_type_convenience * B)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w251128 [Fact p.Prime] {Q : v129527 K (w732678 r m)}
+    (τ : w439130.v896959.v574918 r → ℝ) (hτ : ∀ x, 0 ≤ τ x) {A B : ℝ}
+    (h₁ : Q ∈ w271546 p (w732678 r m) K (w502878 {w439130.v896959.v574918.v604374}) A)
+    (h₂ : Q ∈ w271546 p (w732678 r m) K (w502878 {w439130.v896959.v574918.w277002}) A)
+    (h₃ : Q ∈ w271546 p (w732678 r m) K (w502878 {w439130.v896959.v574918.v599770}) B)
+    (h₄ : Q ∈ w271546 p (w732678 r m) K (w502878 {w439130.v896959.v574918.v641011}) B)
+    (h₅ : Q ∈ w271546 p (w732678 r m) K (w502878 ({w439130.v896959.v574918.v604374, w439130.v896959.v574918.w277002,
+        w439130.v896959.v574918.v599770, w439130.v896959.v574918.v641011}ᶜ)) 0) :
+    Q ∈ w271546 p (w732678 r m) K τ (τ w439130.v896959.v574918.v604374 * A + τ w439130.v896959.v574918.w277002 * A + τ
+        w439130.v896959.v574918.v599770 * B + τ w439130.v896959.v574918.v641011 * B)</pre></details><div class="docstring"><p class="stmt">If Q lies in certain ideals with bounds_semiabelian A, B, then Q lies in a τ-weighted ideal with combined bound.</p><p class="mean">Combines ideal membership bounds_semiabelian under a weighted sum of parameters.</p></div><div class="decl-meta small muted">lines 109–151 · proof 2537 B · sig 932 B · tags: ideal, bound, weight</div></section><section class="decl" id="u236641" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236641">frobenius_component_ideal_membership</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w615156</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=153">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem frobenius_component_ideal_membership [Fact p.Prime] (j : Fin 2) :
+    w548559.coeff_in_filter_scaled (w100584 p (constant_dim_single_value r m) (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (m + 1) Finset.univ) ((r + 1 : ℕ) : ℤ) m
+      (pair_of_polynomials_vector p (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) r m j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w615156 [Fact p.Prime] (j : Fin 2) :
+    w548559.w265716 (w100584 p (w732678 r m) (w702044 p) (m + 1) Finset.univ) ((r + 1 : ℕ) : ℤ) m
+      (w921325 p (w702044 p) r m j)</pre></details><div class="docstring"><p class="stmt">A specific Frobenius component satisfies a stated ideal membership property.</p><p class="mean">Establishes ideal membership for a Frobenius map component.</p></div><div class="decl-meta small muted">lines 153–162 · proof 496 B · sig 191 B · tags: frobenius, ideal, membership</div></section><section class="decl" id="u236642" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236642">evaluation_in_span_module</a><span class="pill private">private</span><code class="decl-old">w403962.w278415.w927655</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=164">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem evaluation_in_span_module [Fact p.Prime] {s l k : ℕ} (hr : 2 ≤ r)
+    (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 &lt; p) (hk : complexity_bound_witt_vector_polynomial_bounds_2 r s l m ≤ k) (τ : w439130.v896959.index_type_height_bound_monomial_system r → ℝ)
+    (hτ : ∀ x, 0 ≤ τ x) (δ : ℕ) {x : v129527 (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (const_fin_fun 2 (m + 1))}
+    (hx : x ∈ span_product_submodule p (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) m (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s δ) :
+    ev (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (const_fin_fun 2 (m + 1)) (pair_of_polynomials_vector p _ r m) x ∈
+      Submodule.span (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) (constrained_submodule_set p r s l m k τ) *
+        weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) _ 1 (2 * degree_formula_value r s l m + ((r : ℝ) + 1) * δ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w927655 [Fact p.Prime] {s l k : ℕ} (hr : 2 ≤ r)
+    (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 &lt; p) (hk : w420626 r s l m ≤ k) (τ : w439130.v896959.v574918 r → ℝ)
+    (hτ : ∀ x, 0 ≤ τ x) (δ : ℕ) {x : v129527 (w702044 p) (w158898 2 (m + 1))}
+    (hx : x ∈ w693388 p (w702044 p) m (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s δ) :
+    ev (w702044 p) (w158898 2 (m + 1)) (w921325 p _ r m) x ∈
+      Submodule.span (w702044 p) (w444281 p r s l m k τ) *
+        w271546 p (w732678 r m) _ 1 (2 * w685544 r s l m + ((r : ℝ) + 1) * δ)</pre></details><div class="docstring"><p class="stmt">Under constraints on r,s,l,k_flat_polynomial_setup,τ,δ, evaluation of x_algebraic_group_decomposition lies in the span of a certain set times a scaled module.</p><p class="mean">Key containment result for evaluations in a submodule span.</p></div><div class="decl-meta small muted">lines 164–197 · proof 1536 B · sig 555 B · tags: submodule, evaluation, span, containment</div></section><section class="decl" id="u236643" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236643">polynomial_eval_in_module</a><code class="decl-old">w403962.w278415.w244708</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=201">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem polynomial_eval_in_module (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (r m : ℕ)
+    (h : MvPolynomial (Fin 2) K) (δ : ℕ) (hh : h.totalDegree ≤ δ) :
+    w199037 p (constant_dim_single_value r m) K (aeval (![X w439130.v896959.index_type_height_bound_monomial_system.a, X w439130.v896959.index_type_height_bound_monomial_system.c - X
+            w439130.v896959.index_type_height_bound_monomial_system.a] : Fin 2 → MvPolynomial (w439130.v896959.index_type_height_bound_monomial_system r) K)
+            h) ∈
+      weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) K 1 δ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w244708 (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (r m : ℕ)
+    (h : MvPolynomial (Fin 2) K) (δ : ℕ) (hh : h.totalDegree ≤ δ) :
+    w199037 p (w732678 r m) K (aeval (![X w439130.v896959.v574918.a, X w439130.v896959.v574918.c - X
+            w439130.v896959.v574918.a] : Fin 2 → MvPolynomial (w439130.v896959.v574918 r) K)
+            h) ∈
+      w271546 p (w732678 r m) K 1 δ</pre></details><div class="docstring"><p class="stmt">For a multivariate polynomial h_step_submodule_rank_defects of total degree ≤ δ, its evaluation via a specific substitution lies in a certain module_canonical_heights weight_le_submodule_w271546.</p><p class="mean">Shows polynomial evaluation maps into a structured module.</p></div><div class="decl-meta small muted">lines 201–209 · proof 83 B · sig 400 B · tags: polynomial, evaluation, module, degree_bound</div></section><section class="decl" id="u236644" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u236644">eval_in_span_or_module</a><code class="decl-old">w403962.w278415.w221173</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M98116.lean&amp;line=211">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_in_span_or_module (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (hr : 2 ≤ r)
+    (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 &lt; p) (hk : complexity_bound_witt_vector_polynomial_bounds_2 r s l m ≤ k) (τ : w439130.v896959.index_type_height_bound_monomial_system r → ℝ)
+    (hτ : ∀ x, 0 ≤ τ x) (h : MvPolynomial (Fin 2) (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) (δ : ℕ) (hh : h.totalDegree ≤ δ)
+    (w632393 : w199037 p _ (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) h ∈ span_product_submodule p (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p) m (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s δ) :
+    w199037 p (constant_dim_single_value r m) _
+            (aeval (![X w439130.v896959.index_type_height_bound_monomial_system.a, X w439130.v896959.index_type_height_bound_monomial_system.c - X w439130.v896959.index_type_height_bound_monomial_system.a] : Fin 2 →
+                MvPolynomial (w439130.v896959.index_type_height_bound_monomial_system r) (algebraic_closure_zmod_p_probabilistic_independence_bounds_2 p)) h) ∈
+      Submodule.span _ (constrained_submodule_set p r s l m k τ) *
+          weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) _ 1 (2 * degree_formula_value r s l m + ((r : ℝ) + 1) * δ) ⊔
+        evaluation_submodule_from_relations p _ r m k * weight_le_submodule_graded_ideal_witt_constructions_2 p (constant_dim_single_value r m) _ 1 (δ * ((r : ℝ) + 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w221173 (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (hr : 2 ≤ r)
+    (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 &lt; p) (hk : w420626 r s l m ≤ k) (τ : w439130.v896959.v574918 r → ℝ)
+    (hτ : ∀ x, 0 ≤ τ x) (h : MvPolynomial (Fin 2) (w702044 p)) (δ : ℕ) (hh : h.totalDegree ≤ δ)
+    (w632393 : w199037 p _ (w702044 p) h ∈ w693388 p (w702044 p) m (r ^ 2) l (8 * (m + 1) ^ 2 : ℕ) s δ) :
+    w199037 p (w732678 r m) _
+            (aeval (![X w439130.v896959.v574918.a, X w439130.v896959.v574918.c - X w439130.v896959.v574918.a] : Fin 2 →
+                MvPolynomial (w439130.v896959.v574918 r) (w702044 p)) h) ∈
+      Submodule.span _ (w444281 p r s l m k τ) *
+          w271546 p (w732678 r m) _ 1 (2 * w685544 r s l m + ((r : ℝ) + 1) * δ) ⊔
+        w433691 p _ r m k * w271546 p (w732678 r m) _ 1 (δ * ((r : ℝ) + 1))</pre></details><div class="docstring"><p class="stmt">Under hypotheses on r,s,l,m,k_flat_polynomial_setup,τ,δ, a polynomial evaluation lies in the span of a set times a module_canonical_heights, or in another scaled module.</p><p class="mean">Alternative containment for evaluations in a submodule.</p></div><div class="decl-meta small muted">lines 211–228 · proof 357 B · sig 852 B · tags: submodule, evaluation, span, containment</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u236633" data-anchor="u236633">frobenius_substitution_pair</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u236632" data-anchor="u236632">frobenius_component_formula</a><a href="#u236634" data-anchor="u236634">frobenius_on_variable_coeff</a><a href="#u236635" data-anchor="u236635">ev_frobenius_on_variable</a><a href="#u236636" data-anchor="u236636">ev_frobenius_eq_aeval_substitution</a><a href="#u236637" data-anchor="u236637">frobenius_substitution_in_ideal</a><a href="#u236638" data-anchor="u236638">frobenius_substitution_pair_in_ideal</a><a href="#u236639" data-anchor="u236639">frobenius_aeval_difference_in_ideal</a><a href="#u236640" data-anchor="u236640">ideal_membership_weighted_bound</a><a href="#u236641" data-anchor="u236641">frobenius_component_ideal_membership</a><a href="#u236642" data-anchor="u236642">evaluation_in_span_module</a><a href="#u236643" data-anchor="u236643">polynomial_eval_in_module</a><a href="#u236644" data-anchor="u236644">eval_in_span_or_module</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

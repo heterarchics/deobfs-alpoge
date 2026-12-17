@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-03__EffectiveRidout · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-03__EffectiveRidout.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-03__EffectiveRidout</code> · <strong>Project:</strong> <a href="../dossiers/project-03.html">project-03</a> ·
+<strong>Statement:</strong> <a href="../cards/EffectiveRidout.html">EffectiveRidout</a></p>
+<p class="small"><a href="../assets/files/outlines/project-03__EffectiveRidout.md">Outline MD</a> · <a href="../assets/files/outlines/project-03__EffectiveRidout.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-03__EffectiveRidout.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-03__EffectiveRidout — proof reading</h1>
+<h2>Statement</h2>
+<p>Let C(d,t) = 2^(((d+t+2)^((2d+4)^(24(t+1)^2+2)) + 2)^16000). Then for every d,t with 2 ≤ d: for every integer polynomial f of degree d that is irreducible over ℚ, every real root α of f, every finite set S of primes, and all coprime integers x ≠ 0 and y &gt; 0 satisfying C(d,t) · (1 + log(∑<em>{i∈f.support} |f_i|) + ∑</em>{l∈S} log l) ≤ log y, one has (y:ℝ)^(-2 - 1/(t+1)) &lt; |α - x/y| · ∏_{l∈S} ((|x|_l · |y|_l : ℚ) : ℝ), where |·|_l denotes the l-adic norm. This is the effective (explicit-constant) form of Ridout&#39;s theorem on approximations to roots of irreducible polynomials.</p>
+<h2>Proof sketch</h2>
+<ol start="0">
+<li><p>Definitional identification (boilerplate). <code>EffectiveRidout.Statement</code> unfolds by definition to <code>Arithmetic.Roth.ridoutWith_explicit</code>, i.e. <code>RidoutWith ridoutExplicit</code>. The anchor theorem <code>w893560.w685450</code> proves by <code>rfl</code> that the five public definitions coincide with their internal twins (<code>coefficientNorm = v804937</code>, <code>logSum = w990363</code>, <code>RidoutBound = w589546</code>, <code>RidoutWith = w066673</code>, <code>ridoutExplicit = w121076</code>), and <code>w893560.w118672</code> proves by <code>rfl</code> that <code>Statement</code> is the type of <code>w079463</code>. Hence the final theorem <code>w893560.w765667</code> is just the term <code>@w439130.v447140.w079463</code>.</p>
+</li>
+<li><p>Main internal theorem. <code>w079463 : w066673 w121076</code> — the explicit tower constant satisfies the Ridout bound for all d ≥ 2 with ε = 1/(t+1). Its body is the single term <code>w363436 (fun d t _ =&gt; w757078 d t) (w925279 v823908.w488247).2.2.2.1</code>.</p>
+</li>
+<li><p>Monotonicity (<code>w363436</code>). Claim: if <code>C d t ≤ C&#39; d t</code> for all d ≥ 2, t and <code>w066673 C</code> holds, then <code>w066673 C&#39;</code>. Proof: fix all data; the factor F = 1 + log(coefficientNorm f) + logSum S is nonnegative — <code>w793198</code> gives 0 ≤ log(coefficientNorm f) (an integer polynomial has a coefficient of absolute value ≥ 1, so its L1 norm is ≥ 1; if the support is empty the norm is 0 and <code>Real.log 0 = 0</code>), and <code>Finset.sum_nonneg</code> with <code>Real.log_natCast_nonneg</code> gives 0 ≤ logSum S. Hence <code>C·F ≤ C&#39;·F</code> (<code>mul_le_mul_of_nonneg_right</code>), and <code>le_trans</code> with the hypothesis <code>C&#39;·F ≤ log y</code> feeds <code>hC</code>.</p>
+</li>
+<li><p>Constant comparison (<code>w757078</code>). Claim: <code>w591566 (w617737 v088870) d t ≤ w121076 d t</code> for all d,t. Proof: (i) <code>Nat.log 2 (d+2) &lt; d+2</code>; (ii) <code>d+t+2 ≤ (d+t+2)^(2d+4)^(24(t+1)^2+2)</code> since the exponent is ≥ 1; (iii) <code>w748045</code> gives the factorial-type bound <code>w858573 ... ≤ (z+2)^30</code> where z is the tower exponent. After generalizing z, the trivial bounds <code>Poly z 1 d</code>, <code>Poly z 1 t</code>, <code>Poly z 1 (Nat.log 2 (d+2))</code> follow by <code>omega</code>; then all auxiliary definitions are unfolded (<code>delta</code>) and the goal is discharged by <code>w623612.mono</code> together with a <code>repeat&#39; first</code> chain of the monotone calculus lemmas (<code>Poly.add/mul/pow/const/v121055</code>, <code>w623612.add/mul/pow/v121055</code>, <code>Poly.w986759</code>) and <code>decide</code>.</p>
+</li>
+<li><p>Packaging (<code>w925279</code>). From <code>w109773 B</code> (finite_type_bound_property) the theorem returns a conjunction of five properties of <code>w617737 B</code>; the fourth component <code>.2.2.2.1</code> is exactly <code>w066673 (w591566 (w617737 B))</code>. It is obtained by the assembly theorem <code>w128601</code> applied to <code>hB</code> and nine auxiliary results: <code>w399955 : w351741</code>, <code>w138499 : w297435</code>, <code>w288308 : w584951</code>, <code>w755930 : w966372</code>, <code>w783359 : w791917</code>, <code>w231124 : w732108</code>, <code>w665163 w126223 : w488267</code>, <code>w349279 : w780902</code>.</p>
+</li>
+<li><p>Assembly (<code>w128601</code>). The first component comes from <code>w851469</code> (from_existence_and_admissibility): instantiating the admissibility hypothesis <code>hB</code> at the complexity threshold <code>w117626 n d t</code> (cardinality bounds <code>w506586</code>, degree bounds <code>w302071</code>) yields <code>w999191</code> for the constant <code>(J₀,Q) ↦ w836684 (w283155 (B (w117626 n d t)) (B (w117626 n d t)) (w117626 n d t)) d</code>, which is definitionally <code>w617737 B</code>. The remaining four components are transported along implications: <code>w966372</code> (via <code>w755930</code>), <code>w791917</code> (via <code>w783359</code>), <code>w732108</code> (via <code>w405308</code> and <code>w231124</code>), <code>w488267</code> (via <code>w639077</code> and <code>w665163 w126223</code>).</p>
+</li>
+<li><p>Base admissibility (<code>w488247</code>). <code>w109773 v088870</code> where <code>v088870 k = 2^(k+2)^80</code>. For finite types ι,κ,φ of cardinality ≤ k and 0 &lt; n ≤ k, s ≤ k, the multisorted relation <code>w794403</code> (which states <code>w564828.w877623 v285448 (w761092 w257939)</code>, proved as <code>w586686 w457980 w323943</code>) gives the property for the counting function <code>w761092 w257939</code>; <code>.mono</code> with the counting bound <code>w366352</code> (applied twice) upgrades it to <code>v088870 k</code>. <code>w366352</code> itself bounds <code>w761092 w257939 k s n k ≤ 2^(2^85 · (k+2)^7 · n^2 · n)</code> via <code>w915111</code> and then shows the exponent is ≤ (k+2)^80 using <code>2^85 ≤ (k+2)^70</code> and <code>n ≤ k+2</code>.</p>
+</li>
+<li><p>Auxiliary inputs. <code>w126223</code> proves <code>w000119 3 (X₀X₁(X₀+X₁))</code>: each factor is irreducible over ℚ (<code>X_prime.irreducible</code>, <code>irreducible_of_totalDegree_eq_one</code>) and the product is squarefree (<code>squarefree_mul_iff</code>). <code>w665163</code> derives <code>w488267</code> from this: it reduces to coprime a,b with c = a+b, applies the Ridout-type bound at (n,d,κ) = (2,3,√6) with ε = 1/(40t+40) = (1/(t+1))/40, and finishes with <code>nlinarith</code> using 2.44 &lt; √6 &lt; 2.45. <code>w288308</code> proves <code>w584951</code> by reducing a coprime pair (x,y) to (u,v) with v = max|x|,|y| (<code>w819138</code>), choosing j with F(-j,1) ≠ 0 (<code>w043097</code>), applying the linear transformation <code>w505077</code> that preserves <code>w000119</code> (<code>w419824</code>), bounding norm growth by (d+2)^d (<code>w292945</code>), and transferring the log-bound via <code>w278640</code>. <code>w783359</code> splits on whether log(max|x|,|y|) is below the threshold; otherwise it applies the bound and uses <code>w081826</code> (the smoothness sum vanishes when all prime divisors lie in S). <code>w755930</code> is a transitivity step using <code>w767777</code> (r·m ≤ w832505 S m + r·logSum S).</p>
+</li>
+<li><p>Conclusion. Steps 2–6 give <code>w066673 w121076</code>; by the rfl anchors this is exactly <code>EffectiveRidout.Statement</code>.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w893560.w765667</code> — EffectiveRidout.Statement holds; the proof is the single term @w439130.v447140.w079463. <em>(Final public theorem, pure definitional wrapper.)</em></li>
+<li><code>w893560.w685450</code> — All five public definitions are definitionally equal (rfl) to their internal twins. <em>(Anchor identifying the public statement with the internal spine.)</em></li>
+<li><code>w893560.w118672</code> — EffectiveRidout.Statement = type_of% @w079463, by rfl. <em>(Glue theorem connecting the public statement to the internal theorem.)</em></li>
+<li><code>w439130.v447140.w079463</code> — w066673 w121076: the explicit tower constant satisfies the Ridout bound for all d ≥ 2 with ε = 1/(t+1). <em>(Main internal theorem; body is monotonicity applied to the packaged five-properties result.)</em></li>
+<li><code>w439130.v447140.w363436</code> — If C d t ≤ C&#39; d t for all d ≥ 2 and w066673 C holds, then w066673 C&#39;. <em>(Monotonicity lemma upgrading the constructed constant to the larger explicit constant.)</em></li>
+<li><code>w439130.v447140.w757078</code> — w591566 (w617737 v088870) d t ≤ w121076 d t for all d,t. <em>(Pointwise arithmetic inequality supplying the hypothesis of monotonicity.)</em></li>
+<li><code>w439130.v447140.w925279</code> — From w109773 B, the iterated bound w617737 B satisfies five properties; the fourth is w066673 (w591566 (w617737 B)). <em>(Packages the main construction into the needed Ridout statement.)</em></li>
+<li><code>w439130.v447140.w128601</code> — Given w109773 B and nine auxiliary hypotheses, the five properties of w617737 B hold. <em>(Large assembly theorem behind the constructed Ridout bound.)</em></li>
+<li><code>w439130.v823908.w488247</code> — w109773 v088870, where v088870 k = 2^(k+2)^80. <em>(Base admissibility of the double-exponential bound function.)</em></li>
+<li><code>w439130.v823908.w366352</code> — w761092 w257939 k s n k ≤ v088870 k for 0 &lt; n ≤ k, s ≤ k. <em>(Counting-function bound used by .mono in the base admissibility.)</em></li>
+<li><code>w439130.w873140.w794403</code> — w564828.w877623 v285448 (w761092 w257939), proved as w586686 w457980 w323943. <em>(Multisorted complexity relation giving the property for the counting function.)</em></li>
+<li><code>w439130.v447140.w748045</code> — D.Poly ((d+t+2)^(2d+4)^(24(t+1)^2+2)) 30 (w858573 ...). <em>(Key arithmetic input to the constant comparison w757078.)</em></li>
+<li><code>w439130.v447140.w793198</code> — 0 ≤ Real.log (v804937 f) for any integer polynomial f. <em>(Nonnegativity of the logarithmic factor in the monotonicity lemma.)</em></li>
+<li><code>w439130.v447140.w126223</code> — w000119 3 (X₀X₁(X₀+X₁)). <em>(Irreducibility/squarefree input to the conditional main result.)</em></li>
+<li><code>w439130.v447140.w665163</code> — w488267, assuming w000119 3 (X₀X₁(X₀+X₁)). <em>(Conditional main result; supplies the admissibility-coverage hypothesis.)</em></li>
+<li><code>w439130.v447140.w288308</code> — w584951. <em>(Main theorem m93580; reduction of coprime pairs via linear transformations.)</em></li>
+<li><code>w439130.v447140.w851469</code> — From admissibility at the complexity threshold and auxiliary hypotheses, w999191 for the constant (J₀,Q) ↦ w836684 (w283155 J₀ Q (w117626 n d t)) d. <em>(Core step of the assembly theorem w128601.)</em></li>
+<li><code>w439130.v447140.w783359</code> — w791917. <em>(Threshold case-split lemma used in the assembly.)</em></li>
+<li><code>w439130.v447140.w755930</code> — w966372. <em>(Transitivity step via w767777 used in the assembly.)</em></li>
+<li><code>w439130.v447140.w231124</code> — w732108 := w477964 w328592 w629130. <em>(Unconditional specific admissibility coverage.)</em></li>
+<li><code>w439130.v447140.w349279</code> — w780902. <em>(Specific-implies-conclusion lemma used in the assembly.)</em></li>
+<li><code>w439130.v447140.w399955</code> — w351741, a large opaque application w774928 of 18 arguments. <em>(Auxiliary hypothesis of the assembly.)</em></li>
+<li><code>w439130.v447140.w138499</code> — w297435, an opaque application w923056 of 8 arguments. <em>(Auxiliary hypothesis of the assembly.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding (rfl) to identify the public statement with the internal theorem.</li>
+<li>Monotonicity of the bound in the constant C, using nonnegativity of the logarithmic factor (log of L1 norm ≥ 0, logSum ≥ 0).</li>
+<li>Tower-arithmetic via a monotone calculus of the predicates D.Poly and D.w623612 (add/mul/pow/const/mono closure lemmas).</li>
+<li>Packaging a conjunction of five properties and projecting the needed component (.2.2.2.1).</li>
+<li>Case analysis on support emptiness (w793198) and on the threshold comparison (w783359).</li>
+<li>Reduction of coprime pairs via linear transformations w505077 preserving the polynomial class w000119.</li>
+<li>nlinarith with numerical bounds 2.44 &lt; sqrt 6 &lt; 2.45 for the conditional main result.</li>
+<li>Counting-function bounds via w915111 plus exponent arithmetic (2^85 ≤ (k+2)^70).</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The public layer is pure boilerplate: w893560.w765667 is a one-line term, and w893560.w685450 / w893560.w118672 are rfl restatements adding no mathematical content.</li>
+<li>w079463 is a single term; the real content is hidden behind opaque predicates (w351741, w297435, w584951, w966372, w791917, w732108, w488267, w780902) and the multisorted complexity machinery.</li>
+<li>w757078 is a long tactic chain (delta, generalize, repeat&#39; first, decide) that is essentially a monotone arithmetic comparison of tower-shaped expressions.</li>
+<li>w399955 and w138499 are single applications of large opaque combinators (w774928 with 18 arguments, w923056 with 8).</li>
+<li>The projection .2.2.2.1 on a five-fold conjunction is fragile and unreadable; a structure or named fields would be cleaner.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w893560.w685450</code> — rfl conjunction restating definitional equality; can be deleted since w765667 typechecks directly.</li>
+<li><code>w893560.w118672</code> — rfl glue theorem; unnecessary once the definitional equality is known.</li>
+<li><code>w439130.v447140.w793198</code> — The case split on support is only needed for the zero polynomial; could be replaced by a direct argument that coefficientNorm ≥ 1 for nonzero f and Real.log 0 = 0.</li>
+<li><code>w439130.v447140.w757078</code> — The repeat&#39; first combinator chain could be replaced by explicit gcongr-style applications of the monotonicity lemmas.</li>
+<li><code>w439130.v447140.w925279</code> — Returning a conjunction and projecting .2.2.2.1 could be replaced by a dedicated theorem for the fourth component.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The predicates w000119, w488267, w999191, w584951, w351741, w297435, w966372, w791917, w732108, w780902, w285561, w235207, w376432, w760579, w680457, w975574, v285448, w877623 are opaque; their exact mathematical content is not given in the source.</li>
+<li>The proof of w794403 (w586686 w457980 w323943) is opaque; the link between the multisorted complexity property and the exponential growth bound is not expanded.</li>
+<li>The bodies of w399955 (w774928 ...) and w138499 (w923056 ...) are large opaque applications whose internal structure is unknown.</li>
+<li>The definitions of the counting functions w761092, w257939 and the evaluation functionals w859874, w206100, w696871, w505077 are not shown, so the precise meaning of the intermediate conditions cannot be fully verified.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

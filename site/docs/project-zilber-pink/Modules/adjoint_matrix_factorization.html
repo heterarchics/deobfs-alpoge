@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/adjoint_matrix_factorization.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/adjoint_matrix_factorization.lean (project-zilber-pink; old path P/M84566.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M84566.lean" data-proposed="Modules/adjoint_matrix_factorization.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/adjoint_matrix_factorization.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/adjoint_matrix_factorization.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M84566.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/adjoint_matrix_factorization.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M84566.lean</code> · old module <code>P.M84566</code> · proposed module <code>Modules.adjoint_matrix_factorization</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">86 lines</span>
+    <span class="pill">6,466 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/matrix_map_rat_cast_special_eigenspace_transform.html">Modules/matrix_map_rat_cast_special_eigenspace_transform.lean</a> <span class="small muted">old: P/M27517.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/equivariant_matrix_inverse_structure.html">Modules/equivariant_matrix_inverse_structure.lean</a> <span class="small muted">old: P/M09191.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u349980"><span class="mini-kind">theorem</span> adjoint_matrix_factorization</a></li><li><a href="#u349981"><span class="mini-kind">theorem</span> invariant_subspace_matrix_representation</a></li><li><a href="#u349982"><span class="mini-kind">theorem</span> alternating_form_hyperbolic_basis</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u349980" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u349980">adjoint_matrix_factorization</a><code class="decl-old">w175273.S.w938615</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M84566.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem adjoint_matrix_factorization {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} (e : α * β = 1)
+    (h : ∀ x y, α *ᵥ y = 0 → α *ᵥ ad L ℚ x *ᵥ y = 0) (c : Fin m → w427199 m ℤ)
+    (hc : ∀ i, (c i).map (Int.cast : ℤ → ℚ) = α * ad L ℚ (β *ᵥ Pi.single i 1) * β) :
+    ∃ L&#x27; : structure_alt_jac m, ∀ x, α * ad L ℚ x = ad L&#x27; ℚ (α *ᵥ x) * α</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w938615 {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} (e : α * β = 1)
+    (h : ∀ x y, α *ᵥ y = 0 → α *ᵥ ad L ℚ x *ᵥ y = 0) (c : Fin m → w427199 m ℤ)
+    (hc : ∀ i, (c i).map (Int.cast : ℤ → ℚ) = α * ad L ℚ (β *ᵥ Pi.single i 1) * β) :
+    ∃ L&#x27; : w148367 m, ∀ x, α * ad L ℚ x = ad L&#x27; ℚ (α *ᵥ x) * α</pre></details><div class="docstring"><p class="stmt">Given a one-sided inverse α of β and a compatibility condition, there exists L&#x27; such that α * ad L x_algebraic_group_decomposition = ad L&#x27; (α *ᵥ x_algebraic_group_decomposition) * α.</p><p class="mean">Factors the adjoint action through a matrix representation compatible with α.</p></div><div class="decl-meta small muted">lines 10–37 · proof 1992 B · sig 375 B · tags: matrix, adjoint, factorization, linear_algebra</div></section><section class="decl" id="u349981" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u349981">invariant_subspace_matrix_representation</a><code class="decl-old">w175273.S.w972899</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M84566.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem invariant_subspace_matrix_representation (K : w508236 n) (h : ∀ x, ∀ y ∈ K, ad L ℚ x *ᵥ y ∈ K) : ∃ (m : ℕ) (L&#x27; : structure_alt_jac m) (α : Matrix (Fin m) (Fin n) ℚ)
+    (β : Matrix (Fin n) (Fin m) ℚ), α * β = 1 ∧ (∀ x, α *ᵥ x = 0 ↔ x ∈ K) ∧ ∀ x, α * ad L ℚ x = ad L&#x27; ℚ (α *ᵥ x) * α</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w972899 (K : w508236 n) (h : ∀ x, ∀ y ∈ K, ad L ℚ x *ᵥ y ∈ K) : ∃ (m : ℕ) (L&#x27; : w148367 m) (α : Matrix (Fin m) (Fin n) ℚ)
+    (β : Matrix (Fin n) (Fin m) ℚ), α * β = 1 ∧ (∀ x, α *ᵥ x = 0 ↔ x ∈ K) ∧ ∀ x, α * ad L ℚ x = ad L&#x27; ℚ (α *ᵥ x) * α</pre></details><div class="docstring"><p class="stmt">For a subspace K invariant under ad L, there exists a matrix α with kernel K and a compatible adjoint representation L&#x27;.</p><p class="mean">Constructs a matrix representation whose kernel is a given invariant subspace.</p></div><div class="decl-meta small muted">lines 39–59 · proof 1514 B · sig 295 B · tags: invariant_subspace, matrix, representation, adjoint</div></section><section class="decl" id="u349982" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u349982">alternating_form_hyperbolic_basis</a><code class="decl-old">w175273.S.w946320</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M84566.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem alternating_form_hyperbolic_basis {V : Type} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V] (B : V →ₗ[ℚ] V →ₗ[ℚ] ℚ) (s : ∀ u v, B u v = -B v u)
+    (U : Submodule ℚ V) (h : ∀ v ∈ U, (∀ u ∈ U, B u v = 0) → v = 0) : ∃ (g : ℕ) (b : Fin g ⊕ Fin g → V), (∀ i, b i ∈ U) ∧
+      (∀ i j, B (b i) (b j) = J (Fin g) ℚ i j) ∧ ∀ v ∈ U, (∀ i, B (b i) v = 0) → v = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w946320 {V : Type} [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V] (B : V →ₗ[ℚ] V →ₗ[ℚ] ℚ) (s : ∀ u v, B u v = -B v u)
+    (U : Submodule ℚ V) (h : ∀ v ∈ U, (∀ u ∈ U, B u v = 0) → v = 0) : ∃ (g : ℕ) (b : Fin g ⊕ Fin g → V), (∀ i, b i ∈ U) ∧
+      (∀ i j, B (b i) (b j) = J (Fin g) ℚ i j) ∧ ∀ v ∈ U, (∀ i, B (b i) v = 0) → v = 0</pre></details><div class="docstring"><p class="stmt">For a nondegenerate alternating bilinear form on a subspace U, there exists a symplectic basis indexed by Fin g ⊕ Fin g.</p><p class="mean">Produces a hyperbolic (symplectic) basis for a nondegenerate alternating form.</p></div><div class="decl-meta small muted">lines 61–88 · proof 1717 B · sig 402 B · tags: alternating_form, symplectic_basis, linear_algebra, hyperbolic</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u349980" data-anchor="u349980">adjoint_matrix_factorization</a><a href="#u349981" data-anchor="u349981">invariant_subspace_matrix_representation</a><a href="#u349982" data-anchor="u349982">alternating_form_hyperbolic_basis</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

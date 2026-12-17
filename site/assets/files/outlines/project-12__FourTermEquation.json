@@ -1,0 +1,108 @@
+{
+ "spine": "project-12__FourTermEquation",
+ "project": "project-12",
+ "statement": "FourTermEquation",
+ "status": "ok",
+ "glossary_refs": 23,
+ "result": {
+  "statement_plain": "For every number field F and every natural number N with 7 ≤ N and N ≠ 8, and for all vectors c, x : Fin 4 → F such that (i) every c i is nonzero, (ii) ∑ i, c i * x i ^ N = 0, and (iii) no pairwise sum c i * x i ^ N + c j * x j ^ N (i ≠ j) vanishes, the height bound scaled_log_height_bound 29 N c x holds. Unfolded: N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * (sum of Real.log (Ideal.absNorm v) over height-one primes v of 𝓞 F at which some c i is a non-unit) + ack(13, finrank ℚ F + 29) * (1 + Real.log |discr F|). The public theorem four_term_equation_bound_holds (FourTermEquation.Bound) is by definition this statement (weighted_sum_power_log_height_bound, the OffLines invariant).",
+  "definitions": [
+   {
+    "lean": "w439130.w559789.Field.v655071",
+    "proposed_name": "selective_log_norm_sum",
+    "meaning": "Sums Real.log of absolute norms over height-one primes of 𝓞 F satisfying a predicate P; this is the 'count' term in the height bound (public twin: FourTermEquation.Arithmetic.LevelSeven.NumberFieldForm.count, anchor w532850.w394553 = level_seven_count_eq_field_invariant)."
+   },
+   {
+    "lean": "w439130.w242815.w493557",
+    "proposed_name": "scaled_log_height_bound",
+    "meaning": "Defines the bound N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * count{v : ∃ i, v.valuation F (c i) ≠ 1} + ack(13, finrank ℚ F + n) * (1 + log |discr F|) (public twin: FourTermEquation.Arithmetic.PlaneOctic.HeightLe, anchor w532850.w071628 = plane_octic_height_le_eq_invariant)."
+   },
+   {
+    "lean": "w439130.w242815.w356692",
+    "proposed_name": "weighted_sum_power_log_height_bound",
+    "meaning": "For N ≥ 7, N ≠ 8, any nonzero tuple c and x satisfying a weighted power sum equation with nondegeneracy conditions obeys the scaled log-height bound (public twin: FourTermEquation.Arithmetic.PlaneOctic.OffLines, anchor w532850.w010118 = plane_octic_off_lines_eq_invariant)."
+   },
+   {
+    "lean": "w439130.w242815.v810778",
+    "proposed_name": "power_conjecture",
+    "meaning": "For any number field F and N ≥ 7 (N ≠ 8), if the good_four_tuple condition holds on c·x^N, then the scaled_log_height_bound property w493557 28 N c x holds (the n = 28 core bound)."
+   },
+   {
+    "lean": "w439130.w242815.w863832",
+    "proposed_name": "hypothesis_chain_e_w863832",
+    "meaning": "Proposition asserting that power_conjecture implies weighted_sum_power_log_height_bound for N ≥ 7, N ≠ 8; the reduction implication v810778 → w356692."
+   },
+   {
+    "lean": "w439130.w559789.v774258",
+    "proposed_name": "good_four_tuple",
+    "meaning": "Defines a 4-tuple s as 'good' if it sums to zero, all entries are nonzero, and no two entries sum to zero; applied to (fun i => c i * x i ^ N) this is exactly the hypothesis set (ii)+(iii) of the public theorem."
+   },
+   {
+    "lean": "w439130.v817492.w973136",
+    "proposed_name": "log_height_bound_for_power_sum",
+    "meaning": "For N ≥ 7, N ≠ 8, and a power-sum relation c·x^N = p, N·logHeight(x) is bounded by logHeight(c⁻¹) plus Ackermann-based terms involving the discriminant; the deepest mathematical input, at n = 28."
+   },
+   {
+    "lean": "w439130.v817492.w920736",
+    "proposed_name": "log_height_ackermann_bound",
+    "meaning": "Under strong valuation conditions, logHeight(s) ≤ ack(13,28)·|S| + ack(13,d+28)·(1+log|disc F|); the Ackermann-form height bound consumed by log_height_bound_for_power_sum."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w532850.w765667",
+    "claim": "four_term_equation_bound_holds (FourTermEquation.Bound)",
+    "role": "Top-level theorem: transports weighted_sum_power_log_height_bound_holds : w356692 along the rfl anchor four_term_bound_eq_off_lines (Bound = w356692) via Eq.mpr."
+   },
+   {
+    "lean": "w532850.w118672",
+    "claim": "four_term_bound_eq_off_lines : FourTermEquation.Bound = w439130.w242815.w356692",
+    "role": "rfl anchor identifying the public Bound with the internal weighted_sum_power_log_height_bound (OffLines) statement."
+   },
+   {
+    "lean": "w439130.w242815.w646867",
+    "claim": "weighted_sum_power_log_height_bound_holds : w356692",
+    "role": "Main internal result, obtained as main_theorem_M08018 main_theorem_m71664_b: the reduction theorem applied to the packaged core bound."
+   },
+   {
+    "lean": "w439130.w242815.w502001",
+    "claim": "main_theorem_M08018 : hypothesis_chain_e_w863832, i.e. power_conjecture → weighted_sum_power_log_height_bound",
+    "role": "Case split on whether all x i are nonzero. If all nonzero, apply hD (the n = 28 core bound) and upgrade to n = 29 using ack_mono_right 13 and 0 ≤ 1 + Real.log |discr F| (from 1 ≤ |discr F| via discr_ne_zero), closed by nlinarith. If some x i = 0, the good_four_tuple hypothesis forces the other three terms nonzero, and after Fin.sum_univ_four and fin_cases on the vanishing index, the three-term lemma diophantine_approximation_without_distinctness yields scaled_log_height_bound 29 N c x."
+   },
+   {
+    "lean": "w439130.w242815.w502001.v918387",
+    "claim": "diophantine_approximation_without_distinctness: given hD : power_conjecture, N ≥ 7, N ≠ 8, nonzero c, three indices p q r with c p x p^N, c q x q^N, c r x r^N nonzero, all other x j zero, and their sum zero, conclude scaled_log_height_bound 29 N c x",
+    "role": "Degenerate (one coordinate zero) branch of main_theorem_M08018. It case-splits on whether two of the three terms are equal (hpq, hpr); in each case it delegates to main_estimate_theorem_v537254 (a three-term bound also consuming hD), using linear_combination on the sum relation hs to verify the required sum and non-equality side conditions."
+   },
+   {
+    "lean": "w439130.w242815.v211985",
+    "claim": "main_theorem_m71664_b : power_conjecture (v810778)",
+    "role": "Supplies the core-bound hypothesis hD to main_theorem_M08018; its body is a lambda forwarding its arguments to log_height_bound_for_power_sum."
+   },
+   {
+    "lean": "w439130.v817492.w973136",
+    "claim": "log_height_bound_for_power_sum: for N ≥ 7, N ≠ 8, c x : Fin 4 → F and p : good_four_tuple (fun i => c i * x i ^ N), the bound N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * count{...} + ack(13, finrank ℚ F + 28) * (1 + log |discr F|)",
+    "role": "Deepest mathematical input. It rewrites x ^ N = c⁻¹ * (fun i => c i * x i ^ N) (using nonvanishing of each c i * x i ^ N from p), applies logHeight_mul_le, and bounds the second factor via log_height_ackermann_bound applied to discriminant_roots_finite_charzero c0 and p; the valuation comparison (growth_factor v455516, with N ≠ 8 used through mt (g 0).2) produces the required count estimate."
+   }
+  ],
+  "proof_outline": "The public goal four_term_equation_bound_holds (FourTermEquation.Bound) is by definition weighted_sum_power_log_height_bound (Arithmetic.PlaneOctic.OffLines), and the anchor four_term_bound_eq_off_lines (w532850.w118672) records Bound = w439130.w242815.w356692 by rfl. The top theorem w532850.w765667 therefore reduces the goal to weighted_sum_power_log_height_bound_holds (w439130.w242815.w646867 : w356692) via Eq.mpr.\n\n1. **Core bound at n = 28.** log_height_bound_for_power_sum (w439130.v817492.w973136) proves: for a number field F, N ≥ 7 with N ≠ 8, and c, x : Fin 4 → F satisfying p : good_four_tuple (fun i => c i * x i ^ N) (sum zero, all entries nonzero, no two entries summing to zero), the inequality N * logHeight x ≤ logHeight c⁻¹ + ack(13,28) * selective_log_norm_sum{v : ∃ i, v.valuation F (c i) ≠ 1} + ack(13, finrank ℚ F + 28) * (1 + Real.log |discr F|). Its proof rewrites x ^ N = c⁻¹ * (fun i => c i * x i ^ N) (each c i * x i ^ N is nonzero by left_ne_zero_of_mul on p), applies logHeight_mul_le, and discharges the second factor with log_height_ackermann_bound (w920736) applied to discriminant_roots_finite_charzero c0 (w900915) and p; the valuation estimates come from growth_factor (v455516), where the hypothesis N ≠ 8 enters through mt (g 0).2.\n2. **Packaging.** power_conjecture (w439130.w242815.v810778) is exactly the universally quantified form of this core bound (good_four_tuple (fun i => c i * x i ^ N) ⟹ scaled_log_height_bound 28 N c x), and main_theorem_m71664_b (w439130.w242815.v211985 : v810778) is a lambda forwarding its arguments to log_height_bound_for_power_sum.\n3. **Reduction theorem.** hypothesis_chain_e_w863832 (w439130.w242815.w863832) is definitionally power_conjecture → weighted_sum_power_log_height_bound, and main_theorem_M08018 (w439130.w242815.w502001 : w863832) proves it. Given hD : power_conjecture, it splits on whether all x i are nonzero. If all are nonzero, hD gives the n = 28 bound and the upgrade to n = 29 follows from ack_mono_right 13 (ack(13, finrank+28) ≤ ack(13, finrank+29)) together with 0 ≤ 1 + Real.log |discr F| (from 1 ≤ |discr F| via discr_ne_zero), closed by nlinarith. If some x i = 0, the good_four_tuple hypothesis forces the remaining three terms c j * x j ^ N to be nonzero; after Fin.sum_univ_four and fin_cases on the vanishing index, the three-term lemma diophantine_approximation_without_distinctness (w502001.v918387, which also consumes hD) yields scaled_log_height_bound 29 N c x.\n4. **Three-term degenerate case.** diophantine_approximation_without_distinctness case-splits on whether two of the three surviving terms are equal (hpq : c p * x p ^ N = c q * x q ^ N, then hpr); in each branch it delegates to main_estimate_theorem_v537254 (v537254, a three-term bound that also takes hD), verifying the sum and non-equality side conditions by linear_combination on hs.\n5. **Assembly.** weighted_sum_power_log_height_bound_holds (w439130.w242815.w646867 : w356692 := w502001 v211985) applies the reduction theorem to the packaged core bound.\n6. **Conclusion.** four_term_equation_bound_holds (w532850.w765667 : FourTermEquation.Bound := Eq.mpr w118672 w646867) transports this along the definitional equality Bound = w356692, completing the proof of the public statement.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "growth_factor (w357961.w075803.w700974.v455516) is glossed only as the rational function (1 + η/2)/(1 − η/4); its exact role in the valuation/count comparison inside log_height_bound_for_power_sum (including the meaning of (g 0).2 and the use of N ≠ 8 via mt) is not stated.",
+   "main_estimate_theorem_v537254 (w439130.E.v902892.w727035.w236067.v537254) is glossed as a complex estimate theorem about primes, ZMod encodings and distances; its statement does not visibly match the inferred role of 'three-term bound consuming hD', so that role remains inferred from usage.",
+   "discriminant_roots_finite_charzero (w439130.w242815.w203834.w900915) is glossed as finiteness of roots of polynomial w757149; its exact interface as 'w900915 c0' inside log_height_bound_for_power_sum is not stated.",
+   "The exact full names (namespaces) of the deeper helpers w757149, w286148 (the off-lines hypothesis), hD, g, and the anchors' invariant sides are not visible from the given source.",
+   "Glossary entries with matching short names but different full names (w357961.v810778.v211985 = contradiction_from_hypotheses_v211985 and w357961.w560388.w646996.v918387 = select_by_bool_nonneg_real) are distinct declarations and were deliberately not used.",
+   "Everything at depth ≤ 3 is fully grounded in the provided bodies; the top-level structure (w765667 ← w118672/w646867 ← w502001/v211985 ← w973136, with v918387 as the degenerate branch) is certain."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 5360,
+  "total_tokens": 11391,
+  "completion_tokens": 6031,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1976
+  }
+ }
+}

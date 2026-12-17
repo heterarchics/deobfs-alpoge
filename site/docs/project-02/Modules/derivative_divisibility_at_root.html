@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/derivative_divisibility_at_root.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/derivative_divisibility_at_root.lean (project-02; old path P/M66373.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M66373.lean" data-proposed="Modules/derivative_divisibility_at_root.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/derivative_divisibility_at_root.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/derivative_divisibility_at_root.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M66373.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/derivative_divisibility_at_root.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M66373.lean</code> · old module <code>P.M66373</code> · proposed module <code>Modules.derivative_divisibility_at_root</code></p>
+  <div class="module-badges">
+    <span class="pill">16 declarations</span>
+    <span class="pill">523 lines</span>
+    <span class="pill">28,618 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/mv_poly_local_identity_from_growth.html">Modules/mv_poly_local_identity_from_growth.lean</a> <span class="small muted">old: P/M58405.lean</span></li></ul><details class="external-imports"><summary>External imports (11)</summary><div class="external-list"><code>Mathlib.Algebra.MvPolynomial.Funext</code> <code>Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected</code> <code>Mathlib.Analysis.Analytic.Polynomial</code> <code>Mathlib.Analysis.Calculus.Deriv.Prod</code> <code>Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv</code> <code>Mathlib.Analysis.Complex.Polynomial.Basic</code> <code>Mathlib.Analysis.Convex.Contractible</code> <code>Mathlib.LinearAlgebra.FreeModule.PID</code> <code>Mathlib.RingTheory.Flat.TorsionFree</code> <code>Mathlib.RingTheory.PicardGroup</code> <code>Mathlib.RingTheory.TotallySplit</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/nonvanishing_set_preconnected_multivariable_power_series_bounds_3.html">Modules/nonvanishing_set_preconnected_multivariable_power_series_bounds_3.lean</a> <span class="small muted">old: P/M46095.lean</span></li><li><a href="../../../docs/project-02/Modules/system_value_analytic.html">Modules/system_value_analytic.lean</a> <span class="small muted">old: P/M80041.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">16</span></h3><ul><li><a href="#u169019"><span class="mini-kind">theorem</span> derivative_divisibility_at_root</a></li><li><a href="#u56626"><span class="mini-kind">theorem</span> linear_map_induces_mvpolynomial_ring_hom</a></li><li><a href="#u169020"><span class="mini-kind">theorem</span> schmidt_subspace_thue</a></li><li><a href="#u169021"><span class="mini-kind">theorem</span> eval_homogeneous_smul_multivariable_power_series_bounds</a></li><li><a href="#u169022"><span class="mini-kind">theorem</span> injective_linear_map_norm_bound_multivariable_power_series_bounds_3</a></li><li><a href="#u169023"><span class="mini-kind">theorem</span> submodule_norm_bound_via_projection</a></li><li><a href="#u169024"><span class="mini-kind">theorem</span> injective_composition_with_norm_bound</a></li><li><a href="#u58890"><span class="mini-kind">theorem</span> deriv_eval_mvPoly_zero</a></li><li><a href="#u169025"><span class="mini-kind">theorem</span> chain_rule_polynomial_eval_deriv</a></li><li><a href="#u169026"><span class="mini-kind">theorem</span> eval_smul_homogeneous_multivariable_power_series_bounds</a></li><li><a href="#u169027"><span class="mini-kind">theorem</span> homogeneous_component_vanishes_on_scaled_eval_multivariable_power_series_bounds</a></li><li><a href="#u169028"><span class="mini-kind">theorem</span> local_analytic_section_existence_multivariable_power_series_bounds</a></li><li><a href="#u169029"><span class="mini-kind">theorem</span> simple_root_derivative_kernel</a></li><li><a href="#u169030"><span class="mini-kind">theorem</span> homogeneous_vanishing_on_cone_multivariable_power_series_bounds_3</a></li><li><a href="#u169031"><span class="mini-kind">theorem</span> homogeneous_vanishing_main_case_o</a></li><li><a href="#u169032"><span class="mini-kind">theorem</span> homogeneous_vanishing_main_case_none</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u169019" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169019">derivative_divisibility_at_root</a><code class="decl-old">w277889.w142117</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivative_divisibility_at_root {A R : Type} [CommRing A] [IsDomain A] [CharZero A] [CommRing R]
+    [IsDomain R]
+    [Algebra A R] (inj : Function.Injective (algebraMap A R)) {x : R} {P : Polynomial A}
+      (hP : P ≠ 0)
+    (hx : Polynomial.aeval x P = 0) :
+    ∃ (Q : Polynomial A) (D : A), Q.natDegree ≤ P.natDegree ∧ Polynomial.aeval x Q = 0 ∧ D ≠ 0 ∧
+      Polynomial.aeval x Q.derivative ∣ algebraMap A R D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w142117 {A R : Type} [CommRing A] [IsDomain A] [CharZero A] [CommRing R]
+    [IsDomain R]
+    [Algebra A R] (inj : Function.Injective (algebraMap A R)) {x : R} {P : Polynomial A}
+      (hP : P ≠ 0)
+    (hx : Polynomial.aeval x P = 0) :
+    ∃ (Q : Polynomial A) (D : A), Q.natDegree ≤ P.natDegree ∧ Polynomial.aeval x Q = 0 ∧ D ≠ 0 ∧
+      Polynomial.aeval x Q.derivative ∣ algebraMap A R D</pre></details><div class="docstring"><p class="stmt">For a nonzero polynomial P over a domain A with aeval_integral_symplectic_embedding x_algebraic_group_decomposition P = 0, there exists Q with deg Q ≤ deg P, aeval_integral_symplectic_embedding x_algebraic_group_decomposition Q = 0, and a nonzero D dividing aeval_integral_symplectic_embedding x_algebraic_group_decomposition Q&#x27;.</p><p class="mean">Establishes a divisibility condition on the derivative at_matrix_step_filtration_foundations a root of a polynomial.</p></div><div class="decl-meta small muted">lines 19–50 · proof 1283 B · sig 414 B · tags: polynomial, derivative, root, divisibility</div></section><section class="decl" id="u56626" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u56626">linear_map_induces_mvpolynomial_ring_hom</a><code class="decl-old">w277889.w224059</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_map_induces_mvpolynomial_ring_hom {ι τ : Type} [Fintype ι] (w : (ι → ℂ) →ₗ[ℂ] (τ → ℂ)) :
+    ∃ ψ : MvPolynomial τ ℂ →+* MvPolynomial ι ℂ, ∀ p, (eval p).comp ψ = eval (w p)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w224059 {ι τ : Type} [Fintype ι] (w : (ι → ℂ) →ₗ[ℂ] (τ → ℂ)) :
+    ∃ ψ : MvPolynomial τ ℂ →+* MvPolynomial ι ℂ, ∀ p, (eval p).comp ψ = eval (w p)</pre></details><div class="docstring"><p class="stmt">Every ℂ-linear map from ι→ℂ to τ→ℂ induces a ring homomorphism between multivariate polynomial rings that intertwines evaluation.</p><p class="mean">Constructs a multivariate polynomial ring homomorphism from a linear map on coordinate spaces.</p></div><div class="decl-meta small muted">lines 52–59 · proof 238 B · sig 187 B · tags: linear_map, mvPolynomial, evaluation</div></section><section class="decl" id="u169020" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169020">schmidt_subspace_thue</a><code class="decl-old">w277889.w648147</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=61">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem schmidt_subspace_thue {ι τ : Type} [Fintype ι] [Fintype τ] {T : Set (ι → ℂ)} (w : (ι →
+    ℂ) →ₗ[ℂ] (τ → ℂ)) {r : ℕ}
+    (prime : ∀ G H : MvPolynomial ι ℂ, (∀ p ∈ T, eval p (G * H) = 0) →
+      (∀ p ∈ T, eval p G = 0) ∨ ∀ p ∈ T, eval p H = 0)
+    (free : ∀ q : MvPolynomial τ ℂ, (∀ p ∈ T, eval (w p) q = 0) → q = 0)
+    (dep : ∀ L : (ι → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) {f : ι} (hf : ∃ p ∈ T, p f ≠ 0) :
+    ∃ (D : MvPolynomial τ ℂ) (P : ι → Polynomial (MvPolynomial τ ℂ)), D ≠ 0 ∧
+      (∀ i, (P i).natDegree ≤ r) ∧
+      (∀ p ∈ T, ∀ i, (P i).eval₂ (eval (w p)) (p i) = 0) ∧ ∀ p ∈ closure T, eval (w p) D ≠ 0 →
+        p f ≠ 0 ∧ ∀ i, (P i).derivative.eval₂ (eval (w p)) (p i) ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w648147 {ι τ : Type} [Fintype ι] [Fintype τ] {T : Set (ι → ℂ)} (w : (ι →
+    ℂ) →ₗ[ℂ] (τ → ℂ)) {r : ℕ}
+    (prime : ∀ G H : MvPolynomial ι ℂ, (∀ p ∈ T, eval p (G * H) = 0) →
+      (∀ p ∈ T, eval p G = 0) ∨ ∀ p ∈ T, eval p H = 0)
+    (free : ∀ q : MvPolynomial τ ℂ, (∀ p ∈ T, eval (w p) q = 0) → q = 0)
+    (dep : ∀ L : (ι → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) {f : ι} (hf : ∃ p ∈ T, p f ≠ 0) :
+    ∃ (D : MvPolynomial τ ℂ) (P : ι → Polynomial (MvPolynomial τ ℂ)), D ≠ 0 ∧
+      (∀ i, (P i).natDegree ≤ r) ∧
+      (∀ p ∈ T, ∀ i, (P i).eval₂ (eval (w p)) (p i) = 0) ∧ ∀ p ∈ closure T, eval (w p) D ≠ 0 →
+        p f ≠ 0 ∧ ∀ i, (P i).derivative.eval₂ (eval (w p)) (p i) ≠ 0</pre></details><div class="docstring"><p class="stmt">Under primality, freeness, and degree-r dependence conditions on a set T, there exist a nonzero D and polynomials P_i of degree ≤ r giving non-vanishing and derivative conditions on the closure of T.</p><p class="mean">Core existence theorem for Schmidt subspace constructions with derivative control.</p></div><div class="decl-meta small muted">lines 61–140 · proof 3739 B · sig 916 B · tags: schmidt, subspace, polynomial, dependence</div></section><section class="decl" id="u169021" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169021">eval_homogeneous_smul_multivariable_power_series_bounds</a><code class="decl-old">w277889.w310208</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=148">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_homogeneous_smul_multivariable_power_series_bounds {σ : Type} [Fintype σ] {P : MvPolynomial σ ℂ} {r : ℕ}
+    (h : P.IsHomogeneous r)
+    (c : ℂ) (x : σ → ℂ) : eval (c • x) P = c ^ r * eval x P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w310208 {σ : Type} [Fintype σ] {P : MvPolynomial σ ℂ} {r : ℕ}
+    (h : P.IsHomogeneous r)
+    (c : ℂ) (x : σ → ℂ) : eval (c • x) P = c ^ r * eval x P</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial P of degree r, eval(c • x_algebraic_group_decomposition) P = c^r * eval(x_algebraic_group_decomposition) P.</p><p class="mean">Homogeneous polynomials scale_admissible_path_inner_product by c^r under scalar multiplication of the input.</p></div><div class="decl-meta small muted">lines 148–158 · proof 324 B · sig 174 B · tags: polynomial, homogeneous, evaluation, scaling</div></section><section class="decl" id="u169022" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169022">injective_linear_map_norm_bound_multivariable_power_series_bounds_3</a><code class="decl-old">w277889.w126808</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=160">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem injective_linear_map_norm_bound_multivariable_power_series_bounds_3 {α β : Type} [Fintype α] [Fintype β] (π : (α → ℂ) →ₗ[ℂ] (β →
+    ℂ)) {V : Set (α → ℂ)}
+    (hV : IsClosed V) (hs : ∀ (c : ℂ), ∀ x ∈ V, c • x ∈ V) (hk : ∀ x ∈ V, π x = 0 → x = 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ V, ‖x‖ ≤ C * ‖π x‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w126808 {α β : Type} [Fintype α] [Fintype β] (π : (α → ℂ) →ₗ[ℂ] (β →
+    ℂ)) {V : Set (α → ℂ)}
+    (hV : IsClosed V) (hs : ∀ (c : ℂ), ∀ x ∈ V, c • x ∈ V) (hk : ∀ x ∈ V, π x = 0 → x = 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ V, ‖x‖ ≤ C * ‖π x‖</pre></details><div class="docstring"><p class="stmt">If V is a closed cone in a finite-dimensional space and π is injective on V, then ‖x_algebraic_group_decomposition‖ ≤ C_construction_and_lipschitz_estimates * ‖π x_algebraic_group_decomposition‖ for all x_algebraic_group_decomposition in V.</p><p class="mean">Injective linear maps on closed cones admit a norm lower bound.</p></div><div class="decl-meta small muted">lines 160–174 · proof 583 B · sig 310 B · tags: norm, bound, linear_map, injective</div></section><section class="decl" id="u169023" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169023">submodule_norm_bound_via_projection</a><code class="decl-old">w277889.w704754</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=176">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem submodule_norm_bound_via_projection {σ : Type} [Fintype σ] {n r : ℕ} (M : (Fin (n + 1) → ℂ) →ₗ[ℂ] (σ →
+    ℂ))
+    (hM : Function.Surjective M) {P : MvPolynomial σ ℂ} (P0 : P ≠ 0) (h : P.IsHomogeneous r)
+    {S : Submodule ℂ (Fin (n + 1) → ℂ)} (hS : S ≠ ⊤) :
+    ∃ (π : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin n → ℂ)) (C : ℝ), 0 ≤ C ∧ (∀ x ∈ S, π x = 0 → x = 0) ∧
+      ∀ x, eval (M x) P = 0 → ‖x‖ ≤ C * ‖π x‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w704754 {σ : Type} [Fintype σ] {n r : ℕ} (M : (Fin (n + 1) → ℂ) →ₗ[ℂ] (σ →
+    ℂ))
+    (hM : Function.Surjective M) {P : MvPolynomial σ ℂ} (P0 : P ≠ 0) (h : P.IsHomogeneous r)
+    {S : Submodule ℂ (Fin (n + 1) → ℂ)} (hS : S ≠ ⊤) :
+    ∃ (π : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin n → ℂ)) (C : ℝ), 0 ≤ C ∧ (∀ x ∈ S, π x = 0 → x = 0) ∧
+      ∀ x, eval (M x) P = 0 → ‖x‖ ≤ C * ‖π x‖</pre></details><div class="docstring"><p class="stmt">Given a surjective linear map M, a nonzero homogeneous P vanishing on M&#x27;s image, and a proper submodule S, there exists a projection π with a norm bound on S.</p><p class="mean">Constructs a projection giving norm control on a proper submodule.</p></div><div class="decl-meta small muted">lines 176–205 · proof 1379 B · sig 460 B · tags: submodule, norm, projection, bound</div></section><section class="decl" id="u169024" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169024">injective_composition_with_norm_bound</a><code class="decl-old">w277889.w381583</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=207">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem injective_composition_with_norm_bound {κ τ E : Type} [Fintype κ] [Fintype τ] [AddCommGroup E] [Module ℂ E]
+    (hτ : Fintype.card τ = finrank ℂ E) {T : Set (κ → ℂ)} {A : E →ₗ[ℂ] (κ →
+      ℂ)} (hA : Function.Injective A) {r : ℕ}
+    (dep : ∀ L : (κ → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) :
+    ∃ (w : (κ → ℂ) →ₗ[ℂ] (τ → ℂ)) (C : ℝ), Function.Injective (w ∘ₗ A) ∧ ∀ p ∈ T,
+      ‖p‖ ≤ C * ‖w p‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w381583 {κ τ E : Type} [Fintype κ] [Fintype τ] [AddCommGroup E] [Module ℂ E]
+    (hτ : Fintype.card τ = finrank ℂ E) {T : Set (κ → ℂ)} {A : E →ₗ[ℂ] (κ →
+      ℂ)} (hA : Function.Injective A) {r : ℕ}
+    (dep : ∀ L : (κ → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) :
+    ∃ (w : (κ → ℂ) →ₗ[ℂ] (τ → ℂ)) (C : ℝ), Function.Injective (w ∘ₗ A) ∧ ∀ p ∈ T,
+      ‖p‖ ≤ C * ‖w p‖</pre></details><div class="docstring"><p class="stmt">Under a degree-r dependence condition, there exists a linear map w such that w ∘ A is injective and ‖p‖ ≤ C_construction_and_lipschitz_estimates * ‖w p‖ for all p in T.</p><p class="mean">Produces an injective composition_multivariate_poly_family_3 with a uniform norm bound on T.</p></div><div class="decl-meta small muted">lines 207–253 · proof 2335 B · sig 561 B · tags: injective, norm, bound, linear_map</div></section><section class="decl" id="u58890" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u58890">deriv_eval_mvPoly_zero</a><span class="pill private">private</span><code class="decl-old">w277889.w080072</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=266">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem deriv_eval_mvPoly_zero {a : ℂ → τ → ℂ} (ha : HasDerivAt a 0 0) (q : MvPolynomial τ ℂ) :
+    HasDerivAt (fun t =&gt; eval (a t) q) 0 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w080072 {a : ℂ → τ → ℂ} (ha : HasDerivAt a 0 0) (q : MvPolynomial τ ℂ) :
+    HasDerivAt (fun t =&gt; eval (a t) q) 0 0</pre></details><div class="docstring"><p class="stmt">If a has derivative 0 at_matrix_step_filtration_foundations 0, then evaluating a multivariate polynomial at_matrix_step_filtration_foundations a(t) also has derivative 0 at_matrix_step_filtration_foundations 0.</p><p class="mean">Derivative of polynomial evaluation vanishes when input derivative vanishes.</p></div><div class="decl-meta small muted">lines 266–272 · proof 223 B · sig 144 B · tags: derivative, polynomial, evaluation</div></section><section class="decl" id="u169025" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169025">chain_rule_polynomial_eval_deriv</a><span class="pill private">private</span><code class="decl-old">w277889.w199273</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=275">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem chain_rule_polynomial_eval_deriv {a : ℂ → τ → ℂ} (ha : HasDerivAt a 0 0) {b : ℂ → ℂ} {d : ℂ}
+    (hb : HasDerivAt b d 0) (P : Polynomial (MvPolynomial τ ℂ)) :
+    HasDerivAt (fun t =&gt; P.eval₂ (eval (a t)) (b t)) (P.derivative.eval₂ (eval (a 0)) (b 0) * d)
+      0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w199273 {a : ℂ → τ → ℂ} (ha : HasDerivAt a 0 0) {b : ℂ → ℂ} {d : ℂ}
+    (hb : HasDerivAt b d 0) (P : Polynomial (MvPolynomial τ ℂ)) :
+    HasDerivAt (fun t =&gt; P.eval₂ (eval (a t)) (b t)) (P.derivative.eval₂ (eval (a 0)) (b 0) * d)
+      0</pre></details><div class="docstring"><p class="stmt">The derivative at_matrix_step_filtration_foundations 0 of t ↦ P.eval₂(eval(a t))(b t) equals P.derivative.eval₂(eval(a 0))(b 0) * d_langlands_T_sequence_bounds, given a&#x27;(0)=0 and b&#x27;(0)=d.</p><p class="mean">Chain rule for the derivative of a polynomial composed with evaluation maps.</p></div><div class="decl-meta small muted">lines 275–286 · proof 339 B · sig 279 B · tags: derivative, chain_rule, polynomial, evaluation</div></section><section class="decl" id="u169026" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169026">eval_smul_homogeneous_multivariable_power_series_bounds</a><span class="pill private">private</span><code class="decl-old">w277889.w493848</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=288">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_smul_homogeneous_multivariable_power_series_bounds {σ : Type} {G : MvPolynomial σ ℂ} {n : ℕ}
+    (hG : G.IsHomogeneous n)
+    (c : ℂ) (p : σ → ℂ) : eval (c • p) G = c ^ n * eval p G</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w493848 {σ : Type} {G : MvPolynomial σ ℂ} {n : ℕ}
+    (hG : G.IsHomogeneous n)
+    (c : ℂ) (p : σ → ℂ) : eval (c • p) G = c ^ n * eval p G</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial G of degree n, evaluating G at_matrix_step_filtration_foundations c•p equals c^n times evaluating G at_matrix_step_filtration_foundations p.</p><p class="mean">Homogeneous polynomials scale_admissible_path_inner_product by c^n under scalar multiplication of the evaluation point.</p></div><div class="decl-meta small muted">lines 288–299 · proof 350 B · sig 170 B · tags: multivariate-polynomial, homogeneous, evaluation, scaling</div></section><section class="decl" id="u169027" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169027">homogeneous_component_vanishes_on_scaled_eval_multivariable_power_series_bounds</a><span class="pill private">private</span><code class="decl-old">w277889.w458412</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=301">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem homogeneous_component_vanishes_on_scaled_eval_multivariable_power_series_bounds {σ : Type} {F : MvPolynomial σ ℂ} {p : σ → ℂ}
+    (h : ∀ c : ℂ, c ≠ 0 → eval (c • p) F = 0) (r : ℕ) : eval p (homogeneousComponent r F) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w458412 {σ : Type} {F : MvPolynomial σ ℂ} {p : σ → ℂ}
+    (h : ∀ c : ℂ, c ≠ 0 → eval (c • p) F = 0) (r : ℕ) : eval p (homogeneousComponent r F) = 0</pre></details><div class="docstring"><p class="stmt">If F vanishes at_matrix_step_filtration_foundations c•p for all nonzero c, then each homogeneous component of F also vanishes at_matrix_step_filtration_foundations p.</p><p class="mean">Vanishing on all scaled evaluations implies vanishing of every homogeneous piece.</p></div><div class="decl-meta small muted">lines 301–320 · proof 850 B · sig 185 B · tags: multivariate-polynomial, homogeneous, evaluation, vanishing</div></section><section class="decl" id="u169028" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169028">local_analytic_section_existence_multivariable_power_series_bounds</a><code class="decl-old">w277889.w742584</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=322">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem local_analytic_section_existence_multivariable_power_series_bounds (hτ : Fintype.card τ = finrank ℂ E) (hφ : AnalyticAt ℂ φ e)
+    (inj : ∀ v, w (fderiv ℂ φ e v) = 0 → v = 0) :
+      ∃ s : (τ → ℂ) → E, DifferentiableAt ℂ s (w (φ e)) ∧
+      s (w (φ e)) = e ∧ ∀ᶠ u in 𝓝 (w (φ e)), w (φ (s u)) = u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w742584 (hτ : Fintype.card τ = finrank ℂ E) (hφ : AnalyticAt ℂ φ e)
+    (inj : ∀ v, w (fderiv ℂ φ e v) = 0 → v = 0) :
+      ∃ s : (τ → ℂ) → E, DifferentiableAt ℂ s (w (φ e)) ∧
+      s (w (φ e)) = e ∧ ∀ᶠ u in 𝓝 (w (φ e)), w (φ (s u)) = u</pre></details><div class="docstring"><p class="stmt">Given an analytic map φ with injective derivative at_matrix_step_filtration_foundations e, there exists a local analytic right inverse s near φ(e).</p><p class="mean">Constructs a local analytic section from an injective-derivative analytic map.</p></div><div class="decl-meta small muted">lines 322–338 · proof 760 B · sig 286 B · tags: analytic, inverse-function-theorem, fderiv, section</div></section><section class="decl" id="u169029" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169029">simple_root_derivative_kernel</a><code class="decl-old">w277889.w578704</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=341">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem simple_root_derivative_kernel (hφ : AnalyticAt ℂ φ e) {P : Polynomial (MvPolynomial τ ℂ)} {i : ι}
+    (root : ∀ᶠ x in 𝓝 e, P.eval₂ (eval (w (φ x))) (φ x i) = 0)
+    (simple : P.derivative.eval₂ (eval (w (φ e))) (φ e i) ≠ 0) {v : E}
+      (w573381 : w (fderiv ℂ φ e v) = 0) :
+    fderiv ℂ φ e v i = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w578704 (hφ : AnalyticAt ℂ φ e) {P : Polynomial (MvPolynomial τ ℂ)} {i : ι}
+    (root : ∀ᶠ x in 𝓝 e, P.eval₂ (eval (w (φ x))) (φ x i) = 0)
+    (simple : P.derivative.eval₂ (eval (w (φ e))) (φ e i) ≠ 0) {v : E}
+      (w573381 : w (fderiv ℂ φ e v) = 0) :
+    fderiv ℂ φ e v i = 0</pre></details><div class="docstring"><p class="stmt">If a polynomial root condition holds_free_lattice_evaluation near e with a simple root, and the derivative of φ at_matrix_step_filtration_foundations e lies in a kernel, then the i-th component of the derivative vanishes.</p><p class="mean">Links simple polynomial roots to vanishing of specific derivative components.</p></div><div class="decl-meta small muted">lines 341–359 · proof 875 B · sig 317 B · tags: polynomial, root, fderiv, analytic</div></section><section class="decl" id="u169030" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169030">homogeneous_vanishing_on_cone_multivariable_power_series_bounds_3</a><code class="decl-old">w277889.w648709</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=362">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_vanishing_on_cone_multivariable_power_series_bounds_3 {κ : Type} [Fintype κ] {T : Set (Option κ → ℂ)}
+    (cone : ∀ p ∈ T, ∀ c : ℂ, c ≠ 0 → c • p ∈ T) (u : (κ → ℂ) →ₗ[ℂ] (τ →
+      ℂ)) {Q : Polynomial (MvPolynomial τ ℂ)}
+    (hQ : Q.Monic) {r : ℕ} (hr : Q.natDegree ≤ r) (h : ∀ p ∈ T,
+      Q.eval₂ (eval (u (p ∘ some))) (p none) = 0) :
+    ∃ G : MvPolynomial (Option κ) ℂ, G.IsHomogeneous r ∧ G.coeff (Finsupp.single none r) ≠ 0 ∧
+      ∀ p ∈ T, eval p G = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w648709 {κ : Type} [Fintype κ] {T : Set (Option κ → ℂ)}
+    (cone : ∀ p ∈ T, ∀ c : ℂ, c ≠ 0 → c • p ∈ T) (u : (κ → ℂ) →ₗ[ℂ] (τ →
+      ℂ)) {Q : Polynomial (MvPolynomial τ ℂ)}
+    (hQ : Q.Monic) {r : ℕ} (hr : Q.natDegree ≤ r) (h : ∀ p ∈ T,
+      Q.eval₂ (eval (u (p ∘ some))) (p none) = 0) :
+    ∃ G : MvPolynomial (Option κ) ℂ, G.IsHomogeneous r ∧ G.coeff (Finsupp.single none r) ≠ 0 ∧
+      ∀ p ∈ T, eval p G = 0</pre></details><div class="docstring"><p class="stmt">Given a monic polynomial Q of degree ≤ r vanishing on a cone T, there exists a homogeneous degree-r multivariate polynomial with nonzero leading coefficient vanishing on T.</p><p class="mean">Produces a homogeneous polynomial vanishing on a cone from a monic polynomial condition.</p></div><div class="decl-meta small muted">lines 362–393 · proof 1413 B · sig 491 B · tags: multivariate-polynomial, homogeneous, cone, vanishing</div></section><section class="decl" id="u169031" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169031">homogeneous_vanishing_main_case_o</a><code class="decl-old">w277889.w382734</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=401">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_vanishing_main_case_o {κ τ E : Type} [Fintype κ] [Fintype τ]
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (hτ : Fintype.card τ = finrank ℂ E) {T : Set (Option κ → ℂ)} {r : ℕ}
+      {C : ℝ}
+    (cone : ∀ p ∈ T, ∀ c : ℂ, c ≠ 0 → c • p ∈ T)
+    (w667821 : ∀ p ∈ T, ∃ (φ : E → Option κ → ℂ) (e : E), AnalyticAt ℂ φ e ∧ φ e = p ∧
+      (∀ᶠ x in 𝓝 e, φ x ∈ T) ∧
+      ∀ v, fderiv ℂ φ e v ∘ some = 0 → v = 0)
+    {o : Option κ} (hf : ∃ p ∈ T, p o ≠ 0)
+    (closed : ∀ p ∈ closure T, p o ≠ 0 → p ∈ T) (bound : ∀ p ∈ T, ‖p none‖ ≤ C * ‖p ∘ some‖)
+    (identity : ∀ G : MvPolynomial (Option κ) ℂ, ∀ p ∈ T, (∀ᶠ q in 𝓝[T] p, eval q G = 0) → ∀ q ∈ T,
+      eval q G = 0)
+    (dep : ∀ L : (Option κ → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) :
+    ∃ G : MvPolynomial (Option κ) ℂ, G.IsHomogeneous r ∧ G.coeff (Finsupp.single none r) ≠ 0 ∧
+      ∀ p ∈ T, eval p G = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w382734 {κ τ E : Type} [Fintype κ] [Fintype τ]
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (hτ : Fintype.card τ = finrank ℂ E) {T : Set (Option κ → ℂ)} {r : ℕ}
+      {C : ℝ}
+    (cone : ∀ p ∈ T, ∀ c : ℂ, c ≠ 0 → c • p ∈ T)
+    (w667821 : ∀ p ∈ T, ∃ (φ : E → Option κ → ℂ) (e : E), AnalyticAt ℂ φ e ∧ φ e = p ∧
+      (∀ᶠ x in 𝓝 e, φ x ∈ T) ∧
+      ∀ v, fderiv ℂ φ e v ∘ some = 0 → v = 0)
+    {o : Option κ} (hf : ∃ p ∈ T, p o ≠ 0)
+    (closed : ∀ p ∈ closure T, p o ≠ 0 → p ∈ T) (bound : ∀ p ∈ T, ‖p none‖ ≤ C * ‖p ∘ some‖)
+    (identity : ∀ G : MvPolynomial (Option κ) ℂ, ∀ p ∈ T, (∀ᶠ q in 𝓝[T] p, eval q G = 0) → ∀ q ∈ T,
+      eval q G = 0)
+    (dep : ∀ L : (Option κ → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) :
+    ∃ G : MvPolynomial (Option κ) ℂ, G.IsHomogeneous r ∧ G.coeff (Finsupp.single none r) ≠ 0 ∧
+      ∀ p ∈ T, eval p G = 0</pre></details><div class="docstring"><p class="stmt">Under analytic parametrization, cone, bound, and dependency hypotheses, there exists a homogeneous degree-r polynomial with nonzero coefficient at_matrix_step_filtration_foundations none vanishing on T.</p><p class="mean">Main existence result for homogeneous vanishing polynomials on cones with a distinguished coordinate.</p></div><div class="decl-meta small muted">lines 401–508 · proof 5137 B · sig 1142 B · tags: multivariate-polynomial, homogeneous, cone, analytic-parametrization</div></section><section class="decl" id="u169032" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u169032">homogeneous_vanishing_main_case_none</a><code class="decl-old">w277889.w630919</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M66373.lean&amp;line=510">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_vanishing_main_case_none {κ τ E : Type} [Fintype κ] [Fintype τ] [NormedAddCommGroup E]
+    [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (hτ : Fintype.card τ = finrank ℂ E) {T : Set (Option κ → ℂ)} {r : ℕ}
+      {C : ℝ}
+    (cone : ∀ p ∈ T, ∀ c : ℂ, c ≠ 0 → c • p ∈ T)
+    (w667821 : ∀ p ∈ T, ∃ (φ : E → Option κ → ℂ) (e : E), AnalyticAt ℂ φ e ∧ φ e = p ∧
+      (∀ᶠ x in 𝓝 e, φ x ∈ T) ∧
+      ∀ v, fderiv ℂ φ e v ∘ some = 0 → v = 0)
+    (closed : ∀ p ∈ closure T, p none ≠ 0 → p ∈ T) (bound : ∀ p ∈ T, ‖p none‖ ≤ C * ‖p ∘ some‖)
+    (identity : ∀ G : MvPolynomial (Option κ) ℂ, ∀ p ∈ T, (∀ᶠ q in 𝓝[T] p, eval q G = 0) → ∀ q ∈ T,
+      eval q G = 0)
+    (dep : ∀ L : (Option κ → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) :
+    ∃ G : MvPolynomial (Option κ) ℂ, G.IsHomogeneous r ∧ G.coeff (Finsupp.single none r) ≠ 0 ∧
+      ∀ p ∈ T, eval p G = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w630919 {κ τ E : Type} [Fintype κ] [Fintype τ] [NormedAddCommGroup E]
+    [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (hτ : Fintype.card τ = finrank ℂ E) {T : Set (Option κ → ℂ)} {r : ℕ}
+      {C : ℝ}
+    (cone : ∀ p ∈ T, ∀ c : ℂ, c ≠ 0 → c • p ∈ T)
+    (w667821 : ∀ p ∈ T, ∃ (φ : E → Option κ → ℂ) (e : E), AnalyticAt ℂ φ e ∧ φ e = p ∧
+      (∀ᶠ x in 𝓝 e, φ x ∈ T) ∧
+      ∀ v, fderiv ℂ φ e v ∘ some = 0 → v = 0)
+    (closed : ∀ p ∈ closure T, p none ≠ 0 → p ∈ T) (bound : ∀ p ∈ T, ‖p none‖ ≤ C * ‖p ∘ some‖)
+    (identity : ∀ G : MvPolynomial (Option κ) ℂ, ∀ p ∈ T, (∀ᶠ q in 𝓝[T] p, eval q G = 0) → ∀ q ∈ T,
+      eval q G = 0)
+    (dep : ∀ L : (Option κ → ℂ) →ₗ[ℂ] (Option τ → ℂ), ∃ P : MvPolynomial (Option τ) ℂ, P ≠ 0 ∧
+      P.IsHomogeneous r ∧
+      ∀ p ∈ T, eval (L p) P = 0) :
+    ∃ G : MvPolynomial (Option κ) ℂ, G.IsHomogeneous r ∧ G.coeff (Finsupp.single none r) ≠ 0 ∧
+      ∀ p ∈ T, eval p G = 0</pre></details><div class="docstring"><p class="stmt">Same as the previous theorem but with the closedness condition on p none ≠ 0 instead of p o ≠ 0.</p><p class="mean">Variant of the main vanishing result with closedness at_matrix_step_filtration_foundations the &#x27;none&#x27; coordinate.</p></div><div class="decl-meta small muted">lines 510–538 · proof 565 B · sig 1095 B · tags: multivariate-polynomial, homogeneous, cone, analytic-parametrization</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u169019" data-anchor="u169019">derivative_divisibility_at_root</a><a href="#u56626" data-anchor="u56626">linear_map_induces_mvpolynomial_ring_hom</a><a href="#u169020" data-anchor="u169020">schmidt_subspace_thue</a><a href="#u169021" data-anchor="u169021">eval_homogeneous_smul_multivariable_power_series_bounds</a><a href="#u169022" data-anchor="u169022">injective_linear_map_norm_bound_multivariable_power_series_bounds_3</a><a href="#u169023" data-anchor="u169023">submodule_norm_bound_via_projection</a><a href="#u169024" data-anchor="u169024">injective_composition_with_norm_bound</a><a href="#u58890" data-anchor="u58890">deriv_eval_mvPoly_zero</a><a href="#u169025" data-anchor="u169025">chain_rule_polynomial_eval_deriv</a><a href="#u169026" data-anchor="u169026">eval_smul_homogeneous_multivariable_power_series_bounds</a><a href="#u169027" data-anchor="u169027">homogeneous_component_vanishes_on_scaled_eval_multivariable_power_series_bounds</a><a href="#u169028" data-anchor="u169028">local_analytic_section_existence_multivariable_power_series_bounds</a><a href="#u169029" data-anchor="u169029">simple_root_derivative_kernel</a><a href="#u169030" data-anchor="u169030">homogeneous_vanishing_on_cone_multivariable_power_series_bounds_3</a><a href="#u169031" data-anchor="u169031">homogeneous_vanishing_main_case_o</a><a href="#u169032" data-anchor="u169032">homogeneous_vanishing_main_case_none</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

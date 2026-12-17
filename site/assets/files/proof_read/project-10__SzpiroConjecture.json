@@ -1,0 +1,147 @@
+{
+ "spine": "project-10__SzpiroConjecture",
+ "project": "project-10",
+ "statement": "SzpiroConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 8031,
+ "result": {
+  "statement_plain": "The public goal `SzpiroConjecture.Statement` is the conjunction `OverField ∧ ConstantComputable ∧ OverRationals`. The third conjunct `OverRationals` says: for every natural number `n`, every Weierstrass curve `W` over ℤ with `W.Δ ≠ 0` which is globally minimal (`IsGloballyMinimal W`), and every real `B` equal to `sizeRoot (1/(n+6)) (integerConstant (n+5)) (conductor (W.baseChange ℚ))`, one has `max (max |W.c₄|³ |W.c₆|²) (1728·|W.Δ|) ≤ B^12`. Here `sizeRoot ε K N = 6·(K·(36N)^(1+ε))^(1/(2(1-5ε)))`, `integerConstant n = tower 3 (12n+90)` with `tower` the iterated base-2 power tower, and `conductor` is the global conductor `∏ p^conductorExponent`, where `conductorExponent E = sInf (oggValues E)` is the local conductor exponent defined via Ogg–Šafarevič (Kodaira-type) models. The supplied spine proves only `OverRationals` (theorem `w266767.w765667`); `OverField` and `ConstantComputable` are not covered by any declaration shown.",
+  "proof_sketch": "**Step 1 — Anchor the public definitions to their internal twins.** A chain of identification lemmas translates each public definition into the opaque reference definitions used by the internal theory:\n- `w266767.w280367 : tower = w351061.w719260` (by `rfl`, both are the same two-case iterated power tower).\n- `w266767.w382389 : integerConstant = w439130.w363232.w704592` (by `funext`, unfold both sides, rewrite with `w280367`).\n- `w266767.w168392 : sizeRoot = w387988.w707298` (by `rfl`, identical closed formula).\n- `w266767.w049004 : IsGloballyMinimal = w387988.w588313` (by `rfl`, identical minimality quantifier).\n- `w266767.w333539 : oggValues = w387988.w007212.w125112` (by `funext`, `ext f`, and a case analysis matching each `KodairaSymbol` constructor — including the `typeIStar (n+1)` split into `0`/`succ` — with the corresponding `w594332` constructor; the auxiliary predicate identifications are bundled in `w266767.w685450`).\n- `w266767.w268921 : conductorExponent = w387988.w007212.w171622` (unfold both `sInf` definitions, rewrite with `w333539`).\n- `w266767.w716796 : conductor = w387988.w007212.v579723` (unfold both finite products, rewrite with `w268921`).\n\n**Step 2 — Restate the goal internally.** `w266767.w118672 : OverRationals = (fun n W hΔ hW B hB => (w066376 n W hΔ hW B hB).1)`, proved by unfolding `OverRationals` and rewriting with the four anchors `w716796`, `w382389`, `w168392`, `w049004`. This shows the public rational Szpiro statement is definitionally the first projection of the internal triple-conclusion theorem.\n\n**Step 3 — The core inequality.** `w439130.v850939.v215566.w066376` proves, for any globally minimal integral curve `W` with `W.Δ ≠ 0` and `B = w707298 (1/(n+6)) (w704592 (n+5)) (v579723 (W.baseChange ℚ))`, the conjunction: coefficient bound `≤ B^12`, a log bound `w217776 W ≤ log B`, and a divisor bound. Its proof substitutes `hB` and applies the engine `w322033 : w906181` with `ε = 1/(n+6)`, `K = w704592 (n+5)`, `N = v579723 (W.baseChange ℚ)`, supplying:\n- admissibility `w439130.w363232.w169102 (n+5) : w481361 (1/(n+6)) (w704592 (n+5))` (the ABC inequality `c ≤ K·radical(a·b·c)^(1+ε)` for all positive coprime `a,b` with `a+b=c`);\n- `0 < ε` by `positivity`;\n- `ε < 1/5` via `one_div_lt_one_div_of_lt` (since `1 < n+6` gives `1/(n+6) < 1 < 1/5`);\n- `1 ≤ K` via `Nat.one_le_two_pow` (a tower of 2s is ≥ 1).\n\n**Step 4 — The engine.** `w322033 : w906181` is `w190578 w137817 w174176`, where `w190578 : w146202 → w093067 → w906181` is `w689739 hdvd w704457`. The two arithmetic inputs are:\n- `w387988.w137817 : w146202` (conductor ≥ 1 and `curve_radical_bound W ∣ conductor`), obtained as `(w385480 w774172).1`;\n- `w387988.w174176 : w093067` (local conductor exponents bounded by `max 1 (padicValInt p Δ)` and the global conductor bounded by the divisor count of `|Δ|`), obtained as `w740392 w661081 w975168 w831795 w705368 w807861`.\nInside `w689739`, the divisibility yields `curve_radical_bound W ≤ N` and `1 ≤ curve_radical_bound W`; monotonicity of `w707298` in its third argument upgrades the bound from the radical to `N` (via `pow_le_pow_left₀`), the log bound comes from the explicit Szpiro bound theorem, and the divisor bound chains `conductor ≤ divisors.card ≤ (2k)^(2^k)·|Δ|^(1/k) ≤ (2k)^(2^k)·B^(12/k)`.\n\n**Step 5 — Constant admissibility.** `w169102 n := w398142 n`, where `w398142 : w773498` (i.e. `∀ n, w481361 (1/(n+1)) (w704592 n)`) is the first projection of `w439130.w873140.v942309 : w773498 ∧ w704086`, the deep number-theoretic proof that the explicit tower constant is admissible for every `ε = 1/(n+1)` (plus a companion logarithmic inequality).\n\n**Step 6 — Assembly.** `w266767.w765667 : SzpiroConjecture.OverRationals` is exactly `w118672.mpr fun n W hΔ hW B hB => (w066376 n W hΔ hW B hB).1`.\n\n**Step 7 — Remaining conjuncts.** No declaration in the supplied material proves `OverField` or `ConstantComputable`, and no declaration assembles the full conjunction `Statement`; those components are gaps.",
+  "key_lemmas": [
+   {
+    "lean": "w266767.w280367",
+    "claim": "tower = w351061.w719260 (iterated power tower), by rfl.",
+    "role": "Anchor identifying the tower function."
+   },
+   {
+    "lean": "w266767.w382389",
+    "claim": "integerConstant = w439130.w363232.w704592, by funext/unfold/rw with w280367.",
+    "role": "Identifies the explicit constant K used in B."
+   },
+   {
+    "lean": "w266767.w168392",
+    "claim": "sizeRoot = w387988.w707298, by rfl.",
+    "role": "Identifies the bounding expression."
+   },
+   {
+    "lean": "w266767.w049004",
+    "claim": "IsGloballyMinimal = w387988.w588313, by rfl.",
+    "role": "Identifies the minimality hypothesis."
+   },
+   {
+    "lean": "w266767.w333539",
+    "claim": "oggValues = w387988.w007212.w125112, by a constructor-by-constructor case analysis on KodairaSymbol vs w594332.",
+    "role": "Identifies the Ogg–Šafarevič candidate set."
+   },
+   {
+    "lean": "w266767.w268921",
+    "claim": "conductorExponent = w387988.w007212.w171622, by unfold and rw with w333539.",
+    "role": "Identifies the local conductor exponent."
+   },
+   {
+    "lean": "w266767.w716796",
+    "claim": "conductor = w387988.w007212.v579723, by unfold and rw with w268921.",
+    "role": "Identifies the global conductor."
+   },
+   {
+    "lean": "w266767.w118672",
+    "claim": "OverRationals = (fun n W hΔ hW B hB => (w066376 n W hΔ hW B hB).1), by unfold and rewriting with the four anchors.",
+    "role": "Bridge from the public statement to the internal theorem."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w066376",
+    "claim": "For globally minimal W over ℤ with Δ ≠ 0 and B = w707298 (1/(n+6)) (w704592 (n+5)) (v579723 (W.baseChange ℚ)): coefficient bound ≤ B^12, plus log and divisor bounds.",
+    "role": "The actual Szpiro inequality; only its first component is used."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w322033",
+    "claim": "w906181 (the conjectural height/conductor bound engine), as w190578 w137817 w174176.",
+    "role": "Main engine supplying the inequality."
+   },
+   {
+    "lean": "w387988.w190578",
+    "claim": "w146202 → w093067 → w906181, via w689739.",
+    "role": "Combines the two arithmetic inputs into the engine."
+   },
+   {
+    "lean": "w387988.w137817",
+    "claim": "w146202 (conductor ≥ 1 and curve_radical_bound W ∣ conductor), as (w385480 w774172).1.",
+    "role": "Arithmetic input 1: conductor divisibility."
+   },
+   {
+    "lean": "w387988.w174176",
+    "claim": "w093067 (local conductor-exponent bounds and divisor-count bound), as w740392 w661081 w975168 w831795 w705368 w807861.",
+    "role": "Arithmetic input 2: conductor bounds."
+   },
+   {
+    "lean": "w439130.w363232.w169102",
+    "claim": "∀ n, w481361 (1/(n+1)) (w704592 n), as w398142 n.",
+    "role": "Admissibility of the explicit constant for ε = 1/(n+6)."
+   },
+   {
+    "lean": "w439130.w398142",
+    "claim": "w773498 (∀ n, w481361 (1/(n+1)) (w704592 n)), as w873140.v942309.1.",
+    "role": "Deep proof of constant admissibility."
+   },
+   {
+    "lean": "w439130.w873140.v942309",
+    "claim": "w773498 ∧ w704086 (admissibility plus a companion logarithmic inequality).",
+    "role": "Root of the admissibility chain; internals opaque."
+   },
+   {
+    "lean": "w266767.w765667",
+    "claim": "OverRationals, as w118672.mpr applied to the first components of w066376.",
+    "role": "Top-level proved theorem in the spine."
+   }
+  ],
+  "proof_techniques": [
+   "Defitional identification (rfl) of public definitions with internal reference definitions, plus funext/unfold/rw chains for the non-definitional ones.",
+   "Case analysis on inductive types (KodairaSymbol constructors, including the typeIStar 0/succ split) to match two parallel definitions of the Ogg candidate set.",
+   "Application of a conjectural engine w906181 assembled from two arithmetic inputs (conductor divisibility and conductor bounds).",
+   "Monotonicity of the bounding expression in N to upgrade a radical bound to the conductor bound (pow_le_pow_left₀).",
+   "Elementary side-condition arithmetic: positivity, one_div_lt_one_div_of_lt for ε < 1/5, Nat.one_le_two_pow for K ≥ 1.",
+   "Projection (.1) of a conjunction to extract the needed coefficient bound from the triple-conclusion theorem."
+  ],
+  "verbosity_notes": [
+   "w266767.w118672 and w266767.w716796 use `first | (rw [...]; done) | (rw [...]; rfl)` — the duplicated tactic chain with done/rfl fallback is pure boilerplate; a single `rw [...]` (or `rfl` if definitional unfolding suffices) would do.",
+   "w266767.w685450 bundles six rfl identifications of auxiliary predicates; it is not actually used by the proof of w333539 (which does the case analysis directly), so it is unused padding relative to the spine.",
+   "w439130.v850939.v215566.w066376 proves three conclusions (coefficient, log, divisor bounds) but only the first is consumed by w765667; the extra two are harmless surplus.",
+   "The anchor lemmas w280367, w168392, w049004 are one-line `rfl` statements; the chain w382389 → w280367, w268921 → w333539, w716796 → w268921 is a mechanical translation layer that could be collapsed if the public definitions were stated directly in terms of the references.",
+   "w333539 is a long but purely mechanical 16-case constructor correspondence; it carries no mathematical difficulty beyond checking that the two Ogg encodings agree."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w266767.w118672",
+    "why": "The `first | rw; done | rw; rfl` wrapper is redundant; the equality is likely provable by `rfl` after `unfold SzpiroConjecture.OverRationals` since all four anchors are rfl/definitional, or by a single `rw`."
+   },
+   {
+    "lean": "w266767.w716796",
+    "why": "Same `first | rw; done | rw; rfl` boilerplate; a single rewrite with w268921 (or rfl) suffices."
+   },
+   {
+    "lean": "w266767.w685450",
+    "why": "Bundles six rfl predicate identifications that are never invoked by the rest of the spine; can be deleted or inlined where needed."
+   },
+   {
+    "lean": "w439130.v850939.v215566.w066376",
+    "why": "Proves a conjunction of three bounds while only the first is used; a specialized version returning just the coefficient bound would remove the unused log/divisor machinery from the critical path."
+   }
+  ],
+  "remaining_gaps": [
+   "The supplied spine proves only OverRationals (w266767.w765667); no declarations for OverField or ConstantComputable are given, so the full conjunction Statement is not covered by the material shown.",
+   "The deep internals of the admissibility proof w439130.w873140.v942309 (via inductive_two_properties_conclusion) and of the engine w387988.w689739 remain opaque; only their statements are known.",
+   "The exact target of the intermediate analytic property (w716492 / implies_w716492_from_w481361) is not visible in the supplied source.",
+   "Whether Statement is assembled elsewhere (e.g. in a Statements/*Proved* file not shown) is unknown."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 19510,
+  "total_tokens": 25860,
+  "completion_tokens": 6350,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1794
+  }
+ },
+ "finish_reason": "stop"
+}

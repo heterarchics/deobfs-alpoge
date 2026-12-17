@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/one_approximation_rational_bounds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/one_approximation_rational_bounds.lean (project-11; old path P/M18486.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M18486.lean" data-proposed="Modules/one_approximation_rational_bounds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/one_approximation_rational_bounds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/one_approximation_rational_bounds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M18486.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/one_approximation_rational_bounds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M18486.lean</code> · old module <code>P.M18486</code> · proposed module <code>Modules.one_approximation_rational_bounds</code></p>
+  <div class="module-badges">
+    <span class="pill">13 declarations</span>
+    <span class="pill">297 lines</span>
+    <span class="pill">15,649 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/bad_set_cardinality_bound.html">Modules/bad_set_cardinality_bound.lean</a> <span class="small muted">old: P/M63410.lean</span></li><li><a href="../../../docs/project-11/Modules/eval_eq_aeval_sum_elim_rat.html">Modules/eval_eq_aeval_sum_elim_rat.lean</a> <span class="small muted">old: P/M01074.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/degree_bound_transfer_holds.html">Modules/degree_bound_transfer_holds.lean</a> <span class="small muted">old: P/M64747.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">13</span></h3><ul><li><a href="#u119018"><span class="mini-kind">theorem</span> one_approximation_rational_bounds</a></li><li><a href="#u119019"><span class="mini-kind">theorem</span> X_approximation_rational_bounds</a></li><li><a href="#u229909"><span class="mini-kind">theorem</span> det_degree_bound_height_and_degree_bounds</a></li><li><a href="#u229910"><span class="mini-kind">theorem</span> upper_bound_pair_inequality</a></li><li><a href="#u62619"><span class="mini-kind">theorem</span> aeval_preserves_approximation</a></li><li><a href="#u229911"><span class="mini-kind">theorem</span> height_precomposition</a></li><li><a href="#u229912"><span class="mini-kind">theorem</span> height_divide_by_nonzero</a></li><li><a href="#u229913"><span class="mini-kind">theorem</span> height_of_evaluation_map</a></li><li><a href="#u119026"><span class="mini-kind">theorem</span> card_index_type_bound</a></li><li><a href="#u119027"><span class="mini-kind">theorem</span> card_index_type_bound_v2</a></li><li><a href="#u229914"><span class="mini-kind">theorem</span> height_of_rational_function</a></li><li><a href="#u229915"><span class="mini-kind">theorem</span> height_of_structured_values</a></li><li><a href="#u229916"><span class="mini-kind">theorem</span> main_height_theorem_bounded_height_main_theorem</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u119018" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u119018">one_approximation_rational_bounds</a><code class="decl-old">w439130.v274497.v827334.w616800.w002415</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem one_approximation_rational_bounds (hB : bounded_poly_closure_properties) {τ : Type} (g : ℕ) : v992012 g (1 : MvPolynomial τ ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w002415 (hB : w450958) {τ : Type} (g : ℕ) : v992012 g (1 : MvPolynomial τ ℤ)</pre></details><div class="docstring"><p class="stmt">The constant_polynomial_degree_bound_instances polynomial 1 satisfies property ball_containment_prop for any g.</p><p class="mean">Base case: the unit polynomial satisfies the divisibility property.</p></div><div class="decl-meta small muted">lines 16–18 · proof 86 B · sig 91 B · tags: multivariate polynomial, divisibility, base case</div></section><section class="decl" id="u119019" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u119019">X_approximation_rational_bounds</a><code class="decl-old">w439130.v274497.v827334.w616800.w721313</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem X_approximation_rational_bounds (hB : bounded_poly_closure_properties) {τ : Type} (i : τ) : v992012 1 (X i : MvPolynomial τ ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w721313 (hB : w450958) {τ : Type} (i : τ) : v992012 1 (X i : MvPolynomial τ ℤ)</pre></details><div class="docstring"><p class="stmt">Each variable X i satisfies property ball_containment_prop for exponent 1.</p><p class="mean">Base case: variables satisfy the divisibility property.</p></div><div class="decl-meta small muted">lines 20–22 · proof 36 B · sig 92 B · tags: multivariate polynomial, divisibility, variable</div></section><section class="decl" id="u229909" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229909">det_degree_bound_height_and_degree_bounds</a><code class="decl-old">w403962.w820376.v477383.w616800.w975226</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem det_degree_bound_height_and_degree_bounds (hB : bounded_poly_closure_properties) {τ ι : Type} [Fintype ι] [DecidableEq ι] {g : ℕ}
+    (M : Matrix ι ι (MvPolynomial τ ℤ)) (h : ∀ i j, v992012 g (M i j)) :
+        v992012 (card ι * (g + card ι)) M.det</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w975226 (hB : w450958) {τ ι : Type} [Fintype ι] [DecidableEq ι] {g : ℕ}
+    (M : Matrix ι ι (MvPolynomial τ ℤ)) (h : ∀ i j, v992012 g (M i j)) :
+        v992012 (card ι * (g + card ι)) M.det</pre></details><div class="docstring"><p class="stmt">If every entry of a matrix M over multivariate polynomials has degree ≤ g, then det_growth_bound_algebra(M) has degree ≤ card(ι)*(g+card(ι)).</p><p class="mean">Bounds the degree of a matrix determinant by matrix size and entry degree.</p></div><div class="decl-meta small muted">lines 24–28 · proof 57 B · sig 214 B · tags: determinant, degree bound, matrix, polynomial</div></section><section class="decl" id="u229910" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229910">upper_bound_pair_inequality</a><code class="decl-old">w403962.w820376.v477383.w616800.w684501</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem upper_bound_pair_inequality (N g W D l&#x27; : ℕ) :
+    aux_bound_ng N g + g + 1 ≤ height_bound_expression_height_bound_main_4 N g W D l&#x27; ∧ ∀ n ≤ N, n * (2 * g + n) ≤
+        height_bound_expression_height_bound_main_4 N g W D l&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w684501 (N g W D l&#x27; : ℕ) :
+    w023100 N g + g + 1 ≤ w085921 N g W D l&#x27; ∧ ∀ n ≤ N, n * (2 * g + n) ≤
+        w085921 N g W D l&#x27;</pre></details><div class="docstring"><p class="stmt">Establishes that aux_bound_ng(N,g)+g+1 ≤ height_bound_expression_height_bound_main_4(N,g,vojta_zmod_two_field,D,l&#x27;) and that n*(2g+n) ≤ height_bound_expression_height_bound_main_4 for all n ≤ N.</p><p class="mean">Provides two lower bounds_semiabelian on the quantity height_bound_expression_w085921.</p></div><div class="decl-meta small muted">lines 30–43 · proof 397 B · sig 148 B · tags: inequality, bound, natural numbers</div></section><section class="decl" id="u62619" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u62619">aeval_preserves_approximation</a><code class="decl-old">w439130.v262029.w988133.v477383.w616800.w968304</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem aeval_preserves_approximation (hB : bounded_poly_closure_properties) {τ : Type} {g : ℕ} (w : τ → ℚ) {P : MvPolynomial τ ℤ}
+    (hP : v992012 g P) : bounded_rational_expression g w (aeval w P)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w968304 (hB : w450958) {τ : Type} {g : ℕ} (w : τ → ℚ) {P : MvPolynomial τ ℤ}
+    (hP : v992012 g P) : w913216 g w (aeval w P)</pre></details><div class="docstring"><p class="stmt">Under hypothesis bounded_poly_closure_properties, if P has property ball_containment_prop g, then evaluating P at_matrix_step_filtration_foundations w preserves property bounded_rational_expression.</p><p class="mean">Shows that polynomial evaluation preserves a certain approximation_predicate_transfer_bounds property.</p></div><div class="decl-meta small muted">lines 45–48 · proof 53 B · sig 145 B · tags: polynomial, evaluation, approximation</div></section><section class="decl" id="u229911" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229911">height_precomposition</a><code class="decl-old">w403962.w820376.v477383.w616800.w926688</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_precomposition (hB : bounded_poly_closure_properties) {τ τ&#x27; : Type} {g : ℕ} (w : τ&#x27; → ℚ) (f : τ → τ&#x27;) {y : ℚ}
+    (hy : bounded_rational_expression g (w ∘ f) y) : bounded_rational_expression g w y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w926688 (hB : w450958) {τ τ&#x27; : Type} {g : ℕ} (w : τ&#x27; → ℚ) (f : τ → τ&#x27;) {y : ℚ}
+    (hy : w913216 g (w ∘ f) y) : w913216 g w y</pre></details><div class="docstring"><p class="stmt">If y has height ≤ g with respect to w∘f, then y also has height ≤ g with respect to w.</p><p class="mean">Height bound is preserved under precomposition of the weight function.</p></div><div class="decl-meta small muted">lines 50–56 · proof 195 B · sig 151 B · tags: height, precomposition, rational numbers</div></section><section class="decl" id="u229912" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229912">height_divide_by_nonzero</a><code class="decl-old">w403962.w820376.v477383.w616800.w770396</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_divide_by_nonzero (hB : bounded_poly_closure_properties) {τ : Type} {g : ℕ} {w : τ → ℚ} {y : ℚ}
+    (hy : bounded_rational_expression g w y) (i : τ)
+    (hi : w i ≠ 0) : bounded_rational_expression (g + 1) w (y / w i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w770396 (hB : w450958) {τ : Type} {g : ℕ} {w : τ → ℚ} {y : ℚ}
+    (hy : w913216 g w y) (i : τ)
+    (hi : w i ≠ 0) : w913216 (g + 1) w (y / w i)</pre></details><div class="docstring"><p class="stmt">If y has height ≤ g w.r.t. w and w(i) ≠ 0, then y/w(i) has height ≤ g+1 w.r.t. w.</p><p class="mean">Dividing by a nonzero weight value increases the height bound by one.</p></div><div class="decl-meta small muted">lines 58–67 · proof 270 B · sig 165 B · tags: height, division, rational numbers</div></section><section class="decl" id="u229913" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229913">height_of_evaluation_map</a><code class="decl-old">w403962.w820376.v477383.w616800.w217406</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=74">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_of_evaluation_map (hB : bounded_poly_closure_properties) (hT : rational_approximation_height_bound) (hS : 𝓛.v074912 g)
+    (w552858 : 𝓛.w588642 x V A)
+    (hν : ∀ b l, bounded_rational_expression g (Sum.elim c&#x27; x) (ν b l)) (k : v115311 (σ ⊕ Fin r) s 𝓛.s r&#x27;) :
+    bounded_rational_expression (aux_bound_ng (card σ + r) g + g + 1) (Sum.elim (Sum.elim 𝓛.c c&#x27;) x)
+      (w238639 (data_structure_from_components ε x V A ν) k)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w217406 (hB : w450958) (hT : w319058) (hS : 𝓛.v074912 g)
+    (w552858 : 𝓛.w588642 x V A)
+    (hν : ∀ b l, w913216 g (Sum.elim c&#x27; x) (ν b l)) (k : v115311 (σ ⊕ Fin r) s 𝓛.s r&#x27;) :
+    w913216 (w023100 (card σ + r) g + g + 1) (Sum.elim (Sum.elim 𝓛.c c&#x27;) x)
+      (w238639 (w426520 ε x V A ν) k)</pre></details><div class="docstring"><p class="stmt">Under various hypotheses, the evaluation of a constructed map at_matrix_step_filtration_foundations index k_flat_polynomial_setup has height bounded by aux_bound_ng(card σ + r, g) + g + 1.</p><p class="mean">Bounds the height of values produced by a structured evaluation map.</p></div><div class="decl-meta small muted">lines 74–99 · proof 1001 B · sig 322 B · tags: height, evaluation, bounded map</div></section><section class="decl" id="u119026" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u119026">card_index_type_bound</a><code class="decl-old">w439130.v274497.v827334.w616800.w689006</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=102">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem card_index_type_bound (hs : s = card σ) (hs&#x27; : 𝓛.s ≤ card σ) (hr&#x27; : r&#x27; ≤ card σ) :
+    card (v115311 (σ ⊕ Fin r) s 𝓛.s r&#x27;) ≤ 3 * (card σ + r + 1) ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w689006 (hs : s = card σ) (hs&#x27; : 𝓛.s ≤ card σ) (hr&#x27; : r&#x27; ≤ card σ) :
+    card (v115311 (σ ⊕ Fin r) s 𝓛.s r&#x27;) ≤ 3 * (card σ + r + 1) ^ 2</pre></details><div class="docstring"><p class="stmt">The cardinality of index_type_sum_main_multivariable_approximation (σ ⊕ Fin r) s 𝓛.s r&#x27; is at_matrix_step_filtration_foundations most 3*(card σ + r + 1)².</p><p class="mean">Provides a quadratic upper bound on the size of an index type.</p></div><div class="decl-meta small muted">lines 102–109 · proof 209 B · sig 163 B · tags: cardinality, bound, index_type</div></section><section class="decl" id="u119027" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u119027">card_index_type_bound_v2</a><code class="decl-old">w439130.v274497.v827334.w616800.w559675</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=112">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem card_index_type_bound_v2 (hr&#x27; : r&#x27; ≤ card σ) :
+    card (index_type_for_evaluation (σ ⊕ Fin r) r&#x27; r) ≤ (card σ + r) * (card σ + r) + 4 * (card σ + r) + 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w559675 (hr&#x27; : r&#x27; ≤ card σ) :
+    card (v696134 (σ ⊕ Fin r) r&#x27; r) ≤ (card σ + r) * (card σ + r) + 4 * (card σ + r) + 2</pre></details><div class="docstring"><p class="stmt">The cardinality of triple_index_type_filtered_polynomial_evaluation (σ ⊕ Fin r) r&#x27; r is at_matrix_step_filtration_foundations most (card σ + r)² + 4*(card σ + r) + 2.</p><p class="mean">Provides a quadratic upper bound on another index type&#x27;s size.</p></div><div class="decl-meta small muted">lines 112–117 · proof 204 B · sig 138 B · tags: cardinality, bound, index_type</div></section><section class="decl" id="u229914" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229914">height_of_rational_function</a><code class="decl-old">w403962.w820376.v477383.w616800.w874534</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=119">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_of_rational_function (hB : bounded_poly_closure_properties) (hT : rational_approximation_height_bound) (hQ : height_bound_for_rational_function_bounded_height_main_theorem_2)
+    (hS : 𝓛.v074912 g)
+    (w552858 : 𝓛.w588642 x V A) (hν : ∀ b l, bounded_rational_expression g (Sum.elim c&#x27; x) (ν b l)) (hr&#x27; : r&#x27; ≤ card σ)
+    (W D l&#x27; b : ℕ)
+    {y : ℚ} (P Q : MvPolynomial (v115311 (σ ⊕ Fin r) s 𝓛.s r&#x27;) ℤ) (hP : v992012 b P)
+    (hQb : v992012 b Q)
+    (hb : b ≤ aux_bound_nwdl (card σ + r) W D l&#x27; + aux_bound_ng (card σ + r) g)
+    (w883883 : y = aeval (w238639 (data_structure_from_components ε x V A ν)) P / aeval (w238639 (data_structure_from_components ε x V A ν)) Q)
+    (hy : y ≠ 0) :
+    bounded_rational_expression (height_bound_expression_height_bound_main_4 (card σ + r) g W D l&#x27;) (Sum.elim (Sum.elim 𝓛.c c&#x27;) x) y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w874534 (hB : w450958) (hT : w319058) (hQ : w344055)
+    (hS : 𝓛.v074912 g)
+    (w552858 : 𝓛.w588642 x V A) (hν : ∀ b l, w913216 g (Sum.elim c&#x27; x) (ν b l)) (hr&#x27; : r&#x27; ≤ card σ)
+    (W D l&#x27; b : ℕ)
+    {y : ℚ} (P Q : MvPolynomial (v115311 (σ ⊕ Fin r) s 𝓛.s r&#x27;) ℤ) (hP : v992012 b P)
+    (hQb : v992012 b Q)
+    (hb : b ≤ w988167 (card σ + r) W D l&#x27; + w023100 (card σ + r) g)
+    (w883883 : y = aeval (w238639 (w426520 ε x V A ν)) P / aeval (w238639 (w426520 ε x V A ν)) Q)
+    (hy : y ≠ 0) :
+    w913216 (w085921 (card σ + r) g W D l&#x27;) (Sum.elim (Sum.elim 𝓛.c c&#x27;) x) y</pre></details><div class="docstring"><p class="stmt">If y is a nonzero ratio of polynomial evaluations with degree bounds_semiabelian b, then y has height ≤ height_bound_expression_height_bound_main_4(card σ + r, g, vojta_zmod_two_field, D, l&#x27;).</p><p class="mean">Bounds the height of a rational function evaluated at_matrix_step_filtration_foundations a structured point.</p></div><div class="decl-meta small muted">lines 119–155 · proof 1439 B · sig 613 B · tags: height, rational function, polynomial evaluation</div></section><section class="decl" id="u229915" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229915">height_of_structured_values</a><code class="decl-old">w403962.w820376.v477383.w616800.w395117</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=157">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_of_structured_values (hB : bounded_poly_closure_properties) (hT : rational_approximation_height_bound) (hQ : height_bound_for_rational_function_bounded_height_main_theorem_2)
+    (hN : ring_homomorphism_compatibility_bounded_height_main_theorem)
+    (hC : bounded_height_of_kappa_constructions) (hS : 𝓛.v074912 g) (w552858 : 𝓛.w588642 x V A)
+    (hν : ∀ b l, bounded_rational_expression g (Sum.elim c&#x27; x) (ν b l))
+    (hr&#x27; : r&#x27; ≤ card σ) (D W l&#x27; : ℕ) (κ : w289150 σ s 𝓛.s r)
+    (hκ : κ.place_good_condition (data_structure_from_components ε x V A ν) W) {y : ℚ}
+    (hy0 : y ≠ 0) (hy : y = κ.v929462 (data_structure_from_components ε x V A ν) ∨
+      (∃ i, y = κ.reduction_leading_minor (data_structure_from_components ε x V A ν) i) ∨ y =
+      (κ.w464261 (data_structure_from_components ε x V A ν) D W l&#x27;).1 / (κ.w464261 (data_structure_from_components ε x V A ν) D W l&#x27;).2.1 ∨ ∃ i, y =
+      (κ.v493246 (data_structure_from_components ε x V A ν) i).1 / (κ.v493246 (data_structure_from_components ε x V A ν) i).2.1) :
+    bounded_rational_expression (height_bound_expression_height_bound_main_4 (card σ + r) g W D l&#x27;) (Sum.elim (Sum.elim 𝓛.c c&#x27;) x) y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w395117 (hB : w450958) (hT : w319058) (hQ : w344055)
+    (hN : w613565)
+    (hC : w555524) (hS : 𝓛.v074912 g) (w552858 : 𝓛.w588642 x V A)
+    (hν : ∀ b l, w913216 g (Sum.elim c&#x27; x) (ν b l))
+    (hr&#x27; : r&#x27; ≤ card σ) (D W l&#x27; : ℕ) (κ : w289150 σ s 𝓛.s r)
+    (hκ : κ.v703907 (w426520 ε x V A ν) W) {y : ℚ}
+    (hy0 : y ≠ 0) (hy : y = κ.v929462 (w426520 ε x V A ν) ∨
+      (∃ i, y = κ.v408170 (w426520 ε x V A ν) i) ∨ y =
+      (κ.w464261 (w426520 ε x V A ν) D W l&#x27;).1 / (κ.w464261 (w426520 ε x V A ν) D W l&#x27;).2.1 ∨ ∃ i, y =
+      (κ.v493246 (w426520 ε x V A ν) i).1 / (κ.v493246 (w426520 ε x V A ν) i).2.1) :
+    w913216 (w085921 (card σ + r) g W D l&#x27;) (Sum.elim (Sum.elim 𝓛.c c&#x27;) x) y</pre></details><div class="docstring"><p class="stmt">Under additional hypotheses, any y arising from specific constructions (κ outputs, ratios, indexed values) has height ≤ height_bound_expression_w085921.</p><p class="mean">Bounds height for values produced by a structured family κ.</p></div><div class="decl-meta small muted">lines 157–185 · proof 1091 B · sig 750 B · tags: height, structured values, bounded family</div></section><section class="decl" id="u229916" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229916">main_height_theorem_bounded_height_main_theorem</a><code class="decl-old">w403962.w820376.v477383.w182030</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M18486.lean&amp;line=190">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_height_theorem_bounded_height_main_theorem : hypothesis_chain_one_implies_bad_set_bound</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w182030 : w616800</pre></details><div class="docstring"><p class="stmt">States the main result hypothesis_chain_one_implies_bad_set_bound, assembling the preceding height bounds_semiabelian into a final theorem.</p><p class="mean">The culminating theorem of this section on height bounds.</p></div><div class="decl-meta small muted">lines 190–309 · proof 6908 B · sig 26 B · tags: height, main theorem, assembly</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u119018" data-anchor="u119018">one_approximation_rational_bounds</a><a href="#u119019" data-anchor="u119019">X_approximation_rational_bounds</a><a href="#u229909" data-anchor="u229909">det_degree_bound_height_and_degree_bounds</a><a href="#u229910" data-anchor="u229910">upper_bound_pair_inequality</a><a href="#u62619" data-anchor="u62619">aeval_preserves_approximation</a><a href="#u229911" data-anchor="u229911">height_precomposition</a><a href="#u229912" data-anchor="u229912">height_divide_by_nonzero</a><a href="#u229913" data-anchor="u229913">height_of_evaluation_map</a><a href="#u119026" data-anchor="u119026">card_index_type_bound</a><a href="#u119027" data-anchor="u119027">card_index_type_bound_v2</a><a href="#u229914" data-anchor="u229914">height_of_rational_function</a><a href="#u229915" data-anchor="u229915">height_of_structured_values</a><a href="#u229916" data-anchor="u229916">main_height_theorem_bounded_height_main_theorem</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

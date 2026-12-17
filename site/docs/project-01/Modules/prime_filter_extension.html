@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/prime_filter_extension.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/prime_filter_extension.lean (project-01; old path P/M91111.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M91111.lean" data-proposed="Modules/prime_filter_extension.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/prime_filter_extension.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/prime_filter_extension.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M91111.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/prime_filter_extension.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M91111.lean</code> · old module <code>P.M91111</code> · proposed module <code>Modules.prime_filter_extension</code></p>
+  <div class="module-badges">
+    <span class="pill">6 declarations</span>
+    <span class="pill">97 lines</span>
+    <span class="pill">8,847 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/value_group_of_poly.html">Modules/value_group_of_poly.lean</a> <span class="small muted">old: P/M19671.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/top_level_export_538605.html">Modules/top_level_export_538605.lean</a> <span class="small muted">old: P/M33702.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">6</span></h3><ul><li><a href="#u116240"><span class="mini-kind">theorem</span> prime_filter_extension</a></li><li><a href="#u116241"><span class="mini-kind">theorem</span> eval_succ_cons_compat</a></li><li><a href="#u116242"><span class="mini-kind">theorem</span> integral_dependence_bounded_degree</a></li><li><a href="#u116243"><span class="mini-kind">theorem</span> linear_dependence_finite_set</a></li><li><a href="#u116244"><span class="mini-kind">theorem</span> covering_number_bound_coefficient_valuation_bound</a></li><li><a href="#u116245"><span class="mini-kind">theorem</span> main_theorem_assembly_coefficient_valuation_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u116240" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u116240">prime_filter_extension</a><code class="decl-old">w258468.w078525.w724553</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M91111.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem prime_filter_extension {ι : Type} (Z : Set (ι → k)) (ne : Z.Nonempty) (h : ∀ A B : MvPolynomial ι k, (∀ x ∈ Z, eval x (A * B) = 0) → (∀ x ∈ Z, eval x A = 0) ∨ ∀ x ∈ Z, eval x B = 0) :
+    ∃ (L : Type) (_ : Field L) (_ : Algebra k L) (ξ : ι → L), ∀ P, aeval ξ P = 0 ↔ ∀ x ∈ Z, eval x P = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w724553 {ι : Type} (Z : Set (ι → k)) (ne : Z.Nonempty) (h : ∀ A B : MvPolynomial ι k, (∀ x ∈ Z, eval x (A * B) = 0) → (∀ x ∈ Z, eval x A = 0) ∨ ∀ x ∈ Z, eval x B = 0) :
+    ∃ (L : Type) (_ : Field L) (_ : Algebra k L) (ξ : ι → L), ∀ P, aeval ξ P = 0 ↔ ∀ x ∈ Z, eval x P = 0</pre></details><div class="docstring"><p class="stmt">If Z is a nonempty set of points where products vanishing implies a factor vanishes, then there exists a field_witt_vector_filtration_main extension where the ideal of Z is principal.</p><p class="mean">Constructs a field_witt_vector_filtration_main extension realizing a prime filter of polynomial vanishing sets.</p></div><div class="decl-meta small muted">lines 11–19 · proof 740 B · sig 320 B · tags: algebraic geometry, field extension, ideal</div></section><section class="decl" id="u116241" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u116241">eval_succ_cons_compat</a><code class="decl-old">w258468.w078525.w271801</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M91111.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_succ_cons_compat {L : Type} [CommRing L] [Algebra k L] {n : ℕ} (x : L) (y : Fin n → L) (A : MvPolynomial (Fin (n + 1)) k) :
+    (finSuccEquiv k n A).eval₂ (aeval y : MvPolynomial (Fin n) k →ₐ[k] L).toRingHom x = aeval (Fin.cons x y : Fin (n + 1) → L) A</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w271801 {L : Type} [CommRing L] [Algebra k L] {n : ℕ} (x : L) (y : Fin n → L) (A : MvPolynomial (Fin (n + 1)) k) :
+    (finSuccEquiv k n A).eval₂ (aeval y : MvPolynomial (Fin n) k →ₐ[k] L).toRingHom x = aeval (Fin.cons x y : Fin (n + 1) → L) A</pre></details><div class="docstring"><p class="stmt">Evaluating a polynomial via finSuccEquiv and then substituting is equivalent to direct evaluation at_matrix_step_filtration_foundations the consed tuple.</p><p class="mean">Compatibility of polynomial evaluation with variable succession and cons.</p></div><div class="decl-meta small muted">lines 21–30 · proof 345 B · sig 264 B · tags: polynomial, evaluation, algebra</div></section><section class="decl" id="u116242" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u116242">integral_dependence_bounded_degree</a><code class="decl-old">w258468.w078525.w025910</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M91111.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integral_dependence_bounded_degree {L : Type} [Field L] [Algebra k L] {n c : ℕ} {y : Fin n → L} (hy : AlgebraicIndependent k y) {x : L} (hx : IsIntegral (Algebra.adjoin k (range y)) x)
+    (rel : ¬ AlgebraicIndependent k (Fin.cons x y : Fin (n + 1) → L) → ∃ A ≠ (0 : MvPolynomial (Fin (n + 1)) k), A.totalDegree ≤ c ∧ aeval (Fin.cons x y : Fin (n + 1) → L) A = 0) :
+    ∃ (M : MvPolynomial (Fin (n + 1)) k) (T : Finset k), T.card ≤ c ∧ aeval (Fin.cons x y : Fin (n + 1) → L) M = 0 ∧ ∀ a : k, aeval (Fin.cons a 0 : Fin (n + 1) → k) M = 0 → a ∈ T</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w025910 {L : Type} [Field L] [Algebra k L] {n c : ℕ} {y : Fin n → L} (hy : AlgebraicIndependent k y) {x : L} (hx : IsIntegral (Algebra.adjoin k (range y)) x)
+    (rel : ¬ AlgebraicIndependent k (Fin.cons x y : Fin (n + 1) → L) → ∃ A ≠ (0 : MvPolynomial (Fin (n + 1)) k), A.totalDegree ≤ c ∧ aeval (Fin.cons x y : Fin (n + 1) → L) A = 0) :
+    ∃ (M : MvPolynomial (Fin (n + 1)) k) (T : Finset k), T.card ≤ c ∧ aeval (Fin.cons x y : Fin (n + 1) → L) M = 0 ∧ ∀ a : k, aeval (Fin.cons a 0 : Fin (n + 1) → k) M = 0 → a ∈ T</pre></details><div class="docstring"><p class="stmt">If an integral element creates a degree-bounded algebraic relation, then its minimal polynomial has bounded-degree coefficients in a finite set.</p><p class="mean">Bounds the coefficients of a polynomial relation for an integral element.</p></div><div class="decl-meta small muted">lines 32–47 · proof 1517 B · sig 563 B · tags: algebraic independence, integrality, polynomial</div></section><section class="decl" id="u116243" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u116243">linear_dependence_finite_set</a><code class="decl-old">w258468.w078525.v892529</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M91111.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_dependence_finite_set {L : Type} [Field L] [Algebra k L] {N n c : ℕ} {ξ : Fin N → L} (a : Fin n → Fin N → k) (hy : AlgebraicIndependent k fun i =&gt; ∑ j, a i j • ξ j)
+    (hx : ∀ l, IsIntegral (Algebra.adjoin k (range fun i =&gt; ∑ j, a i j • ξ j)) (ξ l))
+    (rel : ∀ w : Fin (n + 1) → L, (∀ i, w i ∈ Submodule.span k (range ξ)) → ¬ AlgebraicIndependent k w → ∃ A ≠ (0 : MvPolynomial (Fin (n + 1)) k), A.totalDegree ≤ c ∧ aeval w A = 0) :
+    ∃ S : Finset (Fin N → k), S.card ≤ c ^ N ∧ ∀ s : Fin N → k, (∀ P : MvPolynomial (Fin N) k, aeval ξ P = 0 → aeval s P = 0) → (∀ i, ∑ j, a i j * s j = 0) → s ∈ S</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v892529 {L : Type} [Field L] [Algebra k L] {N n c : ℕ} {ξ : Fin N → L} (a : Fin n → Fin N → k) (hy : AlgebraicIndependent k fun i =&gt; ∑ j, a i j • ξ j)
+    (hx : ∀ l, IsIntegral (Algebra.adjoin k (range fun i =&gt; ∑ j, a i j • ξ j)) (ξ l))
+    (rel : ∀ w : Fin (n + 1) → L, (∀ i, w i ∈ Submodule.span k (range ξ)) → ¬ AlgebraicIndependent k w → ∃ A ≠ (0 : MvPolynomial (Fin (n + 1)) k), A.totalDegree ≤ c ∧ aeval w A = 0) :
+    ∃ S : Finset (Fin N → k), S.card ≤ c ^ N ∧ ∀ s : Fin N → k, (∀ P : MvPolynomial (Fin N) k, aeval ξ P = 0 → aeval s P = 0) → (∀ i, ∑ j, a i j * s j = 0) → s ∈ S</pre></details><div class="docstring"><p class="stmt">Under algebraic independence and integrality conditions, linearly dependent tuples in a span satisfy relations from a finite set of bounded size.</p><p class="mean">Finds a finite set of solutions to linear dependence under algebraic constraints.</p></div><div class="decl-meta small muted">lines 49–62 · proof 791 B · sig 664 B · tags: linear algebra, algebraic independence, finite set</div></section><section class="decl" id="u116244" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u116244">covering_number_bound_coefficient_valuation_bound</a><code class="decl-old">w258468.w078525.w175322</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M91111.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem covering_number_bound_coefficient_valuation_bound (w853816 : w258468.w273120) (w608327 : w258468.dominant_point_existence) [IsAlgClosed k] [CharZero k] {σ b c N : ℕ} (le : N ≤ σ) {X : Set (Fin N → k)}
+    (cmp : ∃ 𝒵 : Set (Set _), 𝒵.encard ≤ b ∧ ⋃₀ 𝒵 = X ∧ ∀ Z ∈ 𝒵, w848704.w508020 X Z ∧ w803620.v893965.v468098 b Z)
+    (rel : ∀ (Z : Set (Fin N → k)) (L : Type) [Field L] [Algebra k L] (ξ : Fin N → L) (a : Fin (b + σ + 1) → MvPolynomial (Fin N) k) (d : MvPolynomial (Fin N) k), w803620.v893965.v468098 (b + σ + 1) Z →
+      (∀ P, aeval ξ P = 0 ↔ ∀ x ∈ Z, eval x P = 0) → (∀ i, (a i).totalDegree ≤ b + σ + 1) → d.totalDegree ≤ b + σ + 1 → v667774 k c fun i =&gt; aeval ξ (a i) / aeval ξ d) :
+    ∃ S : Set (Fin N → k), S.encard ≤ (b * (c + 1) ^ σ : ℕ) ∧ ∀ x ∈ X, ∃ s ∈ S, x = s ∨ w528174 X x s</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w175322 (w853816 : w258468.w273120) (w608327 : w258468.w563189) [IsAlgClosed k] [CharZero k] {σ b c N : ℕ} (le : N ≤ σ) {X : Set (Fin N → k)}
+    (cmp : ∃ 𝒵 : Set (Set _), 𝒵.encard ≤ b ∧ ⋃₀ 𝒵 = X ∧ ∀ Z ∈ 𝒵, w848704.w508020 X Z ∧ w803620.v893965.v468098 b Z)
+    (rel : ∀ (Z : Set (Fin N → k)) (L : Type) [Field L] [Algebra k L] (ξ : Fin N → L) (a : Fin (b + σ + 1) → MvPolynomial (Fin N) k) (d : MvPolynomial (Fin N) k), w803620.v893965.v468098 (b + σ + 1) Z →
+      (∀ P, aeval ξ P = 0 ↔ ∀ x ∈ Z, eval x P = 0) → (∀ i, (a i).totalDegree ≤ b + σ + 1) → d.totalDegree ≤ b + σ + 1 → v667774 k c fun i =&gt; aeval ξ (a i) / aeval ξ d) :
+    ∃ S : Set (Fin N → k), S.encard ≤ (b * (c + 1) ^ σ : ℕ) ∧ ∀ x ∈ X, ∃ s ∈ S, x = s ∨ w528174 X x s</pre></details><div class="docstring"><p class="stmt">Given a cover of a set X by bounded-complexity pieces, there exists a small set S such that every point in X is in S or related to a point in S.</p><p class="mean">Provides a bound on the covering number of a set by algebraic relations.</p></div><div class="decl-meta small muted">lines 64–94 · proof 2026 B · sig 838 B · tags: covering, bound, algebraic geometry</div></section><section class="decl" id="u116245" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u116245">main_theorem_assembly_coefficient_valuation_bound</a><code class="decl-old">w258468.w078525.v748064</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M91111.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_assembly_coefficient_valuation_bound (w537204 : w341306.w618655.closure_under_arithmetic) (cmp : w258468.w720146) (rel : w258468.w243048) (w853816 : w258468.w273120) (w608327 : w258468.dominant_point_existence) : w258468.w538605</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v748064 (w537204 : w341306.w618655.w087046) (cmp : w258468.w720146) (rel : w258468.w243048) (w853816 : w258468.w273120) (w608327 : w258468.w563189) : w258468.w538605</pre></details><div class="docstring"><p class="stmt">Combines several hypotheses and auxiliary results to conclude a main theorem statement.</p><p class="mean">Assembles prior results into the final theorem of the section.</p></div><div class="decl-meta small muted">lines 98–102 · proof 424 B · sig 174 B · tags: assembly, main theorem</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u116240" data-anchor="u116240">prime_filter_extension</a><a href="#u116241" data-anchor="u116241">eval_succ_cons_compat</a><a href="#u116242" data-anchor="u116242">integral_dependence_bounded_degree</a><a href="#u116243" data-anchor="u116243">linear_dependence_finite_set</a><a href="#u116244" data-anchor="u116244">covering_number_bound_coefficient_valuation_bound</a><a href="#u116245" data-anchor="u116245">main_theorem_assembly_coefficient_valuation_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

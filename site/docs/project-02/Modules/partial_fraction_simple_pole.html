@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/partial_fraction_simple_pole.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/partial_fraction_simple_pole.lean (project-02; old path P/M19064.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M19064.lean" data-proposed="Modules/partial_fraction_simple_pole.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/partial_fraction_simple_pole.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/partial_fraction_simple_pole.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M19064.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/partial_fraction_simple_pole.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M19064.lean</code> · old module <code>P.M19064</code> · proposed module <code>Modules.partial_fraction_simple_pole</code></p>
+  <div class="module-badges">
+    <span class="pill">13 declarations</span>
+    <span class="pill">236 lines</span>
+    <span class="pill">13,297 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/universal_quantification_over_extensions.html">Modules/universal_quantification_over_extensions.lean</a> <span class="small muted">old: P/M11548.lean</span></li><li><a href="../../../docs/project-02/Modules/valuation_le_iff_div_mem_extended_scheme_cofinal_bounds.html">Modules/valuation_le_iff_div_mem_extended_scheme_cofinal_bounds.lean</a> <span class="small muted">old: P/M51342.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/linear_map_mul_eval.html">Modules/linear_map_mul_eval.lean</a> <span class="small muted">old: P/M51928.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">1</span></h3><ul><li><a href="#u147094"><span class="mini-kind">structure</span> good_model_structure_partial_fraction_valuation</a></li></ul></div><div class="content-group"><h3>Definitions and abbreviations <span class="count">3</span></h3><ul><li><a href="#u147086"><span class="mini-kind">def</span> partial_fraction_simple_pole</a></li><li><a href="#u147087"><span class="mini-kind">def</span> partial_fraction_sum_over_divisors</a></li><li><a href="#u147088"><span class="mini-kind">def</span> indexed_partial_fraction_term</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">9</span></h3><ul><li><a href="#u147089"><span class="mini-kind">theorem</span> partial_fraction_vanishes_outside_special_set</a></li><li><a href="#u147090"><span class="mini-kind">theorem</span> partial_fraction_coefficient_formula</a></li><li><a href="#u147091"><span class="mini-kind">theorem</span> negated_gen_partial_fraction_step</a></li><li><a href="#u147092"><span class="mini-kind">theorem</span> negated_gen_full_partial_fraction_step</a></li><li><a href="#u147093"><span class="mini-kind">theorem</span> gen_nonzero_from_unit_condition</a></li><li><a href="#u147095"><span class="mini-kind">theorem</span> good_model_construction</a></li><li><a href="#u147096"><span class="mini-kind">theorem</span> valuation_of_partial_fraction_at_nonbranch</a></li><li><a href="#u147097"><span class="mini-kind">theorem</span> partial_fraction_valuation_identity</a></li><li><a href="#u147098"><span class="mini-kind">theorem</span> partial_fraction_at_branch_point</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u147086" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u147086">partial_fraction_simple_pole</a><code class="decl-old">w439130.w893729.v024315.w481257.w148658</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">def partial_fraction_simple_pole (β : S.dependent_pair_type) : F</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w148658 (β : S.w931005) : F</pre></details><div class="docstring"><p class="stmt">Defines a partial fraction coefficient for a simple pole β as gen(β) divided by par(β) times (par(β) minus par of the conjugate).</p><p class="mean">Constructs a partial fraction term for a simple pole in a modular setting.</p></div><div class="decl-meta small muted">lines 15–16 · proof 64 B · sig 33 B · tags: partial-fraction, modular-forms, poles</div></section><section class="decl" id="u147087" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u147087">partial_fraction_sum_over_divisors</a><code class="decl-old">w439130.w893729.v024315.w481257.w039897</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">def partial_fraction_sum_over_divisors (D : Finset (w877358 Ω F)) (cs : w877358 Ω F → Ω) (β : S.dependent_pair_type) : F</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w039897 (D : Finset (w877358 Ω F)) (cs : w877358 Ω F → Ω) (β : S.w931005) : F</pre></details><div class="docstring"><p class="stmt">Defines a sum over divisors y with sp(y)=β of coefficient-weighted partial fraction terms.</p><p class="mean">Aggregates partial fraction contributions from a finite set of divisors.</p></div><div class="decl-meta small muted">lines 18–21 · proof 128 B · sig 88 B · tags: partial-fraction, divisors, summation</div></section><section class="decl" id="u147088" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u147088">indexed_partial_fraction_term</a><code class="decl-old">w439130.w893729.v024315.w481257.w061942</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">def indexed_partial_fraction_term {ρ : ℕ} (P : Finset S.dependent_pair_type) (io : S.dependent_pair_type → Fin ρ) (D : Finset (w877358 Ω F))
+    (cs : Fin ρ → w877358 Ω F → Ω) (β : S.dependent_pair_type) (j : Fin ρ) : F</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w061942 {ρ : ℕ} (P : Finset S.w931005) (io : S.w931005 → Fin ρ) (D : Finset (w877358 Ω F))
+    (cs : Fin ρ → w877358 Ω F → Ω) (β : S.w931005) (j : Fin ρ) : F</pre></details><div class="docstring"><p class="stmt">Defines the j-th indexed partial fraction term combining a simple-pole contribution and a divisor sum.</p><p class="mean">Assembles indexed partial fraction components for a multi-variable construction.</p></div><div class="decl-meta small muted">lines 23–26 · proof 112 B · sig 178 B · tags: partial-fraction, indexing, modular-forms</div></section><section class="decl" id="u147089" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147089">partial_fraction_vanishes_outside_special_set</a><code class="decl-old">w439130.w893729.v024315.w481257.w525854</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partial_fraction_vanishes_outside_special_set {D : Finset (w877358 Ω F)} (hD : ∀ y ∈ D, M.sp y ∉ S.v259673) (cs : w877358 Ω F → Ω)
+    {β : S.dependent_pair_type} (hβ : β ∈ S.v259673) : partial_fraction_sum_over_divisors X M D cs β = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w525854 {D : Finset (w877358 Ω F)} (hD : ∀ y ∈ D, M.sp y ∉ S.v259673) (cs : w877358 Ω F → Ω)
+    {β : S.w931005} (hβ : β ∈ S.v259673) : w039897 X M D cs β = 0</pre></details><div class="docstring"><p class="stmt">If no divisor y in D has sp(y) in the special set, then the divisor-sum partial fraction term at_matrix_step_filtration_foundations β is zero.</p><p class="mean">The divisor partial fraction contribution vanishes when no divisor maps to the special locus.</p></div><div class="decl-meta small muted">lines 28–34 · proof 146 B · sig 184 B · tags: partial-fraction, vanishing, divisors</div></section><section class="decl" id="u147090" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147090">partial_fraction_coefficient_formula</a><code class="decl-old">w439130.w893729.v024315.w481257.w129542</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partial_fraction_coefficient_formula {D : Finset (w877358 Ω F)} (hinj : Set.InjOn M.sp D) (cs : w877358 Ω F → Ω)
+    {y : w877358 Ω F} (hy : y ∈ D) : partial_fraction_sum_over_divisors X M D cs (M.sp y) = algebraMap Ω F (cs y) *
+      (M.gen X (M.sp y) / (M.par (M.sp y) - algebraMap Ω F (y.val (M.par (M.sp y)))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w129542 {D : Finset (w877358 Ω F)} (hinj : Set.InjOn M.sp D) (cs : w877358 Ω F → Ω)
+    {y : w877358 Ω F} (hy : y ∈ D) : w039897 X M D cs (M.sp y) = algebraMap Ω F (cs y) *
+      (M.gen X (M.sp y) / (M.par (M.sp y) - algebraMap Ω F (y.val (M.par (M.sp y)))))</pre></details><div class="docstring"><p class="stmt">For y in D with M.sp injective on D, the partial fraction coefficient at_matrix_step_filtration_foundations M.sp y equals algebraMap(cs y) times gen/(par - par of sp).</p><p class="mean">Gives explicit formula for partial fraction coefficients at_matrix_step_filtration_foundations non-branch points.</p></div><div class="decl-meta small muted">lines 36–45 · proof 202 B · sig 277 B · tags: partial fractions, valuation, frame</div></section><section class="decl" id="u147091" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147091">negated_gen_partial_fraction_step</a><code class="decl-old">w439130.w893729.v024315.w481257.w384180</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem negated_gen_partial_fraction_step {β : S.dependent_pair_type} (hg : M.gen X (S.w224517 β) = -M.gen X β) (hx : M.par β ≠ 0)
+    (hy : M.par (S.w224517 β) ≠ 0) (hxy : M.par β - M.par (S.w224517 β) ≠ 0) :
+    partial_fraction_simple_pole X M (S.w224517 β) = partial_fraction_simple_pole X M β + M.gen X β / (M.par β * M.par (S.w224517 β))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w384180 {β : S.w931005} (hg : M.gen X (S.w224517 β) = -M.gen X β) (hx : M.par β ≠ 0)
+    (hy : M.par (S.w224517 β) ≠ 0) (hxy : M.par β - M.par (S.w224517 β) ≠ 0) :
+    w148658 X M (S.w224517 β) = w148658 X M β + M.gen X β / (M.par β * M.par (S.w224517 β))</pre></details><div class="docstring"><p class="stmt">If gen(σβ) = -gen(β), par(β)≠0, par(σβ)≠0, and par(β)-par(σβ)≠0, then the partial fraction at_matrix_step_filtration_foundations σβ equals that at_matrix_step_filtration_foundations β plus gen(β)/(par(β)·par(σβ)).</p><p class="mean">Relates partial fraction contributions at_matrix_step_filtration_foundations a branch point and its conjugate.</p></div><div class="decl-meta small muted">lines 47–55 · proof 159 B · sig 282 B · tags: partial fractions, branch point, valuation</div></section><section class="decl" id="u147092" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147092">negated_gen_full_partial_fraction_step</a><code class="decl-old">w439130.w893729.v024315.w481257.w760752</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem negated_gen_full_partial_fraction_step {ρ : ℕ} {P : Finset S.dependent_pair_type} (hsub : P ⊆ S.v259673) {io : S.dependent_pair_type → Fin ρ}
+    (w152338 : ∀ β, io (S.w224517 β) = io β) {D : Finset (w877358 Ω F)} (hD : ∀ y ∈ D, M.sp y ∉ S.v259673)
+    (cs : Fin ρ → w877358 Ω F → Ω)
+    (hn : ∀ β ∈ S.v259673, M.gen X (S.w224517 β) = -M.gen X β ∧ M.par β ≠ 0 ∧ M.par (S.w224517 β) ≠ 0 ∧
+      M.par β - M.par (S.w224517 β) ≠ 0) (β : S.dependent_pair_type) (j : Fin ρ) :
+    indexed_partial_fraction_term X M P io D cs (S.w224517 β) j = indexed_partial_fraction_term X M P io D cs β j +
+      if (β ∈ P ∨ S.w224517 β ∈ P) ∧ j = io β then M.gen X β / (M.par β * M.par (S.w224517 β)) else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w760752 {ρ : ℕ} {P : Finset S.w931005} (hsub : P ⊆ S.v259673) {io : S.w931005 → Fin ρ}
+    (w152338 : ∀ β, io (S.w224517 β) = io β) {D : Finset (w877358 Ω F)} (hD : ∀ y ∈ D, M.sp y ∉ S.v259673)
+    (cs : Fin ρ → w877358 Ω F → Ω)
+    (hn : ∀ β ∈ S.v259673, M.gen X (S.w224517 β) = -M.gen X β ∧ M.par β ≠ 0 ∧ M.par (S.w224517 β) ≠ 0 ∧
+      M.par β - M.par (S.w224517 β) ≠ 0) (β : S.w931005) (j : Fin ρ) :
+    w061942 X M P io D cs (S.w224517 β) j = w061942 X M P io D cs β j +
+      if (β ∈ P ∨ S.w224517 β ∈ P) ∧ j = io β then M.gen X β / (M.par β * M.par (S.w224517 β)) else 0</pre></details><div class="docstring"><p class="stmt">Under the same negation hypotheses, the full partial fraction at_matrix_step_filtration_foundations σβ differs from that at_matrix_step_filtration_foundations β by a conditional correction term involving gen/(par·par).</p><p class="mean">Extends the partial fraction step to the full indexed family with coordinate map.</p></div><div class="decl-meta small muted">lines 57–84 · proof 913 B · sig 654 B · tags: partial fractions, branch point, indexing</div></section><section class="decl" id="u147093" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147093">gen_nonzero_from_unit_condition</a><code class="decl-old">w439130.w893729.v024315.w481257.w263208</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=86">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem gen_nonzero_from_unit_condition {β : S.dependent_pair_type} (h : M.w393737 X (-1) β.1 (M.gen X β) = 1) : M.gen X β ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w263208 {β : S.w931005} (h : M.w393737 X (-1) β.1 (M.gen X β) = 1) : M.gen X β ≠ 0</pre></details><div class="docstring"><p class="stmt">If a certain valuation condition on gen(β) equals 1, then gen(β) is nonzero.</p><p class="mean">Provides a sufficient condition for the generator to be nonzero.</p></div><div class="decl-meta small muted">lines 86–90 · proof 92 B · sig 97 B · tags: valuation, generator, nonzero</div></section><section class="decl" id="u147094" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u147094">good_model_structure_partial_fraction_valuation</a><code class="decl-old">w439130.w893729.v024315.w481257.w872074</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=92">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure good_model_structure_partial_fraction_valuation (X : Frame Ω F) (b : Valuation Ω ℝ≥0) (M : w289150 Ω F S) : Prop where
+  w083519 : ∀ β x, M.Over x β → x.v121985 (M.gen X β) = X.K x
+  w704880 : ∀ β, M.gen X β ≠ 0
+  clear : ∀ β ∈ S.v259673, ∀ x, M.Over x β → x.v121985 (M.par β) = 0
+  coord : ∀ β x, M.Over x β → x.v121985 (M.par β - algebraMap Ω F (x.val (M.par β))) = 1
+  uniq : ∀ β x x&#x27;, M.Over x β → M.Over x&#x27; β → x.val (M.par β) = x&#x27;.val (M.par β) → x = x&#x27;
+  node : ∀ β ∈ S.v259673, M.gen X (S.w224517 β) = -M.gen X β ∧ M.par β ≠ 0 ∧ M.par (S.w224517 β) ≠ 0 ∧
+    M.par β - M.par (S.w224517 β) ≠ 0
+  w265055 : ∀ β, M.par β ∈ M.v129527 β
+  w019179 : ∀ β, M.v β.1 (M.par β) = 1
+  w945417 : ∀ β ∈ S.v259673, M.v β.1 (M.par (S.w224517 β)) &lt; 1
+  mid : ∀ β x, M.Over x β → b (x.val (M.par β)) &lt; 1
+  ext : ∀ i c, M.v i (algebraMap Ω F c) = b c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w872074 (X : Frame Ω F) (b : Valuation Ω ℝ≥0) (M : w289150 Ω F S) : Prop where
+  w083519 : ∀ β x, M.Over x β → x.v121985 (M.gen X β) = X.K x
+  w704880 : ∀ β, M.gen X β ≠ 0
+  clear : ∀ β ∈ S.v259673, ∀ x, M.Over x β → x.v121985 (M.par β) = 0
+  coord : ∀ β x, M.Over x β → x.v121985 (M.par β - algebraMap Ω F (x.val (M.par β))) = 1
+  uniq : ∀ β x x&#x27;, M.Over x β → M.Over x&#x27; β → x.val (M.par β) = x&#x27;.val (M.par β) → x = x&#x27;
+  node : ∀ β ∈ S.v259673, M.gen X (S.w224517 β) = -M.gen X β ∧ M.par β ≠ 0 ∧ M.par (S.w224517 β) ≠ 0 ∧
+    M.par β - M.par (S.w224517 β) ≠ 0
+  w265055 : ∀ β, M.par β ∈ M.v129527 β
+  w019179 : ∀ β, M.v β.1 (M.par β) = 1
+  w945417 : ∀ β ∈ S.v259673, M.v β.1 (M.par (S.w224517 β)) &lt; 1
+  mid : ∀ β x, M.Over x β → b (x.val (M.par β)) &lt; 1
+  ext : ∀ i c, M.v i (algebraMap Ω F c) = b c</pre></details><div class="docstring"><p class="stmt">A structure asserting a model M over a frame X with valuation b satisfies conditions on generators, parameters, branch points, uniqueness, and extension.</p><p class="mean">Bundles all axioms defining a &#x27;good model&#x27; for the partial fraction machinery.</p></div><div class="decl-meta small muted">lines 92–105 · sig 916 B · tags: good model, structure, valuation, frame</div></section><section class="decl" id="u147095" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147095">good_model_construction</a><code class="decl-old">w439130.w893729.v024315.w481257.v075138</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=107">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem good_model_construction [Algebra L Ω] [alg_closed_char_zero_with_transcendental_ext Ω F] (k : w032377) {t : Ω} (hB : v696127 L t) (X : Frame Ω F) (b : w267866 L t)
+    (M : w289150 Ω F S) (hM : w887255 X b.1 M) : good_model_structure_partial_fraction_valuation X b.1 M</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v075138 [Algebra L Ω] [w030724 Ω F] (k : w032377) {t : Ω} (hB : v696127 L t) (X : Frame Ω F) (b : w267866 L t)
+    (M : w289150 Ω F S) (hM : w887255 X b.1 M) : w872074 X b.1 M</pre></details><div class="docstring"><p class="stmt">Given an algebra setup and a good frame/valuation pair_smooth_curve_4, the model M satisfies the good_model_structure.</p><p class="mean">Constructs a good model from the given algebraic and valuation data.</p></div><div class="decl-meta small muted">lines 107–132 · proof 1380 B · sig 189 B · tags: good model, construction, algebra</div></section><section class="decl" id="u147096" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147096">valuation_of_partial_fraction_at_nonbranch</a><code class="decl-old">w439130.w893729.v024315.w481257.w836109</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=136">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_of_partial_fraction_at_nonbranch (hC : w325526) {b : Valuation Ω ℝ≥0} (hF : good_model_structure_partial_fraction_valuation X b M) {ρ : ℕ} {P : Finset S.dependent_pair_type} (hsub : P ⊆ S.v259673)
+    {io : S.dependent_pair_type → Fin ρ} {D : Finset (w877358 Ω F)} (cs : Fin ρ → w877358 Ω F → Ω) {Y Y&#x27; : S.dependent_pair_type → w877358 Ω F}
+    (hY : ∀ β ∈ P, ∀ x, M.Over x β →
+      x.v121985 (M.par β - M.par (S.w224517 β)) = if x = Y β ∨ x = Y&#x27; β then 1 else 0)
+    (x : w877358 Ω F) (hx : ∀ β ∈ P, x ≠ Y β ∧ x ≠ Y&#x27; β) (hxD : x ∉ D) (j : Fin ρ) :
+    x.v494659 (X.K x) (indexed_partial_fraction_term X M P io D cs (M.sp x) j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w836109 (hC : w325526) {b : Valuation Ω ℝ≥0} (hF : w872074 X b M) {ρ : ℕ} {P : Finset S.w931005} (hsub : P ⊆ S.v259673)
+    {io : S.w931005 → Fin ρ} {D : Finset (w877358 Ω F)} (cs : Fin ρ → w877358 Ω F → Ω) {Y Y&#x27; : S.w931005 → w877358 Ω F}
+    (hY : ∀ β ∈ P, ∀ x, M.Over x β →
+      x.v121985 (M.par β - M.par (S.w224517 β)) = if x = Y β ∨ x = Y&#x27; β then 1 else 0)
+    (x : w877358 Ω F) (hx : ∀ β ∈ P, x ≠ Y β ∧ x ≠ Y&#x27; β) (hxD : x ∉ D) (j : Fin ρ) :
+    x.v494659 (X.K x) (w061942 X M P io D cs (M.sp x) j)</pre></details><div class="docstring"><p class="stmt">Under good model hypotheses, for x_algebraic_group_decomposition not in D and distinct from Y,Y&#x27; at_matrix_step_filtration_foundations branch points, a certain valuation condition holds_free_lattice_evaluation on the partial fraction coefficient.</p><p class="mean">Establishes a valuation bound for partial fractions at_matrix_step_filtration_foundations non-branch, non-special points.</p></div><div class="decl-meta small muted">lines 136–186 · proof 2502 B · sig 571 B · tags: partial fractions, valuation, nonbranch</div></section><section class="decl" id="u147097" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147097">partial_fraction_valuation_identity</a><code class="decl-old">w439130.w893729.v024315.w481257.w162152</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=188">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partial_fraction_valuation_identity (hC : w325526) {b : Valuation Ω ℝ≥0} (hF : good_model_structure_partial_fraction_valuation X b M) {ρ : ℕ} {P : Finset S.dependent_pair_type} (hsub : P ⊆ S.v259673)
+    {io : S.dependent_pair_type → Fin ρ} {D : Finset (w877358 Ω F)} (hD : ∀ y ∈ D, M.sp y ∉ S.v259673) (hinj : Set.InjOn M.sp D)
+    (cs : Fin ρ → w877358 Ω F → Ω) {y : w877358 Ω F} (hy : y ∈ D) (j : Fin ρ) {q : F}
+    (hq : y.v494659 (-(2 * X.K y)) q) :
+    X.v163401 y (indexed_partial_fraction_term X M P io D cs (M.sp y) j * q) = cs j y * y.val (q * M.gen X (M.sp y) ^ 2)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w162152 (hC : w325526) {b : Valuation Ω ℝ≥0} (hF : w872074 X b M) {ρ : ℕ} {P : Finset S.w931005} (hsub : P ⊆ S.v259673)
+    {io : S.w931005 → Fin ρ} {D : Finset (w877358 Ω F)} (hD : ∀ y ∈ D, M.sp y ∉ S.v259673) (hinj : Set.InjOn M.sp D)
+    (cs : Fin ρ → w877358 Ω F → Ω) {y : w877358 Ω F} (hy : y ∈ D) (j : Fin ρ) {q : F}
+    (hq : y.v494659 (-(2 * X.K y)) q) :
+    X.v163401 y (w061942 X M P io D cs (M.sp y) j * q) = cs j y * y.val (q * M.gen X (M.sp y) ^ 2)</pre></details><div class="docstring"><p class="stmt">Under good model hypotheses, for y in D with a valuation condition on q, a certain pairing equals cs(j,y) times y.val(q·gen²).</p><p class="mean">Computes a pairing involving partial fractions and generators at_matrix_step_filtration_foundations points in D.</p></div><div class="decl-meta small muted">lines 188–215 · proof 1161 B · sig 501 B · tags: partial fractions, valuation, pairing</div></section><section class="decl" id="u147098" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u147098">partial_fraction_at_branch_point</a><code class="decl-old">w439130.w893729.v024315.w481257.w000373</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M19064.lean&amp;line=217">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partial_fraction_at_branch_point (hC : w325526) {b : Valuation Ω ℝ≥0} (hF : good_model_structure_partial_fraction_valuation X b M) {ρ : ℕ} {P : Finset S.dependent_pair_type} (hsub : P ⊆ S.v259673)
+    {io : S.dependent_pair_type → Fin ρ} (w152338 : ∀ β, io (S.w224517 β) = io β) {D : Finset (w877358 Ω F)}
+    (hD : ∀ y ∈ D, M.sp y ∉ S.v259673) (cs : Fin ρ → w877358 Ω F → Ω) {β : S.dependent_pair_type} (hβ : β ∈ P) {y : w877358 Ω F}
+    (hy : M.Over y β) (j : Fin ρ) {q : F} (hq : y.v494659 (-(2 * X.K y)) q) :
+    X.v163401 y (indexed_partial_fraction_term X M P io D cs (M.sp y) j * q) = if j = io β then X.v163401 y (partial_fraction_simple_pole X M β * q) else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w000373 (hC : w325526) {b : Valuation Ω ℝ≥0} (hF : w872074 X b M) {ρ : ℕ} {P : Finset S.w931005} (hsub : P ⊆ S.v259673)
+    {io : S.w931005 → Fin ρ} (w152338 : ∀ β, io (S.w224517 β) = io β) {D : Finset (w877358 Ω F)}
+    (hD : ∀ y ∈ D, M.sp y ∉ S.v259673) (cs : Fin ρ → w877358 Ω F → Ω) {β : S.w931005} (hβ : β ∈ P) {y : w877358 Ω F}
+    (hy : M.Over y β) (j : Fin ρ) {q : F} (hq : y.v494659 (-(2 * X.K y)) q) :
+    X.v163401 y (w061942 X M P io D cs (M.sp y) j * q) = if j = io β then X.v163401 y (w148658 X M β * q) else 0</pre></details><div class="docstring"><p class="stmt">For β in P and y over β, the pairing with the partial fraction coefficient equals a conditional expression involving the single-branch partial fraction.</p><p class="mean">Evaluates the pairing at_matrix_step_filtration_foundations branch points, isolating the relevant coordinate.</p></div><div class="decl-meta small muted">lines 217–248 · proof 1507 B · sig 575 B · tags: partial fractions, branch point, pairing</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u147094" data-anchor="u147094">good_model_structure_partial_fraction_valuation</a></div><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u147086" data-anchor="u147086">partial_fraction_simple_pole</a><a href="#u147087" data-anchor="u147087">partial_fraction_sum_over_divisors</a><a href="#u147088" data-anchor="u147088">indexed_partial_fraction_term</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u147089" data-anchor="u147089">partial_fraction_vanishes_outside_special_set</a><a href="#u147090" data-anchor="u147090">partial_fraction_coefficient_formula</a><a href="#u147091" data-anchor="u147091">negated_gen_partial_fraction_step</a><a href="#u147092" data-anchor="u147092">negated_gen_full_partial_fraction_step</a><a href="#u147093" data-anchor="u147093">gen_nonzero_from_unit_condition</a><a href="#u147095" data-anchor="u147095">good_model_construction</a><a href="#u147096" data-anchor="u147096">valuation_of_partial_fraction_at_nonbranch</a><a href="#u147097" data-anchor="u147097">partial_fraction_valuation_identity</a><a href="#u147098" data-anchor="u147098">partial_fraction_at_branch_point</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

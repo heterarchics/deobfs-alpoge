@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/local_proportionality_of_maps.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/local_proportionality_of_maps.lean (project-01; old path P/M60285.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M60285.lean" data-proposed="Modules/local_proportionality_of_maps.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/local_proportionality_of_maps.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/local_proportionality_of_maps.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M60285.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/local_proportionality_of_maps.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M60285.lean</code> · old module <code>P.M60285</code> · proposed module <code>Modules.local_proportionality_of_maps</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">110 lines</span>
+    <span class="pill">6,736 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/lattice_from_omega.html">Modules/lattice_from_omega.lean</a> <span class="small muted">old: P/M12102.lean</span></li><li><a href="../../../docs/project-01/Modules/chain_rule_for_mv_polynomial_eval.html">Modules/chain_rule_for_mv_polynomial_eval.lean</a> <span class="small muted">old: P/M82021.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/number_field_linear_equiv_exists.html">Modules/number_field_linear_equiv_exists.lean</a> <span class="small muted">old: P/M40408.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u76737"><span class="mini-kind">theorem</span> mvPolynomial_hasStrictFDerivAt_eval</a></li><li><a href="#u76738"><span class="mini-kind">theorem</span> implicit_function_strictFDeriv</a></li><li><a href="#u76739"><span class="mini-kind">theorem</span> local_proportionality_of_maps</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u76737" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u76737">mvPolynomial_hasStrictFDerivAt_eval</a><span class="pill private">private</span><code class="decl-old">w595962.w028205</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M60285.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem mvPolynomial_hasStrictFDerivAt_eval [DecidableEq ι] (x : ι → ℂ) (P : MvPolynomial ι ℂ) :
+    HasStrictFDerivAt (fun y : ι → ℂ =&gt; eval y P)
+      (∑ j, eval x (pderiv j P) • ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : ι =&gt; ℂ) j) x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w028205 [DecidableEq ι] (x : ι → ℂ) (P : MvPolynomial ι ℂ) :
+    HasStrictFDerivAt (fun y : ι → ℂ =&gt; eval y P)
+      (∑ j, eval x (pderiv j P) • ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : ι =&gt; ℂ) j) x</pre></details><div class="docstring"><p class="stmt">The evaluation map of a multivariate polynomial over ℂ has a strict Fréchet derivative equal to the sum of partial derivatives times coordinate projections.</p><p class="mean">Gives the strict Fréchet derivative of multivariate polynomial evaluation.</p></div><div class="decl-meta small muted">lines 12–25 · proof 555 B · sig 246 B · tags: calculus, derivative, mvPolynomial, complex</div></section><section class="decl" id="u76738" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u76738">implicit_function_strictFDeriv</a><span class="pill private">private</span><code class="decl-old">w595962.w196662</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M60285.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem implicit_function_strictFDeriv [DecidableEq ι] {κ : Type} [Fintype κ] (e : κ → ι) {Q : ι → MvPolynomial ι ℂ} {x : ι → ℂ}
+    (hQ : ∀ b ∉ Set.range e, (∀ i ∈ (Q b).vars, i = b ∨ i ∈ Set.range e) ∧ eval x (pderiv b (Q b)) ≠ 0) :
+    ∃ D : (ι → ℂ) ≃L[ℂ] (ι → ℂ), (∀ v k, D v (e k) = v (e k)) ∧
+      HasStrictFDerivAt (fun (y : ι → ℂ) i =&gt; if i ∈ Set.range e then y i else eval y (Q i))
+        (D : (ι → ℂ) →L[ℂ] (ι → ℂ)) x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w196662 [DecidableEq ι] {κ : Type} [Fintype κ] (e : κ → ι) {Q : ι → MvPolynomial ι ℂ} {x : ι → ℂ}
+    (hQ : ∀ b ∉ Set.range e, (∀ i ∈ (Q b).vars, i = b ∨ i ∈ Set.range e) ∧ eval x (pderiv b (Q b)) ≠ 0) :
+    ∃ D : (ι → ℂ) ≃L[ℂ] (ι → ℂ), (∀ v k, D v (e k) = v (e k)) ∧
+      HasStrictFDerivAt (fun (y : ι → ℂ) i =&gt; if i ∈ Set.range e then y i else eval y (Q i))
+        (D : (ι → ℂ) →L[ℂ] (ι → ℂ)) x</pre></details><div class="docstring"><p class="stmt">Under a nondegeneracy condition on partial derivatives, a system of equations defines a map with a strict Fréchet derivative given by a continuous linear equivalence.</p><p class="mean">Establishes strict Fréchet differentiability for an implicit-function-type construction.</p></div><div class="decl-meta small muted">lines 27–55 · proof 1451 B · sig 490 B · tags: implicit_function, derivative, mvPolynomial, linear_map</div></section><section class="decl" id="u76739" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u76739">local_proportionality_of_maps</a><code class="decl-old">w595962.w100347.w732709</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M60285.lean&amp;line=57">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem theta_structure_matrix_quadratic_forms.local_proportionality_of_maps [DecidableEq ι] (h : theta_structure_matrix_quadratic_forms f Λ) (h&#x27; : theta_structure_matrix_quadratic_forms f&#x27; Λ&#x27;) {e : Option (Fin g) → ι}
+    (he : Function.Injective e) {d : ℕ} {Q : ι → MvPolynomial ι ℂ} {w w&#x27; : Fin g → ℂ} {c : ℂ} (hw : f w = c • f&#x27; w&#x27;)
+    (hQ : ∀ b ∉ Set.range e, (Q b).IsHomogeneous d ∧ (∀ i ∈ (Q b).vars, i = b ∨ i ∈ Set.range e) ∧
+      (∀ z, eval (f z) (Q b) = 0) ∧ (∀ z, eval (f&#x27; z) (Q b) = 0) ∧ eval (f w) (pderiv b (Q b)) ≠ 0) :
+    ∀ᶠ z in 𝓝 w, ∃ z&#x27;, ∃ a : ℂ, f z = a • f&#x27; z&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w100347.w732709 [DecidableEq ι] (h : w100347 f Λ) (h&#x27; : w100347 f&#x27; Λ&#x27;) {e : Option (Fin g) → ι}
+    (he : Function.Injective e) {d : ℕ} {Q : ι → MvPolynomial ι ℂ} {w w&#x27; : Fin g → ℂ} {c : ℂ} (hw : f w = c • f&#x27; w&#x27;)
+    (hQ : ∀ b ∉ Set.range e, (Q b).IsHomogeneous d ∧ (∀ i ∈ (Q b).vars, i = b ∨ i ∈ Set.range e) ∧
+      (∀ z, eval (f z) (Q b) = 0) ∧ (∀ z, eval (f&#x27; z) (Q b) = 0) ∧ eval (f w) (pderiv b (Q b)) ≠ 0) :
+    ∀ᶠ z in 𝓝 w, ∃ z&#x27;, ∃ a : ℂ, f z = a • f&#x27; z&#x27;</pre></details><div class="docstring"><p class="stmt">Near a point w, if f(w) is a scalar multiple of f&#x27;(w&#x27;) and certain polynomial conditions hold, then locally f(z) is a scalar multiple of f&#x27;(z&#x27;) for some z&#x27;.</p><p class="mean">Shows local proportionality of two maps under polynomial nondegeneracy.</p></div><div class="decl-meta small muted">lines 57–112 · proof 3179 B · sig 533 B · tags: local, proportionality, mvPolynomial, neighborhood</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u76737" data-anchor="u76737">mvPolynomial_hasStrictFDerivAt_eval</a><a href="#u76738" data-anchor="u76738">implicit_function_strictFDeriv</a><a href="#u76739" data-anchor="u76739">local_proportionality_of_maps</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

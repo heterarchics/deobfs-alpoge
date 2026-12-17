@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/derivation_dependence_reduction.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/derivation_dependence_reduction.lean (project-02; old path P/M90429.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M90429.lean" data-proposed="Modules/derivation_dependence_reduction.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/derivation_dependence_reduction.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/derivation_dependence_reduction.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M90429.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/derivation_dependence_reduction.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M90429.lean</code> · old module <code>P.M90429</code> · proposed module <code>Modules.derivation_dependence_reduction</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">150 lines</span>
+    <span class="pill">10,251 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/derivation_linear_dependence_condition.html">Modules/derivation_linear_dependence_condition.lean</a> <span class="small muted">old: P/M85583.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/main_galois_implication_result.html">Modules/main_galois_implication_result.lean</a> <span class="small muted">old: P/M52666.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u180985"><span class="mini-kind">theorem</span> derivation_specialization_existence</a></li><li><a href="#u180986"><span class="mini-kind">theorem</span> derivation_polynomial_evaluation_identity</a></li><li><a href="#u180987"><span class="mini-kind">theorem</span> derivation_dependence_reduction</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u180985" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u180985">derivation_specialization_existence</a><span class="pill private">private</span><code class="decl-old">w387988.w430892.w047818.w664212</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M90429.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_specialization_existence {k : Type} [Field k] [CharZero k] {r : ℕ} {ι : Type}
+    {ρ : ι → MvPolynomial (Fin (r + 1)) k} (hρ : v178736 ρ) {ω : w473788 ρ} (G : ω.group_structure_data)
+    (w217862 : ω.v862333) {E K : Type} [Field E] [Field K] [Algebra k E] [Algebra k K] [Algebra E K]
+    [IsScalarTower k E K] {p : ℕ} (lam : Fin p → Fin ω.g → E) {w737203 : Fin (r + 1)} {x : Fin (r + 1) → K}
+    {w696705 : Fin (r + 1)} {η : Fin (r + 1) → AlgebraicClosure K} (hη : ω.base_point_condition w696705 η)
+    (w282593 : ∀ D : Derivation E (AlgebraicClosure K) (AlgebraicClosure K),
+      (∀ i, ∑ a, lam i a • ω.v080867 a w696705 η D =
+        ∑ a, lam i a • ω.v080867 a w737203 (fun l =&gt; algebraMap K (AlgebraicClosure K) (x l)) D) ∧
+      ((∀ i, ∑ a, lam i a • ω.v080867 a w737203 (fun l =&gt; algebraMap K (AlgebraicClosure K) (x l)) D = 0) →
+        ∀ l, D (η l) = 0)) :
+    ∃ (n : ℕ) (o&#x27; : Fin (r + 1)) (y : Fin (r + 1) → K) (Q : G.v294081 K), 0 &lt; n ∧ ω.base_point_condition o&#x27; y ∧ Q.v753664 y ∧
+      (∀ (D : Derivation E K K) i, ∑ a, lam i a • ω.v080867 a o&#x27; y D = n • ∑ a, lam i a • ω.v080867 a w737203 x D) ∧
+      ∀ D : Derivation E K K, (∀ i, ∑ a, lam i a • ω.v080867 a w737203 x D = 0) → ∀ l, D (y l) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w664212 {k : Type} [Field k] [CharZero k] {r : ℕ} {ι : Type}
+    {ρ : ι → MvPolynomial (Fin (r + 1)) k} (hρ : v178736 ρ) {ω : w473788 ρ} (G : ω.w606158)
+    (w217862 : ω.v862333) {E K : Type} [Field E] [Field K] [Algebra k E] [Algebra k K] [Algebra E K]
+    [IsScalarTower k E K] {p : ℕ} (lam : Fin p → Fin ω.g → E) {w737203 : Fin (r + 1)} {x : Fin (r + 1) → K}
+    {w696705 : Fin (r + 1)} {η : Fin (r + 1) → AlgebraicClosure K} (hη : ω.w402805 w696705 η)
+    (w282593 : ∀ D : Derivation E (AlgebraicClosure K) (AlgebraicClosure K),
+      (∀ i, ∑ a, lam i a • ω.v080867 a w696705 η D =
+        ∑ a, lam i a • ω.v080867 a w737203 (fun l =&gt; algebraMap K (AlgebraicClosure K) (x l)) D) ∧
+      ((∀ i, ∑ a, lam i a • ω.v080867 a w737203 (fun l =&gt; algebraMap K (AlgebraicClosure K) (x l)) D = 0) →
+        ∀ l, D (η l) = 0)) :
+    ∃ (n : ℕ) (o&#x27; : Fin (r + 1)) (y : Fin (r + 1) → K) (Q : G.v294081 K), 0 &lt; n ∧ ω.w402805 o&#x27; y ∧ Q.v753664 y ∧
+      (∀ (D : Derivation E K K) i, ∑ a, lam i a • ω.v080867 a o&#x27; y D = n • ∑ a, lam i a • ω.v080867 a w737203 x D) ∧
+      ∀ D : Derivation E K K, (∀ i, ∑ a, lam i a • ω.v080867 a w737203 x D = 0) → ∀ l, D (y l) = 0</pre></details><div class="docstring"><p class="stmt">Under derivation compatibility conditions, there exists a specialization point y in K with positive integer n satisfying derivation relations and vanishing conditions.</p><p class="mean">Existence of specialization preserving derivation structure.</p></div><div class="decl-meta small muted">lines 11–87 · proof 4658 B · sig 1266 B · tags: derivation, specialization, algebraic closure</div></section><section class="decl" id="u180986" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u180986">derivation_polynomial_evaluation_identity</a><span class="pill private">private</span><code class="decl-old">w387988.w430892.w047818.w389123</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M90429.lean&amp;line=91">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_polynomial_evaluation_identity {L : Type} [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L]
+    (D : Derivation S.E L L) {P : S.G.v294081 L} {o : Fin (S.r + 1)} {x : Fin (S.r + 1) → L} (h : P.v753664 x)
+    (ho : S.ω.base_point_condition o x) (a : Fin S.ω.g) : S.derivation_component D P a = S.ω.v080867 a o x D</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w389123 {L : Type} [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L]
+    (D : Derivation S.E L L) {P : S.G.v294081 L} {o : Fin (S.r + 1)} {x : Fin (S.r + 1) → L} (h : P.v753664 x)
+    (ho : S.ω.w402805 o x) (a : Fin S.ω.g) : S.w911943 D P a = S.ω.v080867 a o x D</pre></details><div class="docstring"><p class="stmt">For a derivation D and polynomial P evaluated at_matrix_step_filtration_foundations x_algebraic_group_decomposition, the derivation of P&#x27;s coefficients equals the evaluation of the corresponding polynomial form under D.</p><p class="mean">Compatibility of derivations with polynomial evaluation.</p></div><div class="decl-meta small muted">lines 91–95 · proof 41 B · sig 302 B · tags: derivation, polynomial, evaluation</div></section><section class="decl" id="u180987" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u180987">derivation_dependence_reduction</a><code class="decl-old">w387988.w430892.w047818.w686094</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M90429.lean&amp;line=100">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_dependence_reduction (SL : def_main_prop) (Y : S.G.v294081 K) (hY : S.v129616 Y) (w294601 : S.w788159 Y Y) (Z : S.G.v294081 K₀)
+    (morphism_evaluation_at_points : S.v129616 Z) :
+    ∃ (n : ℕ) (Ψ : S.G.v294081 K₀), n ≠ 0 ∧ S.w788159 Y (Ψ - n • Z) ∧
+      ∃ (b : Fin (S.r + 1)) (y : Fin (S.r + 1) → K₀), Ψ.v753664 y ∧ y b = 1 ∧
+        ∀ D : Derivation S.E K₀ K₀, derivation_linear_dependence_condition S Y D Z → ∀ l, D (y l) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w686094 (SL : v811615) (Y : S.G.v294081 K) (hY : S.v129616 Y) (w294601 : S.w788159 Y Y) (Z : S.G.v294081 K₀)
+    (w512847 : S.v129616 Z) :
+    ∃ (n : ℕ) (Ψ : S.G.v294081 K₀), n ≠ 0 ∧ S.w788159 Y (Ψ - n • Z) ∧
+      ∃ (b : Fin (S.r + 1)) (y : Fin (S.r + 1) → K₀), Ψ.v753664 y ∧ y b = 1 ∧
+        ∀ D : Derivation S.E K₀ K₀, w255565 S Y D Z → ∀ l, D (y l) = 0</pre></details><div class="docstring"><p class="stmt">Given Y and Z with certain properties, there exists n≠0 and Ψ such that Y is related to Ψ - n•Z, with a coordinate y having y(b)=1 and derivation-vanishing conditions.</p><p class="mean">Reduction of derivation dependence between polynomial systems.</p></div><div class="decl-meta small muted">lines 100–152 · proof 3219 B · sig 405 B · tags: derivation, dependence, polynomial</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u180985" data-anchor="u180985">derivation_specialization_existence</a><a href="#u180986" data-anchor="u180986">derivation_polynomial_evaluation_identity</a><a href="#u180987" data-anchor="u180987">derivation_dependence_reduction</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

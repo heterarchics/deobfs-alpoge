@@ -1,0 +1,277 @@
+{
+ "spine": "project-01__LangSilvermanConjecture",
+ "project": "project-01",
+ "statement": "LangSilvermanConjecture",
+ "status": "ok",
+ "glossary_refs": 87,
+ "result": {
+  "statement_plain": "The LangSilvermanConjecture package asserts the conjunction of three uniform polynomial-bound statements over all number fields K (inside a fixed algebraic closure of ℚ), all abelian varieties A over K, and all 'embeddings' c of A into affine space of some dimension m: (1) LangSilverman: for B = (2·[K:ℚ])^(32·dim A), if dim A ≠ 0 and a rational point P generates A(K) (some nonzero multiple of P meets every nonempty open), then the height-bound predicate Below A (B·ĥ(c,P)) holds — bad reduction is controlled by a finite set of places of total log-conductor ≤ B·ĥ, every regular top form has its smooth multipliers degree-bounded by B·ĥ, its relative Faltings height is ≤ [K:ℚ]·B·ĥ, and Neron-model multipliers are likewise bounded; (2) OverGround: the same B gives the stronger 'Over' bound for single generators, for the set of points of canonical height ≤ t, and for r linearly independent generators with bound (B·r)^r·reg(c,P) — i.e. the constant B is a 'good constant' (w249175.Poly.w674139); (3) HeightGap: points of non-finite order have canonical height ≥ 1/B, and any rank-r subgroup Γ has at most B·((B·T)^½+1)^r points of canonical height ≤ T (the polynomial bound for additive-subgroup counting, w249175.Poly.w551207).",
+  "definitions": [
+   {
+    "lean": "LangSilvermanConjecture.Arithmetic.AbelianHeights.AbelianVariety",
+    "proposed_name": "AbelianVariety",
+    "meaning": "An abelian variety over a field F packaged as a proper, geometrically integral group object over Spec F; identified field-wise with the canonical structure w439130.w611278.w864268 (geometrically_integral_proper_over_spec)."
+   },
+   {
+    "lean": "LangSilvermanConjecture.Arithmetic.AbelianHeights.TopFormModel",
+    "proposed_name": "TopFormModel",
+    "meaning": "A finitely generated L-subalgebra of K with a transcendence basis of g coordinates and a nonzero coefficient, defining a top-degree differential form; corresponds to w439130.w611278.w219925 (transcendence_basis_data_w219925)."
+   },
+   {
+    "lean": "LangSilvermanConjecture.CanonicalHeights.Embedding",
+    "proposed_name": "Embedding",
+    "meaning": "A choice of m affine opens covering A with transition sections s j i, giving coordinates for the canonical (Néron–Tate) height; corresponds to w249175.v106995 (cover_data_v106995)."
+   },
+   {
+    "lean": "LangSilvermanConjecture.CanonicalHeights.Below",
+    "proposed_name": "Below",
+    "meaning": "The height-bound predicate: bad places finite with bounded log-conductor, degree bounds for smooth/Neron multipliers of every regular form, and a Faltings-height bound; equals the canonical w249175.w098372 (bounded_height_condition_w098372) via below_iff_canonical_below."
+   },
+   {
+    "lean": "LangSilvermanConjecture.CanonicalHeights.PolynomialBounds.Over",
+    "proposed_name": "Over",
+    "meaning": "A stronger bound: 1 ≤ H and RelativeForm.HeightBelow for every regular top form; equals the canonical Poly.Over via over_iff_canonical_over."
+   },
+   {
+    "lean": "LangSilvermanConjecture.CanonicalHeights.PolynomialBounds.ForAllData",
+    "proposed_name": "ForAllData",
+    "meaning": "Uniform quantification over K, A, m, c asserting a property at the explicit bound B = (2·[K:ℚ])^(32·dim A)."
+   },
+   {
+    "lean": "LangSilvermanConjecture.CanonicalHeights.Ground",
+    "proposed_name": "Ground",
+    "meaning": "The fixed ground field: the intermediate fields of ℚ in the algebraic closure of ℚ."
+   },
+   {
+    "lean": "LangSilvermanConjecture.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The conjunction LangSilverman ∧ OverGround ∧ HeightGap; proved by lang_silverman_proved (w189314.w765667)."
+   },
+   {
+    "lean": "w439130.w611278.w864268",
+    "proposed_name": "geometrically_integral_proper_over_spec",
+    "meaning": "Canonical structure bundling an Over(Spec F) object with group, properness, and geometric integrality conditions — the target of abelian_variety_to_canonical."
+   },
+   {
+    "lean": "w439130.w611278.w219925",
+    "proposed_name": "transcendence_basis_data_w219925",
+    "meaning": "Canonical structure encoding a finitely generated subalgebra of K over L with a transcendence basis, a nonzero coefficient, and coordinate functions — the target of top_form_model_to_canonical."
+   },
+   {
+    "lean": "w249175.v106995",
+    "proposed_name": "cover_data_v106995",
+    "meaning": "Canonical structure encoding a finite open cover with sections, cocycle conditions, and injectivity for an abelian scheme over a base — the target of embedding_to_canonical."
+   },
+   {
+    "lean": "w439130.w772194.w611878",
+    "proposed_name": "smooth_rings_existence",
+    "meaning": "Canonical Neron smooth-model data: existence of smooth rings in the covering family — the target of smooth_model_to_canonical."
+   },
+   {
+    "lean": "w249175.w098372",
+    "proposed_name": "bounded_height_condition_w098372",
+    "meaning": "Canonical bounded-height condition on an abelian variety involving a finite set of height-one primes and adelic constraints; the internal twin of Below."
+   },
+   {
+    "lean": "w249175.Poly.w662277",
+    "proposed_name": "poly_bound_single_element_w662277",
+    "meaning": "Internal LangSilverman bound: requires bounded_height_condition_w098372 for B times the coefficient of each element in a generating set."
+   },
+   {
+    "lean": "w249175.Poly.w674139",
+    "proposed_name": "good_constant",
+    "meaning": "Internal OverGround bound: a constant c is 'good' if certain Over conditions hold for products and linearly independent sets scaled by c."
+   },
+   {
+    "lean": "w249175.Poly.w551207",
+    "proposed_name": "poly_bound_add_subgroup_counting",
+    "meaning": "Internal HeightGap bound: lower bounds on coefficients and encards of bounded subsets of additive subgroups are polynomially controlled."
+   },
+   {
+    "lean": "w249175.Poly.w328335",
+    "proposed_name": "polynomial_prop_bundle",
+    "meaning": "Prop-valued structure bundling 24 conditions from dual, height, vanishing-ideal, and scalar-invariance properties; the common hypothesis bundle for all three deep inputs."
+   },
+   {
+    "lean": "w249175.Poly.w772755",
+    "proposed_name": "poly_struct_bundling_twelve_conditions",
+    "meaning": "Prop-structure bundling twelve conditions (numerator, denominator, canonical form, regularity, and eight others); assembled by indexed_combined_boundedness_statement."
+   },
+   {
+    "lean": "w872523.v227629",
+    "proposed_name": "combined_boundedness_statement",
+    "meaning": "Unified statement: for number fields K of degree ≤ d and abelian varieties A,B of dimension ≤ g, all boundedness conditions hold with bound g d."
+   },
+   {
+    "lean": "w228282.w642562.w243048",
+    "proposed_name": "norm_small_vector_lattice_w243048",
+    "meaning": "Lattice point existence: for a subadditive norm ν on ℤ^n, any null vector admits a nonzero integer multiple in a bounded integer span; the 'main relation property' concluded by main_relation_theorem."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w189314.w685450",
+    "claim": "abelian_heights_identifiers_eq: all AbelianHeights definitions (placeOrder, IsAbovePlace, normalizedLogAbs, InLogLattice, AbelianVariety fields, IsCompositum, Neron fields, Ground) are definitionally equal (rfl) to their canonical counterparts in the w439130.w611278.* and w249175.* namespaces.",
+    "role": "Anchor bundle: lets the public statement be read as the internal one."
+   },
+   {
+    "lean": "w189314.toA",
+    "claim": "abelian_variety_to_canonical: converts a public AbelianVariety into the canonical geometrically_integral_proper_over_spec structure field-wise.",
+    "role": "Bridge public → internal for abelian varieties."
+   },
+   {
+    "lean": "w189314.w095575",
+    "claim": "canonical_to_abelian_variety: converts the canonical structure back to a public AbelianVariety.",
+    "role": "Bridge internal → public."
+   },
+   {
+    "lean": "w189314.inverse",
+    "claim": "abelian_variety_inverse: abelian_variety_to_canonical and canonical_to_abelian_variety are mutually inverse (round-trip identity).",
+    "role": "Shows the two abelian-variety structures are interchangeable."
+   },
+   {
+    "lean": "w189314.toM",
+    "claim": "top_form_model_to_canonical: converts a public TopFormModel into the canonical transcendence_basis_data_w219925 model.",
+    "role": "Bridge for top forms."
+   },
+   {
+    "lean": "w189314.ofM",
+    "claim": "canonical_to_top_form_model: converts the canonical model back to a public TopFormModel.",
+    "role": "Bridge for top forms (other direction)."
+   },
+   {
+    "lean": "w189314.toE",
+    "claim": "embedding_to_canonical: converts a public Embedding into the canonical cover_data_v106995 embedding.",
+    "role": "Bridge for embeddings."
+   },
+   {
+    "lean": "w189314.w220504",
+    "claim": "canonical_to_embedding: converts the canonical cover_data_v106995 embedding back to a public Embedding.",
+    "role": "Bridge for embeddings (other direction)."
+   },
+   {
+    "lean": "w189314.toN",
+    "claim": "smooth_model_to_canonical: converts a public Neron SmoothModel into the canonical smooth_rings_existence model.",
+    "role": "Bridge for Neron models."
+   },
+   {
+    "lean": "w189314.w127709",
+    "claim": "canonical_to_smooth_model: converts the canonical smooth model back to a public SmoothModel.",
+    "role": "Bridge for Neron models (other direction)."
+   },
+   {
+    "lean": "w189314.w710103",
+    "claim": "below_iff_canonical_below: for every abelian variety A and H, public Below A H ↔ bounded_height_condition_w098372 (abelian_variety_to_canonical A) H.",
+    "role": "Key predicate transfer, used inside the LangSilverman transfer."
+   },
+   {
+    "lean": "w189314.w569360",
+    "claim": "over_iff_canonical_over: for every A and H, public Over A H ↔ canonical Poly.Over (abelian_variety_to_canonical A) H.",
+    "role": "Predicate transfer used inside the OverGround transfer."
+   },
+   {
+    "lean": "w189314.w091736",
+    "claim": "lang_silverman_iff_canonical: public LangSilverman ↔ poly_bound_single_element_w662277.",
+    "role": "First conjunct transfer; uses below_iff_canonical_below and the toA/canonical_to_abelian_variety/toE/canonical_to_embedding bridges."
+   },
+   {
+    "lean": "w189314.w968367",
+    "claim": "over_ground_iff_canonical: public OverGround ↔ good_constant (Poly.w674139).",
+    "role": "Second conjunct transfer; uses over_iff_canonical_over."
+   },
+   {
+    "lean": "w189314.w051418",
+    "claim": "height_gap_iff_canonical: public HeightGap ↔ poly_bound_add_subgroup_counting (Poly.w551207).",
+    "role": "Third conjunct transfer."
+   },
+   {
+    "lean": "w189314.iff",
+    "claim": "lang_silverman_conjecture_iff: Statement ↔ (poly_bound_single_element_w662277 ∧ good_constant ∧ poly_bound_add_subgroup_counting).",
+    "role": "Combines the three transfers via and_congr."
+   },
+   {
+    "lean": "w310353.w794066",
+    "claim": "poly_bound_single_element_holds: poly_bound_single_element_w662277 holds, via poly_bound_single_element_w794066 (w249175.Poly.w794066).",
+    "role": "Deep input: LangSilverman bound."
+   },
+   {
+    "lean": "w249175.Poly.w310231",
+    "claim": "poly_bound_single_element_result: the main theorem of M31624(b) — a quadratic form bound holds for B times the coefficient of each element in a generating set; applies the threshold theorem poly_bound_threshold_element_result (w835481) to the bound instance produced by the finiteness-transfer condition (w822188) at t = 1, reducing the generation hypothesis to a singleton.",
+    "role": "Derives the LangSilverman bound from the master threshold height-bound theorem w835481."
+   },
+   {
+    "lean": "w310353.w938749",
+    "claim": "poly_bound_add_subgroup_counting_holds: poly_bound_add_subgroup_counting holds, relying on the log-valuation inequality log_valuation_inequality_w938749_112996 (w249175.Poly.w938749).",
+    "role": "Deep input: HeightGap bound."
+   },
+   {
+    "lean": "w249175.Poly.w514071",
+    "claim": "trivial_proposition_holds_w514071: the trivial proposition (opaque type main_implication) holds unconditionally. NOTE: the previous outline claimed this theorem extracts two bounds from poly_number_field_coefficient_property (w270791) and weakens them arithmetically; the glossary instead describes it as a trivial base case, so that derivation is open.",
+    "role": "Claimed HeightGap derivation step — status uncertain, see remaining gaps."
+   },
+   {
+    "lean": "w310353.w013952",
+    "claim": "good_constant_holds: a good constant exists — certain Over conditions hold for products and linearly independent sets scaled by this constant; i.e. good_constant (Poly.w674139) holds.",
+    "role": "Deep input: OverGround bound."
+   },
+   {
+    "lean": "w249175.w265480.w900509",
+    "claim": "norm_small_vector_lattice_from_bundle: given an element of polynomial_prop_bundle, any null vector admits a nonzero integer multiple in a bounded integer span under a suitable norm — i.e. the main relation property norm_small_vector_lattice_w243048.",
+    "role": "Derives the lattice-norm smallness property (the conclusion of main_relation_theorem) from the bundled polynomial hypotheses; note this is w243048, not the OverGround statement itself."
+   },
+   {
+    "lean": "w249175.P.rel",
+    "claim": "main_relation_theorem: under numerous hypotheses on fields, forms, and regularity conditions, the main relation property norm_small_vector_lattice_w243048 holds.",
+    "role": "Central relation theorem consumed by the OverGround pipeline."
+   },
+   {
+    "lean": "w249175.Poly.w926195",
+    "claim": "indexed_combined_boundedness_statement: from the data structure i : polynomial_prop_bundle and a : combined_boundedness_statement, assembles the master hypothesis bundle poly_struct_bundling_twelve_conditions as a 12-component tuple (bundle_implies_extended_data_nonempty_thm i, a, poly_thm_indexed_01_sublevel_set_bound i, poly_thm_indexed_04_small_height_element_count i, poly_prop_2_sum_log_norm_bound, poly_indexed_prop_1_omega_property i, indexed_height_monotonicity_condition i, finiteness_transfer_condition_holds_w266261, growth_rate_inequalities_thm, poly_thm_05_height_function_property, implication_chain_five_holds_w477995, linear_independent_quadratic_bound_holds).",
+    "role": "Common engine feeding all three deep inputs."
+   },
+   {
+    "lean": "w249175.Poly.w413949",
+    "claim": "polynomial_prop_bundle_instance_w413949_112993: constructs an instance of the 24-condition polynomial_prop_bundle from ~24 named theorems/definitions across the w439130.w611278.Dual, w439130.w276051, w872523, and w249175.P namespaces.",
+    "role": "Supplies the bulk of the mathematical data (duality, Neron, height machinery)."
+   },
+   {
+    "lean": "w249175.w265480.w413949",
+    "claim": "polynomial_prop_bundle_instance_w413949: a second polynomial_prop_bundle instance, copying the fields of Poly.w413949 and adding fields from combined_properties_conjunction_holds_w519636_69944 (w519636), period_matrix_algebraicity_bound_instance (w881236), existence_of_independent_map_w197307, polynomial_construction_with_height_bound_instance (w824428), generic_point_implies_leading_coefficient_divisibility (w216032), and height_bounded_proportional_point_exists (w692273).",
+    "role": "Enriched data structure used by the OverGround pipeline."
+   },
+   {
+    "lean": "w872523.w196243",
+    "claim": "exists_galois_extension_containing_shift_preimages: produces combined_boundedness_statement (v227629) as main_result_v227629_w484720 applied to the needed hypotheses.",
+    "role": "Supplies the second input to indexed_combined_boundedness_statement."
+   },
+   {
+    "lean": "w439130.w276051.w031391.w519636",
+    "claim": "combined_properties_conjunction_holds_w519636_69944: asserts the conjunction of twelve properties including correlation vanishing and existence of R, C, feeding the enriched polynomial_prop_bundle instance.",
+    "role": "Feeds the enriched data structure used by the OverGround pipeline."
+   },
+   {
+    "lean": "w189314.w765667",
+    "claim": "lang_silverman_proved: LangSilvermanConjecture.Statement, via lang_silverman_conjecture_iff.2 applied to ⟨poly_bound_single_element_holds, good_constant_holds, poly_bound_add_subgroup_counting_holds⟩.",
+    "role": "Final theorem: the conjecture."
+   }
+  ],
+  "proof_outline": "The public goal `LangSilvermanConjecture.Statement` is the conjunction of `LangSilverman`, `OverGround`, and `HeightGap` (see `LangSilvermanConjecture.Statement`). The proof proceeds in three layers.\n\n**Layer 1 — definitional identification.** The theorem `abelian_heights_identifiers_eq` (`w189314.w685450`) records that all public AbelianHeights building blocks (`placeOrder`, `IsAbovePlace`, `normalizedLogAbs`, `InLogLattice`, `AbelianVariety` fields, `IsCompositum`, Neron fields, `Ground`) are definitionally equal (`rfl`) to their canonical counterparts in the `w439130.w611278.*` and `w249175.*` namespaces. On top of this, the file builds explicit field-wise bridges between the public and canonical structures: `abelian_variety_to_canonical` / `canonical_to_abelian_variety` for abelian varieties (target `geometrically_integral_proper_over_spec`, with `abelian_variety_inverse` showing they are mutually inverse), `top_form_model_to_canonical` / `canonical_to_top_form_model` for top-form models (target `transcendence_basis_data_w219925`), `embedding_to_canonical` / `canonical_to_embedding` for embeddings (target `cover_data_v106995`), and `smooth_model_to_canonical` / `canonical_to_smooth_model` for Neron smooth models (target `smooth_rings_existence`).\n\n**Layer 2 — predicate transfer.** Using these bridges, the spine proves three equivalences: `lang_silverman_iff_canonical` (`w189314.w091736`) transfers `LangSilverman` to the internal `poly_bound_single_element_w662277` (via the `Below`-transfer `below_iff_canonical_below`, which identifies the public `Below` with `bounded_height_condition_w098372`); `over_ground_iff_canonical` (`w189314.w968367`) transfers `OverGround` to `good_constant` (`Poly.w674139`) via `over_iff_canonical_over`; and `height_gap_iff_canonical` (`w189314.w051418`) transfers `HeightGap` to `poly_bound_add_subgroup_counting` (`Poly.w551207`). These are combined by `and_congr` in `lang_silverman_conjecture_iff` to give `Statement ↔ (w662277 ∧ w674139 ∧ w551207)`.\n\n**Layer 3 — the deep inputs.** All three internal propositions are driven by a common data pipeline. The theorem `polynomial_prop_bundle_instance_w413949_112993` (`w249175.Poly.w413949`) assembles a `polynomial_prop_bundle` (24 bundled conditions) from ~24 named results spanning the `w439130.w611278.Dual`, `w439130.w276051`, `w872523`, and `w249175.P` namespaces; `exists_galois_extension_containing_shift_preimages` (`w872523.w196243`) supplies a `combined_boundedness_statement` (v227629). The theorem `indexed_combined_boundedness_statement` (`w249175.Poly.w926195`) combines these into the master hypothesis bundle `poly_struct_bundling_twelve_conditions` (a 12-component tuple built from `bundle_implies_extended_data_nonempty_thm`, `poly_thm_indexed_01_sublevel_set_bound`, `poly_thm_indexed_04_small_height_element_count`, `poly_prop_2_sum_log_norm_bound`, `poly_indexed_prop_1_omega_property`, `indexed_height_monotonicity_condition`, `finiteness_transfer_condition_holds_w266261`, `growth_rate_inequalities_thm`, `poly_thm_05_height_function_property`, `implication_chain_five_holds_w477995`, `linear_independent_quadratic_bound_holds`, etc.). From this bundle:\n- `poly_bound_single_element_holds` (`w310353.w794066`) proves `poly_bound_single_element_w662277` (LangSilverman) via `poly_bound_single_element_w794066`; the underlying result `poly_bound_single_element_result` (`w249175.Poly.w310231`, the main theorem of M31624(b)) applies the threshold theorem `poly_bound_threshold_element_result` (`w835481`, M31624(a)) to the bound instance produced by the finiteness-transfer condition (`w822188`) at t = 1, reducing the generation hypothesis to a singleton.\n- `poly_bound_add_subgroup_counting_holds` (`w310353.w938749`) proves `poly_bound_add_subgroup_counting` (HeightGap), relying on the log-valuation inequality `log_valuation_inequality_w938749_112996` (`w249175.Poly.w938749`). (The earlier outline attributed this to `trivial_proposition_holds_w514071` extracting bounds from `poly_number_field_coefficient_property` (`w270791`) and weakening them arithmetically; the glossary now describes `w514071` as a trivial unconditional proposition, so that derivation is flagged as a remaining gap.)\n- `good_constant_holds` (`w310353.w013952`) proves `good_constant` (OverGround). The supporting machinery is `norm_small_vector_lattice_from_bundle` (`w249175.w265480.w900509`), which derives the lattice-norm smallness property `norm_small_vector_lattice_w243048` from the bundled polynomial hypotheses — this is the 'main relation property' concluded by `main_relation_theorem` (`w249175.P.rel`), applied to the fields of the enriched bundle `polynomial_prop_bundle_instance_w413949` (`w249175.w265480.w413949`), which copies `Poly.w413949` and adds fields from `combined_properties_conjunction_holds_w519636_69944` and the `v975481`/`w692273` results.\n\n**Conclusion.** `lang_silverman_proved` (`w189314.w765667`) applies `lang_silverman_conjecture_iff.2` to the triple `⟨poly_bound_single_element_holds, good_constant_holds, poly_bound_add_subgroup_counting_holds⟩`, yielding `LangSilvermanConjecture.Statement`.\n\n1. Identify public definitions with canonical ones (`abelian_heights_identifiers_eq`).\n2. Build structure bridges (`abelian_variety_to_canonical`, `top_form_model_to_canonical`, `embedding_to_canonical`, `smooth_model_to_canonical` and their inverses).\n3. Transfer each of the three conjectures to its canonical twin (`lang_silverman_iff_canonical`, `over_ground_iff_canonical`, `height_gap_iff_canonical`), using `below_iff_canonical_below` and `over_iff_canonical_over` for the predicate-level equivalences.\n4. Assemble the conjunction (`lang_silverman_conjecture_iff`).\n5. Supply the deep proofs of the internal statements (`poly_bound_single_element_holds`, `good_constant_holds`, `poly_bound_add_subgroup_counting_holds`), all driven by the shared data bundle `indexed_combined_boundedness_statement polynomial_prop_bundle_instance_w413949_112993 exists_galois_extension_containing_shift_preimages` and the master theorems `poly_bound_threshold_element_result`, `main_relation_theorem`, and the log-valuation inequality.\n6. Conclude with `lang_silverman_proved`.",
+  "need": [],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "Discrepancy on the HeightGap derivation: the previous outline claimed w249175.Poly.w514071 extracts two bounds from poly_number_field_coefficient_property (w270791) and weakens them arithmetically, but the glossary describes w514071 as a trivial unconditional proposition and attributes poly_bound_add_subgroup_counting_holds to the log-valuation inequality w249175.Poly.w938749. The actual proof term of w310353.w938749 is not visible and must be checked.",
+   "Role of w243048: the glossary identifies it as norm_small_vector_lattice_w243048 (a lattice-norm smallness property, the conclusion of main_relation_theorem), not the OverGround statement itself; how norm_small_vector_lattice_from_bundle and main_relation_theorem feed good_constant_holds (w310353.w013952) is not fully traced.",
+   "The master theorems poly_bound_threshold_element_result (w835481), poly_number_field_coefficient_property (w270791), main_relation_theorem (w249175.P.rel) and the structures polynomial_prop_bundle (w328335), poly_struct_bundling_twelve_conditions (w772755), combined_boundedness_statement (v227629), combined_properties_conjunction_w997902 are still opaque; their internal mathematical content (the actual height/point-counting arguments) lies deeper in the library and was not requested.",
+   "The namespace of the anonymous `o` used in poly_bound_single_element_result and trivial_proposition_holds_w514071 (e.g. o.w822188, o.w361913, o.w312980, o.w670872, o.num) is not visible in the provided material, so those applications cannot be fully traced.",
+   "The exact correspondence between the public `Below`/`Over` predicates and the internal `bounded_height_condition_w098372`/`Poly.Over` is confirmed only through the transfer theorems below_iff_canonical_below and over_iff_canonical_over, not by unfolding the internal definitions."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 12207,
+  "total_tokens": 22136,
+  "completion_tokens": 9929,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2836
+  }
+ }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/ker_transfer_via_matrix.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/ker_transfer_via_matrix.lean (project-01; old path P/M76122.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M76122.lean" data-proposed="Modules/ker_transfer_via_matrix.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/ker_transfer_via_matrix.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/ker_transfer_via_matrix.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M76122.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/ker_transfer_via_matrix.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M76122.lean</code> · old module <code>P.M76122</code> · proposed module <code>Modules.ker_transfer_via_matrix</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">72 lines</span>
+    <span class="pill">4,364 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/restricted_product_properties.html">Modules/restricted_product_properties.lean</a> <span class="small muted">old: P/M90018.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/exists_periodic_approximation.html">Modules/exists_periodic_approximation.lean</a> <span class="small muted">old: P/M73620.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u98073"><span class="mini-kind">theorem</span> ker_transfer_via_matrix</a></li><li><a href="#u98074"><span class="mini-kind">theorem</span> zmod_quadratic_form_scaling</a></li><li><a href="#u98075"><span class="mini-kind">theorem</span> root_of_unity_embedding_compat</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u98073" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98073">ker_transfer_via_matrix</a><code class="decl-old">w872523.P.w634964.v072991</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M76122.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem ker_transfer_via_matrix {g : ℕ} {G : Type} [AddCommGroup G] (u v : (Fin g → ℂ) →+ G) {T T&#x27; : Matrix (Fin g) (Fin g) ℂ}
+    (h : ∀ z, u z = v (T *ᵥ z)) (h&#x27; : ∀ z, v z = u (T&#x27; *ᵥ z)) {P : Matrix (Fin g) κ ℂ} {j : Matrix κ κ ℝ}
+    (b : v359387 v.ker P j) : v359387 u.ker (T&#x27; * P) j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v072991 {g : ℕ} {G : Type} [AddCommGroup G] (u v : (Fin g → ℂ) →+ G) {T T&#x27; : Matrix (Fin g) (Fin g) ℂ}
+    (h : ∀ z, u z = v (T *ᵥ z)) (h&#x27; : ∀ z, v z = u (T&#x27; *ᵥ z)) {P : Matrix (Fin g) κ ℂ} {j : Matrix κ κ ℝ}
+    (b : v359387 v.ker P j) : v359387 u.ker (T&#x27; * P) j</pre></details><div class="docstring"><p class="stmt">If u and v are related by matrices T,T&#x27; and P has a property w.r.t. v.ker, then T&#x27;*P has the same property w.r.t. u.ker.</p><p class="mean">Transfers a kernel-related property through a linear change of variables.</p></div><div class="decl-meta small muted">lines 11–34 · proof 1323 B · sig 297 B · tags: kernel, matrix, linear_map</div></section><section class="decl" id="u98074" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98074">zmod_quadratic_form_scaling</a><code class="decl-old">w872523.P.w634964.v908891</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M76122.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem zmod_quadratic_form_scaling {r : Matrix κ κ profinite_integers_subring} {c : profinite_integers_subring} {E : Matrix κ κ ℤ} (h : rᵀ * v930430 profinite_integers_subring E * r = c • v930430 profinite_integers_subring E) (n : ℕ+)
+    {m q : Fin 2 → κ → ℤ} (k : ∀ l, w293067 n r *ᵥ (fun i =&gt; (m l i : ZMod n)) = fun i =&gt; (q l i : ZMod n)) :
+    ((q 0 ⬝ᵥ E *ᵥ q 1 : ℤ) : ZMod n) = c.1 n * (m 0 ⬝ᵥ E *ᵥ m 1 : ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v908891 {r : Matrix κ κ w603599} {c : w603599} {E : Matrix κ κ ℤ} (h : rᵀ * v930430 w603599 E * r = c • v930430 w603599 E) (n : ℕ+)
+    {m q : Fin 2 → κ → ℤ} (k : ∀ l, w293067 n r *ᵥ (fun i =&gt; (m l i : ZMod n)) = fun i =&gt; (q l i : ZMod n)) :
+    ((q 0 ⬝ᵥ E *ᵥ q 1 : ℤ) : ZMod n) = c.1 n * (m 0 ⬝ᵥ E *ᵥ m 1 : ℤ)</pre></details><div class="docstring"><p class="stmt">Under a matrix relation r^T·E·r = c·E, a zmod_gauss_sum n bilinear identity relates q·E·q to c times m·E·m.</p><p class="mean">Relates quadratic forms modulo n under a scaling condition on E.</p></div><div class="decl-meta small muted">lines 36–51 · proof 859 B · sig 358 B · tags: quadratic_form, zmod, matrix_identity</div></section><section class="decl" id="u98075" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98075">root_of_unity_embedding_compat</a><code class="decl-old">w872523.P.w634964.v485831</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M76122.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem root_of_unity_embedding_compat {F : Type} [Field F] [IsAlgClosed F] [CharZero F] (e : F →+* ℂ) (s : F → F) (τ : ℂ → ℂ)
+    (h : ∀ x, e (s x) = τ (e x)) (n : ℕ+) (c : ZMod n) (k : ∀ ζ : F, ζ ^ (n : ℕ) = 1 → s ζ = ζ ^ c.val) {a b : ℤ}
+    (r : (b : ZMod n) = c * a) : τ (Complex.exp (2 * Real.pi * Complex.I * (a / (n : ℕ)))) =
+      Complex.exp (2 * Real.pi * Complex.I * (b / (n : ℕ)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v485831 {F : Type} [Field F] [IsAlgClosed F] [CharZero F] (e : F →+* ℂ) (s : F → F) (τ : ℂ → ℂ)
+    (h : ∀ x, e (s x) = τ (e x)) (n : ℕ+) (c : ZMod n) (k : ∀ ζ : F, ζ ^ (n : ℕ) = 1 → s ζ = ζ ^ c.val) {a b : ℤ}
+    (r : (b : ZMod n) = c * a) : τ (Complex.exp (2 * Real.pi * Complex.I * (a / (n : ℕ)))) =
+      Complex.exp (2 * Real.pi * Complex.I * (b / (n : ℕ)))</pre></details><div class="docstring"><p class="stmt">An embedding_canonical_heights e: F→ℂ conjugate to τ on roots of unity maps exp(2πi·a/n) to exp(2πi·b/n) when b≡ca mod n.</p><p class="mean">Shows compatibility of field_witt_vector_filtration_main embeddings with roots of unity under a Galois-type action.</p></div><div class="decl-meta small muted">lines 53–74 · proof 937 B · sig 406 B · tags: roots_of_unity, embedding, galois</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u98073" data-anchor="u98073">ker_transfer_via_matrix</a><a href="#u98074" data-anchor="u98074">zmod_quadratic_form_scaling</a><a href="#u98075" data-anchor="u98075">root_of_unity_embedding_compat</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

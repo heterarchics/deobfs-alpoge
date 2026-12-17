@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/etale_lagrange_resolvent_cancellation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/etale_lagrange_resolvent_cancellation.lean (project-05; old path R/M27008.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="R/M27008.lean" data-proposed="Modules/etale_lagrange_resolvent_cancellation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/etale_lagrange_resolvent_cancellation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/etale_lagrange_resolvent_cancellation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=R/M27008.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/etale_lagrange_resolvent_cancellation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>R/M27008.lean</code> · old module <code>R.M27008</code> · proposed module <code>Modules.etale_lagrange_resolvent_cancellation</code></p>
+  <div class="module-badges">
+    <span class="pill">15 declarations</span>
+    <span class="pill">371 lines</span>
+    <span class="pill">16,781 bytes</span>
+    <span class="pill">4 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/R/M27008.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/etale_coordinate_map_injective.html">Modules/etale_coordinate_map_injective.lean</a> <span class="small muted">old: R/M92840.lean</span></li><li><a href="../../../docs/project-05/Modules/mv_polynomial_fin.html">Modules/mv_polynomial_fin.lean</a> <span class="small muted">old: R/M14291.lean</span></li><li><a href="../../../docs/project-05/Modules/quotient_by_non_square_element_is_regular.html">Modules/quotient_by_non_square_element_is_regular.lean</a> <span class="small muted">old: R/M17710.lean</span></li><li><a href="../../../docs/project-05/Modules/locally_principal_ideal.html">Modules/locally_principal_ideal.lean</a> <span class="small muted">old: R/M27649.lean</span></li></ul><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/ideal_sheaf_le_iff_pointwise.html">Modules/ideal_sheaf_le_iff_pointwise.lean</a> <span class="small muted">old: R/M90830.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">15</span></h3><ul><li><a href="#u130747"><span class="mini-kind">theorem</span> flat_algebra_injective_mul_cancel</a></li><li><a href="#u130748"><span class="mini-kind">theorem</span> etale_lagrange_resolvent_cancellation</a></li><li><a href="#u130749"><span class="mini-kind">theorem</span> mv_poly_X_coprime_dvd_cancel</a></li><li><a href="#u130750"><span class="mini-kind">theorem</span> flat_algebra_ideal_membership_transfer</a></li><li><a href="#u130751"><span class="mini-kind">theorem</span> etale_distinct_resolvent_dvd_cancel</a></li><li><a href="#u130752"><span class="mini-kind">theorem</span> etale_product_resolvent_dvd_cancel</a></li><li><a href="#u130753"><span class="mini-kind">theorem</span> etale_product_resolvent_dvd_cancel_public</a></li><li><a href="#u130754"><span class="mini-kind">theorem</span> etale_resolvent_ideal_inf_product</a></li><li><a href="#u130755"><span class="mini-kind">theorem</span> etale_resolvent_ideal_iInf_eq_span_prod</a></li><li><a href="#u130756"><span class="mini-kind">theorem</span> etale_localization_resolvent_cancellation</a></li><li><a href="#u130757"><span class="mini-kind">theorem</span> etale_localization_resolvent_prime_ideal</a></li><li><a href="#u130758"><span class="mini-kind">theorem</span> etale_localization_resolvent_prime_element</a></li><li><a href="#u130759"><span class="mini-kind">theorem</span> prime_cancel_dvd_in_local_ring</a></li><li><a href="#u130760"><span class="mini-kind">theorem</span> etale_local_resolvent_dvd_cancel</a></li><li><a href="#u130761"><span class="mini-kind">theorem</span> etale_localization_resolvent_span_filter</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u130747" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130747">flat_algebra_injective_mul_cancel</a><span class="pill private">private</span><code class="decl-old">w947660.w898294</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem flat_algebra_injective_mul_cancel (R S : Type u) [CommRing R]
+    [CommRing S] [Algebra R S] [Module.Flat R S] (r : R)
+    (hr : Function.Injective fun x : R =&gt; r * x) (u v : S)
+    (h : algebraMap R S r * u = algebraMap R S r * v) : u = v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w898294 (R S : Type u) [CommRing R]
+    [CommRing S] [Algebra R S] [Module.Flat R S] (r : R)
+    (hr : Function.Injective fun x : R =&gt; r * x) (u v : S)
+    (h : algebraMap R S r * u = algebraMap R S r * v) : u = v</pre></details><div class="docstring"><p class="stmt">If r ∈ R acts injectively on R and S is a flat R-algebra, then r*u = r*v in S implies u = v.</p><p class="mean">Cancellation law for injective scalars in flat algebras.</p></div><div class="decl-meta small muted">lines 13–37 · proof 877 B · sig 230 B · tags: flat-module, injective, cancellation, algebra</div></section><section class="decl" id="u130748" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130748">etale_lagrange_resolvent_cancellation</a><code class="decl-old">w947660.w768625</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_lagrange_resolvent_cancellation (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
+    [Algebra (mv_polynomial_fin k m) S] [Algebra.Etale (mv_polynomial_fin k m) S]
+    (j : Fin m) (u v : S) (h : algebra_map_X_variable k m S j * u = algebra_map_X_variable k m S j * v) :
+    u = v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w768625 (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
+    [Algebra (w543347 k m) S] [Algebra.Etale (w543347 k m) S]
+    (j : Fin m) (u v : S) (h : w721974 k m S j * u = w721974 k m S j * v) :
+    u = v</pre></details><div class="docstring"><p class="stmt">In an étale algebra over a degree-m extension, if the j-th Lagrange resolvent times u equals it times v, then u equals v.</p><p class="mean">Establishes cancellation by Lagrange resolvents in étale algebras, enabling separable descent arguments.</p></div><div class="decl-meta small muted">lines 39–47 · proof 183 B · sig 223 B · tags: commutative algebra, étale algebra, Lagrange resolvent, field theory</div></section><section class="decl" id="u130749" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130749">mv_poly_X_coprime_dvd_cancel</a><span class="pill private">private</span><code class="decl-old">w947660.w834933</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem mv_poly_X_coprime_dvd_cancel.{v, w} {σ : Type v} {K : Type w} [Field K]
+    (i t : σ) (is_match_at : t ≠ i) (a b : ℕ) (r : MvPolynomial σ K)
+    (h : (MvPolynomial.X i : MvPolynomial σ K) ^ a ∣
+        (MvPolynomial.X t : MvPolynomial σ K) ^ b * r) :
+    (MvPolynomial.X i : MvPolynomial σ K) ^ a ∣ r</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w834933.{v, w} {σ : Type v} {K : Type w} [Field K]
+    (i t : σ) (w571671 : t ≠ i) (a b : ℕ) (r : MvPolynomial σ K)
+    (h : (MvPolynomial.X i : MvPolynomial σ K) ^ a ∣
+        (MvPolynomial.X t : MvPolynomial σ K) ^ b * r) :
+    (MvPolynomial.X i : MvPolynomial σ K) ^ a ∣ r</pre></details><div class="docstring"><p class="stmt">If X_i^a divides X_t^b * r in a multivariate polynomial ring and i ≠ t, then X_i^a divides r.</p><p class="mean">Distinct variables are coprime, enabling divisibility cancellation.</p></div><div class="decl-meta small muted">lines 49–60 · proof 345 B · sig 306 B · tags: polynomial, divisibility, coprimality</div></section><section class="decl" id="u130750" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130750">flat_algebra_ideal_membership_transfer</a><span class="pill private">private</span><code class="decl-old">w947660.w573341</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem flat_algebra_ideal_membership_transfer {R : Type u} {S : Type u} [CommRing R]
+    [CommRing S] [Algebra R S] [Module.Flat R S] (u v : R)
+    (hR : ∀ r : R, v * r ∈ Ideal.span ({u} : Set R) → r ∈ Ideal.span ({u} : Set R))
+    (f : S) (hf : algebraMap R S v * f ∈ Ideal.span ({algebraMap R S u} : Set S)) :
+    f ∈ Ideal.span ({algebraMap R S u} : Set S)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w573341 {R : Type u} {S : Type u} [CommRing R]
+    [CommRing S] [Algebra R S] [Module.Flat R S] (u v : R)
+    (hR : ∀ r : R, v * r ∈ Ideal.span ({u} : Set R) → r ∈ Ideal.span ({u} : Set R))
+    (f : S) (hf : algebraMap R S v * f ∈ Ideal.span ({algebraMap R S u} : Set S)) :
+    f ∈ Ideal.span ({algebraMap R S u} : Set S)</pre></details><div class="docstring"><p class="stmt">For a flat algebra extension, if v·r ∈ (u) in R implies r ∈ (u), and v·f ∈ (u) in S, then f ∈ (u) in S.</p><p class="mean">Flatness transfers ideal membership conditions from base_lift_frame_transfer to extension.</p></div><div class="decl-meta small muted">lines 63–113 · proof 2494 B · sig 350 B · tags: flat module, ideal, algebra</div></section><section class="decl" id="u130751" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130751">etale_distinct_resolvent_dvd_cancel</a><code class="decl-old">w947660.w041863</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=115">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_distinct_resolvent_dvd_cancel (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (mv_polynomial_fin k m) S]
+    [Algebra.Etale (mv_polynomial_fin k m) S] (j s : Fin m) (hjs : j ≠ s) (a b : ℕ) (f : S)
+    (h : algebra_map_X_variable k m S s ^ b * f ∈
+        Ideal.span ({algebra_map_X_variable k m S j ^ a} : Set S)) :
+    f ∈ Ideal.span ({algebra_map_X_variable k m S j ^ a} : Set S)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w041863 (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (w543347 k m) S]
+    [Algebra.Etale (w543347 k m) S] (j s : Fin m) (hjs : j ≠ s) (a b : ℕ) (f : S)
+    (h : w721974 k m S s ^ b * f ∈
+        Ideal.span ({w721974 k m S j ^ a} : Set S)) :
+    f ∈ Ideal.span ({w721974 k m S j ^ a} : Set S)</pre></details><div class="docstring"><p class="stmt">In an étale algebra, if resolvent_s^b * f lies in the ideal generated by resolvent_j^a (j ≠ s), then f lies in that ideal.</p><p class="mean">Distinct Lagrange resolvents satisfy a divisibility cancellation property.</p></div><div class="decl-meta small muted">lines 115–145 · proof 954 B · sig 335 B · tags: étale, Lagrange resolvent, ideal</div></section><section class="decl" id="u130752" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130752">etale_product_resolvent_dvd_cancel</a><span class="pill private">private</span><code class="decl-old">w947660.w520740</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=147">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem etale_product_resolvent_dvd_cancel (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (mv_polynomial_fin k m) S]
+    [Algebra.Etale (mv_polynomial_fin k m) S]
+    (a : Fin m → ℕ) (j : Fin m) (c : ℕ) :
+    ∀ (T : Finset (Fin m)), j ∉ T → ∀ g : S,
+      (∏ s ∈ T, algebra_map_X_variable k m S s ^ a s) * g ∈
+        Ideal.span ({algebra_map_X_variable k m S j ^ c} : Set S) →
+      g ∈ Ideal.span ({algebra_map_X_variable k m S j ^ c} : Set S)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w520740 (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (w543347 k m) S]
+    [Algebra.Etale (w543347 k m) S]
+    (a : Fin m → ℕ) (j : Fin m) (c : ℕ) :
+    ∀ (T : Finset (Fin m)), j ∉ T → ∀ g : S,
+      (∏ s ∈ T, w721974 k m S s ^ a s) * g ∈
+        Ideal.span ({w721974 k m S j ^ c} : Set S) →
+      g ∈ Ideal.span ({w721974 k m S j ^ c} : Set S)</pre></details><div class="docstring"><p class="stmt">If a product of resolvents (excluding index j) times g lies in (resolvent_j^c), then g lies in (resolvent_j^c).</p><p class="mean">Products of resolvents coprime to resolvent_j can be cancelled from ideal membership.</p></div><div class="decl-meta small muted">lines 147–175 · proof 673 B · sig 411 B · tags: étale, Lagrange resolvent, ideal</div></section><section class="decl" id="u130753" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130753">etale_product_resolvent_dvd_cancel_public</a><code class="decl-old">w947660.w812397</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=177">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_product_resolvent_dvd_cancel_public (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
+    [Algebra (mv_polynomial_fin k m) S] [Algebra.Etale (mv_polynomial_fin k m) S]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) (j : Fin m) (hj : j ∉ T) (c : ℕ) (g : S)
+    (h : (∏ s ∈ T, algebra_map_X_variable k m S s ^ a s) * g ∈
+        Ideal.span ({algebra_map_X_variable k m S j ^ c} : Set S)) :
+    g ∈ Ideal.span ({algebra_map_X_variable k m S j ^ c} : Set S)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w812397 (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
+    [Algebra (w543347 k m) S] [Algebra.Etale (w543347 k m) S]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) (j : Fin m) (hj : j ∉ T) (c : ℕ) (g : S)
+    (h : (∏ s ∈ T, w721974 k m S s ^ a s) * g ∈
+        Ideal.span ({w721974 k m S j ^ c} : Set S)) :
+    g ∈ Ideal.span ({w721974 k m S j ^ c} : Set S)</pre></details><div class="docstring"><p class="stmt">Same as the private version: product of resolvents over T (j∉T) times g in (resolvent_j^c) implies g in (resolvent_j^c).</p><p class="mean">Public interface for resolvent product divisibility cancellation in étale algebras.</p></div><div class="decl-meta small muted">lines 177–184 · proof 35 B · sig 388 B · tags: étale, Lagrange resolvent, ideal</div></section><section class="decl" id="u130754" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130754">etale_resolvent_ideal_inf_product</a><code class="decl-old">w947660.w280230</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=186">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_resolvent_ideal_inf_product (k : Type u) [Field k] (m : ℕ) (S : Type u)
+    [CommRing S] [Algebra (mv_polynomial_fin k m) S] [Algebra.Etale (mv_polynomial_fin k m) S]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) (t : Fin m) (ht : t ∉ T) :
+    Ideal.span ({algebra_map_X_variable k m S t ^ a t} : Set S) ⊓
+        Ideal.span ({∏ s ∈ T, algebra_map_X_variable k m S s ^ a s} : Set S) =
+      Ideal.span
+        ({algebra_map_X_variable k m S t ^ a t * ∏ s ∈ T, algebra_map_X_variable k m S s ^ a s} : Set S)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w280230 (k : Type u) [Field k] (m : ℕ) (S : Type u)
+    [CommRing S] [Algebra (w543347 k m) S] [Algebra.Etale (w543347 k m) S]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) (t : Fin m) (ht : t ∉ T) :
+    Ideal.span ({w721974 k m S t ^ a t} : Set S) ⊓
+        Ideal.span ({∏ s ∈ T, w721974 k m S s ^ a s} : Set S) =
+      Ideal.span
+        ({w721974 k m S t ^ a t * ∏ s ∈ T, w721974 k m S s ^ a s} : Set S)</pre></details><div class="docstring"><p class="stmt">For t∉T, the infimum of ideals (resolvent_t^{a_t}) and (∏_{s∈T} resolvent_s^{a_s}) equals the ideal generated by their product.</p><p class="mean">Coprimality of resolvents makes ideal intersection equal to ideal product.</p></div><div class="decl-meta small muted">lines 186–210 · proof 670 B · sig 428 B · tags: étale, ideal, Lagrange resolvent</div></section><section class="decl" id="u130755" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130755">etale_resolvent_ideal_iInf_eq_span_prod</a><code class="decl-old">w947660.w542779</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=212">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_resolvent_ideal_iInf_eq_span_prod (k : Type u) [Field k] (m : ℕ) (S : Type u)
+    [CommRing S] [Algebra (mv_polynomial_fin k m) S] [Algebra.Etale (mv_polynomial_fin k m) S]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) :
+    (⨅ j ∈ T, Ideal.span ({algebra_map_X_variable k m S j ^ a j} : Set S)) =
+      Ideal.span ({∏ j ∈ T, algebra_map_X_variable k m S j ^ a j} : Set S)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w542779 (k : Type u) [Field k] (m : ℕ) (S : Type u)
+    [CommRing S] [Algebra (w543347 k m) S] [Algebra.Etale (w543347 k m) S]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) :
+    (⨅ j ∈ T, Ideal.span ({w721974 k m S j ^ a j} : Set S)) =
+      Ideal.span ({∏ j ∈ T, w721974 k m S j ^ a j} : Set S)</pre></details><div class="docstring"><p class="stmt">The infimum of principal ideals (resolvent_j^{a_j}) over j∈T equals the principal ideal generated by their product.</p><p class="mean">Pairwise coprime resolvents yield ideal infimum equal to product ideal.</p></div><div class="decl-meta small muted">lines 212–222 · proof 188 B · sig 314 B · tags: étale, ideal, Lagrange resolvent</div></section><section class="decl" id="u130756" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130756">etale_localization_resolvent_cancellation</a><code class="decl-old">w947660.w524483</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=224">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_localization_resolvent_cancellation (k : Type u) [Field k] (m : ℕ) (S : Type u)
+    [CommRing S] [Algebra (mv_polynomial_fin k m) S] [Algebra.Etale (mv_polynomial_fin k m) S]
+    (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A] [Algebra S A]
+    [IsLocalization q.primeCompl A] (j : Fin m) (u v : A)
+    (h : algebraMap S A (algebra_map_X_variable k m S j) * u
+        = algebraMap S A (algebra_map_X_variable k m S j) * v) :
+    u = v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w524483 (k : Type u) [Field k] (m : ℕ) (S : Type u)
+    [CommRing S] [Algebra (w543347 k m) S] [Algebra.Etale (w543347 k m) S]
+    (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A] [Algebra S A]
+    [IsLocalization q.primeCompl A] (j : Fin m) (u v : A)
+    (h : algebraMap S A (w721974 k m S j) * u
+        = algebraMap S A (w721974 k m S j) * v) :
+    u = v</pre></details><div class="docstring"><p class="stmt">In a localization at_matrix_step_filtration_foundations a prime of an étale algebra, the image of a Lagrange resolvent satisfies left cancellation.</p><p class="mean">Resolvent images remain non-zero-divisors after localization.</p></div><div class="decl-meta small muted">lines 224–258 · proof 1305 B · sig 371 B · tags: étale, localization, cancellation</div></section><section class="decl" id="u130757" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130757">etale_localization_resolvent_prime_ideal</a><code class="decl-old">w947660.w316188</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=260">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_localization_resolvent_prime_ideal (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (mv_polynomial_fin k m) S]
+    [Algebra.Etale (mv_polynomial_fin k m) S] (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A]
+    [Algebra S A] [IsLocalization q.primeCompl A] [IsLocalRing A] (j : Fin m)
+    (hj : algebra_map_X_variable k m S j ∈ q) :
+    (Ideal.span ({algebraMap S A (algebra_map_X_variable k m S j)} : Set A)).IsPrime</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w316188 (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (w543347 k m) S]
+    [Algebra.Etale (w543347 k m) S] (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A]
+    [Algebra S A] [IsLocalization q.primeCompl A] [IsLocalRing A] (j : Fin m)
+    (hj : w721974 k m S j ∈ q) :
+    (Ideal.span ({algebraMap S A (w721974 k m S j)} : Set A)).IsPrime</pre></details><div class="docstring"><p class="stmt">If resolvent_j lies in prime q of S, its image in the local ring A (localization at_matrix_step_filtration_foundations q) generates a prime ideal.</p><p class="mean">Resolvents in the prime ideal map to prime-generated ideals in the local ring.</p></div><div class="decl-meta small muted">lines 260–281 · proof 718 B · sig 376 B · tags: étale, localization, prime ideal</div></section><section class="decl" id="u130758" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130758">etale_localization_resolvent_prime_element</a><code class="decl-old">w947660.w648011</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=283">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_localization_resolvent_prime_element (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
+    [Algebra (mv_polynomial_fin k m) S] [Algebra.Etale (mv_polynomial_fin k m) S]
+    (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A] [Algebra S A]
+    [IsLocalization q.primeCompl A] [IsLocalRing A] (j : Fin m)
+    (hj : algebra_map_X_variable k m S j ∈ q) :
+    Prime (algebraMap S A (algebra_map_X_variable k m S j))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w648011 (k : Type u) [Field k] (m : ℕ) (S : Type u) [CommRing S]
+    [Algebra (w543347 k m) S] [Algebra.Etale (w543347 k m) S]
+    (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A] [Algebra S A]
+    [IsLocalization q.primeCompl A] [IsLocalRing A] (j : Fin m)
+    (hj : w721974 k m S j ∈ q) :
+    Prime (algebraMap S A (w721974 k m S j))</pre></details><div class="docstring"><p class="stmt">If resolvent_j lies in prime q, its image in the localized ring A is a prime element.</p><p class="mean">Resolvents in the prime ideal become prime elements after localization.</p></div><div class="decl-meta small muted">lines 283–308 · proof 815 B · sig 351 B · tags: étale, localization, prime element</div></section><section class="decl" id="u130759" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130759">prime_cancel_dvd_in_local_ring</a><span class="pill private">private</span><code class="decl-old">w947660.w937426</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=310">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem prime_cancel_dvd_in_local_ring {A : Type u} [CommRing A] {x : A}
+    (hp : Prime x) (w651705 : ∀ u v : A, x * u = x * v → u = v) {s : A} (hs : ¬ x ∣ s) :
+    ∀ (c : ℕ) (f : A), x ^ c ∣ s * f → x ^ c ∣ f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w937426 {A : Type u} [CommRing A] {x : A}
+    (hp : Prime x) (w651705 : ∀ u v : A, x * u = x * v → u = v) {s : A} (hs : ¬ x ∣ s) :
+    ∀ (c : ℕ) (f : A), x ^ c ∣ s * f → x ^ c ∣ f</pre></details><div class="docstring"><p class="stmt">In a commutative ring, if x_algebraic_group_decomposition is prime, cancellable, and x_algebraic_group_decomposition∤s, then x_algebraic_group_decomposition^c | s*f implies x_algebraic_group_decomposition^c | f.</p><p class="mean">Prime non-divisors allow power_smooth_curve_4-level divisibility cancellation.</p></div><div class="decl-meta small muted">lines 310–332 · proof 624 B · sig 213 B · tags: prime, divisibility, cancellation</div></section><section class="decl" id="u130760" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130760">etale_local_resolvent_dvd_cancel</a><code class="decl-old">w947660.w346091</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=334">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_local_resolvent_dvd_cancel (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (mv_polynomial_fin k m) S]
+    [Algebra.Etale (mv_polynomial_fin k m) S] (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A]
+    [Algebra S A] [IsLocalization q.primeCompl A] [IsLocalRing A] (j : Fin m)
+    (hj : algebra_map_X_variable k m S j ∈ q) (c : ℕ) (f s : A)
+    (hs : s ∉ Ideal.span ({algebraMap S A (algebra_map_X_variable k m S j)} : Set A))
+    (h : s * f ∈ Ideal.span ({algebraMap S A (algebra_map_X_variable k m S j) ^ c} : Set A)) :
+    f ∈ Ideal.span ({algebraMap S A (algebra_map_X_variable k m S j) ^ c} : Set A)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w346091 (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (w543347 k m) S]
+    [Algebra.Etale (w543347 k m) S] (q : Ideal S) [q.IsPrime] (A : Type u) [CommRing A]
+    [Algebra S A] [IsLocalization q.primeCompl A] [IsLocalRing A] (j : Fin m)
+    (hj : w721974 k m S j ∈ q) (c : ℕ) (f s : A)
+    (hs : s ∉ Ideal.span ({algebraMap S A (w721974 k m S j)} : Set A))
+    (h : s * f ∈ Ideal.span ({algebraMap S A (w721974 k m S j) ^ c} : Set A)) :
+    f ∈ Ideal.span ({algebraMap S A (w721974 k m S j) ^ c} : Set A)</pre></details><div class="docstring"><p class="stmt">In the localized ring, if s∉(resolvent_j) and s*f ∈ (resolvent_j^c), then f ∈ (resolvent_j^c).</p><p class="mean">Resolvent powers allow divisibility cancellation in the local ring.</p></div><div class="decl-meta small muted">lines 334–353 · proof 475 B · sig 549 B · tags: étale, localization, divisibility</div></section><section class="decl" id="u130761" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u130761">etale_localization_resolvent_span_filter</a><code class="decl-old">w947660.w577783</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=R/M27008.lean&amp;line=355">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem etale_localization_resolvent_span_filter (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (mv_polynomial_fin k m) S] (q : Ideal S) [q.IsPrime]
+    (A : Type u) [CommRing A] [Algebra S A] [IsLocalization q.primeCompl A]
+    [DecidablePred fun j : Fin m =&gt; algebra_map_X_variable k m S j ∈ q]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) :
+    Ideal.span
+        ({algebraMap S A (∏ j ∈ T, algebra_map_X_variable k m S j ^ a j)} : Set A) =
+      Ideal.span
+        ({algebraMap S A
+            (∏ j ∈ T.filter (fun j =&gt; algebra_map_X_variable k m S j ∈ q),
+              algebra_map_X_variable k m S j ^ a j)} : Set A)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w577783 (k : Type u) [Field k] (m : ℕ)
+    (S : Type u) [CommRing S] [Algebra (w543347 k m) S] (q : Ideal S) [q.IsPrime]
+    (A : Type u) [CommRing A] [Algebra S A] [IsLocalization q.primeCompl A]
+    [DecidablePred fun j : Fin m =&gt; w721974 k m S j ∈ q]
+    (T : Finset (Fin m)) (a : Fin m → ℕ) :
+    Ideal.span
+        ({algebraMap S A (∏ j ∈ T, w721974 k m S j ^ a j)} : Set A) =
+      Ideal.span
+        ({algebraMap S A
+            (∏ j ∈ T.filter (fun j =&gt; w721974 k m S j ∈ q),
+              w721974 k m S j ^ a j)} : Set A)</pre></details><div class="docstring"><p class="stmt">In the localization, the ideal generated by the product of all resolvent powers equals that generated by only those resolvents lying in q.</p><p class="mean">Resolvents outside q become units, so they do not affect the ideal.</p></div><div class="decl-meta small muted">lines 355–385 · proof 856 B · sig 557 B · tags: étale, localization, ideal</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u130747" data-anchor="u130747">flat_algebra_injective_mul_cancel</a><a href="#u130748" data-anchor="u130748">etale_lagrange_resolvent_cancellation</a><a href="#u130749" data-anchor="u130749">mv_poly_X_coprime_dvd_cancel</a><a href="#u130750" data-anchor="u130750">flat_algebra_ideal_membership_transfer</a><a href="#u130751" data-anchor="u130751">etale_distinct_resolvent_dvd_cancel</a><a href="#u130752" data-anchor="u130752">etale_product_resolvent_dvd_cancel</a><a href="#u130753" data-anchor="u130753">etale_product_resolvent_dvd_cancel_public</a><a href="#u130754" data-anchor="u130754">etale_resolvent_ideal_inf_product</a><a href="#u130755" data-anchor="u130755">etale_resolvent_ideal_iInf_eq_span_prod</a><a href="#u130756" data-anchor="u130756">etale_localization_resolvent_cancellation</a><a href="#u130757" data-anchor="u130757">etale_localization_resolvent_prime_ideal</a><a href="#u130758" data-anchor="u130758">etale_localization_resolvent_prime_element</a><a href="#u130759" data-anchor="u130759">prime_cancel_dvd_in_local_ring</a><a href="#u130760" data-anchor="u130760">etale_local_resolvent_dvd_cancel</a><a href="#u130761" data-anchor="u130761">etale_localization_resolvent_span_filter</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

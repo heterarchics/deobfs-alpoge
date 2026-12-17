@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/halving_descent_existence.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/halving_descent_existence.lean (project-03; old path P/M26877.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M26877.lean" data-proposed="Modules/halving_descent_existence.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/halving_descent_existence.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/halving_descent_existence.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M26877.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/halving_descent_existence.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M26877.lean</code> · old module <code>P.M26877</code> · proposed module <code>Modules.halving_descent_existence</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">93 lines</span>
+    <span class="pill">4,711 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+     <span class="pill">canonical: project-02/P/M26877.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/scalar_mul_preserves_reduction_set.html">Modules/scalar_mul_preserves_reduction_set.lean</a> <span class="small muted">old: P/M74425.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/main_statement_implies_uniform_bound.html">Modules/main_statement_implies_uniform_bound.lean</a> <span class="small muted">old: P/M76820.lean</span></li><li><a href="../../../docs/project-03/Modules/exponent_bound_growth_step.html">Modules/exponent_bound_growth_step.lean</a> <span class="small muted">old: P/M07251.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u150979"><span class="mini-kind">theorem</span> halving_descent_existence</a></li><li><a href="#u150980"><span class="mini-kind">theorem</span> mono_linear_recurrence_and_polynomial_bounds_8</a></li><li><a href="#u150981"><span class="mini-kind">theorem</span> linear_bound_linear_recurrence_and_polynomial_bounds</a></li><li><a href="#u150982"><span class="mini-kind">theorem</span> size_bound_linear_recurrence_and_polynomial_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u150979" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u150979">halving_descent_existence</a><code class="decl-old">w439130.w250134.w026200</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M26877.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem halving_descent_existence {P : ℝ → Prop} {B : ℝ} (hB : 0 &lt; B) (h₀ : ∃ J, P J)
+    (h : ∀ J, P J → B ≤ J → P (J / 2)) : ∃ J ≤ B, P J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w026200 {P : ℝ → Prop} {B : ℝ} (hB : 0 &lt; B) (h₀ : ∃ J, P J)
+    (h : ∀ J, P J → B ≤ J → P (J / 2)) : ∃ J ≤ B, P J</pre></details><div class="docstring"><p class="stmt">If property P holds_free_lattice_evaluation for some J_universal_polynomial_resultant_and_growth_bounds and P is preserved under halving above B, then P holds_free_lattice_evaluation for some J_universal_polynomial_resultant_and_growth_bounds ≤ B.</p><p class="mean">A descent argument: halving a witness eventually_neron_3 reaches a bounded value.</p></div><div class="decl-meta small muted">lines 13–36 · proof 734 B · sig 144 B · tags: descent, halving, existence, real analysis</div></section><section class="decl" id="u150980" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u150980">mono_linear_recurrence_and_polynomial_bounds_8</a><code class="decl-old">w439130.w250134.w194980.v162710.mono</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M26877.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w194980.generating_condition_with_local.mono {g d : ℕ} {X : w194980 g d} {J J&#x27; : ℝ} {e : Fin (w738265 g d) → X.K}
+    (h : X.generating_condition_with_local J e) (w513829 : J ≤ J&#x27;) : X.generating_condition_with_local J&#x27; e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w194980.v162710.mono {g d : ℕ} {X : w194980 g d} {J J&#x27; : ℝ} {e : Fin (w738265 g d) → X.K}
+    (h : X.v162710 J e) (w513829 : J ≤ J&#x27;) : X.v162710 J&#x27; e</pre></details><div class="docstring"><p class="stmt">If X satisfies property generating_condition_with_local at_matrix_step_filtration_foundations J_universal_polynomial_resultant_and_growth_bounds with witness e, then it also satisfies it at_matrix_step_filtration_foundations any J&#x27; ≥ J.</p><p class="mean">Monotonicity of a predicate in its real-valued parameter.</p></div><div class="decl-meta small muted">lines 38–41 · proof 63 B · sig 166 B · tags: monotonicity, predicate, real parameter</div></section><section class="decl" id="u150981" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u150981">linear_bound_linear_recurrence_and_polynomial_bounds</a><code class="decl-old">w439130.w250134.w511700</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M26877.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_bound_linear_recurrence_and_polynomial_bounds (g d : ℕ) : ∃ C : ℝ, 0 &lt; C ∧ ∀ (X : w194980 g d) (B : ℝ), 0 ≤ B →
+    X.v377743 B → ∃ e, X.generating_condition_with_local (C * (B + X.size)) e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w511700 (g d : ℕ) : ∃ C : ℝ, 0 &lt; C ∧ ∀ (X : w194980 g d) (B : ℝ), 0 ≤ B →
+    X.v377743 B → ∃ e, X.v162710 (C * (B + X.size)) e</pre></details><div class="docstring"><p class="stmt">For parameters g,d_langlands_T_sequence_bounds, there exists C_construction_and_lipschitz_estimates&gt;0 such that any X with property approximation_property_diophantine_approximation_bounds_5 at_matrix_step_filtration_foundations B admits a witness for generating_condition_with_local at_matrix_step_filtration_foundations C_construction_and_lipschitz_estimates*(B+size).</p><p class="mean">Provides a linear-in-B bound for a certain predicate on structured objects.</p></div><div class="decl-meta small muted">lines 43–75 · proof 1948 B · sig 156 B · tags: bound, linear, existence, predicate</div></section><section class="decl" id="u150982" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u150982">size_bound_linear_recurrence_and_polynomial_bounds</a><code class="decl-old">w439130.w250134.v105787.w025880</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M26877.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_theorem_statement_linear_recurrence_and_polynomial_bounds.size_bound_linear_recurrence_and_polynomial_bounds (h : main_theorem_statement_linear_recurrence_and_polynomial_bounds) {g d : ℕ} (hg : 2 ≤ g) : ∃ (c : ℕ) (C : ℝ), 0 &lt; C ∧
+    ∀ X : w194980 g d, X.coprime_to_exceptional_primes c → (∃ J e, X.generating_condition_with_local J e) → ∃ e, X.generating_condition_with_local (C * X.size) e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v105787.w025880 (h : v105787) {g d : ℕ} (hg : 2 ≤ g) : ∃ (c : ℕ) (C : ℝ), 0 &lt; C ∧
+    ∀ X : w194980 g d, X.w848576 c → (∃ J e, X.v162710 J e) → ∃ e, X.v162710 (C * X.size) e</pre></details><div class="docstring"><p class="stmt">Under hypothesis main_theorem_statement_linear_recurrence_and_polynomial_bounds and g≥2, there exist c and C_construction_and_lipschitz_estimates&gt;0 such that any X with property coprime_to_exceptional_primes c and existing generating_condition_with_local witness admits one at_matrix_step_filtration_foundations C_construction_and_lipschitz_estimates*size.</p><p class="mean">Bounds the generating_condition_with_local parameter linearly in the size of X.</p></div><div class="decl-meta small muted">lines 77–96 · proof 1119 B · sig 204 B · tags: bound, size, existence, predicate</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u150979" data-anchor="u150979">halving_descent_existence</a><a href="#u150980" data-anchor="u150980">mono_linear_recurrence_and_polynomial_bounds_8</a><a href="#u150981" data-anchor="u150981">linear_bound_linear_recurrence_and_polynomial_bounds</a><a href="#u150982" data-anchor="u150982">size_bound_linear_recurrence_and_polynomial_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

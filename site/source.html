@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source viewer · Deobfs Alpöge</title>
+<meta name="description" content="Lean source viewer for all 15 projects with docstrings, syntax highlighting and declaration links.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="docs-body" data-root="" data-project="" data-file="" data-sidebar-mode="source" data-page="source">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="index.html">Info</a><a href="meta.html">Meta</a><a href="hl.html">HL</a><a href="docs/index.html">Docstr</a><a href="source.html" class="active">Srcexp</a><a href="glossary.html">Glossary</a><a href="search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<main class="source-main-inner">
+  <div id="sourceWelcome" class="docs-home-note"><h1>Source viewer</h1><p class="lead small">Browse the docstring-augmented Lean source of all 15 projects. Pick a module in the sidebar, or search declarations/modules with the top bar.</p><p class="small muted">Loading module index…</p></div>
+  <div id="sourceApp" hidden>
+    <nav class="crumbs" id="srcCrumbs"></nav>
+    <header class="source-header">
+      <div class="source-title-row"><h1 id="srcTitle"></h1><div class="source-actions"><a class="btnlike" id="srcDocsLink" href="#">Docs page</a><a class="btnlike" id="srcFilenameLink" href="#">Proposed filename ↗</a></div></div>
+      <p class="module-sub" id="srcSub"></p>
+      <div class="controls source-controls">
+        <label><input type="checkbox" id="srcOverlay" checked> readable-name overlay</label>
+        <label><input type="checkbox" id="srcWrap"> wrap lines</label>
+        <label>Go to line <input type="number" id="srcLineJump" min="1" step="1" style="width:6.5em"></label>
+        <span id="srcStatus" class="small muted"></span>
+      </div>
+    </header>
+    <div class="source-grid">
+      <div id="srcCode" class="codeview" tabindex="0" aria-label="Source code"></div>
+      <aside id="srcDecls" class="src-decls" aria-label="Declarations in this file"></aside>
+    </div>
+  </div>
+</main>
+
+  </main>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/lean-highlight.js"></script>
+<script src="assets/docs.js"></script>
+<script src="assets/docs.js"></script><script src="assets/source.js"></script>
+</body>
+</html>

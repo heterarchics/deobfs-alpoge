@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/logHeight_bound_via_root_of_polynomial.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/logHeight_bound_via_root_of_polynomial.lean (project-02; old path P/M11235.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M11235.lean" data-proposed="Modules/logHeight_bound_via_root_of_polynomial.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/logHeight_bound_via_root_of_polynomial.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/logHeight_bound_via_root_of_polynomial.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M11235.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/logHeight_bound_via_root_of_polynomial.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M11235.lean</code> · old module <code>P.M11235</code> · proposed module <code>Modules.logHeight_bound_via_root_of_polynomial</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">74 lines</span>
+    <span class="pill">3,591 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/integer_lift_property.html">Modules/integer_lift_property.lean</a> <span class="small muted">old: P/M11172.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/height_splitting_inequality.html">Modules/height_splitting_inequality.lean</a> <span class="small muted">old: P/M64332.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u142944"><span class="mini-kind">theorem</span> mv_poly_coeff_natabs_bounded_by_support_sum</a></li><li><a href="#u142945"><span class="mini-kind">theorem</span> constant_poly_from_natAbs_bound</a></li><li><a href="#u142946"><span class="mini-kind">theorem</span> natDegree_le_totalDegree_univariate</a></li><li><a href="#u142947"><span class="mini-kind">theorem</span> logHeight_bound_via_root_of_polynomial</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u142944" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u142944">mv_poly_coeff_natabs_bounded_by_support_sum</a><span class="pill private">private</span><code class="decl-old">w387988.w430892.w903625.w539949</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M11235.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem mv_poly_coeff_natabs_bounded_by_support_sum {σ : Type} (μ : MvPolynomial σ ℤ) (a : σ →₀ ℕ) :
+    (μ.coeff a).natAbs ≤ ∑ b ∈ μ.support, (μ.coeff b).natAbs</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w539949 {σ : Type} (μ : MvPolynomial σ ℤ) (a : σ →₀ ℕ) :
+    (μ.coeff a).natAbs ≤ ∑ b ∈ μ.support, (μ.coeff b).natAbs</pre></details><div class="docstring"><p class="stmt">The natural absolute value of any coefficient of a multivariate polynomial is at_matrix_step_filtration_foundations most the sum of natAbs over all coefficients in its support.</p><p class="mean">Bounds a single coefficient by the total sum of absolute coefficient values.</p></div><div class="decl-meta small muted">lines 11–17 · proof 231 B · sig 155 B · tags: multivariate-polynomial, coefficient, bound</div></section><section class="decl" id="u142945" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u142945">constant_poly_from_natAbs_bound</a><span class="pill private">private</span><code class="decl-old">w387988.w430892.w903625.w191211</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M11235.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem constant_poly_from_natAbs_bound {σ : Type} {g : ℕ} (m : ℤ) (hm : m.natAbs ≤ 2 ^ g) :
+    v992012 g (C m : MvPolynomial σ ℤ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w191211 {σ : Type} {g : ℕ} (m : ℤ) (hm : m.natAbs ≤ 2 ^ g) :
+    v992012 g (C m : MvPolynomial σ ℤ)</pre></details><div class="docstring"><p class="stmt">If the natural absolute value of an integer m is at_matrix_step_filtration_foundations most 2^g, then the constant_polynomial_degree_bound_instances polynomial C_construction_and_lipschitz_estimates(m) satisfies property finite_set_domain_bound at_matrix_step_filtration_foundations level g.</p><p class="mean">Establishes a property of constant_polynomial_degree_bound_instances multivariate polynomials from a size bound.</p></div><div class="decl-meta small muted">lines 19–28 · proof 208 B · sig 126 B · tags: multivariate-polynomial, constant, bound, integer</div></section><section class="decl" id="u142946" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u142946">natDegree_le_totalDegree_univariate</a><span class="pill private">private</span><code class="decl-old">w387988.w430892.w903625.w080654</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M11235.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem natDegree_le_totalDegree_univariate (μ : MvPolynomial Unit ℤ) :
+    (uniqueAlgEquiv ℤ Unit μ).natDegree ≤ μ.totalDegree</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w080654 (μ : MvPolynomial Unit ℤ) :
+    (uniqueAlgEquiv ℤ Unit μ).natDegree ≤ μ.totalDegree</pre></details><div class="docstring"><p class="stmt">For a univariate multivariate polynomial μ over ℤ, the natural degree under the unique algebra equivalence equals the total degree.</p><p class="mean">Relates natDegree and totalDegree for univariate multivariate polynomials.</p></div><div class="decl-meta small muted">lines 30–38 · proof 224 B · sig 117 B · tags: polynomial, degree, mvPolynomial</div></section><section class="decl" id="u142947" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u142947">logHeight_bound_via_root_of_polynomial</a><code class="decl-old">w387988.w430892.w903625.w443546</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M11235.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem logHeight_bound_via_root_of_polynomial {G : ℕ → ℕ} (hT : v483322 G) {g : ℕ} {k : Type} [Field k] {θ : k}
+    (hμ : ∃ μ : MvPolynomial Unit ℤ, μ ≠ 0 ∧ v992012 g μ ∧ aeval (fun _ =&gt; θ) μ = 0)
+    (F : Type) [Field F] [NumberField F] [Algebra k F] :
+    logHeight₁ (algebraMap k F θ) ≤ finrank ℚ F * G g</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w443546 {G : ℕ → ℕ} (hT : v483322 G) {g : ℕ} {k : Type} [Field k] {θ : k}
+    (hμ : ∃ μ : MvPolynomial Unit ℤ, μ ≠ 0 ∧ v992012 g μ ∧ aeval (fun _ =&gt; θ) μ = 0)
+    (F : Type) [Field F] [NumberField F] [Algebra k F] :
+    logHeight₁ (algebraMap k F θ) ≤ finrank ℚ F * G g</pre></details><div class="docstring"><p class="stmt">If θ is a root of a nonzero integer polynomial of degree g, then logHeight of θ in a number field_witt_vector_filtration_main F is at_matrix_step_filtration_foundations most finrank(ℚ,F) * G(g).</p><p class="mean">Bounds the logarithmic height of an algebraic number via polynomial root data.</p></div><div class="decl-meta small muted">lines 40–77 · proof 2016 B · sig 310 B · tags: height, algebraic number, number field, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u142944" data-anchor="u142944">mv_poly_coeff_natabs_bounded_by_support_sum</a><a href="#u142945" data-anchor="u142945">constant_poly_from_natAbs_bound</a><a href="#u142946" data-anchor="u142946">natDegree_le_totalDegree_univariate</a><a href="#u142947" data-anchor="u142947">logHeight_bound_via_root_of_polynomial</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

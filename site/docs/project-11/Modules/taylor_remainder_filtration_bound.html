@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/taylor_remainder_filtration_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/taylor_remainder_filtration_bound.lean (project-11; old path P/M08072.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M08072.lean" data-proposed="Modules/taylor_remainder_filtration_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/taylor_remainder_filtration_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/taylor_remainder_filtration_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M08072.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/taylor_remainder_filtration_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08072.lean</code> · old module <code>P.M08072</code> · proposed module <code>Modules.taylor_remainder_filtration_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">9 declarations</span>
+    <span class="pill">105 lines</span>
+    <span class="pill">5,030 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/mv_polynomial_weight_bounded.html">Modules/mv_polynomial_weight_bounded.lean</a> <span class="small muted">old: Q/M32042.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/eval2_coeff_decomposition_witt.html">Modules/eval2_coeff_decomposition_witt.lean</a> <span class="small muted">old: P/M05823.lean</span></li><li><a href="../../../docs/project-11/Modules/existence_of_witt_coefficient_lift.html">Modules/existence_of_witt_coefficient_lift.lean</a> <span class="small muted">old: P/M04092.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u229042"><span class="mini-kind">def</span> taylor_remainder_additive_map</a></li><li><a href="#u229043"><span class="mini-kind">def</span> taylor_bound_condition</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u229044"><span class="mini-kind">theorem</span> taylor_bound_condition_add</a></li><li><a href="#u229045"><span class="mini-kind">theorem</span> taylor_bound_condition_zero</a></li><li><a href="#u229046"><span class="mini-kind">theorem</span> taylor_bound_condition_mono</a></li><li><a href="#u229047"><span class="mini-kind">theorem</span> taylor_bound_condition_constant</a></li><li><a href="#u229048"><span class="mini-kind">theorem</span> taylor_bound_condition_variable_mul</a></li><li><a href="#u229049"><span class="mini-kind">theorem</span> taylor_bound_condition_monomial</a></li><li><a href="#u229050"><span class="mini-kind">theorem</span> taylor_remainder_filtration_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u229042" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u229042">taylor_remainder_additive_map</a><span class="pill private">private</span><code class="decl-old">w403962.w566294</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def taylor_remainder_additive_map (c : Λ →+* W) (a h : σ → W) : MvPolynomial σ Λ →+ W where
+  toFun P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w566294 (c : Λ →+* W) (a h : σ → W) : MvPolynomial σ Λ →+ W where
+  toFun P</pre></details><div class="docstring"><p class="stmt">Defines an additive map from multivariate polynomials to vojta_zmod_two_field sending P to eval₂ c (a+h_step_submodule_rank_defects) P - eval₂ c a P - sum of partial derivatives times h.</p><p class="mean">Additive map capturing the first-order Taylor remainder for polynomial evaluation.</p></div><div class="decl-meta small muted">lines 12–18 · proof 203 B · sig 98 B · tags: taylor, polynomial, additive_map, derivative</div></section><section class="decl" id="u229043" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u229043">taylor_bound_condition</a><span class="pill private">private</span><code class="decl-old">w403962.w204688</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private def taylor_bound_condition (c : Λ →+* W) (Ψ : w560912 W) (κ δ : ℕ) (a h : σ → W) (d : ℕ)
+    (P : MvPolynomial σ Λ) : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private def w204688 (c : Λ →+* W) (Ψ : w560912 W) (κ δ : ℕ) (a h : σ → W) (d : ℕ)
+    (P : MvPolynomial σ Λ) : Prop</pre></details><div class="docstring"><p class="stmt">A predicate asserting that eval₂ c a P, its partial derivatives, and the Taylor remainder all lie in specified filtration levels of Ψ.</p><p class="mean">Joint filtration-membership condition for a polynomial, its derivatives, and Taylor remainder.</p></div><div class="decl-meta small muted">lines 20–24 · proof 150 B · sig 131 B · tags: filtration, taylor, derivative, bound</div></section><section class="decl" id="u229044" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229044">taylor_bound_condition_add</a><span class="pill private">private</span><code class="decl-old">w403962.w204688.add</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem taylor_bound_condition.add {d : ℕ} {P Q : MvPolynomial σ Λ}
+    (hP : taylor_bound_condition c Ψ κ δ a h d P) (hQ : taylor_bound_condition c Ψ κ δ a h d Q) :
+    taylor_bound_condition c Ψ κ δ a h d (P + Q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w204688.add {d : ℕ} {P Q : MvPolynomial σ Λ}
+    (hP : w204688 c Ψ κ δ a h d P) (hQ : w204688 c Ψ κ δ a h d Q) :
+    w204688 c Ψ κ δ a h d (P + Q)</pre></details><div class="docstring"><p class="stmt">If the Taylor-bound condition holds_free_lattice_evaluation for P and Q at_matrix_step_filtration_foundations degree d_langlands_T_sequence_bounds, it also holds_free_lattice_evaluation for P + Q at_matrix_step_filtration_foundations degree d.</p><p class="mean">The Taylor-bound condition is closed under addition of polynomials.</p></div><div class="decl-meta small muted">lines 28–35 · proof 204 B · sig 176 B · tags: filtration, taylor, additive, closure</div></section><section class="decl" id="u229045" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229045">taylor_bound_condition_zero</a><span class="pill private">private</span><code class="decl-old">w403962.w204688.v665726</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem taylor_bound_condition.taylor_bound_condition_zero (d : ℕ) : taylor_bound_condition c Ψ κ δ a h d 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w204688.v665726 (d : ℕ) : w204688 c Ψ κ δ a h d 0</pre></details><div class="docstring"><p class="stmt">The Taylor-bound condition holds_free_lattice_evaluation for the zero polynomial at_matrix_step_filtration_foundations any degree d.</p><p class="mean">The zero polynomial trivially satisfies the Taylor-bound condition.</p></div><div class="decl-meta small muted">lines 37–39 · proof 51 B · sig 71 B · tags: filtration, taylor, base_case</div></section><section class="decl" id="u229046" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229046">taylor_bound_condition_mono</a><span class="pill private">private</span><code class="decl-old">w403962.w204688.mono</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem taylor_bound_condition.mono (hΨ : Monotone Ψ.F) {d e : ℕ} (hde : d ≤ e)
+    {P : MvPolynomial σ Λ} (hP : taylor_bound_condition c Ψ κ δ a h d P) :
+    taylor_bound_condition c Ψ κ δ a h e P</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w204688.mono (hΨ : Monotone Ψ.F) {d e : ℕ} (hde : d ≤ e)
+    {P : MvPolynomial σ Λ} (hP : w204688 c Ψ κ δ a h d P) :
+    w204688 c Ψ κ δ a h e P</pre></details><div class="docstring"><p class="stmt">If Ψ.F is monotone_iterated_sumset_valuation_filtration and the condition holds_free_lattice_evaluation at_matrix_step_filtration_foundations degree d_langlands_T_sequence_bounds ≤ e, then it also holds_free_lattice_evaluation at_matrix_step_filtration_foundations degree e.</p><p class="mean">The Taylor-bound condition is monotone_iterated_sumset_valuation_filtration in the degree parameter.</p></div><div class="decl-meta small muted">lines 41–46 · proof 151 B · sig 175 B · tags: filtration, taylor, monotonicity</div></section><section class="decl" id="u229047" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229047">taylor_bound_condition_constant</a><span class="pill private">private</span><code class="decl-old">w403962.w348314</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem taylor_bound_condition_constant (hc : ∀ x, c x ∈ Ψ.F 0) (r : Λ) :
+    taylor_bound_condition c Ψ κ δ a h 0 (C r)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w348314 (hc : ∀ x, c x ∈ Ψ.F 0) (r : Λ) :
+    w204688 c Ψ κ δ a h 0 (C r)</pre></details><div class="docstring"><p class="stmt">If c maps Λ into Ψ.F 0, then the Taylor-bound condition holds_free_lattice_evaluation for constant_polynomial_degree_bound_instances polynomials C_construction_and_lipschitz_estimates r at_matrix_step_filtration_foundations degree 0.</p><p class="mean">Constant polynomials satisfy the Taylor-bound condition at_matrix_step_filtration_foundations degree zero.</p></div><div class="decl-meta small muted">lines 48–51 · proof 69 B · sig 99 B · tags: filtration, taylor, constant, base_case</div></section><section class="decl" id="u229048" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229048">taylor_bound_condition_variable_mul</a><span class="pill private">private</span><code class="decl-old">w403962.w204688.v626329</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem taylor_bound_condition.taylor_bound_condition_variable_mul (hΨ : Monotone Ψ.F)
+    (w659569 : ∀ i, a i ∈ Ψ.F κ ∧ h i ∈ Ψ.F (-(δ : ℤ))) {d : ℕ} {Q : MvPolynomial σ Λ}
+    (hQ : taylor_bound_condition c Ψ κ δ a h d Q) (i : σ) :
+    taylor_bound_condition c Ψ κ δ a h (d + 1) (X i * Q)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w204688.v626329 (hΨ : Monotone Ψ.F)
+    (w659569 : ∀ i, a i ∈ Ψ.F κ ∧ h i ∈ Ψ.F (-(δ : ℤ))) {d : ℕ} {Q : MvPolynomial σ Λ}
+    (hQ : w204688 c Ψ κ δ a h d Q) (i : σ) :
+    w204688 c Ψ κ δ a h (d + 1) (X i * Q)</pre></details><div class="docstring"><p class="stmt">Under monotonicity and filtration bounds_semiabelian on a_i, h_i, if the condition holds_free_lattice_evaluation for Q at_matrix_step_filtration_foundations degree d_langlands_T_sequence_bounds, it holds_free_lattice_evaluation for X_i * Q at_matrix_step_filtration_foundations degree d_langlands_T_sequence_bounds+1.</p><p class="mean">Multiplying by a variable increases the degree bound by one in the Taylor condition.</p></div><div class="decl-meta small muted">lines 53–86 · proof 1553 B · sig 253 B · tags: filtration, taylor, inductive_step, variable</div></section><section class="decl" id="u229049" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229049">taylor_bound_condition_monomial</a><span class="pill private">private</span><code class="decl-old">w403962.w997779</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=88">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem taylor_bound_condition_monomial (hΨ : Monotone Ψ.F) (hc : ∀ x, c x ∈ Ψ.F 0)
+    (w659569 : ∀ i, a i ∈ Ψ.F κ ∧ h i ∈ Ψ.F (-(δ : ℤ))) (m : σ →₀ ℕ) (r : Λ) :
+    taylor_bound_condition c Ψ κ δ a h m.degree (monomial m r)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w997779 (hΨ : Monotone Ψ.F) (hc : ∀ x, c x ∈ Ψ.F 0)
+    (w659569 : ∀ i, a i ∈ Ψ.F κ ∧ h i ∈ Ψ.F (-(δ : ℤ))) (m : σ →₀ ℕ) (r : Λ) :
+    w204688 c Ψ κ δ a h m.degree (monomial m r)</pre></details><div class="docstring"><p class="stmt">Under the given hypotheses, the Taylor-bound condition holds_free_lattice_evaluation for monomial m r at_matrix_step_filtration_foundations degree m.degree.</p><p class="mean">Every monomial satisfies the Taylor-bound condition at_matrix_step_filtration_foundations its total degree.</p></div><div class="decl-meta small muted">lines 88–99 · proof 365 B · sig 227 B · tags: filtration, taylor, monomial, degree</div></section><section class="decl" id="u229050" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u229050">taylor_remainder_filtration_bound</a><code class="decl-old">w403962.w334850</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M08072.lean&amp;line=101">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem taylor_remainder_filtration_bound {Λ W σ : Type} [CommRing Λ] [CommRing W] [Fintype σ]
+    (c : Λ →+* W) (Ψ : w560912 W) (κ δ g : ℕ) (a h : σ → W) (P : MvPolynomial σ Λ)
+    (hΨ : Monotone Ψ.F) (hc : ∀ x, c x ∈ Ψ.F 0) (w659569 : ∀ i, a i ∈ Ψ.F κ ∧ h i ∈ Ψ.F (-(δ : ℤ)))
+    (hP : P.totalDegree ≤ g) :
+    eval₂ c a P ∈ Ψ.F ((κ * g : ℕ) : ℤ) ∧
+      eval₂ c (a + h) P - eval₂ c a P - ∑ i, eval₂ c a (pderiv i P) * h i ∈
+        Ψ.F ((κ * g : ℕ) - 2 * (δ : ℤ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w334850 {Λ W σ : Type} [CommRing Λ] [CommRing W] [Fintype σ]
+    (c : Λ →+* W) (Ψ : w560912 W) (κ δ g : ℕ) (a h : σ → W) (P : MvPolynomial σ Λ)
+    (hΨ : Monotone Ψ.F) (hc : ∀ x, c x ∈ Ψ.F 0) (w659569 : ∀ i, a i ∈ Ψ.F κ ∧ h i ∈ Ψ.F (-(δ : ℤ)))
+    (hP : P.totalDegree ≤ g) :
+    eval₂ c a P ∈ Ψ.F ((κ * g : ℕ) : ℤ) ∧
+      eval₂ c (a + h) P - eval₂ c a P - ∑ i, eval₂ c a (pderiv i P) * h i ∈
+        Ψ.F ((κ * g : ℕ) - 2 * (δ : ℤ))</pre></details><div class="docstring"><p class="stmt">For a polynomial of total degree ≤ g, eval₂ c a P lies in Ψ.F(κg) and the Taylor remainder lies in Ψ.F(κg - 2δ).</p><p class="mean">Main theorem giving filtration bounds_semiabelian on polynomial evaluation and its Taylor remainder.</p></div><div class="decl-meta small muted">lines 101–113 · proof 304 B · sig 510 B · tags: filtration, taylor, bound, polynomial</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u229042" data-anchor="u229042">taylor_remainder_additive_map</a><a href="#u229043" data-anchor="u229043">taylor_bound_condition</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u229044" data-anchor="u229044">taylor_bound_condition_add</a><a href="#u229045" data-anchor="u229045">taylor_bound_condition_zero</a><a href="#u229046" data-anchor="u229046">taylor_bound_condition_mono</a><a href="#u229047" data-anchor="u229047">taylor_bound_condition_constant</a><a href="#u229048" data-anchor="u229048">taylor_bound_condition_variable_mul</a><a href="#u229049" data-anchor="u229049">taylor_bound_condition_monomial</a><a href="#u229050" data-anchor="u229050">taylor_remainder_filtration_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

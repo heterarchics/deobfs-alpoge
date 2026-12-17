@@ -1,0 +1,147 @@
+{
+ "spine": "project-05__SzpiroConjecture",
+ "project": "project-05",
+ "statement": "SzpiroConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 7108,
+ "result": {
+  "statement_plain": "The public goal `SzpiroConjecture.Statement` is the conjunction of three assertions. (1) `OverField`: the sharp Szpiro-type inequality over number fields — for every number field F of degree d over ℚ and every elliptic curve W/F with nonzero discriminant, logMinDisc W ≤ (6 + 1/(m+1)) · (logTameCond W + log|disc F|/d) + C d m, where the constant is C d m = 7 · sharpConstant d (36m+40) + 72 and sharpConstant d n = tower (100(d+1)) (d+n), with tower the iterated power-of-two tower (tower 0 x = x, tower (h+1) x = 2^(tower h x)). (2) `ConstantComputable`: this constant is a computable function of (d, m) (Computable₂). (3) `OverRationals`: an effective bound on the naive height of a globally minimal integral Weierstrass curve via `sizeRoot` with ε = 1/(n+6), K = integerConstant (n+5) = tower 3 (12(n+5)+90), and N = the conductor of the base change to ℚ. The supplied spine proves the first two conjuncts; the third is not covered.",
+  "proof_sketch": "The public goal `SzpiroConjecture.Statement` is `OverField ∧ ConstantComputable ∧ OverRationals`. The spine establishes the first two conjuncts; the third is missing.\n\n1. **Definitional anchors (boilerplate, all `rfl` or near-`rfl`).** The public definitions are definitionally equal to their internal twins: `w307933.w280367` identifies `tower` with `w351061.w719260` (by `rfl`); `w307933.w112026` upgrades this via `funext d n; unfold; rw` to `sharpConstant = w439130.w363232.w221412`; `w307933.w326862` identifies `SzpiroFieldSharpWith` with `w387988.w482761` (rfl); `w307933.w595864` identifies `szpiroFieldSharpConst` with `w387988.w155440` (rfl); `w307933.w685450` bundles nine local invariants (`DivAt`, `IntegralAt`, `IsModelAt`, `minDiscOrd`, `condExp`, `logMinDisc`, `logTameCond`, `szpiroIndex`, `szpiroFieldSharpConst`) with their external twins, each by `rfl`.\n\n2. **Element-wise Szpiro inequality with the explicit tower constant.** `w439130.w966260.w571763` proves `w210039`: for all d, n, every number field F of degree d and every x ≠ 0,1 in F, `ht x ≤ (1 + 1/(n+1)) · (w647290 x + log|disc F|/d) + tower (100(d+1)) (d+n)`. Its proof is a one-line term: `w559509` gives the same bound with the opaque constant `w237634 d n`, and `w439130.w966260.w980052.w927675` shows `w237634 d n ≤ tower (100(d+1)) (d+n)`; the two are combined with `.trans (add_le_add le_rfl (Nat.cast_le.2 …))`. `w439130.w363232.w882926` restates this as `w725609 d (1/(n+1)) (w221412 d n)` (i.e. in terms of `sharpConstant`).\n\n3. **Transfer from elements to curves.** `w387988.w670095` says: any double sequence C satisfying the growth bound at 1/(t+1) yields the curve-level sharp inequality `w482761 (w155440 C)` (Faltings-height bound) and the companion `w547942 (w155440 C)` (conductor-height bound). It is obtained as `w387988.w068691 w766816`, where `w766816 : w042403` is the implication from four hypotheses (constant_bound_derivation, local_bound_inequality, global_height_bounds, degenerate_curve_height_bound) to the conclusion. Inside `w766816` the essential content is a single key estimate: for all d, m, F, W,\n  `max (logMinDisc W) (ht (W.c₄³/W.Δ) − log 1728) ≤ (6 + 1/(m+1)) · (logTameCond W + log|disc F|/d) + (7·C d (36m+40) + 56)`,\n  proved by applying the elementwise hypothesis `hC` at the index `36m+40` (rewriting `w865801 m = 36m+40`), feeding it to the constant-bound derivation `w552858` (with side conditions `w961994`, `w887227`), and finishing with the scalar lemma `w115744` (which converts a bound with factor `(1 − 5/(36x+41))/6` into one with factor `6 + 1/(x+1)` at the cost `7c + 56`). The two target inequalities then follow by `le_max_left`/`le_max_right`, `linarith`, and `w141654 : log 1728 < 8` (which upgrades 56 to 72 via `w155440 = 7·C d (36m+40) + 72`). `w387988.w068691` instantiates the four hypotheses with the concrete theorems `w075873`, `w143223 w806936`, `w742034`, `w926989`; `w387988.w664660` packages `w068691 w766816` as `w670095`.\n\n4. **The sharp inequality (content of `OverField`).** `w439130.w276051.w460399.w336477 := w664660 _ w363232.w882926` instantiates the transfer at C = `w221412` (= `sharpConstant`) with the elementwise bound from step 2, yielding `w482761 (w155440 w221412) ∧ w547942 (w155440 w221412)`. Its first component is exactly `OverField` after the anchors.\n\n5. **Computability.** `w387988.w384288 : w262980` proves that computability of A : ℕ→ℕ→ℕ is preserved by five constant constructors, built from `w387988.w778678` (computability of n ↦ a·n+b) and the composition lemma `w387988.w063409`. `w439130.w276051.w141059.w229061 := (w384288 _ w363232.w426726.to_comp).2.1` extracts `Computable₂ (w155440 w221412)`, i.e. `ConstantComputable`.\n\n6. **Assembly.** `w307933.w118672` rewrites `OverField` and `ConstantComputable` into the types of the internal theorems using the anchors (`rw [w112026, w326862, w595864]; exact ⟨rfl, rfl⟩`); `w307933.w765667` packages them as `OverField ∧ ConstantComputable` via `.mpr`.\n\n7. **Remaining conjunct.** `OverRationals` (the effective height bound via `sizeRoot`, `integerConstant`, and `conductor`) has no declaration in the given spine and must be proved elsewhere.",
+  "key_lemmas": [
+   {
+    "lean": "w307933.w280367",
+    "claim": "tower = w351061.w719260 (by rfl).",
+    "role": "Definitional anchor identifying the public tower function with its external twin."
+   },
+   {
+    "lean": "w307933.w112026",
+    "claim": "sharpConstant = w439130.w363232.w221412, by funext/unfold and w280367.",
+    "role": "Anchor for the explicit constant used in OverField and ConstantComputable."
+   },
+   {
+    "lean": "w307933.w326862",
+    "claim": "SzpiroFieldSharpWith = w387988.w482761 (rfl).",
+    "role": "Anchor identifying the public inequality predicate with the internal Faltings-height bound."
+   },
+   {
+    "lean": "w307933.w595864",
+    "claim": "szpiroFieldSharpConst = w387988.w155440 (rfl).",
+    "role": "Anchor identifying the public constant construction with the internal one."
+   },
+   {
+    "lean": "w307933.w685450",
+    "claim": "Nine local invariants (DivAt, IntegralAt, IsModelAt, minDiscOrd, condExp, logMinDisc, logTameCond, szpiroIndex, szpiroFieldSharpConst) equal their external twins, each by rfl.",
+    "role": "Bundle of definitional anchors; mostly unused in the final assembly."
+   },
+   {
+    "lean": "w439130.w966260.w571763",
+    "claim": "w210039: for all d, n, F of degree d and x ≠ 0,1, ht x ≤ (1+1/(n+1))·(w647290 x + log|disc F|/d) + tower (100(d+1)) (d+n).",
+    "role": "Element-wise Szpiro inequality with the explicit tower constant; proof is w559509 trans add_le_add le_rfl (Nat.cast_le.2 w927675)."
+   },
+   {
+    "lean": "w439130.w966260.w980052.w927675",
+    "claim": "w237634 d n ≤ w719260 (100*(d+1)) (d+n).",
+    "role": "Constant comparison upgrading the opaque combined-bound constant to the tower."
+   },
+   {
+    "lean": "w439130.w363232.w882926",
+    "claim": "w725609 d (1/(n+1)) (w221412 d n).",
+    "role": "Restates the elementwise bound in terms of sharpConstant; the hypothesis needed for the transfer theorem."
+   },
+   {
+    "lean": "w387988.w766816",
+    "claim": "w042403: the four hypotheses imply the constant-parametrized bound, via the key estimate max (logMinDisc W) (ht (c₄³/Δ) − log 1728) ≤ (6+1/(m+1))·(logTameCond W + log|disc F|/d) + (7·C d (36m+40) + 56).",
+    "role": "Main transfer theorem from element-wise to curve-level bounds; uses w115744, w887227, w961994, w141654 and linarith."
+   },
+   {
+    "lean": "w387988.w115744",
+    "claim": "Scalar lemma: from (1 − 5/(36x+41))/6 · M ≤ (1 + 1/(x+1))·(T + 8 + L) + c with x, c ≥ 0, conclude M ≤ (6 + 1/(x+1))·(T + L) + (7c + 56).",
+    "role": "Arithmetic core converting the elementwise bound into the curve-level constant 7c+56."
+   },
+   {
+    "lean": "w387988.w068691",
+    "claim": "w042403 → w670095, by applying the four concrete hypotheses w075873, w143223 w806936, w742034, w926989.",
+    "role": "Instantiates the implication chain with the available hypotheses."
+   },
+   {
+    "lean": "w387988.w664660",
+    "claim": "w670095 := w068691 w766816.",
+    "role": "Establishes the element-wise-to-curve transfer."
+   },
+   {
+    "lean": "w439130.w276051.w460399.w336477",
+    "claim": "w482761 (w155440 w221412) ∧ w547942 (w155440 w221412) := w664660 _ w882926.",
+    "role": "The sharp curve-level inequality for the explicit constant — the content of OverField (first component)."
+   },
+   {
+    "lean": "w387988.w384288",
+    "claim": "w262980: computability of A is preserved by five constant constructors, built from w778678 and w063409.",
+    "role": "Computability engine for the constants."
+   },
+   {
+    "lean": "w439130.w276051.w141059.w229061",
+    "claim": "Computable₂ (w155440 w221412) := (w384288 _ w426726.to_comp).2.1.",
+    "role": "Proves ConstantComputable."
+   },
+   {
+    "lean": "w307933.w118672",
+    "claim": "OverField = (type_of% w336477).1 and ConstantComputable = (type_of% w229061), by unfolding and the anchors.",
+    "role": "Transports internal theorems to the public propositions."
+   },
+   {
+    "lean": "w307933.w765667",
+    "claim": "OverField ∧ ConstantComputable.",
+    "role": "Proves the first two conjuncts of Statement."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding / `rfl` anchors to identify public definitions with opaque internal twins.",
+   "Transitivity of inequalities (`le_trans` via `.trans`) to upgrade an opaque constant to the explicit tower constant.",
+   "A key scalar estimate (`w115744`) converting a bound with factor (1−5/(36x+41))/6 into one with factor 6+1/(x+1) at cost 7c+56, plus `linarith` and `le_max_left/right` to split the max.",
+   "Instantiation of an implication chain (`w042403`) with four concrete hypotheses.",
+   "Computability via composition lemmas (`w063409`) and computability of linear functions (`w778678`), with `of_eq`/`ring` to match definitions."
+  ],
+  "verbosity_notes": [
+   "The five anchor theorems (w280367, w112026, w326862, w595864, w685450) are pure boilerplate: all are `rfl` or a one-line `funext/unfold/rw`; w685450 bundles nine `rfl`s but only three anchors are actually used by w118672.",
+   "w766816 is a long tactic chain but its mathematical content is a single key estimate plus two `linarith` finishes; the side conditions w961994/w887227 are trivial positivity facts.",
+   "w384288 proves computability for five constant constructors although only one (w155440) is needed for ConstantComputable.",
+   "The companion bound w547942 (conductor height, involving ht (c₄³/Δ)) is proved alongside the Faltings bound but is not used in the final assembly of Statement.",
+   "w112026 could likely be `rfl` since both sides are structurally identical definitions; the `funext/unfold/rw` is defensive."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w307933.w112026",
+    "why": "Both sides are definitionally the same function (tower vs w719260, same pattern); `rfl` should suffice instead of funext/unfold/rw."
+   },
+   {
+    "lean": "w307933.w685450",
+    "why": "Nine-component bundle of `rfl` equalities; only szpiroFieldSharpConst is relevant to the final assembly, and even that is covered by w595864. The bundle is unused padding."
+   },
+   {
+    "lean": "w387988.w384288",
+    "why": "Proves five computability statements; only the w155440 component is consumed by w229061. A single-component lemma would suffice."
+   },
+   {
+    "lean": "w439130.w363232.w882926",
+    "why": "A pure restatement of w571763 with the twin names unfolded; could be inlined at the use site."
+   }
+  ],
+  "remaining_gaps": [
+   "The third conjunct `OverRationals` (effective height bound via sizeRoot, integerConstant, conductor) has no declaration in the given spine; its proof is missing and must be located elsewhere.",
+   "The four hypotheses of the implication chain w042403 (constant_bound_derivation, local_bound_inequality, global_height_bounds, degenerate_curve_height_bound) and their concrete instantiations (w075873, w143223 w806936, w742034, w926989) are named but their precise statements remain opaque.",
+   "The predicate w237634 (bounded above by the tower in w927675) is not explained by the glossary; its identification with the combined bound function used in w559509 is assumed.",
+   "The companion inequality w547942 (conductor height bound) is proved but unused in the final assembly.",
+   "The full `Statement` conjunction is not assembled in the given spine: only `OverField ∧ ConstantComputable` (w765667) is proved; adding `OverRationals` would complete it."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 16906,
+  "total_tokens": 23231,
+  "completion_tokens": 6325,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1386
+  }
+ },
+ "finish_reason": "stop"
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/bounded_holomorphic_power_series_expansion.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/bounded_holomorphic_power_series_expansion.lean (project-04; old path P/M72045.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M72045.lean" data-proposed="Modules/bounded_holomorphic_power_series_expansion.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/bounded_holomorphic_power_series_expansion.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/bounded_holomorphic_power_series_expansion.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M72045.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/bounded_holomorphic_power_series_expansion.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M72045.lean</code> · old module <code>P.M72045</code> · proposed module <code>Modules.bounded_holomorphic_power_series_expansion</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">73 lines</span>
+    <span class="pill">3,566 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/mod_p_galois_matrix_representation.html">Modules/mod_p_galois_matrix_representation.lean</a> <span class="small muted">old: P/M10717.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/disk_analytic_bound_main.html">Modules/disk_analytic_bound_main.lean</a> <span class="small muted">old: P/M59526.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u204066"><span class="mini-kind">theorem</span> bounded_holomorphic_power_series_expansion</a></li><li><a href="#u204067"><span class="mini-kind">theorem</span> sum_of_root_powers_identity</a></li><li><a href="#u204068"><span class="mini-kind">theorem</span> double_sum_roots_of_unity_reduction</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u204066" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204066">bounded_holomorphic_power_series_expansion</a><code class="decl-old">w387988.w875162.w977099.w813070</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M72045.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem bounded_holomorphic_power_series_expansion {φ : ℂ → ℂ} {M : ℝ} (hφ : DifferentiableOn ℂ φ (Metric.closedBall 0 1))
+    (hM : ∀ s, ‖s‖ ≤ 1 → ‖φ s‖ ≤ M) :
+    ∃ a : ℕ → ℂ, (∀ m, ‖a m‖ ≤ M) ∧ ∀ s : ℂ, ‖s‖ &lt; 1 → HasSum (fun m ↦ a m * s ^ m) (φ s)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w813070 {φ : ℂ → ℂ} {M : ℝ} (hφ : DifferentiableOn ℂ φ (Metric.closedBall 0 1))
+    (hM : ∀ s, ‖s‖ ≤ 1 → ‖φ s‖ ≤ M) :
+    ∃ a : ℕ → ℂ, (∀ m, ‖a m‖ ≤ M) ∧ ∀ s : ℂ, ‖s‖ &lt; 1 → HasSum (fun m ↦ a m * s ^ m) (φ s)</pre></details><div class="docstring"><p class="stmt">A complex function differentiable on the closed unit ball and bounded by M has a power_smooth_curve_4 series expansion with coefficients bounded by M.</p><p class="mean">Establishes power_smooth_curve_4 series representation for bounded holomorphic functions on the unit disk.</p></div><div class="decl-meta small muted">lines 13–36 · proof 1348 B · sig 277 B · tags: complex analysis, power series, holomorphic, bounded</div></section><section class="decl" id="u204067" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204067">sum_of_root_powers_identity</a><code class="decl-old">w387988.w875162.w977099.w635127</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M72045.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sum_of_root_powers_identity {n : ℕ} {ω : ℂ} (hω : IsPrimitiveRoot ω n) (ρ : ℂ) (m : ℕ) {k : ℕ}
+    (hk : k &lt; n) :
+    ∑ i ∈ range n, (ρ * ω ^ i) ^ m / (ρ * ω ^ i) ^ k =
+      if k = m % n then n * (ρ ^ m / ρ ^ k) else 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w635127 {n : ℕ} {ω : ℂ} (hω : IsPrimitiveRoot ω n) (ρ : ℂ) (m : ℕ) {k : ℕ}
+    (hk : k &lt; n) :
+    ∑ i ∈ range n, (ρ * ω ^ i) ^ m / (ρ * ω ^ i) ^ k =
+      if k = m % n then n * (ρ ^ m / ρ ^ k) else 0</pre></details><div class="docstring"><p class="stmt">For a primitive n-th root of unity ω, the sum ∑(ρ·ω^i)^m / (ρ·ω^i)^k_flat_polynomial_setup over i equals n·ρ^(m−k_flat_polynomial_setup) if k_flat_polynomial_setup ≡ m (mod n), else 0.</p><p class="mean">Evaluates a sum over roots of unity using orthogonality relations.</p></div><div class="decl-meta small muted">lines 38–63 · proof 1079 B · sig 232 B · tags: roots of unity, sum, orthogonality, number theory</div></section><section class="decl" id="u204068" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204068">double_sum_roots_of_unity_reduction</a><code class="decl-old">w387988.w875162.w977099.w820757</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M72045.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem double_sum_roots_of_unity_reduction {n : ℕ} {ω : ℂ} (hω : IsPrimitiveRoot ω n) (hn : 0 &lt; n) (ρ s : ℂ)
+    (m : ℕ) :
+    ∑ k ∈ range n, s ^ k / n * ∑ i ∈ range n, (ρ * ω ^ i) ^ m / (ρ * ω ^ i) ^ k =
+      s ^ (m % n) * (ρ ^ m / ρ ^ (m % n))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w820757 {n : ℕ} {ω : ℂ} (hω : IsPrimitiveRoot ω n) (hn : 0 &lt; n) (ρ s : ℂ)
+    (m : ℕ) :
+    ∑ k ∈ range n, s ^ k / n * ∑ i ∈ range n, (ρ * ω ^ i) ^ m / (ρ * ω ^ i) ^ k =
+      s ^ (m % n) * (ρ ^ m / ρ ^ (m % n))</pre></details><div class="docstring"><p class="stmt">A double sum over roots of unity simplifies to s^(m mod n) · ρ^m / ρ^(m mod n).</p><p class="mean">Combines root-of-unity sums into a closed-form expression.</p></div><div class="decl-meta small muted">lines 65–73 · proof 232 B · sig 246 B · tags: roots of unity, double sum, algebraic identity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u204066" data-anchor="u204066">bounded_holomorphic_power_series_expansion</a><a href="#u204067" data-anchor="u204067">sum_of_root_powers_identity</a><a href="#u204068" data-anchor="u204068">double_sum_roots_of_unity_reduction</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

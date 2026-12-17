@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/rank_eq_iff_same_span.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/rank_eq_iff_same_span.lean (project-01; old path P/M54559.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M54559.lean" data-proposed="Modules/rank_eq_iff_same_span.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/rank_eq_iff_same_span.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/rank_eq_iff_same_span.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M54559.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/rank_eq_iff_same_span.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M54559.lean</code> · old module <code>P.M54559</code> · proposed module <code>Modules.rank_eq_iff_same_span</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">43 lines</span>
+    <span class="pill">2,264 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/rank_preserved_under_injective_ring_homomorphism.html">Modules/rank_preserved_under_injective_ring_homomorphism.lean</a> <span class="small muted">old: P/M46383.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/construct_cover_data_solution_search_encoding.html">Modules/construct_cover_data_solution_search_encoding.lean</a> <span class="small muted">old: P/M57223.lean</span></li><li><a href="../../../docs/project-01/Modules/is_compatible_with_phi.html">Modules/is_compatible_with_phi.lean</a> <span class="small muted">old: P/M14315.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u69175"><span class="mini-kind">theorem</span> matrix_rank_equals_span_finite_rank</a></li><li><a href="#u69176"><span class="mini-kind">theorem</span> rank_eq_iff_same_span</a></li><li><a href="#u69177"><span class="mini-kind">theorem</span> orthogonal_complement_rank_characterization</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u69175" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u69175">matrix_rank_equals_span_finite_rank</a><span class="pill private">private</span><code class="decl-old">w595962.w325710.w543099</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M54559.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem matrix_rank_equals_span_finite_rank (A : α → β → R) :
+    matrix_rank A = finrank F (span F (Set.range fun a =&gt; φ ∘ A a))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w543099 (A : α → β → R) :
+    w345566 A = finrank F (span F (Set.range fun a =&gt; φ ∘ A a))</pre></details><div class="docstring"><p class="stmt">The matrix rank of A equals the finite rank of the span of the image of A&#x27;s columns under a linear map φ.</p><p class="mean">Characterizes matrix rank via the dimension of a column-image span.</p></div><div class="decl-meta small muted">lines 12–16 · proof 64 B · sig 115 B · tags: linear algebra, matrix rank, span</div></section><section class="decl" id="u69176" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u69176">rank_eq_iff_same_span</a><code class="decl-old">w595962.w325710.w059379</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M54559.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rank_eq_iff_same_span : (matrix_rank (Sum.elim A A&#x27;) = matrix_rank A ∧ matrix_rank A = matrix_rank A&#x27;) ↔
+    span F (Set.range fun a =&gt; φ ∘ A a) = span F (Set.range fun a =&gt; φ ∘ A&#x27; a)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w059379 : (w345566 (Sum.elim A A&#x27;) = w345566 A ∧ w345566 A = w345566 A&#x27;) ↔
+    span F (Set.range fun a =&gt; φ ∘ A a) = span F (Set.range fun a =&gt; φ ∘ A&#x27; a)</pre></details><div class="docstring"><p class="stmt">Two matrices A and A&#x27; have equal rank (via Sum.elim) iff their column spans under φ coincide.</p><p class="mean">Equal rank characterizes equality of column spans.</p></div><div class="decl-meta small muted">lines 18–27 · proof 425 B · sig 172 B · tags: rank, span, linear-algebra</div></section><section class="decl" id="u69177" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u69177">orthogonal_complement_rank_characterization</a><code class="decl-old">w595962.w325710.w341048</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M54559.lean&amp;line=29">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem orthogonal_complement_rank_characterization : ((∀ a a&#x27;, ∑ b, A a b * A&#x27; a&#x27; b = 0) ∧ matrix_rank A + matrix_rank A&#x27; = Fintype.card β) ↔
+    ∀ v : β → F, (∀ a&#x27;, ∑ b, v b * φ (A&#x27; a&#x27; b) = 0) ↔ v ∈ span F (Set.range fun a =&gt; φ ∘ A a)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w341048 : ((∀ a a&#x27;, ∑ b, A a b * A&#x27; a&#x27; b = 0) ∧ w345566 A + w345566 A&#x27; = Fintype.card β) ↔
+    ∀ v : β → F, (∀ a&#x27;, ∑ b, v b * φ (A&#x27; a&#x27; b) = 0) ↔ v ∈ span F (Set.range fun a =&gt; φ ∘ A a)</pre></details><div class="docstring"><p class="stmt">Columns of A and A&#x27; are pairwise orthogonal and ranks sum to |β| iff the orthogonal complement of A&#x27; columns equals the span of A columns.</p><p class="mean">Characterizes orthogonal complement via rank and inner-product conditions.</p></div><div class="decl-meta small muted">lines 29–45 · proof 967 B · sig 219 B · tags: orthogonal, rank, span, linear-algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u69175" data-anchor="u69175">matrix_rank_equals_span_finite_rank</a><a href="#u69176" data-anchor="u69176">rank_eq_iff_same_span</a><a href="#u69177" data-anchor="u69177">orthogonal_complement_rank_characterization</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

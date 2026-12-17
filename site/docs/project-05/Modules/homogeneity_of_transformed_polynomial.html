@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/homogeneity_of_transformed_polynomial.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/homogeneity_of_transformed_polynomial.lean (project-05; old path P/M92899.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M92899.lean" data-proposed="Modules/homogeneity_of_transformed_polynomial.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/homogeneity_of_transformed_polynomial.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/homogeneity_of_transformed_polynomial.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M92899.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/homogeneity_of_transformed_polynomial.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M92899.lean</code> · old module <code>P.M92899</code> · proposed module <code>Modules.homogeneity_of_transformed_polynomial</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">67 lines</span>
+    <span class="pill">2,669 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/modified_partial_derivative.html">Modules/modified_partial_derivative.lean</a> <span class="small muted">old: P/M12723.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/evaluation_to_three_variable_implication_height_bound_growth_functions_3.html">Modules/evaluation_to_three_variable_implication_height_bound_growth_functions_3.lean</a> <span class="small muted">old: P/M28909.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u214653"><span class="mini-kind">theorem</span> homogeneity_of_transformed_polynomial</a></li><li><a href="#u214654"><span class="mini-kind">theorem</span> partial_derivatives_vanish_under_evaluation</a></li><li><a href="#u214655"><span class="mini-kind">theorem</span> euler_identity_homogeneous_polynomial_homogeneous_polynomial_euler_identity</a></li><li><a href="#u214656"><span class="mini-kind">theorem</span> modified_derivative_homogeneity_and_nonvanishing_cross_product_height_bound_3</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u214653" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u214653">homogeneity_of_transformed_polynomial</a><code class="decl-old">w439130.v861911.v084879.w478543.w003579</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M92899.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneity_of_transformed_polynomial {F : Type} [Field F] {N : ℕ} {Λ : Finset (Fin 3)} {G : MvPolynomial (Fin 3) F}
+    (hG : G.IsHomogeneous N) (p : Fin 3 × Fin 3) : (w023032 Λ G p).IsHomogeneous (N - 1 + Λ.card)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w003579 {F : Type} [Field F] {N : ℕ} {Λ : Finset (Fin 3)} {G : MvPolynomial (Fin 3) F}
+    (hG : G.IsHomogeneous N) (p : Fin 3 × Fin 3) : (w023032 Λ G p).IsHomogeneous (N - 1 + Λ.card)</pre></details><div class="docstring"><p class="stmt">If G is homogeneous of degree N in 3 variables, then the transformed polynomial exterior_power_generator Λ G p is homogeneous of degree N-1+|Λ|.</p><p class="mean">Tracks homogeneity_sieve_tower_construction degree under a polynomial transformation.</p></div><div class="decl-meta small muted">lines 12–23 · proof 521 B · sig 199 B · tags: homogeneous, multivariate_polynomial, degree</div></section><section class="decl" id="u214654" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u214654">partial_derivatives_vanish_under_evaluation</a><code class="decl-old">w439130.v861911.v084879.w478543.w545786</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M92899.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem partial_derivatives_vanish_under_evaluation {F : Type} [Field F] {Λ : Finset (Fin 3)} {G : MvPolynomial (Fin 3) F}
+    {t : Fin 3 → AlgebraicClosure F} (ht : ∀ p, aeval t (w023032 Λ G p) = 0) {j : Fin 3} (hj : t j ≠ 0)
+    (c : Fin 3) : aeval t (pderiv c G) * (if c ∈ Λ then t c else 1) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w545786 {F : Type} [Field F] {Λ : Finset (Fin 3)} {G : MvPolynomial (Fin 3) F}
+    {t : Fin 3 → AlgebraicClosure F} (ht : ∀ p, aeval t (w023032 Λ G p) = 0) {j : Fin 3} (hj : t j ≠ 0)
+    (c : Fin 3) : aeval t (pderiv c G) * (if c ∈ Λ then t c else 1) = 0</pre></details><div class="docstring"><p class="stmt">Under evaluation conditions, aeval_integral_symplectic_embedding t (pderiv c G) times a conditional factor equals zero.</p><p class="mean">Vanishing condition on partial derivatives under algebraic evaluation.</p></div><div class="decl-meta small muted">lines 25–32 · proof 189 B · sig 274 B · tags: partial_derivative, algebraic_closure, vanishing</div></section><section class="decl" id="u214655" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u214655">euler_identity_homogeneous_polynomial_homogeneous_polynomial_euler_identity</a><code class="decl-old">w439130.v861911.v084879.w478543.w391734</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M92899.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem euler_identity_homogeneous_polynomial_homogeneous_polynomial_euler_identity {F : Type} [Field F] {N : ℕ} {G : MvPolynomial (Fin 3) F} (hG : G.IsHomogeneous N)
+    (t : Fin 3 → AlgebraicClosure F) : ∑ c, t c * aeval t (pderiv c G) = N * aeval t G</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w391734 {F : Type} [Field F] {N : ℕ} {G : MvPolynomial (Fin 3) F} (hG : G.IsHomogeneous N)
+    (t : Fin 3 → AlgebraicClosure F) : ∑ c, t c * aeval t (pderiv c G) = N * aeval t G</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial G of degree N, the sum over c of t(c)*aeval_integral_symplectic_embedding t(∂G/∂c) equals N*aeval_integral_symplectic_embedding t(G).</p><p class="mean">Euler&#x27;s homogeneous function theorem for multivariate polynomials.</p></div><div class="decl-meta small muted">lines 34–38 · proof 127 B · sig 192 B · tags: euler_identity, homogeneous, partial_derivative</div></section><section class="decl" id="u214656" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u214656">modified_derivative_homogeneity_and_nonvanishing_cross_product_height_bound_3</a><code class="decl-old">w439130.v861911.v084879.w861477</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M92899.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem modified_derivative_homogeneity_and_nonvanishing_cross_product_height_bound_3 : modified_derivative_homogeneity_and_nonvanishing_cross_product_height_bound_2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w861477 : w478543</pre></details><div class="docstring"><p class="stmt">Modified partial derivatives are homogeneous of degree N-1+|Λ| and no nonzero point annihilates all of them.</p><p class="mean">Main result on homogeneity_sieve_tower_construction and nonvanishing of modified derivatives.</p></div><div class="decl-meta small muted">lines 43–70 · proof 971 B · sig 26 B · tags: algebraic-geometry, derivatives, homogeneity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u214653" data-anchor="u214653">homogeneity_of_transformed_polynomial</a><a href="#u214654" data-anchor="u214654">partial_derivatives_vanish_under_evaluation</a><a href="#u214655" data-anchor="u214655">euler_identity_homogeneous_polynomial_homogeneous_polynomial_euler_identity</a><a href="#u214656" data-anchor="u214656">modified_derivative_homogeneity_and_nonvanishing_cross_product_height_bound_3</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

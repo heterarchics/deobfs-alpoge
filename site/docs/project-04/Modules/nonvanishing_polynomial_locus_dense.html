@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/nonvanishing_polynomial_locus_dense.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/nonvanishing_polynomial_locus_dense.lean (project-04; old path P/M12602.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M12602.lean" data-proposed="Modules/nonvanishing_polynomial_locus_dense.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/nonvanishing_polynomial_locus_dense.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/nonvanishing_polynomial_locus_dense.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M12602.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/nonvanishing_polynomial_locus_dense.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M12602.lean</code> · old module <code>P.M12602</code> · proposed module <code>Modules.nonvanishing_polynomial_locus_dense</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">179 lines</span>
+    <span class="pill">7,965 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-02/P/M12602.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/product_ball.html">Modules/product_ball.lean</a> <span class="small muted">old: P/M50856.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/from_and_point.html">Modules/from_and_point.lean</a> <span class="small muted">old: P/M68599.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u143700"><span class="mini-kind">lemma</span> zero_set_of_mv_polynomial_measure</a></li><li><a href="#u143701"><span class="mini-kind">lemma</span> convex_open_minus_finite_is_preconnected</a></li><li><a href="#u143702"><span class="mini-kind">lemma</span> nonvanishing_set_in_convex_open_is_preconnected</a></li><li><a href="#u143703"><span class="mini-kind">theorem</span> nonvanishing_polynomial_locus_dense</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u143700" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u143700">zero_set_of_mv_polynomial_measure</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v746865.w109921</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M12602.lean&amp;line=9">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma zero_set_of_mv_polynomial_measure (n : ℕ) (Δ : MvPolynomial (Fin n) ℂ) (hΔ : Δ ≠ 0) :
+    volume {ζ : Fin n → ℂ | MvPolynomial.eval ζ Δ = 0} = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w109921 (n : ℕ) (Δ : MvPolynomial (Fin n) ℂ) (hΔ : Δ ≠ 0) :
+    volume {ζ : Fin n → ℂ | MvPolynomial.eval ζ Δ = 0} = 0</pre></details><div class="docstring"><p class="stmt">The zero set of a nonzero multivariate polynomial over ℂ has Lebesgue measure zero.</p><p class="mean">Algebraic hypersurfaces have measure zero in ℂ^n.</p></div><div class="decl-meta small muted">lines 9–69 · proof 2470 B · sig 149 B · tags: measure, polynomial, zero-set, complex</div></section><section class="decl" id="u143701" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u143701">convex_open_minus_finite_is_preconnected</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v746865.w243925</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M12602.lean&amp;line=71">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma convex_open_minus_finite_is_preconnected {W F : Set ℂ} (hW : Convex ℝ W) (w909655 : IsOpen W)
+    (hF : F.Finite) : IsPreconnected (W \ F)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w243925 {W F : Set ℂ} (hW : Convex ℝ W) (w909655 : IsOpen W)
+    (hF : F.Finite) : IsPreconnected (W \ F)</pre></details><div class="docstring"><p class="stmt">A convex open set vojta_zmod_two_field in ℂ minus a finite set F is preconnected.</p><p class="mean">Removing finitely many points from a convex open set preserves preconnectedness.</p></div><div class="decl-meta small muted">lines 71–118 · proof 2341 B · sig 124 B · tags: convex, preconnected, topology, complex</div></section><section class="decl" id="u143702" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u143702">nonvanishing_set_in_convex_open_is_preconnected</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v746865.w854113</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M12602.lean&amp;line=120">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma nonvanishing_set_in_convex_open_is_preconnected {n : ℕ} {O : Set (complex_vector_main_multivariable_approximation n)} {Δ : MvPolynomial (Fin n) ℂ}
+    (hO : IsOpen O) (hc : Convex ℝ O) : IsPreconnected {ζ ∈ O | MvPolynomial.eval ζ Δ ≠ 0}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w854113 {n : ℕ} {O : Set (v506607 n)} {Δ : MvPolynomial (Fin n) ℂ}
+    (hO : IsOpen O) (hc : Convex ℝ O) : IsPreconnected {ζ ∈ O | MvPolynomial.eval ζ Δ ≠ 0}</pre></details><div class="docstring"><p class="stmt">For an open convex set O and nonzero polynomial Δ, the set where Δ ≠ 0 in O is preconnected.</p><p class="mean">Complement of a polynomial zero set in a convex open set is preconnected.</p></div><div class="decl-meta small muted">lines 120–162 · proof 1845 B · sig 186 B · tags: convex, preconnected, polynomial, topology</div></section><section class="decl" id="u143703" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u143703">nonvanishing_polynomial_locus_dense</a><code class="decl-old">w439130.w705092.v746865.w351852</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M12602.lean&amp;line=164">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nonvanishing_polynomial_locus_dense : nonvanishing_poly_dense</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w351852 : w884547</pre></details><div class="docstring"><p class="stmt">Establishes that for any nonzero polynomial on an open set, the nonvanishing locus is dense, the zero set has measure zero, and is preconnected if the set is convex.</p><p class="mean">Key density and measure result for zero sets of polynomials on open domains.</p></div><div class="decl-meta small muted">lines 164–182 · proof 697 B · sig 26 B · tags: algebraic geometry, analysis, polynomials</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u143700" data-anchor="u143700">zero_set_of_mv_polynomial_measure</a><a href="#u143701" data-anchor="u143701">convex_open_minus_finite_is_preconnected</a><a href="#u143702" data-anchor="u143702">nonvanishing_set_in_convex_open_is_preconnected</a><a href="#u143703" data-anchor="u143703">nonvanishing_polynomial_locus_dense</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

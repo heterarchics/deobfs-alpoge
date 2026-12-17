@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/evaluation_uniqueness.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/evaluation_uniqueness.lean (project-02; old path P/M58305.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M58305.lean" data-proposed="Modules/evaluation_uniqueness.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/evaluation_uniqueness.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/evaluation_uniqueness.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M58305.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/evaluation_uniqueness.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M58305.lean</code> · old module <code>P.M58305</code> · proposed module <code>Modules.evaluation_uniqueness</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">173 lines</span>
+    <span class="pill">9,382 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/integrability_implies_uniformly_bounded_params.html">Modules/integrability_implies_uniformly_bounded_params.lean</a> <span class="small muted">old: P/M25476.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/monomial_instance.html">Modules/monomial_instance.lean</a> <span class="small muted">old: P/M58971.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u165237"><span class="mini-kind">theorem</span> evaluation_uniqueness</a></li><li><a href="#u165238"><span class="mini-kind">theorem</span> homogeneous_aeval_scaling_polynomial_evaluation_smoothness</a></li><li><a href="#u165239"><span class="mini-kind">theorem</span> derivation_chain_rule_polynomial_polynomial_evaluation_smoothness</a></li><li><a href="#u165240"><span class="mini-kind">theorem</span> polynomial_fred_derivative</a></li><li><a href="#u165241"><span class="mini-kind">theorem</span> polynomial_smooth</a></li><li><a href="#u165242"><span class="mini-kind">theorem</span> implicit_function_smoothness</a></li><li><a href="#u165243"><span class="mini-kind">theorem</span> implication_j_theorem</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u165237" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165237">evaluation_uniqueness</a><code class="decl-old">w439130.w691679.w780329.w334733</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem evaluation_uniqueness (w776725 : w189488) {L K : Type} [Field L] [Field K] [Algebra L K]
+    {X : v827334 L K} {y : Fin (X.M + 1) → L} {b : Fin (X.M + 1)} (hy : w405265 X y) (hb : y b ≠ 0)
+    {r : K} {v v&#x27; : L} (h : w271602 X r y v) (h&#x27; : w271602 X r y v&#x27;) : v = v&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w334733 (w776725 : w189488) {L K : Type} [Field L] [Field K] [Algebra L K]
+    {X : v827334 L K} {y : Fin (X.M + 1) → L} {b : Fin (X.M + 1)} (hy : w405265 X y) (hb : y b ≠ 0)
+    {r : K} {v v&#x27; : L} (h : w271602 X r y v) (h&#x27; : w271602 X r y v&#x27;) : v = v&#x27;</pre></details><div class="docstring"><p class="stmt">Given a configuration X, vector y with nonzero entry, and r, the value v satisfying relation same_ratio_condition is unique.</p><p class="mean">Uniqueness of a value determined by a relation involving a configuration.</p></div><div class="decl-meta small muted">lines 14–21 · proof 154 B · sig 265 B · tags: uniqueness, configuration, algebra</div></section><section class="decl" id="u165238" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165238">homogeneous_aeval_scaling_polynomial_evaluation_smoothness</a><code class="decl-old">w439130.w691679.w780329.w290024</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem homogeneous_aeval_scaling_polynomial_evaluation_smoothness {R S : Type} [CommSemiring R] [CommSemiring S] [Algebra R S] {m : ℕ}
+    {φ : MvPolynomial (Fin m) R} {e : ℕ} (hφ : φ.IsHomogeneous e) (c : S) (v : Fin m → S) :
+    aeval (fun l =&gt; c * v l) φ = c ^ e * aeval v φ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w290024 {R S : Type} [CommSemiring R] [CommSemiring S] [Algebra R S] {m : ℕ}
+    {φ : MvPolynomial (Fin m) R} {e : ℕ} (hφ : φ.IsHomogeneous e) (c : S) (v : Fin m → S) :
+    aeval (fun l =&gt; c * v l) φ = c ^ e * aeval v φ</pre></details><div class="docstring"><p class="stmt">For a homogeneous polynomial φ of degree e, evaluating at_matrix_step_filtration_foundations c·v yields c^e times evaluating at_matrix_step_filtration_foundations v.</p><p class="mean">Homogeneous polynomials scale_admissible_path_inner_product by c^e under scalar multiplication of variables.</p></div><div class="decl-meta small muted">lines 23–33 · proof 368 B · sig 239 B · tags: polynomial, homogeneous, aeval, scaling</div></section><section class="decl" id="u165239" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165239">derivation_chain_rule_polynomial_polynomial_evaluation_smoothness</a><code class="decl-old">w439130.w691679.w780329.w936188</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivation_chain_rule_polynomial_polynomial_evaluation_smoothness {K : Type} [Field K] [Algebra ℂ K] {m : ℕ} (D : Derivation ℂ K K)
+    (u : Fin m → K) (P : MvPolynomial (Fin m) ℂ) :
+    D (aeval u P) = ∑ l, aeval u (pderiv l P) * D (u l)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w936188 {K : Type} [Field K] [Algebra ℂ K] {m : ℕ} (D : Derivation ℂ K K)
+    (u : Fin m → K) (P : MvPolynomial (Fin m) ℂ) :
+    D (aeval u P) = ∑ l, aeval u (pderiv l P) * D (u l)</pre></details><div class="docstring"><p class="stmt">A derivation D applied to aeval_integral_symplectic_embedding u P equals the sum over partial derivatives of P times D(u_l).</p><p class="mean">Chain rule for derivations acting on multivariate polynomial evaluations.</p></div><div class="decl-meta small muted">lines 35–48 · proof 469 B · sig 201 B · tags: derivation, chain-rule, polynomial, partial-derivative</div></section><section class="decl" id="u165240" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165240">polynomial_fred_derivative</a><code class="decl-old">w439130.w691679.w780329.w658788</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=50">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem polynomial_fred_derivative {m : ℕ} (P : MvPolynomial (Fin m) ℂ) (y : Fin m → ℂ) :
+    ∃ P&#x27; : (Fin m → ℂ) →L[ℂ] ℂ, HasFDerivAt (fun y =&gt; aeval y P) P&#x27; y ∧
+      ∀ v, P&#x27; v = ∑ l, aeval y (pderiv l P) * v l</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w658788 {m : ℕ} (P : MvPolynomial (Fin m) ℂ) (y : Fin m → ℂ) :
+    ∃ P&#x27; : (Fin m → ℂ) →L[ℂ] ℂ, HasFDerivAt (fun y =&gt; aeval y P) P&#x27; y ∧
+      ∀ v, P&#x27; v = ∑ l, aeval y (pderiv l P) * v l</pre></details><div class="docstring"><p class="stmt">The evaluation map of a multivariate polynomial over ℂ has a Fréchet derivative given by the sum of partial derivatives.</p><p class="mean">polynomial.coefficient_matrix evaluation is Fréchet differentiable with explicit derivative formula.</p></div><div class="decl-meta small muted">lines 50–74 · proof 1134 B · sig 219 B · tags: frechet-derivative, polynomial, analysis, differentiation</div></section><section class="decl" id="u165241" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165241">polynomial_smooth</a><code class="decl-old">w439130.w691679.w780329.v132579</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=76">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem polynomial_smooth {m : ℕ} (P : MvPolynomial (Fin m) ℂ) {k : WithTop ℕ∞} :
+    ContDiff ℂ k (fun y : Fin m → ℂ =&gt; aeval y P)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v132579 {m : ℕ} (P : MvPolynomial (Fin m) ℂ) {k : WithTop ℕ∞} :
+    ContDiff ℂ k (fun y : Fin m → ℂ =&gt; aeval y P)</pre></details><div class="docstring"><p class="stmt">The evaluation map of a multivariate polynomial over ℂ is ContDiff of any order k.</p><p class="mean">Multivariate polynomial evaluation is smooth (infinitely differentiable).</p></div><div class="decl-meta small muted">lines 76–83 · proof 207 B · sig 136 B · tags: smooth, polynomial, analysis, contdiff</div></section><section class="decl" id="u165242" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165242">implicit_function_smoothness</a><code class="decl-old">w439130.w691679.w780329.w679923</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=85">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem implicit_function_smoothness (w776725 : w189488) {K : Type} [Field K] [Algebra ℂ K] {X : v827334 ℂ K} {n : ℕ}
+    {b : Fin (X.M + 1)} {D : Fin n → Derivation ℂ K K} {z : Fin n → K} {U : Set (Fin n → ℂ)}
+    {W : Set (Fin (X.M + 1) → ℂ)} {ψ : (Fin n → ℂ) → Fin (X.M + 1) → ℂ} {S : Set (Fin n → ℂ)}
+    {r : K} {g : (Fin n → ℂ) → ℂ} (hc : w449565 X b D z U W ψ) (hS : IsOpen S) (hSU : S ⊆ U)
+    (w573381 : ∀ w ∈ S, w271602 X r (ψ w) (g w)) {kronecker_delta_index : Fin n → ℂ} (hw0 : kronecker_delta_index ∈ S) :
+    ContDiffAt ℂ 1 g kronecker_delta_index ∧ ∀ i, w271602 X (D i r) (ψ kronecker_delta_index) (fderiv ℂ g kronecker_delta_index (Pi.single i 1))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w679923 (w776725 : w189488) {K : Type} [Field K] [Algebra ℂ K] {X : v827334 ℂ K} {n : ℕ}
+    {b : Fin (X.M + 1)} {D : Fin n → Derivation ℂ K K} {z : Fin n → K} {U : Set (Fin n → ℂ)}
+    {W : Set (Fin (X.M + 1) → ℂ)} {ψ : (Fin n → ℂ) → Fin (X.M + 1) → ℂ} {S : Set (Fin n → ℂ)}
+    {r : K} {g : (Fin n → ℂ) → ℂ} (hc : w449565 X b D z U W ψ) (hS : IsOpen S) (hSU : S ⊆ U)
+    (w573381 : ∀ w ∈ S, w271602 X r (ψ w) (g w)) {w579066 : Fin n → ℂ} (hw0 : w579066 ∈ S) :
+    ContDiffAt ℂ 1 g w579066 ∧ ∀ i, w271602 X (D i r) (ψ w579066) (fderiv ℂ g w579066 (Pi.single i 1))</pre></details><div class="docstring"><p class="stmt">Under an open set and relation conditions, a function g is C_construction_and_lipschitz_estimates¹ and its Fréchet derivative relates to derivations D_i applied to r.</p><p class="mean">Smoothness and derivative formula for an implicitly defined function.</p></div><div class="decl-meta small muted">lines 85–171 · proof 4915 B · sig 639 B · tags: implicit-function, smoothness, derivation, analysis</div></section><section class="decl" id="u165243" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u165243">implication_j_theorem</a><code class="decl-old">w439130.w691679.w780329</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M58305.lean&amp;line=175">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem implication_j_theorem : evaluation_implies_differentiation_rule</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w780329 : w109180</pre></details><div class="docstring"><p class="stmt">Establishes prop_implication_j: evaluation at_matrix_step_filtration_foundations maximal ideal implies smooth function differentiation rule.</p><p class="mean">Proves an implication between evaluation and smoothness properties.</p></div><div class="decl-meta small muted">lines 175–179 · proof 232 B · sig 26 B · tags: theorem, algebraic-geometry, smoothness</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u165237" data-anchor="u165237">evaluation_uniqueness</a><a href="#u165238" data-anchor="u165238">homogeneous_aeval_scaling_polynomial_evaluation_smoothness</a><a href="#u165239" data-anchor="u165239">derivation_chain_rule_polynomial_polynomial_evaluation_smoothness</a><a href="#u165240" data-anchor="u165240">polynomial_fred_derivative</a><a href="#u165241" data-anchor="u165241">polynomial_smooth</a><a href="#u165242" data-anchor="u165242">implicit_function_smoothness</a><a href="#u165243" data-anchor="u165243">implication_j_theorem</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

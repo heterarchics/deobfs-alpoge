@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/approx_submodule_orthogonal_complement.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/approx_submodule_orthogonal_complement.lean (project-zilber-pink; old path P/M67292.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M67292.lean" data-proposed="Modules/approx_submodule_orthogonal_complement.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/approx_submodule_orthogonal_complement.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/approx_submodule_orthogonal_complement.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M67292.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/approx_submodule_orthogonal_complement.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M67292.lean</code> · old module <code>P.M67292</code> · proposed module <code>Modules.approx_submodule_orthogonal_complement</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">109 lines</span>
+    <span class="pill">7,995 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/unitary_representation.html">Modules/unitary_representation.lean</a> <span class="small muted">old: P/M50531.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/triangular_group_structure.html">Modules/triangular_group_structure.lean</a> <span class="small muted">old: P/M85999.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u338892"><span class="mini-kind">theorem</span> approx_submodule_orthogonal_complement</a></li><li><a href="#u338893"><span class="mini-kind">theorem</span> projection_orthogonal_norm_inequality</a></li><li><a href="#u338894"><span class="mini-kind">theorem</span> invariant_submodule_inner_product_zero</a></li><li><a href="#u338895"><span class="mini-kind">theorem</span> transcendence_bound_statement</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u338892" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u338892">approx_submodule_orthogonal_complement</a><code class="decl-old">w581521.w926680.M.w477526</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M67292.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem approx_submodule_orthogonal_complement {U V C : Submodule ℝ H} (hC : IsClosed (C : Set H)) (a : C ≤ U) (b : C ≤ V) {ε : ℝ} (h : near_orthogonal_submodules U V ε) :
+    near_orthogonal_submodules (U ⊓ Cᗮ) (V ⊓ Cᗮ) ε</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w477526 {U V C : Submodule ℝ H} (hC : IsClosed (C : Set H)) (a : C ≤ U) (b : C ≤ V) {ε : ℝ} (h : w737272 U V ε) :
+    w737272 (U ⊓ Cᗮ) (V ⊓ Cᗮ) ε</pre></details><div class="docstring"><p class="stmt">Given closed submodule C_construction_and_lipschitz_estimates ≤ U ∩ V, if U and V are ε-approximate, then U⊓C_construction_and_lipschitz_estimatesᗮ and V⊓C_construction_and_lipschitz_estimatesᗮ are also ε-approximate.</p><p class="mean">Preserves approximate closeness under intersection with orthogonal complement.</p></div><div class="decl-meta small muted">lines 11–15 · proof 253 B · sig 173 B · tags: submodule, orthogonal-complement, approximation</div></section><section class="decl" id="u338893" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u338893">projection_orthogonal_norm_inequality</a><code class="decl-old">w581521.w926680.M.v791119</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M67292.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem projection_orthogonal_norm_inequality {Y C : Submodule ℝ H} (c : C ≤ Y) {u₀ a p : H} (u : u₀ ∈ C) (h : a - u₀ ∈ Cᗮ) (hp : p ∈ Y ∧ a - p ∈ Yᗮ) :
+    p - u₀ ∈ Y ⊓ Cᗮ ∧ ∀ k : ℝ, 0 ≤ k → ⟪p - u₀, a - u₀⟫ ^ 2 ≤ k * (‖p - u₀‖ ^ 2 * ‖a - u₀‖ ^ 2) → ‖p - u₀‖ ^ 2 ≤ k * ‖a - u₀‖ ^ 2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v791119 {Y C : Submodule ℝ H} (c : C ≤ Y) {u₀ a p : H} (u : u₀ ∈ C) (h : a - u₀ ∈ Cᗮ) (hp : p ∈ Y ∧ a - p ∈ Yᗮ) :
+    p - u₀ ∈ Y ⊓ Cᗮ ∧ ∀ k : ℝ, 0 ≤ k → ⟪p - u₀, a - u₀⟫ ^ 2 ≤ k * (‖p - u₀‖ ^ 2 * ‖a - u₀‖ ^ 2) → ‖p - u₀‖ ^ 2 ≤ k * ‖a - u₀‖ ^ 2</pre></details><div class="docstring"><p class="stmt">Given projections p∈Y and u₀∈C_construction_and_lipschitz_estimates with orthogonality conditions, p-u₀∈Y⊓C_construction_and_lipschitz_estimatesᗮ and a Cauchy-Schwarz-type norm inequality_vojta_tower_bounds holds.</p><p class="mean">Establishes a norm inequality_vojta_tower_bounds for projections onto intersected submodules.</p></div><div class="decl-meta small muted">lines 18–24 · proof 449 B · sig 332 B · tags: projection, norm-inequality, submodule</div></section><section class="decl" id="u338894" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u338894">invariant_submodule_inner_product_zero</a><code class="decl-old">w581521.w926680.M.v180813</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M67292.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem invariant_submodule_inner_product_zero (A : Subgroup G) {Y : Submodule ℝ H} (hY : ∀ y, y ∈ Y ↔ ∀ a ∈ A, a • y = y) {v w p : H} (hp : p ∈ Y ∧ w - p ∈ Yᗮ)
+    (h : ∀ a ∈ A, ⟪a • w, v⟫ = 0) : ⟪p, v⟫ = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v180813 (A : Subgroup G) {Y : Submodule ℝ H} (hY : ∀ y, y ∈ Y ↔ ∀ a ∈ A, a • y = y) {v w p : H} (hp : p ∈ Y ∧ w - p ∈ Yᗮ)
+    (h : ∀ a ∈ A, ⟪a • w, v⟫ = 0) : ⟪p, v⟫ = 0</pre></details><div class="docstring"><p class="stmt">If Y is the fixed-point submodule of group A, p∈Y with w-p∈Yᗮ, and ⟨a•w,v⟩=0 for all a∈A, then ⟨p,v⟩=0.</p><p class="mean">Shows inner product vanishes on invariant submodule projections.</p></div><div class="decl-meta small muted">lines 28–42 · proof 1086 B · sig 213 B · tags: invariant-submodule, inner-product, group-action</div></section><section class="decl" id="u338895" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u338895">transcendence_bound_statement</a><code class="decl-old">w581521.w926680.M.w938749</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M67292.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem transcendence_bound_statement : w250492</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w938749 : w250492</pre></details><div class="docstring"><p class="stmt">States proposition transcendence_existence_prop, likely a transcendence or valuation bound result.</p><p class="mean">Consequence of a p-adic valuation power_smooth_curve_4 bound theorem.</p></div><div class="decl-meta small muted">lines 46–112 · proof 5043 B · sig 26 B · tags: number-theory, transcendence, valuation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u338892" data-anchor="u338892">approx_submodule_orthogonal_complement</a><a href="#u338893" data-anchor="u338893">projection_orthogonal_norm_inequality</a><a href="#u338894" data-anchor="u338894">invariant_submodule_inner_product_zero</a><a href="#u338895" data-anchor="u338895">transcendence_bound_statement</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/valuation_subring_linear_dependence_decomposition.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/valuation_subring_linear_dependence_decomposition.lean (project-02; old path P/M53839.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M53839.lean" data-proposed="Modules/valuation_subring_linear_dependence_decomposition.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/valuation_subring_linear_dependence_decomposition.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/valuation_subring_linear_dependence_decomposition.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M53839.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/valuation_subring_linear_dependence_decomposition.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M53839.lean</code> · old module <code>P.M53839</code> · proposed module <code>Modules.valuation_subring_linear_dependence_decomposition</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">164 lines</span>
+    <span class="pill">7,555 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/integrability_implies_uniformly_bounded_params.html">Modules/integrability_implies_uniformly_bounded_params.lean</a> <span class="small muted">old: P/M25476.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/monomial_instance.html">Modules/monomial_instance.lean</a> <span class="small muted">old: P/M58971.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u163258"><span class="mini-kind">theorem</span> valuation_subring_linear_dependence_decomposition</a></li><li><a href="#u163259"><span class="mini-kind">theorem</span> tensor_product_linear_evaluation</a></li><li><a href="#u163260"><span class="mini-kind">theorem</span> tensor_decomposition_valuation_bound</a></li><li><a href="#u163261"><span class="mini-kind">theorem</span> differential_form_valuation_decomposition_result_schanuel_main</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u163258" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u163258">valuation_subring_linear_dependence_decomposition</a><code class="decl-old">w439130.w691679.w607997.w264918</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M53839.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem valuation_subring_linear_dependence_decomposition (O : ValuationSubring K) {ι : Type*} [DecidableEq ι] (g : ι → M)
+    (s : Finset ι) : ∃ S ⊆ s, LinearIndepOn K g (S : Set ι) ∧ ∃ o : ι → ι → K,
+      (∀ k j, o k j ∈ O) ∧ ∀ k ∈ s, g k = ∑ j ∈ S, o k j • g j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w264918 (O : ValuationSubring K) {ι : Type*} [DecidableEq ι] (g : ι → M)
+    (s : Finset ι) : ∃ S ⊆ s, LinearIndepOn K g (S : Set ι) ∧ ∃ o : ι → ι → K,
+      (∀ k j, o k j ∈ O) ∧ ∀ k ∈ s, g k = ∑ j ∈ S, o k j • g j</pre></details><div class="docstring"><p class="stmt">Given a valuation subring O, a finite family g, and a finite index set s, there exists a linearly independent subset S such that each g_k is an O-linear combination of elements of S.</p><p class="mean">Extracts a valuation-subring-independent spanning subset from a finite family.</p></div><div class="decl-meta small muted">lines 16–75 · proof 2595 B · sig 260 B · tags: linear independence, valuation subring, module</div></section><section class="decl" id="u163259" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u163259">tensor_product_linear_evaluation</a><code class="decl-old">w439130.w691679.w607997.eval</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M53839.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval (m : ℕ) (f : K) (ω : M) (t : ℕ) (c : Fin t → K) (g : Fin t → Fin (m + 1) → M)
+    (h : f • (PiTensorProduct.tprod K fun _ : Fin (m + 1) =&gt; ω) =
+      ∑ a, c a • PiTensorProduct.tprod K (g a)) (l : M →ₗ[K] K) :
+    f * l ω ^ (m + 1) = ∑ a, c a * ∏ e, l (g a e)</pre><div class="docstring"><p class="stmt">If f times the (m+1)-fold tensor product of ω equals a sum of tensor products with coefficients c_a, then applying a linear map l gives f·l(ω)^(m+1) = sum of c_a times products of l(g_a e).</p><p class="mean">Relates tensor product decompositions to polynomial identities via linear evaluation.</p></div><div class="decl-meta small muted">lines 77–85 · proof 279 B · sig 300 B · tags: tensor product, linear map, algebraic identity</div></section><section class="decl" id="u163260" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u163260">tensor_decomposition_valuation_bound</a><code class="decl-old">w439130.w691679.w607997.v044035</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M53839.lean&amp;line=87">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem tensor_decomposition_valuation_bound (O : ValuationSubring K) (m : ℕ) (f : K) (hf : f ≠ 0) (ω : M) (t : ℕ)
+    (c : Fin t → K) (hc : ∀ a, c a ∈ O) (g : Fin t → Fin (m + 1) → M)
+    (h : f • (PiTensorProduct.tprod K fun _ : Fin (m + 1) =&gt; ω) =
+      ∑ a, c a • PiTensorProduct.tprod K (g a)) :
+    ∃ (r : ℕ) (b : Fin r → Fin t × Fin (m + 1)) (d : Fin r → K),
+      (∀ j, f * d j ^ (m + 1) ∈ O) ∧ ω = ∑ j, d j • g (b j).1 (b j).2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 (O : ValuationSubring K) (m : ℕ) (f : K) (hf : f ≠ 0) (ω : M) (t : ℕ)
+    (c : Fin t → K) (hc : ∀ a, c a ∈ O) (g : Fin t → Fin (m + 1) → M)
+    (h : f • (PiTensorProduct.tprod K fun _ : Fin (m + 1) =&gt; ω) =
+      ∑ a, c a • PiTensorProduct.tprod K (g a)) :
+    ∃ (r : ℕ) (b : Fin r → Fin t × Fin (m + 1)) (d : Fin r → K),
+      (∀ j, f * d j ^ (m + 1) ∈ O) ∧ ω = ∑ j, d j • g (b j).1 (b j).2</pre></details><div class="docstring"><p class="stmt">Given a valuation subring O and a tensor product decomposition_valuation_height_approximation with O-valued coefficients, there exist indices and coefficients d_langlands_T_sequence_bounds such that f·d_j^(m+1) is in O and ω is expressed as a combination of the g&#x27;s.</p><p class="mean">Produces a valuation-controlled decomposition_valuation_height_approximation of a tensor element.</p></div><div class="decl-meta small muted">lines 87–141 · proof 2498 B · sig 451 B · tags: valuation, tensor product, decomposition, integrality</div></section><section class="decl" id="u163261" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u163261">differential_form_valuation_decomposition_result_schanuel_main</a><code class="decl-old">w439130.w691679.w607997</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M53839.lean&amp;line=145">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem differential_form_valuation_decomposition_result_schanuel_main : v375591</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w607997 : v375591</pre></details><div class="docstring"><p class="stmt">A differential form with a valuation condition decomposes into components c and y.</p><p class="mean">Proves a decomposition_valuation_height_approximation of differential forms via valuation conditions.</p></div><div class="decl-meta small muted">lines 145–167 · proof 917 B · sig 26 B · tags: differential-forms, valuation-theory, decomposition</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u163258" data-anchor="u163258">valuation_subring_linear_dependence_decomposition</a><a href="#u163259" data-anchor="u163259">tensor_product_linear_evaluation</a><a href="#u163260" data-anchor="u163260">tensor_decomposition_valuation_bound</a><a href="#u163261" data-anchor="u163261">differential_form_valuation_decomposition_result_schanuel_main</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

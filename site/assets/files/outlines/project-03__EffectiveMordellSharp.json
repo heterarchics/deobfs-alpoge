@@ -1,0 +1,253 @@
+{
+ "spine": "project-03__EffectiveMordellSharp",
+ "project": "project-03",
+ "statement": "EffectiveMordellSharp",
+ "status": "ok",
+ "glossary_refs": 66,
+ "result": {
+  "statement_plain": "The public file defines `EffectiveMordellSharp.Statement := Special ∧ AllDegrees`, where `Special` is the conjunction of two effective height bounds: (1) `SmoothPlane` (internal twin `height_bound_multivariate_ratio_w906751`): for every N ≥ 4, number field F of degree d, smooth homogeneous trivariate form G of degree N over F, and projective point P over F with G(P) = 0 and P i ≠ 0, the absolute logarithmic height of P j / P i is at most (15 N d)^(2·10^8 d) · (1 + hP(G) + log|disc F|) + (15 N d)^(4·10^15 d); and (2) `Superelliptic` (internal twin `height_bound_squarefree_power_root`): for N ≥ 2 and m with the superelliptic condition (`degree_relation_condition`: m = aN or m+1 = aN, 3 ≤ a(N−1)), squarefree f ∈ F[X] of degree m, and s^N = f(t) with s, t ∈ F, the absolute height of t is at most (15(m+1)d)^(2·10^8 d) · (1 + hU(f) + log|disc F|) + (15(m+1)d)^(4·10^15 d). The supplied spine proves exactly `Special` (theorem `sharp_effective_mordell_special_proved`); no proof of `AllDegrees` (Mordell/Siegel) is present in the given material.",
+  "definitions": [
+   {
+    "lean": "w351061.ht",
+    "proposed_name": "normalized_log_height_ht_91226 (absoluteLogHeight)",
+    "meaning": "Normalized absolute logarithmic height of x ∈ F: logHeight₁ x / finrank ℚ F (anchor: EffectiveMordellSharp.AbcStatement.absoluteLogHeight)."
+   },
+   {
+    "lean": "w439130.D.v374654",
+    "proposed_name": "smooth_homogeneous (Smooth)",
+    "meaning": "G homogeneous of degree N and at every nonzero point of the algebraic closure some first partial derivative is nonzero."
+   },
+   {
+    "lean": "w439130.D.w732003",
+    "proposed_name": "degree_relation_condition (SuperellipticCondition)",
+    "meaning": "2 ≤ N and ∃ a with 3 ≤ a(N−1) and m = aN or m+1 = aN."
+   },
+   {
+    "lean": "w439130.D.v088786",
+    "proposed_name": "height_of_mv_polynomial (hP)",
+    "meaning": "Sum of absoluteLogHeight of the coefficients of a multivariate polynomial over F."
+   },
+   {
+    "lean": "w439130.D.v074802",
+    "proposed_name": "height_of_univariate_polynomial (hU)",
+    "meaning": "Sum of absoluteLogHeight of the coefficients of a univariate polynomial over F."
+   },
+   {
+    "lean": "w439130.w180618.w906751",
+    "proposed_name": "height_bound_multivariate_ratio_w906751 (SmoothPlane)",
+    "meaning": "Internal twin of Arithmetic.CurveHeights.SmoothPlane: the effective height bound for coordinate ratios of points on smooth plane curves."
+   },
+   {
+    "lean": "w439130.w180618.w443143",
+    "proposed_name": "height_bound_squarefree_power_root (Superelliptic)",
+    "meaning": "Internal twin of Arithmetic.CurveHeights.Superelliptic: the effective height bound for solutions of s^N = f(t)."
+   },
+   {
+    "lean": "w439130.D.w479620",
+    "proposed_name": "mv_polynomial_height_bound_condition (SmoothReductionSchema)",
+    "meaning": "Parameterized reduction statement: for smooth G of degree N ≥ 4 there exist a dehomogenized polynomial G', parameters α, β, lam with a structural condition (main_structure_v999155), total height ≤ w335936 N · (1 + hP G), and a dichotomy bounding ht(P j / P i) either directly or via a solution s, t of G'.eval₂ ![1,t] s = 0."
+   },
+   {
+    "lean": "w439130.D.w652405",
+    "proposed_name": "squarefree_height_bound_condition (SuperellipticReductionSchema)",
+    "meaning": "Parameterized reduction statement: for squarefree f of degree m under the superelliptic condition there exist G, α, β, lam with mv_polynomial_height_bound_condition a N G α β lam, total height ≤ cS N m · (1 + hU f), and G.eval₂ ![1,t] s = 0 for every solution s^N = f(t)."
+   },
+   {
+    "lean": "w439130.w180618.v406768",
+    "proposed_name": "diophantine_approximation_bound_v406768 (transferBound)",
+    "meaning": "The core transfer proposition proved by diophantine_approximation_bound_main: ∀ a N d, height_bound_for_diophantine_solutions a N d ((15 a N d)^(16·10^7 d)) ((15 a N d)^(31·10^14 d)) — i.e. the explicit height bound with the raw (smaller) exponents, later upgraded by elementary exponent comparisons."
+   },
+   {
+    "lean": "w439130.v849713.w683542.w043798",
+    "proposed_name": "normalized_aeval (dehomogenizedPolynomial)",
+    "meaning": "normalized_aeval G u v = C(G(u,1,v)⁻¹) * w667821 u v G: the univariate polynomial over mv_polynomial_two_vars_w387038 F obtained by dehomogenizing the smooth trivariate G at the point (u,1,v)."
+   },
+   {
+    "lean": "w439130.v849713.w484876",
+    "proposed_name": "monic_poly_from_homogenize (superellipticModel)",
+    "meaning": "Auxiliary monic polynomial X^N − C(homogenize_swap f n) over mv_polynomial_two_vars_w387038 F; aux_poly_eval_identity shows its eval₂ (eval ![1,t]) s equals s^N − f(t)."
+   },
+   {
+    "lean": "w439130.w180618.w989985",
+    "proposed_name": "upper_bound_exponential_bound (constantJ)",
+    "meaning": "Explicit constant exponential_growth_bound_w257939 2 (auxiliary_bound_w395421 (10d) 1 2 (def_degree_bound (intermediate_degree_bound_value a N d))) used as one candidate for the J₀ parameter in the number_field_smoothness instance."
+   },
+   {
+    "lean": "w439130.w180618.w560409",
+    "proposed_name": "upper_bound_linear_bound (constantQ)",
+    "meaning": "Explicit constant product_bound_value (10d) 1 2 (def_degree_bound (intermediate_degree_bound_value a N d)) used as the Q parameter in the number_field_smoothness instance."
+   },
+   {
+    "lean": "w439130.v849713.w210927",
+    "proposed_name": "intermediate_degree_bound_value (sizeParameter)",
+    "meaning": "combined_degree_bound_w949398 (bound_scaled_by_degree a N d): the size parameter driving the constants upper_bound_exponential_bound and upper_bound_linear_bound."
+   },
+   {
+    "lean": "w439130.v849713.w371349",
+    "proposed_name": "height_bound_for_diophantine_solutions",
+    "meaning": "For number fields of degree d, solutions to a Diophantine condition have height bounded by A times a logarithmic expression plus B."
+   },
+   {
+    "lean": "w439130.w763284",
+    "proposed_name": "number_field_smoothness",
+    "meaning": "For number fields of degree d with algebraic integer data satisfying height and norm bounds, there exists a prime p > k with a Witt vector nullspace condition."
+   },
+   {
+    "lean": "w439130.D.v152075",
+    "proposed_name": "height_of_poly_over_poly",
+    "meaning": "Sum of heights of all coefficients of G, where each coefficient is itself a multivariate polynomial (composite height)."
+   },
+   {
+    "lean": "w439130.D.w593161",
+    "proposed_name": "complexity_measure_w593161",
+    "meaning": "Combined complexity parameter: 1 + height of G + heights of α, β, λ + log |disc F|."
+   },
+   {
+    "lean": "w439130.v849713.w183009",
+    "proposed_name": "composed_polynomial_bound",
+    "meaning": "Composite polynomial bound used in height/counting estimates; main_result_m28875 bounds it by (15·a·N·d)^40."
+   },
+   {
+    "lean": "w439130.v849713.w338964",
+    "proposed_name": "product_bound_value",
+    "meaning": "(floor of power_of_intermediate plus 1) multiplied by the scaled intermediate value for parameters a, N, d."
+   },
+   {
+    "lean": "w439130.w180618.w395421",
+    "proposed_name": "auxiliary_bound_w395421",
+    "meaning": "Auxiliary bound parameterized by a, s, n, k via bound_formula with arguments (2s+3)*a, n, w673512(s,k), w783123(a,s,n,k)."
+   },
+   {
+    "lean": "w439130.w873140.w257939",
+    "proposed_name": "exponential_growth_bound_w257939",
+    "meaning": "Product of powers involving n and m with specific exponents; a rapidly growing quantity used in subsequent bounds."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w093005",
+    "proposed_name": "def_degree_bound",
+    "meaning": "The 8th power of a large sum involving many auxiliary opaque functions of N, q, d, t, u."
+   },
+   {
+    "lean": "w439130.D.w040448",
+    "proposed_name": "bound_scaled_by_degree",
+    "meaning": "2*(d+1)*bound_upper(a,N): the upper bound scaled linearly in the degree parameter d."
+   },
+   {
+    "lean": "w439130.w949398",
+    "proposed_name": "combined_degree_bound_w949398",
+    "meaning": "32·(k+1)² times the sum of three previously defined bounds."
+   },
+   {
+    "lean": "w439130.D.w387038",
+    "proposed_name": "mv_polynomial_two_vars_w387038",
+    "meaning": "Abbreviation for the multivariate polynomial ring in 2 variables over a field F."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w281325.w394553",
+    "claim": "absolute_log_height_ref_eq : absoluteLogHeight = w351061.ht (rfl).",
+    "role": "Anchor identifying the public height function with normalized_log_height_ht_91226."
+   },
+   {
+    "lean": "w281325.w071628",
+    "claim": "smooth_D_eq : Smooth = w439130.D.v374654 (rfl).",
+    "role": "Anchor for the smoothness predicate smooth_homogeneous."
+   },
+   {
+    "lean": "w281325.w010118",
+    "claim": "superelliptic_condition_eq : SuperellipticCondition = w439130.D.w732003 (rfl).",
+    "role": "Anchor for the superelliptic condition degree_relation_condition."
+   },
+   {
+    "lean": "w281325.w501384",
+    "claim": "hP_eq : hP = w439130.D.v088786 (rfl).",
+    "role": "Anchor for the plane-curve coefficient height height_of_mv_polynomial."
+   },
+   {
+    "lean": "w281325.w439580",
+    "claim": "hU_eq : hU = w439130.D.v074802 (rfl).",
+    "role": "Anchor for the univariate coefficient height height_of_univariate_polynomial."
+   },
+   {
+    "lean": "w281325.w269735",
+    "claim": "smooth_plane_eq : SmoothPlane = w439130.w180618.w906751 (rfl).",
+    "role": "Anchor for the smooth-plane bound height_bound_multivariate_ratio_w906751."
+   },
+   {
+    "lean": "w281325.w905083",
+    "claim": "superelliptic_eq : Superelliptic = w439130.w180618.w443143 (rfl).",
+    "role": "Anchor for the superelliptic bound height_bound_squarefree_power_root."
+   },
+   {
+    "lean": "w439130.v849713.w836797",
+    "claim": "divisibility_of_hundred_times_shifted_sixth_power : mv_polynomial_height_bound_condition (fun N => 100 * (N+1)^6): every smooth homogeneous G of degree N ≥ 4 yields u, v ≤ N with G(u,1,v) ≠ 0 (via exists_eval_ne_zero_charZero), the dehomogenization normalized_aeval G u v with height_of_poly_over_poly ≤ 6(N+1)^6(1 + hP G) (height_bound_substitution), irreducibility (irreducible_after_lift_coordinate_change), and the dichotomy of height_ratio_bound_main.",
+    "role": "Reduction step for SmoothPlane: dehomogenize G at a good point and control the auxiliary polynomial's height."
+   },
+   {
+    "lean": "w439130.v849713.w174230",
+    "claim": "shifted_sequence_squarefree_height_bound : squarefree_height_bound_condition (fun _ m => m+2): every squarefree f of degree m under degree_relation_condition yields the auxiliary polynomial monic_poly_from_homogenize f (aN) N, irreducible over the algebraic closure (irreducible_map_of_squarefree), with height_of_poly_over_poly ≤ m + 2·hU f (via aux_poly_val_bound, height_add_nat_le, height_nat_cast_le_w229109), encoding s^N = f(t) via aux_poly_eval_identity.",
+    "role": "Reduction step for Superelliptic: build the auxiliary model of s^N − f(t) and bound its height."
+   },
+   {
+    "lean": "w439130.w180618.w238596",
+    "claim": "diophantine_approximation_bound_main : diophantine_approximation_bound_v406768, i.e. ∀ a N d, height_bound_for_diophantine_solutions a N d ((15 a N d)^(16·10^7 d)) ((15 a N d)^(31·10^14 d)).",
+    "role": "Core transfer lemma: converts auxiliary-polynomial data into the explicit height bound with the raw exponents."
+   },
+   {
+    "lean": "w439130.w180618.w654211",
+    "claim": "bound_transfer_to_diophantine_height: from a number_field_smoothness instance (hO) with parameters J₀, Q, derives the height_bound_for_diophantine_solutions bound with constant composed_polynomial_bound a N d * (Q+1) and J₀; proved by contradiction via auxiliary_prop_v849713_4_theorem and multi_ring_hom_criterion_proof.",
+    "role": "Main analytic input to diophantine_approximation_bound_main: the actual height estimate for t in terms of the auxiliary data."
+   },
+   {
+    "lean": "w439130.w180618.w166170",
+    "claim": "number_field_smoothness_bound_existence: constructs the number_field_smoothness instance for (a, N, d) with J₀ = max(max(upper_bound_exponential_bound a N d, upper_bound_linear_bound a N d), (10^4 * intermediate_degree_bound_value a N d^8 * (upper_bound_linear_bound a N d + 1))^2) and Q = (upper_bound_linear_bound a N d + 2) * intermediate_degree_bound_value a N d.",
+    "role": "Supplies the number_field_smoothness hypothesis consumed by bound_transfer_to_diophantine_height inside diophantine_approximation_bound_main."
+   },
+   {
+    "lean": "w439130.w180618.w137123",
+    "claim": "dual_bound_conjunction: from the (still opaque) hypothesis w098372 X 288 (2k+2) with 30d ≤ X, derives w098372 X (3100000000000000·d) (exponential_growth_bound_w257939 2 (auxiliary_bound_w395421 (10d) 1 2 k)) and w098372 X (154000000·d) (product_bound_value (10d) 1 2 k).",
+    "role": "Arithmetic machinery bounding the explicit constants upper_bound_exponential_bound and upper_bound_linear_bound used in diophantine_approximation_bound_main."
+   },
+   {
+    "lean": "w439130.w180618.w205797",
+    "claim": "height_bound_multivariate_ratio_w205797_172907 : height_bound_multivariate_ratio_w906751 (SmoothPlane).",
+    "role": "Assembles divisibility_of_hundred_times_shifted_sixth_power + diophantine_approximation_bound_main (at a = 1) + arithmetic (15N ≤ 15Nd, 100(N+1)^6 ≤ (15Nd)^6, exponent upgrades 16·10^7 d + 8 ≤ 2·10^8 d and 31·10^14 d + 6 ≤ 4·10^15 d) into the smooth-plane bound."
+   },
+   {
+    "lean": "w439130.w180618.w604577",
+    "claim": "uniform_power_point_bound_exists_w604577_172906 : height_bound_squarefree_power_root (Superelliptic).",
+    "role": "Assembles shifted_sequence_squarefree_height_bound + diophantine_approximation_bound_main (at the given a) + base upgrade 15aN ≤ 15(m+1) and the same exponent upgrades into the superelliptic bound."
+   },
+   {
+    "lean": "w281325.w118672",
+    "claim": "sharp_effective_mordell_special_decomposition : Special = (height_bound_multivariate_ratio_w906751 ∧ height_bound_squarefree_power_root) (rfl).",
+    "role": "Unfolds the public Special into the internal conjunction."
+   },
+   {
+    "lean": "w281325.w765667",
+    "claim": "sharp_effective_mordell_special_proved : EffectiveMordellSharp.Special, via Eq.mpr sharp_effective_mordell_special_decomposition ⟨height_bound_multivariate_ratio_w205797_172907, uniform_power_point_bound_exists_w604577_172906⟩.",
+    "role": "Top-level theorem: the public Special statement."
+   }
+  ],
+  "proof_outline": "## How the top-level theorem follows from the spine\n\nThe public goal is `EffectiveMordellSharp.Special`, the conjunction of the smooth-plane and superelliptic effective height bounds. The proof is packaged in `sharp_effective_mordell_special_proved` (w281325.w765667), which transports the internal conjunction `height_bound_multivariate_ratio_w906751 ∧ height_bound_squarefree_power_root` along the definitional equality `sharp_effective_mordell_special_decomposition` (w281325.w118672). That equality is built from the anchors `smooth_plane_eq` and `superelliptic_eq` (SmoothPlane and Superelliptic), together with `absolute_log_height_ref_eq`, `smooth_D_eq`, `superelliptic_condition_eq`, `hP_eq`, `hU_eq`, which identify `absoluteLogHeight`, `Smooth`, `SuperellipticCondition`, `hP`, `hU` with their internal twins `normalized_log_height_ht_91226`, `smooth_homogeneous`, `degree_relation_condition`, `height_of_mv_polynomial`, `height_of_univariate_polynomial`.\n\nThe two components share a common architecture: a *reduction* step producing an auxiliary univariate polynomial with controlled height, and a *transfer* step (`diophantine_approximation_bound_main`) converting that data into the explicit bound.\n\n1. **Transfer lemma (`diophantine_approximation_bound_main : diophantine_approximation_bound_v406768`).** The definition `diophantine_approximation_bound_v406768` states: for all a, N, d, `height_bound_for_diophantine_solutions a N d ((15 a N d)^(16·10^7 d)) ((15 a N d)^(31·10^14 d))`. The proof obtains the structural data via `size_exponential_bound_result`/`main_result_m28875` (the latter bounding `composed_polynomial_bound a N d` by (15·a·N·d)^40), builds the needed arithmetic bounds from `dual_bound_conjunction` (which upgrades the hypothesis w098372 X 288 (2k+2) to the constants `upper_bound_exponential_bound a N d` and `upper_bound_linear_bound a N d`), and applies `bound_transfer_to_diophantine_height` to the `number_field_smoothness` instance supplied by `number_field_smoothness_bound_existence` (with J₀ the max of `upper_bound_exponential_bound`, `upper_bound_linear_bound`, and `(10^4 intermediate_degree_bound_value^8 (upper_bound_linear_bound+1))^2`, and Q = `(upper_bound_linear_bound+2) intermediate_degree_bound_value`). `bound_transfer_to_diophantine_height` itself proves the height estimate for t by contradiction, using `auxiliary_prop_v849713_4_theorem` and `multi_ring_hom_criterion_proof` to derive a violation of the constructed `number_field_smoothness` instance (whose conclusion involves `wittrig_evaluation_condition`).\n\n2. **Smooth-plane bound (`height_bound_multivariate_ratio_w205797_172907 : height_bound_multivariate_ratio_w906751`).** Given N ≥ 4, F of degree d, smooth G, and P with G(P) = 0, P i ≠ 0:\n   - `divisibility_of_hundred_times_shifted_sixth_power` instantiates the reduction schema `mv_polynomial_height_bound_condition` at the height parameter `100(N+1)^6`. It finds u, v ≤ N with G(u,1,v) ≠ 0 (via `exists_eval_ne_zero_charZero`), forms the dehomogenization `normalized_aeval G u v = C(G(u,1,v)⁻¹) * w667821 u v G`, bounds its height by `6(N+1)^6(1 + hP G)` (`height_bound_substitution`), proves irreducibility (`irreducible_after_lift_coordinate_change`), and applies the dichotomy `height_ratio_bound_main`: either `ht(P j / P i) ≤ 2·height_of_poly_over_poly + 3(N+1)^2`, or there are s, t with the evaluation condition and `ht(P j / P i) ≤ 2·height_of_poly_over_poly + 3(N+1)^3(1 + ht t)`.\n   - `diophantine_approximation_bound_main` is applied with a = 1, giving the bound with base `15·1·N·d = 15 N d` and the raw exponents `16·10^7 d`, `31·10^14 d`.\n   - The remaining work is arithmetic: `15 N ≤ 15 N d` (since d ≥ 1), `100(N+1)^6 ≤ (15Nd)^6`, and the exponent upgrades `16·10^7 d + 8 ≤ 2·10^8 d`, `31·10^14 d + 6 ≤ 4·10^15 d`, absorbing all constants into the required powers `(15Nd)^(2·10^8 d)` and `(15Nd)^(4·10^15 d)`.\n\n3. **Superelliptic bound (`uniform_power_point_bound_exists_w604577_172906 : height_bound_squarefree_power_root`).** Given the superelliptic condition with parameter a:\n   - `shifted_sequence_squarefree_height_bound` instantiates `squarefree_height_bound_condition` at `fun _ m => m+2`. It builds the auxiliary model `monic_poly_from_homogenize f (aN) N`, proves it irreducible over the algebraic closure (`irreducible_map_of_squarefree`), bounds its height by `m + 2·hU f` (via `aux_poly_val_bound`, `height_add_nat_le`, `height_nat_cast_le_w229109`), and shows it encodes `s^N = f(t)` (`aux_poly_eval_identity`).\n   - `diophantine_approximation_bound_main` is applied with this a, yielding the bound with base `15 a N d`; since `aN ≤ m+1`, monotonicity of powers (`pow_le_pow_left₀`) upgrades the base to `15(m+1)d`, and the same exponent upgrades close the argument.\n\n4. **Assembly.** `sharp_effective_mordell_special_proved` pairs `height_bound_multivariate_ratio_w205797_172907` and `uniform_power_point_bound_exists_w604577_172906` and rewrites along `sharp_effective_mordell_special_decomposition` to obtain `EffectiveMordellSharp.Special`.\n\n**Scope note.** The statement file also defines `AllDegrees` (Mordell/Siegel) and `Statement := Special ∧ AllDegrees`, but the supplied spine contains no proof of `AllDegrees`; the reconstructed top-level result is therefore `Special` only.",
+  "need": [],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "The public file's final declaration is `Statement := Special ∧ AllDegrees`, but the supplied spine only proves `Special` (sharp_effective_mordell_special_proved); no proof of `AllDegrees` (Mordell/Siegel) is present, so the full `Statement` cannot be reconstructed from the given material.",
+   "The hypothesis `w098372` used in `dual_bound_conjunction` and in the transfer lemma is still opaque: the glossary entry `w357961.w080701.w098372 -> equiv_structure` has a different full name and an unrelated meaning (equivariant morphisms), so it does not resolve this `w098372`; its statement remains open.",
+   "The evaluation predicate `v080867` used in the dichotomy of `height_ratio_bound_main` is unresolved: the glossary entry `w439130.w250134.w936449.v080867 -> admissible_family_coefficient_ring_hom` has a different full name and meaning, so the exact evaluation condition `(normalized_aeval G u v) 1 s t = 0` is inferred only from usage.",
+   "The polynomial `w667821 u v G` inside `normalized_aeval` is unresolved: the glossary entry `w439130.w285463.w208223.w667821 -> spec_pullback_existence_O_F` has a different full name and an unrelated scheme-theoretic meaning, so the precise substitution/coordinate-change operation is inferred from usage.",
+   "The exact numeric content of the constants `upper_bound_exponential_bound`/`upper_bound_linear_bound` (via `exponential_growth_bound_w257939`, `auxiliary_bound_w395421`, `product_bound_value`, `def_degree_bound`, `intermediate_degree_bound_value`, `bound_scaled_by_degree`, `combined_degree_bound_w949398`) is only visible through `dual_bound_conjunction`'s arithmetic bounds; the final absorption into (15Nd)^(2·10^8 d) and (15Nd)^(4·10^15 d) is taken from the tactic scripts of `height_bound_multivariate_ratio_w205797_172907`/`uniform_power_point_bound_exists_w604577_172906`.",
+   "The proof of `bound_transfer_to_diophantine_height` relies on `auxiliary_prop_v849713_4_theorem` and `multi_ring_hom_criterion_proof` (and `wittrig_evaluation_condition`); their full statements are only partially described by the glossary, so the contradiction argument inside the transfer lemma is sketched rather than fully verified."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 11318,
+  "total_tokens": 20137,
+  "completion_tokens": 8819,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1880
+  }
+ }
+}

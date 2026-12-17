@@ -1,0 +1,427 @@
+{
+ "spine": "project-01__SzpiroConjectureSharp",
+ "project": "project-01",
+ "statement": "SzpiroConjectureSharp",
+ "status": "ok",
+ "glossary_refs": 57,
+ "result": {
+  "statement_plain": "The public target is SzpiroConjectureSharp.Statement, definitionally OverField ∧ OverRationals. OverField asserts that for the explicit constant C(d,m) = 7 * 2^(2^(((d+3)!^160) * (36m+42)^2)) + 72, three sharp inequalities hold over every number field F of degree d and every Weierstrass curve W/F with nonzero discriminant: a Faltings-height bound (faltings_height_bound_C), a conductor-height bound (conductor_height_bound_C), and a minimal-discriminant-height bound (minimal_discriminant_height_bound_C). OverRationals is the integral/rational half involving sizeRoot, integerConstant, conductor, faltingsHeightInt and tamagawaProduct. The supplied spine proves only the OverField half.",
+  "definitions": [
+   {
+    "lean": "SzpiroConjectureSharp.Statement",
+    "proposed_name": "Statement",
+    "meaning": "The public theorem statement: OverField ∧ OverRationals."
+   },
+   {
+    "lean": "SzpiroConjectureSharp.OverField",
+    "proposed_name": "OverField",
+    "meaning": "The three sharp field inequalities for the explicit constant C(d,m) = 7 * 2^(2^(((d+3)!^160)*(36m+42)^2)) + 72."
+   },
+   {
+    "lean": "SzpiroConjectureSharp.OverRationals",
+    "proposed_name": "OverRationals",
+    "meaning": "Explicit coefficient, Faltings-height and Tamagawa-product bounds for globally minimal integral Weierstrass curves; no proof is supplied."
+   },
+   {
+    "lean": "SzpiroConjectureSharp.Corollaries.SzpiroFieldSharpWith",
+    "proposed_name": "SzpiroFieldSharpWith",
+    "meaning": "Sharp Szpiro inequality with constant C over number fields; identified with faltings_height_bound_C (w387988.w482761)."
+   },
+   {
+    "lean": "SzpiroConjectureSharp.Corollaries.JInvariantHeightFieldSharpWith",
+    "proposed_name": "JInvariantHeightFieldSharpWith",
+    "meaning": "Sharp bound for the conductor height; identified with conductor_height_bound_C (w387988.w547942)."
+   },
+   {
+    "lean": "SzpiroConjectureSharp.Corollaries.GeneralisedSzpiroFieldSharpWith",
+    "proposed_name": "GeneralisedSzpiroFieldSharpWith",
+    "meaning": "Sharp bound for the minimal-discriminant height; identified with minimal_discriminant_height_bound_C (w387988.w405191)."
+   },
+   {
+    "lean": "w351061.ht",
+    "proposed_name": "normalized_log_height_ht_91226",
+    "meaning": "Normalized logarithmic height of x in a number field F: logHeight₁(x) / [F:ℚ]."
+   },
+   {
+    "lean": "w351061.w647290",
+    "proposed_name": "normalized_varying_places_height",
+    "meaning": "Normalized sum of log absolute norms of places where x or x-1 has non-unit valuation, divided by [F:ℚ]."
+   },
+   {
+    "lean": "w351061.w725609",
+    "proposed_name": "height_bound_property_w725609",
+    "meaning": "For degree-d number fields, ht(x) ≤ (1+ε)(h(x) + log|disc|/d) + C for all nonzero x ≠ 1."
+   },
+   {
+    "lean": "w439130.w658736.w592345",
+    "proposed_name": "tower_growth_function_w592345",
+    "meaning": "tower_growth_function_w592345(d, n) = 2^(2^((d+3)!^160 * (n+2)^2)), a doubly-exponential growth function."
+   },
+   {
+    "lean": "w439130.w078010.w754962",
+    "proposed_name": "diophantine_approximation_bound_w754962",
+    "meaning": "For all d, n : ℕ, height_bound_property_w725609 holds at d, 1/(n+1), and the doubly-exponential bound."
+   },
+   {
+    "lean": "w439130.w078010.w681638",
+    "proposed_name": "diophantine_approximation_bound_w681638",
+    "meaning": "Theorem proving diophantine_approximation_bound_w754962."
+   },
+   {
+    "lean": "w439130.w658736.w882926",
+    "proposed_name": "approximation_property_of_growth_function",
+    "meaning": "∀ d t, height_bound_property_w725609 d (1/(t+1)) (tower_growth_function_w592345 d t)."
+   },
+   {
+    "lean": "w387988.w865801",
+    "proposed_name": "linear_formula_36m40",
+    "meaning": "linear_formula_36m40 m = 36*m + 40."
+   },
+   {
+    "lean": "w387988.w155440",
+    "proposed_name": "helper_C_seven_times_plus_seventy_two",
+    "meaning": "helper_C_seven_times_plus_seventy_two C d m = 7*C d (36*m+40) + 72; with C = tower_growth_function_w592345 this is the explicit constant in OverField."
+   },
+   {
+    "lean": "w387988.w816832",
+    "proposed_name": "helper_C_two_times_plus_fifteen",
+    "meaning": "helper_C_two_times_plus_fifteen C d m = 2*C d (g m) + 15; the second derived construction used in bounded_function_yields_two_properties_w191551."
+   },
+   {
+    "lean": "w439130.w658736.w897224",
+    "proposed_name": "bound_function_identity_1",
+    "meaning": "helper_C_seven_times_plus_seventy_two tower_growth_function_w592345 = fun d m => 7 * 2^(2^(((d+3)!^160)*(36m+42)^2)) + 72."
+   },
+   {
+    "lean": "w387988.w482761",
+    "proposed_name": "faltings_height_bound_C",
+    "meaning": "For all number fields F of degree d and Weierstrass curves W/F with nonzero discriminant, the Faltings height of W is bounded by (6+1/(m+1)) * (Szpiro ratio + log|disc F|/d) + C d m."
+   },
+   {
+    "lean": "w387988.w547942",
+    "proposed_name": "conductor_height_bound_C",
+    "meaning": "Same shape as faltings_height_bound_C but for the conductor height of W."
+   },
+   {
+    "lean": "w387988.w405191",
+    "proposed_name": "minimal_discriminant_height_bound_C",
+    "meaning": "Same shape but for the minimal discriminant height of W."
+   },
+   {
+    "lean": "w387988.w021869",
+    "proposed_name": "faltings_height_w021869",
+    "meaning": "Faltings height of a Weierstrass curve: sum of local heights over embeddings divided by degree."
+   },
+   {
+    "lean": "w387988.w372971",
+    "proposed_name": "conductor_height_w372971",
+    "meaning": "Sum over height-one primes of kodaira_type_indicator times log absolute norms, divided by [F:ℚ]."
+   },
+   {
+    "lean": "w387988.w072606",
+    "proposed_name": "naive_height",
+    "meaning": "Sum over height-one primes of reduction levels times log absolute norms, divided by [F:ℚ]."
+   },
+   {
+    "lean": "w387988.w420111",
+    "proposed_name": "j_invariant_variant",
+    "meaning": "The element c₄³ / Δ of the Weierstrass curve."
+   },
+   {
+    "lean": "w387988.v405730",
+    "proposed_name": "kodaira_type_indicator",
+    "meaning": "Returns 0, 1, or 2 according to reduction-type conditions at level+1."
+   },
+   {
+    "lean": "w387988.w029572",
+    "proposed_name": "reduction_level",
+    "meaning": "Infimum of naturals n such that some minimal model W' has discriminant failing the smallness condition at level n+1."
+   },
+   {
+    "lean": "w387988.w737083",
+    "proposed_name": "minimal_at_v",
+    "meaning": "All Weierstrass coefficients a₁, a₂, a₃, a₄, a₆ satisfy the smallness condition at valuation v with n=0."
+   },
+   {
+    "lean": "w387988.w116968",
+    "proposed_name": "minimal_model_at_v_w116968",
+    "meaning": "W' is a variable change of W and W' is minimal at v."
+   },
+   {
+    "lean": "w387988.w601363",
+    "proposed_name": "valuation_le_exp_neg_n",
+    "meaning": "The valuation of x at a height-one prime v is at most exp(-n)."
+   },
+   {
+    "lean": "w387988.w670095",
+    "proposed_name": "double_sequence_result_b",
+    "meaning": "For all C : ℕ→ℕ→ℕ satisfying the 1/(t+1) growth bound, two properties hold on helper_C_seven_times_plus_seventy_two C."
+   },
+   {
+    "lean": "w387988.w664660",
+    "proposed_name": "double_sequence_growth_result_b",
+    "meaning": "Theorem instance of double_sequence_result_b obtained from four_hypotheses_imply_double_sequence_result_b."
+   },
+   {
+    "lean": "w387988.w042403",
+    "proposed_name": "four_hypotheses_imply_constant_bound_prop",
+    "meaning": "constant_bound_derivation → local_bound_inequality → global_height_bounds → degenerate_curve_height_bound → double_sequence_result_b."
+   },
+   {
+    "lean": "w387988.w766816",
+    "proposed_name": "four_hypotheses_imply_conclusion_d",
+    "meaning": "Theorem proving four_hypotheses_imply_constant_bound_prop."
+   },
+   {
+    "lean": "w387988.w068691",
+    "proposed_name": "four_hypotheses_imply_double_sequence_result_b",
+    "meaning": "Turns the proved four-hypothesis implication into the reusable proposition double_sequence_result_b."
+   },
+   {
+    "lean": "w387988.w782516",
+    "proposed_name": "constant_bound_derivation",
+    "meaning": "Under small epsilon, the prior hypotheses imply the constant-parametrized height bound w044962."
+   },
+   {
+    "lean": "w387988.w075873",
+    "proposed_name": "main_constant_bound_derivation",
+    "meaning": "Theorem version of constant_bound_derivation (file's main theorem on constant-parametrized height bounds)."
+   },
+   {
+    "lean": "w387988.w917284",
+    "proposed_name": "local_bound_inequality",
+    "meaning": "For non-degenerate curves with nonzero c₄ and c₆, a local bound inequality involving adjusted valuations holds."
+   },
+   {
+    "lean": "w387988.w806936",
+    "proposed_name": "valuation_divisibility_condition_w806936",
+    "meaning": "Under valuation and non-degeneracy conditions, a divisibility property on valuations holds."
+   },
+   {
+    "lean": "w387988.w143223",
+    "proposed_name": "divisibility_implies_local_bound_trivial",
+    "meaning": "Trivial wrapper: the divisibility condition implies the local bound inequality."
+   },
+   {
+    "lean": "w387988.w309048",
+    "proposed_name": "global_height_bounds",
+    "meaning": "For non-degenerate curves, the Faltings height and related quantities are bounded by local height sums over all places."
+   },
+   {
+    "lean": "w387988.w742034",
+    "proposed_name": "main_result_global_height_bounds",
+    "meaning": "Theorem version of global_height_bounds."
+   },
+   {
+    "lean": "w387988.w716368",
+    "proposed_name": "degenerate_curve_height_bound",
+    "meaning": "For curves with zero discriminant but c₄=0 or c₆=0, the height is bounded by a multiple of another quantity plus 12*log(6)."
+   },
+   {
+    "lean": "w387988.w926989",
+    "proposed_name": "degenerate_curve_height_bound_instance",
+    "meaning": "Theorem instance of degenerate_curve_height_bound."
+   },
+   {
+    "lean": "w387988.w574339",
+    "proposed_name": "two_hypotheses_imply_bounded_function_prop",
+    "meaning": "conjecture_height_inequality_epsilon → height_bound_log_1729_w567880 → bounded_function_yields_two_properties_w191551."
+   },
+   {
+    "lean": "w387988.w248187",
+    "proposed_name": "two_hypotheses_imply_bounded_function_property",
+    "meaning": "Theorem proving two_hypotheses_imply_bounded_function_prop."
+   },
+   {
+    "lean": "w387988.w718820",
+    "proposed_name": "two_hypotheses_imply_bounded_function_properties",
+    "meaning": "Turns the proved two-hypothesis implication into the reusable proposition bounded_function_yields_two_properties_w191551."
+   },
+   {
+    "lean": "w387988.w191551",
+    "proposed_name": "bounded_function_yields_two_properties_w191551",
+    "meaning": "For all C satisfying the bound condition, two derived constructions of C each satisfy a respective property."
+   },
+   {
+    "lean": "w387988.w566074",
+    "proposed_name": "bounded_function_yields_two_properties_w566074",
+    "meaning": "Theorem instance of bounded_function_yields_two_properties_w191551."
+   },
+   {
+    "lean": "w387988.w103668",
+    "proposed_name": "conjecture_height_inequality_epsilon",
+    "meaning": "Under conditions on ε, B, and a height inequality, a bound on the height of a Weierstrass curve holds involving local terms and B."
+   },
+   {
+    "lean": "w387988.w495191",
+    "proposed_name": "height_inequality_epsilon_conjecture",
+    "meaning": "Theorem version of conjecture_height_inequality_epsilon."
+   },
+   {
+    "lean": "w387988.w567880",
+    "proposed_name": "height_bound_log_1729_w567880",
+    "meaning": "For any Weierstrass curve over a number field with nonzero discriminant, 12 times one height invariant is at most another plus log 1729."
+   },
+   {
+    "lean": "w387988.w118973",
+    "proposed_name": "height_bound_log_1729_w118973",
+    "meaning": "Theorem version of height_bound_log_1729_w567880."
+   },
+   {
+    "lean": "w387988.w292793",
+    "proposed_name": "height_bound_with_error_w292793",
+    "meaning": "Under hypotheses on ε, K, and height_bound_property_w725609, a lower bound on faltings_height_w021869(W) in terms of conductor_height_w372971(W), log|discr F|, and K."
+   },
+   {
+    "lean": "w387988.w141654",
+    "proposed_name": "log_1728_lt_eight",
+    "meaning": "The natural logarithm of 1728 is less than 8."
+   },
+   {
+    "lean": "w387988.w336582",
+    "proposed_name": "szpiro_height_bound_with_normalized_discriminant_term",
+    "meaning": "For all number fields F of degree d and elliptic curves W over F, a height invariant is bounded by (1/2+1/(m+1)) times a height plus log|disc F|/d, plus C(d,m)."
+   },
+   {
+    "lean": "w439130.w658736.w408426",
+    "proposed_name": "bound_function_properties_w408426",
+    "meaning": "The explicit function 7·2^(2^((d+3)!^160·(36m+42)²)) + 72 satisfies faltings_height_bound_C, conductor_height_bound_C and minimal_discriminant_height_bound_C."
+   },
+   {
+    "lean": "w791800.w685450",
+    "proposed_name": "szpiro_corollaries_identification",
+    "meaning": "Ten Szpiro sharp corollary definitions equal their concrete counterparts."
+   },
+   {
+    "lean": "w791800.w903619",
+    "proposed_name": "szpiro_field_sharp_with_identification",
+    "meaning": "SzpiroFieldSharpWith = faltings_height_bound_C."
+   },
+   {
+    "lean": "w791800.w986897",
+    "proposed_name": "j_invariant_height_field_sharp_identification",
+    "meaning": "JInvariantHeightFieldSharpWith = conductor_height_bound_C."
+   },
+   {
+    "lean": "w791800.w231227",
+    "proposed_name": "generalised_szpiro_field_sharp_identification",
+    "meaning": "GeneralisedSzpiroFieldSharpWith = minimal_discriminant_height_bound_C."
+   },
+   {
+    "lean": "w791800.w118672",
+    "proposed_name": "over_field_type_characterization",
+    "meaning": "OverField equals the type of the specific opaque term @w439130.w658736.w408426."
+   },
+   {
+    "lean": "w791800.w765667",
+    "proposed_name": "over_field_holds",
+    "meaning": "Theorem: SzpiroConjectureSharp.OverField holds."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w791800.w685450",
+    "claim": "szpiro_corollaries_identification identifies the ten public definitions with their internal twins normalized_log_height_ht_91226, valuation_le_exp_neg_n, minimal_at_v, minimal_model_at_v_w116968, reduction_level, kodaira_type_indicator, naive_height, conductor_height_w372971, j_invariant_variant, faltings_height_w021869.",
+    "role": "Anchor bundle identifying public names with internal definitions."
+   },
+   {
+    "lean": "w791800.w903619",
+    "claim": "szpiro_field_sharp_with_identification : SzpiroFieldSharpWith = faltings_height_bound_C.",
+    "role": "Anchor for the Faltings-height inequality predicate."
+   },
+   {
+    "lean": "w791800.w986897",
+    "claim": "j_invariant_height_field_sharp_identification : JInvariantHeightFieldSharpWith = conductor_height_bound_C.",
+    "role": "Anchor for the conductor-height predicate."
+   },
+   {
+    "lean": "w791800.w231227",
+    "claim": "generalised_szpiro_field_sharp_identification : GeneralisedSzpiroFieldSharpWith = minimal_discriminant_height_bound_C.",
+    "role": "Anchor for the minimal-discriminant-height predicate."
+   },
+   {
+    "lean": "w439130.w658736.w897224",
+    "claim": "bound_function_identity_1 : helper_C_seven_times_plus_seventy_two tower_growth_function_w592345 = fun d m => 7 * 2^(2^(((d+3)!^160)*(36m+42)^2)) + 72.",
+    "role": "Identifies the internal constant builder with the explicit constant in OverField."
+   },
+   {
+    "lean": "w439130.w078010.w681638",
+    "claim": "diophantine_approximation_bound_w681638 : diophantine_approximation_bound_w754962.",
+    "role": "Proves that the explicit raw constant satisfies the one-parameter sharp schema."
+   },
+   {
+    "lean": "w439130.w658736.w882926",
+    "claim": "approximation_property_of_growth_function : ∀ d t, height_bound_property_w725609 d (1/(t+1)) (tower_growth_function_w592345 d t).",
+    "role": "Supplies the hypothesis required by double_sequence_result_b and bounded_function_yields_two_properties_w191551."
+   },
+   {
+    "lean": "w387988.w141654",
+    "claim": "log_1728_lt_eight : log 1728 < 8.",
+    "role": "Numeric lemma used inside four_hypotheses_imply_conclusion_d to absorb the j-invariant constant."
+   },
+   {
+    "lean": "w387988.w766816",
+    "claim": "four_hypotheses_imply_conclusion_d : four_hypotheses_imply_constant_bound_prop; it proves max (naive_height W) (ht (j_invariant_variant W) - log 1728) ≤ (6 + 1/(m+1))*(conductor_height_w372971 W + log|discr F|/d) + (7*C d (linear_formula_36m40 m)+56), then splits it into faltings_height_bound_C (helper_C_seven_times_plus_seventy_two C) and conductor_height_bound_C (helper_C_seven_times_plus_seventy_two C).",
+    "role": "Proves the four-hypothesis Szpiro/conductor implication."
+   },
+   {
+    "lean": "w387988.w068691",
+    "claim": "four_hypotheses_imply_double_sequence_result_b : four_hypotheses_imply_constant_bound_prop → double_sequence_result_b, by applying the four antecedents to main_constant_bound_derivation, (divisibility_implies_local_bound_trivial (valuation_divisibility_condition_w806936)), main_result_global_height_bounds, degenerate_curve_height_bound_instance.",
+    "role": "Turns the proved implication into the reusable proposition double_sequence_result_b."
+   },
+   {
+    "lean": "w387988.w664660",
+    "claim": "double_sequence_growth_result_b : double_sequence_result_b := four_hypotheses_imply_double_sequence_result_b four_hypotheses_imply_conclusion_d.",
+    "role": "Supplies the first two components of the final triple."
+   },
+   {
+    "lean": "w387988.w248187",
+    "claim": "two_hypotheses_imply_bounded_function_property : two_hypotheses_imply_bounded_function_prop; from the two hypotheses it applies height_bound_with_error_w292793 at ε = 1/(36m+41) and ε = 1/(3m+8), then linear arithmetic to produce minimal_discriminant_height_bound_C (helper_C_seven_times_plus_seventy_two C) and the extra component.",
+    "role": "Proves the two-hypothesis generalised implication."
+   },
+   {
+    "lean": "w387988.w718820",
+    "claim": "two_hypotheses_imply_bounded_function_properties : two_hypotheses_imply_bounded_function_prop → bounded_function_yields_two_properties_w191551, by applying the two antecedents to height_inequality_epsilon_conjecture and height_bound_log_1729_w118973.",
+    "role": "Turns the proved implication into the reusable proposition bounded_function_yields_two_properties_w191551."
+   },
+   {
+    "lean": "w387988.w566074",
+    "claim": "bounded_function_yields_two_properties_w566074 : bounded_function_yields_two_properties_w191551 := two_hypotheses_imply_bounded_function_properties two_hypotheses_imply_bounded_function_property.",
+    "role": "Supplies the third component of the final triple."
+   },
+   {
+    "lean": "w439130.w658736.w408426",
+    "claim": "bound_function_properties_w408426 : ∀ C, C = explicit constant → faltings_height_bound_C C ∧ conductor_height_bound_C C ∧ minimal_discriminant_height_bound_C C.",
+    "role": "Main internal theorem: rewrites C to helper_C_seven_times_plus_seventy_two tower_growth_function_w592345 and packages double_sequence_growth_result_b and bounded_function_yields_two_properties_w566074 applied to approximation_property_of_growth_function."
+   },
+   {
+    "lean": "w791800.w118672",
+    "claim": "over_field_type_characterization : OverField = (type_of% @w439130.w658736.w408426).",
+    "role": "Glue transporting the internal triple to the public OverField."
+   },
+   {
+    "lean": "w791800.w765667",
+    "claim": "over_field_holds : OverField.",
+    "role": "Final assembly of the field half: over_field_type_characterization.mpr @w439130.w658736.w408426."
+   }
+  ],
+  "proof_outline": "The public target is SzpiroConjectureSharp.Statement, definitionally OverField ∧ OverRationals. The supplied spine proves only OverField; the rational half is absent.\n\n1. Anchors. szpiro_corollaries_identification (w791800.w685450) identifies the ten public definitions with their internal twins (normalized_log_height_ht_91226, valuation_le_exp_neg_n, minimal_at_v, minimal_model_at_v_w116968, reduction_level, kodaira_type_indicator, naive_height, conductor_height_w372971, j_invariant_variant, faltings_height_w021869). szpiro_field_sharp_with_identification, j_invariant_height_field_sharp_identification and generalised_szpiro_field_sharp_identification identify SzpiroFieldSharpWith, JInvariantHeightFieldSharpWith and GeneralisedSzpiroFieldSharpWith with faltings_height_bound_C, conductor_height_bound_C and minimal_discriminant_height_bound_C.\n\n2. Constants. linear_formula_36m40 m = 36*m+40. tower_growth_function_w592345 d n = 2 ^ 2 ^ ((d+3)!^160 * (n+2)^2). helper_C_seven_times_plus_seventy_two C d m = 7*C d (36*m+40)+72. bound_function_identity_1 shows that helper_C_seven_times_plus_seventy_two tower_growth_function_w592345 is exactly the explicit constant in OverField.\n\n3. Analytic input. diophantine_approximation_bound_w754962 states that the explicit raw constant satisfies height_bound_property_w725609 with ε = 1/(n+1). diophantine_approximation_bound_w681638 proves it. approximation_property_of_growth_function rewrites tower_growth_function_w592345 and applies it to obtain ∀ d t, height_bound_property_w725609 d (1/(t+1)) (tower_growth_function_w592345 d t).\n\n4. Faltings/conductor half. four_hypotheses_imply_conclusion_d proves four_hypotheses_imply_constant_bound_prop. It proves a key estimate bounding max (naive_height W) (ht (j_invariant_variant W) - log 1728) by (6 + 1/(m+1))*(conductor_height_w372971 W + log|discr F|/d) + (7*C d (linear_formula_36m40 m)+56), then splits the maximum. The conductor branch uses log_1728_lt_eight : log 1728 < 8 to absorb the constant. four_hypotheses_imply_double_sequence_result_b instantiates the four antecedents (constant_bound_derivation, local_bound_inequality via divisibility_implies_local_bound_trivial (valuation_divisibility_condition_w806936), global_height_bounds, degenerate_curve_height_bound) to obtain double_sequence_result_b, and double_sequence_growth_result_b := that applied to four_hypotheses_imply_conclusion_d.\n\n5. Generalised half. two_hypotheses_imply_bounded_function_property proves two_hypotheses_imply_bounded_function_prop by applying height_bound_with_error_w292793 at ε = 1/(36m+41) and ε = 1/(3m+8), then linear arithmetic. two_hypotheses_imply_bounded_function_properties instantiates the two antecedents (conjecture_height_inequality_epsilon, height_bound_log_1729_w567880) to obtain bounded_function_yields_two_properties_w191551, and bounded_function_yields_two_properties_w566074 := that applied to the theorem.\n\n6. Packaging. bound_function_properties_w408426 takes C equal to the explicit constant, rewrites via hC and ← bound_function_identity_1 to helper_C_seven_times_plus_seventy_two tower_growth_function_w592345, and returns ⟨(double_sequence_growth_result_b _ approximation_property_of_growth_function).1, (double_sequence_growth_result_b _ approximation_property_of_growth_function).2, (bounded_function_yields_two_properties_w566074 _ approximation_property_of_growth_function).1⟩.\n\n7. Glue. over_field_type_characterization rewrites OverField into (type_of% @w439130.w658736.w408426), and over_field_holds : OverField is over_field_type_characterization.mpr @w439130.w658736.w408426.\n\n8. Missing assembly. To obtain Statement, one still needs a proof of OverRationals and a final conjunction. No such proof is present in the supplied material.",
+  "need": [],
+  "confidence": "medium",
+  "remaining_gaps": [
+   "No proof of SzpiroConjectureSharp.OverRationals is supplied, so the full conjunction Statement is not reconstructed.",
+   "The final theorem assembling Statement := OverField ∧ OverRationals is not present in the supplied spine.",
+   "The target w044962 of constant_bound_derivation (the constant-parametrized height bound) is not in the glossary, so the exact conclusion of four_hypotheses_imply_constant_bound_prop remains opaque.",
+   "The extra component szpiro_height_bound_with_normalized_discriminant_term (helper_C_two_times_plus_fifteen C) produced by bounded_function_yields_two_properties_w191551 is not used in OverField and is not explained by the supplied material.",
+   "The exact public theorem name, if any, proving Statement is not included in the given declarations."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 9116,
+  "total_tokens": 17562,
+  "completion_tokens": 8446,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1721
+  }
+ }
+}

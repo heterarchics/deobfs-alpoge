@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/schur_complement_ring_localization_derivation.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/schur_complement_ring_localization_derivation.lean (project-03; old path P/M00911.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M00911.lean" data-proposed="Modules/schur_complement_ring_localization_derivation.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/schur_complement_ring_localization_derivation.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/schur_complement_ring_localization_derivation.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M00911.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/schur_complement_ring_localization_derivation.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M00911.lean</code> · old module <code>P.M00911</code> · proposed module <code>Modules.schur_complement_ring_localization_derivation</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">118 lines</span>
+    <span class="pill">4,571 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/congruent_transform_matrix.html">Modules/congruent_transform_matrix.lean</a> <span class="small muted">old: P/M12866.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/bordered_matrix_ring_localization_derivation.html">Modules/bordered_matrix_ring_localization_derivation.lean</a> <span class="small muted">old: P/M26812.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u185937"><span class="mini-kind">def</span> schur_complement_ring_localization_derivation</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u185938"><span class="mini-kind">lemma</span> transpose_mul_diagonal_mul_entry</a></li><li><a href="#u185939"><span class="mini-kind">theorem</span> posDef_of_transformed_matrix</a></li><li><a href="#u185940"><span class="mini-kind">theorem</span> property_from_transformed</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u185937" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u185937">schur_complement_ring_localization_derivation</a><code class="decl-old">w439130.w056416.w164241</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M00911.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def w164241 (Y : Matrix (Fin (g + 1)) (Fin (g + 1)) ℝ) : Matrix (Fin g) (Fin g) ℝ</pre><div class="docstring"><p class="stmt">The Schur complement of a (g+1)×(g+1) real matrix Y is the g×g matrix with entries Y_{i+1,j+1} - Y_{i+1,0}·Y_{0,j+1}/Y_{0,0}.</p><p class="mean">Defines the Schur complement by eliminating the first row and column.</p></div><div class="decl-meta small muted">lines 13–15 · proof 70 B · sig 100 B · tags: schur complement, matrix, linear algebra, real matrix</div></section><section class="decl" id="u185938" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u185938">transpose_mul_diagonal_mul_entry</a><span class="pill private">private</span><code class="decl-old">w439130.w056416.w006253</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M00911.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma transpose_mul_diagonal_mul_entry {n : ℕ} (N : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ)
+    (i j : Fin n) : (Nᵀ * diagonal d * N) i j = ∑ k, N k i * d k * N k j</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w006253 {n : ℕ} (N : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ)
+    (i j : Fin n) : (Nᵀ * diagonal d * N) i j = ∑ k, N k i * d k * N k j</pre></details><div class="docstring"><p class="stmt">The (i,j)-entry of Nᵀ * diag(d_langlands_T_sequence_bounds) * N equals ∑_k N_{k_flat_polynomial_setup,i} * d_k * N_{k_flat_polynomial_setup,j}.</p><p class="mean">Expands a congruence transform entry-wise using a diagonal matrix.</p></div><div class="decl-meta small muted">lines 17–21 · proof 46 B · sig 162 B · tags: matrix, diagonal, congruence, entry</div></section><section class="decl" id="u185939" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u185939">posDef_of_transformed_matrix</a><code class="decl-old">w439130.w056416.v788828.w164241</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M00911.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem v788828.w164241 {Y : Matrix (Fin (g + 1)) (Fin (g + 1)) ℝ} (hY : Y.PosDef) : (w164241 Y).PosDef</pre><div class="docstring"><p class="stmt">If Y is positive definite, then the matrix schur_complement_ring_localization_derivation Y is also positive definite.</p><p class="mean">Preservation of positive definiteness under a specific matrix transformation.</p></div><div class="decl-meta small muted">lines 23–43 · proof 945 B · sig 106 B · tags: matrix, positive-definite, preservation</div></section><section class="decl" id="u185940" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u185940">property_from_transformed</a><code class="decl-old">w439130.w056416.w652666.w046875</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M00911.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem satisfies_cholesky_decomposition.property_from_transformed {Y : Matrix (Fin (g + 1)) (Fin (g + 1)) ℝ} (hY : Y.IsSymm) (h0 : 0 &lt; Y 0 0)
+    (hS : satisfies_cholesky_decomposition (w164241 Y)) (hr : ∀ j : Fin g, |Y 0 j.succ| ≤ Y 0 0 / 2)
+    (hl : ∀ hg : 0 &lt; g, Y 0 0 ≤ 2 * w164241 Y ⟨0, hg⟩ ⟨0, hg⟩) : satisfies_cholesky_decomposition Y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w652666.w046875 {Y : Matrix (Fin (g + 1)) (Fin (g + 1)) ℝ} (hY : Y.IsSymm) (h0 : 0 &lt; Y 0 0)
+    (hS : w652666 (w164241 Y)) (hr : ∀ j : Fin g, |Y 0 j.succ| ≤ Y 0 0 / 2)
+    (hl : ∀ hg : 0 &lt; g, Y 0 0 ≤ 2 * w164241 Y ⟨0, hg⟩ ⟨0, hg⟩) : w652666 Y</pre></details><div class="docstring"><p class="stmt">Under symmetry, positivity_hilbert_nullstellensatz_core of (0,0)-entry, property of transformed matrix, and off-diagonal bounds_semiabelian, Y satisfies property satisfies_cholesky_decomposition.</p><p class="mean">Reduces a matrix property to its transformed version under boundedness conditions.</p></div><div class="decl-meta small muted">lines 45–121 · proof 2736 B · sig 269 B · tags: matrix, property-transfer, bound, symmetric</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u185937" data-anchor="u185937">schur_complement_ring_localization_derivation</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u185938" data-anchor="u185938">transpose_mul_diagonal_mul_entry</a><a href="#u185939" data-anchor="u185939">posDef_of_transformed_matrix</a><a href="#u185940" data-anchor="u185940">property_from_transformed</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

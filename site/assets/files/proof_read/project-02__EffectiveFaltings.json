@@ -1,0 +1,161 @@
+{
+ "spine": "project-02__EffectiveFaltings",
+ "project": "project-02",
+ "statement": "EffectiveFaltings",
+ "status": "ok",
+ "prompt_est_tokens": 113261,
+ "result": {
+  "statement_plain": "EffectiveFaltings.Statement is the conjunction of two assertions. (1) There exists a computable function a : ℕ → ℕ such that (i) the effective off-coset height bound OffCosetsWith a B holds for the diagonal choice B g d = a (g + d), and (ii) a b ≤ ack 17 (b + 5) for every b. Concretely, OffCosetsWith says: for any number field F, abelian variety A over F, chart system c on A, closed set X, homogeneous polynomial family σ and addition-law family law of total size m + n + r ≤ g and degrees ≤ g, and any point P of A with chart coordinates z ∈ F^{r+1} lying in X, either there is an infinite subgroup H of the points of A whose translates by P stay inside X, or logHeight z is bounded by a g · (sum of coefficient heights of σ and law) + B g [F:ℚ] · (1 + log|disc F|). (2) AdditionLawsExist: for every number field F, abelian variety A, chart system c and closed X ⊆ A, there exist finitely many homogeneous polynomials σ whose common zero locus in chart coordinates is exactly the set of points lying in X, together with finitely many addition-law polynomials law that compute the group operation P * Q⁻¹ on X. The witness is a = iterated_99_composition^[5] defined_nat_function_instance, the fifth Ackermann-iterate of a base computable function.",
+  "proof_sketch": "## Ordinary-language statement\n\nWe must prove `(∃ a, StatementWith a) ∧ AdditionLawsExist`, where `StatementWith a` means: `a` is computable, the effective height dichotomy `OffCosetsWith a (fun g d => a (g+d))` holds, and `a b ≤ ack 17 (b+5)` for all `b`. The proof is a two-component assembly: an explicit witness `a` (the 5th Ackermann-iterate of a fixed computable base function) plus a transfer of two deep internal theorems (`w765373` and `w881658`) into the public vocabulary via definitional bridges.\n\n## Structured proof sketch (following the actual Lean source)\n\n**Step 0 — Final assembly (`w490576.w765667`, `effective_faltings_proved`).**\nThe theorem is the pair `⟨⟨_, w269560⟩, w456112.w727006.mpr _root_.w630365.w284056⟩`. The first component supplies the witness (inferred by `_`) together with `StatementWith` for it; the second converts the internal `w881658` into the public `AdditionLawsExist` using the bridge iff `w456112.w727006` (`addition_laws_exist_iff_root`).\n\n**Step 1 — `StatementWith` for the explicit witness (`w490576.w269560`).**\nSet `a := iterated_99_composition^[5] defined_nat_function_instance` (notation `w126701^[5] w048771`). The proof is a three-component anonymous constructor:\n- *Computability*: `(w439130.w276051.w430892.w329724 5).1`, i.e. `iterate_computability 5` proves `Computable (w126701^[5] w048771)` by induction on the iterate count using the closure property `w011933` (`w109543`) that `Computable G → Computable (w126701 G)`.\n- *Effective bound*: `w118672.mpr _root_.w630365.w000626`.\n- *Ackermann bound*: `fun b => w439130.w884085.w581994 5 b`, giving `a b ≤ ack (12+5) (b+5) = ack 17 (b+5)`.\n\n**Step 2 — The bridge iff (`w490576.w118672`, `off_cosets_with_specific_sequence`).**\nClaim: `OffCosetsWith a (fun g d => a (g+d)) ↔ w765373 a (w300917 a)` (the displayed RHS `type_of% @_root_.w630365.w000626` is an obfuscation artifact; its intended content is the Prop `w765373 (w126701^[5] w048771) (w300917 (w126701^[5] w048771))`, confirmed by the proof term and its use). Proof: `rw [w912515]` rewrites `w300917 a` into `fun g d => a (g+d)` (this is `w490576.w912515`, proved by `rfl` since `w300917 G g d = G (g+d)` by definition), then `exact w456112.w517735 _ _` (`off_cosets_with_iff_root`), the definitional translation between the public `OffCosetsWith` and the internal `w765373` via the abbreviations `w155577`/`w664189` (abelian varieties) and `w073271`/`w864968` (charts). This is pure boilerplate: the two predicates are the same up to unfolding abbreviations.\n\n**Step 3 — The main engine (`w630365.w000626`, `height_bound_statement_for_5th_iterate`).**\nClaim: `w765373 (w126701^[5] w048771) (w300917 (w126701^[5] w048771))`. It is the single application\n`w862549 w221444 (w525279 w195353 w292743 w817469) _ _ (w812168 4 5) (w383827 _ _ (w812168 1 4) (w706008 _ _ (w661307 1))) w290243`\nof the engine `w630365.w862549` (`namespace_w298259_holds`), whose type `w298259` is\n`w351732 → v897773 → ∀ G G', v383889 1 G G' → w142503 G → w646491 G → w765373 G' (w300917 G')`,\ninstantiated at `G := w126701^[4] w048771`, `G' := w126701^[5] w048771`. Its five inputs:\n1. `w630365.w221444` (`blowup_cover_main`) : `w351732` — existence of homogeneous triangulating polynomials `ρ` with a functor `T` and an additive equivalence to chart coordinates. Its proof uses `w630365.w340495` (Noetherian kernels of the chart evaluation maps give a finite homogeneous generating family) and `w630365.w009201` (builds the chart functor `T` from the chart data).\n2. The presentation package `w387988.w430892.w525279 w195353 w292743 w817469` : `v897773` (`group_law_structure_exists_v897773`). `w525279` proves `w277221 = w732178 → w590141 → w816072 → v897773` by assembling: `w195353` (addition law `w732178`, via dual numbers and Kaehler differentials), `w292743` (derivation compatibility `w590141`, a long computation with `DualNumber`/`Derivation` algebra homomorphisms), `w817469` (subtraction law `w816072`, from pairwise laws `w816072.w177621` reindexed by `Fintype.equivFin`). The assembled `ω` has empty exceptional set `Λ = ∅` and the group structure is transported along the equivalence `w277221.w594519`.\n3. Growth relation `w439130.w276051.w430892.w812168 4 5` : `v383889 1 G G'` (via `w970885`, the Ackermann-iterate domination `w126701^[i] w048771 b ≤ w126701^[j] w048771 b` for `i < j`).\n4. Size control `w383827 _ _ (w812168 1 4) (w706008 _ _ (w661307 1))` : `w142503 G`. Here `w706008` (`main_result_m00102`) : `w577383 = ∀ G G', v383889 1 G G' → w282137 G'` supplies the homogeneous Bézout bound `w282137` at `G = w126701^[1] w048771` from `w661307 1 : v383889 1 w048771 (w126701^[1] w048771)`; then `w383827` (`coefficient_bound_from_domination_statement`) : `w815147 = ∀ G G', v383889 1 G G' → w282137 G → w142503 G'` upgrades it along `w812168 1 4` to `w142503 (w126701^[4] w048771)`. `w383827` itself is a very long proof: it builds a Bézout-type identity via `w473788.v294081.w940428`, a separation argument (`w903812`), and then a tower of explicit constants (`C0 = g+1+(g+1)^(2r+2)`, `C1 = ((C0+1)^2+1)^2`, `w171972 = (C1+C1+1)^4`, `w534748`, `w790561`, `w930921`, `w570065`, `w182288`) with a ~25-step Ackermann-iterate domination chain (`hbound : w182288 ≤ G' g`).\n5. Polynomial-level dichotomy `w439130.w276051.w430892.w290243` : `w646491 (w126701^[4] w048771)`, itself `w539312` applied to a large package of inputs (transcendence-basis construction `w010112`, subgroup machinery `w997037`, etc.).\nInside `w862549`, the abelian-variety problem is transported to the polynomial world by `w630365.w827606.w398425` (`existence_of_polynomial_model`), the polynomial bound is applied, and the two outcomes are converted back: the infinite-subgroup case via `v576004`/`w901920` (pullback of the additive subgroup along `f`), the height case via `w014367` after showing `ω.w166049 z = 0` (`w767303`, since `Λ = ∅`) and summing the coefficient bounds `hcc`.\n\n**Step 4 — `AdditionLawsExist` (`w630365.w284056`, `cone_existence_property_holds`).**\nClaim: `w881658`. It is `w165217 w221444 w204600 (w525279 w195353 w292743 w817469)`, the application of `w630365.w165217` (`namespace_w155724_holds`) : `w155724 = w351732 → w675249 → v897773 → w881658` to:\n- `w221444` (`blowup_cover_main`) : `w351732`,\n- `w630365.w204600` (`closed_set_finite_polynomial_characterization_restated`) : `w675249` — for closed `X`, the homogeneous polynomials `X_j * hom q` (built from the Noetherian generators `w162286` and homogenization `w810767`) cut out `X` in chart coordinates,\n- the same presentation package as in Step 3.\n`w165217` then produces `σ = Fin.append ρ σ` and `law = G.law`, verifying homogeneity by `Fin.addCases`, the coordinate characterization via the additive equivalence `f` and `w473788.v294081.w345183`, and `IsLawOn` via `G.complete`/`G.sound` transported through `ofMul_mul`, `ofMul_inv`. Finally `w456112.w727006.mpr` converts `w881658` into the public `AbelianSetting.AdditionLawsExist`.\n\n**Step 5 — Ackermann bound (`w439130.w884085.w581994`).**\n`w048771 = w126701^[7] (w347205 w858269 w949398)` (by `rfl`), so `w126701^[5] w048771 = w126701^[12] (w347205 ...)`; then `w069405` (iterate bound `(ack 4)^[5]`), `w120644` (`(ack m)^[n] b ≤ ack (m+1) (n+b)`) and `ack_mono_left` give `≤ ack 17 (b+5)`.\n\n## What is essential vs. boilerplate\nEssential mathematical content: the chart/polynomial transport (`w340495`, `w009201`, `w221444`, `w204600`, `w398425`), the group-law assembly (`w195353`, `w292743`, `w817469`, `w525279`), the polynomial height dichotomy (`w290243` via `w539312`), the Bézout/coefficient bounds (`w706008`, `w383827`), and the growth relations (`w812168`, `w581994`). Boilerplate: the bridge lemmas `w912515` (rfl), `w118672`, `w517735`, `w727006` (definitional translation through abbreviations), and the final assembly itself.",
+  "key_lemmas": [
+   {
+    "lean": "w490576.w765667",
+    "claim": "EffectiveFaltings.Statement",
+    "role": "Final theorem: pair ⟨⟨_, w269560⟩, w456112.w727006.mpr w630365.w284056⟩; witness a = w126701^[5] w048771."
+   },
+   {
+    "lean": "w490576.w269560",
+    "claim": "StatementWith (w126701^[5] w048771)",
+    "role": "Three-component proof: computability (w329724 5).1, bound w118672.mpr w000626, Ackermann bound w581994 5."
+   },
+   {
+    "lean": "w490576.w118672",
+    "claim": "OffCosetsWith a (fun g d => a (g+d)) ↔ w765373 a (w300917 a)",
+    "role": "Bridge between public OffCosetsWith and internal w765373; proved by rw [w912515] then w517735."
+   },
+   {
+    "lean": "w490576.w912515",
+    "claim": "w300917 a = fun g d => a (g+d)",
+    "role": "rfl identification of the shifted bound function; removes the w300917 wrapper."
+   },
+   {
+    "lean": "w456112.w517735",
+    "claim": "OffCosetsWith a B ↔ w630365.w765373 a B",
+    "role": "Definitional translation via abbreviations w155577/w664189 (varieties) and w073271/w864968 (charts)."
+   },
+   {
+    "lean": "w630365.w000626",
+    "claim": "w765373 (w126701^[5] w048771) (w300917 (w126701^[5] w048771))",
+    "role": "Main engine output: single application of w862549 to blowup_cover_main, presentation package, growth relation, coefficient bound, polynomial dichotomy."
+   },
+   {
+    "lean": "w630365.w862549",
+    "claim": "w298259 : w351732 → v897773 → ∀ G G', v383889 1 G G' → w142503 G → w646491 G → w765373 G' (w300917 G')",
+    "role": "Core engine: transports the abelian-variety problem to polynomial data via w398425, applies the polynomial bound, converts both outcomes back."
+   },
+   {
+    "lean": "w630365.w221444",
+    "claim": "w351732 (existence_of_triangulating_polynomials)",
+    "role": "Provides homogeneous ρ and chart functor T with coordinate equivalence; input to both w000626 and w284056."
+   },
+   {
+    "lean": "w630365.w204600",
+    "claim": "w675249 (effective_nullstellensatz_property)",
+    "role": "Closed sets are cut out by explicit homogeneous polynomials in chart coordinates; input to w284056."
+   },
+   {
+    "lean": "w387988.w430892.w525279",
+    "claim": "w277221 : w732178 → w590141 → w816072 → v897773",
+    "role": "Assembles addition law, derivation compatibility, subtraction law into the group-law presentation package; applied to w195353, w292743, w817469."
+   },
+   {
+    "lean": "w630365.w165217",
+    "claim": "w155724 : w351732 → w675249 → v897773 → w881658",
+    "role": "Produces σ = Fin.append ρ σ and law = G.law for AdditionLawsExist."
+   },
+   {
+    "lean": "w630365.w284056",
+    "claim": "w881658 (cone_existence_property_holds)",
+    "role": "Internal AdditionLawsExist; converted to public form by w456112.w727006.mpr."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w812168",
+    "claim": "v383889 1 (w126701^[i] w048771) (w126701^[j] w048771) for i < j",
+    "role": "Ackermann-iterate growth relation; supplies v383889 1 G G' at (4,5) and (1,4)."
+   },
+   {
+    "lean": "w387988.w430892.w706008",
+    "claim": "w577383 : ∀ G G', v383889 1 G G' → w282137 G'",
+    "role": "Supplies homogeneous_bezout_bound at the first iterate from w661307 1."
+   },
+   {
+    "lean": "w387988.w430892.w383827",
+    "claim": "w815147 : ∀ G G', v383889 1 G G' → w282137 G → w142503 G'",
+    "role": "Upgrades Bézout bound to coefficient_construction_bound w142503 at G = w126701^[4] w048771; long explicit-constant proof."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w290243",
+    "claim": "w646491 (w126701^[4] w048771)",
+    "role": "Polynomial-level height-bound-or-subgroup dichotomy at G; final input to w862549."
+   },
+   {
+    "lean": "w439130.w276051.w430892.w329724",
+    "claim": "Computable (w126701^[i] w048771) ∧ Computable₂ (w300917 ...)",
+    "role": "Computability of the witness and its diagonalization."
+   },
+   {
+    "lean": "w439130.w884085.w581994",
+    "claim": "w126701^[j] w048771 b ≤ ack (12+j) (b+5)",
+    "role": "Ackermann bound giving a b ≤ ack 17 (b+5) at j = 5."
+   },
+   {
+    "lean": "w456112.w727006",
+    "claim": "AdditionLawsExist ↔ w630365.w881658",
+    "role": "Bridge iff used in the final assembly (source not shown; role inferred from use)."
+   }
+  ],
+  "proof_techniques": [
+   "Explicit witness via Ackermann iterates: a = w126701^[5] w048771, with computability by induction on the iterate count and growth by Ackermann monotonicity.",
+   "Definitional bridging: public predicates OffCosetsWith/AdditionLawsExist are the internal w765373/w881658 up to abbreviations; bridges proved by rfl/rw and abbreviation unfolding.",
+   "Transport of structure: chart data ↔ polynomial functor T ↔ group-law presentation ω, via additive equivalences (w398425, w594519) and ofMul transport.",
+   "Dual-number / derivation calculus: addition and subtraction laws built from DualNumber R and derivations (w195353, w292743, w817469), with compatibility verified by explicit ring/linear_combination computations.",
+   "Effective Nullstellensatz: Noetherian kernels of chart evaluation maps give finite homogeneous generating families (w340495, w204600), homogenized by w810767.",
+   "Height dichotomy: either a nonzero derivation produces an infinite additive subgroup (w357244, w997037), or a log-height bound follows from Bézout/coefficient estimates (w706008, w383827, w539312).",
+   "Growth control: v383889 (Ackermann-iterate domination) chains G, G', G'' through explicit constant towers and iterate monotonicity lemmas (w069405, w120644, w258389)."
+  ],
+  "verbosity_notes": [
+   "The final theorem w765667 and w269560 are one-line term-mode assemblies; all mathematical content lives in the referenced lemmas.",
+   "w118672's RHS is displayed as `type_of% @_root_.w630365.w000626`, an obfuscation artifact; the intended RHS is the Prop w765373 (w126701^[5] w048771) (w300917 (w126701^[5] w048771)).",
+   "w383827 is extremely verbose: it introduces ~10 explicit constants (C0, C1, w171972, w534748, w790561, w930921, w570065, w182288, ...) and a ~25-step Ackermann-iterate domination chain; the same pattern recurs in w539312 (the largest proof) and w010112.",
+   "w292743 (derivation compatibility) is a long hand-rolled computation with DualNumber algebra homomorphisms, swap, and linear_combination; it is a term-level wrapper around a genuine Lie-bracket identity.",
+   "The bridge lemmas w912515 (rfl), w118672, w517735, w727006 are pure definitional plumbing; they exist only to translate between the public EffectiveFaltings vocabulary and the root-namespace internal statements.",
+   "w195353 uses Classical.choose/choose heavily to extract uniform degrees and coefficient polynomials; this is choice-laden boilerplate on top of the mathematical content."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w490576.w912515",
+    "why": "It is `rfl`; the rewrite could be inlined into w118672 (e.g. `Iff.trans (by rfl : ...) (w517735 _ _)`) or avoided by stating w118672 directly with `fun g d => a (g+d)` on both sides."
+   },
+   {
+    "lean": "w456112.w517735",
+    "why": "Pure abbreviation-unfolding between OffCosetsWith and w765373; if the public definitions were made reducible or stated directly in root terms, this bridge (and w727006) would be unnecessary."
+   },
+   {
+    "lean": "w456112.w727006",
+    "why": "Same definitional-translation role for AdditionLawsExist ↔ w881658; a candidate for elimination by unifying the public and internal vocabularies."
+   },
+   {
+    "lean": "w387988.w430892.w383827",
+    "why": "The explicit constant tower and the long domination chain could be packaged into a reusable 'constant growth' lemma parameterized by the constant expressions, shrinking the proof substantially."
+   }
+  ],
+  "remaining_gaps": [
+   "The source of w456112.w727006 (addition_laws_exist_iff_root) is not provided; its statement as an iff between AdditionLawsExist and w881658 is inferred from its use in w765667.",
+   "The exact type of w706008's conclusion (w282137 at the first iterate) is inferred from the application site in w000626, not confirmed by a displayed type.",
+   "The Prop w142503 (coefficient_construction_bound) is an opaque definition (body not shown); its role is known only through w815147 and its use in w862549.",
+   "Inside w862549, the polynomial bound and size-control steps appear as the hypotheses w080602/w690977 of w298259 (bound variables), not as separately named theorems; their precise statements are not visible.",
+   "The RHS of w118672 is obfuscated (`type_of% @_root_.w630365.w000626`); its intended content is consistent with the proof term but not literally displayed.",
+   "The internal Props w424533 (functor structure), w767388 (fast-growth condition inside v383889), w662836 (membership predicate) are only partially visible; some plumbing between the polynomial and abelian-variety layers is inferred from application sites."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 140545,
+  "total_tokens": 157351,
+  "completion_tokens": 16806,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2097
+  }
+ },
+ "finish_reason": "stop"
+}

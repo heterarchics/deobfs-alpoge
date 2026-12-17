@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/ring_hom_mem_subring_of_generators.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/ring_hom_mem_subring_of_generators.lean (project-01; old path P/M37886.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M37886.lean" data-proposed="Modules/ring_hom_mem_subring_of_generators.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/ring_hom_mem_subring_of_generators.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/ring_hom_mem_subring_of_generators.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M37886.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/ring_hom_mem_subring_of_generators.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M37886.lean</code> · old module <code>P.M37886</code> · proposed module <code>Modules.ring_hom_mem_subring_of_generators</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">131 lines</span>
+    <span class="pill">8,131 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/approx_fixes.html">Modules/approx_fixes.lean</a> <span class="small muted">old: P/M89221.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/instance_derivation_frame_existence_5.html">Modules/instance_derivation_frame_existence_5.lean</a> <span class="small muted">old: P/M41856.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u47910"><span class="mini-kind">theorem</span> ring_hom_mem_subring_of_generators</a></li><li><a href="#u47911"><span class="mini-kind">theorem</span> integrally_closed_intersection_valuations</a></li><li><a href="#u47912"><span class="mini-kind">theorem</span> gl_lift_from_entries</a></li><li><a href="#u47913"><span class="mini-kind">theorem</span> finite_orbit_representatives_homogeneous</a></li><li><a href="#u47914"><span class="mini-kind">theorem</span> finite_orbit_homogeneous_forms_implication</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u47910" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47910">ring_hom_mem_subring_of_generators</a><code class="decl-old">w341306.w853855.gen</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37886.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem gen {A B : Type} [CommRing A] [CommRing B] {t : Finset A} (ht : Algebra.adjoin ℤ (t : Set A) = ⊤)
+    (f : A →+* B) (S : Subring B) (h : ∀ x ∈ t, f x ∈ S) (a : A) : f a ∈ S</pre><div class="docstring"><p class="stmt">If a ring homomorphism f maps a generating set t of A into a subring S, then f maps all of A into S.</p><p class="mean">A ring homomorphism landing on generators lands on the whole ring.</p></div><div class="decl-meta small muted">lines 13–21 · proof 386 B · sig 195 B · tags: ring-homomorphism, subring, generators</div></section><section class="decl" id="u47911" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47911">integrally_closed_intersection_valuations</a><code class="decl-old">w341306.w853855.v688444</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37886.lean&amp;line=23">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem integrally_closed_intersection_valuations {A K : Type} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [Field K] [Algebra A K]
+    [IsFractionRing A K] (x : K) (h : ∀ O : ValuationSubring K, (∀ a, algebraMap A K a ∈ O) → x ∈ O) :
+    ∃ a, algebraMap A K a = x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v688444 {A K : Type} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [Field K] [Algebra A K]
+    [IsFractionRing A K] (x : K) (h : ∀ O : ValuationSubring K, (∀ a, algebraMap A K a ∈ O) → x ∈ O) :
+    ∃ a, algebraMap A K a = x</pre></details><div class="docstring"><p class="stmt">An element of Frac(A) lying in every valuation subring containing A must come from A.</p><p class="mean">Integrally closed elements are characterized by valuation subrings.</p></div><div class="decl-meta small muted">lines 23–45 · proof 1171 B · sig 247 B · tags: integrally-closed, valuation, fraction-ring</div></section><section class="decl" id="u47912" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47912">gl_lift_from_entries</a><code class="decl-old">w341306.w853855.lift</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37886.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lift {A K : Type} [CommRing A] [Field K] [Algebra A K] {n : ℕ} (inj : Function.Injective (algebraMap A K))
+    (γ : GL (Fin n) K) (h : ∀ i j, ∃ a, algebraMap A K a = γ.val i j)
+    (h&#x27; : ∀ i j, ∃ a, algebraMap A K a = (γ⁻¹).val i j) : ∃ g : GL (Fin n) A, g.val.map (algebraMap A K) = γ.val</pre><div class="docstring"><p class="stmt">A general linear matrix over K with entries and inverse-entries in the image of A lifts to a GL matrix over A.</p><p class="mean">GL matrices with A-valued entries lift from K to A.</p></div><div class="decl-meta small muted">lines 47–61 · proof 687 B · sig 317 B · tags: general-linear, lifting, matrix</div></section><section class="decl" id="u47913" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47913">finite_orbit_representatives_homogeneous</a><code class="decl-old">w341306.w853855.v044035</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37886.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_orbit_representatives_homogeneous (w582664 : subst_operational_identities) (w855738 : finite_homogeneous_substitution_property_derivation_frame_existence_3) (w537118 : property_from_finitely_generated_over_q) (sh : w564828) (w731930 : finite_orbit_representatives) (n d : ℕ) (hd : 3 ≤ d)
+    (A K Ω : Type) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [w785716 : Algebra.FiniteType ℤ A] [Field K]
+    [CharZero K] [Algebra A K] [IsFractionRing A K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] :
+    ∃ T : Finset (MvPolynomial (Fin n) A), ∀ F : MvPolynomial (Fin n) A, F.IsHomogeneous d →
+      nondegenerate_polynomial F → ∃ F₀ ∈ T, ∃ g : GL (Fin n) A, F = subst g.val F₀</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 (w582664 : w711768) (w855738 : w449748) (w537118 : w840555) (sh : w564828) (w731930 : w423808) (n d : ℕ) (hd : 3 ≤ d)
+    (A K Ω : Type) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [w785716 : Algebra.FiniteType ℤ A] [Field K]
+    [CharZero K] [Algebra A K] [IsFractionRing A K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] :
+    ∃ T : Finset (MvPolynomial (Fin n) A), ∀ F : MvPolynomial (Fin n) A, F.IsHomogeneous d →
+      w209013 F → ∃ F₀ ∈ T, ∃ g : GL (Fin n) A, F = subst g.val F₀</pre></details><div class="docstring"><p class="stmt">Under the stated hypotheses, there is a finite set T of homogeneous degree-d_langlands_T_sequence_bounds polynomials such that every qualifying F is a GL(Fin n, A)-substitution of some element of T.</p><p class="mean">Finite orbit representatives exist for homogeneous polynomials under GL action.</p></div><div class="decl-meta small muted">lines 63–128 · proof 4166 B · sig 532 B · tags: finite-set, homogeneous, orbit, polynomial</div></section><section class="decl" id="u47914" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u47914">finite_orbit_homogeneous_forms_implication</a><code class="decl-old">w341306.w370629</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M37886.lean&amp;line=132">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_orbit_homogeneous_forms_implication : subst_operational_identities → finite_homogeneous_substitution_property_derivation_frame_existence_3 → property_from_finitely_generated_over_q → w564828 → finite_orbit_representatives → v690086.w730643</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w370629 : w711768 → w449748 → w840555 → w564828 → w423808 → v690086.w730643</pre></details><div class="docstring"><p class="stmt">Five hypotheses including finite homogeneous substitution, bounded intermediate fields, and finite orbit representatives imply the finite-orbit property for homogeneous forms.</p><p class="mean">Chains algebraic properties to prove finite GL-orbit classification of homogeneous forms.</p></div><div class="decl-meta small muted">lines 132–135 · proof 184 B · sig 94 B · tags: algebraic geometry, commutative algebra, invariant theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u47910" data-anchor="u47910">ring_hom_mem_subring_of_generators</a><a href="#u47911" data-anchor="u47911">integrally_closed_intersection_valuations</a><a href="#u47912" data-anchor="u47912">gl_lift_from_entries</a><a href="#u47913" data-anchor="u47913">finite_orbit_representatives_homogeneous</a><a href="#u47914" data-anchor="u47914">finite_orbit_homogeneous_forms_implication</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

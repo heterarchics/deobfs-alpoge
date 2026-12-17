@@ -1,0 +1,161 @@
+{
+ "spine": "project-03__FueterPolyaExplicit",
+ "project": "project-03",
+ "statement": "FueterPolyaExplicit",
+ "status": "ok",
+ "prompt_est_tokens": 16780,
+ "result": {
+  "statement_plain": "For every odd natural number n with (fun x => 2^x)^[6](421) ≤ n — i.e. n at least the six-fold iterated exponential tower 2^(2^(2^(2^(2^(2^421))))) — the map (a, b) ↦ a^n + 3·b^n from ℚ × ℚ to ℚ is injective.",
+  "proof_sketch": "## Ordinary statement\n\n`FueterPolyaExplicit.Statement` is by definition `InjectiveFrom 421`: for every odd n : ℕ with the 6-fold iterate of x ↦ 2^x applied to 421 bounded by n, the function (p : ℚ × ℚ) ↦ p.1^n + 3·p.2^n is injective. The proof is a wrapper chain around one workhorse lemma, which in turn invokes a deep Diophantine injectivity theorem at an explicit iterated-exponential height, with all side conditions supplied by a tower of height-bound machinery over number fields.\n\n## Structured proof sketch\n\n**1. Unfold the public goal (pure boilerplate).**\n- `w223513.w685450 : InjectiveFrom = w920831` is proved by `rfl`: the public predicate and the internal twin `w439130.v648205.w308999.w920831` (`injective_power_sum_property`) are literally the same formula.\n- `congrFun w223513.w685450 421` gives `w223513.w118672 : Statement = (type_of% @w884596)`, rewriting the goal at 421 into the internal proposition `w920831 421`.\n- `w223513.w765667 := w223513.w118672.mpr w439130.v648205.w308999.w884596` closes the public statement. (Since `Statement` is definitionally `w920831 421`, this whole three-theorem chain could be replaced by the single term `w884596`.)\n\n**2. Instantiate at 421.** `w439130.v648205.w308999.w884596 : w920831 421 := w711713 421 le_rfl` — the general lemma `injective_property_for_large_z` applied at z = 421 with the trivial bound `421 ≤ 421`.\n\n**3. The workhorse lemma `w711713 (z) (hz : 421 ≤ z) : w920831 z`.** Fix odd n with `(fun x => 2^x)^[6] z ≤ n`. Write `z = y + 400 + 1` via `obtain ⟨y, rfl⟩ := ⟨z - 401, by omega⟩`. Set the explicit height `B := 2 ^ 2 ^ w351061.w719260 4 (y + 400)` (a height-4 tower over y+400, with two extra exponentiations). The goal is reduced to the deep theorem `w462419` applied at B, which requires (i) `w487288 B` (`sum_zero_integer_bound B`) and (ii) the numeric gap `24 + 2·B < n`.\n\n**4. The deep rational injectivity theorem `w462419 : w349447` (`diophantine_main_result_instance`).** Given A with `w487288 A`, odd n with `24 + 2·A < n`, and rational pairs (u,v), (u',v') with equal images:\n- Let `D := u.den · v.den · u'.den · v'.den`, nonzero since `Rat.den_nz`.\n- Lift each rational to an integer via `w242572` (`q · D ∈ ℤ` whenever `q.den ∣ D`), obtaining a, b, c, e.\n- The equation lifts to `a^n + 3·b^n = c^n + 3·e^n` in ℤ by `linear_combination (D : ℚ)^n * hzw`.\n- Apply the integer-uniqueness theorem `w372016` (`unique_decomposition`: for odd n > 24+2A, a^n+3b^n = c^n+3e^n forces a = c ∧ b = e, no coprimality needed) to get a = c, b = e.\n- Then `u·D = u'·D` and `v·D = v'·D`; cancel the nonzero D (`mul_right_cancel₀`) and conclude with `Prod.ext`.\n\n**5. Producing `sum_zero_integer_bound B`.** `w634733` (`bounded_triple_implies_property`) converts `w518217 (w645805 A)` (`computable_bound_family` for the shifted family `bound_A_shifted`) plus the small bound `∀ m ≤ 3, w645805 A m 1 0 ≤ B` into `w487288 B`. Its proof: for a zero-sum, gcd-1, no-proper-subsum integer vector of length r = n+1 with 2 ≤ n ≤ 3, invoke `w658676` to bound each entry by `exp(A n 1 0) · (∏ prime factors)^(n.choose 2 + 1)`; rewrite the product of `natAbs` as a product over `primeFactors`; then use the small bound (monotonicity of `Real.exp`) and `n.choose 2 + 1 ≤ 4` to dominate by `exp(B) · (∏ prime factors)^4`.\n\n**6. The family bound.** Let `A := w662709 w265749 w029046 (w326984 w426207) (w004418 w029046) w112560`.\n- `w582772 : w634511 A` (`uniform_height_bound_via_composition`) is a single term-mode application of the master construction `w426400` to fourteen base facts.\n- `w972596` (`transformed_array_property`) upgrades `w634511 A` plus five base facts — `w797762` (`w108576`: sum-zero vectors admit a log-discriminant identity and height inequality over the places of a number field), `w021305` (`w112082`: dropping one coordinate changes the height by at most log n), `w650896` (`w602839`: the height of the unit matrix equals `1 + log|disc K|`), `w645750` (`w672945`: a nonnegativity property using `|disc K| ≥ 1` and absolute norms ≥ 1) — into `w518217 (w645805 A)`. Its proof rewrites `w645805 A n d t = A n d ((t+1)·(n.choose 2 + 1)) + 2·n·n`, then case-splits on whether `A n d t' · w767044 (unit matrix) < v818239 (tail)`: in the first branch it applies the uniform height bound `hS` and chains place-wise log inequalities (multiplying by t'+1, using `1/(t'+1) = (n.choose 2 + 1/(t+1))/(t'+1)`); in the second branch it substitutes the discriminant identity and finishes by `linarith`.\n\n**7. The small numeric bound.** `w363232.w645837` (`nested_level4_400_bound`) gives, for `20 ≤ y`, `n ≤ y`, `d ≤ y`, the opaque estimate `w098372 4 y 400 (w645805 A n d 0)`, which is convertible to the required `w645805 A n d 0 ≤ B` (the definition of `w098372` was not provided; this conversion is marked as an inference). The side conditions `20 ≤ y`, `m ≤ y`, `0 ≤ y` are discharged by `omega` from `hz : 421 ≤ y + 401` and `hm : m ≤ 3`.\n\n**8. Matching the iterate bound.** Rewrite the hypothesis `le` with `w168711` (`iterate_pow_two_eq`: `(fun x => 2^x)^[h] z = w719260 h z`) and unfold `w719260` twice, turning `le` into `2 ^ 2 ^ w719260 4 (y + 400 + 1) ≤ n`. Then `w389733` (`double_exponential_inequality_w389733`) with `u := w719260 4 (y+400)` and `v := w719260 4 (y+400+1)` yields `24 + 2·2^2^u < 2^2^v`, where:\n- `2 ≤ u` follows from `2 ≤ y + 400 ≤ w719260 4 (y+400)` (`w742445`, `nat_leq_tower_function`, itself derived from `w808776`);\n- `u + 1 ≤ v` is `w808776` (`tower_function_add_monotonicity`, proved by induction on h using `c < 2^c` and `nlinarith`).`w389733` itself is a short `omega` chain over `Nat.pow_le_pow_right`.\nComposing with `le` gives exactly `24 + 2·B < n`.\n\n**9. Conclusion.** `w462419 B (w634733 ...) n odd (final inequality)` supplies the injectivity, closing `w711713`; `w884596` and the wrapper chain close `Statement`.\n\n## Summary\n\nPublic theorem = internal proposition up to `rfl`, proved by the general `z ≥ 421` lemma, which reduces the problem to the deep rational injectivity theorem (a denominator-clearing lift of the integer uniqueness `unique_decomposition`) at an explicit iterated-exponential tower, with side conditions supplied by the tower lemmas and the base-fact chain `uniform_height_bound_via_composition, sum_zero_vector_height_bound_w797762, height_drop_coordinate_bound_main, discriminant_log_identity_main_result, main_theorem_instance_m50041 → transformed_array_property → bounded_triple_implies_property` together with `nested_level4_400_bound`.",
+  "key_lemmas": [
+   {
+    "lean": "w223513.w685450",
+    "claim": "FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom = w439130.v648205.w308999.w920831, by rfl.",
+    "role": "Anchor identifying the public predicate with its internal twin (fueter_polya_def_matches_reference); pure boilerplate."
+   },
+   {
+    "lean": "w223513.w118672",
+    "claim": "FueterPolyaExplicit.Statement = (type_of% @w439130.v648205.w308999.w884596), via congrFun w223513.w685450 421.",
+    "role": "Rewrites the public goal at 421 into the internal proposition w920831 421 (fueter_polya_statement_unfolds)."
+   },
+   {
+    "lean": "w223513.w765667",
+    "claim": "FueterPolyaExplicit.Statement := w223513.w118672.mpr w439130.v648205.w308999.w884596.",
+    "role": "Final glue theorem (fueter_polya_proved); could be replaced by the single term w884596 by definitional equality."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w884596",
+    "claim": "w920831 421 := w711713 421 le_rfl.",
+    "role": "Instantiates the general lemma at z = 421 (injective_property_at_421)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w711713",
+    "claim": "For all z ≥ 421, w920831 z: writing z = y + 401, applies w462419 at the tower height B = 2^2^w719260 4 (y+400), fed by w634733/w972596/w582772/w797762/w021305/w650896/w645750 and w363232.w645837, and converts the iterate bound via w168711, w742445, w808776, w389733.",
+    "role": "Main workhorse (injective_property_for_large_z): reduces the goal to the deep injectivity machinery at an explicit tower."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w462419",
+    "claim": "w349447: given A with w487288 A, for every odd n with 24 + 2·A < n the map (a,b) ↦ a^n + 3b^n on ℚ × ℚ is injective. Proof: clear denominators to a common D, lift to integers via w242572, apply w372016, cancel D.",
+    "role": "The deep rational injectivity theorem (diophantine_main_result_instance); reduces rational solutions to integer solutions."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w372016",
+    "claim": "If a^n + 3b^n = c^n + 3e^n in ℤ with odd n > 24 + 2·A (A satisfying w487288 A), then a = c ∧ b = e.",
+    "role": "Integer uniqueness (unique_decomposition); the mathematical heart invoked by w462419."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w634733",
+    "claim": "From w518217 A and ∀ n ≤ 3, A n 1 0 ≤ B, produces w487288 B.",
+    "role": "Bridge converting the structured family into the numeric bound (bounded_triple_implies_property)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w972596",
+    "claim": "From w634511 A, w108576, w112082, w602839, w672945, produces w518217 (w645805 A), by a case split on a key inequality involving w767044, Real.log and the discriminant.",
+    "role": "Builds the structured family from five base facts (transformed_array_property)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w582772",
+    "claim": "w634511 (w662709 w265749 w029046 (w326984 w426207) (w004418 w029046) w112560), a term-mode application of w426400 to fourteen base facts.",
+    "role": "Base fact: the constructed family satisfies the uniform height bound (uniform_height_bound_via_composition)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w797762",
+    "claim": "w108576: for a number field K with n ≥ 2 and a sum-zero vector with no proper subsum vanishing, there exist place sets and index shifts giving a log-discriminant identity and a height inequality.",
+    "role": "Base fact supplying the w108576 hypothesis of w972596; a long genuine computation over infinite and finite places."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w021305",
+    "claim": "w112082: dropping one coordinate from a sum-zero vector changes the height height_product_w126728/degree_weight_finsupp by at most log n.",
+    "role": "Base fact supplying the w112082 hypothesis of w972596 (height_drop_coordinate_bound_main)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w650896",
+    "claim": "w602839: height_bound_with_discriminant_w767044 (unit_vector_matrix n) = 1 + Real.log |(discr K : ℝ)|.",
+    "role": "Base fact supplying the w602839 hypothesis of w972596 (discriminant_log_identity_main_result)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w645750",
+    "claim": "w672945: existence of a nonnegative quantity bounded by the place-wise suprema, using |discr K| ≥ 1 and absolute norms ≥ 1.",
+    "role": "Base fact supplying the w672945 hypothesis of w972596 (main_theorem_instance_m50041)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w645837",
+    "claim": "For 20 ≤ y, n ≤ y, d ≤ y: w098372 4 y 400 (w645805 (...) n d 0).",
+    "role": "Key numeric estimate supplying the small-bound hypothesis of w634733 (nested_level4_400_bound)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w168711",
+    "claim": "(fun x => 2^x)^[h] z = w351061.w719260 h z, by induction on h.",
+    "role": "Identifies the Lean iterate in the goal with the explicit tower function (iterate_pow_two_eq)."
+   },
+   {
+    "lean": "w439130.E.w980052.w742445",
+    "claim": "y ≤ w719260 h y.",
+    "role": "Lower bound on the tower, used in the omega chain (nat_leq_tower_function)."
+   },
+   {
+    "lean": "w439130.E.w980052.w808776",
+    "claim": "w719260 h y + c ≤ w719260 h (y + c), by induction on h using c < 2^c.",
+    "role": "Monotonicity of the tower in its argument, comparing y+400 with z = y+401 (tower_function_add_monotonicity)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w389733",
+    "claim": "If 2 ≤ u and u + 1 ≤ v then 24 + 2·2^2^u < 2^2^v.",
+    "role": "Final arithmetic gap showing n exceeds the tower height supplied to w462419 (double_exponential_inequality_w389733)."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w242572",
+    "claim": "For q : ℚ and m : ℤ with (q.den : ℤ) ∣ m, there exists k : ℤ with (k : ℚ) = q * m.",
+    "role": "Denominator-clearing lift used inside w462419."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (rfl) and congrFun to transport the public goal to an internal twin",
+   "Instantiation of a general z ≥ 421 lemma at the concrete value 421",
+   "Denominator clearing and lifting rational solutions to integer solutions (linear_combination with D^n)",
+   "Integer uniqueness theorem for a^n + 3b^n = c^n + 3e^n with odd n (unique_decomposition)",
+   "Arakelov-style height bounds over number fields: suprema over infinite/finite places, product formula, log-discriminant identity",
+   "Case split on a key inequality (A·w767044(unit matrix) < v818239(tail)) with linarith/positivity finish",
+   "Induction on the tower height using c < 2^c and nlinarith for monotonicity",
+   "omega/nlinarith arithmetic chains over Nat.pow_le_pow_right for the final double-exponential gap"
+  ],
+  "verbosity_notes": [
+   "The public-facing chain w223513.w685450 → w223513.w118672 → w223513.w765667 is three theorems where a single term w884596 suffices, since Statement is definitionally w920831 421 (the anchor is proved by rfl).",
+   "w439130.v648205.w308999.w884596 is a trivial instantiation (w711713 421 le_rfl) and could be inlined.",
+   "w439130.v447140.v804606.w582772 is a single term-mode application of w426400 to fourteen opaque base facts — compact but unreadable without the definitions.",
+   "w439130.v447140.v804606.w797762 is a ~100-line place-by-place height computation; it is genuine mathematical content, not padding, but its statement w108576 is opaque.",
+   "All deep predicates (w487288, w349447, w518217, w634511, w108576, w112082, w602839, w672945, w098372, w285502, w820413) are opaque defs, so the sketch can only describe their roles at usage sites.",
+   "Names are heavily obfuscated (w-numbers); the glossary provides human-readable aliases."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w223513.w765667",
+    "why": "Can be replaced by `theorem fueter_polya_proved : FueterPolyaExplicit.Statement := w439130.v648205.w308999.w884596`, since Statement unfolds (by rfl) to w920831 421; this removes the intermediate anchors w223513.w685450 and w223513.w118672."
+   },
+   {
+    "lean": "w439130.v648205.w308999.w884596",
+    "why": "Trivial instantiation `w711713 421 le_rfl`; could be inlined into the glue theorem."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w582772",
+    "why": "The fourteen-argument term application of w426400 is fine structurally, but the opaque predicate names make it impossible to audit without the definitions; exposing w426400's hypotheses would improve readability."
+   }
+  ],
+  "remaining_gaps": [
+   "The definitions of the opaque predicates w487288 (sum_zero_integer_bound), w349447, w518217, w634511, w108576, w112082, w602839, w672945, w098372, w285502, w820413 and w387988.w729694 were not provided; they are only visible at their usage sites.",
+   "The exact semantics of w098372 4 y 400 a — and how it is convertible to the numeric bound w645805 A m 1 0 ≤ 2^2^w719260 4 (y+400) — is inferred from the usage in w711713, open.",
+   "The bodies of w372016 (unique_decomposition), w658676, w426400 and its fourteen hypotheses, and the definitions of w645805 (bound_A_shifted) and w662709 were not requested; their statements are taken from signatures and the glossary.",
+   "The precise quantifier structure of w108576/w112082 (number-field and vector hypotheses) is inferred from the intro patterns in w797762/w021305/w972596."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 25659,
+  "total_tokens": 41383,
+  "completion_tokens": 15724,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9137
+  }
+ },
+ "finish_reason": "stop"
+}

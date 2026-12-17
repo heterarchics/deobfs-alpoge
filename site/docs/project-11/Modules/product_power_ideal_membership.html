@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/product_power_ideal_membership.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/product_power_ideal_membership.lean (project-11; old path P/M47548.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-11" data-file="P/M47548.lean" data-proposed="Modules/product_power_ideal_membership.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-11/index.html">project-11</a><span class="sep">/</span><span class="current">Modules/product_power_ideal_membership.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/product_power_ideal_membership.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-11&file=P/M47548.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-11/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/product_power_ideal_membership.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M47548.lean</code> · old module <code>P.M47548</code> · proposed module <code>Modules.product_power_ideal_membership</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">281 lines</span>
+    <span class="pill">14,392 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-11/Modules/witt_weight_witt_mul_weight_and_filtration.html">Modules/witt_weight_witt_mul_weight_and_filtration.lean</a> <span class="small muted">old: P/M53972.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-11/Modules/opaque_theorem_799813.html">Modules/opaque_theorem_799813.lean</a> <span class="small muted">old: P/M57823.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u232288"><span class="mini-kind">theorem</span> product_power_ideal_membership</a></li><li><a href="#u232289"><span class="mini-kind">theorem</span> sum_power_in_span</a></li><li><a href="#u232290"><span class="mini-kind">theorem</span> linear_form_span_membership</a></li><li><a href="#u190884"><span class="mini-kind">theorem</span> witt_vector_prod_coeff_zero</a></li><li><a href="#u232291"><span class="mini-kind">theorem</span> product_ideal_membership_for_witt_vectors</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u232288" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232288">product_power_ideal_membership</a><code class="decl-old">w403962.w926509.w634088.w138237</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47548.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_power_ideal_membership {d : ℕ} (f : WittVector p S) (N : ℕ) (v : Fin d → S)
+    (boolean_component_weight : ∀ i k, i ≠ k → v i * v k ∈ witt_filtration_ideal n f N) :
+    ∀ (s : ℕ) (e : Fin d → ℕ), 2 * s ≤ ∑ i, e i → (∀ i, e i + s ≤ ∑ i, e i) →
+      ∏ i, v i ^ e i ∈ witt_filtration_ideal n f (s * N)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w138237 {d : ℕ} (f : WittVector p S) (N : ℕ) (v : Fin d → S)
+    (w573381 : ∀ i k, i ≠ k → v i * v k ∈ w754994 n f N) :
+    ∀ (s : ℕ) (e : Fin d → ℕ), 2 * s ≤ ∑ i, e i → (∀ i, e i + s ≤ ∑ i, e i) →
+      ∏ i, v i ^ e i ∈ w754994 n f (s * N)</pre></details><div class="docstring"><p class="stmt">If pairwise products of elements v_i lie in an ideal witt_filtration_ideal at_matrix_step_filtration_foundations level N, then any product of powers ∏ v_i^e_i with exponent sum bounded by 2s lies in the ideal at_matrix_step_filtration_foundations level s*N.</p><p class="mean">Establishes ideal membership for products of powers from pairwise conditions.</p></div><div class="decl-meta small muted">lines 14–78 · proof 3007 B · sig 289 B · tags: ideal membership, Witt vectors, product, powers</div></section><section class="decl" id="u232289" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232289">sum_power_in_span</a><code class="decl-old">w403962.w926509.w634088.w813417</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47548.lean&amp;line=80">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem sum_power_in_span {d : ℕ} (w : Fin d → S) (M : ℕ) :
+    (∑ i, w i) ^ M ∈ Ideal.span {z | ∃ e : Fin d → ℕ, ∑ i, e i = M ∧ z = ∏ i, w i ^ e i}</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w813417 {d : ℕ} (w : Fin d → S) (M : ℕ) :
+    (∑ i, w i) ^ M ∈ Ideal.span {z | ∃ e : Fin d → ℕ, ∑ i, e i = M ∧ z = ∏ i, w i ^ e i}</pre></details><div class="docstring"><p class="stmt">The M-th power_smooth_curve_4 of a sum of elements lies in the ideal spanned by all products of powers whose exponents sum to M.</p><p class="mean">Expresses the multinomial expansion of a power_smooth_curve_4 in terms of monomials.</p></div><div class="decl-meta small muted">lines 80–102 · proof 905 B · sig 161 B · tags: ideal span, power, multinomial, sum</div></section><section class="decl" id="u232290" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232290">linear_form_span_membership</a><code class="decl-old">w403962.w926509.w634088.w132084</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47548.lean&amp;line=106">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem linear_form_span_membership {K : Type} [Field K] {S : Type} [CommRing S] [Algebra K S]
+    {ι : Type}
+    [DecidableEq ι] (a b : ι → K) (x y : S) (s : Finset ι) (hs : s.Nonempty)
+    (hab : ∀ i ∈ s, ∀ k ∈ s, i ≠ k → a i * b k - a k * b i ≠ 0) :
+    y ^ (s.card - 1) ∈ Ideal.span ((fun i =&gt; ∏ k ∈ s.erase i,
+      (algebraMap K S (a k) * x + algebraMap K S (b k) * y)) &#x27;&#x27; (s : Set ι))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w132084 {K : Type} [Field K] {S : Type} [CommRing S] [Algebra K S]
+    {ι : Type}
+    [DecidableEq ι] (a b : ι → K) (x y : S) (s : Finset ι) (hs : s.Nonempty)
+    (hab : ∀ i ∈ s, ∀ k ∈ s, i ≠ k → a i * b k - a k * b i ≠ 0) :
+    y ^ (s.card - 1) ∈ Ideal.span ((fun i =&gt; ∏ k ∈ s.erase i,
+      (algebraMap K S (a k) * x + algebraMap K S (b k) * y)) &#x27;&#x27; (s : Set ι))</pre></details><div class="docstring"><p class="stmt">Given nonvanishing 2x2 minors a_i*b_k - a_k*b_i for distinct i,k_flat_polynomial_setup in a finite set s, y^(|s|-1) lies in the ideal spanned by certain linear forms a_k*x_algebraic_group_decomposition + b_k*y.</p><p class="mean">A non-vanishing determinant condition implies membership in a generated ideal.</p></div><div class="decl-meta small muted">lines 106–158 · proof 2523 B · sig 399 B · tags: ideal, linear-forms, commutative-algebra, span</div></section><section class="decl" id="u190884" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u190884">witt_vector_prod_coeff_zero</a><code class="decl-old">w439130.v447140.w634088.v271242</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47548.lean&amp;line=160">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem witt_vector_prod_coeff_zero {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {ι : Type} [DecidableEq ι]
+    (s : Finset ι) (f : ι → WittVector p S) : (∏ i ∈ s, f i).coeff 0 = ∏ i ∈ s, (f i).coeff 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v271242 {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {ι : Type} [DecidableEq ι]
+    (s : Finset ι) (f : ι → WittVector p S) : (∏ i ∈ s, f i).coeff 0 = ∏ i ∈ s, (f i).coeff 0</pre></details><div class="docstring"><p class="stmt">The 0-th coefficient of a product of Witt vectors equals the product of their 0-th coefficients.</p><p class="mean">Witt vector multiplication respects the constant_polynomial_degree_bound_instances coefficient.</p></div><div class="decl-meta small muted">lines 160–164 · proof 151 B · sig 200 B · tags: witt-vector, coefficient, multiplication</div></section><section class="decl" id="u232291" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u232291">product_ideal_membership_for_witt_vectors</a><code class="decl-old">w403962.w926509.w998577</code><a class="decl-src" href="../../../source.html?project=project-11&amp;file=P/M47548.lean&amp;line=171">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_ideal_membership_for_witt_vectors : product_ideal_membership_liouville_witt_cardinality</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w998577 : w466948</pre></details><div class="docstring"><p class="stmt">Given pairwise non-degenerate Witt vectors and Q in certain ideals, a power_smooth_curve_4 of Q times Q lies in the ideal of the product of all pairwise combinations.</p><p class="mean">Establishes ideal membership for products of Witt vector combinations.</p></div><div class="decl-meta small muted">lines 171–285 · proof 6365 B · sig 26 B · tags: commutative-algebra, witt-vectors, ideal-theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u232288" data-anchor="u232288">product_power_ideal_membership</a><a href="#u232289" data-anchor="u232289">sum_power_in_span</a><a href="#u232290" data-anchor="u232290">linear_form_span_membership</a><a href="#u190884" data-anchor="u190884">witt_vector_prod_coeff_zero</a><a href="#u232291" data-anchor="u232291">product_ideal_membership_for_witt_vectors</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

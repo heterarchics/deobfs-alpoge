@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-04__UniformBombieriLang · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-04__UniformBombieriLang.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-04__UniformBombieriLang</code> · <strong>Project:</strong> <a href="../dossiers/project-04.html">project-04</a> ·
+<strong>Statement:</strong> <a href="../cards/UniformBombieriLang.html">UniformBombieriLang</a></p>
+<p class="small"><a href="../assets/files/outlines/project-04__UniformBombieriLang.md">Outline MD</a> · <a href="../assets/files/outlines/project-04__UniformBombieriLang.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-04__UniformBombieriLang.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-04__UniformBombieriLang — proof reading</h1>
+<h2>Statement</h2>
+<p>The goal is <code>UniformBombieriLang.Statement</code>, the conjunction of three uniform point-bound statements. All three are instances of the schema <code>Uniformly p</code>: for every algebraically closed field k of characteristic zero, all naturals σ, N with N ≤ σ, every algebraically independent set t ⊆ k, every intermediate field K of k over ℚ(t) with <code>Module.rank (adjoin ℚ t) K ≤ σ</code>, and every X ⊆ k^N cut out by polynomials of total degree ≤ σ (<code>CutOutInWeight σ X</code>), one obtains the property <code>p (ack 23 (σ+1)) K X</code>. The three components are: (1) <code>Uniform</code>: if X is <code>Dominates</code>-parametrized at some weight, there is a polynomial P of total degree ≤ B = ack 23 (σ+1) that is nonzero somewhere on X but vanishes on all K-points of X (<code>points K X</code>); (2) <code>Lang</code>: the K-points of X are covered by at most B subsets Z, each closed in X (<code>Irred X Z</code>: nonempty with multiplicatively prime vanishing ideal), cut out in weight B, and none dominated; (3) <code>Count</code>: if every specialization ξ of X over any field extension generates a <code>GeneralType</code> field, then <code>points K X</code> has at most B elements. <code>GeneralType k K</code> says K/k is finitely generated and admits a transcendence basis z with derivations D whose Jacobian matrix is the identity, together with a nonzero <code>Regular</code> element g (g = unit × Jacobian-det^m on every DVR containing k) and regularity of each g·z_i.</p>
+<h2>Proof sketch</h2>
+<p>The proof is a two-layer structure: a definitional bridge plus a single master theorem whose proof is an application of an opaque implication engine.</p>
+<ol>
+<li><p><strong>Definitions (boilerplate, all in the statement file).</strong> <code>Closed U Z</code> means Z is the subset of U cut out by a set T of multivariate polynomials; <code>Irred U Z</code> adds nonemptiness and the condition that if A·B vanishes on Z then A or B vanishes on Z. <code>CutOutInWeight δ X</code> says X is the common zero locus of polynomials of total degree ≤ δ. <code>Dominates δ X</code> says X is parametrized by ξ : Fin N → L (L a field extension of k) with degree-≤ δ polynomials a_i, b whose ratios generate a nontrivial intermediate field W that is <code>GeneralType k W</code>, and ξ-vanishing coincides with X-vanishing. <code>points K X</code> is the subset of X with all coordinates in K. <code>Uniformly p</code> is the uniform quantifier schema described above, producing the bound <code>ack 23 (σ+1)</code>. <code>Statement</code> is the conjunction <code>Uniform ∧ Lang ∧ Count</code>.</p>
+</li>
+<li><p><strong>Bridge to internal names (<code>w823025.w685450</code>, proved by <code>⟨rfl,...,rfl⟩</code>).</strong> Each public definition is definitionally equal to its internal twin: Closed = <code>w848704.v556251</code>, Irred = <code>w848704.w508020</code>, Lang = <code>w258468.v819083.w805659</code>, Regular = <code>GT.v703907</code>, GeneralType = <code>GT.w909576</code>, CutOutInWeight = <code>w803620.v893965.v468098</code>, Dominates = <code>w803620.v893965.w685947</code>, points = <code>w803620.v893965.v566686</code>, Uniformly = <code>w258468.v819083.w096640</code>, Uniform = <code>w258468.v819083.v419420</code>, Count = <code>w258468.v819083.v028199</code>. This lets one work with internal names. (Note: this lemma is recorded but not actually used by the final theorem.)</p>
+</li>
+<li><p><strong>Unfold the goal (<code>w823025.w118672</code>, by <code>rfl</code>).</strong> <code>UniformBombieriLang.Statement = (type_of% w395926.v656763 ∧ type_of% w395926.v551462 ∧ type_of% w395926.v655071)</code>, i.e. the conjunction of the three internal propositions <code>v419420</code> (Uniform), <code>w805659</code> (Lang), <code>v028199</code> (Count).</p>
+</li>
+<li><p><strong>Master theorem (<code>w258468.w175728.v566686</code>).</strong> It proves the conjunction <code>v419420 ∧ w805659 ∧ v028199</code> as <code>w056387 (w074092 w287517 w439130.w680124.v538031)</code>:</p>
+<ul>
+<li><code>w074092 : w258468.Y.w320159</code> — the implication chain <code>algebraic_closure_property → has_transcendence_basis_with_derivations → transcendence_basis_height_bound</code>, built as <code>w864067 w018664 w103569 w180897</code> (three opaque hypotheses w846000, w866873, w456900 fed into the wrapper <code>w864067</code>).</li>
+<li><code>w287517 : w258468.w872511.w380666</code> — the adjoin-ratios/algebraic-closure property, built as <code>w052666 w140197</code> (the main conjecture <code>w206550</code> implies the weak property <code>w591753</code>, which yields <code>w380666</code>).</li>
+<li><code>w439130.w680124.v538031 : v752461</code> — bounded GeneralType (transcendence basis with identity-Jacobian derivations, m ≤ 16, regular g and g·z_i), built as <code>w660083 w107715 (le_refl 16)</code>.</li>
+<li>Applying <code>w074092</code> to the last two inputs yields <code>w258468.Y.v805736</code>, the height-bound property.</li>
+<li><code>w056387</code> then turns <code>v805736</code> into the conjunction; its proof is <code>w615590 w085426 w287517 v440608</code>, where <code>w615590 : v805736 → w258468.Y.w090124</code> (the conjunction of the three bounded-degree/cover/cardinality conditions) and the extra arguments <code>w287517</code>, <code>v440608 : w258468.w069932</code> are implicit/instance arguments (w615590&#39;s stated signature takes only <code>w085426</code>).</li>
+</ul>
+</li>
+<li><p><strong>Component extraction (<code>w395926.v656763</code>, <code>w395926.v551462</code>, <code>w395926.v655071</code>).</strong> These are trivial projections of the master conjunction: <code>.1</code> gives Uniform (<code>v419420</code>), <code>.2.1</code> gives Lang (<code>w805659</code>), <code>.2.2</code> gives Count (<code>v028199</code>).</p>
+</li>
+<li><p><strong>Conclusion (<code>w823025.w765667</code>).</strong> <code>UniformBombieriLang.Statement</code> follows by <code>w823025.w118672.mpr ⟨w395926.v656763, w395926.v551462, w395926.v655071⟩</code>, transporting the internal conjunction back along the <code>rfl</code> equality.</p>
+</li>
+</ol>
+<p>Mathematically, the entire content is hidden inside the opaque engine: the adjoin-ratios property plus bounded GeneralType feed an implication chain producing a transcendence-basis height bound, which the transfer theorem <code>w615590</code> converts into the three uniform bounds. The visible Lean code contributes only definitional unfolding and conjunction projection.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w823025.w685450</code> — All eleven public UniformBombieriLang definitions are definitionally equal (rfl) to their internal counterparts (Closed = w848704.v556251, Irred = w848704.w508020, Lang = w258468.v819083.w805659, Regular = GT.v703907, GeneralType = GT.w909576, CutOutInWeight = w803620.v893965.v468098, Dominates = w803620.v893965.w685947, points = w803620.v893965.v566686, Uniformly = w258468.v819083.w096640, Uniform = w258468.v819083.v419420, Count = w258468.v819083.v028199). <em>(Definitional bridge between public and internal names; recorded for documentation but unused by the final proof.)</em></li>
+<li><code>w823025.w118672</code> — UniformBombieriLang.Statement = (type_of% w395926.v656763 ∧ type_of% w395926.v551462 ∧ type_of% w395926.v655071), by rfl. <em>(Unfolds the public goal into the conjunction of the three internal propositions proved by the master theorem.)</em></li>
+<li><code>w258468.w175728.v566686</code> — w258468.v819083.v419420 ∧ w258468.v819083.w805659 ∧ w258468.v819083.v028199, proved as w056387 (w074092 w287517 w439130.w680124.v538031). <em>(Master theorem: applies the implication-chain engine to the adjoin-ratios property and bounded GeneralType to obtain the height bound, then the transfer theorem to get the three uniform bounds.)</em></li>
+<li><code>w258468.w175728.w074092</code> — w258468.Y.w320159 (the implication algebraic_closure_property → has_transcendence_basis_with_derivations → transcendence_basis_height_bound), built as w864067 w018664 w103569 w180897. <em>(Builds the implication chain from three opaque hypotheses (w846000, w866873, w456900).)</em></li>
+<li><code>w258468.w175728.w287517</code> — w258468.w872511.w380666 (the adjoin-ratios / algebraic-closure property), proved as w052666 w140197. <em>(First input to the implication chain; derives the weak property from the main conjecture w206550.)</em></li>
+<li><code>w439130.w680124.v538031</code> — v752461 (bounded GeneralType: transcendence basis with identity-Jacobian derivations, 0 &lt; m ≤ 16, nonzero regular g and each g·z_i), proved as w660083 w107715 (le_refl 16). <em>(Second input to the implication chain; supplies bounded GeneralType at level 16.)</em></li>
+<li><code>w258468.w175728.w056387</code> — From w258468.Y.v805736 (transcendence-basis height bound) concludes the conjunction v419420 ∧ w805659 ∧ v028199; proof is w615590 w085426 w287517 v440608. <em>(General engine turning the height bound into the three uniform bounds.)</em></li>
+<li><code>w258468.w175728.w615590</code> — w258468.Y.v805736 → w258468.Y.w090124 (conjunction of the three bounded-degree/cover/cardinality conditions). <em>(Core transfer step of the engine; its body is opaque.)</em></li>
+<li><code>w395926.v656763</code> — w258468.v819083.v419420 (Uniform), proved as w258468.w175728.v566686.1. <em>(First component: projection of the master conjunction.)</em></li>
+<li><code>w395926.v551462</code> — w258468.v819083.w805659 (Lang), proved as w258468.w175728.v566686.2.1. <em>(Second component: projection of the master conjunction.)</em></li>
+<li><code>w395926.v655071</code> — w258468.v819083.v028199 (Count), proved as w258468.w175728.v566686.2.2. <em>(Third component: projection of the master conjunction.)</em></li>
+<li><code>w823025.w765667</code> — UniformBombieriLang.Statement, proved as w823025.w118672.mpr ⟨w395926.v656763, w395926.v551462, w395926.v655071⟩. <em>(Final theorem assembling the three components via the rfl unfolding.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding: all bridges (w685450, w118672) are proved by rfl, so the public statement is definitionally the internal conjunction.</li>
+<li>Conjunction projection: the three component theorems are just .1, .2.1, .2.2 of the master theorem.</li>
+<li>Application of an opaque implication chain: w074092 (an implication between opaque Props) is applied to two constructed instances (w287517, v538031) to produce the height-bound property v805736.</li>
+<li>Transfer/engine step: w056387/w615590 convert the height bound into the three uniform bounds, with additional implicit arguments (w287517, v440608).</li>
+<li>No direct mathematical argument is visible at depth ≤ 4: the actual analysis (derivations, Jacobians, heights, Ackermann bounds) is entirely inside opaque definitions/props.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w823025.w685450 (the eleven-fold rfl bridge) is documentation only; the final theorem w823025.w765667 never uses it.</li>
+<li>The three theorems w395926.v656763/v551462/v655071 are one-line projections; they could be inlined into the final term.</li>
+<li>w823025.w118672 is an rfl equality used only to transport the conjunction; since Statement is a def, one could instead write the conjunction directly and rely on definitional unfolding.</li>
+<li>The proof of v566686 applies w056387 to three arguments although w056387&#39;s stated signature takes one explicit argument; the extra two (w287517, v440608) must be implicit/instance arguments — a sign of heavy padding/obfuscation.</li>
+<li>All genuine mathematical content is hidden behind opaque Props (v805736, w320159, w380666, w090124, w175543, w504285, etc.); the visible spine is pure plumbing.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w823025.w685450</code> — Unused by the final proof; can be deleted or moved to a documentation section.</li>
+<li><code>w395926.v656763</code> — Trivial projection <code>.1</code> of v566686; could be inlined as w258468.w175728.v566686.1 in the final term.</li>
+<li><code>w395926.v551462</code> — Trivial projection <code>.2.1</code>; inlinable.</li>
+<li><code>w395926.v655071</code> — Trivial projection <code>.2.2</code>; inlinable.</li>
+<li><code>w823025.w118672</code> — The rfl equality is only needed to repackage the conjunction; the final theorem could be <code>⟨w395926.v656763, w395926.v551462, w395926.v655071⟩</code> directly if Statement unfolds definitionally.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The bodies of the opaque Props v805736 (height bound), w320159 (implication chain), w380666 (adjoin-ratios property), w090124 (conjunction of three conditions), w175543, w504285, w846000, w866873, w456900, w069932 are not visible; the mathematical content of the engine w615590 is only partially understood.</li>
+<li>Type-checking puzzle: v538031 : v752461 is proved by <code>w660083 w107715 (le_refl 16)</code>, but w660083&#39;s stated conclusion is <code>w175543 fun g =&gt; ack (m+3) (g+5)</code>; the definitional identification between v752461 and that w175543 instance is not shown.</li>
+<li>The relationship between the bounded GeneralType v752461 (which includes m ≤ σ) and the public GeneralType (no bound on m), and between public Dominates and internal w685947 (which uses v752461 σ k W), is not established in the shown source.</li>
+<li>The definition of the Ackermann bound <code>ack 23 (σ+1)</code> and of the growth-function machinery (w126701, w855058, w206550) is not shown.</li>
+<li>The bodies of conjecture_implies_weak_conjecture_property (w052666), the main conjecture w206550, and the transfer hypotheses w696546/w472418/w456900 are not visible, so the construction of the adjoin-ratios property and bounded GeneralType cannot be verified.</li>
+<li>w056387&#39;s proof passes three arguments to w615590 whose signature takes one; presumably implicit/instance arguments, but this needs confirmation.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

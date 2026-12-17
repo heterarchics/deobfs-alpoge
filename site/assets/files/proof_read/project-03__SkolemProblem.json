@@ -1,0 +1,149 @@
+{
+ "spine": "project-03__SkolemProblem",
+ "project": "project-03",
+ "statement": "SkolemProblem",
+ "status": "ok",
+ "prompt_est_tokens": 114190,
+ "result": {
+  "statement_plain": "SkolemProblem.Statement is a seven-fold conjunction about integer linear-recurrence sequences. (1) SkolemDecidable: the predicate 'does the list-encoded recurrence recSeqList c u0 ever hit 0?' is computable. (2) SkolemZeroSet: the zero set of recSeqList is described by a computable map to a finite list of exceptional indices plus finitely many arithmetic progressions (offset, modulus) covering all zeros beyond a bound. (3) skolemBound_explicit: skolemExplicit N M (built from N!, ((2N!)^(N!+1))!, a tower term and polynomial factors) is an explicit Skolem bound: every zero of recSeq N c u0 occurs at some index ≤ skolemExplicit N M. (4) computable_skolemExplicit: skolemExplicit is computable in (N,M). (5) positivityDecision: there is a computable Boolean function deciding, for a 'simple' list recurrence (separable characteristic polynomial, nonzero constant term), whether all its values are nonnegative. (6) skolemZerosPeriodic_explicit: the zeros of recSeq N c u0 are eventually periodic with period skolemPeriod N = ((2·N!)^(N!+1))! and threshold skolemExplicit N M. (7) positivity_explicit: signsExplicit (seven-fold iterated doubling of k!+H+490) is simultaneously an eventual-positivity threshold and a finite-check positivity threshold for simple recurrences.",
+  "proof_sketch": "## Glue layer\n\nThe whole theorem is `w106464.w765667 : SkolemProblem.Statement`, proved by supplying seven terms in an anonymous constructor. Two auxiliary `rfl` theorems record the bookkeeping: `w106464.w118672` shows `Statement` is definitionally equal to the conjunction of the types of the seven internal theorems, and `w106464.w685450` is a list of 21 `rfl` equalities identifying every public definition (`tower`, `recStep`, `recSeq`, `SkolemBound`, `recSeqList`, `SkolemDecidable`, `SkolemZeroSet`, `IsLinearRecurrence`, `recurrenceCharPoly`, `IsSimpleRecurrence`, `torsionBound`, `ZerosPeriodicFrom`, `skolemPeriod`, `SkolemZerosPeriodic`, `skolemExplicit`, `PositivityThresholdWith`, `PositivityFiniteWith`, `recurrenceStep`, `listRecurrence`, `IsSimpleList`, `signsExplicit`) with its internal twin (`w719260`, `w240287`, `w449845`, `w859300`, `w242764`, `w903774`, `w328611`, …). These are pure boilerplate; the mathematical content is in the seven components.\n\n## Step 1 — SkolemDecidable (`w633003 : w903774`)\n\n`w633003 := w569129 w623125 _ w746035 w553258`. The general principle `w569129 : w376756` (complexity_from_computability) says: given computability of the recurrence solver (`w092997`), a computable bound `B` (`Computable₂ B`) and a Skolem bound property `w859300 B`, the zero-hit predicate is computable. Its proof builds the Boolean bounded search `w473443` (exists_zero_up_to_n), proves the correctness lemma `w999818` (`w473443 p n = true ↔ ∃ k ≤ n, w242764 p.1 p.2 k = 0`, by induction on `n`), establishes computability of the search via `w319552` (using `Computable.nat_rec`), and converts the unbounded existential into a bounded one using the Skolem bound, with coefficient bounds `w744323`/`w344494` (entries of `c`, `u0` bounded by `w015514 p`). The three inputs are: `w623125 : w092997` (computability of `recSeqList`, from `w121718.of_eq … .to_comp`); `w746035 : Computable₂ w981212` (the concrete bound, obtained as the third component of `w969478 _ _ w217561 w076162`); and `w553258 : w859300 w981212 := w129356 _ _ w933479 w555761` (the Skolem bound property for that bound, via the alternative-bound-property theorem instantiated at the explicit height/discriminant bounds).\n\n## Step 2 — SkolemZeroSet (`w094446 : w328611`)\n\n`w094446` first extracts a computability triple `hc := w969478 _ _ w217561 w076162` (computability_of_key_bound_functions: computable `A`, `C` ⇒ `Computable w558593 ∧ Computable₂ (w315025 A C) ∧ Computable₂ (w692589 A C)`), where `w217561` and `w076162` supply computability of the triple/pair bound functions. It then applies `w933520 : w934514` (computable_skolem_conjecture): from `w092997`, computable `P`, computable₂ `B`, and periodicity `w619953 P B`, it produces the zero-set description `⟨w384521 P B, w527633 hR hP hB, w921269 hper⟩`. Here `w384521` (compute_zero_pattern) is the explicit computable map: filter `List.range (B+1)` for zeros, and map the zeros in `[B+1, B+1+P)` to offset–modulus pairs; `w527633` proves this map computable; `w921269` (zero_pattern_characterization) proves the iff, splitting `k ≤ b` (list membership) from `k > b` (reduce `k` modulo `L = P c.length` using the periodicity `hZ'` and `Nat.mod_modEq`). The periodicity input is `w873792 : w619953 w558593 (w315025 (w710467 (w645805 w407521) w331184) w645293) := w197150 _ _ w933479 w555761`.\n\n## Step 3 — skolemBound_explicit (`w433524 : w859300 w490258`)\n\nGiven `N M c u0` with coefficient/initial bounds and a zero, `w433524` calls `w129356 w425891 w645293 w464577 w555761` — the alternative-bound-property theorem `w091193 A C` instantiated at `A = w425891` (double-exponential tower bound `2^(2^(tower 4 (n+e+d+440)))`) and `C = w645293` (the `2·d^3` discriminant bound) — whose hypotheses are discharged by `w464577 : w955737 w425891` (uniform vanishing-sum bound) and `w555761 : w937905 w645293` (uniform discriminant bound). This yields a zero at some `k ≤ w692589 w425891 w645293 N M`; the comparison `w363232.w425465 : w692589 … N M ≤ w490258 N M` (final_bound_le_auxiliary_parameter, proved by termwise factorial/monotonicity estimates `w335602`, `w877401`, `w954646`, `w867032`, `w023039`) upgrades it to `k ≤ skolemExplicit N M`.\n\n## Step 4 — computable_skolemExplicit (`w215774 : Computable₂ w490258`)\n\nOne line: `w826278.to_comp` — the bound is primitive recursive, hence computable. Pure boilerplate.\n\n## Step 5 — positivityDecision (`w351699`)\n\n`w351699 := w395580 w547858 _ w636341 w555761`, where `w395580 : w457890 := w001774 w476052 w539070`. The architecture: `w001774` combines `w476052 : w143279` (existence of computable threshold functions satisfying both nonnegativity properties) with `w539070 : w161348` (a computable pair function turns a threshold into a decidable predicate, using `w228680` to convert `IsSimpleList` into `IsSimpleRecurrence`). The hypothesis `w547858 : w797821` (infinite_place_bound_computable) is `w774009 w998841 w383989 w710639 w542696 w333685`, which packages a computable uniform infinite-place constant `A` with the positivity property `w283715`; `w636341 : Computable w645293` and `w555761 : w937905 w645293` supply the computable discriminant bound. The output is a computable `f : List ℤ × List ℤ → Bool` with `f (a,init) = true ↔ ∀ m, 0 ≤ listRecurrence a init m` for simple lists.\n\n## Step 6 — skolemZerosPeriodic_explicit (`w695144 : w619953 w558593 w490258`)\n\nGiven `N M c u0` with bounds, `w695144` calls `w197150 w425891 w645293 w464577 w555761` (combined_bound_property `w809945`), obtaining `0 < w558593 N` and periodicity with threshold `w315025 w425891 w645293 N M`. It then unfolds `w692589 = w315025 + w558593` in `w363232.w425465` and uses `Nat.le_add_right` to get `w315025 … N M ≤ w490258 N M`; the periodicity statement is transferred along this inequality via `hB.trans_lt`. (The underlying periodicity theorem `w197150` ultimately rests on `w306507`, an induction on `N` using torsion orders dividing `w558593 N = ((N!)!)` and the vanishing-sum machinery.)\n\n## Step 7 — positivity_explicit (`w994191 : w438141 w494064 ∧ w682054 w494064`)\n\n`w994191` obtains `⟨threshold, finite⟩` from `w843925 _ _ (w019465 …) w555761`, where `w843925 : w571622 A C` (combined_threshold_property) gives `w438141 (w707927 A C) ∧ w682054 (w114975 A C)` — positivity for the abstract supremum-based bounds. The deep input is `w019465 : w283715 (w795934 A R w809109)` (infinite_place_bound_uniform), assembled from `w582772` (uniform height bound for the helper composition), `w116961` (vanishing-sum bound for the nested composition), `w011300` (the multiplicative-order/height relation `w059143 w331184`), `w383989` (infinite-place height inequality `w678496`), `w710639` (Schmidt subspace main result `w646801`), `w542696` (auxiliary height estimate `w218162`) and `w333685` (the key binomial inequality `w755536`). Then `w363232.w462195 : w114975 (w795934 S R w331184) w645293 k H ≤ w494064 k H` (proved via the growth-bound calculus `w098372` and tower lemmas `w354050`, `w680358`, `w783473`, `w645837`, `w461962`) together with `w363232.w556316 : w707927 A C k H ≤ w114975 A C k H` transfers both positivity properties from the abstract bounds to `signsExplicit = w494064`: the eventual property applies `threshold` after chaining `w556316`, `le`, `hm`; the finite property feeds `initial` through `hm.trans (le k H)`.\n\n## Assembly\n\n`w106464.w765667` packages `⟨w633003, w094446, w433524, w215774, w351699, w695144, w994191⟩` into `SkolemProblem.Statement`.",
+  "key_lemmas": [
+   {
+    "lean": "w106464.w765667",
+    "claim": "SkolemProblem.Statement holds.",
+    "role": "Final theorem: anonymous-constructor assembly of the seven component proofs."
+   },
+   {
+    "lean": "w106464.w118672",
+    "claim": "Statement = conjunction of the types of the seven internal theorems (rfl).",
+    "role": "Boilerplate bridge identifying the public goal with the internal conjunction."
+   },
+   {
+    "lean": "w106464.w685450",
+    "claim": "21 rfl equalities between public definitions and internal twins.",
+    "role": "Boilerplate definitional-identification list."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w633003",
+    "claim": "SkolemDecidable (w903774).",
+    "role": "Component 1: w569129 w623125 _ w746035 w553258."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w569129",
+    "claim": "Computability of recSeqList + computable Skolem bound B ⇒ zero-hit predicate computable.",
+    "role": "General decidability principle; proof builds Boolean search w473443 with correctness w999818 and computability w319552."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w094446",
+    "claim": "SkolemZeroSet (w328611).",
+    "role": "Component 2: w933520 applied to computability triple w969478 and periodicity w873792."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w933520",
+    "claim": "Periodicity + computability ⇒ zero set = finite list + arithmetic progressions.",
+    "role": "Builds w384521 (compute_zero_pattern), proves computability w527633 and characterization w921269."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w433524",
+    "claim": "skolemBound_explicit: w859300 w490258.",
+    "role": "Component 3: w129356 at explicit bounds + comparison w363232.w425465."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w129356",
+    "claim": "alternative_bound_property w091193 A C for A = w425891, C = w645293.",
+    "role": "Skolem-bound theorem from vanishing-sum bound w464577 and discriminant bound w555761."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w363232.w425465",
+    "claim": "w692589 w425891 w645293 N M ≤ w490258 N M.",
+    "role": "Bound comparison upgrading abstract composite bound to skolemExplicit; used in Steps 3 and 6."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w215774",
+    "claim": "Computable₂ w490258.",
+    "role": "Component 4: one-liner w826278.to_comp (primitive recursive ⇒ computable)."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w351699",
+    "claim": "positivityDecision: ∃ computable Bool decider for nonnegativity of simple list recurrences.",
+    "role": "Component 5: w395580 w547858 _ w636341 w555761, via w001774 w476052 w539070."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w695144",
+    "claim": "w619953 w558593 w490258 (eventual periodicity of zeros).",
+    "role": "Component 6: w197150 periodicity + threshold upgrade via Nat.le_add_right and w425465."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w994191",
+    "claim": "w438141 w494064 ∧ w682054 w494064 (both positivity properties for signsExplicit).",
+    "role": "Component 7: w843925 with deep input w019465, transferred along w363232.w556316 and w363232.w462195."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w019465",
+    "claim": "infinite_place_bound_uniform w283715 (w795934 A R w809109).",
+    "role": "Deep number-theoretic input to Step 7: assembled from w582772, w116961, w011300, w383989, w710639, w542696, w333685."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w921269",
+    "claim": "zero_pattern_characterization: w242764 p.1 p.2 k = 0 ↔ k in zero list or in a progression.",
+    "role": "Core of Step 2; splits k ≤ b vs k > b using periodicity and Nat.mod_modEq."
+   }
+  ],
+  "proof_techniques": [
+   "Conjunction assembly: the goal is a 7-fold ∧, proved by an anonymous constructor of seven depth-1 theorems.",
+   "Bounded Boolean search for decidability: w473443 recursively ORs decide-tests; correctness by induction (w999818); computability via Computable.nat_rec (w319552); unbounded ∃ converted to bounded ∃ using the Skolem bound.",
+   "Periodicity transfer: zeros beyond a threshold depend only on k mod L; the zero-set description filters a finite range and maps zeros to offset–modulus pairs (w384521), with the characterization proved by case split on k ≤ b and modular arithmetic (w921269).",
+   "Bound comparison: abstract composite bounds (w692589, w315025, w707927, w114975) are shown ≤ the explicit tower bounds (w490258, w494064) via monotonicity of factorial/power expressions and the growth-bound calculus w098372 (a ≤ 2^2^tower h (y+c) predicate) with lemmas w354050, w680358, w783473, w461962.",
+   "Number-theoretic height machinery (hidden behind opaque props): Schmidt subspace theorem (w710639), infinite/finite place height estimates (w383989, w542696), vanishing-sum bounds (w116961, w464577), discriminant bounds (w555761), and a key binomial/logarithmic inequality (w333685).",
+   "Computability plumbing: Primrec.to_comp, Computable.comp/pair/fst/snd, Finset.range/filter/map computability (w192584), and Nat recursion for the search function.",
+   "Torsion/periodicity of linear recurrences: roots of the characteristic polynomial lie in a splitting field of degree ≤ (N+1)!, torsion orders divide w558593 N = ((N!)!) (w821790, w971826, w686415), giving eventual periodicity of the zero pattern (w306507, w905623)."
+  ],
+  "verbosity_notes": [
+   "w106464.w118672 and w106464.w685450 are pure rfl bookkeeping; they carry no mathematical content and could be omitted entirely.",
+   "w215774 (computable_skolemExplicit) is a single term w826278.to_comp — a one-line wrapper.",
+   "w636341 duplicates w076162 (both prove Computable₂/Computable for w645293 = 2·d^3); one is private, the other public, but the statements are identical.",
+   "Many hypotheses are opaque propositions (w092997, w619953, w283715, w937905, w678496, w646801, w218162, w755536, w098372, …), so the top-level proof reads as a long chain of applications whose mathematical substance is concentrated in a few deep theorems (w019465, w333685, w383989, w710639, w542696, w011300).",
+   "The explicit constants (490, 440, 380, 420, 470, tower depth 4, iteration count 7) are large magic numbers chosen to dominate the analytic estimates; they appear only inside definitions and comparison lemmas.",
+   "Step 6's proof is a short tactic block that merely unfolds w692589 and chains Nat.le_add_right with w425465 — a thin wrapper around w197150."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w106464.w118672",
+    "why": "The rfl decomposition is unnecessary: w765667 already typechecks directly against Statement; the bridge adds no information."
+   },
+   {
+    "lean": "w106464.w685450",
+    "why": "The 21 rfl identifications are definitional bookkeeping; they could be replaced by `unfold`/`show` at use sites or removed."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w636341",
+    "why": "Identical to w076162 (Computable₂ w645293); one of the two should be deleted and reused."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w215774",
+    "why": "Trivial wrapper w826278.to_comp; could be inlined at the use site in w765667."
+   },
+   {
+    "lean": "w439130.v447140.v804606.w695144",
+    "why": "The tactic block is a two-line threshold upgrade; could be a term-mode composition of w197150, w425465 and Nat.le_add_right."
+   }
+  ],
+  "remaining_gaps": [
+   "The bodies of the opaque predicates w092997, w619953, w283715, w937905, w678496, w646801, w218162, w755536, w098372, w634511, w955737 etc. are not all displayed; the top-level structure is fully traceable, but verifying the mathematical content of the hypotheses (e.g. w019465's inputs) requires the signature-only declarations.",
+   "The relationship between w981212 (used in SkolemDecidable) and w490258 (skolemExplicit) is only indirect: w981212 = w692589 (w710467 (w645805 w407521) w331184) w645293, and w288640/w933479 relate its A to w425891, but no single displayed lemma states w859300 w981212 ≤ w490258 directly (w553258 supplies the bound property independently).",
+   "w921269's proof relies on w018349 (a max-abs bound on list entries) and w664448 whose statements are not shown; the modular-arithmetic core is visible but the bounding lemmas are opaque.",
+   "The growth-bound calculus w098372 (a ≤ 2^2^tower h (y+c) predicate) and its combinators (w049637, w719995, w354050, .mono, .up, .v558824, …) are used heavily in the comparison lemmas but their full API is only partially displayed.",
+   "The exact definitions of w407521's components (w994648, w893043, w854341, w761581, w135238) and the helper w662709/w414760 are shown, but the chain from the abstract positivity bounds w707927/w114975 to the explicit signsExplicit depends on comparison lemmas (w462195, w556316) whose internal arithmetic is only sketched."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 147872,
+  "total_tokens": 158386,
+  "completion_tokens": 10514,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3479
+  }
+ },
+ "finish_reason": "stop"
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/house_bound_linear_poly_product.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/house_bound_linear_poly_product.lean (project-zeros; old path P/M34293.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M34293.lean" data-proposed="Modules/house_bound_linear_poly_product.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/house_bound_linear_poly_product.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/house_bound_linear_poly_product.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M34293.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/house_bound_linear_poly_product.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M34293.lean</code> · old module <code>P.M34293</code> · proposed module <code>Modules.house_bound_linear_poly_product</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">103 lines</span>
+    <span class="pill">4,943 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/matrix_dim.html">Modules/matrix_dim.lean</a> <span class="small muted">old: P/M57794.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/injective_mulVec_over_ring_of_int.html">Modules/injective_mulVec_over_ring_of_int.lean</a> <span class="small muted">old: P/M52716.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u269600"><span class="mini-kind">theorem</span> house_bound_linear_poly_product</a></li><li><a href="#u269601"><span class="mini-kind">theorem</span> house_bound_matrix_product_coefficients</a></li><li><a href="#u269602"><span class="mini-kind">theorem</span> house_bound_matrix_power_coefficients</a></li><li><a href="#u269603"><span class="mini-kind">theorem</span> exists_uniform_house_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u269600" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u269600">house_bound_linear_poly_product</a><code class="decl-old">w920300.v493898.w704916.w187976.w437601</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M34293.lean&amp;line=18">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem house_bound_linear_poly_product {P : (𝓞 L)[X]} {B c : ℝ}
+    (hP : ∀ n, NumberField.house ((P.coeff n : 𝓞 L) : L) ≤ B) (a b : 𝓞 L)
+    (hab : NumberField.house (a : L) + NumberField.house (b : L) ≤ c) (n : ℕ) :
+    NumberField.house (((P * (C a * X + C b)).coeff n : 𝓞 L) : L) ≤ B * c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w437601 {P : (𝓞 L)[X]} {B c : ℝ}
+    (hP : ∀ n, NumberField.house ((P.coeff n : 𝓞 L) : L) ≤ B) (a b : 𝓞 L)
+    (hab : NumberField.house (a : L) + NumberField.house (b : L) ≤ c) (n : ℕ) :
+    NumberField.house (((P * (C a * X + C b)).coeff n : 𝓞 L) : L) ≤ B * c</pre></details><div class="docstring"><p class="stmt">If all coefficients of P have house ≤ B and house(a)+house(b) ≤ c, then each coefficient of P*(aX+b) has house ≤ B*c.</p><p class="mean">House bound for coefficients of a polynomial multiplied by a linear polynomial.</p></div><div class="decl-meta small muted">lines 18–44 · proof 1228 B · sig 293 B · tags: number-field, house, polynomial, coefficient-bound</div></section><section class="decl" id="u269601" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u269601">house_bound_matrix_product_coefficients</a><code class="decl-old">w920300.v493898.w704916.w187976.w591015</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M34293.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem house_bound_matrix_product_coefficients {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) (𝓞 L)) {c : ℝ}
+    (hg : ∀ v, NumberField.house ((g v 0 0 : 𝓞 L) : L) + NumberField.house ((g v 0 1 : 𝓞 L) : L) ≤ c)
+    (s : Finset (Fin k)) : ∀ {P : (𝓞 L)[X]} {B : ℝ},
+    (∀ n, NumberField.house ((P.coeff n : 𝓞 L) : L) ≤ B) → ∀ n,
+    NumberField.house (((P * ∏ v ∈ s, w904492.matrix_row_to_poly (g v) 0).coeff n : 𝓞 L) : L) ≤ B * c ^ s.card</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w591015 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) (𝓞 L)) {c : ℝ}
+    (hg : ∀ v, NumberField.house ((g v 0 0 : 𝓞 L) : L) + NumberField.house ((g v 0 1 : 𝓞 L) : L) ≤ c)
+    (s : Finset (Fin k)) : ∀ {P : (𝓞 L)[X]} {B : ℝ},
+    (∀ n, NumberField.house ((P.coeff n : 𝓞 L) : L) ≤ B) → ∀ n,
+    NumberField.house (((P * ∏ v ∈ s, w904492.w881701 (g v) 0).coeff n : 𝓞 L) : L) ≤ B * c ^ s.card</pre></details><div class="docstring"><p class="stmt">If coefficients of P have house ≤ B and each matrix entry sum is ≤ c, then coefficients of P times a product of matrices have house ≤ B*c^|s|.</p><p class="mean">Extends house bound to products of matrix-valued polynomials over a finset.</p></div><div class="decl-meta small muted">lines 47–61 · proof 493 B · sig 440 B · tags: number-field, house, matrix, polynomial, coefficient-bound</div></section><section class="decl" id="u269602" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u269602">house_bound_matrix_power_coefficients</a><code class="decl-old">w920300.v493898.w704916.w187976.w954106</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M34293.lean&amp;line=64">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem house_bound_matrix_power_coefficients {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) (𝓞 L)) {c : ℝ}
+    (hg : ∀ v, NumberField.house ((g v 0 0 : 𝓞 L) : L) + NumberField.house ((g v 0 1 : 𝓞 L) : L) ≤ c)
+    (j : ℕ) : ∀ n,
+    NumberField.house ((((∏ v, w904492.matrix_row_to_poly (g v) 0) ^ j).coeff n : 𝓞 L) : L) ≤ c ^ (k * j)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w954106 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) (𝓞 L)) {c : ℝ}
+    (hg : ∀ v, NumberField.house ((g v 0 0 : 𝓞 L) : L) + NumberField.house ((g v 0 1 : 𝓞 L) : L) ≤ c)
+    (j : ℕ) : ∀ n,
+    NumberField.house ((((∏ v, w904492.w881701 (g v) 0) ^ j).coeff n : 𝓞 L) : L) ≤ c ^ (k * j)</pre></details><div class="docstring"><p class="stmt">If each matrix entry sum is ≤ c, then coefficients of the j-th power_smooth_curve_4 of a product of k_flat_polynomial_setup matrices have house ≤ c^{k_flat_polynomial_setup*j}.</p><p class="mean">House bound for coefficients of powers of products of 2×2 matrices.</p></div><div class="decl-meta small muted">lines 64–81 · proof 492 B · sig 321 B · tags: number-field, house, matrix, power-bound</div></section><section class="decl" id="u269603" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u269603">exists_uniform_house_bound</a><code class="decl-old">w920300.v493898.w704916.w187976.w234146</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M34293.lean&amp;line=83">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_uniform_house_bound (k H : ℕ) : ∃ C : ℝ, 1 ≤ C ∧ ∀ (E : h.matrix_family_structure k), E.H ≤ H → ∀ (b : ℕ) (r m : Fin (matrix_dim k b)),
+    NumberField.house ((power_product_matrix E b r m : 𝓞 L) : L) ≤ C ^ matrix_dim k b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w234146 (k H : ℕ) : ∃ C : ℝ, 1 ≤ C ∧ ∀ (E : h.w555175 k), E.H ≤ H → ∀ (b : ℕ) (r m : Fin (w779527 k b)),
+    NumberField.house ((w128421 E b r m : 𝓞 L) : L) ≤ C ^ w779527 k b</pre></details><div class="docstring"><p class="stmt">There exists C_construction_and_lipschitz_estimates ≥ 1 such that for all E with height ≤ H, all entries of a certain construction are bounded by C_construction_and_lipschitz_estimates^{f(k_flat_polynomial_setup,b)}.</p><p class="mean">Provides a uniform exponential house bound depending on parameters k_flat_polynomial_setup and b.</p></div><div class="decl-meta small muted">lines 83–106 · proof 1065 B · sig 208 B · tags: number-field, house, uniform-bound, existence</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u269600" data-anchor="u269600">house_bound_linear_poly_product</a><a href="#u269601" data-anchor="u269601">house_bound_matrix_product_coefficients</a><a href="#u269602" data-anchor="u269602">house_bound_matrix_power_coefficients</a><a href="#u269603" data-anchor="u269603">exists_uniform_house_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

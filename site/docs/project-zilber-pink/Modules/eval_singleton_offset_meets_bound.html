@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/eval_singleton_offset_meets_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/eval_singleton_offset_meets_bound.lean (project-zilber-pink; old path P/M36679.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M36679.lean" data-proposed="Modules/eval_singleton_offset_meets_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/eval_singleton_offset_meets_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/eval_singleton_offset_meets_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M36679.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/eval_singleton_offset_meets_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M36679.lean</code> · old module <code>P.M36679</code> · proposed module <code>Modules.eval_singleton_offset_meets_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">11 declarations</span>
+    <span class="pill">157 lines</span>
+    <span class="pill">9,360 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/bound_graded_ideal_witt_constructions.html">Modules/bound_graded_ideal_witt_constructions.lean</a> <span class="small muted">old: P/M69702.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/build_parameters_record.html">Modules/build_parameters_record.lean</a> <span class="small muted">old: P/M45850.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">11</span></h3><ul><li><a href="#u321676"><span class="mini-kind">theorem</span> strict_threshold_monotonicity</a></li><li><a href="#u321677"><span class="mini-kind">theorem</span> nonstrict_threshold_monotonicity</a></li><li><a href="#u321678"><span class="mini-kind">theorem</span> atom_eval_infimum_identity</a></li><li><a href="#u321679"><span class="mini-kind">theorem</span> eval_atom_meets_bound_instance</a></li><li><a href="#u321680"><span class="mini-kind">theorem</span> eval_preserves_lattice_ops</a></li><li><a href="#u321681"><span class="mini-kind">theorem</span> eval_singleton_offset_meets_bound</a></li><li><a href="#u321682"><span class="mini-kind">theorem</span> lower_bound_eval_a</a></li><li><a href="#u321683"><span class="mini-kind">theorem</span> lower_bound_eval_d</a></li><li><a href="#u321684"><span class="mini-kind">theorem</span> product_in_eval_k1</a></li><li><a href="#u321685"><span class="mini-kind">theorem</span> product_in_eval_k2</a></li><li><a href="#u321686"><span class="mini-kind">theorem</span> finrank_bound_by_dimension</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u321676" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321676">strict_threshold_monotonicity</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w846893.w196203</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem strict_threshold_monotonicity (h : Q ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p dep K ω γ) (hγ : γ &lt; γ&#x27;) : Q ∈ weight_lt_submodule_graded_ideal_witt_constructions_2 p dep K ω γ&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w196203 (h : Q ∈ w271546 p dep K ω γ) (hγ : γ &lt; γ&#x27;) : Q ∈ w240864 p dep K ω γ&#x27;</pre></details><div class="docstring"><p class="stmt">If Q belongs to the strict threshold set at_matrix_step_filtration_foundations level γ, it also belongs at_matrix_step_filtration_foundations any larger level γ&#x27; &gt; γ.</p><p class="mean">Shows the strict threshold family is monotone_iterated_sumset_valuation_filtration increasing in the threshold parameter.</p></div><div class="decl-meta small muted">lines 17–18 · proof 59 B · sig 106 B · tags: monotonicity, threshold, filter</div></section><section class="decl" id="u321677" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321677">nonstrict_threshold_monotonicity</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w846893.w911708</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem nonstrict_threshold_monotonicity (h : Q ∈ weight_lt_submodule_graded_ideal_witt_constructions_2 p dep K ω γ) (hγ : γ ≤ γ&#x27;) : Q ∈ weight_lt_submodule_graded_ideal_witt_constructions_2 p dep K ω γ&#x27;</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w911708 (h : Q ∈ w240864 p dep K ω γ) (hγ : γ ≤ γ&#x27;) : Q ∈ w240864 p dep K ω γ&#x27;</pre></details><div class="docstring"><p class="stmt">If Q belongs to the threshold set at_matrix_step_filtration_foundations level γ, it also belongs at_matrix_step_filtration_foundations any level γ&#x27; ≥ γ.</p><p class="mean">Shows the nonstrict threshold family is monotone_iterated_sumset_valuation_filtration increasing in the threshold parameter.</p></div><div class="decl-meta small muted">lines 20–21 · proof 59 B · sig 108 B · tags: monotonicity, threshold, filter</div></section><section class="decl" id="u321678" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321678">atom_eval_infimum_identity</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w846893.w353618</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=26">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem atom_eval_infimum_identity (z : w560388.w300491 ℤ) (T : Finset (Fin 7)) (θ : ℝ) :
+    w749805 p _ K N ((w689164.atom (w667447.t z T θ)).eval (submodule_map_from_constructors p K m N)) =
+      comap_submodule_graded_ideal_witt_constructions _ K (int_to_witt_vector p K z) (w502878 T) (θ * N) ⊓ w722469 p _ K N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w353618 (z : w560388.w300491 ℤ) (T : Finset (Fin 7)) (θ : ℝ) :
+    w749805 p _ K N ((w689164.atom (w667447.t z T θ)).eval (w723365 p K m N)) =
+      w084218 _ K (w664217 p K z) (w502878 T) (θ * N) ⊓ w722469 p _ K N</pre></details><div class="docstring"><p class="stmt">Evaluating a constructed atom at_matrix_step_filtration_foundations a specific point equals the infimum of a scaled value and a baseline quantity.</p><p class="mean">Computes the evaluation of an atom construction as an infimum involving scaling and a baseline.</p></div><div class="decl-meta small muted">lines 26–29 · proof 14 B · sig 240 B · tags: evaluation, infimum, atom, algebraic-construction</div></section><section class="decl" id="u321679" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321679">eval_atom_meets_bound_instance</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w846893.w365945</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=32">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_atom_meets_bound_instance (ω : Fin 7 → NNReal) (γ : ℝ) :
+    w749805 p _ K N ((w689164.atom (w667447.c ω γ)).eval (submodule_map_from_constructors p K m N)) =
+      weight_lt_submodule_graded_ideal_witt_constructions_2 p _ K (fun l =&gt; (ω l : ℝ)) (γ * N) ⊓ w722469 p _ K N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w365945 (ω : Fin 7 → NNReal) (γ : ℝ) :
+    w749805 p _ K N ((w689164.atom (w667447.c ω γ)).eval (w723365 p K m N)) =
+      w240864 p _ K (fun l =&gt; (ω l : ℝ)) (γ * N) ⊓ w722469 p _ K N</pre></details><div class="docstring"><p class="stmt">Evaluating a constructed polynomial atom at_matrix_step_filtration_foundations a specific point equals the meet_filtration_winding_number_lattice of two bounded polynomial constructions.</p><p class="mean">Key evaluation identity for polynomial atoms in the submodule framework.</p></div><div class="decl-meta small muted">lines 32–35 · proof 14 B · sig 214 B · tags: polynomial algebra, lattice operations, submodules</div></section><section class="decl" id="u321680" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321680">eval_preserves_lattice_ops</a><span class="pill private">private</span><code class="decl-old">w357961.w560388.w846893.w612362</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem eval_preserves_lattice_ops {α L : Type} [Lattice L] (f : α → L) (x y : w689164 α) :
+    (x ⊔ y).eval f = x.eval f ⊔ y.eval f ∧ (x ⊓ y).eval f = x.eval f ⊓ y.eval f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w612362 {α L : Type} [Lattice L] (f : α → L) (x y : w689164 α) :
+    (x ⊔ y).eval f = x.eval f ⊔ y.eval f ∧ (x ⊓ y).eval f = x.eval f ⊓ y.eval f</pre></details><div class="docstring"><p class="stmt">The eval function on polynomial structures preserves both join and meet_filtration_winding_number_lattice operations in a lattice.</p><p class="mean">Homomorphism property of eval with respect to lattice operations.</p></div><div class="decl-meta small muted">lines 37–39 · proof 19 B · sig 176 B · tags: lattice theory, polynomial algebra, algebra homomorphism</div></section><section class="decl" id="u321681" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321681">eval_singleton_offset_meets_bound</a><code class="decl-old">w357961.w560388.w846893.w532963</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_singleton_offset_meets_bound {γ : ℝ} :
+    w749805 p _ K N ((w016332.o γ).eval (submodule_map_from_constructors p K m N)) = weight_gt_submodule p _ K (w502878 {6}) (γ * N) ⊓ w722469 p _ K N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w532963 {γ : ℝ} :
+    w749805 p _ K N ((w016332.o γ).eval (w723365 p K m N)) = w518310 p _ K (w502878 {6}) (γ * N) ⊓ w722469 p _ K N</pre></details><div class="docstring"><p class="stmt">Evaluating a singleton-offset object parameterized by γ at_matrix_step_filtration_foundations a specific point equals the meet_filtration_winding_number_lattice of two bounded constructions.</p><p class="mean">Evaluation identity for singleton offset atoms in the submodule framework.</p></div><div class="decl-meta small muted">lines 41–44 · proof 51 B · sig 148 B · tags: polynomial algebra, lattice operations, submodules</div></section><section class="decl" id="u321682" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321682">lower_bound_eval_a</a><code class="decl-old">w357961.w560388.w846893.w656890</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lower_bound_eval_a (v : Fin 3) (e : ℕ) :
+    submodule_inf_intersection p K m v e (5 * c.θ * N) ⊓ w722469 p _ K N ≤ w749805 p _ K N ((c.a v e).eval (submodule_map_from_constructors p K m N))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w656890 (v : Fin 3) (e : ℕ) :
+    w496140 p K m v e (5 * c.θ * N) ⊓ w722469 p _ K N ≤ w749805 p _ K N ((c.a v e).eval (w723365 p K m N))</pre></details><div class="docstring"><p class="stmt">The meet_filtration_winding_number_lattice of two submodule constructions is bounded above by the evaluation of c.a v e at_matrix_step_filtration_foundations a specific point.</p><p class="mean">Provides a lower bound for evaluation of c.a in submodule lattice.</p></div><div class="decl-meta small muted">lines 46–54 · proof 274 B · sig 152 B · tags: algebra, module-theory, number-theory</div></section><section class="decl" id="u321683" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321683">lower_bound_eval_d</a><code class="decl-old">w357961.w560388.w846893.w118248</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=56">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem lower_bound_eval_d (v : Fin 3) :
+    submodule_inf_two_index p K m v (3 * (c.θ * N)) ⊓ w722469 p _ K N ≤ w749805 p _ K N ((c.d v).eval (submodule_map_from_constructors p K m N))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w118248 (v : Fin 3) :
+    w935308 p K m v (3 * (c.θ * N)) ⊓ w722469 p _ K N ≤ w749805 p _ K N ((c.d v).eval (w723365 p K m N))</pre></details><div class="docstring"><p class="stmt">The meet_filtration_winding_number_lattice of two submodule constructions is bounded above by the evaluation of c.d v at_matrix_step_filtration_foundations a specific point.</p><p class="mean">Provides a lower bound for evaluation of c.d in submodule lattice.</p></div><div class="decl-meta small muted">lines 56–64 · proof 296 B · sig 140 B · tags: algebra, module-theory, number-theory</div></section><section class="decl" id="u321684" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321684">product_in_eval_k1</a><code class="decl-old">w357961.w560388.w846893.w244951</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_in_eval_k1 {l T s ρ : ℝ} (hθ : 0 ≤ c.θ * N) (ha : c.w230125 ≤ 1) (hb : c.transition_from_sum_type ≤ 1)
+    (hT : 0 ≤ T * (l + s))
+    (hg : ∀ e : ℕ, 1 ≤ e → e ≤ c.r₀ ^ 2 →
+      (c.g e + 4 * c.θ) * N + 5 * c.θ * N + (e + m + 1) * (5 * c.θ * N) + 1 ≤
+      T * ((e - 1) * l - s * e))
+    (hγ : (c.w230125 + c.transition_from_sum_type) * (T * (l + s)) + 4 * (c.θ * N) &lt; c.γ₁ * N)
+    (hN : ((c.r₀ ^ 2 : ℕ) + 1) * (2 * (T * (l + s))) + ρ &lt; N)
+    {P : v129527 K (const_fin_fun 2 (m + 1))} (hP : P ∈ w516496 p K m (c.r₀ ^ 2) l T s) {R : v129527 K (special_index_seq (m + 1))}
+    (h1 : R ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K 1 ρ) (h2 : R ∈ weight_lt_submodule_graded_ideal_witt_constructions_2 p _ K (w502878 {4, 5, 6}) (c.θ * N))
+    (h3 : R ∈ weight_le_submodule_graded_ideal_witt_constructions_2 p _ K (w502878 {0, 1}) (4 * (c.θ * N))) :
+    v602423 p K m P * R ∈ w749805 p _ K N (c.k₁.eval (submodule_map_from_constructors p K m N))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w244951 {l T s ρ : ℝ} (hθ : 0 ≤ c.θ * N) (ha : c.w230125 ≤ 1) (hb : c.w683657 ≤ 1)
+    (hT : 0 ≤ T * (l + s))
+    (hg : ∀ e : ℕ, 1 ≤ e → e ≤ c.r₀ ^ 2 →
+      (c.g e + 4 * c.θ) * N + 5 * c.θ * N + (e + m + 1) * (5 * c.θ * N) + 1 ≤
+      T * ((e - 1) * l - s * e))
+    (hγ : (c.w230125 + c.w683657) * (T * (l + s)) + 4 * (c.θ * N) &lt; c.γ₁ * N)
+    (hN : ((c.r₀ ^ 2 : ℕ) + 1) * (2 * (T * (l + s))) + ρ &lt; N)
+    {P : v129527 K (w158898 2 (m + 1))} (hP : P ∈ w516496 p K m (c.r₀ ^ 2) l T s) {R : v129527 K (w949607 (m + 1))}
+    (h1 : R ∈ w271546 p _ K 1 ρ) (h2 : R ∈ w240864 p _ K (w502878 {4, 5, 6}) (c.θ * N))
+    (h3 : R ∈ w271546 p _ K (w502878 {0, 1}) (4 * (c.θ * N))) :
+    v602423 p K m P * R ∈ w749805 p _ K N (c.k₁.eval (w723365 p K m N))</pre></details><div class="docstring"><p class="stmt">Under numerous parameter constraints, the product of P and R lies in the evaluation of c.k₁ at_matrix_step_filtration_foundations a specific point.</p><p class="mean">Membership result for a product of polynomials in a constructed ideal.</p></div><div class="decl-meta small muted">lines 66–104 · proof 1961 B · sig 810 B · tags: polynomial, membership, product, ideal</div></section><section class="decl" id="u321685" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321685">product_in_eval_k2</a><code class="decl-old">w357961.w560388.w846893.w966261</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=106">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_in_eval_k2 {l T s : ℝ} {h : MvPolynomial (Fin 2) K} {δ G G&#x27; : ℕ}
+    (h0 : h ≠ 0) (hh : h.IsHomogeneous δ)
+    (hδ : δ ≤ G&#x27;) (hG : δ + G ≤ 2 * G&#x27;) (hc : w199037 p _ K h ∈ span_product_submodule p K m (c.r₀ ^ 2) l T s δ)
+    (hθ : 0 ≤ c.θ * N) (ha : c.w230125 ≤ 3 / 5) (hb : c.transition_from_sum_type ≤ 3 / 5) (hT : 0 ≤ T * (l + s))
+    (hg : ∀ e : ℕ, 1 ≤ e → e ≤ c.r₀ ^ 2 →
+      (c.g e + 4 * c.θ) * N + 5 * c.θ * N + (e + m + 1) * (5 * c.θ * N) + 1 ≤
+      T * ((e - 1) * l - s * e))
+    (hγ : (c.w230125 + c.transition_from_sum_type) * (T * (l + s)) + 4 * (c.θ * N) &lt; c.γ₁ * N)
+    (hN : ((c.r₀ ^ 2 : ℕ) + 1) * (2 * (T * (l + s))) + (2 * G&#x27; + c.θ * N) &lt; N)
+    (hg₂ : (c.g₂ + 2 * c.θ) * N + 3 * (c.θ * N) &lt; G) (w880602 : 3 / 5 * (2 * G&#x27;) + c.θ * N ≤ c.γ₂ * N)
+    {Q : v129527 K (special_index_seq (m + 1))} (hQ : Q ∈ weight_lt_submodule_graded_ideal_witt_constructions_2 p _ K 1 (c.θ * N)) :
+    w857780 p K m G&#x27; * Q ∈ w749805 p _ K N (c.k₂.eval (submodule_map_from_constructors p K m N))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w966261 {l T s : ℝ} {h : MvPolynomial (Fin 2) K} {δ G G&#x27; : ℕ}
+    (h0 : h ≠ 0) (hh : h.IsHomogeneous δ)
+    (hδ : δ ≤ G&#x27;) (hG : δ + G ≤ 2 * G&#x27;) (hc : w199037 p _ K h ∈ w693388 p K m (c.r₀ ^ 2) l T s δ)
+    (hθ : 0 ≤ c.θ * N) (ha : c.w230125 ≤ 3 / 5) (hb : c.w683657 ≤ 3 / 5) (hT : 0 ≤ T * (l + s))
+    (hg : ∀ e : ℕ, 1 ≤ e → e ≤ c.r₀ ^ 2 →
+      (c.g e + 4 * c.θ) * N + 5 * c.θ * N + (e + m + 1) * (5 * c.θ * N) + 1 ≤
+      T * ((e - 1) * l - s * e))
+    (hγ : (c.w230125 + c.w683657) * (T * (l + s)) + 4 * (c.θ * N) &lt; c.γ₁ * N)
+    (hN : ((c.r₀ ^ 2 : ℕ) + 1) * (2 * (T * (l + s))) + (2 * G&#x27; + c.θ * N) &lt; N)
+    (hg₂ : (c.g₂ + 2 * c.θ) * N + 3 * (c.θ * N) &lt; G) (w880602 : 3 / 5 * (2 * G&#x27;) + c.θ * N ≤ c.γ₂ * N)
+    {Q : v129527 K (w949607 (m + 1))} (hQ : Q ∈ w240864 p _ K 1 (c.θ * N)) :
+    w857780 p K m G&#x27; * Q ∈ w749805 p _ K N (c.k₂.eval (w723365 p K m N))</pre></details><div class="docstring"><p class="stmt">Under numerous parameter constraints, a scaled polynomial Q lies in the evaluation of c.k₂ at_matrix_step_filtration_foundations a specific point.</p><p class="mean">Membership result for a scaled polynomial in a constructed ideal.</p></div><div class="decl-meta small muted">lines 106–142 · proof 1789 B · sig 947 B · tags: polynomial, membership, scaling, ideal</div></section><section class="decl" id="u321686" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u321686">finrank_bound_by_dimension</a><code class="decl-old">w357961.w560388.w846893.w374063</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M36679.lean&amp;line=145">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finrank_bound_by_dimension {b : Submodule K (filtration_dual p (special_index_seq (m + 1)) K N)} {F : v129527 K (special_index_seq (m + 1))}
+    {y : w300491 p (Fin 7) K} {θ : ℝ}
+    (hF : ev K _ y F ≠ 0) (hb : ∀ Q ∈ weight_lt_submodule_graded_ideal_witt_constructions_2 p _ K 1 θ, F * Q ∈ w749805 p _ K N b) :
+    (Module.finrank K (weight_lt_submodule_graded_ideal_witt_constructions_2 p (special_index_seq (m + 1)) K 1 θ) : ℝ) ≤
+      relative_rank_complement (w181772 p _ K N (comap_submodule_graded_ideal_witt_constructions _ K y (w502878 Finset.univ) θ)) b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w374063 {b : Submodule K (w461399 p (w949607 (m + 1)) K N)} {F : v129527 K (w949607 (m + 1))}
+    {y : w300491 p (Fin 7) K} {θ : ℝ}
+    (hF : ev K _ y F ≠ 0) (hb : ∀ Q ∈ w240864 p _ K 1 θ, F * Q ∈ w749805 p _ K N b) :
+    (Module.finrank K (w240864 p (w949607 (m + 1)) K 1 θ) : ℝ) ≤
+      w850890 (w181772 p _ K N (w084218 _ K y (w502878 Finset.univ) θ)) b</pre></details><div class="docstring"><p class="stmt">The finite rank of an opaque module_canonical_heights is bounded above by an opaque dimension function of a submodule.</p><p class="mean">Bounds finite rank via a dimension function on submodules.</p></div><div class="decl-meta small muted">lines 145–167 · proof 954 B · sig 383 B · tags: algebra, module-theory, linear-algebra</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u321676" data-anchor="u321676">strict_threshold_monotonicity</a><a href="#u321677" data-anchor="u321677">nonstrict_threshold_monotonicity</a><a href="#u321678" data-anchor="u321678">atom_eval_infimum_identity</a><a href="#u321679" data-anchor="u321679">eval_atom_meets_bound_instance</a><a href="#u321680" data-anchor="u321680">eval_preserves_lattice_ops</a><a href="#u321681" data-anchor="u321681">eval_singleton_offset_meets_bound</a><a href="#u321682" data-anchor="u321682">lower_bound_eval_a</a><a href="#u321683" data-anchor="u321683">lower_bound_eval_d</a><a href="#u321684" data-anchor="u321684">product_in_eval_k1</a><a href="#u321685" data-anchor="u321685">product_in_eval_k2</a><a href="#u321686" data-anchor="u321686">finrank_bound_by_dimension</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

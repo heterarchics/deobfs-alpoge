@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-13__AbcInequalityFields · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-13__AbcInequalityFields.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-13__AbcInequalityFields</code> · <strong>Project:</strong> <a href="../dossiers/project-13.html">project-13</a> ·
+<strong>Statement:</strong> <a href="../cards/AbcInequalityFields.html">AbcInequalityFields</a></p>
+<p class="small"><a href="../assets/files/outlines/project-13__AbcInequalityFields.md">Outline MD</a> · <a href="../assets/files/outlines/project-13__AbcInequalityFields.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-13__AbcInequalityFields.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-13__AbcInequalityFields — proof reading</h1>
+<h2>Statement</h2>
+<p>The public theorem <code>AbcInequalityFields.Statement</code> is the conjunction of three ABC-style inequalities for number fields. (i) <code>SharpInequalityAllDegrees</code>: for every degree d and every n, every number field F of degree d and every x ≠ 0,1 in F satisfies absoluteLogHeight x ≤ (1 + 1/(n+1))·(logarithmicRadical x + log|disc F|/d) + C, with the triply-exponential constant C = 2^2^2^A, A = (d+3)!^(80(d+1))·(n+2)^(d+1). (ii) <code>SharpInequalityFixedDegree</code>: the same shape with the doubly-exponential constant C = 2^2^B, B = (d+3)!^160·(n+2)^2. (iii) <code>InequalityFixedDegree</code>: for every t, number field F and x ≠ 0,1, absoluteLogHeight x ≤ (1 + 1/(t+1))·logarithmicRadical x + tower 2 (2^16(t+2))·(log|disc F|/[F:ℚ] + (1 + log[F:ℚ])^(2^(2^13(t+2)))). Here absoluteLogHeight x = logHeight₁ x / [F:ℚ], logarithmicRadical x is the [F:ℚ]-normalized sum of log(absNorm v) over height-one places v where x or x−1 has non-unit valuation, and tower h x is the h-fold power tower 2^2^…^x.</p>
+<h2>Proof sketch</h2>
+<p><strong>Step 0 (definitions).</strong> <code>absoluteLogHeight x = logHeight₁ x / finrank ℚ F</code>; <code>logarithmicRadical x</code> is the finsum over <code>HeightOneSpectrum (𝓞 F)</code> of <code>log (Ideal.absNorm v.asIdeal)</code> restricted to places where <code>v x ≠ 1 ∨ v (x-1) ≠ 1</code>, divided by <code>finrank ℚ F</code>; <code>tower 0 x = x</code>, <code>tower (h+1) x = 2 ^ tower h x</code>. <code>SharpInequalityAt d ε C</code> is the predicate ht(x) ≤ (1+ε)(radical(x) + log|disc F|/d) + C for all degree-d fields and x ≠ 0,1.</p>
+<p><strong>Step 1 (anchor bridge, boilerplate).</strong> <code>w490576.w685450</code> proves by <code>⟨rfl,…⟩</code> that each public definition is <em>definitionally equal</em> to its internal twin (<code>ht</code>, <code>w647290</code>, <code>w719260</code>, <code>w725609</code>, <code>w247849</code>, <code>w754962</code>, <code>w311916</code>). <code>w490576.w118672</code> then shows by <code>rfl</code> that <code>Statement</code> unfolds to the conjunction of <code>w351061.w247849</code>, <code>w439130.w078010.w754962</code> and <code>w439130.w906888.v992012.w311916</code>. These two are pure restatement/bridging lemmas.</p>
+<p><strong>Step 2 (glue).</strong> <code>w490576.w765667 : Statement</code> is the anonymous constructor <code>⟨w180504 w290036, w681638, w737428⟩</code>, i.e. the three branches below.</p>
+<p><strong>Branch (i), all degrees.</strong> (3) <code>w439130.v274497.w290036 : w104713</code> is just the projection <code>v176675.2</code>, where <code>v176675</code> is produced by the assembly theorem <code>w439130.v274497.w929018</code> from ~24 component theorems (w000807, w198555, w010710, …, w475354). <code>w104713</code> states <code>∀ r n, w412950 r n (tower 3 A) (tower 2 A)</code> with <code>A = (r+3)!^(80(r+1))·(n+2)^(r+1)</code>; <code>w412950</code> is the <em>relative</em> ABC inequality for extensions k ⊆ F, with error term <code>C·(log|disc k|/[k:ℚ] + (1+log[k:ℚ])^E)</code>. (4) <code>w439130.v274497.w180504 (h : w104713) : w247849</code> specializes the master statement to k = ℚ: apply <code>h d n ℚ F hF x h₀ h₁</code>, rewrite <code>hF</code>, then <code>simpa [discr_rat, w719260]</code>. Since <code>discr ℚ = 1</code> and <code>finrank ℚ ℚ = 1</code>, the C-term collapses to <code>C·1 = C</code>, and <code>tower 3 A = 2^2^2^A</code>, giving exactly <code>SharpInequalityAllDegrees</code>.</p>
+<p><strong>Branch (ii), fixed degree.</strong> (5) <code>w439130.w078010.w652370 : w836271</code> is a large structure instance (≈24 fields). <code>w439130.w078010.w179407 (s : w836271) : w968224</code> derives the master fixed-degree bound <code>∀ r n, w412950 r n (2^2^B) (2^B)</code>, <code>B = (r+3)!^160·(n+2)^2</code>, from any such structure via a fibre/induction argument. <code>w343941 := w179407 w652370</code>. (6) <code>w981245 (h : w968224) : w754962</code> again specializes to k = ℚ (<code>simpa [discr_rat]</code>), and <code>w681638 := w981245 w343941</code> gives <code>SharpInequalityFixedDegree</code>.</p>
+<p><strong>Branch (iii), bounded degree.</strong> (7) The slope hypothesis <code>w175935</code> is supplied by <code>w439130.w906888.v992012.w282740</code>, built by applying the large constructor <code>w014521</code> (adelic structure main theorem) to a long list of auxiliary theorems; <code>w014521</code> itself is a long proof that extracts the approximation conclusion <code>w561528</code> from the closure structure <code>st : w836271</code> (instance <code>w652370</code> in namespace <code>w906888.w682013.v992012</code>) plus arithmetic/extension data. (8) The base inequality <code>w566086 (t) : w172014 (1/(t+1)) (w989263 t) (w323962 t)</code> is <code>w229356 (w114651 slope le_rfl (t+1))</code>, using the small constants <code>specialized_threshold_t</code> and <code>specialized_nat_value</code>. (9) <code>w205976 (slope) (t) : w172014 (1/(t+1)) (2^(2^13(t+2))) (tower 2 (2^16(t+2)))</code> upgrades the constants: it trans-composes <code>w566086</code> with <code>add_le_add le_rfl (…)</code>, where the C-upgrade uses monotonicity <code>.2.1</code> of <code>w539082</code> together with <code>w803778 : w323962 t ≤ tower 2 (2^16(t+2))</code>, and the E-upgrade uses <code>.2.2.2.1</code> of <code>w539082</code> together with <code>w489944 : w989263 t ≤ 2^(2^13(t+2))</code>. (<code>w539082</code> records that <code>0 ≤ w836812 F</code>, that <code>v538031 E C F</code> is monotone in C, that <code>C ≤ v538031 E C F</code>, and that <code>c ≤ E</code> implies <code>C·((1+log d)^c + w836812 F) ≤ v538031 E C F</code>.) (10) <code>w737428 : w311916</code> applies <code>w205976 w282740</code> and finishes with <code>rwa [v538031, add_comm _ (w836812 F)]</code>, matching the public <code>InequalityFixedDegree</code>.</p>
+<p><strong>Step 3 (assembly).</strong> The three components are combined by the anonymous constructor in <code>w490576.w765667</code> to prove <code>Statement</code>.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w490576.w765667</code> — AbcInequalityFields.Statement holds, as ⟨w180504 w290036, w681638, w737428⟩. <em>(Top-level glue theorem; packages the three branches into the conjunction.)</em></li>
+<li><code>w490576.w685450</code> — Each public definition equals its internal twin by rfl. <em>(Definitional bridge between public names and the internal spine (boilerplate).)</em></li>
+<li><code>w490576.w118672</code> — Statement = (type_of% (w180504 w290036)) ∧ (type_of% w681638) ∧ (type_of% w737428), by rfl. <em>(Shows the goal decomposes into the three internal propositions (boilerplate).)</em></li>
+<li><code>w439130.v274497.w290036</code> — w104713 (master all-degrees statement with tower constants) holds; proof is v176675.2. <em>(Branch (i) input: second projection of the conjunction assembled by w929018.)</em></li>
+<li><code>w439130.v274497.w929018</code> — From four hypothesis bundles (≈24 component theorems) derives (∀ r n, w412950 r n (w236386 r n) (w497112 r n)) ∧ w104713. <em>(The real engine of branch (i): a fibre/induction argument producing the explicit-constants master statement.)</em></li>
+<li><code>w439130.v274497.w180504</code> — w104713 → w351061.w247849 (SharpInequalityAllDegrees), by specializing to k = ℚ and simplifying with discr_rat and the tower definition. <em>(Branch (i) reduction: collapses the relative error term to the constant C.)</em></li>
+<li><code>w439130.w078010.w179407</code> — Any instance s : w836271 yields w968224 (master fixed-degree statement with constants 2^2^B, 2^B). <em>(Branch (ii) engine: derives the fixed-degree bound from the structure.)</em></li>
+<li><code>w439130.w078010.w652370</code> — w836271 is inhabited (explicit ≈24-field structure instance). <em>(Supplies the input to w179407 in branch (ii).)</em></li>
+<li><code>w439130.w078010.w343941</code> — w968224 := w179407 w652370. <em>(Branch (ii) master statement.)</em></li>
+<li><code>w439130.w078010.w981245</code> — w968224 → w754962 (SharpInequalityFixedDegree), by specializing to k = ℚ via discr_rat. <em>(Branch (ii) reduction.)</em></li>
+<li><code>w439130.w078010.w681638</code> — w754962 := w981245 w343941. <em>(Branch (ii) glue: composition of the two previous steps.)</em></li>
+<li><code>w439130.w906888.v992012.w282740</code> — The slope hypothesis w175935 holds, via w014521 applied to a long list of auxiliary theorems. <em>(Branch (iii) input: the adelic-structure main theorem.)</em></li>
+<li><code>w439130.w906888.v033979.w566086</code> — w172014 (1/(t+1)) (w989263 t) (w323962 t), i.e. the base inequality with small constants. <em>(Branch (iii) base inequality.)</em></li>
+<li><code>w439130.w906888.v033979.w539082</code> — Monotonicity facts for the error term v538031: 0 ≤ w836812 F; monotone in C; C ≤ v538031; c ≤ E ⇒ C·((1+log d)^c + w836812 F) ≤ v538031 E C F; nonnegativity. <em>(Technical toolbox used to upgrade the constants in w205976.)</em></li>
+<li><code>w439130.w906888.v033979.w803778</code> — w323962 t ≤ tower 2 (2^16·(t+2)) (collatz_iterate_bound). <em>(C-upgrade inequality for branch (iii).)</em></li>
+<li><code>w439130.w906888.v033979.w489944</code> — w989263 t ≤ 2^(2^13·(t+2)) (height_exponential_bound). <em>(E-upgrade inequality for branch (iii).)</em></li>
+<li><code>w439130.w906888.v033979.w205976</code> — w172014 (1/(t+1)) (2^(2^13(t+2))) (tower 2 (2^16(t+2))), by trans-composing w566086 with the monotonicity upgrades. <em>(Branch (iii) core: constant upgrade.)</em></li>
+<li><code>w439130.w906888.v992012.w737428</code> — w311916 (InequalityFixedDegree) := w205976 w282740, rewritten with v538031 and add_comm. <em>(Branch (iii) glue: matches the public statement.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding (rfl) to identify public definitions with internal twins and decompose the conjunction.</li>
+<li>Specialization to the base field ℚ (discr_rat, finrank ℚ ℚ = 1) to collapse the relative ABC error term C·(log|disc k|/[k:ℚ] + (1+log[k:ℚ])^E) to the constant C.</li>
+<li>Monotonicity of the real error term v538031 in its natural-number parameters C and E (theorem w539082) to upgrade constants.</li>
+<li>Anonymous-constructor assembly of a three-fold conjunction from three independently proved components.</li>
+<li>Large structure instances (w836271) fed into uniform derivation theorems (w179407, w014521); the heavy mathematical content (adelic/Frobenius machinery, fibre induction over ~24 component theorems) is hidden inside w929018, w179407 and w014521.</li>
+<li>One-line tactic wrappers: simpa [discr_rat, tower] for the ℚ-specialization, rwa [v538031, add_comm] for the final rewrite.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w490576.w685450 and w490576.w118672 are pure rfl restatements; they add no mathematical content and could be omitted since the definitions are already definitionally equal.</li>
+<li>w439130.v274497.w290036 is just the projection v176675.2; w439130.w078010.w681638 is just the composition w981245 w343941; both are trivial wrappers.</li>
+<li>w180504, w981245 and w737428 are one-line tactic proofs (simpa/rwa); the substance lies in the master statements w104713, w968224 and w175935.</li>
+<li>The genuinely deep content is concentrated in w929018 (branch i, ~24 components), w179407 + w652370 (branch ii) and w014521 + w282740 (branch iii); the top-level file is mostly glue.</li>
+<li>w539082 is a five-fold conjunction whose components are used by projection (.2.1, .2.2.2.1); this is a verbose but harmless packaging of elementary monotonicity facts.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w490576.w685450</code> — Pure rfl bridge; the definitional equalities hold by rfl anyway, so the lemma can be deleted and the proof written directly in terms of the internal names.</li>
+<li><code>w490576.w118672</code> — Redundant rfl decomposition of Statement; the anonymous constructor in w765667 already typechecks against Statement.</li>
+<li><code>w439130.v274497.w290036</code> — Trivial projection v176675.2; can be inlined at its use site.</li>
+<li><code>w439130.w078010.w681638</code> — Trivial composition w981245 w343941; can be inlined.</li>
+<li><code>w439130.w906888.v033979.w566086</code> — The body w229356 (w114651 slope le_rfl (t+1)) goes through two wrapper theorems; the base inequality could be stated more directly.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>Branch (ii): the internal structure of w836271 and of the derivation w179407 (fibre/induction argument) is not expanded; only its output type w968224 is confirmed.</li>
+<li>Branch (iii): the hypotheses of w014521 (arithmetic data, extension data, Frobenius rank preservation, good bounds, box-twist conditions) are opaque; the derivation of the slope hypothesis w175935 from w282740 is taken as given.</li>
+<li>The definitions of specialized_threshold_t (w989263) and specialized_nat_value (w323962) in terms of tower_exponent_bound and w653877 are not seen; only their comparison with the final constants via w803778 and w489944 is established.</li>
+<li>The assembly w929018 and the ~24 component theorems feeding v176675 are not individually verified here; only their output types are confirmed.</li>
+<li>The exact shape of the helper term inside w412950 (which reduces to C when k = ℚ) is known only through the specialization steps in w180504 and w981245.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

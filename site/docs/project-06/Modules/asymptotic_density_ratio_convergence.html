@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/asymptotic_density_ratio_convergence.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/asymptotic_density_ratio_convergence.lean (project-06; old path P/M33273.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M33273.lean" data-proposed="Modules/asymptotic_density_ratio_convergence.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/asymptotic_density_ratio_convergence.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/asymptotic_density_ratio_convergence.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M33273.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/asymptotic_density_ratio_convergence.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M33273.lean</code> · old module <code>P.M33273</code> · proposed module <code>Modules.asymptotic_density_ratio_convergence</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">101 lines</span>
+    <span class="pill">6,771 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M33273.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/sub_unit_bound_at_most_one.html">Modules/sub_unit_bound_at_most_one.lean</a> <span class="small muted">old: P/M31322.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/lam_log_product_tendsto_atTop.html">Modules/lam_log_product_tendsto_atTop.lean</a> <span class="small muted">old: P/M03955.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u41934"><span class="mini-kind">theorem</span> asymptotic_density_ratio_convergence</a></li><li><a href="#u41935"><span class="mini-kind">theorem</span> supermodularity_step_sum_inequality</a></li><li><a href="#u41936"><span class="mini-kind">theorem</span> subadditive_upper_bound_at_atom</a></li><li><a href="#u41937"><span class="mini-kind">theorem</span> subadditive_upper_bound_at_basis</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u41934" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u41934">asymptotic_density_ratio_convergence</a><code class="decl-old">w357961.w243668.w639285</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M33273.lean&amp;line=19">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem asymptotic_density_ratio_convergence (hl : w077896 σ lam) {r&#x27; r : ℕ → ℕ} {x : ℕ → ℚ} {ξ : ℝ≥0}
+    (h : ∀ J, A.w152852 (y J) ∧ A.w152852 (z J) ∧ shifted_monomial_map.is_step_function_matrix_step_filtration_foundations (y J) (r&#x27; J) ∧ shifted_monomial_map.is_step_function_matrix_step_filtration_foundations (z J) (r J) ∧
+      r&#x27; J ≤ c * lam J ∧ r J ≤ c * lam J ∧ 1 ≤ |x J|)
+    (hx : Tendsto (fun J =&gt; lam J * Real.log |(x J : ℝ)| / σ.u J) σ.𝒰 (𝓝 ξ)) :
+    Tendsto (fun J =&gt; d.w731718 (y J) (z J) (r&#x27; J) (r J) (x J) / (lam J * σ.u J)) σ.𝒰
+      (𝓝 ((v485645 R 𝔘).b (v500975 𝔘 lam y) ((v485645 R 𝔘).v885041 (ξ • v500975 𝔘 lam z))))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w639285 (hl : w077896 σ lam) {r&#x27; r : ℕ → ℕ} {x : ℕ → ℚ} {ξ : ℝ≥0}
+    (h : ∀ J, A.w152852 (y J) ∧ A.w152852 (z J) ∧ w904492.w327685 (y J) (r&#x27; J) ∧ w904492.w327685 (z J) (r J) ∧
+      r&#x27; J ≤ c * lam J ∧ r J ≤ c * lam J ∧ 1 ≤ |x J|)
+    (hx : Tendsto (fun J =&gt; lam J * Real.log |(x J : ℝ)| / σ.u J) σ.𝒰 (𝓝 ξ)) :
+    Tendsto (fun J =&gt; d.w731718 (y J) (z J) (r&#x27; J) (r J) (x J) / (lam J * σ.u J)) σ.𝒰
+      (𝓝 ((v485645 R 𝔘).b (v500975 𝔘 lam y) ((v485645 R 𝔘).v885041 (ξ • v500975 𝔘 lam z))))</pre></details><div class="docstring"><p class="stmt">Under growth and convergence conditions, a normalized distance ratio converges to a scaled bilinear form.</p><p class="mean">Proves convergence of a normalized distance ratio in an asymptotic setting.</p></div><div class="decl-meta small muted">lines 19–32 · proof 637 B · sig 568 B · tags: asymptotics, convergence, density, number-theory</div></section><section class="decl" id="u41935" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u41935">supermodularity_step_sum_inequality</a><code class="decl-old">w357961.w243668.w820148</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M33273.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem supermodularity_step_sum_inequality {ι : Type} [Fintype ι] {S₀ : A.M.Sub ι} {t : Matrix Unit ι ℚ} (h₀ : A.v968609 S₀)
+    (ht : (S₀.map t : A.M.Sub Unit) = ⊤) {y z : A.M.F} {r : ℕ} (hr : 1 ≤ r) (w971534 : A.w152852 y) (w001209 : A.w152852 z)
+    (hy : shifted_monomial_map.is_step_function_matrix_step_filtration_foundations y r) (hz : shifted_monomial_map.is_step_function_matrix_step_filtration_foundations z r) :
+    ∑ i ∈ Finset.Ioc (-(r : ℤ)) r, d.w592511 S₀ t (y.step i) + ∑ i ∈ Finset.Ioc (-(r : ℤ)) r, d.w592511 S₀ t (z.step i) -
+        d.joint_deficiency y z - 24 * w894435 r * (4 * Fintype.card ι) ≤
+      ∑ i ∈ Finset.Ioc (-((r + r : ℕ) : ℤ)) (r + r : ℕ), d.w592511 S₀ t ((y ⊞₂ z).step i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w820148 {ι : Type} [Fintype ι] {S₀ : A.M.Sub ι} {t : Matrix Unit ι ℚ} (h₀ : A.v968609 S₀)
+    (ht : (S₀.map t : A.M.Sub Unit) = ⊤) {y z : A.M.F} {r : ℕ} (hr : 1 ≤ r) (w971534 : A.w152852 y) (w001209 : A.w152852 z)
+    (hy : w904492.w327685 y r) (hz : w904492.w327685 z r) :
+    ∑ i ∈ Finset.Ioc (-(r : ℤ)) r, d.w592511 S₀ t (y.step i) + ∑ i ∈ Finset.Ioc (-(r : ℤ)) r, d.w592511 S₀ t (z.step i) -
+        d.w354763 y z - 24 * w894435 r * (4 * Fintype.card ι) ≤
+      ∑ i ∈ Finset.Ioc (-((r + r : ℕ) : ℤ)) (r + r : ℕ), d.w592511 S₀ t ((y ⊞₂ z).step i)</pre></details><div class="docstring"><p class="stmt">A sum inequality_vojta_tower_bounds relates step-function evaluations of y, z, and their join over a finite index set.</p><p class="mean">Establishes a supermodularity-type inequality_vojta_tower_bounds for step-function sums.</p></div><div class="decl-meta small muted">lines 34–49 · proof 762 B · sig 613 B · tags: inequality, supermodularity, matrix, sum</div></section><section class="decl" id="u41936" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u41936">subadditive_upper_bound_at_atom</a><code class="decl-old">w357961.w243668.w598690</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M33273.lean&amp;line=51">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem subadditive_upper_bound_at_atom (hl : w077896 σ lam) (hc : 1 ≤ c) (hy : A.w493815 lam c y) (hz : A.w493815 lam c z) {κ : ℝ}
+    (h : ∀ᶠ J in (σ.𝒰 : Filter ℕ), d.joint_deficiency (y J) (z J) ≤ κ * (lam J * σ.u J))
+    {n : R.C.X} (hn : n ∈ upper_range_set R) (h0 : R.C.tow738040.w907786 n.pt.1 = 0) :
+    (v485645 R 𝔘).b (v500975 𝔘 lam y) n + (v485645 R 𝔘).b (v500975 𝔘 lam z) n - κ ≤
+      (v485645 R 𝔘).b (v500975 𝔘 lam y ⊞₂ v500975 𝔘 lam z) n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w598690 (hl : w077896 σ lam) (hc : 1 ≤ c) (hy : A.w493815 lam c y) (hz : A.w493815 lam c z) {κ : ℝ}
+    (h : ∀ᶠ J in (σ.𝒰 : Filter ℕ), d.w354763 (y J) (z J) ≤ κ * (lam J * σ.u J))
+    {n : R.C.X} (hn : n ∈ v566686 R) (h0 : R.C.tow738040.w907786 n.pt.1 = 0) :
+    (v485645 R 𝔘).b (v500975 𝔘 lam y) n + (v485645 R 𝔘).b (v500975 𝔘 lam z) n - κ ≤
+      (v485645 R 𝔘).b (v500975 𝔘 lam y ⊞₂ v500975 𝔘 lam z) n</pre></details><div class="docstring"><p class="stmt">Under a distance bound κ·(λ·u), the sum of two evaluations minus κ is bounded above by the evaluation at_matrix_step_filtration_foundations their join.</p><p class="mean">Subadditivity estimate for evaluations at_matrix_step_filtration_foundations an atom in a filter-based setting.</p></div><div class="decl-meta small muted">lines 51–88 · proof 2120 B · sig 462 B · tags: subadditivity, filter, measure, bound</div></section><section class="decl" id="u41937" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u41937">subadditive_upper_bound_at_basis</a><code class="decl-old">w357961.w243668.w023735</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M33273.lean&amp;line=90">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem subadditive_upper_bound_at_basis (hl : w077896 σ lam) (hy : A.w493815 lam c y) (hz : A.w493815 lam c z) {κ : ℝ}
+    (h : ∀ᶠ J in (σ.𝒰 : Filter ℕ), d.joint_deficiency (y J) (z J) ≤ κ * (lam J * σ.u J))
+    (n) (hn : n ∈ (v485645 R 𝔘).B) (h0 : (v485645 R 𝔘).w907786 n = 0) :
+    (v485645 R 𝔘).b (v500975 𝔘 lam y) n + (v485645 R 𝔘).b (v500975 𝔘 lam z) n - κ ≤
+      (v485645 R 𝔘).b (v500975 𝔘 lam y ⊞₂ v500975 𝔘 lam z) n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w023735 (hl : w077896 σ lam) (hy : A.w493815 lam c y) (hz : A.w493815 lam c z) {κ : ℝ}
+    (h : ∀ᶠ J in (σ.𝒰 : Filter ℕ), d.w354763 (y J) (z J) ≤ κ * (lam J * σ.u J))
+    (n) (hn : n ∈ (v485645 R 𝔘).B) (h0 : (v485645 R 𝔘).w907786 n = 0) :
+    (v485645 R 𝔘).b (v500975 𝔘 lam y) n + (v485645 R 𝔘).b (v500975 𝔘 lam z) n - κ ≤
+      (v485645 R 𝔘).b (v500975 𝔘 lam y ⊞₂ v500975 𝔘 lam z) n</pre></details><div class="docstring"><p class="stmt">Same subadditive_section_bundle_quotient_2 upper bound as above, but stated for elements n in the basis set B with zero weight.</p><p class="mean">Variant of subadditivity bound for basis elements with vanishing weight.</p></div><div class="decl-meta small muted">lines 90–103 · proof 686 B · sig 446 B · tags: subadditivity, basis, measure, bound</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u41934" data-anchor="u41934">asymptotic_density_ratio_convergence</a><a href="#u41935" data-anchor="u41935">supermodularity_step_sum_inequality</a><a href="#u41936" data-anchor="u41936">subadditive_upper_bound_at_atom</a><a href="#u41937" data-anchor="u41937">subadditive_upper_bound_at_basis</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+ "spine": "project-03__ErdosSzemeredi",
+ "project": "project-03",
+ "statement": "ErdosSzemeredi",
+ "status": "ok",
+ "prompt_est_tokens": 33155,
+ "result": {
+  "statement_plain": "The public goal `ErdosSzemeredi.Statement` is the conjunction of two explicit-constants assertions about finite sets in number fields. (1) ThreeSets: for all d, n, every number field F with finrank ℚ F ≤ d, and all nonempty finite A, B, C ⊆ F with 0 ∉ A, 0 ∉ C and #A, #B, #C ≤ N, if N ≥ tower 9 (10^9·(n+1)^2 + d) then either (#A·#B)·N^(−1/(n+1)) < #(A+B) or (#A·#C)·N^(−1/(n+1)) < #(A·C) (as reals). (2) ManyTerms: for all h ≥ 2, d, n, every number field F of degree ≤ d and every nonempty finite A ⊆ F, (#A)^(h − 1/(n+1)) ≤ tower 9 (10^9·h^4·(n+1)^2 + d + 1) · max(#(sums h A), #(prods h A)), where sums/prods are the h-fold sumset/productset (image of Fin h → A under ∑/∏) and `tower` is the iterated exponential tower (tower 0 x = x, tower (k+1) x = 2^(tower k x)).",
+  "proof_sketch": "The public file contributes only definitions and `rfl` anchors; the theorem `w574923.w765667 : ErdosSzemeredi.Statement := w574923.w118672.mpr ⟨w387988.w898504.w363232.w097985, w387988.w898504.w363232.w165977⟩` is a one-line transport of the internal conjunction through a definitional equality. All mathematical content lives in the internal modules.\n\n1. **Anchors (boilerplate, `rfl`).** `w574923.w685450` records that `sums`, `prods`, `tower`, `SumProductWith`, `ThreeSets`, `ManyFoldWith`, `ManyTerms` are definitionally equal to their internal twins `w903181`, `v347419`, `w719260`, `w227842`, `w159041`, `w496674`, `w906684`. `w574923.w118672` records `ErdosSzemeredi.Statement = (w097985 ∧ w165977)` by `rfl`, so the goal is definitionally the internal conjunction `w159041 ∧ w906684`.\n\n2. **Core conjunction.** `w067306 : w159041 ∧ w906684` is the single application `w846923 (w294408 w388857 w210071 w008292 w693658 w604219) w746564 w903923 (w851440 w193884 w684976 _ v241572)`, i.e. the master glue theorem fed four argument bundles.\n\n3. **Master glue `w846923` (telescope_growth_bound).** It destructures `w071617 : w988133` (entropy_method_data) into `⟨mono, self, three, many⟩` and proves the conjunction:\n   - **ThreeSets (`w159041`) by contradiction.** Assume the sum-product conclusion fails for given d, n, F, A, B, C, N. Set `u = tower 3 (3·10^8·(n+1)^2 + d)` and `g = 2000·u^5`. From `self : x ≤ tower j x` (w742445) get `hd : 3·10^8·(n+1)^2 + d ≤ u` and `hG : g ≤ tower 5 (10^8·(g+1)^3)` (via `Nat.le_self_pow`); from `mono` (w834081, tower monotone in its argument) get `hu' : tower 3 (3·10^8·(n+1)^2) ≤ u`. Then `none : w998884 (fun g => tower 5 (10^8·(g+1)^3))` applied to u, g, hd, hg, hG, F and the finrank bound refutes the existence of the property `v581810`, which is supplied by `left : v141759` (the main growth implication) at parameter u, using the threshold comparison `three : 2^(u+2)^3 · (10·2^(tower 5 (10^8·(g+1)^3)+2)^g)^(10·(n+1)) ≤ tower 9 (10^9·(n+1)^2+d)` (w965375) chained with `hN : N₀ d n ≤ N`, and the two failed inequalities `h.1`, `h.2`.\n   - **ManyTerms (`w906684`).** Apply `telescope : v152670` to `sp` (with `1 ≤ N₀ d n` from `self 9`), then chain with `many : (2·tower 9 (10^9·(h^2·(n+1))^2+d))^h ≤ tower 9 (10^9·h^4·(n+1)^2+d+1)` (w086902) via `mul_le_mul_of_nonneg_right` and `le_max_of_le_left`.\n\n4. **First argument `left : v141759`.** `w294408 : w620573` is definitionally the chain implication `main_chain_implication_w620573` (conjunction of five prior conditions implies v141759), applied to the five leaf theorems: `w388857` (uniform_approximation_statement, w761328), `w210071` (secondary_height_lower_bound_v234420), `w008292` (scale_constraints, w644832), `w693658` (height_spectrum_decomposition_w401329), `w604219` (height_spectrum_lower_bound, w951215). Inside `w294408`: name `s = 70(n+1)`, `t = 2^(16000·s^2)`, `m = (n+1)^2`, `X = 3·10^8·(n+1)^2`; derive the numeric tower bounds (`w512847`, `w588374`, `w896231`, …); convert the size bounds `2^(u+2)^3 ≤ N`, `(10·R₀)^(10(n+1)) ≤ N` into logarithmic estimates (`w826553`, `w237745`); obtain a prime `p` via `Ring.not_isField_iff_exists_prime.mp (RingOfIntegers.not_isField K)`; build the finite prime set `P` (using `w449123`, finiteness of valuations of nonzero elements); obtain the good filtration `σ` from `w231628` (main_result_m26826 / existence_of_good_sigma); assemble the height-one-spectrum weighted condition via `w016657` (height_one_spectrum_weighted_condition_result) and transport it down the parameters with `w594957` (monotone_in_parameters).\n\n5. **Second argument `w071617 : w988133`.** `w746564 := ⟨fun j _ _ h => w834081 j h, w742445, w965375, w086902⟩`: tower monotonicity, `x ≤ tower j x`, the threshold comparison w965375, and the constant-comparison w086902.\n\n6. **Third argument `telescope : v152670`.** `w903923` converts `SumProductWith N₀` (with `1 ≤ N₀ d n`) into the h-fold bound. Set `ε = 1/(n+1)`, `n' = h^2·(n+1) − 1`, `M = N₀ d n'`; note `ε/h/h = 1/(n'+1)` so `hSP d n'` gives the three-set hypothesis at exponent `ε/h/h`. The key inequality `1/(2^h·M^h)·#A^(h−ε) ≤ max(#sums h A, #prods h A)` is proved by case split on `#(A.erase 0) ≤ M`: in the small case `#A ≤ M` gives `#A^(h−ε) ≤ M^h` directly; in the large case apply `w693088` (sumset_prodset_card_lower_bound) to `A.erase 0`, use monotonicity of sums/prods under subsets (`w651942`, `w875951`) and `#A ≤ 2·#(A.erase 0)`. Rearranging yields `#A^(h−ε) ≤ 2^h·M^h·max(…)`.\n\n7. **Fourth argument `none`.** `w851440 : w711341` is applied to `w193884` (height_bound_on_finite_set_theorem, w077733), `w684976` (Schmidt subspace theorem, w838012), an inferred instance `_`, and `v241572 : v502187 (fun g => tower 5 (10^8·(g+1)^3)) := w903589 w058425 _ w090993` (discriminant bound + weighted valuation sumset bound). Inside `w851440`: set `E = G g`, `k = 656·u^5`, `R₀ = 2^(E+2)^g`, `P = (E+2)^(k+3)`, `D = 2^P`; prove the numeric inequalities `2·2^(10·(u+1)^3·(E^2+1)) ≤ R₀` and `4·(D+k)·u ≤ R₀`; then apply `w506289` (main_nonexistence_result) with parameters r = u, κ = 1/u, K₁ = u, A = 4u²+1, ε = 1/(384u³), M = 2^(10·(u+1)^3·(E²+1)), discharging its four structural hypotheses with `hU`, `hN`, `w374813` and the numeric bound, concluding `¬ v581810 K κ K₁ R₀`. `w193884` bounds `#U ≤ 2^(10·(r+1)^3·(H+1))` via the map `x ↦ (natDenominator x, minpoly ℚ (n·x))`, coefficient bounds from embeddings (`w125495`, `NumberField.Embeddings.coeff_bdd_of_norm_le`) and fiber counting. `w684976` bounds the filtered product count via `w603358` (finiteness), `w979340` (cardinality `(2^(e+1)+1)^((e+1)^m)`), `w262656` (Schmidt: `#filter·R ≤ m·e·#piFinset`) and `v159485`.\n\n8. **Conclusion.** `w097985 := w067306.1` and `w165977 := w067306.2` are the two projections; `w765667` transports the pair through `w118672.mpr` to obtain `ErdosSzemeredi.Statement`.",
+  "key_lemmas": [
+   {
+    "lean": "w574923.w685450",
+    "claim": "All seven public definitions (sums, prods, tower, SumProductWith, ThreeSets, ManyFoldWith, ManyTerms) are definitionally equal (rfl) to their internal reference twins.",
+    "role": "Anchor bridge between public vocabulary and the internal proof."
+   },
+   {
+    "lean": "w574923.w118672",
+    "claim": "ErdosSzemeredi.Statement = (w097985 ∧ w165977) by rfl.",
+    "role": "Unfolds the public goal into the internal conjunction."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w067306",
+    "claim": "w159041 ∧ w906684, proved as w846923 applied to the four argument bundles.",
+    "role": "Core content: assembles the master glue theorem application."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w846923",
+    "claim": "From left : v141759, w071617 : w988133, telescope : v152670, none : w998884 (fun g => tower 5 (10^8·(g+1)^3)) concludes w159041 ∧ w906684; ThreeSets by contradiction with u = tower 3 (3·10^8·(n+1)^2+d), g = 2000·u^5, ManyTerms via telescope plus tower monotonicity.",
+    "role": "Master assembly theorem."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w294408",
+    "claim": "w620573 (main_chain_implication_w620573): the conjunction of the five prior conditions implies v141759; applied to w388857, w210071, w008292, w693658, w604219 it builds `left`.",
+    "role": "Builds the main three-set theorem argument via the chain implication."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w746564",
+    "claim": "w988133 := ⟨tower monotonicity (w834081), x ≤ tower j x (w742445), threshold comparison (w965375), constant comparison (w086902)⟩.",
+    "role": "Supplies the entropy_method_data argument of w846923."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w903923",
+    "claim": "v152670: from SumProductWith N₀ and 1 ≤ N₀ d n, derives the h-fold bound at threshold N₀ d (h^2·(n+1)−1) by case split on #(A.erase 0) ≤ M = N₀ d n' and the helper w693088.",
+    "role": "Supplies the telescope argument, converting ThreeSets into the h-fold bound."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w851440",
+    "claim": "w711341: from the height bound w193884 and the filter cardinality bound w684976, for any G satisfying germ-bounded elements (v502187) it derives the nonexistence conclusion w998884; sets E = G g, k = 656·u^5, R₀ = 2^(E+2)^g, P = (E+2)^(k+3), D = 2^P and applies w506289.",
+    "role": "Assembles the fourth argument of w846923."
+   },
+   {
+    "lean": "w387988.w898504.w363232.v241572",
+    "claim": "v502187 (fun g => tower 5 (10^8·(g+1)^3)) := w903589 w058425 _ w090993.",
+    "role": "Leaf input supplying the tower-5 growth bound."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w193884",
+    "claim": "w077733: a finite set of elements of height ≤ H in a number field of rank ≤ r has cardinality ≤ 2^(10·(r+1)^3·(H+1)), via the denominator/minpoly encoding and embedding coefficient bounds.",
+    "role": "Height bound feeding w851440."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w684976",
+    "claim": "w838012: Schmidt-subspace filter cardinality bound #((piFinset U).filter (w536890 e))·R ≤ 2^(e+2)^(m+2)·#piFinset U.",
+    "role": "Filter cardinality bound feeding w851440."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w965375",
+    "claim": "2^(u+2)^3·(10·2^(tower 5 (10^8·(g+1)^3)+2)^g)^(10·(n+1)) ≤ tower 9 (10^9·(n+1)^2+d) for u = tower 3 (3·10^8·(n+1)^2+d), g = 2000·u^5.",
+    "role": "Threshold comparison used in the contradiction step of w846923."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w086902",
+    "claim": "(2·tower 9 (10^9·(h^2·(n+1))^2+d))^h ≤ tower 9 (10^9·h^4·(n+1)^2+d+1).",
+    "role": "Constant-monotonicity fact used to derive ManyTerms from the telescope bound."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w693088",
+    "claim": "Under a sum-product hypothesis with exponent ε/h/h, for nonzero-free nonempty A with N₀ ≤ #A: #A^(h−ε) ≤ max(#sums h A, #prods h A).",
+    "role": "Key helper inside the telescope argument w903923."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w506289",
+    "claim": "main_nonexistence_result: under explicit numerical and structural hypotheses on number fields of bounded degree, ¬ v581810 K κ K₁ R₀.",
+    "role": "Final nonexistence engine invoked by w851440."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w594957",
+    "claim": "monotone_in_parameters: v581810 K κ K₁ R₀ persists when κ, K₁ are decreased.",
+    "role": "Parameter transport inside w294408."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w651942",
+    "claim": "sums h A ⊆ sums h B for A ⊆ B (additive case); w875951 is the multiplicative twin for prods.",
+    "role": "Monotonicity used in the erase-0 case of w903923."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w097985",
+    "claim": "w159041 := w067306.1.",
+    "role": "Internal ThreeSets half."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w165977",
+    "claim": "w906684 := w067306.2.",
+    "role": "Internal ManyTerms half."
+   },
+   {
+    "lean": "w574923.w765667",
+    "claim": "ErdosSzemeredi.Statement := w118672.mpr ⟨w097985, w165977⟩.",
+    "role": "The public theorem."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional unfolding (rfl) to transport between public and internal vocabulary.",
+   "Proof by contradiction with explicit tower parameters: instantiate u = tower 3 (3·10^8·(n+1)^2+d), g = 2000·u^5 and refute via the nonexistence predicate w998884.",
+   "Iterated-exponential tower arithmetic: monotonicity (w834081), x ≤ tower j x (w742445), and explicit comparisons (w965375, w086902) via Nat.pow_le_pow_right / Nat.lt_two_pow_self.",
+   "Height-one spectrum / valuations v121985 with a good filtration σ (existence_of_good_sigma, w231628) and prime existence via Ring.not_isField_iff_exists_prime.",
+   "Measure-theoretic entropy machinery (w403676 measures, w974530 entropy, w987722 event measure, product measures v227210) for the height spectrum decomposition and lower bound.",
+   "Schmidt subspace theorem via polynomial evaluation filters (w262656, w979340, w603358, v159485).",
+   "Case split on #(A.erase 0) ≤ M plus subset-monotonicity of h-fold sumsets/productsets (w651942, w875951) to reduce the h-fold bound to the three-set hypothesis.",
+   "Logarithmic conversion of size bounds (Real.log_le_log, Real.log_pow) to match the entropy hypotheses.",
+   "Parameter monotonicity transport (w594957) to weaken the height-one-spectrum weighted condition."
+  ],
+  "verbosity_notes": [
+   "The public file is pure scaffolding: definitions plus two rfl anchor theorems (w685450, w118672) and a one-line .mpr transport (w765667); none of it carries mathematical content.",
+   "w097985 and w165977 are trivial projections of w067306; they exist only to match the reference names.",
+   "The pattern `obtain ⟨x, hx⟩ : ∃ x, x = ... := ⟨_, rfl⟩` is used repeatedly (w294408, w851440, w846923, w210071) purely to name constants; `set`/`let` would be more idiomatic.",
+   "w685450 is a seven-fold conjunction of rfl's; the proof could work entirely with the internal names and rely on defeq.",
+   "Huge explicit numeric constants (10^9, 10^8, 2000, 656, 384, 16000, 5000, …) are baked into the statements and the numeric comparisons (norm_num/nlinarith/omega chains), making the bodies long but mathematically routine.",
+   "The `type_of%` wrappers in w118672 and the `.mpr` transport are term-level boilerplate around an otherwise direct `⟨w097985, w165977⟩`."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w574923.w685450",
+    "why": "Pure rfl restatement of seven definitions; the proof can use the internal names directly since everything is definitionally equal."
+   },
+   {
+    "lean": "w574923.w118672",
+    "why": "rfl equality of the goal with the internal conjunction; the final theorem could be `⟨w097985, w165977⟩` up to defeq without the .mpr transport."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w097985",
+    "why": "Trivial projection w067306.1; could be inlined."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w165977",
+    "why": "Trivial projection w067306.2; could be inlined."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w294408",
+    "why": "The `obtain ⟨_, rfl⟩` constant-naming wrappers (s, t, m, X) and the long numeric calc chains are verbose; `set` plus a single comparison lemma would shorten it."
+   },
+   {
+    "lean": "w387988.w898504.w363232.w851440",
+    "why": "Same obtain-wrapping pattern for E, k, R₀, P, D; the numeric inequality block (w126389, w054985) is a long omega/nlinarith chain that could be packaged as one tower-comparison lemma."
+   }
+  ],
+  "remaining_gaps": [
+   "The opaque predicates v581810, v502187, w795867, w006004, w620573, w988133, v152670, w998884, w711341, w077733, w838012, w644832, w761328, v234420, w401329, w951215, w003576, w346242, w020182, w652399, w948506, w674263, w772390, w536890, v992012 are only known through the glossary; their exact mathematical statements were not read directly.",
+   "The exact five-condition conjunction inside main_chain_implication_w620573 (w620573) and the precise types of the five leaf theorems (w388857, w210071, w008292, w693658, w604219) are only partially described.",
+   "In w067306 the application of w851440 contains an inferred instance argument written `_` (likely a Field/NumberField instance); its identity is not visible.",
+   "The bodies of deeper combinators (w231628, w016657, w506289, w903589, w058425, w090993, w603358, w979340, w262656, v159485, w449123, w125495) were only sent as signatures, so their internal logic is known only at the glossary level.",
+   "The structures w403676 (measures), v750023 (filtration σ), HeightOneSpectrum and the valuation v121985 are used opaquely; their exact definitions were not provided."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 46498,
+  "total_tokens": 59721,
+  "completion_tokens": 13223,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6303
+  }
+ },
+ "finish_reason": "stop"
+}

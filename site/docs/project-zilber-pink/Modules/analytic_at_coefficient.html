@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/analytic_at_coefficient.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/analytic_at_coefficient.lean (project-zilber-pink; old path P/M21702.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M21702.lean" data-proposed="Modules/analytic_at_coefficient.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/analytic_at_coefficient.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/analytic_at_coefficient.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M21702.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/analytic_at_coefficient.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M21702.lean</code> · old module <code>P.M21702</code> · proposed module <code>Modules.analytic_at_coefficient</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">94 lines</span>
+    <span class="pill">7,811 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/analytic_eval_mv_polynomial.html">Modules/analytic_eval_mv_polynomial.lean</a> <span class="small muted">old: P/M22660.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/lie_algebra_zariski_closure_under_main_hypotheses.html">Modules/lie_algebra_zariski_closure_under_main_hypotheses.lean</a> <span class="small muted">old: P/M43181.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u312818"><span class="mini-kind">theorem</span> analytic_at_coefficient</a></li><li><a href="#u312819"><span class="mini-kind">theorem</span> fderiv_injective_nonzero_coeff</a></li><li><a href="#u312820"><span class="mini-kind">theorem</span> compact_witness_local_nonvanishing</a></li><li><a href="#u312821"><span class="mini-kind">theorem</span> eval_bilinear_in_span</a></li><li><a href="#u312822"><span class="mini-kind">theorem</span> existence_of_splitting_subalgebra</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u312818" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u312818">analytic_at_coefficient</a><code class="decl-old">w228282.w882381.w513605</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M21702.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem analytic_at_coefficient {D Φ Ξ} (h : analytic_chart_structure 𝔩 T D Φ Ξ) : ∀ w ∈ D, ∀ i, AnalyticAt ℂ (fun w =&gt; co M (Φ w) i) w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w513605 {D Φ Ξ} (h : w225557 𝔩 T D Φ Ξ) : ∀ w ∈ D, ∀ i, AnalyticAt ℂ (fun w =&gt; co M (Φ w) i) w</pre></details><div class="docstring"><p class="stmt">Under hypothesis analytic_chart_structure, for all w in D and all i, the i-th coefficient of Φ w is analytic at_matrix_step_filtration_foundations w.</p><p class="mean">Establishes analyticity of matrix coefficients.</p></div><div class="decl-meta small muted">lines 12–13 · proof 99 B · sig 119 B · tags: analysis, analytic, matrix</div></section><section class="decl" id="u312819" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u312819">fderiv_injective_nonzero_coeff</a><code class="decl-old">w228282.w882381.w729444</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M21702.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fderiv_injective_nonzero_coeff {D Φ Ξ} (h : analytic_chart_structure 𝔩 T D Φ Ξ) : ∀ w ∈ D, ∀ c, co M (Φ w) c ≠ 0 →
+    Function.Injective (fderiv ℂ (fun w =&gt; v343061 (co M) c (Φ w)) w)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w729444 {D Φ Ξ} (h : w225557 𝔩 T D Φ Ξ) : ∀ w ∈ D, ∀ c, co M (Φ w) c ≠ 0 →
+    Function.Injective (fderiv ℂ (fun w =&gt; v343061 (co M) c (Φ w)) w)</pre></details><div class="docstring"><p class="stmt">Under analytic_chart_structure, for w in D and c with nonzero coefficient, the Fréchet derivative of the c-th coefficient map is injective.</p><p class="mean">Injectivity of the derivative of coefficient maps.</p></div><div class="decl-meta small muted">lines 16–44 · proof 2376 B · sig 174 B · tags: analysis, derivative, injective, matrix</div></section><section class="decl" id="u312820" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u312820">compact_witness_local_nonvanishing</a><code class="decl-old">w228282.w882381.w115587</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M21702.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem compact_witness_local_nonvanishing (n : w496948 𝔩 T) (w665339 : ∀ {K}, K ⊆ w982834 g r → IsCompact K → {Z | (∃ γ, w419489 γ ∧ Z = v089970 γ.1 &#x27;&#x27; v460018 𝔩 T) ∧ (Z ∩ K).Nonempty}.Finite)
+    {x c} (m : x ∈ w982834 g r) (h0 : co M x c ≠ 0) : ∃ K ⊆ w982834 g r ∩ w059429 (w457624 g r M) (v460018 𝔩 T), IsCompact K ∧
+    ∀ᶠ u in 𝓝 (v343061 (co M) c x), ∀ z ∈ v460018 𝔩 T, co M z c ≠ 0 → v343061 (co M) c z = u → ∃ p ∈ K, w478944 (co M p) (co M z)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w115587 (n : w496948 𝔩 T) (w665339 : ∀ {K}, K ⊆ w982834 g r → IsCompact K → {Z | (∃ γ, w419489 γ ∧ Z = v089970 γ.1 &#x27;&#x27; v460018 𝔩 T) ∧ (Z ∩ K).Nonempty}.Finite)
+    {x c} (m : x ∈ w982834 g r) (h0 : co M x c ≠ 0) : ∃ K ⊆ w982834 g r ∩ w059429 (w457624 g r M) (v460018 𝔩 T), IsCompact K ∧
+    ∀ᶠ u in 𝓝 (v343061 (co M) c x), ∀ z ∈ v460018 𝔩 T, co M z c ≠ 0 → v343061 (co M) c z = u → ∃ p ∈ K, w478944 (co M p) (co M z)</pre></details><div class="docstring"><p class="stmt">Given compactness of certain sets and a nonzero coefficient, there exists a compact K such that nearby points with nonzero coefficient are related to points in K.</p><p class="mean">Compact witness for local nonvanishing of coefficients.</p></div><div class="decl-meta small muted">lines 47–68 · proof 1690 B · sig 488 B · tags: topology, compactness, matrix, nonvanishing</div></section><section class="decl" id="u312821" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u312821">eval_bilinear_in_span</a><code class="decl-old">w228282.w882381.v892529</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M21702.lean&amp;line=70">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem eval_bilinear_in_span {A κ : Type} (θ : A → κ → ℂ) (x : κ → ℂ) {P : MvPolynomial (κ × κ) ℂ} {k} (h : P.IsHomogeneous k) :
+    (fun y =&gt; eval (fun k =&gt; θ y k.1 * x k.2) P) ∈ w357546 θ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v892529 {A κ : Type} (θ : A → κ → ℂ) (x : κ → ℂ) {P : MvPolynomial (κ × κ) ℂ} {k} (h : P.IsHomogeneous k) :
+    (fun y =&gt; eval (fun k =&gt; θ y k.1 * x k.2) P) ∈ w357546 θ</pre></details><div class="docstring"><p class="stmt">For a homogeneous multivariate polynomial P, the evaluation of a bilinear form built from θ and x_algebraic_group_decomposition lies in the span of θ.</p><p class="mean">Membership of bilinear evaluations in a span.</p></div><div class="decl-meta small muted">lines 70–74 · proof 314 B · sig 200 B · tags: polynomial, multilinear, span</div></section><section class="decl" id="u312822" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u312822">existence_of_splitting_subalgebra</a><code class="decl-old">w228282.w882381.w511153</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M21702.lean&amp;line=77">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem existence_of_splitting_subalgebra (g : ℕ) : w143928 fun M =&gt; ∀ r (𝔩 : Lie (g + r)) T, w496948 𝔩 T → ∃ s, ∀ z ∈ w982834 g r,
+    (∀ f ∈ w357546 (co M), (∀ y ∈ v460018 𝔩 T, f y = 0) → f z = 0) → ∃ δ : w467740 (g + r), (w496948 𝔩 (v089970 δ.1 s) ∧ w457948 𝔩 (v089970 δ.1 s) = w457948 𝔩 T) ∧
+      ∃ γ ∈ w457624 g r M, v089970 γ.1 z ∈ v460018 𝔩 (v089970 δ.1 s)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w511153 (g : ℕ) : w143928 fun M =&gt; ∀ r (𝔩 : Lie (g + r)) T, w496948 𝔩 T → ∃ s, ∀ z ∈ w982834 g r,
+    (∀ f ∈ w357546 (co M), (∀ y ∈ v460018 𝔩 T, f y = 0) → f z = 0) → ∃ δ : w467740 (g + r), (w496948 𝔩 (v089970 δ.1 s) ∧ w457948 𝔩 (v089970 δ.1 s) = w457948 𝔩 T) ∧
+      ∃ γ ∈ w457624 g r M, v089970 γ.1 z ∈ v460018 𝔩 (v089970 δ.1 s)</pre></details><div class="docstring"><p class="stmt">For Lie algebras of dimension g+r, there exists s such that vanishing of all span functions implies existence of a splitting with matching rank.</p><p class="mean">Existence of a splitting subalgebra with rank condition.</p></div><div class="decl-meta small muted">lines 77–98 · proof 1425 B · sig 402 B · tags: lie_algebra, splitting, rank</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u312818" data-anchor="u312818">analytic_at_coefficient</a><a href="#u312819" data-anchor="u312819">fderiv_injective_nonzero_coeff</a><a href="#u312820" data-anchor="u312820">compact_witness_local_nonvanishing</a><a href="#u312821" data-anchor="u312821">eval_bilinear_in_span</a><a href="#u312822" data-anchor="u312822">existence_of_splitting_subalgebra</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

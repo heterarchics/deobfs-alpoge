@@ -1,0 +1,154 @@
+{
+ "spine": "project-06__VojtaConjecture",
+ "project": "project-06",
+ "statement": "VojtaConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 47227,
+ "result": {
+  "statement_plain": "The theorem `VojtaConjecture.Statement` (proved by `w946862.w765667`) is the conjunction of two assertions of Vojta's conjecture over number fields with fully explicit constants. Fix the iterated-exponential tower `tower 0 x = x`, `tower (h+1) x = 2^(tower h x)` (`AbcStatement.tower`), the modulus parameter `G(b) = fiveExponentials b = tower 5 (10^16·(b+1)^5)`, and the error parameter `T(b,j) = threeFold b j = tower 3 ((j+2)^(2^(2·10^15·(b+1)^5)))`. Part 1 (`vojtaExplicit = VojtaExplicitWith fiveExponentials threeFold`): for every number field k, every smooth proper integral variety V/k, and divisors K (canonical), D (normal crossings), A (big), there exist a size parameter g and a data package Δ consisting of an atlas of q+1 affine opens U_i with coordinate functions t_i : Fin s → K(V) (covering V, generating the function field from U_0, algebraically independent along a chosen base), equations κ_i, h_i, a_i for K, D, A on each U_i, big-divisor data (m, σ) for A, and `AlgOfSize g` size bounds on all these functions (each is a root of a nonzero integer polynomial of total degree ≤ g and coefficient-sum ≤ 2^g evaluated at the atlas coordinates τ). The exceptional locus Δ.exceptional(e) — the union of supp K, supp D, supp A, the points off the atlas, the points where σ_0 is not a unit, and the points where some bounded integer polynomial in τ vanishes — is closed and not all of V. Moreover, for every ε > 0 and Weil functions l_K, l_D, l_A for K, D, A there is a modulus N such that Δ.IsModulus(G g, ε, l_K, l_D, l_A, N) holds (the three equations satisfy the local-height/modulus condition at parameter factorial(e) = e!, and −log N ≤ h_A(P)/[ℚ:k] off the exceptional locus when 1 < ε); and for every number field F, point P outside Δ.exceptional(max(G g, B)) and every B: if B = T(g + r·[F:ℚ])·⌊1/ε⌋₊ for some r ≥ [k:F], then h_K(P)/[F:ℚ] + h_D(P)/[F:ℚ] ≤ truncatedCount(P,S)/[F:ℚ] + ε·h_A(P)/[F:ℚ] + (logRoot F + (B + weilTerm S ε N)), where logRoot F = log|disc F|/[F:ℚ] and weilTerm S ε N = (8+ε)·log N + 2·(log 2 + Σ_{v∈S} logNorm v); and if B = T(g, ⌊1/ε⌋₊), then the same inequality holds with error 2^B·(B + weilTerm S ε N)·log(2[F:ℚ])^B·(1 + logRoot F). Part 2 (`vojtaBothDegrees = VojtaBothDegrees`): the same inequality, for every ε > 0, holds off a proper closed Zariski subset Z containing supp K ∪ supp D ∪ supp A, in two forms: (a) for each degree bound r there is Z (depending on r) and C such that for all F with [F:k] ≤ r and all P ∉ Z the inequality holds with error logRoot F + C; and (b) unconditionally there are Z and B such that for all F and P ∉ Z the inequality holds with error C·log(2[F:ℚ])^B·(1 + logRoot F).",
+  "proof_sketch": "**Step 0 — glue (top theorem).** `w946862.w765667 : VojtaConjecture.Statement` is the single term `w873921.iff.mpr ⟨w439130.w197636.w681323, w439130.w197636.w334699⟩`. The equivalence `w873921.iff` (body not shown; per the glossary it unfolds the public statement, rewrites `fiveExponentials`/`threeFold` to the internal `w350872`/`w544595` via `five_exponentials_eq_ref`/`three_fold_eq_ref`, and converts between the public predicates `VojtaExplicitWith`/`VojtaBothDegrees` and the internal `w404103`/`w970003` via `vojta_explicit_implies_tower_bounds`/`.both` and the reverse implications) reduces the whole proof to the two internal theorems `w681323 : w404103 w350872 w544595` and `w334699 : w970003`.\n\n**Step 1 — the explicit inequality by assembly.** `w681323` is a one-line term-mode application of the main assembly theorem `w844133` (growth_condition_implies_height_bound_theorem_statement) to eleven arguments: the atlas, the big-sections chain, the dual-basis predicate, the rank theorem, the canonical-form theorem, the monotonicity of T, the admissibility of G, and the two tower-bound instances. Its conclusion `w404103 G T` is exactly the internal form of `VojtaExplicitWith G T`.\n\n**Step 2 — the atlas.** `atlas := w918162 w934060 w157202 w021581 (w496060 w021581)`. `w918162 : w101337 = w125597 → w686008 → w138085 → w914881 → w572412` builds the atlas: take a nonzero integral primitive element θ of k (`w934060 : w125597`, via `Field.exists_primitive_element`, `IsAlgebraic.exists_integral_multiple`, and `w317579`); set c = image of θ in K(V); for each x choose an affine open U_x on which the three divisors' equations are locally unit ratios (`w559197`); extract a finite subcover by compactness of V; pad the coordinate lists to a common length S+1 (filling with 1's and c); use derivation duality (`w726115`) to choose the base selection I making τ = t_0 ∘ I algebraically independent over ℚ; and show `generatedField (t 0) = ⊤` using the primitive element and the fraction decomposition `w138085`. The inputs are: `w157202 : w686008` (finite coordinate cover: Γ(V,U) is finite type over k (`w039156`), hence a quotient of a polynomial ring, pushed forward along `germToFunctionField`); `w021581 : w138085` (local fraction decomposition via `w716761`, `w877636`, `w018093`); and `w496060 w021581 : w914881` (Kähler differential span: `w496060 : w103097 = w138085 → w914881`, proved using a basis of derivations from standard smoothness (`w098690`), the Leibniz expansion `w444226`, and the matrix-inverse trick `w911203`).\n\n**Step 3 — big-divisor sections.** `w346958 (w855691 w673138 w831452) atlas w401161.dual w868899 : w725322`, where `w346958 : w370858 = w801004 → w572412 → w945519 → w478902 → w725322`. The denominator-bound input `w855691 w673138 w831452 : w801004` comes from `w855691 : w098820 = w027631 → w677755 → w801004`: `w673138 : w027631` produces a nonzero polynomial q and exponent c with valuation bounds `w738815` on q·aeval τ q·b_i (via `Algebra.IsAlgebraic.exists_integral_multiples` and `w486334`); `w831452 : w677755` represents traces as polynomial evaluations with degree bounds (via `w399840` — the trace lies in the adjoin because f is integral over it, shown by intersecting valuation subrings — and the degree bound `w196575` using `w494704`/`w312713`); then `w855691` bounds the common denominator by d·(c+1)^n using the linear-independence/trace-form bound `w443019` (N ≤ d·(E+1)^n). The proof of `w346958` splits on whether the field `w705298 A` generated by ratios of sections of A is algebraic over K(V): in the algebraic case, `w533822` (using the atlas and the dual derivation basis) produces sections s_i, s'_i with algebraically independent ratios, `w397416` (from A.IsBig) produces m₀, f₀, and `w618957` combines them into `A.IsBigBy m σ`; in the transcendental case, `w466744` contradicts A.IsBig by an explicit counting argument (c·m^n ≤ (m+1)h ≤ C(2m+1)^n ≤ C·3^n·m^n forces c·(m+1) ≤ C·3^n, contradicted by choosing m large).\n\n**Step 4 — remaining geometric inputs.** `w401161.dual : w945519` (for algebraically independent τ, every f has some `AlgOfSize g τ f`, and there is a basis of derivations dual to τ); `w618598 : w893318` (rank_K Ω[K/k] = dim V, via standard smoothness at the generic point and `w721139`); `w052696 : w179014` (given a derivation basis, the alternating map `w240739` (detRowAlternating ∘ pi of the lifted derivations) gives an injective ⋀^n Ω → K: choose e with E(ιMulti e) = 1 using surjectivity (`w546548`), then rank-one forces injectivity); `w868899 : w478902` (every valuation subring of K(V) containing k contains the value of some point of V, via the valuative criterion for properness `w898610`).\n\n**Step 5 — growth-function inputs.** `w822680` proves T = `w544595` is monotone in both arguments by induction on the tower height (`Nat.pow_le_pow_right` etc.); `w289463.2 : w096485 w350872` is the admissibility (simplified dichotomy) of G, obtained as the second component of `w289463 : w732966 = (w413909 w564485 w650604 w401161 w037560 w901751).2`; the two tower-bound instances `w571057 : w534514 w350872 (fun g j d => w544595 (g+d) j) (fun g j d L => L + w544595 (g+d) j)` and `w620065 : w534514 w350872 (fun g j _ => w544595 g j) (fun g j d L => w544595 g j * (d*(1+log d)^w544595 g j + L))` are `w013982 w289463.2 w167665` and `w013982 w289463.2 w721005` respectively, where `w013982 : w096485 G → w592649 e err → w534514 G e err` combines the admissibility with the abstract multivariable bound (`w167665 : w690470`, `w721005 : w508842`, both obtained from `w661029`).\n\n**Step 6 — inside `w844133`.** (a) `w662444` builds `∃ g, Nonempty (Data K D A g)`: m,σ from the big-sections predicate; q,s,𝒜 and the equations f_i for K,D,A from the atlas applied to `Fin 3` and `![K,D,A]`; φ from `w096859` (rank + dual + form + K canonical + τ independent); size bounds sz from the dual predicate; a common bound b via `Set.Finite.bddAbove`; then g := q+s+m+sz φ+b and all `AlgOfSize` requirements follow by monotonicity of the exponent (`w350305`-style). (b) The exceptional locus is closed (`v468056`: unions of closed supports `v662726`, complements of the finitely many atlas opens, and a finite union `w611889` of zero sets of bounded polynomials) and proper (`v053975`: the generic point is not in it, since a vanishing bounded polynomial would contradict algebraic independence of atlas.τ). (c) The modulus N exists (`w114238`): local Weil bounds for the three equations at parameter `v038148 (G g)` via `w454580`, a big-divisor bound via `w066109.w197799`, combined into a product N, using the admissibility `w096485` to get the coordinate-norm bounds and `w066109.w522014`/`w180516` for the place sums. (d) The two error inequalities are `Δ.w930757` (main_estimate_from_bounds): from `w436141` (off-exceptional ⇒ P lies in every atlas open, off all three supports, σ_0 is a unit, and no bounded polynomial of degree ≤ e vanishes at P.value∘τ), the tower bound `w534514`, the auxiliary R from `w414965` (log R = log 2 + Σ_{v∈S} logNorm v), and a choice of j ≤ ⌊ε⁻¹⌋₊ with (1/(j+1))·h_A/finrank ≤ ε·h_A/finrank + ε·log N; the abstract estimate `w679122` (a finset/finsupp comparison lemma) then yields the inequality with error `err g j [F:ℚ] (log|disc F|)/[k:F] + [ℚ:k]·(8 log N + 2 log R)`. For the degree-bounded case, `mono` gives T(g + [F:ℚ])·j ≤ B (using `finrank_mul_finrank`), and the real comparison is `add_le_add` with `le_mul_of_one_le_left`; for the unconditional case, `w063107` (B·((1+log d)^B + x) + c ≤ 2^B(B+c)log(2d)^B(1+x)) and `w112389` (weilTerm ≥ 0) finish.\n\n**Step 7 — the both-degrees statement.** `w334699 := w501210 w681323`, where `w501210 : w404103 G T → w970003`: given the explicit statement, for each r take Z to be the closed set underlying Δ.exceptional(max(G g, T(g + r·[F:ℚ])⌊ε⁻¹⌋₊)) (closed by `v468056`, proper by `v053975`, containing the three supports by `Set.subset_union_left`), and extract the two error bounds from the explicit conclusions; the unconditional part uses Z = Δ.exceptional(max(G g, T g ⌊ε⁻¹⌋₊)) and B = T g ⌊ε⁻¹⌋₊.\n\n**Step 8 — conclusion.** `w946862.w765667` packages the two internal theorems through `w873921.iff.mpr` to obtain `VojtaConjecture.Statement`.",
+  "key_lemmas": [
+   {
+    "lean": "w946862.w765667",
+    "claim": "VojtaConjecture.Statement holds.",
+    "role": "Top-level theorem: applies the equivalence `w873921.iff` to the pair ⟨w681323, w334699⟩."
+   },
+   {
+    "lean": "w873921.iff",
+    "claim": "VojtaConjecture.Statement ↔ (w404103 w350872 w544595) ∧ w970003.",
+    "role": "Glue: unfolds the public statement and converts between public and internal forms (body not provided; inferred from glossary)."
+   },
+   {
+    "lean": "w439130.w197636.w681323",
+    "claim": "w404103 w350872 w544595 (the explicit Vojta inequality at G = fiveExponentials, T = threeFold).",
+    "role": "Proves part 1 by a one-line application of the assembly theorem w844133 to the atlas, big-sections, dual basis, rank, canonical form, monotonicity, admissibility, and two tower-bound instances."
+   },
+   {
+    "lean": "w439130.w197636.w844133",
+    "claim": "From atlas, big sections, dual basis, rank, canonical form, monotonicity of T, admissibility of G, and two tower-bound instances, conclude w404103 G T.",
+    "role": "Main assembly theorem: builds the Data structure via w662444, proves the exceptional locus closed/proper, produces the modulus via w114238, and derives the two error inequalities via w930757, w063107, w112389."
+   },
+   {
+    "lean": "w439130.w197636.w662444",
+    "claim": "∃ g, Nonempty (Data K D A g) from atlas, big sections, dual basis, rank, canonical form, K canonical, A big.",
+    "role": "Constructs the Data structure explicitly: m,σ from big sections; q,s,𝒜 and equations from the atlas; φ from w096859; sizes from the dual basis; common bound b via Set.Finite.bddAbove."
+   },
+   {
+    "lean": "w439130.v875870.w918162",
+    "claim": "w101337 = w125597 → w686008 → w138085 → w914881 → w572412 (atlas existence).",
+    "role": "Builds the affine-open atlas with coordinates covering V, using a finite subcover, padding, primitive element, and derivation duality."
+   },
+   {
+    "lean": "w439130.v875870.w346958",
+    "claim": "w370858 = w801004 → w572412 → w945519 → w478902 → w725322 (big divisor has sections).",
+    "role": "Produces ∃ m σ, A.IsBigBy m σ by a case split on algebraicity of the section-ratio field; algebraic case via w533822/w397416/w618957, transcendental case contradicts A.IsBig via w466744."
+   },
+   {
+    "lean": "w439130.v875870.w855691",
+    "claim": "w098820 = w027631 → w677755 → w801004 (denominator bound d·(c+1)^n).",
+    "role": "Bounds the common denominator of trace expressions, feeding the tower estimates; uses w673138, w831452, and the trace-form bound w443019."
+   },
+   {
+    "lean": "w439130.V.w052580.w052696",
+    "claim": "w179014: given a derivation basis, there is an injective linear map ⋀^n Ω[K/k] → K.",
+    "role": "Supplies the canonical top form; proof uses exteriorPower.alternatingMapLinearEquiv of w240739 and surjectivity w546548."
+   },
+   {
+    "lean": "w439130.v875870.w618598",
+    "claim": "w893318: Module.rank K Ω[K/k] = V.dim for every smooth proper integral V/k.",
+    "role": "Rank input to the assembly; via standard smoothness at the generic point and w721139."
+   },
+   {
+    "lean": "w439130.v875870.w868899",
+    "claim": "w478902: every valuation subring of K(V) containing k contains the value of some point of V.",
+    "role": "Valuation-ring point lemma used in the big-sections chain; via the valuative criterion for properness w898610."
+   },
+   {
+    "lean": "w439130.w197636.w013982",
+    "claim": "w096485 G → w592649 e err → w534514 G e err.",
+    "role": "Generic tower-bound constructor; combines admissibility of G with the abstract multivariable bound to build w571057 and w620065."
+   },
+   {
+    "lean": "w439130.w197636.v999155.w930757",
+    "claim": "From tower bound w534514, modulus, off-exceptional P, and bounds on e/err, conclude the public Inequality.",
+    "role": "Main estimate: resolves the exceptional disjunctions via w436141 and converts the abstract estimate w679122 into the public form."
+   },
+   {
+    "lean": "w439130.w197636.v999155.w114238",
+    "claim": "∃ N, Δ.IsModulus (G g) ε lK lD lA N.",
+    "role": "Modulus existence: combines local Weil bounds w454580 for the three equations with the big-divisor bound w066109.w197799."
+   },
+   {
+    "lean": "w439130.w197636.w501210",
+    "claim": "w404103 G T → w970003 (explicit ⇒ both-degrees).",
+    "role": "Converts the explicit statement into VojtaBothDegrees by taking Z = the exceptional locus at B = T(...) and extracting the two error bounds."
+   },
+   {
+    "lean": "w439130.w197636.w822680",
+    "claim": "threeFold is monotone in both arguments.",
+    "role": "Supplies the `mono` hypothesis of w844133 by induction on the tower height."
+   },
+   {
+    "lean": "w439130.V.w121505.w289463",
+    "claim": "w732966 = w413179 w350872 ∧ w096485 w350872.",
+    "role": "Number-theoretic input supplying the admissibility w289463.2 : w096485 w350872 used by w844133 and w013982."
+   }
+  ],
+  "proof_techniques": [
+   "Term-mode assembly of implication chains: the whole proof is a few applications of higher-order predicates (w101337, w370858, w098820, w103097) to their hypotheses.",
+   "Case split on algebraic vs transcendental (w346958): algebraic case builds IsBigBy from sections; transcendental case contradicts A.IsBig by explicit counting.",
+   "Compactness / finite subcover of affine opens (w918162 via isCompact_univ.elim_finite_subcover).",
+   "Trace form nondegeneracy for the linear-independence bound N ≤ d·(E+1)^n (w443019).",
+   "Valuative criterion for properness to get valuation-ring points (w898610 via ValuativeCriterion.Existence).",
+   "Exterior algebra / determinant: alternatingMapLinearEquiv of detRowAlternating gives an injective ⋀^n Ω → K (w052696).",
+   "Induction on the tower height for monotonicity of threeFold (w822680).",
+   "Real-arithmetic comparisons via nlinarith/gcongr/positivity (w844133, w063107, w112389).",
+   "Finiteness of the set of bounded integer polynomials (w611889) to make the exceptional locus closed."
+  ],
+  "verbosity_notes": [
+   "The top-level proof is three lines: w946862.w765667 applies w873921.iff.mpr to the pair; w681323 is a one-line term with 11 explicit arguments; w334699 is a one-line application of w501210.",
+   "The internal predicates w404103, w970003, w534514, w096485, w592649, w438402, v038148 are opaque restatements of the public definitions (VojtaExplicitWith, VojtaBothDegrees, Inequality, HasModulus, Exceptional, etc.) with obfuscated w-names; the equivalence w873921.iff exists only to translate between the two vocabularies.",
+   "w289463 is a projection `(w413909 ...).2`; w571057 and w620065 are one-line applications of w013982; w112389 is a one-line positivity fact.",
+   "The huge constants (10^16, 2·10^15, tower heights 5 and 3) are baked into the definitions w350872/w544595 and are never manipulated in the proof.",
+   "The real mathematical content is concentrated in the chain lemmas (w918162, w346958, w855691, w013982, w844133, w662444, w930757); the public-facing layer is mostly packaging."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w439130.w197636.w334699",
+    "why": "Pure restatement `w501210 w681323`; could be inlined into the top theorem."
+   },
+   {
+    "lean": "w873921.iff",
+    "why": "The internal w404103/w970003 wrappers and the translation iff could be dropped by stating the theorem directly in public terms (VojtaExplicitWith fiveExponentials threeFold ∧ VojtaBothDegrees)."
+   },
+   {
+    "lean": "w439130.w197636.w822680",
+    "why": "Prove monotonicity of the general tower function w351061.w719260 once and derive threeFold monotonicity by composition, instead of reproving the tower induction inline."
+   },
+   {
+    "lean": "w439130.w197636.w112389",
+    "why": "A one-line nonnegativity fact about weilTerm; could be folded into w844133 with `positivity`."
+   },
+   {
+    "lean": "w439130.V.w121505.w289463",
+    "why": "A projection of the conjunction w732966; the use sites could destructure w413909 directly."
+   }
+  ],
+  "remaining_gaps": [
+   "The bodies of w873921.iff, five_exponentials_eq_ref, and three_fold_eq_ref were not provided; the exact rewrite direction between the public growth functions and the internal w350872/w544595 is inferred from the glossary.",
+   "w592649 (parametric_height_bound_multivariable), w914881, w801004, w536890, w854558, w943873, w206788, w660656, w784698, v992012, v038148, w438402, w110534, w558349, w538305, w726007 are signature-only/opaque; their content is inferred from usage and the glossary.",
+   "The number-theoretic content of w413909/w732966 (admissibility of fiveExponentials) is a large opaque structure (w564485, w650604, w401161, w037560, w901751); only its type is visible.",
+   "The exact error schedules in w167665 : w690470 and w721005 : w508842 (both via w661029 : w245246) are not visible, so the precise forms fed to w013982 are confirmed only at the level of the resulting w534514 instances w571057/w620065."
+  ],
+  "confidence": "medium"
+ },
+ "usage": {
+  "prompt_tokens": 67466,
+  "total_tokens": 91293,
+  "completion_tokens": 23827,
+  "completion_tokens_details": {
+   "reasoning_tokens": 15999
+  }
+ },
+ "finish_reason": "stop"
+}

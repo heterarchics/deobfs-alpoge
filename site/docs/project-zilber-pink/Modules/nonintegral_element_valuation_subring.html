@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/nonintegral_element_valuation_subring.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/nonintegral_element_valuation_subring.lean (project-zilber-pink; old path P/M33459.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M33459.lean" data-proposed="Modules/nonintegral_element_valuation_subring.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/nonintegral_element_valuation_subring.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/nonintegral_element_valuation_subring.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M33459.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/nonintegral_element_valuation_subring.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M33459.lean</code> · old module <code>P.M33459</code> · proposed module <code>Modules.nonintegral_element_valuation_subring</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">142 lines</span>
+    <span class="pill">9,975 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/complex_function_norm_bound_descent_approximation_framework.html">Modules/complex_function_norm_bound_descent_approximation_framework.lean</a> <span class="small muted">old: P/M03930.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/binomial_factorial_lower_bound.html">Modules/binomial_factorial_lower_bound.lean</a> <span class="small muted">old: P/M56808.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u319518"><span class="mini-kind">theorem</span> nonintegral_element_valuation_subring</a></li><li><a href="#u319519"><span class="mini-kind">theorem</span> nonintegral_element_divisibility</a></li><li><a href="#u319520"><span class="mini-kind">theorem</span> trivial_identity_nonintegral_valuation</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u319518" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u319518">nonintegral_element_valuation_subring</a><code class="decl-old">w581521.w569026.w725738.v798554</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M33459.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nonintegral_element_valuation_subring {R L : Type} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Field L] [Algebra R L] [FaithfulSMul R L]
+    {ψ : L} (al : IsAlgebraic R ψ) (h : ¬ IsIntegral R ψ) : ∃ (π : R) (V : ValuationSubring L), Prime π ∧ ψ ∉ V ∧
+      (∀ r, algebraMap R L r ∈ V) ∧ (∀ r, ¬ π ∣ r → (algebraMap R L r)⁻¹ ∈ V) ∧ ∀ x, IsIntegral R x → x ∈ V</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v798554 {R L : Type} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Field L] [Algebra R L] [FaithfulSMul R L]
+    {ψ : L} (al : IsAlgebraic R ψ) (h : ¬ IsIntegral R ψ) : ∃ (π : R) (V : ValuationSubring L), Prime π ∧ ψ ∉ V ∧
+      (∀ r, algebraMap R L r ∈ V) ∧ (∀ r, ¬ π ∣ r → (algebraMap R L r)⁻¹ ∈ V) ∧ ∀ x, IsIntegral R x → x ∈ V</pre></details><div class="docstring"><p class="stmt">A non-integral algebraic element lies outside some valuation subring containing R, with a prime witness controlling inverses.</p><p class="mean">Constructs a valuation subring excluding a non-integral algebraic element.</p></div><div class="decl-meta small muted">lines 8–43 · proof 2456 B · sig 392 B · tags: valuation, integral, algebraic, prime</div></section><section class="decl" id="u319519" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u319519">nonintegral_element_divisibility</a><code class="decl-old">w581521.w569026.w725738.v375454</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M33459.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem nonintegral_element_divisibility {R L : Type} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Field L] [Algebra R L] [FaithfulSMul R L]
+    {ψ : L} {δ : ℕ} {b : Fin (δ + 1) → R} (w277002 : b ≠ 0) (hb : ∑ i, algebraMap R L (b i) * ψ⁻¹ ^ (i : ℕ) = 0) (h : ¬ IsIntegral R ψ) :
+    ∃ π : R, Prime π ∧ ∀ a w, IsIntegral R (algebraMap R L w * ψ ^ (δ * a)) → π ^ a ∣ w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v375454 {R L : Type} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Field L] [Algebra R L] [FaithfulSMul R L]
+    {ψ : L} {δ : ℕ} {b : Fin (δ + 1) → R} (w277002 : b ≠ 0) (hb : ∑ i, algebraMap R L (b i) * ψ⁻¹ ^ (i : ℕ) = 0) (h : ¬ IsIntegral R ψ) :
+    ∃ π : R, Prime π ∧ ∀ a w, IsIntegral R (algebraMap R L w * ψ ^ (δ * a)) → π ^ a ∣ w</pre></details><div class="docstring"><p class="stmt">If ψ is not integral over R and satisfies a polynomial relation of degree δ, then some prime π divides any element w with ψ^(δa)·w integral.</p><p class="mean">Establishes prime divisibility from non-integrality and a polynomial relation.</p></div><div class="decl-meta small muted">lines 45–113 · proof 4551 B · sig 388 B · tags: integral_element, unique_factorization, divisibility, algebra</div></section><section class="decl" id="u319520" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u319520">trivial_identity_nonintegral_valuation</a><code class="decl-old">w581521.w569026.w725738.w650032</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M33459.lean&amp;line=115">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem trivial_identity_nonintegral_valuation : integral_element_criterion_descent_approximation_framework</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w650032 : w998557</pre></details><div class="docstring"><p class="stmt">A trivial identity or placeholder theorem with no visible content.</p><p class="mean">Placeholder or trivially true statement.</p></div><div class="decl-meta small muted">lines 115–144 · proof 1997 B · sig 26 B · tags: trivial, placeholder</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u319518" data-anchor="u319518">nonintegral_element_valuation_subring</a><a href="#u319519" data-anchor="u319519">nonintegral_element_divisibility</a><a href="#u319520" data-anchor="u319520">trivial_identity_nonintegral_valuation</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

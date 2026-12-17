@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/flatten_syntax_tree.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/flatten_syntax_tree.lean (project-zilber-pink; old path P/M15524.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M15524.lean" data-proposed="Modules/flatten_syntax_tree.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/flatten_syntax_tree.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/flatten_syntax_tree.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M15524.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/flatten_syntax_tree.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M15524.lean</code> · old module <code>P.M15524</code> · proposed module <code>Modules.flatten_syntax_tree</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">40 lines</span>
+    <span class="pill">1,649 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M15524.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/identity_matrix_from_single.html">Modules/identity_matrix_from_single.lean</a> <span class="small muted">old: P/M64578.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/evaluation_well_definedness_base.html">Modules/evaluation_well_definedness_base.lean</a> <span class="small muted">old: P/M40226.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">1</span></h3><ul><li><a href="#u18807"><span class="mini-kind">def</span> flatten_syntax_tree</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u18808"><span class="mini-kind">theorem</span> membership_check_on_flattened</a></li><li><a href="#u18809"><span class="mini-kind">theorem</span> matrix_evaluation_substitution_under_hypotheses</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u18807" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u18807">flatten_syntax_tree</a><code class="decl-old">w439130.w906888.w731238.w885417.v027228</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M15524.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">def flatten_syntax_tree {α : Type} : w689164 α → List α
+  | .atom a =&gt; [a]
+  | .sup x y =&gt; flatten_syntax_tree x ++ flatten_syntax_tree y
+  | .inf x y =&gt; flatten_syntax_tree x ++ flatten_syntax_tree y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def v027228 {α : Type} : w689164 α → List α
+  | .atom a =&gt; [a]
+  | .sup x y =&gt; v027228 x ++ v027228 y
+  | .inf x y =&gt; v027228 x ++ v027228 y</pre></details><div class="docstring"><p class="stmt">Converts a syntax tree (atom, sup_weight_diagonalizability_3, inf nodes) over α into a list of atoms by collecting leaf elements.</p><p class="mean">Flattens a Boolean-like syntax tree into a list of its atomic elements.</p></div><div class="decl-meta small muted">lines 10–14 · sig 147 B · tags: syntax-tree, list, flattening</div></section><section class="decl" id="u18808" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u18808">membership_check_on_flattened</a><code class="decl-old">w439130.w906888.w731238.w885417.w072095</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M15524.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem membership_check_on_flattened {α : Type} (x : w689164 α) : x.v783589 (· ∈ flatten_syntax_tree x)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w072095 {α : Type} (x : w689164 α) : x.v783589 (· ∈ v027228 x)</pre></details><div class="docstring"><p class="stmt">For any syntax tree x_algebraic_group_decomposition, the membership test uniform_field_statement applied with the predicate (· ∈ flatten x_algebraic_group_decomposition) holds.</p><p class="mean">A membership evaluation on a flattened syntax tree is well-defined.</p></div><div class="decl-meta small muted">lines 16–23 · proof 330 B · sig 76 B · tags: syntax-tree, membership, evaluation</div></section><section class="decl" id="u18809" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u18809">matrix_evaluation_substitution_under_hypotheses</a><code class="decl-old">w439130.w906888.w731238.w780176</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M15524.lean&amp;line=28">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem matrix_evaluation_substitution_under_hypotheses (h₁ : matrix_factorization_property_evaluation_continuity_factorization) (h₂ : eval_step_approximation_invariance) : matrix_evaluation_substitution</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w780176 (h₁ : w730476) (h₂ : w227882) : w885417</pre></details><div class="docstring"><p class="stmt">Under hypotheses h_step_submodule_rank_defects₁ and h_step_submodule_rank_defects₂, the matrix evaluation substitution property holds_free_lattice_evaluation, allowing evaluation with matrix Z to be replaced by matrix E preserving valuation.</p><p class="mean">Key substitution lemma for matrix-based evaluation in the formalization.</p></div><div class="decl-meta small muted">lines 28–42 · proof 841 B · sig 60 B · tags: linear_algebra, matrix, evaluation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u18807" data-anchor="u18807">flatten_syntax_tree</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u18808" data-anchor="u18808">membership_check_on_flattened</a><a href="#u18809" data-anchor="u18809">matrix_evaluation_substitution_under_hypotheses</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

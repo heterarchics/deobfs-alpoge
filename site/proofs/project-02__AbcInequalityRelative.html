@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-02__AbcInequalityRelative · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-02__AbcInequalityRelative.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-02__AbcInequalityRelative</code> · <strong>Project:</strong> <a href="../dossiers/project-02.html">project-02</a> ·
+<strong>Statement:</strong> <a href="../cards/AbcInequalityRelative.html">AbcInequalityRelative</a></p>
+<p class="small"><a href="../assets/files/outlines/project-02__AbcInequalityRelative.md">Outline MD</a> · <a href="../assets/files/outlines/project-02__AbcInequalityRelative.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-02__AbcInequalityRelative.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-02__AbcInequalityRelative — proof reading</h1>
+<h2>Statement</h2>
+<p>The public file defines, for a number field F and x ∈ F with x ≠ 0, 1, the normalized absolute logarithmic height absoluteLogHeight x = logHeight₁ x / [F:ℚ] and the normalized logarithmic radical logarithmicRadical x = (∑ᶠ over height-one places v of 𝓞 F where v(x) ≠ 1 or v(x−1) ≠ 1, of log(absNorm v)) / [F:ℚ]. It then packages ABC-type inequalities: AllFieldsAt A B C E says absoluteLogHeight x ≤ A·logarithmicRadical x + B·(log|discr F|/[F:ℚ]) + C·(1+log[F:ℚ])^E for all F and x ≠ 0,1; SlopeTwoWith C E instantiates A = B = 2 + 1/(t+1) for all t; SlopeOneWith B C E instantiates A = 1 + 1/(t+1) with t-dependent B, C, E. The supplied proof spine proves exactly AbcInequalityRelative.AllDegrees := SlopeTwoExplicit ∧ SlopeOneExplicit, where SlopeTwoExplicit uses constant C(t) = 2^((4096·(t+1))^864) and exponent E = 2^60, and SlopeOneExplicit uses B(t) = 2^(2^13·(t+2)), C(t) = 2^(2^(2^16·(t+2))), E(t) = 2^(2^13·(t+2)). No proof of RelativeForm (the fixed-degree relative inequality) or of the full Statement := RelativeForm ∧ AllDegrees is present in the supplied material.</p>
+<h2>Proof sketch</h2>
+<h2>Step 0 — What is actually proved</h2>
+<p>The root theorem is <code>w079092.w765667 : AbcInequalityRelative.AllDegrees</code>, given as <code>Eq.mpr w118672 ⟨w439130.Flat.w371920, w439130.Flat.w166037⟩</code>. Everything else is either a definitional anchor (<code>rfl</code>) or an internal construction of the two conjuncts.</p>
+<h2>Step 1 — Definitional anchors (boilerplate)</h2>
+<p>The public definitions are <em>definitionally</em> the internal ones, witnessed by <code>rfl</code> theorems: <code>w079092.w394553</code> (absoluteLogHeight = w351061.ht), <code>w079092.w071628</code> (logarithmicRadical = w351061.w647290), <code>w079092.w010118</code> (AllFieldsAt = w439130.Flat.w297938), <code>w079092.w501384</code> (SlopeTwoWith = w780692), <code>w079092.w439580</code> (SlopeOneWith = w915987), <code>w079092.w905083</code> (SlopeTwoExplicit = w377971), <code>w079092.w269735</code> (SlopeOneExplicit = w702975). The glue <code>w079092.w118672 : AllDegrees = (w377971 ∧ w702975) := rfl</code> lets the final theorem transport a proof of the internal conjunction into the public statement via <code>Eq.mpr</code>.</p>
+<h2>Step 2 — Auxiliary input packages</h2>
+<ul>
+<li><code>w439130.Flat.w932901 : w482458</code> (flatness_condition_prop: ∀ n a, 0 &lt; n → n ≤ a → flat_bound_property (w397788 n) n a (w315540 n a)). It is built as <code>w358026 w540593 (w202471 w957090 w606985) w865888</code>, i.e. from a ring instance <code>w540593</code>, conductor/Kähler pieces <code>w202471, w957090, w606985</code>, and a frame <code>w865888</code>, through <code>w358026</code>/<code>w022723</code>.</li>
+<li><code>w439130.Flat.w872524 : w076058</code> (flat_structure_w076058): a structure instance bundling ring, conductor, archimedean place, valuation and formula data (fields proved by <code>w540593, w957090, w606985, w202471, w766493, w425156, w719464, w347350, w552769, w029238, w592213, w148414, w244987</code>).</li>
+<li><code>w439130.Flat.v033979.w652370 : w836271</code> (flat_auxiliary_structure): a structure instance bundling two-loci, monotonicity, base choice, finiteness, covers and slope data; its field <code>w392772 : w181458</code> is <code>w274613</code> (theorem_b_approximate_element_in_ideal), needed only by the slope-one branch.</li>
+</ul>
+<h2>Step 3 — Slope two (SlopeTwoExplicit = w377971)</h2>
+<ol>
+<li><code>w439130.Flat.w635459</code> applies the generic slope-two constructor <code>w439130.Flat.v033979.w911771</code> to the three packages, with B := w315540 2 and E := w397788 2. Its numeric hypotheses are discharged by <code>(by decide)</code> (2 ≤ w397788 2) and <code>fun a ha =&gt; w166170 2 a two_pos ha</code> (the flatness condition at n = 2). Output: <code>w780692 w192304 (w397788 2)</code>, i.e. the slope-two inequality with the <em>generic</em> growth function <code>w192304 = w185777 ∘ (a ↦ w965443 (w315540 2 (5a²)))</code> and generic exponent <code>w397788 2</code>.</li>
+<li><code>w439130.Flat.v033979.w085681</code> converts this generic statement to the explicit one: for each t, F, x it takes the generic inequality and enlarges the constant via <code>w240689 : w192304 t ≤ 2^((4096(t+1))^864)</code> and the exponent via <code>pow_le_pow_right₀</code> with a <code>by decide</code> side condition (w397788 2 ≤ 2^60), using <code>1 ≤ 1 + log[F:ℚ]</code> for monotonicity of powers.</li>
+<li><code>w439130.Flat.w371920 : w377971</code> is simply the second projection <code>(w635459 w932901 w872524 w652370).2</code>.</li>
+</ol>
+<h2>Step 4 — Slope one (SlopeOneExplicit = w702975)</h2>
+<ol>
+<li><code>w439130.Flat.One.w874253</code> (flat_one_main_bound) builds a <em>generic</em> slope-one statement <code>w915987 w070576 (fun t =&gt; w965443 (B (order (t+1)) (7·v655071 (t+1))) (v838020 (t+1)) + w070576 t) (fun t =&gt; E (order (t+1)))</code> from the packages, the approximation properties <code>w796002</code> (main_result_approximation_property), <code>w913053</code> (bounded_approximation_secondary_result), <code>w021529</code> (division_approximation_from_opaque), the computable certificate <code>w000119.v692232.w568179 3</code>, a growth hypothesis <code>hE : ∀ n, 0 &lt; n → 2 ≤ E n</code>, and the core estimate <code>hB : ∀ n a, 0 &lt; n → n ≤ a → w806389 (E n) n a (B n a)</code>.</li>
+<li><code>w439130.Flat.One.w839296</code> (flat_one_derived_tower_bound) instantiates this with E := w397788 and B := w315540: <code>hE</code> is proved elementarily (<code>2 ≤ 12000·n·(…)²</code> via <code>omega</code> and <code>Nat.le_mul_of_pos_right</code> with <code>pow_pos</code> after unfolding <code>E.w969710.v533259</code>), and <code>hB</code> is <code>w932901</code>. It then applies the conversion lemma <code>w125906</code> to the coefficient bound <code>w593346</code>.</li>
+<li><code>w439130.Flat.One.w593346</code> (flat_one_iterated_degree_bound) proves <code>w874900</code>, the explicit bound <code>w070576 t ≤ 2^(2^13·(t+2))</code>, by elementary power estimates: <code>18(t+2) ≤ 2^(t+7)</code> (from <code>Nat.lt_two_pow_self</code>), squaring, and a <code>calc</code> chain of <code>Nat.pow_le_pow</code> steps using <code>order (t+1) = 2^(1488(t+2)+8)</code> (<code>w769851</code>).</li>
+<li><code>w439130.Flat.One.w125906</code> (flat_one_degree_bound_from_order) performs the final monotone enlargement: from the generic <code>w915987</code> statement it extracts coefficient bounds via <code>w015160</code> (which gives <code>w397788 (order (t+1)) ≤ 2^(3l+83)</code> and a bound on <code>w299161 t</code>), then chains the inequality with <code>add_le_add</code>/<code>mul_le_mul</code>/<code>pow_le_pow_right₀</code>, using <code>0 ≤ log|discr F|/[F:ℚ]</code> and <code>1 ≤ 1 + log[F:ℚ]</code>, to reach the explicit <code>w702975</code>.</li>
+<li><code>w439130.Flat.w166037 : w702975</code> is the one-line application <code>One.w839296 w932901 w872524 v033979.w652370.w392772</code>.</li>
+</ol>
+<h2>Step 5 — Glue</h2>
+<p><code>w079092.w765667</code> transports <code>⟨w371920, w166037⟩ : w377971 ∧ w702975</code> along the <code>rfl</code> equality <code>w118672</code> to obtain <code>AllDegrees</code>. The glossary describes this as proved via the effective Faltings theorem; the supplied source itself contains no Faltings argument — it is pure definitional transport plus the two internal constructions.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w079092.w765667</code> — AbcInequalityRelative.AllDegrees holds, as Eq.mpr along the rfl equality w118672 of the pair ⟨w371920, w166037⟩. <em>(Root theorem of the supplied spine; the only public component proved.)</em></li>
+<li><code>w079092.w118672</code> — AllDegrees = (w439130.Flat.w377971 ∧ w439130.Flat.w702975), by rfl. <em>(Glue equality rewriting the public conjunction to the internal one.)</em></li>
+<li><code>w079092.w905083</code> — SlopeTwoExplicit = w439130.Flat.w377971, by rfl. <em>(Anchor identifying the public slope-two statement with the internal one.)</em></li>
+<li><code>w079092.w269735</code> — SlopeOneExplicit = w439130.Flat.w702975, by rfl. <em>(Anchor identifying the public slope-one statement with the internal one.)</em></li>
+<li><code>w439130.Flat.w932901</code> — flatness_condition_prop: ∀ n a, 0 &lt; n → n ≤ a → flat_bound_property (w397788 n) n a (w315540 n a), proved via w358026 from ring/conductor/frame data. <em>(Core parameter estimates feeding both the slope-two and slope-one constructions.)</em></li>
+<li><code>w439130.Flat.w872524</code> — An instance of flat_structure_w076058 (ring, conductor, archimedean place, valuation, formula data). <em>(Input package consumed by both slope constructions.)</em></li>
+<li><code>w439130.Flat.v033979.w652370</code> — An instance of flat_auxiliary_structure w836271, whose field w392772 : w181458 is w274613. <em>(Auxiliary package; its w392772 field is additionally used by the slope-one branch.)</em></li>
+<li><code>w439130.Flat.v033979.w911771</code> — From the packages, 2 ≤ E and ∀ a ≥ 2, w806389 E 2 a (B a), conclude w780692 (w185777 ∘ (a ↦ w965443 (B (5a²)))) E. <em>(Generic slope-two inequality constructor.)</em></li>
+<li><code>w439130.Flat.w635459</code> — w780692 w192304 (w397788 2) ∧ w377971, by instantiating w911771 with B := w315540 2, E := w397788 2 and converting via w085681. <em>(Packages the generic slope-two construction and its explicit conversion.)</em></li>
+<li><code>w439130.Flat.v033979.w085681</code> — From w780692 w192304 (w397788 2) conclude w377971 by enlarging the constant (w240689) and exponent (by decide). <em>(Monotone enlargement from generic to explicit slope-two constants.)</em></li>
+<li><code>w439130.Flat.v033979.w240689</code> — w192304 t ≤ 2^((4096·(t+1))^864) for all t. <em>(The constant-enlargement inequality used inside w085681.)</em></li>
+<li><code>w439130.Flat.w371920</code> — w377971, the second projection of w635459 applied to the three packages. <em>(Internal proof of SlopeTwoExplicit.)</em></li>
+<li><code>w439130.Flat.One.w874253</code> — Generic flat_general_bound w915987 with B, C built from order, w965443, v838020, w070576 and E ∘ order, from the packages, approximation properties and certificate w568179 3. <em>(Generic slope-one inequality constructor.)</em></li>
+<li><code>w439130.Flat.One.w593346</code> — w874900: the iterated degree bound w070576 t ≤ 2^(2^13·(t+2)), by elementary power estimates. <em>(Coefficient bound needed to replace the generic B-function by the explicit one.)</em></li>
+<li><code>w439130.Flat.One.w125906</code> — From w874900 and a generic w915987 statement with exponent w397788 ∘ order, conclude w702975 by monotonicity in B, C, E. <em>(Conversion lemma from generic to explicit slope-one statement.)</em></li>
+<li><code>w439130.Flat.One.w839296</code> — w702975, by instantiating w874253 with E := w397788, B := w315540 and applying w125906 with w593346. <em>(Assembles the slope-one proof.)</em></li>
+<li><code>w439130.Flat.w166037</code> — w702975 := One.w839296 w932901 w872524 v033979.w652370.w392772. <em>(Internal proof of SlopeOneExplicit.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding: all public/internal statement identifications are rfl, and the final transport is Eq.mpr along an rfl equality.</li>
+<li>Structure-instance packages: two Prop structures (w076058, w836271) bundle the algebraic input data consumed by generic constructors.</li>
+<li>Generic-to-explicit conversion by monotone enlargement: prove an inequality with generic constants, then enlarge constants/exponents using Nat.cast_le, pow_le_pow_right₀, mul_le_mul and add_le_add, relying on 1 ≤ 1 + log[F:ℚ] and 0 ≤ log|discr F|/[F:ℚ].</li>
+<li>Elementary arithmetic/power estimates: omega, Nat.lt_two_pow_self, Nat.pow_le_pow_left/right, Nat.le_mul_of_pos_right, pow_pos, and <code>by decide</code> for small numeric side conditions.</li>
+<li>Approximation-theoretic inputs (Minkowski-type approximation properties w796002, w913053, w021529 and the computable certificate w568179) feed the generic slope-one constructor; these are the deep mathematical content hidden behind the opaque names.</li>
+<li>Witt-vector / weighted-homogeneous polynomial machinery (w782342, w899055, symbol p 2, ev) underlies the flatness and slope constructions.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The seven anchor theorems w079092.w394553/w071628/w010118/w501384/w439580/w905083/w269735 are all <code>rfl</code> restatements; they exist only to name definitional equalities and could be inlined or replaced by <code>show</code>/<code>Eq.mpr rfl</code>.</li>
+<li>w079092.w765667 is a term wrapper: Eq.mpr along rfl applied to a pair; mathematically it is just <code>⟨w371920, w166037⟩</code> after unfolding definitions.</li>
+<li>w439130.Flat.w371920 is a bare projection <code>.2</code> of w635459, and w439130.Flat.w166037 is a one-line application; both are naming wrappers rather than mathematical steps.</li>
+<li>The explicit constants (2^((4096(t+1))^864), 2^60, 2^(2^13(t+2)), 2^(2^(2^16(t+2)))) are huge and opaque; the actual work happens at the generic level (w192304, w397788, w070576, w299161) and the explicit statements are obtained by crude monotone enlargement.</li>
+<li>The <code>by decide</code> side conditions (2 ≤ w397788 2 in w635459; w397788 2 ≤ 2^60 in w085681) are decidability padding; the slope-one branch instead proves the analogous fact (2 ≤ w397788 n) by hand with omega/pow_pos.</li>
+<li>Many internal definitions (w315540, w009727, w223586, w965443, w185777, order, v655071, v838020) are opaque or heavily nested; the sketch can only describe their roles, not their contents.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w079092.w118672</code> — It is <code>rfl</code>; the final theorem could instead be stated directly as the internal conjunction, or the pair could be typed with the public definition and checked by <code>rfl</code>-elaboration, removing the Eq.mpr wrapper.</li>
+<li><code>w079092.w765667</code> — Pure glue: <code>Eq.mpr w118672 ⟨…⟩</code> adds no mathematics; once the anchors are inlined this is just the anonymous constructor.</li>
+<li><code>w439130.Flat.w371920</code> — A projection wrapper around w635459; could be inlined into the final pair.</li>
+<li><code>w439130.Flat.w166037</code> — A one-line application wrapper around One.w839296; could be inlined.</li>
+<li><code>w439130.Flat.w635459</code> — The <code>(by decide)</code> proof of 2 ≤ w397788 2 duplicates the general lemma <code>fun n hn =&gt; 2 ≤ w397788 n</code> already proved inside One.w839296; factoring that lemma out would remove the duplicated decidability check.</li>
+<li><code>w079092.w394553</code> — All seven anchor rfl-theorems could be collapsed into a single <code>simp only [definitions]</code> or <code>unfold</code> step at the use site.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>No proof of AbcInequalityRelative.RelativeForm, AbcInequalityRelative.Arithmetic.FixedDegree.AbcRelativeFixedDegree, or the full AbcInequalityRelative.Statement := RelativeForm ∧ AllDegrees is present in the supplied spine.</li>
+
+<li>The relationship between the generic growth function w192304 = w185777 ∘ (a ↦ w965443 (w315540 2 (5a²))) produced by w911771 and the definition of w192304 itself is only consistent by unfolding; the glossary&#39;s description (w185777 ∘ (a ↦ 2^(5a²))) does not literally match the source.</li>
+<li>Several opaque functions and propositions remain unexpanded: w806389/w836740 (inside flat_bound_property), w009727/w223586 (inside w315540), w965443, w185777, order, v655071, v838020, w070576, w299161, w484530, w696125, and the auxiliary extraction lemmas inside w085681 and w125906.</li>
+<li>The roles of individual fields of w076058 and w836271 are inferred from names and their use in w911771/w874253; the source does not document them.</li>
+<li>The glossary describes w635459 as concluding &#39;a conjunction of two bounds&#39; from flatness, an auxiliary hypothesis and a valuation, while the source shows it concludes w780692 w192304 (w397788 2) ∧ w377971; the exact identity of the &#39;two bounds&#39; is not pinned down.</li>
+<li>The glossary&#39;s claim that w765667 is &#39;proved via the effective Faltings theorem&#39; is not reflected in the supplied source, which contains only definitional transport and the two internal constructions.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

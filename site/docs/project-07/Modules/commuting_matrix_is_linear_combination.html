@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/commuting_matrix_is_linear_combination.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/commuting_matrix_is_linear_combination.lean (project-07; old path P/M05836.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M05836.lean" data-proposed="Modules/commuting_matrix_is_linear_combination.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/commuting_matrix_is_linear_combination.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/commuting_matrix_is_linear_combination.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M05836.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/commuting_matrix_is_linear_combination.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M05836.lean</code> · old module <code>P.M05836</code> · proposed module <code>Modules.commuting_matrix_is_linear_combination</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">78 lines</span>
+    <span class="pill">3,128 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+     <span class="pill">canonical: project-04/P/M05836.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/weierstrass_point_map.html">Modules/weierstrass_point_map.lean</a> <span class="small muted">old: P/M37826.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/galois_action_triviality.html">Modules/galois_action_triviality.lean</a> <span class="small muted">old: P/M10344.lean</span></li><li><a href="../../../docs/project-07/Modules/field_embedding_scalar_action.html">Modules/field_embedding_scalar_action.lean</a> <span class="small muted">old: P/M98443.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u197593"><span class="mini-kind">theorem</span> matrix_linear_combination_entrywise</a></li><li><a href="#u197594"><span class="mini-kind">theorem</span> commuting_matrix_is_linear_combination</a></li><li><a href="#u197595"><span class="mini-kind">theorem</span> double_commuting_matrix_is_scalar</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u197593" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197593">matrix_linear_combination_entrywise</a><span class="pill private">private</span><code class="decl-old">w387988.w115428</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M05836.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem matrix_linear_combination_entrywise {N R : Matrix (Fin 2) (Fin 2) (ZMod p)} {a b : ZMod p} :
+    R = a • 1 + b • N ↔ R 0 0 = a + b * N 0 0 ∧ R 0 1 = b * N 0 1 ∧ R 1 0 = b * N 1 0 ∧
+      R 1 1 = a + b * N 1 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w115428 {N R : Matrix (Fin 2) (Fin 2) (ZMod p)} {a b : ZMod p} :
+    R = a • 1 + b • N ↔ R 0 0 = a + b * N 0 0 ∧ R 0 1 = b * N 0 1 ∧ R 1 0 = b * N 1 0 ∧
+      R 1 1 = a + b * N 1 1</pre></details><div class="docstring"><p class="stmt">A 2x2 matrix R over zmod_gauss_sum p equals a*I + b*N iff its entries satisfy the corresponding linear-combination equations entrywise.</p><p class="mean">Characterizes when a 2x2 matrix is a linear combination of identity and N entrywise.</p></div><div class="decl-meta small muted">lines 11–19 · proof 188 B · sig 209 B · tags: matrix, linear_combination, ZMod</div></section><section class="decl" id="u197594" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197594">commuting_matrix_is_linear_combination</a><code class="decl-old">w387988.w293135</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M05836.lean&amp;line=21">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem commuting_matrix_is_linear_combination {N R : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (hN : ∀ c : ZMod p, N ≠ c • 1) (h : Commute R N) : ∃ a b : ZMod p, R = a • 1 + b • N</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w293135 {N R : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (hN : ∀ c : ZMod p, N ≠ c • 1) (h : Commute R N) : ∃ a b : ZMod p, R = a • 1 + b • N</pre></details><div class="docstring"><p class="stmt">If N is not a scalar matrix and R commutes with N, then R is a linear combination of the identity and N.</p><p class="mean">A matrix commuting with a non-scalar 2x2 matrix lies in its span with I.</p></div><div class="decl-meta small muted">lines 21–60 · proof 1624 B · sig 157 B · tags: matrix, commute, linear_combination, ZMod</div></section><section class="decl" id="u197595" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u197595">double_commuting_matrix_is_scalar</a><code class="decl-old">w387988.w480516</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M05836.lean&amp;line=62">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem double_commuting_matrix_is_scalar {N R X : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (hN : ∀ c : ZMod p, N ≠ c • 1) (w266954 : Commute R N) (w365658 : Commute R X)
+    (hX : ∀ a b : ZMod p, X ≠ a • 1 + b • N) : ∃ c : ZMod p, R = c • 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w480516 {N R X : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (hN : ∀ c : ZMod p, N ≠ c • 1) (w266954 : Commute R N) (w365658 : Commute R X)
+    (hX : ∀ a b : ZMod p, X ≠ a • 1 + b • N) : ∃ c : ZMod p, R = c • 1</pre></details><div class="docstring"><p class="stmt">If R commutes with both N and X, N is not scalar, and X is not in the span of I and N, then R must be a scalar matrix.</p><p class="mean">A matrix commuting with two independent matrices is forced to be scalar.</p></div><div class="decl-meta small muted">lines 62–80 · proof 597 B · sig 230 B · tags: matrix, commute, scalar, ZMod</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u197593" data-anchor="u197593">matrix_linear_combination_entrywise</a><a href="#u197594" data-anchor="u197594">commuting_matrix_is_linear_combination</a><a href="#u197595" data-anchor="u197595">double_commuting_matrix_is_scalar</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

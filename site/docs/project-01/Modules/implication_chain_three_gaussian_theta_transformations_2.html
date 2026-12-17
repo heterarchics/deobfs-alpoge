@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/implication_chain_three_gaussian_theta_transformations_2.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/implication_chain_three_gaussian_theta_transformations_2.lean (project-01; old path P/M48383.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M48383.lean" data-proposed="Modules/implication_chain_three_gaussian_theta_transformations_2.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/implication_chain_three_gaussian_theta_transformations_2.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/implication_chain_three_gaussian_theta_transformations_2.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M48383.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/implication_chain_three_gaussian_theta_transformations_2.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M48383.lean</code> · old module <code>P.M48383</code> · proposed module <code>Modules.implication_chain_three_gaussian_theta_transformations_2</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">124 lines</span>
+    <span class="pill">5,204 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/aeval_substitution.html">Modules/aeval_substitution.lean</a> <span class="small muted">old: P/M72248.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/effective_nullstellensatz_main_result.html">Modules/effective_nullstellensatz_main_result.lean</a> <span class="small muted">old: P/M45379.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u61117"><span class="mini-kind">theorem</span> rename_castSucc_inverse</a></li><li><a href="#u61118"><span class="mini-kind">theorem</span> exists_uniform_bound_monotone</a></li><li><a href="#u61119"><span class="mini-kind">theorem</span> ideal_power_drops</a></li><li><a href="#u61120"><span class="mini-kind">theorem</span> implication_chain_three_gaussian_theta_transformations_2</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u61117" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u61117">rename_castSucc_inverse</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w566639</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M48383.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem rename_castSucc_inverse {n : ℕ} (lam : Fin n → ℤ)
+    (p : MvPolynomial (Fin n) ℤ) : aeval_substitution lam (rename Fin.castSucc p) = p</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w566639 {n : ℕ} (lam : Fin n → ℤ)
+    (p : MvPolynomial (Fin n) ℤ) : w364020 lam (rename Fin.castSucc p) = p</pre></details><div class="docstring"><p class="stmt">For lam : Fin n → ℤ and p a multivariate polynomial, aeval_substitution lam (rename Fin.castSucc p) = p.</p><p class="mean">The map aeval_substitution inverts the rename along Fin.castSucc on multivariate polynomials.</p></div><div class="decl-meta small muted">lines 13–22 · proof 219 B · sig 133 B · tags: multivariate-polynomial, rename, inverse, Fin</div></section><section class="decl" id="u61118" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u61118">exists_uniform_bound_monotone</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w077560</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M48383.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem exists_uniform_bound_monotone {α : Type} (t : Finset α) (Q : ℕ → α → Prop)
+    (hmono : ∀ a k k&#x27;, k ≤ k&#x27; → Q k a → Q k&#x27; a) (h : ∀ a ∈ t, ∃ k, Q k a) :
+    ∃ K, ∀ a ∈ t, Q K a</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w077560 {α : Type} (t : Finset α) (Q : ℕ → α → Prop)
+    (hmono : ∀ a k k&#x27;, k ≤ k&#x27; → Q k a → Q k&#x27; a) (h : ∀ a ∈ t, ∃ k, Q k a) :
+    ∃ K, ∀ a ∈ t, Q K a</pre></details><div class="docstring"><p class="stmt">If Q k_flat_polynomial_setup a is monotone_iterated_sumset_valuation_filtration in k_flat_polynomial_setup and each a in a finite set t satisfies Q k_flat_polynomial_setup a for some k_flat_polynomial_setup, then a uniform K exists.</p><p class="mean">A monotone_iterated_sumset_valuation_filtration predicate on a finite set admits a uniform witness.</p></div><div class="decl-meta small muted">lines 24–37 · proof 449 B · sig 198 B · tags: monotone, finite-set, uniform-bound, pigeonhole</div></section><section class="decl" id="u61119" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u61119">ideal_power_drops</a><span class="pill private">private</span><code class="decl-old">w439130.w611278.w795625</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M48383.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem ideal_power_drops {R : Type} [CommSemiring R] {J : Ideal R} {x g : R}
+    {k k&#x27; : ℕ} (hle : k ≤ k&#x27;) (hk : x ^ k * g ∈ J) : x ^ k&#x27; * g ∈ J</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w795625 {R : Type} [CommSemiring R] {J : Ideal R} {x g : R}
+    {k k&#x27; : ℕ} (hle : k ≤ k&#x27;) (hk : x ^ k * g ∈ J) : x ^ k&#x27; * g ∈ J</pre></details><div class="docstring"><p class="stmt">If x_algebraic_group_decomposition^k_flat_polynomial_setup * g is in ideal J_universal_polynomial_resultant_and_growth_bounds and k_flat_polynomial_setup ≤ k&#x27;, then x_algebraic_group_decomposition^k&#x27; * g is also in J.</p><p class="mean">ideal membership is preserved when increasing the power_smooth_curve_4 of x.</p></div><div class="decl-meta small muted">lines 39–43 · proof 89 B · sig 152 B · tags: ideal, power, commutative-algebra, monotone</div></section><section class="decl" id="u61120" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u61120">implication_chain_three_gaussian_theta_transformations_2</a><code class="decl-old">w439130.w611278.w873178</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M48383.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem implication_chain_three_gaussian_theta_transformations_2 : implication_chain_three_gaussian_theta_transformations_3</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w873178 : w454138</pre></details><div class="docstring"><p class="stmt">Four prior properties together imply the list ideal structured witness property.</p><p class="mean">Chains prior results into a structured witness.</p></div><div class="decl-meta small muted">lines 45–127 · proof 3792 B · sig 26 B · tags: implication-chain, ideal, witness</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u61117" data-anchor="u61117">rename_castSucc_inverse</a><a href="#u61118" data-anchor="u61118">exists_uniform_bound_monotone</a><a href="#u61119" data-anchor="u61119">ideal_power_drops</a><a href="#u61120" data-anchor="u61120">implication_chain_three_gaussian_theta_transformations_2</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

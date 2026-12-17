@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/height_bound_on_curve.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/height_bound_on_curve.lean (project-07; old path P/M26707.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M26707.lean" data-proposed="Modules/height_bound_on_curve.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/height_bound_on_curve.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/height_bound_on_curve.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M26707.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/height_bound_on_curve.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M26707.lean</code> · old module <code>P.M26707</code> · proposed module <code>Modules.height_bound_on_curve</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">228 lines</span>
+    <span class="pill">13,685 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/eval_eq_aeval_fiber_counting_bounds.html">Modules/eval_eq_aeval_fiber_counting_bounds.lean</a> <span class="small muted">old: P/M65145.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/counting_points_on_curve_bound.html">Modules/counting_points_on_curve_bound.lean</a> <span class="small muted">old: P/M01255.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">7</span></h3><ul><li><a href="#u219321"><span class="mini-kind">theorem</span> height_bound_on_curve</a></li><li><a href="#u219322"><span class="mini-kind">theorem</span> coordinate_bounds_near_curve</a></li><li><a href="#u219323"><span class="mini-kind">theorem</span> second_derivative_lower_bound</a></li><li><a href="#u219324"><span class="mini-kind">theorem</span> fiber_cardinality_bound_fiber_counting_bounds</a></li><li><a href="#u219325"><span class="mini-kind">theorem</span> derivative_factor_bound</a></li><li><a href="#u219326"><span class="mini-kind">theorem</span> factor_value_upper_bound</a></li><li><a href="#u219327"><span class="mini-kind">theorem</span> injective_projection_cardinality</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u219321" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219321">height_bound_on_curve</a><code class="decl-old">w439130.v648205.w626428.w106244.w813017</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=12">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_bound_on_curve {a κ : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (z : ℤ × ℤ)
+    (hz : |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ))
+    (boolean_component_weight : 1 ≤ (z.2 : ℝ)) :
+    v115716 z ≤ (2 + a + κ) * z.2</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w813017 {a κ : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (z : ℤ × ℤ)
+    (hz : |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ))
+    (w573381 : 1 ≤ (z.2 : ℝ)) :
+    v115716 z ≤ (2 + a + κ) * z.2</pre></details><div class="docstring"><p class="stmt">For integer points (z₁,z₂) near the curve z₁ = a·z₂^(2/3), the height height_function_hilbert_irreducibility_main is at_matrix_step_filtration_foundations most (2+a+κ)·z₂.</p><p class="mean">Bounds the height function on lattice points close to a cubic curve.</p></div><div class="decl-meta small muted">lines 12–23 · proof 500 B · sig 253 B · tags: height, diophantine, curve, bound</div></section><section class="decl" id="u219322" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219322">coordinate_bounds_near_curve</a><code class="decl-old">w439130.v648205.w626428.w106244.w929607</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem coordinate_bounds_near_curve {a κ Y u v : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (hY : 1 ≤ Y)
+    (h : |u - a * v ^ (2 / 3 : ℝ)| ≤ κ * v ^ (2 / 3 : ℝ)) (hv1 : Y ^ (3 / 2 : ℝ) ≤ v)
+    (w291978 : v ≤ 2 * Y ^ (3 / 2 : ℝ)) : a / 2 * Y ≤ u ∧ u ≤ 2 * (a + κ) * Y</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w929607 {a κ Y u v : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (hY : 1 ≤ Y)
+    (h : |u - a * v ^ (2 / 3 : ℝ)| ≤ κ * v ^ (2 / 3 : ℝ)) (hv1 : Y ^ (3 / 2 : ℝ) ≤ v)
+    (w291978 : v ≤ 2 * Y ^ (3 / 2 : ℝ)) : a / 2 * Y ≤ u ∧ u ≤ 2 * (a + κ) * Y</pre></details><div class="docstring"><p class="stmt">If |u - a·v^(2/3)| ≤ κ·v^(2/3) and Y^(3/2) ≤ v ≤ 2Y^(3/2), then aY/2 ≤ u ≤ 2(a+κ)Y.</p><p class="mean">Gives explicit bounds_semiabelian on coordinates of points near a cubic curve.</p></div><div class="decl-meta small muted">lines 25–45 · proof 1012 B · sig 274 B · tags: diophantine, bounds, curve, coordinates</div></section><section class="decl" id="u219323" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219323">second_derivative_lower_bound</a><code class="decl-old">w439130.v648205.w626428.w106244.w325956</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=47">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem second_derivative_lower_bound {f H : bivariate_rational_polynomial} {C0 a κ c1 e1 : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (hc1 : 1 ≤ c1)
+    (w436837 : ∀ z, val H z ≠ 0 → ∀ i j : ℕ, |(val ((pderiv 0)^[i] ((pderiv 1)^[j] f)) z : ℝ)| ≤
+      (C0 * v115716 z ^ (1 / 60 : ℝ)) ^ (i + j) * (1 + |(z.2 : ℝ)|) ^ i * (1 + |(z.1 : ℝ)|) ^ j *
+        |(val f z : ℝ)|)
+    (hT : ∀ u v : ℝ, |u - a * v ^ (2 / 3 : ℝ)| ≤ κ * v ^ (2 / 3 : ℝ) → c1 &lt; v →
+      e1 * v ^ (8 / 3 : ℝ) ≤ |aeval ![u, v] ((pderiv 0)^[2] f)|)
+    (z : ℤ × ℤ) (hz : |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ))
+    (w100591 : c1 &lt; z.2) (hH : val H z ≠ 0) :
+    e1 * (z.2 : ℝ) ^ (19 / 30 : ℝ) ≤ 4 * C0 ^ 2 * (2 + a + κ) ^ (1 / 30 : ℝ) * |(val f z : ℝ)|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w325956 {f H : w260135} {C0 a κ c1 e1 : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (hc1 : 1 ≤ c1)
+    (w436837 : ∀ z, val H z ≠ 0 → ∀ i j : ℕ, |(val ((pderiv 0)^[i] ((pderiv 1)^[j] f)) z : ℝ)| ≤
+      (C0 * v115716 z ^ (1 / 60 : ℝ)) ^ (i + j) * (1 + |(z.2 : ℝ)|) ^ i * (1 + |(z.1 : ℝ)|) ^ j *
+        |(val f z : ℝ)|)
+    (hT : ∀ u v : ℝ, |u - a * v ^ (2 / 3 : ℝ)| ≤ κ * v ^ (2 / 3 : ℝ) → c1 &lt; v →
+      e1 * v ^ (8 / 3 : ℝ) ≤ |aeval ![u, v] ((pderiv 0)^[2] f)|)
+    (z : ℤ × ℤ) (hz : |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ))
+    (w100591 : c1 &lt; z.2) (hH : val H z ≠ 0) :
+    e1 * (z.2 : ℝ) ^ (19 / 30 : ℝ) ≤ 4 * C0 ^ 2 * (2 + a + κ) ^ (1 / 30 : ℝ) * |(val f z : ℝ)|</pre></details><div class="docstring"><p class="stmt">Under derivative bounds_semiabelian and a lower bound on the second partial derivative, e1·z₂^(19/30) is bounded by a constant_polynomial_degree_bound_instances times |f(z)|.</p><p class="mean">Combines derivative estimates to produce a lower bound on |f| at_matrix_step_filtration_foundations curve points.</p></div><div class="decl-meta small muted">lines 47–86 · proof 2006 B · sig 782 B · tags: derivatives, lower-bound, diophantine, estimate</div></section><section class="decl" id="u219324" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219324">fiber_cardinality_bound_fiber_counting_bounds</a><code class="decl-old">w439130.v648205.w626428.w106244.w689548</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=88">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fiber_cardinality_bound_fiber_counting_bounds {f : bivariate_rational_polynomial} {w171972 a κ c1 e1 N B : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (he1 : 0 &lt; e1)
+    (hB : 1 ≤ B) (hN : 0 ≤ N)
+    (w221389 : ∀ (g : ℝ[X]) (a b L N : ℝ) (T : Finset ℤ), 0 &lt; L → 0 ≤ N →
+      (∀ t ∈ Set.Icc a b, L ≤ |(Polynomial.derivative^[2] g).eval t|) →
+      (∀ n ∈ T, (n : ℝ) ∈ Set.Icc a b ∧ |g.eval (n : ℝ)| ≤ N) →
+      (T.card : ℝ) ≤ w171972 * (1 + (N / L) ^ (1 / 2 : ℝ)))
+    (w944431 : ∀ u v : ℝ, |u - a * v ^ (2 / 3 : ℝ)| ≤ κ * v ^ (2 / 3 : ℝ) → c1 &lt; v →
+      e1 * v ^ (2 : ℝ) ≤ |aeval ![u, v] ((pderiv 1)^[2] f)|)
+    (T : Finset (ℤ × ℤ))
+    (hT : ∀ z ∈ T, |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ) ∧
+      c1 &lt; z.2 ∧ |(val f z : ℝ)| ≤ N ∧ B ≤ z.2) (u₀ : ℤ) :
+    ((T.filter (fun z =&gt; z.1 = u₀)).card : ℝ) ≤ w171972 * (1 + (N / (e1 * B ^ 2)) ^ (1 / 2 : ℝ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w689548 {f : w260135} {w171972 a κ c1 e1 N B : ℝ} (hκ : 0 &lt; κ) (w372949 : κ &lt; a / 2) (he1 : 0 &lt; e1)
+    (hB : 1 ≤ B) (hN : 0 ≤ N)
+    (w221389 : ∀ (g : ℝ[X]) (a b L N : ℝ) (T : Finset ℤ), 0 &lt; L → 0 ≤ N →
+      (∀ t ∈ Set.Icc a b, L ≤ |(Polynomial.derivative^[2] g).eval t|) →
+      (∀ n ∈ T, (n : ℝ) ∈ Set.Icc a b ∧ |g.eval (n : ℝ)| ≤ N) →
+      (T.card : ℝ) ≤ w171972 * (1 + (N / L) ^ (1 / 2 : ℝ)))
+    (w944431 : ∀ u v : ℝ, |u - a * v ^ (2 / 3 : ℝ)| ≤ κ * v ^ (2 / 3 : ℝ) → c1 &lt; v →
+      e1 * v ^ (2 : ℝ) ≤ |aeval ![u, v] ((pderiv 1)^[2] f)|)
+    (T : Finset (ℤ × ℤ))
+    (hT : ∀ z ∈ T, |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ) ∧
+      c1 &lt; z.2 ∧ |(val f z : ℝ)| ≤ N ∧ B ≤ z.2) (u₀ : ℤ) :
+    ((T.filter (fun z =&gt; z.1 = u₀)).card : ℝ) ≤ w171972 * (1 + (N / (e1 * B ^ 2)) ^ (1 / 2 : ℝ))</pre></details><div class="docstring"><p class="stmt">The number of points in T with first coordinate equal to u₀ is at_matrix_step_filtration_foundations most schwarz_lemma_p_adic_hilbert_nullstellensatz_core_2·(1+(N/(e1·B²))^(1/2)).</p><p class="mean">Bounds the size of fibers (fixed first coordinate) of a set of lattice points near a curve.</p></div><div class="decl-meta small muted">lines 88–145 · proof 2288 B · sig 947 B · tags: cardinality, fiber, diophantine, bound</div></section><section class="decl" id="u219325" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219325">derivative_factor_bound</a><code class="decl-old">w439130.v648205.w626428.w106244.w321448</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=147">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem derivative_factor_bound {f H G : bivariate_rational_polynomial} {cs : ℚ} {C0 : ℝ} (hfv : pderiv 1 f = C cs * G)
+    (w436837 : ∀ z, val H z ≠ 0 → ∀ i j : ℕ, |(val ((pderiv 0)^[i] ((pderiv 1)^[j] f)) z : ℝ)| ≤
+      (C0 * v115716 z ^ (1 / 60 : ℝ)) ^ (i + j) * (1 + |(z.2 : ℝ)|) ^ i * (1 + |(z.1 : ℝ)|) ^ j *
+        |(val f z : ℝ)|)
+    (z : ℤ × ℤ) (hH : val H z ≠ 0) :
+    |(cs : ℝ)| * |(val G z : ℝ)| ≤
+      C0 * v115716 z ^ (1 / 60 : ℝ) * (1 + |(z.1 : ℝ)|) * |(val f z : ℝ)|</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w321448 {f H G : w260135} {cs : ℚ} {C0 : ℝ} (hfv : pderiv 1 f = C cs * G)
+    (w436837 : ∀ z, val H z ≠ 0 → ∀ i j : ℕ, |(val ((pderiv 0)^[i] ((pderiv 1)^[j] f)) z : ℝ)| ≤
+      (C0 * v115716 z ^ (1 / 60 : ℝ)) ^ (i + j) * (1 + |(z.2 : ℝ)|) ^ i * (1 + |(z.1 : ℝ)|) ^ j *
+        |(val f z : ℝ)|)
+    (z : ℤ × ℤ) (hH : val H z ≠ 0) :
+    |(cs : ℝ)| * |(val G z : ℝ)| ≤
+      C0 * v115716 z ^ (1 / 60 : ℝ) * (1 + |(z.1 : ℝ)|) * |(val f z : ℝ)|</pre></details><div class="docstring"><p class="stmt">If ∂₁f = cs·G, then |cs|·|G(z)| ≤ C0·height_function_hilbert_irreducibility_main(z)^(1/60)·(1+|z₁|)·|f(z)|.</p><p class="mean">Relates the size of a factor G to f and its derivative via height bounds.</p></div><div class="decl-meta small muted">lines 147–160 · proof 257 B · sig 493 B · tags: derivative, factorization, bound, polynomial</div></section><section class="decl" id="u219326" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219326">factor_value_upper_bound</a><code class="decl-old">w439130.v648205.w626428.w106244.w823401</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=162">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem factor_value_upper_bound {f H G : bivariate_rational_polynomial} {cs : ℚ} {C0 a κ N Y : ℝ} (hcs : cs ≠ 0) (w819175 : 1 ≤ C0) (hκ : 0 &lt; κ)
+    (w372949 : κ &lt; a / 2) (hY : 1 ≤ Y) (hfv : pderiv 1 f = C cs * G)
+    (w436837 : ∀ z, val H z ≠ 0 → ∀ i j : ℕ, |(val ((pderiv 0)^[i] ((pderiv 1)^[j] f)) z : ℝ)| ≤
+      (C0 * v115716 z ^ (1 / 60 : ℝ)) ^ (i + j) * (1 + |(z.2 : ℝ)|) ^ i * (1 + |(z.1 : ℝ)|) ^ j *
+        |(val f z : ℝ)|)
+    (z : ℤ × ℤ) (hz : |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ))
+    (hH : val H z ≠ 0) (hfz : |(val f z : ℝ)| ≤ N) (hv1 : Y ^ (3 / 2 : ℝ) ≤ z.2)
+    (w291978 : (z.2 : ℝ) ≤ 2 * Y ^ (3 / 2 : ℝ)) (w381300 : N ≤ Y ^ (11 / 10 : ℝ))
+    (w619423 : (C0 * (2 * (2 + a + κ)) ^ (1 / 60 : ℝ) * (1 + 2 * (a + κ)) / |(cs : ℝ)|) ^ 8 ≤ Y) :
+    |(val G z : ℝ)| ≤ Y ^ (9 / 4 : ℝ)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w823401 {f H G : w260135} {cs : ℚ} {C0 a κ N Y : ℝ} (hcs : cs ≠ 0) (w819175 : 1 ≤ C0) (hκ : 0 &lt; κ)
+    (w372949 : κ &lt; a / 2) (hY : 1 ≤ Y) (hfv : pderiv 1 f = C cs * G)
+    (w436837 : ∀ z, val H z ≠ 0 → ∀ i j : ℕ, |(val ((pderiv 0)^[i] ((pderiv 1)^[j] f)) z : ℝ)| ≤
+      (C0 * v115716 z ^ (1 / 60 : ℝ)) ^ (i + j) * (1 + |(z.2 : ℝ)|) ^ i * (1 + |(z.1 : ℝ)|) ^ j *
+        |(val f z : ℝ)|)
+    (z : ℤ × ℤ) (hz : |(z.1 : ℝ) - a * (z.2 : ℝ) ^ (2 / 3 : ℝ)| ≤ κ * (z.2 : ℝ) ^ (2 / 3 : ℝ))
+    (hH : val H z ≠ 0) (hfz : |(val f z : ℝ)| ≤ N) (hv1 : Y ^ (3 / 2 : ℝ) ≤ z.2)
+    (w291978 : (z.2 : ℝ) ≤ 2 * Y ^ (3 / 2 : ℝ)) (w381300 : N ≤ Y ^ (11 / 10 : ℝ))
+    (w619423 : (C0 * (2 * (2 + a + κ)) ^ (1 / 60 : ℝ) * (1 + 2 * (a + κ)) / |(cs : ℝ)|) ^ 8 ≤ Y) :
+    |(val G z : ℝ)| ≤ Y ^ (9 / 4 : ℝ)</pre></details><div class="docstring"><p class="stmt">Under the given constraints, |G(z)| ≤ Y^(9/4) for points z near the curve with |f(z)| ≤ N.</p><p class="mean">Provides an explicit upper bound on the factor G at_matrix_step_filtration_foundations lattice points near a curve.</p></div><div class="decl-meta small muted">lines 162–207 · proof 2488 B · sig 879 B · tags: bound, diophantine, factorization, estimate</div></section><section class="decl" id="u219327" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u219327">injective_projection_cardinality</a><code class="decl-old">w439130.v648205.w626428.w106244.w783207</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M26707.lean&amp;line=209">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem injective_projection_cardinality (T : Finset (ℤ × ℤ)) (P Q : ℤ × ℤ → Prop) (M W : ℝ) (hW : 0 &lt; W)
+    (hM : 0 ≤ M) (hU : ∀ z ∈ T, 0 ≤ (z.1 : ℝ) ∧ (z.1 : ℝ) ≤ M) (hPQ : ∀ z ∈ T, P z ∧ ¬ Q z)
+    (h3 : ∀ z : Fin 3 → ℤ × ℤ, (Function.Injective fun i =&gt; (z i).1) →
+      (∀ i j, ((z i).1 : ℝ) - (z j).1 ≤ W) → (∀ i, P (z i)) → ∃ i, Q (z i)) :
+    ((T.image Prod.fst).card : ℝ) ≤ 2 * (M / W + 1)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w783207 (T : Finset (ℤ × ℤ)) (P Q : ℤ × ℤ → Prop) (M W : ℝ) (hW : 0 &lt; W)
+    (hM : 0 ≤ M) (hU : ∀ z ∈ T, 0 ≤ (z.1 : ℝ) ∧ (z.1 : ℝ) ≤ M) (hPQ : ∀ z ∈ T, P z ∧ ¬ Q z)
+    (h3 : ∀ z : Fin 3 → ℤ × ℤ, (Function.Injective fun i =&gt; (z i).1) →
+      (∀ i j, ((z i).1 : ℝ) - (z j).1 ≤ W) → (∀ i, P (z i)) → ∃ i, Q (z i)) :
+    ((T.image Prod.fst).card : ℝ) ≤ 2 * (M / W + 1)</pre></details><div class="docstring"><p class="stmt">If any 3 points in T with P and spread ≤ vojta_zmod_two_field having P forces one to have Q, then the projection to first coordinates has cardinality ≤ 2(M/vojta_zmod_two_field+1).</p><p class="mean">A combinatorial lemma bounding projected cardinality via a 3-point condition.</p></div><div class="decl-meta small muted">lines 209–234 · proof 867 B · sig 440 B · tags: combinatorics, cardinality, projection, injective</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u219321" data-anchor="u219321">height_bound_on_curve</a><a href="#u219322" data-anchor="u219322">coordinate_bounds_near_curve</a><a href="#u219323" data-anchor="u219323">second_derivative_lower_bound</a><a href="#u219324" data-anchor="u219324">fiber_cardinality_bound_fiber_counting_bounds</a><a href="#u219325" data-anchor="u219325">derivative_factor_bound</a><a href="#u219326" data-anchor="u219326">factor_value_upper_bound</a><a href="#u219327" data-anchor="u219327">injective_projection_cardinality</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

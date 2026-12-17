@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/schmidt_structure_multivariable_power_series_bounds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/schmidt_structure_multivariable_power_series_bounds.lean (project-05; old path P/M34890.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M34890.lean" data-proposed="Modules/schmidt_structure_multivariable_power_series_bounds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/schmidt_structure_multivariable_power_series_bounds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/schmidt_structure_multivariable_power_series_bounds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M34890.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/schmidt_structure_multivariable_power_series_bounds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M34890.lean</code> · old module <code>P.M34890</code> · proposed module <code>Modules.schmidt_structure_multivariable_power_series_bounds</code></p>
+  <div class="module-badges">
+    <span class="pill">22 declarations</span>
+    <span class="pill">497 lines</span>
+    <span class="pill">24,885 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-02/P/M34890.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/system_value_analytic.html">Modules/system_value_analytic.lean</a> <span class="small muted">old: P/M80041.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/height_bound_property_matrix_quadratic_forms_3.html">Modules/height_bound_property_matrix_quadratic_forms_3.lean</a> <span class="small muted">old: P/M52432.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">2</span></h3><ul><li><a href="#u154579"><span class="mini-kind">structure</span> schmidt_structure_multivariable_power_series_bounds</a></li><li><a href="#u154581"><span class="mini-kind">structure</span> bounded_data_condition_exponential_decay_bounds_2</a></li></ul></div><div class="content-group"><h3>Definitions and abbreviations <span class="count">3</span></h3><ul><li><a href="#u48110"><span class="mini-kind">def</span> base_exponential_decay</a></li><li><a href="#u48111"><span class="mini-kind">def</span> form_exponential_lower_bound</a></li><li><a href="#u154580"><span class="mini-kind">def</span> auxiliary_form</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">17</span></h3><ul><li><a href="#u154582"><span class="mini-kind">theorem</span> denominator_eval_nonzero</a></li><li><a href="#u154583"><span class="mini-kind">theorem</span> bounded_implies_differentiable</a></li><li><a href="#u154584"><span class="mini-kind">theorem</span> quotient_rule_deriv</a></li><li><a href="#u154585"><span class="mini-kind">theorem</span> lower_bound_auxiliary_form</a></li><li><a href="#u154586"><span class="mini-kind">theorem</span> upper_bound_true_branch</a></li><li><a href="#u154587"><span class="mini-kind">theorem</span> system_nonvanishing</a></li><li><a href="#u154588"><span class="mini-kind">theorem</span> system_true_branch_bound</a></li><li><a href="#u154589"><span class="mini-kind">theorem</span> denominator_eval_nonzero_2</a></li><li><a href="#u45843"><span class="mini-kind">theorem</span> exp_pi_le_48</a></li><li><a href="#u154590"><span class="mini-kind">theorem</span> degree_bound_lower_multivariable_power_series_bounds</a></li><li><a href="#u154591"><span class="mini-kind">theorem</span> denominator_shift_bound</a></li><li><a href="#u154592"><span class="mini-kind">theorem</span> auxiliary_form_bounded</a></li><li><a href="#u154593"><span class="mini-kind">theorem</span> auxiliary_form_conjugation</a></li><li><a href="#u154594"><span class="mini-kind">theorem</span> norm_bound_of_components</a></li><li><a href="#u154595"><span class="mini-kind">theorem</span> denominator_power_lower_bound</a></li><li><a href="#u154596"><span class="mini-kind">theorem</span> exists_system_with_same_data</a></li><li><a href="#u154597"><span class="mini-kind">theorem</span> height_inequality_main_multivariable_power_series_bounds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u154579" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u154579">schmidt_structure_multivariable_power_series_bounds</a><code class="decl-old">w277889.w056197</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure schmidt_structure_multivariable_power_series_bounds (σ α β δ S : Type) [Fintype σ] (k m : ℕ) where
+  domain : Set (σ → ℂ)
+  reduced : Set (σ → ℂ)
+  base : S → (σ → ℂ) → α → ℂ
+  fibre : S → (σ → ℂ) → β → ℂ
+  form : S → (σ → ℂ) → δ → ℂ
+  denominator : σ →₀ ℕ
+  size : (σ → ℂ) → ℝ
+  isOpen : IsOpen domain
+  isPreconnected : IsPreconnected domain
+  w633720 : reduced ⊆ domain
+  floor_scaled_value_in_interval : ∀ ξ ∈ domain, ∀ t : ℂ, 0 ≤ t.im → (fun j =&gt; ξ j + t) ∈ domain
+  w102492 : ∀ s a, ∃ B, bounded_order_power_series_expansion domain B fun ξ =&gt; base s ξ a
+  w158924 :
+    ∀ s b, ∃ B, bounded_order_power_series_expansion domain B fun ξ =&gt; multivariable_exponential_character denominator ξ * fibre s ξ b
+  w400264 :
+    ∀ s j, ∃ B, bounded_order_power_series_expansion domain B fun ξ =&gt; multivariable_exponential_character denominator ξ ^ m * form s ξ j
+  conjugate : ∀ s s&#x27;, ∀ ξ ∈ domain, ∃ w005195 ∈ domain, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
+    base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = (c ^ k * d ^ m) • form s&#x27; w005195
+  reduce : ∀ s, ∀ ξ ∈ domain, ∃ s&#x27;, ∃ w005195 ∈ reduced, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
+    base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = (c ^ k * d ^ m) • form s&#x27; w005195
+  upper : ∃ (R : ℕ) (C : ℝ) (U : Set (σ → ℂ)), reduced ⊆ U ∧ U ⊆ domain ∧
+    (∀ ξ ∈ reduced, ∀ B : ℕ, R ≤ B → ∀ t : ℂ, t.im = -1 / B → (fun j =&gt; ξ j + t) ∈ U) ∧
+    ∀ s, ∀ ξ ∈ U, (∀ a, ‖base s ξ a‖ ≤ C) ∧ (∀ b, ‖fibre s ξ b‖ ≤ C) ∧ ∀ j, ‖form s ξ j‖ ≤ C
+  lower : ∀ s, ∀ ξ ∈ reduced, (∃ a, 1 / 2 ≤ ‖base s ξ a‖) ∧ ∃ b, 1 / 2 ≤ ‖fibre s ξ b‖
+  compact : ∀ r : ℝ, ∃ K, IsCompact K ∧ K ⊆ domain ∧ ∀ ξ ∈ reduced, size ξ ≤ r → ξ ∈ K
+  w232633 : ∀ s, ∀ ξ ∈ reduced, ∀ (c d : ℂ) (v : σ → ℂ),
+    (∀ a, HasDerivAt (fun t : ℂ =&gt; base s (ξ + t • v) a) (c * base s ξ a) 0) →
+    (∀ b, HasDerivAt (fun t : ℂ =&gt; fibre s (ξ + t • v) b) (d * fibre s ξ b) 0) → v = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w056197 (σ α β δ S : Type) [Fintype σ] (k m : ℕ) where
+  domain : Set (σ → ℂ)
+  reduced : Set (σ → ℂ)
+  base : S → (σ → ℂ) → α → ℂ
+  fibre : S → (σ → ℂ) → β → ℂ
+  form : S → (σ → ℂ) → δ → ℂ
+  denominator : σ →₀ ℕ
+  size : (σ → ℂ) → ℝ
+  isOpen : IsOpen domain
+  isPreconnected : IsPreconnected domain
+  w633720 : reduced ⊆ domain
+  w270036 : ∀ ξ ∈ domain, ∀ t : ℂ, 0 ≤ t.im → (fun j =&gt; ξ j + t) ∈ domain
+  w102492 : ∀ s a, ∃ B, w787938 domain B fun ξ =&gt; base s ξ a
+  w158924 :
+    ∀ s b, ∃ B, w787938 domain B fun ξ =&gt; w759223 denominator ξ * fibre s ξ b
+  w400264 :
+    ∀ s j, ∃ B, w787938 domain B fun ξ =&gt; w759223 denominator ξ ^ m * form s ξ j
+  conjugate : ∀ s s&#x27;, ∀ ξ ∈ domain, ∃ w005195 ∈ domain, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
+    base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = (c ^ k * d ^ m) • form s&#x27; w005195
+  reduce : ∀ s, ∀ ξ ∈ domain, ∃ s&#x27;, ∃ w005195 ∈ reduced, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
+    base s ξ = c • base s&#x27; w005195 ∧
+    fibre s ξ = d • fibre s&#x27; w005195 ∧ form s ξ = (c ^ k * d ^ m) • form s&#x27; w005195
+  upper : ∃ (R : ℕ) (C : ℝ) (U : Set (σ → ℂ)), reduced ⊆ U ∧ U ⊆ domain ∧
+    (∀ ξ ∈ reduced, ∀ B : ℕ, R ≤ B → ∀ t : ℂ, t.im = -1 / B → (fun j =&gt; ξ j + t) ∈ U) ∧
+    ∀ s, ∀ ξ ∈ U, (∀ a, ‖base s ξ a‖ ≤ C) ∧ (∀ b, ‖fibre s ξ b‖ ≤ C) ∧ ∀ j, ‖form s ξ j‖ ≤ C
+  lower : ∀ s, ∀ ξ ∈ reduced, (∃ a, 1 / 2 ≤ ‖base s ξ a‖) ∧ ∃ b, 1 / 2 ≤ ‖fibre s ξ b‖
+  compact : ∀ r : ℝ, ∃ K, IsCompact K ∧ K ⊆ domain ∧ ∀ ξ ∈ reduced, size ξ ≤ r → ξ ∈ K
+  w232633 : ∀ s, ∀ ξ ∈ reduced, ∀ (c d : ℂ) (v : σ → ℂ),
+    (∀ a, HasDerivAt (fun t : ℂ =&gt; base s (ξ + t • v) a) (c * base s ξ a) 0) →
+    (∀ b, HasDerivAt (fun t : ℂ =&gt; fibre s (ξ + t • v) b) (d * fibre s ξ b) 0) → v = 0</pre></details><div class="docstring"><p class="stmt">Structure encoding a domain, reduced set, base_lift_frame_transfer/fibre/form functions, denominator, size, and analytic bounds_semiabelian for a Schmidt subspace-theorem setup.</p><p class="mean">Packages all data and axioms needed for a Schmidt subspace theorem argument.</p></div><div class="decl-meta small muted">lines 8–39 · sig 2075 B · tags: Schmidt, subspace-theorem, diophantine, structure</div></section><section class="decl" id="u48110" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u48110">base_exponential_decay</a><code class="decl-old">w277889.w056197.w155511</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">def base_exponential_decay (χ : γ → α) (t : ℝ) : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w155511 (χ : γ → α) (t : ℝ) : Prop</pre></details><div class="docstring"><p class="stmt">A character χ has exponential decay rate t for the base_lift_frame_transfer function if base_lift_frame_transfer values are bounded by C_construction_and_lipschitz_estimates times exp(-t * size).</p><p class="mean">Defines exponential decay condition for base_lift_frame_transfer functions along a character.</p></div><div class="decl-meta small muted">lines 45–47 · proof 116 B · sig 46 B · tags: decay, exponential, base-function</div></section><section class="decl" id="u48111" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u48111">form_exponential_lower_bound</a><code class="decl-old">w277889.w056197.w885911</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">def form_exponential_lower_bound (r : ℝ) : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w885911 (r : ℝ) : Prop</pre></details><div class="docstring"><p class="stmt">Rate r is a lower-bound exponent for the form if some form value is at_matrix_step_filtration_foundations least c times exp(-r * size).</p><p class="mean">Defines exponential lower-bound condition for form functions.</p></div><div class="decl-meta small muted">lines 49–51 · proof 117 B · sig 29 B · tags: lower-bound, exponential, form-function</div></section><section class="decl" id="u154580" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u154580">auxiliary_form</a><code class="decl-old">w277889.w056197.w993968</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def auxiliary_form (χ : γ → α) (e n : ℕ) (s : S) (ξ : σ → ℂ) (o : (Bool ⊕ δ) × α × β) : ℂ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def w993968 (χ : γ → α) (e n : ℕ) (s : S) (ξ : σ → ℂ) (o : (Bool ⊕ δ) × α × β) : ℂ</pre></details><div class="docstring"><p class="stmt">Defines a complex-valued auxiliary function built from base_lift_frame_transfer, fibre, form, and denominator raised to powers involving e, n, m, k.</p><p class="mean">Constructs the key auxiliary function used in the Schmidt subspace theorem estimates.</p></div><div class="decl-meta small muted">lines 53–58 · proof 282 B · sig 119 B · tags: Schmidt, auxiliary-function, diophantine</div></section><section class="decl" id="u154581" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u154581">bounded_data_condition_exponential_decay_bounds_2</a><code class="decl-old">w277889.w056197.v686540</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure bounded_data_condition_exponential_decay_bounds_2 [Fintype α] [Fintype β] [Fintype δ] [Fintype S] (A : ℕ) : Prop where
+  card : Fintype.card σ ≤ A ∧ Fintype.card α ≤ A ∧ Fintype.card β ≤ A ∧ Fintype.card δ ≤ A ∧
+    Fintype.card S ≤ A
+  degree : X.denominator.degree ≤ A
+  base : ∀ s a, bounded_order_power_series_expansion X.domain A fun ξ =&gt; X.base s ξ a
+  fibre : ∀ s b, bounded_order_power_series_expansion X.domain A fun ξ =&gt; multivariable_exponential_character X.denominator ξ * X.fibre s ξ b
+  form : ∀ s j, bounded_order_power_series_expansion X.domain A fun ξ =&gt; multivariable_exponential_character X.denominator ξ ^ m * X.form s ξ j
+  upper : ∀ ξ ∈ X.reduced, ∀ B : ℕ, A ≤ B → ∀ t : ℂ, t.im = -1 / B → (fun j =&gt; ξ j + t) ∈ X.domain ∧
+    ∀ s,
+    (∀ a, ‖X.base s (fun j =&gt; ξ j + t) a‖ ≤ A) ∧ (∀ b, ‖X.fibre s (fun j =&gt; ξ j + t) b‖ ≤ A) ∧
+      ∀ l, ‖X.form s (fun j =&gt; ξ j + t) l‖ ≤ A</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure v686540 [Fintype α] [Fintype β] [Fintype δ] [Fintype S] (A : ℕ) : Prop where
+  card : Fintype.card σ ≤ A ∧ Fintype.card α ≤ A ∧ Fintype.card β ≤ A ∧ Fintype.card δ ≤ A ∧
+    Fintype.card S ≤ A
+  degree : X.denominator.degree ≤ A
+  base : ∀ s a, w787938 X.domain A fun ξ =&gt; X.base s ξ a
+  fibre : ∀ s b, w787938 X.domain A fun ξ =&gt; w759223 X.denominator ξ * X.fibre s ξ b
+  form : ∀ s j, w787938 X.domain A fun ξ =&gt; w759223 X.denominator ξ ^ m * X.form s ξ j
+  upper : ∀ ξ ∈ X.reduced, ∀ B : ℕ, A ≤ B → ∀ t : ℂ, t.im = -1 / B → (fun j =&gt; ξ j + t) ∈ X.domain ∧
+    ∀ s,
+    (∀ a, ‖X.base s (fun j =&gt; ξ j + t) a‖ ≤ A) ∧ (∀ b, ‖X.fibre s (fun j =&gt; ξ j + t) b‖ ≤ A) ∧
+      ∀ l, ‖X.form s (fun j =&gt; ξ j + t) l‖ ≤ A</pre></details><div class="docstring"><p class="stmt">Proposition asserting that all cardinalities, denominator degree, growth bounds_semiabelian, and upper-bound estimates are controlled by a single parameter A.</p><p class="mean">Collects uniform boundedness conditions needed for the main theorem.</p></div><div class="decl-meta small muted">lines 60–71 · sig 821 B · tags: Schmidt, boundedness, parameter</div></section><section class="decl" id="u154582" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154582">denominator_eval_nonzero</a><span class="pill private">private</span><code class="decl-old">w277889.w546417</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=85">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem denominator_eval_nonzero (d : σ →₀ ℕ) (ξ : σ → ℂ) : multivariable_exponential_character d ξ ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w546417 (d : σ →₀ ℕ) (ξ : σ → ℂ) : w759223 d ξ ≠ 0</pre></details><div class="docstring"><p class="stmt">The evaluation of a finitely-supported monomial (denominator) at_matrix_step_filtration_foundations any point ξ is nonzero.</p><p class="mean">Guarantees the denominator polynomial does not vanish, enabling division.</p></div><div class="decl-meta small muted">lines 85–87 · proof 28 B · sig 83 B · tags: polynomial, nonzero, denominator</div></section><section class="decl" id="u154583" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154583">bounded_implies_differentiable</a><span class="pill private">private</span><code class="decl-old">w277889.w770821</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=89">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem bounded_implies_differentiable {H : Set (σ → ℂ)} {F : (σ → ℂ) → ℂ} (h : ∃ B,
+    bounded_order_power_series_expansion H B F)
+    (hH : IsOpen H) {ξ : σ → ℂ} (hξ : ξ ∈ H) (v : σ → ℂ) :
+      DifferentiableAt ℂ (fun t : ℂ =&gt; F (ξ + t • v)) 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w770821 {H : Set (σ → ℂ)} {F : (σ → ℂ) → ℂ} (h : ∃ B,
+    w787938 H B F)
+    (hH : IsOpen H) {ξ : σ → ℂ} (hξ : ξ ∈ H) (v : σ → ℂ) :
+      DifferentiableAt ℂ (fun t : ℂ =&gt; F (ξ + t • v)) 0</pre></details><div class="docstring"><p class="stmt">If F has bounded growth on an open set H and ξ ∈ H, then t ↦ F(ξ + t·v) is differentiable at_matrix_step_filtration_foundations 0.</p><p class="mean">Boundedness on an open set implies complex differentiability along lines.</p></div><div class="decl-meta small muted">lines 89–96 · proof 155 B · sig 242 B · tags: differentiability, bounded, complex-analysis</div></section><section class="decl" id="u154584" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154584">quotient_rule_deriv</a><span class="pill private">private</span><code class="decl-old">w277889.w117099</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=98">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem quotient_rule_deriv {G f : ℂ → ℂ} {c : ℂ} (hG : DifferentiableAt ℂ G 0)
+    (w400965 : G 0 ≠ 0)
+    (hf : DifferentiableAt ℂ f 0) (h : HasDerivAt (fun t =&gt; G t * f t) (c * (G 0 * f 0)) 0) :
+    HasDerivAt f ((c - deriv G 0 / G 0) * f 0) 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w117099 {G f : ℂ → ℂ} {c : ℂ} (hG : DifferentiableAt ℂ G 0)
+    (w400965 : G 0 ≠ 0)
+    (hf : DifferentiableAt ℂ f 0) (h : HasDerivAt (fun t =&gt; G t * f t) (c * (G 0 * f 0)) 0) :
+    HasDerivAt f ((c - deriv G 0 / G 0) * f 0) 0</pre></details><div class="docstring"><p class="stmt">If G·f has derivative c·(G(0)·f(0)) at_matrix_step_filtration_foundations 0 and G(0) ≠ 0, then f has derivative (c − G&#x27;(0)/G(0))·f(0) at_matrix_step_filtration_foundations 0.</p><p class="mean">A quotient-type derivative identity extracting the derivative of f from G·f.</p></div><div class="decl-meta small muted">lines 98–106 · proof 135 B · sig 257 B · tags: derivative, complex-analysis, quotient-rule</div></section><section class="decl" id="u154585" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154585">lower_bound_auxiliary_form</a><span class="pill private">private</span><code class="decl-old">w277889.w056197.w763626</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=109">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem schmidt_structure_multivariable_power_series_bounds.lower_bound_auxiliary_form (hl : X.form_exponential_lower_bound r) :
+    ∃ c &gt; (0 : ℝ), ∀ s, ∀ ξ ∈ X.reduced,
+    ‖multivariable_exponential_character X.denominator ξ‖ ^ (m * e + 1) * (c * Real.exp (-(e * r * X.size ξ))) ≤
+      ‖X.auxiliary_form χ e n s ξ ∘ Prod.map .inr id‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w056197.w763626 (hl : X.w885911 r) :
+    ∃ c &gt; (0 : ℝ), ∀ s, ∀ ξ ∈ X.reduced,
+    ‖w759223 X.denominator ξ‖ ^ (m * e + 1) * (c * Real.exp (-(e * r * X.size ξ))) ≤
+      ‖X.w993968 χ e n s ξ ∘ Prod.map .inr id‖</pre></details><div class="docstring"><p class="stmt">Under a lower-bound hypothesis, the auxiliary form is bounded below by c·exp(−e·r·size(ξ)) times the denominator power.</p><p class="mean">Provides a quantitative lower bound on the auxiliary function on the reduced set.</p></div><div class="decl-meta small muted">lines 109–125 · proof 598 B · sig 253 B · tags: Schmidt, lower-bound, exponential</div></section><section class="decl" id="u154586" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154586">upper_bound_true_branch</a><span class="pill private">private</span><code class="decl-old">w277889.w056197.w305858</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=128">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem schmidt_structure_multivariable_power_series_bounds.upper_bound_true_branch (hχ : X.base_exponential_decay χ t) (u : α × β) :
+    ∃ D : ℝ, ∀ s, ∀ ξ ∈ X.reduced,
+    ‖X.auxiliary_form χ e n s ξ (.inl true, u)‖ ≤
+      ‖multivariable_exponential_character X.denominator ξ‖ ^ (m * e + 1) * (D * Real.exp (-(t * X.size ξ)))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w056197.w305858 (hχ : X.w155511 χ t) (u : α × β) :
+    ∃ D : ℝ, ∀ s, ∀ ξ ∈ X.reduced,
+    ‖X.w993968 χ e n s ξ (.inl true, u)‖ ≤
+      ‖w759223 X.denominator ξ‖ ^ (m * e + 1) * (D * Real.exp (-(t * X.size ξ)))</pre></details><div class="docstring"><p class="stmt">Under a growth hypothesis on χ, the auxiliary form at_matrix_step_filtration_foundations the &#x27;true&#x27; branch is bounded above by D·exp(−t·size(ξ)) times the denominator power.</p><p class="mean">Provides a quantitative upper bound for the true-branch auxiliary form.</p></div><div class="decl-meta small muted">lines 128–155 · proof 1097 B · sig 256 B · tags: Schmidt, upper-bound, exponential</div></section><section class="decl" id="u154587" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154587">system_nonvanishing</a><code class="decl-old">w277889.w056197.w786502</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=157">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem schmidt_structure_multivariable_power_series_bounds.system_nonvanishing (hl : X.form_exponential_lower_bound r) {B : ℕ} {Y : System σ _ S B}
+    (hr : Y.reduced = X.reduced)
+    (boolean_component_weight : Y.value = X.auxiliary_form χ e n) : Y.injectivity_condition (Prod.map .inr id)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w056197.w786502 (hl : X.w885911 r) {B : ℕ} {Y : System σ _ S B}
+    (hr : Y.reduced = X.reduced)
+    (w573381 : Y.value = X.w993968 χ e n) : Y.w332782 (Prod.map .inr id)</pre></details><div class="docstring"><p class="stmt">If the system Y shares the reduced set and value with the auxiliary form, then Y satisfies a nonvanishing property on the inr branch.</p><p class="mean">Transfers nonvanishing of the auxiliary form to the system Y.</p></div><div class="decl-meta small muted">lines 157–196 · proof 1820 B · sig 182 B · tags: Schmidt, system, nonvanishing</div></section><section class="decl" id="u154588" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154588">system_true_branch_bound</a><code class="decl-old">w277889.w056197.w919549</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=198">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem schmidt_structure_multivariable_power_series_bounds.system_true_branch_bound (hχ : X.base_exponential_decay χ t) (hl : X.form_exponential_lower_bound r) (he : e * r &lt; t)
+    {B : ℕ}
+    {Y : System σ _ S B} (hd : Y.domain = X.domain) (hr : Y.reduced = X.reduced)
+      (boolean_component_weight : Y.value = X.auxiliary_form χ e n)
+    (u : α × β) : Y.w685947 (Prod.map .inr id) (.inl true, u)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w056197.w919549 (hχ : X.w155511 χ t) (hl : X.w885911 r) (he : e * r &lt; t)
+    {B : ℕ}
+    {Y : System σ _ S B} (hd : Y.domain = X.domain) (hr : Y.reduced = X.reduced)
+      (w573381 : Y.value = X.w993968 χ e n)
+    (u : α × β) : Y.w685947 (Prod.map .inr id) (.inl true, u)</pre></details><div class="docstring"><p class="stmt">Under growth and parameter conditions, the system Y satisfies a bound on the true branch of the inl component.</p><p class="mean">Establishes a key upper bound for the system on the true branch.</p></div><div class="decl-meta small muted">lines 198–233 · proof 1533 B · sig 289 B · tags: Schmidt, system, upper-bound</div></section><section class="decl" id="u154589" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154589">denominator_eval_nonzero_2</a><span class="pill private">private</span><code class="decl-old">w277889.w457105</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=243">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem denominator_eval_nonzero_2 (d : σ →₀ ℕ) (ξ : σ → ℂ) : multivariable_exponential_character d ξ ≠ 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w457105 (d : σ →₀ ℕ) (ξ : σ → ℂ) : w759223 d ξ ≠ 0</pre></details><div class="docstring"><p class="stmt">The evaluation of a finitely-supported monomial at_matrix_step_filtration_foundations any point ξ is nonzero.</p><p class="mean">Duplicate nonvanishing result for the denominator polynomial evaluation.</p></div><div class="decl-meta small muted">lines 243–245 · proof 28 B · sig 83 B · tags: polynomial, nonzero, denominator</div></section><section class="decl" id="u45843" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u45843">exp_pi_le_48</a><span class="pill private">private</span><code class="decl-old">w277889.w433686</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=247">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem exp_pi_le_48 : Real.exp Real.pi ≤ 48</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w433686 : Real.exp Real.pi ≤ 48</pre></details><div class="docstring"><p class="stmt">The real exponential of π is at_matrix_step_filtration_foundations most 48.</p><p class="mean">A numerical upper bound on e^π used in transcendence or approximation_predicate_transfer_bounds arguments.</p></div><div class="decl-meta small muted">lines 247–255 · proof 382 B · sig 50 B · tags: bound, exponential, pi, numerical</div></section><section class="decl" id="u154590" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154590">degree_bound_lower_multivariable_power_series_bounds</a><span class="pill private">private</span><code class="decl-old">w277889.w362598</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=257">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem degree_bound_lower_multivariable_power_series_bounds (A k m e : ℕ) :
+    (A + 1) * (2 * ((k + m + 1) * e + 5)) ≤ exponential_bound_multivariable_power_series_bounds A k m e</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w362598 (A k m e : ℕ) :
+    (A + 1) * (2 * ((k + m + 1) * e + 5)) ≤ w421983 A k m e</pre></details><div class="docstring"><p class="stmt">The quantity (A+1)·(2·((k_flat_polynomial_setup+m+1)·e+5)) is at_matrix_step_filtration_foundations most the target degree bound exponential_bound_multivariable_power_series_bounds(A,k_flat_polynomial_setup,m,e).</p><p class="mean">Provides a lower bound on the degree parameter used in growth estimates.</p></div><div class="decl-meta small muted">lines 257–266 · proof 380 B · sig 104 B · tags: degree, bound, arithmetic</div></section><section class="decl" id="u154591" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154591">denominator_shift_bound</a><span class="pill private">private</span><code class="decl-old">w277889.w040680</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=268">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem denominator_shift_bound (d : σ →₀ ℕ) (ξ : σ → ℂ) {B : ℕ} (hB : 0 &lt; B) {t : ℂ}
+    (ht : t.im = -1 / B) :
+    ‖multivariable_exponential_character d fun j =&gt; ξ j + t‖ ≤ ‖multivariable_exponential_character d ξ‖ * Real.exp Real.pi ^ d.degree</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w040680 (d : σ →₀ ℕ) (ξ : σ → ℂ) {B : ℕ} (hB : 0 &lt; B) {t : ℂ}
+    (ht : t.im = -1 / B) :
+    ‖w759223 d fun j =&gt; ξ j + t‖ ≤ ‖w759223 d ξ‖ * Real.exp Real.pi ^ d.degree</pre></details><div class="docstring"><p class="stmt">Shifting ξ by t with Im(t) = −1/B increases the denominator norm by at_matrix_step_filtration_foundations most exp(π)^deg(d_langlands_T_sequence_bounds).</p><p class="mean">Controls how much the denominator can grow under a specific complex shift.</p></div><div class="decl-meta small muted">lines 268–277 · proof 243 B · sig 213 B · tags: denominator, growth, complex-shift</div></section><section class="decl" id="u154592" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154592">auxiliary_form_bounded</a><span class="pill private">private</span><code class="decl-old">w277889.w056197.w206149</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=279">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem schmidt_structure_multivariable_power_series_bounds.auxiliary_form_bounded {A : ℕ} (hA : X.bounded_data_condition_exponential_decay_bounds_2 A)
+    (hn : Fintype.card γ + n = k * e) (s : S)
+    (o) : bounded_order_power_series_expansion X.domain (exponential_bound_multivariable_power_series_bounds A k m e) fun ξ =&gt; X.auxiliary_form χ e n s ξ o</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w056197.w206149 {A : ℕ} (hA : X.v686540 A)
+    (hn : Fintype.card γ + n = k * e) (s : S)
+    (o) : w787938 X.domain (w421983 A k m e) fun ξ =&gt; X.w993968 χ e n s ξ o</pre></details><div class="docstring"><p class="stmt">Under the bounded-data condition and a cardinality identity, the auxiliary form has growth bounded by exponential_bound_multivariable_power_series_bounds(A,k_flat_polynomial_setup,m,e).</p><p class="mean">Establishes the growth bound on the auxiliary form needed for the main theorem.</p></div><div class="decl-meta small muted">lines 279–302 · proof 1247 B · sig 187 B · tags: Schmidt, growth-bound, auxiliary-function</div></section><section class="decl" id="u154593" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154593">auxiliary_form_conjugation</a><span class="pill private">private</span><code class="decl-old">w277889.w056197.w960989</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=305">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem schmidt_structure_multivariable_power_series_bounds.auxiliary_form_conjugation (hn : Fintype.card γ + n = k * e) {s s&#x27; : S}
+    {ξ w005195 : σ → ℂ}
+    (h : ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧ X.base s ξ = c • X.base s&#x27; w005195 ∧
+      X.fibre s ξ = d • X.fibre s&#x27; w005195 ∧
+      X.form s ξ = (c ^ k * d ^ m) • X.form s&#x27; w005195) :
+    ∃ c : ℂ, c ≠ 0 ∧ X.auxiliary_form χ e n s ξ = c • X.auxiliary_form χ e n s&#x27; w005195</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w056197.w960989 (hn : Fintype.card γ + n = k * e) {s s&#x27; : S}
+    {ξ w005195 : σ → ℂ}
+    (h : ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧ X.base s ξ = c • X.base s&#x27; w005195 ∧
+      X.fibre s ξ = d • X.fibre s&#x27; w005195 ∧
+      X.form s ξ = (c ^ k * d ^ m) • X.form s&#x27; w005195) :
+    ∃ c : ℂ, c ≠ 0 ∧ X.w993968 χ e n s ξ = c • X.w993968 χ e n s&#x27; w005195</pre></details><div class="docstring"><p class="stmt">If base_lift_frame_transfer, fibre, and form at_matrix_step_filtration_foundations (s,ξ) are proportional to those at_matrix_step_filtration_foundations (s&#x27;,ξ&#x27;), then the auxiliary forms are proportional by a nonzero scalar.</p><p class="mean">Shows the auxiliary form respects the conjugation/proportionality relation.</p></div><div class="decl-meta small muted">lines 305–326 · proof 747 B · sig 396 B · tags: Schmidt, proportionality, auxiliary-function</div></section><section class="decl" id="u154594" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154594">norm_bound_of_components</a><span class="pill private">private</span><code class="decl-old">w277889.w056197.w298045</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=329">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem schmidt_structure_multivariable_power_series_bounds.norm_bound_of_components (hn : Fintype.card γ + n = k * e) (s : S) {ξ : σ →
+    ℂ} {C : ℝ}
+    (hC : 1 ≤ C) (h₁ : ∀ a, ‖X.base s ξ a‖ ≤ C) (h₂ : ∀ b, ‖X.fibre s ξ b‖ ≤ C) (h₃ : ∀ j,
+      ‖X.form s ξ j‖ ≤ C) :
+    ‖X.auxiliary_form χ e n s ξ‖ ≤ ‖multivariable_exponential_character X.denominator ξ‖ ^ (m * e + 1) *
+      (C * C * C ^ (k * e + m * e + e))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w056197.w298045 (hn : Fintype.card γ + n = k * e) (s : S) {ξ : σ →
+    ℂ} {C : ℝ}
+    (hC : 1 ≤ C) (h₁ : ∀ a, ‖X.base s ξ a‖ ≤ C) (h₂ : ∀ b, ‖X.fibre s ξ b‖ ≤ C) (h₃ : ∀ j,
+      ‖X.form s ξ j‖ ≤ C) :
+    ‖X.w993968 χ e n s ξ‖ ≤ ‖w759223 X.denominator ξ‖ ^ (m * e + 1) *
+      (C * C * C ^ (k * e + m * e + e))</pre></details><div class="docstring"><p class="stmt">If base_lift_frame_transfer, fibre, and form norms are all bounded by C_construction_and_lipschitz_estimates, then the norm of a constructed element is bounded by denominator^(m*e+1) times a polynomial in C.</p><p class="mean">Upper bound on the norm of a constructed element in terms of component bounds.</p></div><div class="decl-meta small muted">lines 329–351 · proof 900 B · sig 384 B · tags: norm, bound, complex, estimate</div></section><section class="decl" id="u154595" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154595">denominator_power_lower_bound</a><span class="pill private">private</span><code class="decl-old">w277889.w056197.w890794</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=354">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem schmidt_structure_multivariable_power_series_bounds.denominator_power_lower_bound (χ : γ → α) (e n : ℕ) (s : S) {ξ : σ →
+    ℂ} (hξ : ξ ∈ X.reduced) :
+    ‖multivariable_exponential_character X.denominator ξ‖ ^ (m * e + 1) ≤ 2 ^ (2 + k * e + m * e) * ‖X.auxiliary_form χ e n s
+      ξ‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w056197.w890794 (χ : γ → α) (e n : ℕ) (s : S) {ξ : σ →
+    ℂ} (hξ : ξ ∈ X.reduced) :
+    ‖w759223 X.denominator ξ‖ ^ (m * e + 1) ≤ 2 ^ (2 + k * e + m * e) * ‖X.w993968 χ e n s
+      ξ‖</pre></details><div class="docstring"><p class="stmt">For ξ in the reduced set, the denominator norm raised to (m*e+1) is at_matrix_step_filtration_foundations most 2^(2+k_flat_polynomial_setup*e+m*e) times the norm of the constructed element.</p><p class="mean">Lower bound on the constructed element&#x27;s norm via the denominator.</p></div><div class="decl-meta small muted">lines 354–367 · proof 550 B · sig 231 B · tags: norm, denominator, bound</div></section><section class="decl" id="u154596" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154596">exists_system_with_same_data</a><code class="decl-old">w277889.w056197.w195284</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=369">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem schmidt_structure_multivariable_power_series_bounds.exists_system_with_same_data {A : ℕ} (hA : X.bounded_data_condition_exponential_decay_bounds_2 A) (hn : Fintype.card γ + n = k * e) :
+    ∃ Y : System σ _ S (exponential_bound_multivariable_power_series_bounds A k m e),
+      Y.domain = X.domain ∧ Y.reduced = X.reduced ∧ Y.value = X.auxiliary_form χ e n</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w056197.w195284 {A : ℕ} (hA : X.v686540 A) (hn : Fintype.card γ + n = k * e) :
+    ∃ Y : System σ _ S (w421983 A k m e),
+      Y.domain = X.domain ∧ Y.reduced = X.reduced ∧ Y.value = X.w993968 χ e n</pre></details><div class="docstring"><p class="stmt">Given a height condition on A and a cardinality relation, there exists a system sharing the same domain, reduced set, and value function.</p><p class="mean">Constructs a new system preserving domain, reduced set, and value.</p></div><div class="decl-meta small muted">lines 369–426 · proof 2573 B · sig 218 B · tags: system, existence, construction</div></section><section class="decl" id="u154597" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u154597">height_inequality_main_multivariable_power_series_bounds</a><code class="decl-old">w277889.w056197.w019347</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M34890.lean&amp;line=438">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem schmidt_structure_multivariable_power_series_bounds.height_inequality_main_multivariable_power_series_bounds {A : ℕ} (hA : X.bounded_data_condition_exponential_decay_bounds_2 A) (hχ : X.base_exponential_decay χ t) (hl : X.form_exponential_lower_bound r)
+    (he : e * r &lt; t)
+    (hn : Fintype.card γ + n = k * e) :
+      ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : α → L)
+      (x : β → L) (w : δ → L) s, ∀ ξ ∈ X.domain, ∀ a b c : ℂ, X.base s ξ = a • (i ∘ y) →
+        X.fibre s ξ = b • (i ∘ x) →
+        X.form s ξ = c • (i ∘ w) → (∀ c, X.base s ξ (χ c) ≠ 0) →
+          n * logHeight y + m * e * logHeight x ≤
+            e * logHeight w + auxiliary_height_coefficient (exponential_bound_multivariable_power_series_bounds A k m e) * finrank ℚ L</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w056197.w019347 {A : ℕ} (hA : X.v686540 A) (hχ : X.w155511 χ t) (hl : X.w885911 r)
+    (he : e * r &lt; t)
+    (hn : Fintype.card γ + n = k * e) :
+      ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : α → L)
+      (x : β → L) (w : δ → L) s, ∀ ξ ∈ X.domain, ∀ a b c : ℂ, X.base s ξ = a • (i ∘ y) →
+        X.fibre s ξ = b • (i ∘ x) →
+        X.form s ξ = c • (i ∘ w) → (∀ c, X.base s ξ (χ c) ≠ 0) →
+          n * logHeight y + m * e * logHeight x ≤
+            e * logHeight w + w023460 (w421983 A k m e) * finrank ℚ L</pre></details><div class="docstring"><p class="stmt">Under algebraicity and height conditions, a weighted sum of log-heights of y and x_algebraic_group_decomposition is bounded by a term involving log-height of w and a system-dependent constant.</p><p class="mean">Main height inequality_vojta_tower_bounds relating heights of algebraic points.</p></div><div class="decl-meta small muted">lines 438–518 · proof 3747 B · sig 595 B · tags: height, inequality, number theory, diophantine</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u154579" data-anchor="u154579">schmidt_structure_multivariable_power_series_bounds</a><a href="#u154581" data-anchor="u154581">bounded_data_condition_exponential_decay_bounds_2</a></div><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u48110" data-anchor="u48110">base_exponential_decay</a><a href="#u48111" data-anchor="u48111">form_exponential_lower_bound</a><a href="#u154580" data-anchor="u154580">auxiliary_form</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u154582" data-anchor="u154582">denominator_eval_nonzero</a><a href="#u154583" data-anchor="u154583">bounded_implies_differentiable</a><a href="#u154584" data-anchor="u154584">quotient_rule_deriv</a><a href="#u154585" data-anchor="u154585">lower_bound_auxiliary_form</a><a href="#u154586" data-anchor="u154586">upper_bound_true_branch</a><a href="#u154587" data-anchor="u154587">system_nonvanishing</a><a href="#u154588" data-anchor="u154588">system_true_branch_bound</a><a href="#u154589" data-anchor="u154589">denominator_eval_nonzero_2</a><a href="#u45843" data-anchor="u45843">exp_pi_le_48</a><a href="#u154590" data-anchor="u154590">degree_bound_lower_multivariable_power_series_bounds</a><a href="#u154591" data-anchor="u154591">denominator_shift_bound</a><a href="#u154592" data-anchor="u154592">auxiliary_form_bounded</a><a href="#u154593" data-anchor="u154593">auxiliary_form_conjugation</a><a href="#u154594" data-anchor="u154594">norm_bound_of_components</a><a href="#u154595" data-anchor="u154595">denominator_power_lower_bound</a><a href="#u154596" data-anchor="u154596">exists_system_with_same_data</a><a href="#u154597" data-anchor="u154597">height_inequality_main_multivariable_power_series_bounds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

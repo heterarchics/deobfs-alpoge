@@ -1,0 +1,296 @@
+{
+ "spine": "project-zilber-pink__ZilberPinkHeights",
+ "project": "project-zilber-pink",
+ "statement": "ZilberPinkHeights",
+ "status": "ok",
+ "glossary_refs": 91,
+ "result": {
+  "statement_plain": "ZilberPinkHeights.Statement is the conjunction of three effective uniformity statements: (1) PureShimuraBounds.ModelHeights (internal twin w894081.w958998, `pure_shimura_model_heights_w958998`): for every arithmetic group Γ of finite index and every θ,ζ forming a projective model, there are r, θ, ζ with model, equation and height bounds of Ackermann-type growth; (2) PureShimuraBounds.AnyModelBounds (internal twin w894081.w402085, `pure_shimura_any_model_bounds_w402085`): any model of size s can be upgraded to witnesses ξ of size ackermannBound s with the same bounds; (3) MixedShimuraBounds.Models.Heights (internal twin w837530.Q.w075803, `main_congruence_subgroup_existence`): for mixed Shimura datum D, base period μ₀ and level N ≤ s, there is a congruence subgroup Λ of index ackermann_26(s+1) and a map θ with the required separation/equation/height conditions. The top theorem w225141.w765667 (`zilber_pink_statement_proved`) assembles the three via w894081.of (`statement_of_components`), and everything is driven by the single bundled hypothesis w386345.w632332 (`combined_hypotheses_w632332`: Dedekind-zeta nonvanishing + arithmetic Frobenius bound), which is supplied unconditionally by w001137.both (`combined_hypotheses_holds_unconditionally`).",
+  "definitions": [
+   {
+    "lean": "ZilberPinkHeights.Statement",
+    "proposed_name": "main statement",
+    "meaning": "Conjunction of PureShimuraBounds.ModelHeights, PureShimuraBounds.AnyModelBounds and MixedShimuraBounds.Models.Heights; finally proved by w225141.w765667."
+   },
+   {
+    "lean": "w225141.w765667",
+    "proposed_name": "zilber_pink_statement_proved",
+    "meaning": "Top-level theorem: ZilberPinkHeights.Statement holds; a single application of w894081.of to the three component theorems."
+   },
+   {
+    "lean": "w894081.of",
+    "proposed_name": "statement_of_components",
+    "meaning": "Given proofs of w771144, w855390 and w075803, constructs ZilberPinkHeights.Statement via iff.mpr ⟨w051861 a, w354895 b, c⟩."
+   },
+   {
+    "lean": "w894081.w051861",
+    "proposed_name": "pure_model_heights_from_hypothesis",
+    "meaning": "Converts the strengthened hypothesis w399838.w771144 into the public ModelHeights twin w894081.w958998, discarding the extra level-M component w399838.w073293."
+   },
+   {
+    "lean": "w894081.w354895",
+    "proposed_name": "pure_any_model_bounds_from_hypothesis",
+    "meaning": "Converts w399838.w855390 into the public AnyModelBounds twin w894081.w402085."
+   },
+   {
+    "lean": "w894081.w958998",
+    "proposed_name": "pure_shimura_model_heights_w958998",
+    "meaning": "Public ModelHeights: for all Γ of finite index, existence of r, θ, ζ with model, equation and Ackermann-type height bounds."
+   },
+   {
+    "lean": "w894081.w402085",
+    "proposed_name": "pure_shimura_any_model_bounds_w402085",
+    "meaning": "Public AnyModelBounds: any θ,ζ model of size s yields upgraded witnesses ξ with equation and height bounds."
+   },
+   {
+    "lean": "w837530.Q.w075803",
+    "proposed_name": "main_congruence_subgroup_existence",
+    "meaning": "Mixed statement: existence of a congruence subgroup Λ and map θ at scale ackermann_26(s+1) with separation/equation/height conditions."
+   },
+   {
+    "lean": "w386345.w632332",
+    "proposed_name": "combined_hypotheses_w632332",
+    "meaning": "Structure bundling Dedekind-zeta nonvanishing (field w733844 : w280036 = prop_w530392_holds) and the arithmetic Frobenius bound (field ch : w722121 = arc_relation_property)."
+   },
+   {
+    "lean": "w001137.both",
+    "proposed_name": "combined_hypotheses_holds_unconditionally",
+    "meaning": "Theorem: the combined_hypotheses structure holds unconditionally; supplies the single hypothesis driving the whole proof."
+   },
+   {
+    "lean": "w399838.J.w570199",
+    "proposed_name": "implies_v790910",
+    "meaning": "From h : w386345.w632332 extracts o : v790910 := ⟨h.w570199.w733844, h.w570199.ch⟩; used by both pure theorems and by the mixed chain."
+   },
+   {
+    "lean": "w545008.v790910",
+    "proposed_name": "v790910_structure",
+    "meaning": "Prop-structured conjunction of the two hypothesis components w280036 and w722121; the reusable object extracted from the combined hypotheses."
+   },
+   {
+    "lean": "w399838.w771144",
+    "proposed_name": "main_hypothesis_statement_w771144",
+    "meaning": "Composite hypothesis: existence of maps θ, ζ satisfying the multiple structural conditions needed for the main theorem."
+   },
+   {
+    "lean": "w399838.w855390",
+    "proposed_name": "prop_w855390",
+    "meaning": "Existence of witnesses ξ satisfying multiple conditions involving Γ, M, s and iterated shifts; the strengthened AnyModelBounds input."
+   },
+   {
+    "lean": "w399838.w420992",
+    "proposed_name": "main_zeta_property",
+    "meaning": "Composite property asserting existence of a map θ and root of unity ζ with separation, height bounds and polynomial conditions."
+   },
+   {
+    "lean": "w399838.w290201",
+    "proposed_name": "sufficient_hypotheses_structure",
+    "meaning": "Bundles all hypotheses for the iteration principle: growth bound, w811516 condition, w279962, bounded growth, w894720."
+   },
+   {
+    "lean": "w399838.w561525.w866334",
+    "proposed_name": "main_property_w866334",
+    "meaning": "For all domains D and radii R satisfying w224615, both w161096 and v753664 hold for F, D, R; the property proved by induction."
+   },
+   {
+    "lean": "w357961.w560912.w575358.w057328",
+    "proposed_name": "step_finite_decomposition",
+    "meaning": "Structure asserting x.step has finite range: strict-mono breakpoints β with top/bottom behavior at boundaries; the side condition discharged by w993654.v005872."
+   },
+   {
+    "lean": "w837530.J.w743781",
+    "proposed_name": "good_structure_w743781",
+    "meaning": "Structure collecting all hypotheses and auxiliary data needed for the main mixed result on a set S."
+   },
+   {
+    "lean": "w357961.w810778.w333723.w911996",
+    "proposed_name": "state_machine",
+    "meaning": "State machine with mask, flag and transition functions; the S produced by universal_constructible_structure_exists."
+   },
+   {
+    "lean": "w399838.J.w645653",
+    "proposed_name": "strong_bound_def",
+    "meaning": "Predicate on S: w451509 (full_arithmetic_function_properties) holds for ackermann_13 together with the universal joint_condition_R_n property on components of S."
+   },
+   {
+    "lean": "w399838.w476069.w451509",
+    "proposed_name": "full_arithmetic_function_properties",
+    "meaning": "Structure bundling 21 properties of a function F : ℕ → ℕ (relations, involution, regularity, language-theoretic conditions)."
+   },
+   {
+    "lean": "w399838.w059462.w102596",
+    "proposed_name": "joint_condition_R_n",
+    "meaning": "Joint parameter condition: R ≥ 8192, n ≤ R, and c,c' ≤ R with c > 0 such that every D with D.n ≤ n satisfies both w373012 c D and w757551 c' D."
+   },
+   {
+    "lean": "w399838.w811516",
+    "proposed_name": "exists_auxiliary_structure",
+    "meaning": "Prop asserting existence of S satisfying full_arithmetic_function_properties with respect to F; produced by prop_811516_of_042989."
+   },
+   {
+    "lean": "w399838.w042989",
+    "proposed_name": "ackermann_13",
+    "meaning": "The 13th section of the Ackermann function; the parameter at which the auxiliary structure is required."
+   },
+   {
+    "lean": "w399838.w927159",
+    "proposed_name": "iterated_ackermann_bound_w927159",
+    "meaning": "ack 20 (s+9): the uniform rapidly growing size bound used throughout (towerBound = w399838.w131897, polynomial_complexity_bound)."
+   },
+   {
+    "lean": "w399838.w620157",
+    "proposed_name": "zeta_separation_structure",
+    "meaning": "Conditions on a root of unity ζ: degree bounds, homogeneous polynomial relations, orbit separation, algebraic independence."
+   },
+   {
+    "lean": "w399838.w205981",
+    "proposed_name": "field_degree_height_bound",
+    "meaning": "For each variety V, a number field containing ζ with a height bound on V in terms of C, δ, D."
+   },
+   {
+    "lean": "w399838.w854754",
+    "proposed_name": "bounded_degree_with_algebraic_independence",
+    "meaning": "Finite bounded families of subspaces with algebraic-independence conditions on evaluations; used in the main hypothesis."
+   },
+   {
+    "lean": "w399838.v783589",
+    "proposed_name": "induction_scheme_wrapper_v783589",
+    "meaning": "Higher-order predicate: a property P holds for all valid (L, J₀, M, s) with 3 ∣ M and M ≤ s; the induction template."
+   },
+   {
+    "lean": "w175273.w194980",
+    "proposed_name": "algebraic_structure_data_w194980",
+    "meaning": "Mixed Shimura datum: L, grading element w, submodule u with degree condition (minimal polynomial divides t(t-1)(t-2)) and two eigenspace conditions."
+   },
+   {
+    "lean": "w837530.Q.v827334",
+    "proposed_name": "good_configuration_structure_v827334",
+    "meaning": "Mixed projective model: finiteness, rational decomposition, separation, closure under polynomial equations, algebraic parametrization."
+   },
+   {
+    "lean": "w399838.w073293",
+    "proposed_name": "least_set_intersection_property_w073293",
+    "meaning": "Extra level-M conjunct dropped by w051861/w354895: orbits under a group action where translates of Z satisfy a predicate and least sets intersect Z appropriately."
+   }
+  ],
+  "skeleton": [
+   {
+    "lean": "w225141.w765667",
+    "claim": "ZilberPinkHeights.Statement",
+    "role": "Final theorem `zilber_pink_statement_proved`; a single application of w894081.of to the three component theorems."
+   },
+   {
+    "lean": "w894081.of",
+    "claim": "w399838.w771144 → w399838.w855390 → w837530.Q.w075803 → Statement",
+    "role": "Assembly lemma `statement_of_components`; packages the three components via iff.mpr ⟨w051861 a, w354895 b, c⟩."
+   },
+   {
+    "lean": "w894081.w051861",
+    "claim": "w399838.w771144 → w894081.w958998 (ModelHeights)",
+    "role": "Conversion `pure_model_heights_from_hypothesis`: drops the extra level-M component w399838.w073293 from the strengthened internal statement."
+   },
+   {
+    "lean": "w894081.w354895",
+    "claim": "w399838.w855390 → w894081.w402085 (AnyModelBounds)",
+    "role": "Conversion `pure_any_model_bounds_from_hypothesis`: drops the extra w073293 component for the upgrade statement."
+   },
+   {
+    "lean": "v556251.w811610.w799047",
+    "claim": "w399838.w771144",
+    "role": "Depth-1 wrapper `main_hypothesis_statement_corollary`: w811610.w799047 w001137.both."
+   },
+   {
+    "lean": "v556251.w811610.w701125",
+    "claim": "w399838.w855390",
+    "role": "Depth-1 wrapper `prop_w855390_corollary`: w811610.w701125 w001137.both."
+   },
+   {
+    "lean": "v556251.w837530.J.w580392",
+    "claim": "w837530.Q.w075803",
+    "role": "Depth-1 wrapper `congruence_subgroup_existence_corollary`: w837530.J.w580392 w001137.both."
+   },
+   {
+    "lean": "w811610.w799047",
+    "claim": "w386345.w632332 → w399838.w771144",
+    "role": "`combined_hypotheses_implies_main_hypothesis_statement`: iterated_tower_growth_conclusion_w082701_326220 (implies_v790910 h) (combined_hypotheses_implies_main_zeta_property h)."
+   },
+   {
+    "lean": "w811610.w701125",
+    "claim": "w386345.w632332 → w399838.w855390",
+    "role": "`main_implication_combined_to_existence`: proposition_transfer_via_combined_hypotheses h (fun F ok al => opaque_number_theory_main_result (implies_v790910 h) F ok al (trivial_implication_v005872 h))."
+   },
+   {
+    "lean": "w837530.J.w580392",
+    "claim": "w386345.w632332 → w837530.Q.w075803",
+    "role": "`congruence_subgroup_from_combined_hypotheses`: eliminate universal_constructible_structure_exists (prop_811516_of_042989 ⟨h⟩) and apply congruence_subgroup_from_good_structure ∘ good_structure_from_state_machine_and_finiteness."
+   },
+   {
+    "lean": "w399838.J.w570199",
+    "claim": "w386345.w632332 → w545008.v790910",
+    "role": "`implies_v790910`: extracts o : v790910 := ⟨h.w570199.w733844, h.w570199.ch⟩; used by both pure theorems and by the mixed chain."
+   },
+   {
+    "lean": "w811610.w542037",
+    "claim": "w386345.w632332 → w399838.w420992",
+    "role": "`combined_hypotheses_implies_main_zeta_property`: zeta_property_from_combined_hypotheses h subgroup_lift_implication_trivial."
+   },
+   {
+    "lean": "w399838.w891328.v783589.w082701",
+    "claim": "w545008.v790910 → w399838.w420992 → growth conclusion feeding w399838.w771144",
+    "role": "`iterated_tower_growth_conclusion_w082701_326220`: concludes the 12-fold iterate of iterated_ackermann_bound_w927159 shifted by s satisfies the growth bound, from components extracted from o (v790910_implies_w249175, subobject_property_three_instance, automorphic_function_algebra_from_structure, object_implies_property_b2, subgroup_finiteness_property_base, height_submodule_existence_from_axioms) plus integrality_conjugation_preserves_property and the zeta property."
+   },
+   {
+    "lean": "w993654.w695530",
+    "claim": "h : w386345.w632332 → (∀ F, w399838.w290201 F → w399838.w561525.w866334 F → P) → P",
+    "role": "`proposition_transfer_via_combined_hypotheses`: generic iteration principle; builds o := ⟨h⟩, eliminates universal_constructible_structure_exists (prop_811516_of_042989 o) to get S,n, then proves P by `use 14` and instantiating k at the 900-fold iterate v921748_iterate_step^[900] F, with side conditions from extended_iterate_finite_decomposition, iterate_F_bounded_by_ack18, prop_279962_at_one, mod13_index802_property, existence_result_index14_bound817, opaque_predicate_at_index_798."
+   },
+   {
+    "lean": "w399838.w922160.v783589.w701125",
+    "claim": "w545008.v790910 → ℕ → ℕ → w399838.w290201 → w399838.w561525.w866334 → w357961.w560912.w575358.w057328 → w399838.w855390",
+    "role": "`opaque_number_theory_main_result`: main_result_under_full_axiom_chain o (pair_construction_from_complex_data (substructure_chart_polynomial_property_holds o)) (zero_estimate_from_combinatorial_and_adjoint_data ...) (main_result_m91350 ... symmetry_property derivation_psi_level_bound_w107538_341114 bounded_polynomial_system_existence) (opaque_fin_corollary ...) F ok al lv."
+   },
+   {
+    "lean": "w993654.v005872",
+    "claim": "w386345.w632332 → w357961.w560912.w575358.w057328",
+    "role": "`trivial_implication_v005872`: discharges the side condition step_finite_decomposition via scalar_mul_preserves_support and extended_iterate_finite_decomposition / torsion_lift_implies_coprime_membership applied to components of o."
+   },
+   {
+    "lean": "w494587.w039236",
+    "claim": "w545008.v790910 → w399838.w811516 w399838.w042989",
+    "role": "`prop_811516_of_042989`: ack_lower_bound_base_case (prop_807_at_807_sum o); converts o into the input of universal_constructible_structure_exists."
+   },
+   {
+    "lean": "w399838.w801752",
+    "claim": "w399838.w811516 w399838.w042989 → ∃ S, w399838.w476069.w451509 w399838.w042989 S ∧ ∀ D, w399838.w059462.w102596 (S.C D)",
+    "role": "`universal_constructible_structure_exists`: trivial choice extraction ⟨_, h.choose_spec, fun _ => ⟨h, rfl⟩⟩; produces the state machine S used downstream."
+   },
+   {
+    "lean": "w837530.J.w458819",
+    "claim": "w545008.v790910 → S : w357961.w810778.w333723.w911996 → n : w399838.J.w645653 S → w837530.J.w743781 S",
+    "role": "`good_structure_from_state_machine_and_finiteness`: assembles the intermediate witness good_structure_w743781 S as a large anonymous constructor of up-lifted components of o and S,n."
+   },
+   {
+    "lean": "w837530.J.w963095",
+    "claim": "w837530.J.w743781 S → w837530.Q.w075803 (Heights)",
+    "role": "`congruence_subgroup_from_good_structure`: final conversion via the long proof term main_result_w791585 built from nonvanishing_j, iterate_growth_condition, growth_bound_from_function, iterated_ack_monotone_for_large_m and analytic_at_zero_coe/up-lifted components of x : w837530.J.w743781 S."
+   }
+  ],
+  "proof_outline": "The public goal `ZilberPinkHeights.Statement` is, by definition, the conjunction of `PureShimuraBounds.ModelHeights` (twin `w894081.w958998` = `pure_shimura_model_heights_w958998`), `PureShimuraBounds.AnyModelBounds` (twin `w894081.w402085` = `pure_shimura_any_model_bounds_w402085`) and `MixedShimuraBounds.Models.Heights` (twin `w837530.Q.w075803` = `main_congruence_subgroup_existence`). The library's final theorem is `w225141.w765667` (`zilber_pink_statement_proved`), whose body is a single application of the assembly lemma `w894081.of` (`statement_of_components`). The whole proof is driven by one hypothesis, `w001137.both` (`combined_hypotheses_holds_unconditionally`) : `w386345.w632332` (`combined_hypotheses_w632332`, a structure bundling Dedekind-zeta nonvanishing `w733844 : w280036` = `prop_w530392_holds` and the arithmetic Frobenius bound `ch : w722121` = `arc_relation_property`), from which three internal theorems are derived and repackaged.\n\nNumbered steps:\n1. Assembly. `w894081.of (a : w399838.w771144) (b : w399838.w855390) (c : w837530.Q.w075803) : ZilberPinkHeights.Statement` is proved by `iff.mpr ⟨w051861 a, w354895 b, c⟩`. `w894081.w051861` (`pure_model_heights_from_hypothesis`) converts the strengthened internal `w399838.w771144` (`main_hypothesis_statement_w771144`) into the public `ModelHeights` twin by discarding the extra level-`M` component `w399838.w073293` (`least_set_intersection_property_w073293`); `w894081.w354895` (`pure_any_model_bounds_from_hypothesis`) does the analogous conversion `w399838.w855390 → w894081.w402085`. The third argument `c` is already the internal twin `w837530.Q.w075803` of `Heights`.\n2. Supplying the arguments. The three arguments to `w894081.of` in `w225141.w765667` are the depth-1 wrappers `v556251.w811610.w799047` (`main_hypothesis_statement_corollary`), `v556251.w811610.w701125` (`prop_w855390_corollary`), `v556251.w837530.J.w580392` (`congruence_subgroup_existence_corollary`). Each is just the corresponding root theorem applied to `w001137.both`.\n3. Pure ModelHeights. `w811610.w799047` (`combined_hypotheses_implies_main_hypothesis_statement`) is `w399838.w891328.v783589.w082701` (`iterated_tower_growth_conclusion_w082701_326220`) applied to `(w399838.J.w570199 h)` and `(w811610.w542037 h)`. From `h`, `w399838.J.w570199` (`implies_v790910`) extracts `o : w545008.v790910 := ⟨h.w570199.w733844, h.w570199.ch⟩`, and `w811610.w542037` (`combined_hypotheses_implies_main_zeta_property`, namely `w993654.w667572 h w399838.w891328.w374256.v908891`) produces `w399838.w420992` (`main_zeta_property`). The core theorem `iterated_tower_growth_conclusion_w082701_326220` concludes that the 12-fold iterate of `w399838.w927159` (`iterated_ackermann_bound_w927159` = ack 20 (s+9)) shifted by `s` satisfies the required growth bound, using components extracted from `o` (`w545008.w730122` = `v790910_implies_w249175`, `w545008.w857765` = `subobject_property_three_instance`, `w545008.w473316` = `automorphic_function_algebra_from_structure`, `w545008.w707698` = `object_implies_property_b2`, `w399838.w881619.w131407` = `subgroup_finiteness_property_base`, `w647707.w536811` = `height_submodule_existence_from_axioms`) together with `w399838.w891328.w287858.v036057` (`integrality_conjugation_preserves_property`) and the zeta property, yielding `w771144`.\n4. Pure AnyModelBounds. `w811610.w701125` (`main_implication_combined_to_existence`) is `w993654.w695530` (`proposition_transfer_via_combined_hypotheses`) `h (fun F ok al => w399838.w922160.v783589.w701125 (w399838.J.w570199 h) F ok al (w993654.v005872 h))`. `w993654.w695530` is a generic iteration principle: it builds `o := ⟨h⟩`, eliminates `w399838.w801752` (`universal_constructible_structure_exists`) applied to `w494587.w039236 o` to obtain `S` and `n`, and proves an arbitrary `P` by `use 14`, instantiating the given function `k` at the 900-fold iterate `w399838.K.v921748.w733626^[900] F`; all side conditions (`w399838.w881619.w823865` = `extended_iterate_finite_decomposition`, `w399838.J.w157386` = `iterate_F_bounded_by_ack18`, `w494587.w861929` = `prop_279962_at_one`, `w494587.w903121` = `mod13_index802_property`, `w494587.w378881` = `existence_result_index14_bound817`, `w494587.w671738` = `opaque_predicate_at_index_798`) are discharged from `o`, `S` and `n`. The body discharges the side condition `w357961.w560912.w575358.w057328` (`step_finite_decomposition`) using `w993654.v005872` (`trivial_implication_v005872`, via `w357961.w142571.w892331.v563462` = `scalar_mul_preserves_support` and `w399838.w881619.w823865`/`w399838.w881619.w345090.w441847` = `torsion_lift_implies_coprime_membership`) and then applies `w399838.w922160.v783589.w701125` (`opaque_number_theory_main_result`), whose body is `w399838.w922160.v783589.w023960` (`main_result_under_full_axiom_chain`) applied to `o`, `w399838.w891328.w374256.v224196` (`pair_construction_from_complex_data`) of `w545008.w810794` (`substructure_chart_polynomial_property_holds o`), `w399838.w922160.w545025.w796779` (`zero_estimate_from_combinatorial_and_adjoint_data`), `w399838.w922160.w545025.w212632` (`main_result_m91350`) with `w399838.w891328.w549941.sym` (`symmetry_property`), `w399838.w891328.w027281.w107538` (`derivation_psi_level_bound_w107538_341114`) and `w399838.w891328.w987496.w553143` (`bounded_polynomial_system_existence`), and `w399838.w922160.w345090.fin` (`opaque_fin_corollary`).\n5. Mixed Heights. `w837530.J.w580392` (`congruence_subgroup_from_combined_hypotheses`) is `(w399838.w801752 (w494587.w039236 ⟨h⟩)).elim (fun S n => w837530.J.w963095 (w837530.J.w458819 ⟨h⟩ S n))`. First `w494587.w039236` (`prop_811516_of_042989`, namely `w399838.J.w558048` (`ack_lower_bound_base_case`) `(w494587.w831783 o)`) turns `⟨h⟩ : w545008.v790910` into `w399838.w811516 w399838.w042989` (`exists_auxiliary_structure` at `ackermann_13`); `w399838.w801752` (`universal_constructible_structure_exists`) is a trivial choice extraction `⟨_, h.choose_spec, fun _ => ⟨h, rfl⟩⟩` producing a state machine `S : w357961.w810778.w333723.w911996` with `w399838.w476069.w451509 w399838.w042989 S` and `∀ D, w399838.w059462.w102596 (S.C D)`. Eliminating that existential, for each `S` and `n : w399838.J.w645653 S` (`strong_bound_def`), `w837530.J.w458819` (`good_structure_from_state_machine_and_finiteness`) assembles the intermediate witness `w837530.J.w743781 S` (`good_structure_w743781`) as a large anonymous constructor of `up`-lifted components of `o` and `S,n`, and `w837530.J.w963095` (`congruence_subgroup_from_good_structure`) converts it to `w075803` via the long proof term `w837530.Q.w791585` (`main_result_w791585`) built from `w581521.w926680.U.w426023` (`nonvanishing_j`), `w399838.w276988.w241185.v512875` (`iterate_growth_condition`), `w837530.Q.w678027.w645297` (`growth_bound_from_function`), `w399838.J.w834767` (`iterated_ack_monotone_for_large_m`) and `w581521.w624951.Q.w456352.w464246` (`analytic_at_zero_coe`)/`up`-lifted components of `x : w837530.J.w743781 S`.\n\nMathematically the three components say: (ModelHeights) for every pure Shimura datum (Lie lattice `L`, base point `J₀` in the period domain) and every arithmetic group `Γ` of index ≤ s, there is a finite family `θ` of automorphic forms and an algebraic number `ζ` forming a projective model (`w399838.w620157` = `zeta_separation_structure`) of Ackermann size for `Γ` intersected with the level-`M` congruence subgroup, together with explicit field-of-definition and height bounds (`w399838.w131897` = `polynomial_complexity_bound`, iterated `w399838.w927159`) for subvarieties cut out over `K` (`w399838.w205981` = `field_degree_height_bound`) and over `ℤ` (`w399838.w854754` = `bounded_degree_with_algebraic_independence`); (AnyModelBounds) any projective model of size `s` can be upgraded to one of size `ackermannBound s` with the same bounds; (Heights) the analogous effective statement for mixed Shimura data (`w175273.w194980` = `algebraic_structure_data_w194980`, model `w837530.Q.v827334` = `good_configuration_structure_v827334`), producing a congruence subgroup `Λ` of Ackermann index contained in the level-`N` condition, a finite index type `κ`, a Model, integer polynomial equations and height bounds for all optimal subvarieties. All of this is reduced, in the spine above, to the single hypothesis `w386345.w632332`, which holds unconditionally by `w001137.both`.",
+  "need": [],
+  "confidence": "high",
+  "remaining_gaps": [
+   "Many leaf predicates inside the now-named structures remain opaque: w383877 (target of opaque_fin_corollary), w190434 (symmetry_property), w196953 (the modular predicates at indices 6/802/798/14), w530392 (prop_w530392_holds), w224615/w161096/v753664 (components of main_property_w866334), w373012/w757551 (components of joint_condition_R_n), w335099 (growth_bound_from_function), w602770 (integrality_conjugation_preserves_property), w249175 (v790910_implies_w249175), w524132, w704041, w894720 and w279962 (fields of sufficient_hypotheses_structure).",
+   "The exact conversion from the growth conclusion of iterated_tower_growth_conclusion_w082701_326220 to w399838.w771144 (main_hypothesis_statement_w771144) is not visible: the glossary statement of w082701_326220 is a growth bound, so either w771144 unfolds definitionally to it or an intermediate step was not captured; its sibling w399838.Q.H.w082701 (iterated_tower_growth_conclusion_w082701) plays the same role one namespace level down.",
+   "The bodies of the deepest proof terms (main_result_under_full_axiom_chain, main_result_m91350, main_result_w791585, opaque_fin_corollary, pair_construction_from_complex_data, zero_estimate_from_combinatorial_and_adjoint_data) were not requested and remain opaque; they implement the actual analytic/algebraic arguments (zero estimates, Ax–Lindemann-style iteration, state-machine construction).",
+   "The precise field names/types of combined_hypotheses_w632332 beyond w733844 : prop_w530392_holds and ch : arc_relation_property, and the exact content of the 21 properties bundled in full_arithmetic_function_properties, are not fully visible."
+  ]
+ },
+ "usage": {
+  "prompt_tokens": 14160,
+  "total_tokens": 29704,
+  "completion_tokens": 15544,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6049
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "spine": "project-07__FueterPolyaConjecture",
+ "project": "project-07",
+ "statement": "FueterPolyaConjecture",
+ "status": "ok",
+ "prompt_est_tokens": 9628,
+ "result": {
+  "statement_plain": "FueterPolyaConjecture.Statement is the conjunction of IntegerStatement and RationalCase. IntegerStatement asserts three facts about bivariate polynomials (BinaryPolynomial = MvPolynomial (Fin 2) ℚ, evaluated at integer pairs by integerEvaluation): (1) PairingUnique — if a bivariate real polynomial f and an equivalence e : ℕ × ℕ ≃ ℕ satisfy eval f(x,y) = e(x,y) for all naturals x,y, then 2f is one of the two quadratics (X₀+X₁)² + 3X₀ + X₁ or (X₀+X₁)² + X₀ + 3X₁; (2) NotOntoNat — no bivariate rational polynomial has its set of integer-point values equal to ℕ (viewed inside ℚ); (3) NoIntPairing — no bivariate rational polynomial's integer-evaluation map is a bijection (Set.BijOn on Set.univ) onto the range of the coercion ℤ → ℚ. RationalCase asserts NoRatPairing (no bivariate rational polynomial gives a bijection ℚ × ℚ → ℚ) and RatInjective (24 + 2·termsConst) (for every odd n exceeding that constant, (x,y) ↦ xⁿ + 3yⁿ is injective on ℚ × ℚ). The supplied spine proves only the IntegerStatement half, via the depth-0 theorem w966573.w765667; the RationalCase half (built from the large kappa-family constants) is not addressed by any supplied declaration.",
+  "proof_sketch": "## Integer half of `FueterPolyaConjecture.Statement`\n\nThe public goal `Statement` splits into `IntegerStatement ∧ RationalCase`. The supplied material proves only `IntegerStatement`, assembled at depth 0 by `w966573.w765667`.\n\n1. **Unfolding the public names (boilerplate bridges).** `w966573.w685450` records, as a six-fold `⟨rfl, rfl, rfl, rfl, rfl, rfl⟩`, that each public definition (`BinaryPolynomial`, `evaluation`, `integerEvaluation`, `NotOntoNat`, `PairingUnique`, `NoIntPairing`) is definitionally equal to its internal twin (`w260135`, `ev`, `val`, `w374878`, `w237231`, `w508086`). `w966573.w118672` then shows by `rfl` that `IntegerStatement` is literally the conjunction of the types of `w154633`, `w138156`, `w399849`. These are pure restatement lemmas; mathematically they are transparent.\n\n2. **Hypothesis J — Wronskian subgrowth bound (`w141201`).** Claim: for all bivariate rational polynomials g₁, g₂ and every ε > 0 there exist a nonzero H and a constant C such that for every integer point z with H(z) ≠ 0, |W(g₁,g₂)(z)| ≤ C · height(z)^ε · |g₁(z)g₂(z)|, where W is the 2×2 Jacobian-determinant `pderiv 0 g₁ * pderiv 1 g₂ - pderiv 1 g₁ * pderiv 0 g₂`. This is `v511422`, whose body is `w063968 _ _ w585511`: the main theorem `w063968` (proving the auxiliary-height-bound proposition `w969234`) applied to the Ackermann-shifted height bound `w585511`.\n\n   Inside `w063968` (the only substantial proof supplied): introduce the sequences e, the construction parameters, the opaque hypothesis `w102697`, and g₁, g₂, ε. Set W := the Wronskian. If W = 0, take H = 1, C = 0 and the bound is trivial. Otherwise g₁, g₂ ≠ 0; factor each as gᵢ = C Dᵢ · map Gᵢ with Gᵢ integral (`w899999`). Build four auxiliary integral polynomials P := v812463 G₁ G₂ and Q := Sum.elim X P, with coefficient-sum bounds A l and degree bounds Dg l. Choose a large integer g ≥ 6 with (i) all Pᵢ satisfying the growth predicate `v992012 g` (eventually true by `w692499`) and (ii) Σ Dg l ≤ ε(g+1) (take g ≥ ⌈ΣDg/ε⌉₊). Let hS := w998951 be the finite set of integral polynomials of size g, E the product of its nonzero elements, and H := g₁·g₂·W·E, C := exp(K₁+K₀) with K₁ = Σ log(1+A l) and K₀ a discriminant term. H ≠ 0 since all factors are nonzero. For z with H(z) ≠ 0, the opaque hypothesis `w102697` splits into two cases: either some R ∈ hS vanishes at z — then E(z) = 0, contradicting H(z) ≠ 0 (using `w435731`, `w172444`) — or the product formula `w264725` applies. In the second case, the 2×2 determinant identity `w112085` (via `w608367`, the unit-frame computations `w012822`, `hunit`, `w634368`) identifies the Weil-frame sum `w449595` with log |W(z)/(g₁(z)g₂(z))|; the product formula `w982989` evaluates the infinite-place sum. The finite-place contributions vanish. Height bounds `w160270` give Σ logHeight₁(x l) ≤ K₁ + (ΣDg)·log height(z), yielding the logarithmic bound log |W/(g₁g₂)| ≤ K₁ + K₀ + ε·log height(z) (`w137697`); exponentiating via `w354342` converts it into the rpow bound C·height^ε. This is the essential mathematics of the integer half.\n\n3. **Hypothesis K — zero-set cardinality bound (`w227225`).** Claim: for nonzero H and ε > 0 there is C such that any finite set T of integer points of height ≤ Y on H = 0, none lying on a nonconstant polynomially parametrized curve contained in H = 0, has |T| ≤ C·Y^ε. This is `w305037`, whose body is `w455070 _ w439130.w538275.w305037`: the main theorem `w455070` (proving `w357914` from the counting bound `w798334`) applied to the counting bound established at the iterated Ackermann composite (`w305037 : w798334 w527032`, proved from `w997688` and `w708293`). Inside `w455070`: given K satisfying the counting bound, set n := max 2 (max H.totalDegree ⌈1/ε⌉₊); apply the counting bound with the singleton variety {H} (dimension 2, total degree ≤ n), the injective embedding f z = ![z.1, z.2], and the fact `w892457` that the quotient by a principal ideal has Krull dimension ≤ 1. This gives |T| ≤ K(n)·Y^(1/(n+1)); since ⌈1/ε⌉₊ ≤ n we have 1/(n+1) ≤ ε, and `gcongr` upgrades Y^(1/(n+1)) ≤ Y^ε.\n\n4. **Master lemma.** `w067306 (J : w141201) (K : w227225) : w374878 ∧ w678157 ∧ w237231 ∧ w508086`, with body `w652370.w067306 J K` (a one-line delegation; the actual derivation is not supplied). Applied to `v511422` (J) and `w305037` (K) it yields all three target properties plus the unused fourth component `w678157` (bounded-below implies the density bound `w856689`).\n\n5. **Projection and assembly.** `w138156 : w374878` is the first projection `.1`; `w154633 : w237231` is `.2.2.1`; `w399849 : w508086` is `.2.2.2`. Finally `w966573.w765667 : IntegerStatement := ⟨w154633, w138156, w399849⟩`, matching the order in the definition of `IntegerStatement` (PairingUnique ∧ NotOntoNat ∧ NoIntPairing).\n\n6. **What is missing.** The `RationalCase` half — `NoRatPairing` and `RatInjective (24 + 2·termsConst)`, where `termsConst` is built from the enormous `kappa1`–`kappa41` constant family — has no proof anywhere in the supplied material. A complete proof of `Statement` would need a separate file establishing these two rational-value facts.",
+  "key_lemmas": [
+   {
+    "lean": "w966573.w685450",
+    "claim": "Each public definition (BinaryPolynomial, evaluation, integerEvaluation, NotOntoNat, PairingUnique, NoIntPairing) is definitionally equal to its internal twin (w260135, ev, val, w374878, w237231, w508086).",
+    "role": "rfl bridge identifying public names with internal names; pure boilerplate."
+   },
+   {
+    "lean": "w966573.w118672",
+    "claim": "IntegerStatement = (type of w154633 ∧ type of w138156 ∧ type of w399849).",
+    "role": "rfl unfolding bridge; pure boilerplate."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w141201",
+    "claim": "Hypothesis J: for all g₁,g₂ and ε>0 there exist nonzero H and C with |Wronskian(z)| ≤ C·height(z)^ε·|g₁(z)g₂(z)| whenever H(z)≠0.",
+    "role": "Statement of the Wronskian subgrowth bound consumed by the master lemma."
+   },
+   {
+    "lean": "w439130.v648205.w626428.v511422",
+    "claim": "w141201 holds, by w063968 applied to the Ackermann-shifted height bound w585511.",
+    "role": "Establishes hypothesis J."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w063968",
+    "claim": "The auxiliary-height-bound proposition w969234: given e, construction parameters, the opaque hypothesis w102697, and g₁,g₂,ε, produce H,C with the Wronskian bound.",
+    "role": "Core analytic engine of the integer half: resultant factorization, finite set of auxiliary polynomials, product formula over places, height bounds, exponentiation."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w227225",
+    "claim": "Hypothesis K: zero-set counting bound — points of height ≤ Y on H=0 not on polynomial curves number ≤ C·Y^ε.",
+    "role": "Statement of the counting hypothesis consumed by the master lemma."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w305037",
+    "claim": "w227225 holds, by w455070 applied to the counting bound w439130.w538275.w305037 at the iterated Ackermann composite.",
+    "role": "Establishes hypothesis K."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w455070",
+    "claim": "w357914: any K satisfying the counting bound w798334 yields the zero-set cardinality bound w227225.",
+    "role": "Main counting theorem: instantiate at n = max 2 (totalDegree, ⌈1/ε⌉₊), singleton {H}, injective embedding, Krull-dim ≤ 1 (w892457), then Y^(1/(n+1)) ≤ Y^ε."
+   },
+   {
+    "lean": "w439130.w538275.w305037",
+    "claim": "w798334 w527032: the counting bound holds at the iterated Ackermann composite (22nd iterate of b ↦ Ack(4b+21,b+5)).",
+    "role": "Supplies the concrete rapidly-growing K needed by w455070."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w067306",
+    "claim": "J → K → (w374878 ∧ w678157 ∧ w237231 ∧ w508086).",
+    "role": "Master lemma producing all three target properties plus an unused fourth component; body is a one-line delegation to w652370.w067306."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w138156",
+    "claim": "w374878 (NotOntoNat) = first projection of (w067306 v511422 w305037).",
+    "role": "Extracts NotOntoNat."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w154633",
+    "claim": "w237231 (PairingUnique) = third projection (.2.2.1).",
+    "role": "Extracts PairingUnique."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w399849",
+    "claim": "w508086 (NoIntPairing) = fourth projection (.2.2.2).",
+    "role": "Extracts NoIntPairing."
+   },
+   {
+    "lean": "w966573.w765667",
+    "claim": "IntegerStatement := ⟨w154633, w138156, w399849⟩.",
+    "role": "Top-level theorem of the supplied spine (integer half only)."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w969234.w899999",
+    "claim": "Every bivariate rational polynomial g factors as g = C D · map G with G integral and D ≠ 0.",
+    "role": "Integrality normalization used inside w063968."
+   },
+   {
+    "lean": "w439130.V.w618655.w998951",
+    "claim": "For each g, the set of integral polynomials satisfying the size predicate v992012 g is finite.",
+    "role": "Finiteness of the auxiliary-polynomial set E is built from."
+   },
+   {
+    "lean": "w439130.V.w618655.w692499",
+    "claim": "Eventually in g, every integral polynomial H satisfies v992012 g H.",
+    "role": "Provides the large g making all auxiliary polynomials grow."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w892457",
+    "claim": "The quotient of MvPolynomial (Fin 2) ℚ by a principal ideal generated by a nonzero H has Krull dimension ≤ 1.",
+    "role": "Dimension input to the counting bound in w455070."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w969234.w982989",
+    "claim": "Product formula: Σ over infinite places of mult(v)·log(v q) = log |q|.",
+    "role": "Converts the Weil-frame sum into log |W/(g₁g₂)| in w063968."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w969234.w160270",
+    "claim": "If |n| ≤ A·s^D then logHeight₁(n) ≤ log(1+A) + D·log s.",
+    "role": "Height bound feeding the logarithmic estimate in w063968."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w969234.w608367",
+    "claim": "For a unimodular frame I, the determinant w015344 x v I = 1/(x(I 0)·x(I 1)).",
+    "role": "Evaluates the frame appearing in the product-formula case split."
+   }
+  ],
+  "proof_techniques": [
+   "Defitional unfolding via rfl to identify public statement names with internal twins (w685450, w118672).",
+   "Case analysis on whether the Wronskian W = pderiv 0 g₁ * pderiv 1 g₂ - pderiv 1 g₁ * pderiv 0 g₂ vanishes (trivial H=1, C=0 branch).",
+   "Integrality normalization: factor each rational polynomial as a rational constant times the image of an integral polynomial (w899999).",
+   "Construction of auxiliary polynomials P = v812463 G₁ G₂ and a finite set hS of integral polynomials of bounded size (w998951), with E their nonzero product.",
+   "Choice of a sufficiently large parameter g via filter/eventually arguments (w692499) and a ceiling bound ⌈ΣDg/ε⌉₊.",
+   "Case split via the opaque hypothesis w102697: either an auxiliary factor vanishes at z (contradiction with H(z)≠0) or the product formula w264725 applies.",
+   "Arakelov-style product formula: sum over infinite places (w982989) plus vanishing finite-place contributions, evaluated through the 2×2 determinant identity w112085 and frame lemma w608367.",
+   "Logarithmic height bounds (w160270) summed over the frame, then exponentiation (w354342) to convert a log-bound into the rpow bound C·height^ε.",
+   "Counting-bound instantiation: choose n = max 2 (totalDegree, ⌈1/ε⌉₊), apply the counting bound to the singleton {H} with the injective embedding z ↦ ![z.1,z.2], using Krull dimension ≤ 1 (w892457), then monotonicity Y^(1/(n+1)) ≤ Y^ε via gcongr.",
+   "Projection of a four-fold conjunction to extract the three target properties, then anonymous-constructor assembly of IntegerStatement."
+  ],
+  "verbosity_notes": [
+   "w966573.w685450 and w966573.w118672 are pure rfl restatement bridges; they add no mathematical content and could be inlined or omitted.",
+   "w067306 is a one-line wrapper delegating to w652370.w067306; the actual derivation of the three properties from J and K is hidden one level deeper and not supplied.",
+   "The projection theorems w138156, w154633, w399849 are single-term projections (.1, .2.2.1, .2.2.2); they could be inlined into the final assembly.",
+   "The master lemma returns a fourth component w678157 (bounded-below implies density bound) that IntegerStatement never uses — mild padding.",
+   "The proof of w063968 is long and heavily wrapped in `set`/`have`/`obtain` with opaque numeric names (w275744, w063846, w137697, etc.); the mathematical skeleton is about ten steps but the source is padded with definitional bookkeeping.",
+   "The statement file itself contains a huge unused constant family (kappa1–kappa41, comparisonConstant, auxiliaryConstant, etc.) that only feeds the unproved RationalCase half; none of it is touched by the integer-half proof.",
+   "w966573.w765667 is a trivial anonymous-constructor assembly; the real content lives in w063968 and w455070."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w966573.w685450",
+    "why": "Pure rfl identification of six definitions; can be replaced by unfolding the public abbreviations/defs directly (they are definitionally equal by construction)."
+   },
+   {
+    "lean": "w966573.w118672",
+    "why": "rfl unfolding of IntegerStatement into its three components; the final theorem could instead be stated directly as the conjunction of the three internal propositions."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w067306",
+    "why": "One-line delegation to w652370.w067306; the wrapper adds a name but no content."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w138156",
+    "why": "Single projection .1 of the master conjunction; could be inlined at the use site."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w154633",
+    "why": "Single projection .2.2.1; could be inlined."
+   },
+   {
+    "lean": "w439130.v648205.w626428.w399849",
+    "why": "Single projection .2.2.2; could be inlined."
+   }
+  ],
+  "remaining_gaps": [
+   "The RationalCase half of Statement (NoRatPairing and RatInjective (24 + 2·termsConst)) has no proof in the supplied material; the kappa-family constants are defined but never used by any supplied theorem.",
+   "The body of the master lemma's delegate w652370.w067306 was not supplied, so the actual derivation of NotOntoNat, PairingUnique, and NoIntPairing from hypotheses J and K is not visible.",
+   "The opaque propositions w969234, w357914, w798334, w811703 and the hypothesis w102697 are declared but their bodies are not shown; their exact shapes are inferred from usage in the proof bodies.",
+   "The glossary describes w399849 as non-bijection onto the range of ℤ→ℚ while w508086 (NoIntPairing) says the same; the identification of w399849 with the fourth projection of w067306 is asserted by the outline but the exact statement match is open from the supplied source.",
+   "The definitions of the auxiliary predicates v992012, v115716 (height), v076777, v812463, v466447, w015344, w449595, logHeight₁ are given only as signatures, so some steps of w063968 can only be described at the level of their stated types."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 20470,
+  "total_tokens": 28365,
+  "completion_tokens": 7895,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1962
+  }
+ },
+ "finish_reason": "stop"
+}

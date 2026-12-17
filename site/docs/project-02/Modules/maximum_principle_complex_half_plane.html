@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/maximum_principle_complex_half_plane.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/maximum_principle_complex_half_plane.lean (project-02; old path P/M36852.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M36852.lean" data-proposed="Modules/maximum_principle_complex_half_plane.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/maximum_principle_complex_half_plane.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/maximum_principle_complex_half_plane.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M36852.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/maximum_principle_complex_half_plane.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M36852.lean</code> · old module <code>P.M36852</code> · proposed module <code>Modules.maximum_principle_complex_half_plane</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">64 lines</span>
+    <span class="pill">3,179 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/liouville_zero_set_property.html">Modules/liouville_zero_set_property.lean</a> <span class="small muted">old: P/M86068.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/analytic_growth_bound_main_result.html">Modules/analytic_growth_bound_main_result.lean</a> <span class="small muted">old: P/M28254.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u155428"><span class="mini-kind">theorem</span> maximum_principle_complex_half_plane</a></li><li><a href="#u155429"><span class="mini-kind">theorem</span> power_inequality_implies_base_inequality</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u155428" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u155428">maximum_principle_complex_half_plane</a><code class="decl-old">w439130.w705092.v776857.w703055.w478170</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M36852.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem maximum_principle_complex_half_plane {v : ℂ → ℝ} {b : ℝ} (hb : 0 ≤ b) (hc : ContinuousOn v {s | 1 ≤ ‖s‖})
+    (hlim : Tendsto v (Bornology.cobounded ℂ) (𝓝 0))
+    (w947021 : ∀ s, 1 &lt; ‖s‖ → 0 &lt; v s → IsLocalMax v s → ∀ᶠ z in 𝓝 s, v z = v s)
+    (w645889 : ∀ s, ‖s‖ = 1 → v s ≤ b) {s : ℂ} (hs : 1 ≤ ‖s‖) : v s ≤ b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w478170 {v : ℂ → ℝ} {b : ℝ} (hb : 0 ≤ b) (hc : ContinuousOn v {s | 1 ≤ ‖s‖})
+    (hlim : Tendsto v (Bornology.cobounded ℂ) (𝓝 0))
+    (w947021 : ∀ s, 1 &lt; ‖s‖ → 0 &lt; v s → IsLocalMax v s → ∀ᶠ z in 𝓝 s, v z = v s)
+    (w645889 : ∀ s, ‖s‖ = 1 → v s ≤ b) {s : ℂ} (hs : 1 ≤ ‖s‖) : v s ≤ b</pre></details><div class="docstring"><p class="stmt">If v: ℂ→ℝ is continuous on {‖s‖≥1}, tends to 0 at_matrix_step_filtration_foundations infinity, local maxima are constant_polynomial_degree_bound_instances nearby, and v≤b on ‖s‖=1, then v≤b on ‖s‖≥1.</p><p class="mean">A maximum principle bounding v on the exterior of the unit disk.</p></div><div class="decl-meta small muted">lines 14–51 · proof 2179 B · sig 351 B · tags: maximum-principle, complex-analysis, continuity, bound</div></section><section class="decl" id="u155429" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u155429">power_inequality_implies_base_inequality</a><code class="decl-old">w439130.w705092.v776857.w703055.w376137</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M36852.lean&amp;line=53">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem power_inequality_implies_base_inequality {u b K : ℝ} (hb : 0 ≤ b) (h : ∀ k : ℕ, u ^ k ≤ K * b ^ k) : u ≤ b</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w376137 {u b K : ℝ} (hb : 0 ≤ b) (h : ∀ k : ℕ, u ^ k ≤ K * b ^ k) : u ≤ b</pre></details><div class="docstring"><p class="stmt">If u^k_flat_polynomial_setup ≤ K·b^k_flat_polynomial_setup for all natural k_flat_polynomial_setup, with b≥0, then u ≤ b.</p><p class="mean">A power_smooth_curve_4-limit argument deducing base_lift_frame_transfer inequality_vojta_tower_bounds from iterated bounds.</p></div><div class="decl-meta small muted">lines 53–63 · proof 315 B · sig 94 B · tags: inequality, limits, real-analysis</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u155428" data-anchor="u155428">maximum_principle_complex_half_plane</a><a href="#u155429" data-anchor="u155429">power_inequality_implies_base_inequality</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

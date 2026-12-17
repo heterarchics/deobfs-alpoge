@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-01__TorsionConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-01__TorsionConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-01__TorsionConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-01.html">project-01</a> ·
+<strong>Statement:</strong> <a href="../cards/TorsionConjecture.html">TorsionConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-01__TorsionConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-01__TorsionConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-01__TorsionConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-01__TorsionConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>TorsionConjecture.Statement is the conjunction of two assertions. (1) Torsion: for all natural numbers g, d, every number field K between ℚ and the algebraic closure Algebraic of ℚ with [K : ℚ] ≤ d, and every abelian variety A over K (a group object over Spec K whose structure map is proper and geometrically integral) with dimension ≤ g, both of the following sets have extended cardinality at most bound(g,d) = (ack(6, g+9) * d) ^ ack(6, g+9): the torsion points of A over Algebraic that are fixed by every K-automorphism of Algebraic fixing all CM points, and the torsion points of A rational over K. (2) CMFieldProperties: every root of unity ζ is a CM point (there exists y with e(y) = complex conjugate of e(ζ) for every ring embedding e : Algebraic → ℂ), and every element of a totally real or CM number field F ⊆ Algebraic is a CM point.</p>
+<h2>Proof sketch</h2>
+<p>The entire proof is the single term <code>w200431.w765667 : TorsionConjecture.Statement := iff.2 ⟨w568608 w872523.w196243, w872523.w395860⟩</code>. Its structure:</p>
+<ol>
+<li><p><strong>Vocabulary identification (anchor, not used in the final term).</strong> <code>w200431.w685450</code> (abelian_setting_identification) is a six-component <code>rfl</code> lemma showing the public abbreviations <code>Algebraic</code>, <code>Ground</code>, <code>specMap</code>, <code>bound</code>, <code>IsCM</code>, <code>CMFieldProperties</code> are definitionally equal to the internal ones <code>w630365.v864631</code>, <code>w630365.w186652</code>, <code>w630365.w756521</code>, <code>w872523.bound</code>, <code>w872523.w974330</code>, <code>w872523.w731238</code>. This justifies treating the public and internal vocabularies as interchangeable.</p>
+</li>
+<li><p><strong>Transport between the two copies of the abelian-variety structure.</strong> The public <code>TorsionConjecture.AbelianSetting.AbelianVariety</code> and the internal <code>w630365.w864268</code> are the same structure (extends Grp (Over (Spec (.of K))) with fields proper, integral). <code>w200431.w885852</code> converts external → public and <code>w200431.w093495</code> converts public → external, both by copying <code>toGrp</code>, <code>proper</code>, <code>integral</code>. <code>w200431.inverse</code> proves they are mutually inverse (both <code>rfl</code>); this inverse property is not needed downstream.</p>
+</li>
+<li><p><strong>Rephrasing the torsion half.</strong> <code>w200431.w900578</code> (torsion_iff_clause) proves <code>Torsion ↔ Clause</code>, where <code>Clause</code> is the torsion statement phrased with the internal structure <code>w630365.w864268</code> and the internal torsion predicate <code>w872523.w490614</code> (bounded_torsion_count). The proof is <code>⟨fun h g d K _ A =&gt; h g d K (w885852 A), fun h g d K _ A =&gt; h g d K (w093495 A)⟩</code>: forward, feed the external <code>A</code> to <code>Torsion</code> via <code>w885852</code>; backward, feed the public <code>A</code> via <code>w093495</code>. The application typechecks up to definitional equality: <code>A.dimension</code> (topologicalKrullDim-based) equals <code>A.v931964</code>, and <code>TorsionPoints.TorsionCM</code> equals <code>w872523.w490614</code> (their bodies are syntactically identical modulo the identifications of step 1).</p>
+</li>
+<li><p><strong>Splitting the goal.</strong> <code>w200431.iff</code> (statement_iff) proves <code>Statement ↔ (Clause ∧ type_of% @w872523.w395860)</code> as <code>and_congr w900578 Iff.rfl</code>. The second <code>Iff.rfl</code> works because <code>TorsionPoints.CMFieldProperties</code> is definitionally <code>w872523.w731238</code>, which is exactly the type of <code>w872523.w395860</code>.</p>
+</li>
+<li><p><strong>The torsion half: the master conjunction.</strong> <code>w872523.v227629</code> (combined_boundedness_statement) asserts, for all g, d, K, and pairs A, B of abelian varieties over K with dimension ≤ g, the six-fold conjunction <code>w224377 ∧ w739229 ∧ w434145 ∧ v693855 ∧ w490614 ∧ w580666</code> at the bound <code>bound g d</code> (uniform kernel bounds; torsion-map power factorization; Galois-stable subgroup structure; n-torsion multiplicativity factorization; bounded torsion count; prime torsion bound). It is supplied by <code>w872523.w196243 := w484720 w433116</code>.</p>
+<ul>
+<li><code>w872523.w433116</code> assembles the 20-field structure <code>w872523.w130799</code> (lie_lattice_structured_proposition) from 20 component theorems, each a one-line wrapper around a theorem in namespace <code>P</code>: <code>w349124 = P.v952775</code>, <code>w477995 = P.w361913</code>, <code>w016920 = P.v072991</code>, <code>w849905 = P.w397363</code>, <code>w645705 = P.w676138 w713147</code>, <code>w805454 = P.w455305 w713147</code>, <code>w883548 = P.w831843 w713147 w282598</code>, <code>w938901 = P.w380683 w713147 w282598</code>, <code>w361388 = P.up</code>, <code>w891408 = P.w745928 w282598</code>, <code>w379524 = P.w083164 w713147</code>, <code>w008218 = P.v163401</code>, <code>w935217 = P.w443008</code>, <code>w502850 = P.w578772</code>, <code>w949033 = P.w906726</code>, <code>w160883 = P.w225839</code>, <code>w179166 = P.v412161</code>, <code>w339984 = P.w933038</code>, <code>w806415 = P.w720009 w395860</code> (note: the canonical dual property consumes the CM-properties theorem <code>w395860</code>, which is fine since <code>w395860</code> is proved directly in step 7), plus <code>w505831 w926195</code> for the first field.</li>
+<li><code>w872523.w484720</code> (main_struct_implies_v227629) converts any <code>o : w130799</code> into <code>v227629</code> by a long tactic proof: it extracts numeric parameters <code>R, s, h</code> from <code>o.num</code>, the growth bound <code>z</code>, the Galois data <code>e</code> from <code>o.w443008</code>, polarizations <code>Φ, Φ&#39;</code> from <code>o.w676138</code>, lifts <code>u, u&#39;</code> from <code>o.up</code>, the key triple <code>(k, r, c)</code> from <code>o.v844889</code>, and the numeric estimate <code>w : w857491 61 R d ^ card (Fin g ⊕ Fin g) ≤ bound g d</code> (via <code>o.num.2.1</code> and <code>z</code>, using the iterated diagonal function <code>w299695.E</code>); then forms the monotone <code>P&#39;</code>, the dual pairings <code>D, D₀</code> from <code>o.w380683</code>, and <code>T := o.w933038 K A A e _ Φ k r c _ _ hr hc w P.tor : w490614</code> (bounded torsion count), and finally assembles the six-component conjunction: kernel bounds via <code>o.w906726</code> (w224377), <code>w739229</code> and <code>v693855</code> via projections of <code>o.w225839</code>, <code>w434145</code> via <code>o.tsub</code>, <code>w490614</code> via <code>T</code>, and <code>w580666</code> via <code>o.w720009 K A A Φ _ T</code>.</li>
+</ul>
+</li>
+<li><p><strong>Projecting out the torsion bound.</strong> <code>w200431.w568608</code> (clause_from_hypothesis) derives <code>Clause</code> from <code>h : v227629</code> by <code>fun g d K _ A hd hg =&gt; (h g d K A A hd hg hg).2.2.2.2.1</code>: it instantiates B := A, passes the dimension hypothesis <code>hg</code> twice, and projects the fifth component <code>.2.2.2.2.1</code>, which is exactly <code>w872523.w490614 (bound g d) A</code>.</p>
+</li>
+<li><p><strong>The CM-field-properties half.</strong> <code>w872523.w395860 : w731238 := P.w951711</code>. The proof of <code>P.w951711</code> unfolds <code>w731238</code>/<code>w974330</code> and splits into three cases: (a) for a root of unity ζ, take y = ζ⁻¹; from <code>IsOfFinOrder.exists_pow_eq_one</code> get ζ^n = 1, hence <code>‖e ζ‖ = 1</code> by <code>Complex.norm_eq_one_of_pow_eq_one</code>, and <code>Complex.inv_eq_conj</code> gives e(ζ⁻¹) = conj(e ζ); (b) for totally real F, <code>IsTotallyReal.complexEmbedding_isReal</code> shows e x is real, so <code>Complex.conj_ofReal</code> finishes with witness y = x; (c) for a CM field F, the witness is <code>IsCMField.complexConj F ⟨x, hx⟩</code> and <code>IsCMField.complexEmbedding_complexConj</code> gives the required identity.</p>
+</li>
+<li><p><strong>Assembly.</strong> <code>w765667 := iff.2 ⟨w568608 w872523.w196243, w872523.w395860⟩</code> concludes <code>TorsionConjecture.Statement</code>.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w200431.w765667</code> — TorsionConjecture.Statement holds. <em>(Final theorem: iff.2 ⟨w568608 w196243, w395860⟩.)</em></li>
+<li><code>w200431.iff</code> — Statement ↔ (Clause ∧ type_of% @w872523.w395860), proved by and_congr w900578 Iff.rfl. <em>(Splits the goal into the torsion half and the CM-properties half.)</em></li>
+<li><code>w200431.w900578</code> — Torsion ↔ Clause, via the transport maps w885852 / w093495. <em>(Rephrases the public torsion statement in the internal vocabulary.)</em></li>
+<li><code>w200431.w885852</code> — Converts an external w630365.w864268 into the public AbelianVariety by copying fields. <em>(Transport map used in w900578.)</em></li>
+<li><code>w200431.w093495</code> — Converts a public AbelianVariety into w630365.w864268 by copying fields. <em>(Inverse transport map used in w900578.)</em></li>
+<li><code>w200431.w568608</code> — From h : v227629, Clause follows by instantiating B := A and projecting .2.2.2.2.1 (= w490614). <em>(Extracts the bounded-torsion-count component from the master conjunction.)</em></li>
+<li><code>w872523.w196243</code> — v227629 (combined_boundedness_statement) holds, := w484720 w433116. <em>(Supplies the master conjunction.)</em></li>
+<li><code>w872523.w433116</code> — The 20-field structure w130799 holds, assembled from 20 component theorems (each a wrapper around a P.* theorem). <em>(Builds the master data/property structure.)</em></li>
+<li><code>w872523.w484720</code> — Any o : w130799 yields v227629; the proof threads through o.num, o.w443008, o.w676138, o.up, o.v844889, o.w380683, o.w933038, o.w906726, o.w225839, o.tsub, o.w720009 and the numeric estimate w857491 61 R d ^ card (Fin g ⊕ Fin g) ≤ bound g d. <em>(Main derivation of the six-component boundedness conjunction.)</em></li>
+<li><code>w872523.w395860</code> — w731238 (totally_real_or_cm_conjugation) holds, := P.w951711. <em>(Supplies the CM-field-properties half.)</em></li>
+<li><code>w872523.P.w951711</code> — Roots of unity are CM (witness ζ⁻¹, Complex.inv_eq_conj); totally real elements are CM (conj_ofReal); CM-field elements are CM (IsCMField.complexConj). <em>(The actual mathematics of the second conjunct.)</em></li>
+<li><code>w200431.w685450</code> — All six public abbreviations/definitions are rfl-equal to their internal counterparts. <em>(Vocabulary anchor; not used in the final term.)</em></li>
+<li><code>w200431.inverse</code> — The two transport maps are mutually inverse (both rfl). <em>(Boilerplate; not used downstream.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional transport between two syntactically identical copies of the abelian-variety structure (field-copying conversions, inverse by rfl).</li>
+<li>Conjunction projection: extracting the fifth component .2.2.2.2.1 of a six-fold conjunction after instantiating B := A.</li>
+<li>Assembly of a 20-field structure from 20 component theorems, then a single large tactic proof converting the structure into the target conjunction.</li>
+<li>Case analysis on IsTotallyReal vs IsCMField for the CM-properties half.</li>
+<li>Complex-analytic facts: norm of a root of unity under an embedding is 1 (Complex.norm_eq_one_of_pow_eq_one), conjugation equals inversion on the unit circle (Complex.inv_eq_conj), conjugation of a real is itself (Complex.conj_ofReal).</li>
+<li>Ackermann-type numeric bounds via the iterated diagonal function w299695.E and the estimate w857491 61 R d ^ card (Fin g ⊕ Fin g) ≤ bound g d.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w200431.w685450 and w200431.inverse are rfl-lemmas that are never used in the final proof term; they serve as documentation/anchors.</li>
+<li>The 20 component theorems fed into w872523.w433116 are one-line wrappers of the form <code>theorem wXXXX : wYYYY := P.&lt;field&gt;</code> (or with two/three arguments); they add no mathematical content.</li>
+<li>w872523.w395860 and w872523.w196243 are one-line repackaging wrappers of P.w951711 and w484720 w433116 respectively.</li>
+<li>The statement of w200431.iff uses <code>type_of% @w872523.w395860</code> instead of the cleaner <code>w872523.w731238</code>; these are definitionally equal.</li>
+<li>w872523.w484720 is a long single tactic proof with ~15 obtains and a large anonymous-constructor term; it is the only genuinely computational step in the spine.</li>
+<li>The final theorem w765667 is a one-line term; all the work is in w484720 and P.w951711.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w200431.w685450</code> — Unused rfl-lemma; can be deleted or kept only as documentation.</li>
+<li><code>w200431.inverse</code> — Unused; the mutual-inverse property is never invoked by w900578 or w765667.</li>
+<li><code>w872523.w395860</code> — Pure wrapper <code>:= P.w951711</code>; could be replaced by P.w951711 directly in w765667 and in w806415.</li>
+<li><code>w872523.w196243</code> — Pure wrapper <code>:= w484720 w433116</code>; could be inlined.</li>
+<li><code>w200431.iff</code> — The <code>type_of% @w872523.w395860</code> could be written as <code>w872523.w731238</code> for readability.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>Glossary misalignment: the glossary labels w872523.w433116 as epsilon_subtype_ne_two_elements, w872523.w196243 as exists_galois_extension_containing_shift_preimages, and w872523.w395860 as base_condition_balanced_partition_holds_w395860_36972, but the source shows their actual types are w130799, v227629, and w731238 respectively; the glossary entries are misaligned with the code.</li>
+<li>The proofs of the P.* theorems (the 20 component sources) are not shown, only signatures; their internal mathematics (Lie-lattice, height, L-function machinery) is opaque and not needed for the top-level structure.</li>
+<li>The equivalence w900578 relies on <code>A.dimension</code> being definitionally equal to <code>A.v931964</code> and <code>TorsionPoints.TorsionCM</code> to <code>w872523.w490614</code>; this is consistent with the rfl-identifications in w685450 but the definition of v931964 itself was not shown.</li>
+<li>Five of the six components of v227629 (w224377, w739229, w434145, v693855, w580666) are proved but unused by the final statement; only w490614 is projected out.</li>
+<li>The internal props w836032, w181703, w008321, w228005, w663842, w846000, w316072, w905015, w674062, w335341, w611709, w907607, w411425, w453472, w707379, w973064, w112912, w790012, w613787, w518261 are opaque definitions; their exact statements are unknown but their roles are described by the glossary.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

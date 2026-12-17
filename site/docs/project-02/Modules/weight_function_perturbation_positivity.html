@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/weight_function_perturbation_positivity.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/weight_function_perturbation_positivity.lean (project-02; old path P/M97170.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M97170.lean" data-proposed="Modules/weight_function_perturbation_positivity.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/weight_function_perturbation_positivity.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/weight_function_perturbation_positivity.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M97170.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/weight_function_perturbation_positivity.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M97170.lean</code> · old module <code>P.M97170</code> · proposed module <code>Modules.weight_function_perturbation_positivity</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">148 lines</span>
+    <span class="pill">8,151 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/limit_valuation.html">Modules/limit_valuation.lean</a> <span class="small muted">old: P/M17190.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/opaque_instance_183644.html">Modules/opaque_instance_183644.lean</a> <span class="small muted">old: P/M96258.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u184036"><span class="mini-kind">lemma</span> linear_combination_three_basis</a></li><li><a href="#u184037"><span class="mini-kind">lemma</span> sum_single_update_valuation_dimension_and_covering_bounds_3</a></li><li><a href="#u184038"><span class="mini-kind">theorem</span> weight_function_perturbation_positivity</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u184036" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u184036">linear_combination_three_basis</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w958239</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M97170.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma linear_combination_three_basis {X : Type} {B : Fin 3 → X → ℝ} {α ψ κ : X → ℝ} {c : ℝ} (h₀ : B 0 = α) (h₁ : B 1 = ψ)
+    (h₂ : B 2 = κ + c • α) (z : Fin 3 → ℝ) :
+    ∑ i, z i • B i = (z 0 + c * z 2) • α + z 1 • ψ + z 2 • κ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w958239 {X : Type} {B : Fin 3 → X → ℝ} {α ψ κ : X → ℝ} {c : ℝ} (h₀ : B 0 = α) (h₁ : B 1 = ψ)
+    (h₂ : B 2 = κ + c • α) (z : Fin 3 → ℝ) :
+    ∑ i, z i • B i = (z 0 + c * z 2) • α + z 1 • ψ + z 2 • κ</pre></details><div class="docstring"><p class="stmt">If B₀=α, B₁=ψ, B₂=κ+c•α, then ∑ zᵢ•Bᵢ = (z₀+cz₂)•α + z₁•ψ + z₂•κ.</p><p class="mean">Rewrites a 3-term linear combination using basis relations.</p></div><div class="decl-meta small muted">lines 11–18 · proof 124 B · sig 257 B · tags: linear-algebra, basis, rewrite</div></section><section class="decl" id="u184037" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u184037">sum_single_update_valuation_dimension_and_covering_bounds_3</a><span class="pill private">private</span><code class="decl-old">w439130.w705092.v262492.w747281</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M97170.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma sum_single_update_valuation_dimension_and_covering_bounds_3 {X ι : Type} [Fintype ι] [DecidableEq ι] (B : ι → X → ℝ) (z : ι → ℝ) (i : ι)
+    (t : ℝ) : ∑ j, (z + Pi.single i t : ι → ℝ) j • B j = ∑ j, z j • B j + t • B i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w747281 {X ι : Type} [Fintype ι] [DecidableEq ι] (B : ι → X → ℝ) (z : ι → ℝ) (i : ι)
+    (t : ℝ) : ∑ j, (z + Pi.single i t : ι → ℝ) j • B j = ∑ j, z j • B j + t • B i</pre></details><div class="docstring"><p class="stmt">Adding t at_matrix_step_filtration_foundations index i to z changes ∑ zⱼ•Bⱼ by t•Bᵢ.</p><p class="mean">Isolates the contribution of a single-index perturbation to a sum.</p></div><div class="decl-meta small muted">lines 20–23 · proof 66 B · sig 214 B · tags: sum, fintype, perturbation</div></section><section class="decl" id="u184038" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u184038">weight_function_perturbation_positivity</a><code class="decl-old">w439130.w705092.v262492.w188941</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M97170.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weight_function_perturbation_positivity : w571622</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w188941 : w571622</pre></details><div class="docstring"><p class="stmt">A long chain of implications from many opaque hypotheses concludes perturbation_of_weight_function.</p><p class="mean">Establishes positivity_hilbert_nullstellensatz_core/perturbation property of weight functions.</p></div><div class="decl-meta small muted">lines 25–150 · proof 7321 B · sig 26 B · tags: weight-function, perturbation, positivity</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u184036" data-anchor="u184036">linear_combination_three_basis</a><a href="#u184037" data-anchor="u184037">sum_single_update_valuation_dimension_and_covering_bounds_3</a><a href="#u184038" data-anchor="u184038">weight_function_perturbation_positivity</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

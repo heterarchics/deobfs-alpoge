@@ -1,0 +1,231 @@
+{
+ "spine": "project-05__BombieriLangHeights",
+ "project": "project-05",
+ "statement": "BombieriLangHeights",
+ "status": "ok",
+ "prompt_est_tokens": 10615,
+ "result": {
+  "statement_plain": "The proved proposition is `BombieriLangHeights.WithForms`, a conjunction of two statements about an 'ABC/Vojta datum' `Pair` (a characteristic-0 field K generated over ℚ by nonzero elements x_0 = 1, x_1, …, x_M, a basis `der` of derivations of K over ℚ of rank n = dim, and r homogeneous integer forms g_j of degrees deg_j, at least one of which does not vanish at x). (1) The effective Lang–Vojta inequality `Arithmetic.DivisorialModels.LangVojtaWith (fun g => ack 17 (g + 5))`: for every g, every Pair P, every chart selection T : Fin P.n → Fin (P.M+1), every m and every family f : Fin (P.n+1) → P.K which is `FormsBounded` at level g (P.M + P.r ≤ g, algebraic independence of the selected coordinates, `AlgOfSize` for each x_b over the selected coordinates, boundedness of the g_j, m + 0 + (P.n+1) ≤ g, and `QuotOfSize g P.x (f_i / logJacobian (x∘T)^m)`), with each f_i a divisorial form (`IsDivisorialForm P m 0`), and with the ratios f_{i+1}/f_0 algebraically independent over ℚ, then for every number field F and every specialization y : Fin (P.M+1) → F of P.x (`Specialises P.x y`), either y ∘ T is `Exceptional` at level ack 17 (g+5) (some nonzero integer polynomial of total degree and ℓ¹-coefficient-norm ≤ ack 17 (g+5) vanishes on it), or logHeight y / [F:ℚ] ≤ ack 17 (g+5) · truncCount y + ack 17 (g + [F:ℚ] + 5) · (1 + log |disc F|). (2) `LogFormsAreDivisorial`: every element f of P.K satisfying the logarithmic-form decomposition predicate `P.IsLogForm m k f` (a representation of f/x_b^k as a sum of products of Jacobian determinants with integrality/unit conditions) is a divisorial form `IsDivisorialForm P m k f` (for every divisorial valuation subring O and chart b, some u with nonzero Jacobian makes f/(x_b^k · J(u)^m) integral, with unit valuations when some g_j has valuation 1). The whole thing is the single declaration `w193599.w765667`.",
+  "proof_sketch": "## 0. What is actually proved\n\nThe public goal `BombieriLangHeights.WithForms` is discharged by one term:\n\n```\ntheorem w765667 : BombieriLangHeights.WithForms :=\n  iff.2 ⟨w439130.w534333.w206605, @w439130.w534333.w684304⟩\n```\n\nSo the entire mathematical content lives in two external theorems, `w206605` (the effective Lang–Vojta bound at level `ack 17 (g+5)`) and `w684304` (log forms are divisorial); everything else in the spine is a *transport layer* that re-expresses the public predicates in the reference library's vocabulary. Note that the namespace drift flagged in the first-pass outline is resolved by the source: the engine is `w439130.w534333.v940478` (not `w439130.v917244.v940478`), the divisoriality theorem is `w439130.w534333.w684304`, and the Ackermann comparison is `w439130.w534333.w941856`.\n\n## 1. Definitional bridge (documentation only)\n\n`w193599.w685450` records, as a 6-fold conjunction proved by `⟨rfl, rfl, rfl, rfl, rfl, rfl⟩`, that the public predicates are *definitionally* the reference ones:\n`Bounded = v992012` (bounded_multivariate_poly), `Exceptional = w536890` (bounded_algebraic_dependence), `AlgOfSize = w854558`, `QuotOfSize = w913216` (bounded_rational_expression), `Specialises = w440010` (zero_preserving_map), `IsDivisorial = w556954` (is_special_valuation_subring).\nThis is pure bookkeeping: the bodies of the two sides are literally the same expressions, so no rewriting is needed anywhere. **It is not used by `w765667`.**\n\n## 2. Transport of the datum and of the two conjuncts\n\n* `w193599.toPair` repacks a `BombieriLangHeights.AbcStatement.Pair` into the reference structure `_root_.w351061.Pair` by supplying the same 15 fields in the same order; `w193599.w198492` does the reverse (using the reference names `P.w501751`, `P.w107538` for `adjoin_x` and `der`).\n* `w193599.inverse` states that the two maps are mutually inverse (`⟨fun _ => rfl, fun _ => rfl⟩`). This is *not used* by the final proof; it is a sanity check.\n* `w193599.w219360 (G) : LangVojtaWith G ↔ w439130.w534333.w910345 G`, proved by `⟨fun h g P => h g (w198492 P), fun h g P => h g (toPair P)⟩`. The point is that `LangVojtaWith` and `w910345` are the *same* expression modulo the ambient `Pair` type (`LangBound` vs `w375652` have identical bodies), so feeding a repacked `Pair` typechecks by defeq — no explicit rewriting is required.\n* `w193599.w420559 : LogFormsAreDivisorial ↔ (type_of% @w439130.w534333.w684304)`, same transport, `⟨fun h {P m k f} => h (w198492 P) m k f, fun h P m k f => @h (toPair P) m k f⟩`.\n* `w193599.iff : WithForms ↔ ((type_of% @w206605) ∧ (type_of% @w684304)) := and_congr (w219360 _) w420559`. Here `type_of%` means 'the statement of the theorem', i.e. `w910345 fun g => ack 17 (g+5)` and `∀ {P m k f}, P.w248041 m k f → w287141 P m k f`.\n\n## 3. First conjunct: the effective Lang–Vojta bound (`w206605`)\n\n`w439130.w534333.w206605 : w910345 fun g => ack 17 (g + 5)`. The proof is a 6-line term:\n\n1. `intro g P T m f hf hd hi F _ _ y hy` — introduce the level, the datum, the chart, the family, the boundedness hypothesis `hf : w906782 g P T m 0 f`, the divisoriality hypothesis `hd`, the algebraic independence `hi`, the number field `F`, and the specialization `y` with `hy : w440010 P.x y`.\n2. Apply the engine component `v940478.1.2.2.1 : w910345 w958404` to the same data. Since `w451509 = (Computable w958404 ∧ w386600 w958404 ∧ w910345 w958404 ∧ w052580.w513902 w958404) ∧ (Computable w704379 ∧ w622430 w704379 ∧ w625251 w704379)`, the projection `.1.2.2.1` picks out exactly `w910345 w958404`, i.e. the bound with the *raw* explicit function `w958404 = w126701^[3] w958404_ackermann_based_bound` (third iterate of `w126701` applied to `g ↦ ack 13 (g+5)`).\n3. Transform the resulting disjunction with `Or.imp`:\n   * **Exceptional side.** `w056610.w637777.w211533 (w941856 g) : w536890 (w958404 g) t → w536890 (ack 17 (g+5)) t`. `w211533` is monotonicity of `w536890` in the level, proved by `obtain ⟨H, hH, hb, hz⟩` and re-packing with `w586498 h hb` (monotonicity of `v992012`: `totalDegree ≤ g ≤ g'` and `∑|coeff| ≤ 2^g ≤ 2^{g'}` via `Nat.pow_le_pow_right`). The level comparison `w941856 (g) : w958404 g ≤ ack 17 (g+5)` is literally `w117275.w197047 3 g`, the `i = 3` case of `w197047 : w126701^[i] w958404 g ≤ ack (14+i)(g+5)` (proved by induction on `i` using the step `x + 5 ≤ ack 13 x`, the monotone-iteration lemma `w803773`, the successor step `w258389`, and the final `w120644 : (ack m)^[n] b ≤ ack (m+1)(n+b)`).\n   * **Inequality side.** `h.trans (add_le_add ?_ ?_)`, where each `?_` is `mul_le_mul_of_nonneg_right (Nat.cast_le.2 (w941856 _)) (nonnegativity)`. The two nonnegativity facts are `w056610.w010690.w337037 P y : 0 ≤ P.w372658 y` (the truncated counting function is a `finsum` of `Real.log_natCast_nonneg` divided by a nonnegative `finrank`, so `div_nonneg`) and `add_nonneg zero_le_one (w056610.w637777.w441119 F) : 0 ≤ 1 + Real.log |disc F|` (from `Real.log_nonneg` and `Int.one_le_abs (discr_ne_zero F)`). The second `w941856 _` is instantiated at `g + finrank ℚ F`, matching the error term `G (g+d) * (1 + L)`.\n\n## 4. The engine behind the raw bound\n\n`w439130.w534333.v940478 : w451509 := w507086 w652370`.\n* `w652370 : w836271` is a 27-field anonymous-constructor term (the glossary's '32 components' is inaccurate: the structure `w836271` has 27 fields — `sizes, w574986, fraction, w308158, descend, w269525, w205107, conductor, w595605, w541043, w816557, w340776, generator, w922716, w050415, w001847, shadow, round, w492865, w776782, w927753, w630204, w563526, w295368, w342749, lang, w602599` — and `w652370` supplies exactly 27 theorems).\n* `w507086 (p : w836271) : w451509 := w034730 v875870.w519636 w117275.w519636 w329409.w652370 v875870.v160903 v875870.w604267.w895089 v480369 p w701540 w394067`, i.e. the driver `w034730` (10 arguments: two `w997902` field data, a `w836271` bundle, a `w175802`, a `w463533`, a `w486896`, the bundle `p`, a `w211980` and a `w313652`) assembles the master conjunction. All of this is a black box for the present proof.\n\n## 5. Second conjunct: log forms are divisorial (`w684304`)\n\n```\ntheorem w684304 {P : Pair} {m k : ℕ} {f : P.K} (h : P.w248041 m k f) : w287141 P m k f :=\n  have ⟨_, _, _, _, _, _, _, hu⟩ := w056610.w067544 P m k 1 (fun _ => f) fun _ => h\n  w519074 hu 0\n```\n\n1. `w056610.w067544 : w794688` is a one-line wrapper `fun P m k N f hf => w794688.w363862 P m k N f hf`. Instantiated with `N = 1` and the singleton family `(fun _ => f)`, and the hypothesis `fun _ => h`, it yields `∃ g T, w906782 g P T m k f ∧ w461013 g P m k f`.\n2. The `have` destructures this into 8 anonymous components (the `∃ g T` plus the 7 components of `w461013`), keeping only the last one, `hu`, which is the family-level divisibility statement `w369756 P m k u f` for the produced auxiliary family `u` (this identification is inferred: the body of `w461013` is not shown, only its signature).\n3. `w519074 hu 0 : w287141 P m k (f 0)`, i.e. `w287141 P m k f`. `w519074` projects a family statement down to a coordinate: from `w369756 P m k u f` it produces, for each `O`, `b`, the index map `I` with `P.w965591 (u ∘ I) ≠ 0` and integrality of all `f i`, and returns `⟨u ∘ I, h₁, h₂ i, h₃⟩` for the single index `i`.\n\n## 6. Inside the family schema (`w363862`) — where the real construction happens\n\n`w363862 (P) (m k N) (f) (hf : ∀ i, P.w248041 m k (f i)) : ∃ g T, w906782 g P T m k f ∧ w461013 g P m k f`:\n1. `obtain ⟨𝒞⟩ := w874488.w770600 P m k N f hf` — extract the collection `𝒞` of auxiliary elements `𝒞.u p a l i` supplied by the log-form hypothesis.\n2. `obtain ⟨T, hT⟩ := w475537 P P.x P.w501751` — since `IntermediateField.adjoin ℚ (Set.range P.x) = ⊤`, obtain a selection `T : Fin P.n → Fin (P.M+1)` with `IsTranscendenceBasis ℚ (P.x ∘ T)` (this is the chart).\n3. Build the index type `ι := (Fin 𝒞.w497879 × Fin 𝒞.w982453 × Fin m × Fin P.n) ⊕ (Fin (P.M+1) × Fin (P.M+1) × Bool)` and the family `v`/`u := v ∘ Fintype.equivFin ι`, whose entries are the `𝒞.u`'s together with `P.x i / P.x b` and `1 + P.x i / P.x b`.\n4. `w674203 𝒞 u hcov w003287 : w369756 P m k u f` — the coverage hypotheses (every `𝒞.u` and every ratio `x_i/x_b`, `1 + x_i/x_b` occurs among the `u j`) convert the collection into the divisibility condition.\n5. Choose levels: `w446889 P u` and `w446889 P (fun i => f i / P.w965591 (P.x ∘ T)^m)` give `g₁`, `g₂` with `w913216` bounds; `w929589 P hT` gives `g₃ b` with `w854558`; `w387994 (P.g j)` gives `g₄ j` with `v992012`.\n6. Take `G := P.M + P.r + (m+k+N) + Fintype.card ι + g₁ + g₂ + ∑ b, g₃ b + ∑ j, g₄ j` and verify all seven required inequalities by `omega` (using `Finset.single_le_sum` to bound each `g₃ b`, `g₄ j` by the corresponding sum).\n7. Lift each individual bound to `G` with the monotonicity lemmas `w968506` (for `w854558`), `w586498` (for `v992012`), `w326829` (for `w913216`), and assemble `⟨G, T, ⟨⟨hM, hT.1, …⟩, hN, …⟩, ht, u, …, w768197⟩`.\n\n## 7. Assembly\n\n`w765667` applies `iff.2` (the reverse direction of `w193599.iff`) to the pair `⟨w206605, @w684304⟩`, obtaining `WithForms`. The `@` on `w684304` is only to make the implicit binders `{P m k f}` explicit so that the term matches the `type_of%` statement used in `w420559`.",
+  "key_lemmas": [
+   {
+    "lean": "w193599.w765667",
+    "claim": "BombieriLangHeights.WithForms := iff.2 ⟨w439130.w534333.w206605, @w439130.w534333.w684304⟩.",
+    "role": "The final theorem: pairs the two internal theorems and pushes them through the conjunction equivalence."
+   },
+   {
+    "lean": "w193599.iff",
+    "claim": "WithForms ↔ ((type_of% @w206605) ∧ (type_of% @w684304)), proved by and_congr (w219360 _) w420559.",
+    "role": "Reduces the public goal to the two reference-library statements."
+   },
+   {
+    "lean": "w193599.w219360",
+    "claim": "For every G : ℕ → ℕ, LangVojtaWith G ↔ w439130.w534333.w910345 G, via ⟨fun h g P => h g (w198492 P), fun h g P => h g (toPair P)⟩.",
+    "role": "Transports the first conjunct (effective Lang–Vojta) to the internal height-bound schema w375652/w910345."
+   },
+   {
+    "lean": "w193599.w420559",
+    "claim": "LogFormsAreDivisorial ↔ (type_of% @w439130.w534333.w684304), same Pair transport.",
+    "role": "Transports the second conjunct to the internal divisoriality statement."
+   },
+   {
+    "lean": "w193599.toPair",
+    "claim": "Repacks an AbcStatement.Pair into _root_.w351061.Pair by supplying the same 15 fields.",
+    "role": "Definitional transport of the datum; the reason the two iff's need no rewriting."
+   },
+   {
+    "lean": "w193599.w198492",
+    "claim": "Repacks a _root_.w351061.Pair back into AbcStatement.Pair (using P.w501751, P.w107538).",
+    "role": "Inverse transport, used inside w219360 and w420559."
+   },
+   {
+    "lean": "w193599.inverse",
+    "claim": "toPair and w198492 are mutually inverse (both rfl).",
+    "role": "Sanity check only; NOT used by w765667."
+   },
+   {
+    "lean": "w193599.w685450",
+    "claim": "Bounded = v992012, Exceptional = w536890, AlgOfSize = w854558, QuotOfSize = w913216, Specialises = w440010, IsDivisorial = w556954, all by rfl.",
+    "role": "Documentation of the definitional bridge; NOT used by w765667."
+   },
+   {
+    "lean": "w439130.w534333.w206605",
+    "claim": "w910345 (fun g => ack 17 (g + 5)): the effective Lang–Vojta bound with the ack-17 bound function.",
+    "role": "First half of WithForms; obtained from the raw bound by Or.imp plus monotonicity and nonnegativity."
+   },
+   {
+    "lean": "w439130.w534333.v940478",
+    "claim": "w451509 := w507086 w652370; its component .1.2.2.1 is w910345 w958404.",
+    "role": "The assembled master theorem supplying the bound at the raw level w958404."
+   },
+   {
+    "lean": "w439130.w534333.w507086",
+    "claim": "From p : w836271 derives w451509 via the driver w034730 applied to nine further data terms.",
+    "role": "Black-box engine producing the raw effective bound."
+   },
+   {
+    "lean": "w439130.w534333.w652370",
+    "claim": "w836271, supplied as a 27-component anonymous constructor.",
+    "role": "Input bundle to the engine (the glossary's '32 components' is wrong; the structure has 27 fields)."
+   },
+   {
+    "lean": "w439130.w534333.w941856",
+    "claim": "w958404 g ≤ ack 17 (g + 5), literally w117275.w197047 3 g.",
+    "role": "The level comparison used on both sides of the disjunction in w206605."
+   },
+   {
+    "lean": "w439130.w117275.w197047",
+    "claim": "w126701^[i] w958404 g ≤ ack (14 + i) (g + 5), by induction on i using x + 5 ≤ ack 13 x, w803773, w258389 and w120644.",
+    "role": "Ackermann growth machinery; the i = 3 case gives the needed comparison."
+   },
+   {
+    "lean": "w439130.w056610.w637777.w211533",
+    "claim": "e ≤ e' and w536890 e t imply w536890 e' t (re-pack the witness with w586498).",
+    "role": "Upgrades the exceptional alternative from level w958404 g to ack 17 (g+5)."
+   },
+   {
+    "lean": "w439130.w056610.w637777.w586498",
+    "claim": "g ≤ g' and v992012 g p imply v992012 g' p (hp.1.trans h, hp.2.trans (Nat.pow_le_pow_right …)).",
+    "role": "Monotonicity of the boundedness predicate in the level."
+   },
+   {
+    "lean": "w439130.w056610.w010690.w337037",
+    "claim": "0 ≤ P.w372658 y (truncCount ≥ 0), by div_nonneg on finsums of Real.log_natCast_nonneg.",
+    "role": "Nonnegativity needed to multiply the coefficient comparison on the counting-function term."
+   },
+   {
+    "lean": "w439130.w056610.w637777.w441119",
+    "claim": "0 ≤ Real.log |discr F| for a number field F (Real.log_nonneg + Int.one_le_abs (discr_ne_zero F)).",
+    "role": "Nonnegativity of 1 + log|disc F| for the error-term comparison."
+   },
+   {
+    "lean": "w439130.w534333.w684304",
+    "claim": "P.w248041 m k f → w287141 P m k f, via the singleton family fed to w067544 and the projection w519074.",
+    "role": "Second half of WithForms: log forms are divisorial."
+   },
+   {
+    "lean": "w439130.w056610.w067544",
+    "claim": "w794688 := fun P m k N f hf => w794688.w363862 P m k N f hf.",
+    "role": "One-line wrapper exposing the family-level divisoriality schema."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w363862",
+    "claim": "∃ g T, w906782 g P T m k f ∧ w461013 g P m k f, built from w770600, w475537, w674203, w446889, w929589, w387994 and a max level chosen by omega.",
+    "role": "The actual construction behind the family schema (chart T, auxiliary family u, common level G)."
+   },
+   {
+    "lean": "w439130.w534333.w519074",
+    "claim": "From w369756 P m k u f, each coordinate f i satisfies w287141 P m k (f i) (witness u ∘ I).",
+    "role": "Projects family-level divisoriality down to a single form."
+   },
+   {
+    "lean": "w439130.w056610.w369756",
+    "claim": "For every valuation subring O containing ℚ and all x_i/x_b, there is I : Fin P.n → Fin t with P.w965591 (u ∘ I) ≠ 0, integrality of all f_i/(x_b^k·P.w965591(u∘I)^m), and unit valuations when some g_j has valuation 1.",
+    "role": "The family-level divisibility condition produced by w674203 and consumed by w519074."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w674203",
+    "claim": "Given a collection 𝒞 and a family u covering all 𝒞.u p a l i and all x_i/x_b, 1 + x_i/x_b, one gets w369756 P m k u f.",
+    "role": "Converts the log-form decomposition data into the divisibility condition."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w475537",
+    "claim": "If IntermediateField.adjoin ℚ (Set.range y) = ⊤ then there is S : Fin P.n → ι with IsTranscendenceBasis ℚ (y ∘ S).",
+    "role": "Produces the chart/selection T used in w906782."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w446889",
+    "claim": "For a finite family y : ι → P.K there is g with w913216 g P.x (y i) for all i.",
+    "role": "Supplies the bounded-rational-expression levels g₁, g₂."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w929589",
+    "claim": "If IsTranscendenceBasis ℚ (P.x ∘ T) then for each b there is g with w854558 g (P.x ∘ T) (P.x b).",
+    "role": "Supplies the AlgOfSize levels g₃ b."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w326829",
+    "claim": "g ≤ g' and w913216 g w x imply w913216 g' w x.",
+    "role": "Monotonicity used to lift the rational-expression bounds to the common level G."
+   },
+   {
+    "lean": "w439130.w056610.w794688.w968506",
+    "claim": "g ≤ g' and w854558 g y x imply w854558 g' y x.",
+    "role": "Monotonicity used to lift the AlgOfSize bounds to G."
+   },
+   {
+    "lean": "w439130.w056610.w906782",
+    "claim": "w260337 g P T ∧ m + k + N ≤ g ∧ ∀ i, w913216 g P.x (f i / P.w965591 (P.x ∘ T)^m).",
+    "role": "The 'good index and degree bound' package required by the height-bound schema."
+   },
+   {
+    "lean": "w439130.w534333.w958404",
+    "claim": "w958404 = w126701^[3] w958404_ackermann_based_bound (g ↦ ack 13 (g+5)).",
+    "role": "The raw explicit bound function produced by the engine."
+   }
+  ],
+  "proof_techniques": [
+   "Definitional transport: the public predicates and the reference predicates have literally identical bodies, so all bridges are proved by rfl / by feeding a repacked Pair (no rewriting tactics).",
+   "Structure repacking: toPair/w198492 re-supply the same fields in the same order; mutual invertibility is rfl.",
+   "and_congr to split a conjunction-valued goal into two independent equivalences.",
+   "Or.imp to transform a disjunction componentwise (monotone upgrade on the left, transitive inequality on the right).",
+   "Monotonicity of boundedness in the level (w586498, w211533, w326829, w968506), proved by transitivity of ≤ and Nat.pow_le_pow_right.",
+   "Ackermann growth comparison: induction on the iteration count with the step x + 5 ≤ ack 13 x, monotone iteration (w803773), successor step (w258389) and the final iterate bound (w120644).",
+   "Nonnegativity of the two multiplicands (finsum of logs divided by finrank; log of |disc| ≥ 1) to apply mul_le_mul_of_nonneg_right and add_le_add.",
+   "Singleton-family instantiation: feed (fun _ => f) with N = 1 into the family-level schema and project back with w519074.",
+   "Explicit max-level construction: sum all individual bounds and discharge the seven inequalities with omega, using Finset.single_le_sum.",
+   "Black-box engine invocation: the analytic content (Vojta/Brody/hyperbolicity) is hidden behind w507086/w034730 and the 27-field bundle w652370."
+  ],
+  "verbosity_notes": [
+   "w193599.w685450 (the six rfl equalities) is never used by w765667; it is documentation of the definitional bridge and could be deleted without affecting the proof.",
+   "w193599.inverse is likewise unused: w219360 and w420559 only need the two transport maps, not their inverse property.",
+   "w439130.w056610.w067544 is a pure wrapper: `w794688 := fun P m k N f hf => w794688.w363862 P m k N f hf`. One could cite w363862 directly.",
+   "w439130.w534333.w941856 is a pure wrapper around `w117275.w197047 3 g`; inlining it would remove one declaration.",
+   "In w684304 the `have ⟨_, _, _, _, _, _, _, hu⟩ := …` destructures an 8-component term with seven anonymous underscores; this is opaque and fragile — named projections (or a structure for w461013) would be far more readable.",
+   "w652370 is a 27-component anonymous constructor listing opaque theorem names; the glossary's claim of '32 components' is inaccurate.",
+   "w206605 is remarkably short (6 lines) for what is advertised as the main effective theorem: all the analysis is deferred to v940478.1.2.2.1, and the visible work is only the Or.imp bookkeeping.",
+   "The `@` in `@w439130.w534333.w684304` inside w765667 exists only to match the `type_of%` binder structure; it is a term-level artifact, not mathematics."
+  ],
+  "simplification_candidates": [
+   {
+    "lean": "w193599.w685450",
+    "why": "Unused by the final proof term; the six rfl equalities are never invoked. Keep only as a comment, or delete."
+   },
+   {
+    "lean": "w193599.inverse",
+    "why": "Unused; w219360/w420559 need only toPair and w198492 individually."
+   },
+   {
+    "lean": "w439130.w056610.w067544",
+    "why": "One-line eta-wrapper around w794688.w363862; w684304 could call w363862 directly."
+   },
+   {
+    "lean": "w439130.w534333.w941856",
+    "why": "One-line wrapper around w117275.w197047 3 g; inlining removes a declaration and one indirection."
+   },
+   {
+    "lean": "w439130.w534333.w684304",
+    "why": "The 8-underscore anonymous destructure should be replaced by named projections of w461013 (or by making w461013 a structure) to make the extraction of the w369756 component explicit and robust."
+   }
+  ],
+  "remaining_gaps": [
+   "The bodies of w439130.w056610.w461013, w439130.V.w618655.w260337 (pair_good_condition) and w439130.w534333.w248041 (Pair.decomposition_property) are not shown, so the identification of the 8th destructured component of w067544's output with `w369756 P m k u f` is inferred from the type of w519074's hypothesis, not read off.",
+   "The internals of the driver w034730 (10 arguments) and of the 27 components of w836271 — i.e. the actual Vojta/Brody/hyperbolicity argument producing the raw bound w958404 — are taken as black boxes; no step of them is verified here.",
+   "The glossary's '32-component bundle' conflicts with the 27 fields of w836271 visible in the source; the source is authoritative but the discrepancy is unexplained.",
+   "The namespace drift in the first-pass outline (w439130.v917244.v940478, w439130.w777336.w684304, w439130.v875870.w604267.w941856) is resolved in favour of the source names w439130.w534333.v940478, w439130.w534333.w684304, w439130.w534333.w941856, but the outline's alternative names were not re-verified against any file.",
+   "The weaker variant g_bounded_by_ackermann (ack 16) is mentioned in the glossary but does not appear in the proof; w206605 uses only the ack-17 comparison w941856.",
+   "This spine proves only the WithForms conjunct of the public `Statement`; the components FromEquations (ProjectiveHeights/LogarithmicHeights Level, General, Special, Hyperbolic) and ExplicitlyComputed (SearchHeights.HyperbolicAlgorithm) are not covered by any declaration provided.",
+   "Whether `type_of%` in w193599.iff elaborates to exactly `w910345 fun g => ack 17 (g+5)` and `∀ {P m k f}, P.w248041 m k f → w287141 P m k f` (as the displayed statements of w206605/w684304 suggest) is inferred from the theorem statements, not from the elaborated term."
+  ],
+  "confidence": "high"
+ },
+ "usage": {
+  "prompt_tokens": 32264,
+  "total_tokens": 47138,
+  "completion_tokens": 14874,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4715
+  }
+ },
+ "finish_reason": "stop"
+}

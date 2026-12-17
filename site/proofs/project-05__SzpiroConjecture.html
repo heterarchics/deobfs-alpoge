@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-05__SzpiroConjecture · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-05__SzpiroConjecture.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-05__SzpiroConjecture</code> · <strong>Project:</strong> <a href="../dossiers/project-05.html">project-05</a> ·
+<strong>Statement:</strong> <a href="../cards/SzpiroConjecture.html">SzpiroConjecture</a></p>
+<p class="small"><a href="../assets/files/outlines/project-05__SzpiroConjecture.md">Outline MD</a> · <a href="../assets/files/outlines/project-05__SzpiroConjecture.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-05__SzpiroConjecture.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-05__SzpiroConjecture — proof reading</h1>
+<h2>Statement</h2>
+<p>The public goal <code>SzpiroConjecture.Statement</code> is the conjunction of three assertions. (1) <code>OverField</code>: the sharp Szpiro-type inequality over number fields — for every number field F of degree d over ℚ and every elliptic curve W/F with nonzero discriminant, logMinDisc W ≤ (6 + 1/(m+1)) · (logTameCond W + log|disc F|/d) + C d m, where the constant is C d m = 7 · sharpConstant d (36m+40) + 72 and sharpConstant d n = tower (100(d+1)) (d+n), with tower the iterated power-of-two tower (tower 0 x = x, tower (h+1) x = 2^(tower h x)). (2) <code>ConstantComputable</code>: this constant is a computable function of (d, m) (Computable₂). (3) <code>OverRationals</code>: an effective bound on the naive height of a globally minimal integral Weierstrass curve via <code>sizeRoot</code> with ε = 1/(n+6), K = integerConstant (n+5) = tower 3 (12(n+5)+90), and N = the conductor of the base change to ℚ. The supplied spine proves the first two conjuncts; the third is not covered.</p>
+<h2>Proof sketch</h2>
+<p>The public goal <code>SzpiroConjecture.Statement</code> is <code>OverField ∧ ConstantComputable ∧ OverRationals</code>. The spine establishes the first two conjuncts; the third is missing.</p>
+<ol>
+<li><p><strong>Definitional anchors (boilerplate, all <code>rfl</code> or near-<code>rfl</code>).</strong> The public definitions are definitionally equal to their internal twins: <code>w307933.w280367</code> identifies <code>tower</code> with <code>w351061.w719260</code> (by <code>rfl</code>); <code>w307933.w112026</code> upgrades this via <code>funext d n; unfold; rw</code> to <code>sharpConstant = w439130.w363232.w221412</code>; <code>w307933.w326862</code> identifies <code>SzpiroFieldSharpWith</code> with <code>w387988.w482761</code> (rfl); <code>w307933.w595864</code> identifies <code>szpiroFieldSharpConst</code> with <code>w387988.w155440</code> (rfl); <code>w307933.w685450</code> bundles nine local invariants (<code>DivAt</code>, <code>IntegralAt</code>, <code>IsModelAt</code>, <code>minDiscOrd</code>, <code>condExp</code>, <code>logMinDisc</code>, <code>logTameCond</code>, <code>szpiroIndex</code>, <code>szpiroFieldSharpConst</code>) with their external twins, each by <code>rfl</code>.</p>
+</li>
+<li><p><strong>Element-wise Szpiro inequality with the explicit tower constant.</strong> <code>w439130.w966260.w571763</code> proves <code>w210039</code>: for all d, n, every number field F of degree d and every x ≠ 0,1 in F, <code>ht x ≤ (1 + 1/(n+1)) · (w647290 x + log|disc F|/d) + tower (100(d+1)) (d+n)</code>. Its proof is a one-line term: <code>w559509</code> gives the same bound with the opaque constant <code>w237634 d n</code>, and <code>w439130.w966260.w980052.w927675</code> shows <code>w237634 d n ≤ tower (100(d+1)) (d+n)</code>; the two are combined with <code>.trans (add_le_add le_rfl (Nat.cast_le.2 …))</code>. <code>w439130.w363232.w882926</code> restates this as <code>w725609 d (1/(n+1)) (w221412 d n)</code> (i.e. in terms of <code>sharpConstant</code>).</p>
+</li>
+<li><p><strong>Transfer from elements to curves.</strong> <code>w387988.w670095</code> says: any double sequence C satisfying the growth bound at 1/(t+1) yields the curve-level sharp inequality <code>w482761 (w155440 C)</code> (Faltings-height bound) and the companion <code>w547942 (w155440 C)</code> (conductor-height bound). It is obtained as <code>w387988.w068691 w766816</code>, where <code>w766816 : w042403</code> is the implication from four hypotheses (constant_bound_derivation, local_bound_inequality, global_height_bounds, degenerate_curve_height_bound) to the conclusion. Inside <code>w766816</code> the essential content is a single key estimate: for all d, m, F, W,
+  <code>max (logMinDisc W) (ht (W.c₄³/W.Δ) − log 1728) ≤ (6 + 1/(m+1)) · (logTameCond W + log|disc F|/d) + (7·C d (36m+40) + 56)</code>,
+  proved by applying the elementwise hypothesis <code>hC</code> at the index <code>36m+40</code> (rewriting <code>w865801 m = 36m+40</code>), feeding it to the constant-bound derivation <code>w552858</code> (with side conditions <code>w961994</code>, <code>w887227</code>), and finishing with the scalar lemma <code>w115744</code> (which converts a bound with factor <code>(1 − 5/(36x+41))/6</code> into one with factor <code>6 + 1/(x+1)</code> at the cost <code>7c + 56</code>). The two target inequalities then follow by <code>le_max_left</code>/<code>le_max_right</code>, <code>linarith</code>, and <code>w141654 : log 1728 &lt; 8</code> (which upgrades 56 to 72 via <code>w155440 = 7·C d (36m+40) + 72</code>). <code>w387988.w068691</code> instantiates the four hypotheses with the concrete theorems <code>w075873</code>, <code>w143223 w806936</code>, <code>w742034</code>, <code>w926989</code>; <code>w387988.w664660</code> packages <code>w068691 w766816</code> as <code>w670095</code>.</p>
+</li>
+<li><p><strong>The sharp inequality (content of <code>OverField</code>).</strong> <code>w439130.w276051.w460399.w336477 := w664660 _ w363232.w882926</code> instantiates the transfer at C = <code>w221412</code> (= <code>sharpConstant</code>) with the elementwise bound from step 2, yielding <code>w482761 (w155440 w221412) ∧ w547942 (w155440 w221412)</code>. Its first component is exactly <code>OverField</code> after the anchors.</p>
+</li>
+<li><p><strong>Computability.</strong> <code>w387988.w384288 : w262980</code> proves that computability of A : ℕ→ℕ→ℕ is preserved by five constant constructors, built from <code>w387988.w778678</code> (computability of n ↦ a·n+b) and the composition lemma <code>w387988.w063409</code>. <code>w439130.w276051.w141059.w229061 := (w384288 _ w363232.w426726.to_comp).2.1</code> extracts <code>Computable₂ (w155440 w221412)</code>, i.e. <code>ConstantComputable</code>.</p>
+</li>
+<li><p><strong>Assembly.</strong> <code>w307933.w118672</code> rewrites <code>OverField</code> and <code>ConstantComputable</code> into the types of the internal theorems using the anchors (<code>rw [w112026, w326862, w595864]; exact ⟨rfl, rfl⟩</code>); <code>w307933.w765667</code> packages them as <code>OverField ∧ ConstantComputable</code> via <code>.mpr</code>.</p>
+</li>
+<li><p><strong>Remaining conjunct.</strong> <code>OverRationals</code> (the effective height bound via <code>sizeRoot</code>, <code>integerConstant</code>, and <code>conductor</code>) has no declaration in the given spine and must be proved elsewhere.</p>
+</li>
+</ol>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w307933.w280367</code> — tower = w351061.w719260 (by rfl). <em>(Definitional anchor identifying the public tower function with its external twin.)</em></li>
+<li><code>w307933.w112026</code> — sharpConstant = w439130.w363232.w221412, by funext/unfold and w280367. <em>(Anchor for the explicit constant used in OverField and ConstantComputable.)</em></li>
+<li><code>w307933.w326862</code> — SzpiroFieldSharpWith = w387988.w482761 (rfl). <em>(Anchor identifying the public inequality predicate with the internal Faltings-height bound.)</em></li>
+<li><code>w307933.w595864</code> — szpiroFieldSharpConst = w387988.w155440 (rfl). <em>(Anchor identifying the public constant construction with the internal one.)</em></li>
+<li><code>w307933.w685450</code> — Nine local invariants (DivAt, IntegralAt, IsModelAt, minDiscOrd, condExp, logMinDisc, logTameCond, szpiroIndex, szpiroFieldSharpConst) equal their external twins, each by rfl. <em>(Bundle of definitional anchors; mostly unused in the final assembly.)</em></li>
+<li><code>w439130.w966260.w571763</code> — w210039: for all d, n, F of degree d and x ≠ 0,1, ht x ≤ (1+1/(n+1))·(w647290 x + log|disc F|/d) + tower (100(d+1)) (d+n). <em>(Element-wise Szpiro inequality with the explicit tower constant; proof is w559509 trans add_le_add le_rfl (Nat.cast_le.2 w927675).)</em></li>
+<li><code>w439130.w966260.w980052.w927675</code> — w237634 d n ≤ w719260 (100*(d+1)) (d+n). <em>(Constant comparison upgrading the opaque combined-bound constant to the tower.)</em></li>
+<li><code>w439130.w363232.w882926</code> — w725609 d (1/(n+1)) (w221412 d n). <em>(Restates the elementwise bound in terms of sharpConstant; the hypothesis needed for the transfer theorem.)</em></li>
+<li><code>w387988.w766816</code> — w042403: the four hypotheses imply the constant-parametrized bound, via the key estimate max (logMinDisc W) (ht (c₄³/Δ) − log 1728) ≤ (6+1/(m+1))·(logTameCond W + log|disc F|/d) + (7·C d (36m+40) + 56). <em>(Main transfer theorem from element-wise to curve-level bounds; uses w115744, w887227, w961994, w141654 and linarith.)</em></li>
+<li><code>w387988.w115744</code> — Scalar lemma: from (1 − 5/(36x+41))/6 · M ≤ (1 + 1/(x+1))·(T + 8 + L) + c with x, c ≥ 0, conclude M ≤ (6 + 1/(x+1))·(T + L) + (7c + 56). <em>(Arithmetic core converting the elementwise bound into the curve-level constant 7c+56.)</em></li>
+<li><code>w387988.w068691</code> — w042403 → w670095, by applying the four concrete hypotheses w075873, w143223 w806936, w742034, w926989. <em>(Instantiates the implication chain with the available hypotheses.)</em></li>
+<li><code>w387988.w664660</code> — w670095 := w068691 w766816. <em>(Establishes the element-wise-to-curve transfer.)</em></li>
+<li><code>w439130.w276051.w460399.w336477</code> — w482761 (w155440 w221412) ∧ w547942 (w155440 w221412) := w664660 _ w882926. <em>(The sharp curve-level inequality for the explicit constant — the content of OverField (first component).)</em></li>
+<li><code>w387988.w384288</code> — w262980: computability of A is preserved by five constant constructors, built from w778678 and w063409. <em>(Computability engine for the constants.)</em></li>
+<li><code>w439130.w276051.w141059.w229061</code> — Computable₂ (w155440 w221412) := (w384288 _ w426726.to_comp).2.1. <em>(Proves ConstantComputable.)</em></li>
+<li><code>w307933.w118672</code> — OverField = (type_of% w336477).1 and ConstantComputable = (type_of% w229061), by unfolding and the anchors. <em>(Transports internal theorems to the public propositions.)</em></li>
+<li><code>w307933.w765667</code> — OverField ∧ ConstantComputable. <em>(Proves the first two conjuncts of Statement.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional unfolding / <code>rfl</code> anchors to identify public definitions with opaque internal twins.</li>
+<li>Transitivity of inequalities (<code>le_trans</code> via <code>.trans</code>) to upgrade an opaque constant to the explicit tower constant.</li>
+<li>A key scalar estimate (<code>w115744</code>) converting a bound with factor (1−5/(36x+41))/6 into one with factor 6+1/(x+1) at cost 7c+56, plus <code>linarith</code> and <code>le_max_left/right</code> to split the max.</li>
+<li>Instantiation of an implication chain (<code>w042403</code>) with four concrete hypotheses.</li>
+<li>Computability via composition lemmas (<code>w063409</code>) and computability of linear functions (<code>w778678</code>), with <code>of_eq</code>/<code>ring</code> to match definitions.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>The five anchor theorems (w280367, w112026, w326862, w595864, w685450) are pure boilerplate: all are <code>rfl</code> or a one-line <code>funext/unfold/rw</code>; w685450 bundles nine <code>rfl</code>s but only three anchors are actually used by w118672.</li>
+<li>w766816 is a long tactic chain but its mathematical content is a single key estimate plus two <code>linarith</code> finishes; the side conditions w961994/w887227 are trivial positivity facts.</li>
+<li>w384288 proves computability for five constant constructors although only one (w155440) is needed for ConstantComputable.</li>
+<li>The companion bound w547942 (conductor height, involving ht (c₄³/Δ)) is proved alongside the Faltings bound but is not used in the final assembly of Statement.</li>
+<li>w112026 could likely be <code>rfl</code> since both sides are structurally identical definitions; the <code>funext/unfold/rw</code> is defensive.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w307933.w112026</code> — Both sides are definitionally the same function (tower vs w719260, same pattern); <code>rfl</code> should suffice instead of funext/unfold/rw.</li>
+<li><code>w307933.w685450</code> — Nine-component bundle of <code>rfl</code> equalities; only szpiroFieldSharpConst is relevant to the final assembly, and even that is covered by w595864. The bundle is unused padding.</li>
+<li><code>w387988.w384288</code> — Proves five computability statements; only the w155440 component is consumed by w229061. A single-component lemma would suffice.</li>
+<li><code>w439130.w363232.w882926</code> — A pure restatement of w571763 with the twin names unfolded; could be inlined at the use site.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The third conjunct <code>OverRationals</code> (effective height bound via sizeRoot, integerConstant, conductor) has no declaration in the given spine; its proof is missing and must be located elsewhere.</li>
+<li>The four hypotheses of the implication chain w042403 (constant_bound_derivation, local_bound_inequality, global_height_bounds, degenerate_curve_height_bound) and their concrete instantiations (w075873, w143223 w806936, w742034, w926989) are named but their precise statements remain opaque.</li>
+<li>The predicate w237634 (bounded above by the tower in w927675) is not explained by the glossary; its identification with the combined bound function used in w559509 is assumed.</li>
+<li>The companion inequality w547942 (conductor height bound) is proved but unused in the final assembly.</li>
+<li>The full <code>Statement</code> conjunction is not assembled in the given spine: only <code>OverField ∧ ConstantComputable</code> (w765667) is proved; adding <code>OverRationals</code> would complete it.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

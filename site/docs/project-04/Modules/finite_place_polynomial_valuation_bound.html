@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/finite_place_polynomial_valuation_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/finite_place_polynomial_valuation_bound.lean (project-04; old path P/M93785.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M93785.lean" data-proposed="Modules/finite_place_polynomial_valuation_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/finite_place_polynomial_valuation_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/finite_place_polynomial_valuation_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M93785.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/finite_place_polynomial_valuation_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M93785.lean</code> · old module <code>P.M93785</code> · proposed module <code>Modules.finite_place_polynomial_valuation_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">150 lines</span>
+    <span class="pill">7,188 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-02/P/M93785.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-04/Modules/splits_as_linear_factors.html">Modules/splits_as_linear_factors.lean</a> <span class="small muted">old: P/M16617.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/different_not_divisible_by_prime_power_discriminant_height_main.html">Modules/different_not_divisible_by_prime_power_discriminant_height_main.lean</a> <span class="small muted">old: P/M74468.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u182511"><span class="mini-kind">theorem</span> finite_place_polynomial_valuation_bound</a></li><li><a href="#u182512"><span class="mini-kind">theorem</span> monic_integral_element_valuation_le_one</a></li><li><a href="#u182513"><span class="mini-kind">theorem</span> product_one_implies_each_one</a></li><li><a href="#u182514"><span class="mini-kind">theorem</span> discriminant_root_separation_bound_chain</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u182511" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182511">finite_place_polynomial_valuation_bound</a><code class="decl-old">w439130.w705092.v746865.w413095</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93785.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem finite_place_polynomial_valuation_bound {L : Type} [Field L] [NumberField L] (v : FinitePlace L) (c : ℕ → L)
+    (x : L) (hx : 1 ≤ v x) (hc : ∀ i, v (c i) ≤ 1) (k : ℕ) :
+    ∀ m ≤ k + 1, v (∑ i ∈ Finset.range m, c i * x ^ i) ≤ v x ^ k</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w413095 {L : Type} [Field L] [NumberField L] (v : FinitePlace L) (c : ℕ → L)
+    (x : L) (hx : 1 ≤ v x) (hc : ∀ i, v (c i) ≤ 1) (k : ℕ) :
+    ∀ m ≤ k + 1, v (∑ i ∈ Finset.range m, c i * x ^ i) ≤ v x ^ k</pre></details><div class="docstring"><p class="stmt">If v(x_algebraic_group_decomposition) ≥ 1 and v(c_i) ≤ 1, then v(∑ c_i x_algebraic_group_decomposition^i) ≤ v(x_algebraic_group_decomposition)^k_flat_polynomial_setup for m ≤ k_flat_polynomial_setup+1.</p><p class="mean">Bounds the valuation of a polynomial in terms of the valuation of x.</p></div><div class="decl-meta small muted">lines 10–25 · proof 485 B · sig 233 B · tags: valuation, polynomial, number_field, bound</div></section><section class="decl" id="u182512" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182512">monic_integral_element_valuation_le_one</a><code class="decl-old">w439130.w705092.v746865.w417558</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93785.lean&amp;line=27">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem monic_integral_element_valuation_le_one {L : Type} [Field L] [NumberField L] (v : FinitePlace L)
+    (p : L[X]) (hp : p.Monic) (hc : ∀ i, v (p.coeff i) ≤ 1) (x : L) (hx : p.eval x = 0) :
+    v x ≤ 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w417558 {L : Type} [Field L] [NumberField L] (v : FinitePlace L)
+    (p : L[X]) (hp : p.Monic) (hc : ∀ i, v (p.coeff i) ≤ 1) (x : L) (hx : p.eval x = 0) :
+    v x ≤ 1</pre></details><div class="docstring"><p class="stmt">If p is monic with all coefficients having valuation ≤ 1 and p(x_algebraic_group_decomposition) = 0, then v(x_algebraic_group_decomposition) ≤ 1.</p><p class="mean">Roots of monic integral polynomials have non-negative valuation.</p></div><div class="decl-meta small muted">lines 27–44 · proof 699 B · sig 181 B · tags: valuation, monic, integral_element, number_field</div></section><section class="decl" id="u182513" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182513">product_one_implies_each_one</a><code class="decl-old">w439130.w705092.v746865.w957126</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93785.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem product_one_implies_each_one {ι : Type} (s : Finset ι) (f : ι → ℝ)
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ 1) (hp : ∏ i ∈ s, f i = 1) (k : ι) (hk : k ∈ s) :
+    f k = 1</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w957126 {ι : Type} (s : Finset ι) (f : ι → ℝ)
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ 1) (hp : ∏ i ∈ s, f i = 1) (k : ι) (hk : k ∈ s) :
+    f k = 1</pre></details><div class="docstring"><p class="stmt">If each f_i in a finite set is in [0,1] and their product equals 1, then each f_k equals 1.</p><p class="mean">A product of reals in [0,1] equals 1 only if every factor is 1.</p></div><div class="decl-meta small muted">lines 46–56 · proof 314 B · sig 191 B · tags: real_analysis, product, inequality</div></section><section class="decl" id="u182514" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u182514">discriminant_root_separation_bound_chain</a><code class="decl-old">w439130.w705092.v746865.w606633</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M93785.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem discriminant_root_separation_bound_chain : implication_chain_2_discriminant_height_main</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w606633 : w148084</pre></details><div class="docstring"><p class="stmt">Discriminant formula conjecture together with conductor properties conjecture implies discriminant root separation bound.</p><p class="mean">Chains conjectures to derive a discriminant root separation bound.</p></div><div class="decl-meta small muted">lines 58–153 · proof 4913 B · sig 26 B · tags: discriminant, conjecture, valuation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u182511" data-anchor="u182511">finite_place_polynomial_valuation_bound</a><a href="#u182512" data-anchor="u182512">monic_integral_element_valuation_le_one</a><a href="#u182513" data-anchor="u182513">product_one_implies_each_one</a><a href="#u182514" data-anchor="u182514">discriminant_root_separation_bound_chain</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

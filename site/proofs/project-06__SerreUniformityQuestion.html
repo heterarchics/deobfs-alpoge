@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-06__SerreUniformityQuestion · Deobfs Alpöge</title>
+<meta name="description" content="Proof reading for project-06__SerreUniformityQuestion.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="row">
+    <div class="brand"><a href="../index.html">Deobfs Alpöge</a><span>by Heterarchic · 15 projects · 41 statements · 100,481 modules</span></div>
+    <form class="search" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search library…" aria-label="Search site"><button type="submit">Search</button></form>
+    <nav class="mainnav" aria-label="Main navigation"><div class="row"><a href="../index.html">Info</a><a href="../meta.html">Meta</a><a href="../hl.html" class="active" aria-current="page">HL</a><a href="../docs/index.html">Docstr</a><a href="../source.html">Srcexp</a><a href="../glossary.html">Glossary</a><a href="../search.html">Search</a></div></nav>
+    <button id="themeToggle" type="button" title="Toggle light/dark theme">Dark mode</button>
+  </div>
+</header>
+<nav class="tabnav" aria-label="Section"><div class="row"><a href="../hl.html">Paper</a><a href="../catalogue.html">Catalogue</a><a href="../cards/index.html">Result cards</a><a href="../proofs/index.html" class="active">Proof readings</a><a href="../dossiers/index.html">Dossiers</a></div></nav>
+<main id="main"><div class="wrap"><div class="llm-warning" role="alert"><strong>Work in progress — this HL material will be updated.</strong> Warning: this page contains LLM-generated bulk, non-structured text that has not yet been reviewed by a human.</div>
+
+<div class="toc-box">
+<p class="small mt0"><strong>Spine:</strong> <code>project-06__SerreUniformityQuestion</code> · <strong>Project:</strong> <a href="../dossiers/project-06.html">project-06</a> ·
+<strong>Statement:</strong> <a href="../cards/SerreUniformityQuestion.html">SerreUniformityQuestion</a></p>
+<p class="small"><a href="../assets/files/outlines/project-06__SerreUniformityQuestion.md">Outline MD</a> · <a href="../assets/files/outlines/project-06__SerreUniformityQuestion.json">Outline JSON</a> · <a href="../assets/files/proof_read/project-06__SerreUniformityQuestion.json">Raw proof-read JSON</a> · <a href="index.html">All proof readings</a></p>
+</div><article class="prose"><h1>project-06__SerreUniformityQuestion — proof reading</h1>
+<h2>Statement</h2>
+<p>The public file <code>SerreUniformityQuestion</code> packages four uniformity statements into <code>SerreUniformityQuestion.Statement := LargeImageAbove (2^2^2^20) ∧ StrongUniformity ∧ SerreUniformity ∧ SerreUniformityRatAbove (2^2^161)</code>. The supplied proof spine establishes only the first conjunct, <code>SerreUniformityQuestion.LargeImageAbove (2 ^ 2 ^ 2 ^ 20)</code> (theorem <code>w081103.w765667</code>): for every number field F, every elliptic Weierstrass curve W over F that has no complex multiplication (analytically: for every embedding σ : F → ℂ and every period lattice L of W.map σ with g₂ = c₄/12, g₃ = c₆/216, any α ∈ ℂ with α·L ⊆ L is a rational integer — <code>GaloisImages.WithoutComplexMultiplication</code> = <code>w908563.w192991</code>), and every prime p with 2^2^2^20 · [F:ℚ]^4 &lt; p, there is an additive isomorphism e : (Fin 2 → ZMod p) ≃+ (affine points of W over the algebraic closure) onto the p-torsion realizing the full SL(2, ZMod p) action (<code>ContainsSpecialLinear</code> = <code>w908563.w524132</code>) by the Galois action (<code>arithmeticAction</code> = <code>w908563.v089970</code>), and moreover, if p ∤ disc(F), the full GL(2, ZMod p) action is realized (<code>Full</code> = <code>w908563.v359527</code>). The remaining three conjuncts are not covered by the supplied declarations.</p>
+<h2>Proof sketch</h2>
+<h2>What is proved</h2>
+<p>The root theorem is <code>w081103.w765667 : SerreUniformityQuestion.LargeImageAbove (2 ^ 2 ^ 2 ^ 20)</code>, proved in one line as <code>w081103.cut _ w461327.v656763</code>. Everything else is machinery producing <code>w461327.v656763 : w908563.v419420 (2 ^ 2 ^ 2 ^ 20)</code>, the <em>strengthened</em> large-image predicate whose first clause is exactly the public <code>LargeImageAbove</code>.</p>
+<h2>Step-by-step proof sketch</h2>
+<p><strong>Step 0 (identification of definitions).</strong> <code>w081103.w685450 : galois_images_properties_conjunction</code> is a five-fold <code>⟨rfl, rfl, rfl, rfl, rfl⟩</code> certifying that the public <code>GaloisImages.Points</code>, <code>arithmeticAction</code>, <code>WithoutComplexMultiplication</code>, <code>ContainsSpecialLinear</code>, <code>Full</code> are <em>definitionally equal</em> to the internal <code>w908563.v819083</code>, <code>v089970</code>, <code>w192991</code>, <code>w524132</code>, <code>v359527</code>. This is what lets us read the internal spine as a proof of the public statement. (<code>w081103.w118672</code> is a further <code>rfl</code> restatement of the projection lemma and carries no content.)</p>
+<p><strong>Step 1 (slope datum).</strong> <code>w439130.w906888.v992012.w783305.w481338 : w033979.w175935</code> (the <code>bounded_estimate_prop</code> slope-existence statement) is obtained by one long application of <code>w682013.v992012.w014521</code> (<code>main_existence_with_arithmetic_and_extension_data</code>) to a batch of opaque hypotheses (<code>w487609</code>, <code>w532149</code>, <code>w840300</code>, <code>w283248</code>, <code>w749658</code>, <code>w639775</code>, <code>w832248</code>, <code>w501920</code>, <code>w537204</code>, <code>w652370</code>, …). Mathematically: it supplies the &quot;slope&quot; input required by the analytic height-bound machinery.</p>
+<p><strong>Step 2 (parametric height bound).</strong> <code>w439130.w906888.v033979.w205976 : inverse_factorial_superexponential_bound</code> takes any <code>slope : w175935</code> and any <code>t : ℕ</code> and proves <code>w172014 (1/(t+1)) (2^(2^13·(t+2))) (w719260 2 (2^16·(t+2)))</code>, i.e. for every number field F and x ≠ 0, 1 in F, a height inequality with slope 1/(t+1), error exponent 2^(2^13·(t+2)) and constant the iterated power tower <code>w719260 2 (2^16·(t+2))</code>. Its proof is a two-line <code>trans</code> chain: the base bound <code>w566086 slope t F x h0 h1</code> is combined with monotonicity facts about the error term <code>v538031 E C F = C·((1 + log[F:ℚ])^E + w836812 F)</code> (from <code>w539082</code>, the error-term basic-properties lemma) together with the bounds <code>w803778 t : w323962 t ≤ w719260 2 (2^16·(t+2))</code> (collatz-iterate bound) and <code>w489944 t : w989263 t ≤ 2^(2^13·(t+2))</code> (height-exponential bound).</p>
+<p><strong>Step 3 (packaging into the conjectural family).</strong> <code>w439130.w906888.v992012.w783305.w737428 : w311916</code> (<code>height_bound_conjecture_w311916</code>) is <code>fun t F _ _ x h₀ h₁ =&gt; by have := w205976 w481338 t F x h₀ h₁; rwa [v538031, add_comm _ (w836812 F)] at this</code>. It merely rewrites the error term into the shape <code>log|discr F|/[F:ℚ] + (1 + log[F:ℚ])^E</code> demanded by <code>w311916</code> (using <code>w836812 F = log|discr F|/[F:ℚ]</code>, the normalized discriminant). No new mathematics.</p>
+<p><strong>Step 4 (conversion to the abstract height predicate).</strong> <code>w461327.w968402 : height_bound_from_valuation_sum</code> converts a <em>pointwise</em> inequality with slope fixed at <code>1 + 1/11</code>,
+<code>logHeight₁ x / [F:ℚ] ≤ (1 + 1/11)·(normalized place sum)/[F:ℚ] + A·(log|discr F|/[F:ℚ] + (1 + log[F:ℚ])^E)</code>,
+into the abstract predicate <code>w403962 A E</code> (<code>log_height_bound_w403962</code>), i.e. the same inequality multiplied through by <code>[F:ℚ]</code> (using <code>12/11 = 1 + 1/11</code>). The proof is <code>((div_le_iff₀ hd).1 (h F x h₀ h₁)).trans_eq (by push_cast; field)</code> with <code>hd : 0 &lt; [F:ℚ]</code>. Applied to Step 3 at <code>t = 10</code> it yields <code>w403962 (w719260 2 (2^16·12)) (2^(2^13·12))</code>, i.e. A = 2^2^786432 and E = 2^98304.</p>
+<p><strong>Step 5 (height bound ⇒ large image).</strong> <code>w461327.v118388 : main_conjecture_result</code> states <code>w908563.v352836</code> (<code>main_conjecture_v352836</code>): <code>∀ A E, w403962 A E → w908563.v419420 ((A + E + 10^80)^(10^10·(E+4)))</code>. It is proved by one long application of <code>w461327.J.w196508</code> (<code>main_result_under_hypotheses_w196508</code>) to a batch of opaque hypotheses (<code>F.w692204</code>, <code>C.ext</code>, <code>A.v709014</code>, <code>C.conj</code>, <code>C.v317341</code>, <code>D.v903378</code>, <code>D.v757872</code>, <code>G.w195994</code>, <code>H.w222071</code>, <code>I.w138714</code>, <code>w464261</code>). This is the main arithmetic-geometry input: any uniform height bound for elements x ≠ 0, 1 of number fields yields the strengthened torsion/large-image statement at an explicit tower constant.</p>
+<p><strong>Step 6 (absorption into 2^2^2^20).</strong> <code>w461327.v159485 : tower_inequality_v159485</code> proves the pure arithmetic inequality: for 9 ≤ e ≤ a and a + e + 36 ≤ b,
+<code>(2^2^a + 2^e + 10^80)^(10^10·(2^e+4)) ≤ 2^2^b</code>.
+Its proof is a short <code>calc</code> chain: <code>2^2^a + 2^e + 10^80 ≤ 2^2^(a+1)</code> (using <code>10^80 ≤ 2^2^a</code> since 4·80 ≤ 2^a), then <code>(2^2^(a+1))^2^(e+35) ≤ 2^2^b</code> by <code>pow_mul</code>/<code>pow_add</code> and <code>omega</code>.</p>
+<p><strong>Step 7 (monotonicity).</strong> <code>w461327.w332822 : tower_divisibility_bound</code> combines Steps 5 and 6: <code>mono (v118388 _ _ h) (v159485 h₁ h₂ h₃)</code>, where <code>mono</code> is the monotonicity of <code>w908563.v419420</code> in its constant (c ≤ c&#39; gives <code>v419420 c → v419420 c&#39;</code>). Result: from <code>w403962 (w719260 2 a) (2^e)</code> with 9 ≤ e ≤ a, a + e + 36 ≤ b, conclude <code>w419420 (2^2^b)</code>.</p>
+<p><strong>Step 8 (instantiation).</strong> <code>w461327.v656763 : w419420 (2^2^2^20) := w332822 (w968402 (w737428 10)) (by norm_num) (by norm_num) (by norm_num)</code>. Here t = 10 gives a = 2^16·12 = 786432 and e = 2^13·12 = 98304, and b = 2^20 = 1048576; the three side conditions 9 ≤ 98304, 98304 ≤ 786432, and 786432 + 98304 + 36 = 884772 ≤ 1048576 are discharged by <code>norm_num</code>.</p>
+<p><strong>Step 9 (projection to the public statement).</strong> <code>w081103.cut : large_image_above_holds</code> is the one-line projection <code>fun F i j W k hW p hp =&gt; (@h F i j W k hW p hp).1</code>: it forgets the second (smaller-threshold, <code>[F:ℚ]^2</code>) clause of <code>v419420</code>, keeping only <code>c·[F:ℚ]^4 &lt; p → w524132 W p ∧ (¬(p:ℤ) ∣ discr F → v359527 W p)</code>, which by Step 0 is definitionally <code>SerreUniformityQuestion.LargeImageAbove c</code>. Hence <code>w081103.w765667</code>.</p>
+<h2>Mathematical summary</h2>
+<p>A slope-dependent uniform height bound for x ≠ 0, 1 in number fields (Steps 1–4) is fed into a height-to-large-image theorem (Step 5) producing the strengthened large-image statement at an explicit doubly-exponential constant; a tower-of-exponentials absorption inequality plus monotonicity in the constant (Steps 6–8) upgrades this to the clean constant 2^2^2^20; and a projection (Step 9) recovers the public <code>LargeImageAbove</code>.</p>
+<h2>Not covered</h2>
+<p>The other three conjuncts of the public <code>Statement</code> — <code>StrongUniformity</code>, <code>SerreUniformity</code>, <code>SerreUniformityRatAbove (2^2^161)</code> — and the final conjunction assembly are <strong>not</strong> established by the supplied declarations.</p>
+<h2>Key lemmas</h2>
+<ul>
+<li><code>w081103.w765667</code> — SerreUniformityQuestion.LargeImageAbove (2 ^ 2 ^ 2 ^ 20). <em>(Root theorem of the spine; the first conjunct of the public Statement. Proved in one line as w081103.cut _ w461327.v656763.)</em></li>
+<li><code>w081103.cut</code> — For any c, w908563.v419420 c → SerreUniformityQuestion.LargeImageAbove c, by taking the first component of the conjunction (fun F i j W k hW p hp =&gt; (@h F i j W k hW p hp).1). <em>(Projection lemma: forgets the second (smaller-threshold [F:ℚ]^2) clause of the strengthened predicate.)</em></li>
+<li><code>w081103.w685450</code> — The five public GaloisImages definitions (Points, arithmeticAction, WithoutComplexMultiplication, ContainsSpecialLinear, Full) are each definitionally equal to w908563.v819083, v089970, w192991, w524132, v359527 (⟨rfl,rfl,rfl,rfl,rfl⟩). <em>(Anchor/identification lemma justifying reading the internal spine as a proof of the public definitions.)</em></li>
+<li><code>w081103.w118672</code> — LargeImageAbove c = (type_of% fun F i j W k hW p hp =&gt; (@h F i j W k hW p hp).1) by rfl. <em>(Pure rfl restatement of w081103.cut; no independent content.)</em></li>
+<li><code>w461327.v656763</code> — w908563.v419420 (2 ^ 2 ^ 2 ^ 20) := w332822 (w968402 (w737428 10)) (by norm_num) (by norm_num) (by norm_num). <em>(Instantiation of the whole chain at t = 10, b = 2^20; discharges 9 ≤ 98304, 98304 ≤ 786432, 884772 ≤ 1048576 by norm_num.)</em></li>
+<li><code>w461327.w332822</code> — From w403962 (w719260 2 a) (2^e) with 9 ≤ e ≤ a and a + e + 36 ≤ b, conclude w419420 (2^2^b) via mono (v118388 _ _ h) (v159485 h₁ h₂ h₃). <em>(Monotonicity step absorbing the explicit constant into 2^2^b.)</em></li>
+<li><code>w461327.v159485</code> — For 9 ≤ e ≤ a and a + e + 36 ≤ b: (2^2^a + 2^e + 10^80)^(10^10·(2^e+4)) ≤ 2^2^b. <em>(Pure arithmetic absorption inequality (short calc chain with pow_mul/pow_add and omega).)</em></li>
+<li><code>w461327.v118388</code> — w908563.v352836 (main_conjecture_v352836): ∀ A E, w403962 A E → w419420 ((A + E + 10^80)^(10^10·(E+4))). <em>(Main arithmetic-geometry input: converts any uniform height bound into the strengthened large-image statement at an explicit constant. Proved by a long opaque application of J.w196508.)</em></li>
+<li><code>w461327.w968402</code> — From the pointwise inequality with slope 1 + 1/11 (divided by [F:ℚ]) derive w403962 A E, via ((div_le_iff₀ hd).1 (h F x h₀ h₁)).trans_eq (by push_cast; field). <em>(Conversion of the instance result_as_w311916 10 into the abstract predicate w403962 with A = w719260 2 (2^16·12), E = 2^(2^13·12).)</em></li>
+<li><code>w439130.w906888.v992012.w783305.w737428</code> — w311916 (height_bound_conjecture_w311916) := fun t F _ _ x h₀ h₁ =&gt; by have := w205976 w481338 t F x h₀ h₁; rwa [v538031, add_comm _ (w836812 F)] at this. <em>(Packages the height bound into the parametric family by rewriting the error term into the required shape.)</em></li>
+<li><code>w439130.w906888.v033979.w205976</code> — For any slope : w175935 and t : ℕ, w172014 (1/(t+1)) (2^(2^13·(t+2))) (w719260 2 (2^16·(t+2))). <em>(Core analytic height bound: trans chain from w566086 plus error-term monotonicity (w539082) and the bounds w803778, w489944.)</em></li>
+<li><code>w439130.w906888.v992012.w783305.w481338</code> — w033979.w175935 (bounded_estimate_prop), by a long application of w682013.v992012.w014521. <em>(Supplies the slope datum required by the height-bound theorem.)</em></li>
+<li><code>w908563.v419420</code> — Strengthened large-image predicate: for all F, elliptic W without CM, prime p, (c·[F:ℚ]^4 &lt; p → w524132 W p ∧ (¬(p:ℤ) ∣ discr F → v359527 W p)) ∧ (c·[F:ℚ]^2 &lt; p → (w524132 W p ∨ v362696 W p) ∧ ¬v131027 W p). <em>(Internal strengthened statement; its first clause is definitionally the public LargeImageAbove, and it is monotone in c.)</em></li>
+<li><code>w908563.w403962</code> — log_height_bound_w403962 A E: ∀ F x (x ≠ 0, 1), logHeight₁ x ≤ 12/11·(∑ over relevant places of log|N v|) + A·(log|discr F| + [F:ℚ]·(1 + log[F:ℚ])^E). <em>(Abstract uniform height-bound predicate consumed by main_conjecture_v352836.)</em></li>
+<li><code>w351061.w719260</code> — Iterated power tower: f(0,x) = x, f(h+1,x) = 2^f(h,x). <em>(Supplies the constant shape 2^2^b (and 2^2^2^20) used throughout.)</em></li>
+<li><code>w439130.w906888.v033979.v538031</code> — v538031 E C F = C·((1 + log[F:ℚ])^E + w836812 F), the error term. <em>(Rewritten in w737428 (via add_comm with w836812) to match the shape of height_bound_conjecture_w311916.)</em></li>
+<li><code>w439130.w906888.w836812</code> — w836812 F = log|discr F| / [F:ℚ], the normalized discriminant term. <em>(Technical definition used in the error-term rewriting.)</em></li>
+</ul>
+<h2>Techniques</h2>
+<ul>
+<li>Definitional identification (rfl) between public and internal Galois-image predicates, so the internal spine reads as a proof of the public statement.</li>
+<li>Uniform height bound for elements x ≠ 0, 1 of number fields, with a tunable slope 1/(t+1), error exponent 2^(2^13·(t+2)) and tower constant w719260 2 (2^16·(t+2)).</li>
+<li>Error-term monotonicity/positivity facts (w539082) plus iterate bounds (w803778, w489944) to upgrade a base height bound to the parametric family.</li>
+<li>Algebraic normalization: multiplying a divided inequality through by [F:ℚ] (div_le_iff₀, push_cast, field) to pass from a pointwise form to the abstract predicate w403962.</li>
+<li>Height-to-large-image transfer theorem (main_conjecture_v352836) producing an explicit doubly-exponential constant.</li>
+<li>Tower-of-exponentials absorption inequality (v159485) proved by calc with pow_mul/pow_add and omega.</li>
+<li>Monotonicity of the large-image predicate in its constant (mono) to absorb the explicit constant into 2^2^b.</li>
+<li>Numeric instantiation and side-condition discharge by norm_num at t = 10, b = 2^20.</li>
+<li>Projection (conjunct elimination) to recover the public LargeImageAbove from the strengthened predicate.</li>
+</ul>
+<h2>Verbosity notes</h2>
+<ul>
+<li>w081103.w118672 is a pure rfl restatement of w081103.cut and carries no independent content; it can be deleted.</li>
+<li>w081103.w685450 is a five-fold conjunction of rfl&#39;s; it is documentation/identification only and could be inlined or dropped once the definitional unfolding is understood.</li>
+<li>w081103.cut is a one-line projection; it could be inlined into w081103.w765667.</li>
+<li>w439130...w737428 is a wrapper whose only work is <code>rwa [v538031, add_comm _ (w836812 F)]</code>; it is a shape-matching restatement of w205976 rather than new mathematics.</li>
+<li>w461327.w968402 is a short but fiddly normalization (div_le_iff₀ + push_cast + field); the mathematical content is just &#39;multiply by [F:ℚ] and note 12/11 = 1 + 1/11&#39;.</li>
+<li>w481338 and v118388 are single long applications of opaque theorems (w014521, J.w196508) to large batches of opaque hypotheses; they are the genuine depth of the proof but are hidden behind term-level wrappers.</li>
+<li>The constants involved are enormous (2^16·12 = 786432, 2^13·12 = 98304, 2^20 = 1048576, 10^80, 10^10); all arithmetic side conditions are discharged by norm_num/omega rather than by human-readable estimates.</li>
+</ul>
+<h2>Simplification candidates</h2>
+<ul>
+<li><code>w081103.w118672</code> — It is a rfl restatement of w081103.cut with no independent content; delete it.</li>
+<li><code>w081103.w685450</code> — A conjunction of five rfl&#39;s used only to justify reading internal names as public ones; can be replaced by a comment or by unfolding the definitions directly.</li>
+<li><code>w081103.cut</code> — One-line projection; can be inlined into w081103.w765667 as <code>fun F i j W k hW p hp =&gt; (@w461327.v656763 F i j W k hW p hp).1</code>.</li>
+<li><code>w439130.w906888.v992012.w783305.w737428</code> — A shape-matching wrapper around w205976; the rewrite [v538031, add_comm] could be folded into the statement of w205976 or into w968402&#39;s hypothesis.</li>
+<li><code>w461327.w968402</code> — The div_le_iff₀/push_cast/field normalization is boilerplate; stating w403962 directly in divided form (or w205976 in multiplied form) would remove this step.</li>
+</ul>
+<h2>Remaining gaps</h2>
+<ul>
+<li>The proofs of the other three conjuncts of the public Statement — StrongUniformity, SerreUniformity, SerreUniformityRatAbove (2^2^161) — and the final conjunction assembly are absent from the supplied spine; only LargeImageAbove (2^2^2^20) is established.</li>
+<li>The internal hypotheses of bounded_estimate_prop (w175935) and the opaque batches fed to w014521 and J.w196508 (w487609, w532149, w840300, w283248, w749658, w639775, w832248, w501920, w537204, w652370, F.w692204, C.ext, A.v709014, C.conj, C.v317341, D.v903378, D.v757872, G.w195994, H.w222071, I.w138714, w464261) were not supplied, so the depth of the height bound and of the height-to-large-image theorem remains opaque.</li>
+<li>The exact statements of <code>ht</code> and <code>w351061.w647290</code> (used in height_bound_conjecture_w311916) were not supplied; ht is assumed to be logHeight₁ and w647290 to be normalized_varying_places_height, as forced by the shape match with w968402.</li>
+<li>The definitions of w172014, w989263, w323962 and the precise form of w566086 (degree1_exists) were not supplied, so the analytic content of Step 2 is taken on faith from the trans chain.</li>
+<li>The monotonicity lemma <code>mono</code> used in w332822 (c ≤ c&#39; gives v419420 c → v419420 c&#39;) was not supplied in full; its statement is inferred from its use.</li>
+</ul>
+</article>
+</div></main>
+<footer class="site"><div class="row">
+  <p><strong>Deobfs Alpöge</strong> · deobfuscation work by <strong>Heterarchic</strong> · built entirely with free and open-source software.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/main_result_24419.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/main_result_24419.lean (project-01; old path P/M24419.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M24419.lean" data-proposed="Modules/main_result_24419.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/main_result_24419.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/main_result_24419.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M24419.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/main_result_24419.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M24419.lean</code> · old module <code>P.M24419</code> · proposed module <code>Modules.main_result_24419</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">189 lines</span>
+    <span class="pill">9,207 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/weierstrass_cubic_polynomial.html">Modules/weierstrass_cubic_polynomial.lean</a> <span class="small muted">old: P/M22568.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/opaque_power_inequality.html">Modules/opaque_power_inequality.lean</a> <span class="small muted">old: P/M74234.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u30538"><span class="mini-kind">lemma</span> j_invariant_norm_bounds</a></li><li><a href="#u30539"><span class="mini-kind">lemma</span> log_height_inequality_valuation_height_bounds_5</a></li><li><a href="#u30540"><span class="mini-kind">lemma</span> sum_embeddings_log_bound</a></li><li><a href="#u30541"><span class="mini-kind">lemma</span> log_sum_inequality_valuation_height_bounds_5</a></li><li><a href="#u30542"><span class="mini-kind">theorem</span> main_result_24419</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u30538" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u30538">j_invariant_norm_bounds</a><span class="pill private">private</span><code class="decl-old">w387988.w651267</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M24419.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma j_invariant_norm_bounds (V : WeierstrassCurve ℂ) (hV : V.Δ ≠ 0) :
+    max 1 ‖V.c₄ ^ 3 / V.Δ‖ ≤ curve_invariant_max_norm V / ‖V.Δ‖ ∧
+      curve_invariant_max_norm V / ‖V.Δ‖ ≤ 1729 * max 1 ‖V.c₄ ^ 3 / V.Δ‖</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w651267 (V : WeierstrassCurve ℂ) (hV : V.Δ ≠ 0) :
+    max 1 ‖V.c₄ ^ 3 / V.Δ‖ ≤ w019674 V / ‖V.Δ‖ ∧
+      w019674 V / ‖V.Δ‖ ≤ 1729 * max 1 ‖V.c₄ ^ 3 / V.Δ‖</pre></details><div class="docstring"><p class="stmt">The j-invariant norm of a Weierstrass curve is bounded above and below by constant_polynomial_degree_bound_instances multiples of max(1, ‖c₄³/Δ‖).</p><p class="mean">Two-sided bounds_semiabelian on the j-invariant via c₄ and discriminant.</p></div><div class="decl-meta small muted">lines 11–50 · proof 1606 B · sig 204 B · tags: weierstrass curve, j-invariant, norm bound</div></section><section class="decl" id="u30539" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u30539">log_height_inequality_valuation_height_bounds_5</a><span class="pill private">private</span><code class="decl-old">w387988.w910634</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M24419.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma log_height_inequality_valuation_height_bounds_5 (hL : archimedean_height_power_inequality) {C : ℝ}
+    (hU : ∀ W : WeierstrassCurve ℂ, W.Δ ≠ 0 →
+      complex_archimedean_height_factor W ≤ C * curve_invariant_max_norm W ^ (-(1 / 6 : ℝ)) * (1 + log (curve_invariant_max_norm W / ‖W.Δ‖)))
+    (V : WeierstrassCurve ℂ) (hV : V.Δ ≠ 0) :
+    log (max 1 ‖V.c₄ ^ 3 / V.Δ‖) + log (‖V.Δ‖ * complex_archimedean_height_factor V ^ 6) ≤
+      6 * log C + 6 * log (1 + log 1729 + log (max 1 ‖V.c₄ ^ 3 / V.Δ‖))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w910634 (hL : w001507) {C : ℝ}
+    (hU : ∀ W : WeierstrassCurve ℂ, W.Δ ≠ 0 →
+      w019722 W ≤ C * w019674 W ^ (-(1 / 6 : ℝ)) * (1 + log (w019674 W / ‖W.Δ‖)))
+    (V : WeierstrassCurve ℂ) (hV : V.Δ ≠ 0) :
+    log (max 1 ‖V.c₄ ^ 3 / V.Δ‖) + log (‖V.Δ‖ * w019722 V ^ 6) ≤
+      6 * log C + 6 * log (1 + log 1729 + log (max 1 ‖V.c₄ ^ 3 / V.Δ‖))</pre></details><div class="docstring"><p class="stmt">Combines the j-invariant bound with a height estimate to derive a logarithmic inequality_vojta_tower_bounds involving C_construction_and_lipschitz_estimates, c₄, and Δ.</p><p class="mean">Logarithmic height inequality_vojta_tower_bounds for Weierstrass curves.</p></div><div class="decl-meta small muted">lines 52–105 · proof 2091 B · sig 402 B · tags: height, logarithm, inequality, weierstrass</div></section><section class="decl" id="u30540" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u30540">sum_embeddings_log_bound</a><span class="pill private">private</span><code class="decl-old">w387988.w651125</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M24419.lean&amp;line=107">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma sum_embeddings_log_bound {F : Type} [Field F] [NumberField F] (x : F) :
+    ∑ σ : F →+* ℂ, log (max 1 ‖σ x‖) ≤ logHeight₁ x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w651125 {F : Type} [Field F] [NumberField F] (x : F) :
+    ∑ σ : F →+* ℂ, log (max 1 ‖σ x‖) ≤ logHeight₁ x</pre></details><div class="docstring"><p class="stmt">The sum of log(max(1,‖σ(x_algebraic_group_decomposition)‖)) over all embeddings σ of a number field_witt_vector_filtration_main F into ℂ is bounded by the logHeight of x.</p><p class="mean">Bounds sum of archimedean valuations by the height.</p></div><div class="decl-meta small muted">lines 107–121 · proof 722 B · sig 137 B · tags: height, number field, embedding, archimedean</div></section><section class="decl" id="u30541" data-kind="lemma"><div class="decl-head"><span class="kind-pill kind-lemma">lemma</span><a class="decl-name" href="#u30541">log_sum_inequality_valuation_height_bounds_5</a><span class="pill private">private</span><code class="decl-old">w387988.w746303</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M24419.lean&amp;line=123">source ↗</a></div><pre class="sig lean-code" data-lean="1">private lemma log_sum_inequality_valuation_height_bounds_5 {ι : Type} (s : Finset ι) (hs : s.Nonempty)
+    (y : ι → ℝ) (hy : ∀ i ∈ s, 0 &lt; y i) :
+    ∑ i ∈ s, log (y i) ≤ s.card * log ((∑ i ∈ s, y i) / s.card)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private lemma w746303 {ι : Type} (s : Finset ι) (hs : s.Nonempty)
+    (y : ι → ℝ) (hy : ∀ i ∈ s, 0 &lt; y i) :
+    ∑ i ∈ s, log (y i) ≤ s.card * log ((∑ i ∈ s, y i) / s.card)</pre></details><div class="docstring"><p class="stmt">For positive reals y_i indexed by a finite set, the sum of their logs is at_matrix_step_filtration_foundations most the cardinality times the log of their arithmetic mean.</p><p class="mean">Jensen-type inequality_vojta_tower_bounds: sum of logs bounded by log of mean.</p></div><div class="decl-meta small muted">lines 123–135 · proof 561 B · sig 193 B · tags: inequality, logarithm, arithmetic mean</div></section><section class="decl" id="u30542" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u30542">main_result_24419</a><code class="decl-old">w387988.w521104</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M24419.lean&amp;line=137">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_result_24419 : conjecture_chain_a_b_c</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w521104 : w604551</pre></details><div class="docstring"><p class="stmt">Establishes the main theorem conjecture_chain_a_b_c combining the height and Weierstrass curve estimates.</p><p class="mean">Top-level result on heights of elliptic curves.</p></div><div class="decl-meta small muted">lines 137–193 · proof 3115 B · sig 26 B · tags: main theorem, height, weierstrass curve</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u30538" data-anchor="u30538">j_invariant_norm_bounds</a><a href="#u30539" data-anchor="u30539">log_height_inequality_valuation_height_bounds_5</a><a href="#u30540" data-anchor="u30540">sum_embeddings_log_bound</a><a href="#u30541" data-anchor="u30541">log_sum_inequality_valuation_height_bounds_5</a><a href="#u30542" data-anchor="u30542">main_result_24419</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

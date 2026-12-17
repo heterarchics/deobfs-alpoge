@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exp_bound_sum_lower_bound.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exp_bound_sum_lower_bound.lean (project-09; old path P/M08193.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-09" data-file="P/M08193.lean" data-proposed="Modules/exp_bound_sum_lower_bound.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-09/index.html">project-09</a><span class="sep">/</span><span class="current">Modules/exp_bound_sum_lower_bound.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exp_bound_sum_lower_bound.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-09&file=P/M08193.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-09/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exp_bound_sum_lower_bound.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M08193.lean</code> · old module <code>P.M08193</code> · proposed module <code>Modules.exp_bound_sum_lower_bound</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">156 lines</span>
+    <span class="pill">9,475 bytes</span>
+    <span class="pill">2 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M08193.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-09/Modules/specialize_coefficients_number_field_p_adic_transfer.html">Modules/specialize_coefficients_number_field_p_adic_transfer.lean</a> <span class="small muted">old: P/M16869.lean</span></li><li><a href="../../../docs/project-09/Modules/place_bounded_by_exp_height.html">Modules/place_bounded_by_exp_height.lean</a> <span class="small muted">old: P/M84101.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-09/Modules/sum_infinite_places_mult_eq_finrank.html">Modules/sum_infinite_places_mult_eq_finrank.lean</a> <span class="small muted">old: P/M30125.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u10139"><span class="mini-kind">theorem</span> exp_bound_sum_lower_bound</a></li><li><a href="#u10140"><span class="mini-kind">theorem</span> height_inequality_with_log_terms</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u10139" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10139">exp_bound_sum_lower_bound</a><code class="decl-old">w439130.V.v801307.w162509.w203496</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M08193.lean&amp;line=16">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exp_bound_sum_lower_bound {φ : Type} [Fintype φ] (v : InfinitePlace F) (t : φ → F) (f₀ : φ) (c : ℝ)
+    (h0 : Real.exp c ≤ v (t f₀)) (h1 : ∀ f ≠ f₀, v (t f) ≤ Real.exp c / (2 * Fintype.card φ)) :
+    Real.exp c / 2 ≤ v (∑ f, t f)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w203496 {φ : Type} [Fintype φ] (v : InfinitePlace F) (t : φ → F) (f₀ : φ) (c : ℝ)
+    (h0 : Real.exp c ≤ v (t f₀)) (h1 : ∀ f ≠ f₀, v (t f) ≤ Real.exp c / (2 * Fintype.card φ)) :
+    Real.exp c / 2 ≤ v (∑ f, t f)</pre></details><div class="docstring"><p class="stmt">If one term has valuation ≥ exp(c) and others are small, then the sum has valuation ≥ exp(c)/2.</p><p class="mean">Provides a lower bound on the valuation of a sum from individual bounds.</p></div><div class="decl-meta small muted">lines 16–39 · proof 1250 B · sig 247 B · tags: valuation, inequality, infinite-place</div></section><section class="decl" id="u10140" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u10140">height_inequality_with_log_terms</a><code class="decl-old">w439130.V.v801307.w162509.w039206</code><a class="decl-src" href="../../../source.html?project=project-09&amp;file=P/M08193.lean&amp;line=41">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem height_inequality_with_log_terms {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) (z : φ → ζ → F)
+    (β : φ → F) (a : InfinitePlace F → φ) (b : FinitePlace F → φ)
+    (hzb : ∀ (w : FinitePlace F) i, w (z (b w) i) ≤ 1) (hβ : ∀ f, β f ≠ 0) (Θ E : F) (hΘ : Θ ≠ 0)
+    (hE : E ≠ 0) (n&#x27; : φ → 𝓞 F) (hn&#x27; : ∀ f, n&#x27; f ≠ 0) (m : φ → Option ζ → 𝓞 F)
+    (hm0 : ∀ f, m f none = n&#x27; f) (hm : ∀ f i, (m f (some i) : F) = n&#x27; f * z f i)
+    (L₀ : 𝓞 F) (L : φ → 𝓞 F) (w706792 : (L₀ : F) = E * Θ) (hL : ∀ f, (L f : F) = E * n&#x27; f ^ A / β f)
+    (w916375 : Ideal (𝓞 F))
+    (w391890 : Ideal.absNorm (Ideal.span (Set.range fun o : Option φ =&gt; Option.elim o L₀ L)) *
+      Ideal.absNorm w916375 = Ideal.absNorm (Ideal.span {L₀})) :
+    ∑ v : InfinitePlace F, v.mult * (Real.log (v Θ) + Real.log (v (β (a v)))) + logarithmic_height_sum_diophantine_approximation_framework_2 β a b
+      - A * ∑ f, Real.log (Ideal.absNorm (Ideal.span (Set.range (m f)))) ≤
+      Real.log (Ideal.absNorm w916375)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w039206 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) (z : φ → ζ → F)
+    (β : φ → F) (a : InfinitePlace F → φ) (b : FinitePlace F → φ)
+    (hzb : ∀ (w : FinitePlace F) i, w (z (b w) i) ≤ 1) (hβ : ∀ f, β f ≠ 0) (Θ E : F) (hΘ : Θ ≠ 0)
+    (hE : E ≠ 0) (n&#x27; : φ → 𝓞 F) (hn&#x27; : ∀ f, n&#x27; f ≠ 0) (m : φ → Option ζ → 𝓞 F)
+    (hm0 : ∀ f, m f none = n&#x27; f) (hm : ∀ f i, (m f (some i) : F) = n&#x27; f * z f i)
+    (L₀ : 𝓞 F) (L : φ → 𝓞 F) (w706792 : (L₀ : F) = E * Θ) (hL : ∀ f, (L f : F) = E * n&#x27; f ^ A / β f)
+    (w916375 : Ideal (𝓞 F))
+    (w391890 : Ideal.absNorm (Ideal.span (Set.range fun o : Option φ =&gt; Option.elim o L₀ L)) *
+      Ideal.absNorm w916375 = Ideal.absNorm (Ideal.span {L₀})) :
+    ∑ v : InfinitePlace F, v.mult * (Real.log (v Θ) + Real.log (v (β (a v)))) + w136331 β a b
+      - A * ∑ f, Real.log (Ideal.absNorm (Ideal.span (Set.range (m f)))) ≤
+      Real.log (Ideal.absNorm w916375)</pre></details><div class="docstring"><p class="stmt">A sum of logarithmic terms involving valuations, β, and ideals is bounded above by the log absolute norm of an ideal.</p><p class="mean">A key height or Arakelov-theoretic inequality_vojta_tower_bounds bounding logarithmic contributions.</p></div><div class="decl-meta small muted">lines 41–157 · proof 6633 B · sig 994 B · tags: height, inequality, arithmetic-geometry, logarithm</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u10139" data-anchor="u10139">exp_bound_sum_lower_bound</a><a href="#u10140" data-anchor="u10140">height_inequality_with_log_terms</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

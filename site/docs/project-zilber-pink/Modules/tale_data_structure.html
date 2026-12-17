@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/tale_data_structure.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/tale_data_structure.lean (project-zilber-pink; old path P/M71388.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zilber-pink" data-file="P/M71388.lean" data-proposed="Modules/tale_data_structure.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zilber-pink/index.html">project-zilber-pink</a><span class="sep">/</span><span class="current">Modules/tale_data_structure.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/tale_data_structure.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zilber-pink&file=P/M71388.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zilber-pink/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/tale_data_structure.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M71388.lean</code> · old module <code>P.M71388</code> · proposed module <code>Modules.tale_data_structure</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">64 lines</span>
+    <span class="pill">5,359 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/tale_lifting_condition.html">Modules/tale_lifting_condition.lean</a> <span class="small muted">old: P/M99124.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zilber-pink/Modules/lift_proportionality_property.html">Modules/lift_proportionality_property.lean</a> <span class="small muted">old: P/M38193.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Structures, classes and inductives <span class="count">3</span></h3><ul><li><a href="#u341179"><span class="mini-kind">structure</span> tale_data_structure</a></li><li><a href="#u341180"><span class="mini-kind">structure</span> good_cover_properties</a></li><li><a href="#u341181"><span class="mini-kind">structure</span> adic_lift_properties</a></li></ul></div><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u341182"><span class="mini-kind">def</span> main_conjecture_statement_adic_valuation_splitting</a></li><li><a href="#u341183"><span class="mini-kind">def</span> p_adic_group_card_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u341179" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u341179">tale_data_structure</a><code class="decl-old">w581521.w933418.w132440</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M71388.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure tale_data_structure where
+  R : Type
+  [ring : CommRing R]
+  dom : IsDomain R
+  o : 𝓞 K →+* R
+  un : IsUnit (N : R)
+  t : Fin s.m → R
+  w368920 : (eval₂Hom o t).Etale
+  d : Fin s.m → Derivation ℤ R R
+  dt : ∀ i j, d i (t j) = if i = j then 1 else 0
+  A : Fin s.m → vec s.N R
+  w642268 : ∀ i j a, d i (A j a) - d j (A i a) = (ad s.L R (A i) *ᵥ A j) a
+  w076561 : IsUnit (Matrix.of fun i j =&gt; A i (s.low j).1).det
+  i : Fin (C.r 3)
+  f : Fin (C.r 3) → R
+  w344779 : ∃ T ∈ C.𝒯 3, ∀ j ∈ T, IsUnit (f j)
+  eta : ∃ h : Rˣ, h.1 ∈ Subring.closure (Set.range o ∪ Set.range f) ∧
+    (Subring.closure (insert h⁻¹.1 (Set.range o ∪ Set.range f))).subtype.Etale
+  w662836 : (R →+* ℂ) → vec D.n ℝ → Matrix (Fin s.N) (Fin D.n) ℂ → Prop
+  all : ∀ x, (∃ y E, w662836 x y E) ↔ ∀ a, x (o a) = (a : K)
+  fr : ∀ x y E, w662836 x y E → y ∈ D.X ∧ Frame s y E ∧ (∀ j, x (f j) * C.θ 3 y i = C.θ 3 y j) ∧ ∀ y&#x27; E&#x27;, w662836 x y&#x27; E&#x27; ↔
+    ∃ γ ∈ D.w499190 3, y&#x27; = v089970 γ y ∧ E&#x27; * γ.1.map (Int.cast : ℤ → ℂ) = E
+  w513605 : ∀ x y E w, w662836 x y E → D.w676963 w → w 0 = y → ∃ (ξ : ℂ → R →+* ℂ) (F : ℂ → Matrix (Fin s.N) (Fin D.n) ℂ), ξ 0 = x ∧ F 0 = E ∧
+    ∀ᶠ z in nhds (0 : ℂ), w662836 (ξ z) (w z) (F z) ∧ (∀ h, DifferentiableAt ℂ (ξ · h) z) ∧ ∀ c k, HasDerivAt (F · c k)
+      ((ad s.L ℂ (∑ j, deriv (ξ · (t j)) z • fun c&#x27; =&gt; ξ z (A j c&#x27;)) * F z) c k) z</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w132440 where
+  R : Type
+  [ring : CommRing R]
+  dom : IsDomain R
+  o : 𝓞 K →+* R
+  un : IsUnit (N : R)
+  t : Fin s.m → R
+  w368920 : (eval₂Hom o t).Etale
+  d : Fin s.m → Derivation ℤ R R
+  dt : ∀ i j, d i (t j) = if i = j then 1 else 0
+  A : Fin s.m → w295602 s.N R
+  w642268 : ∀ i j a, d i (A j a) - d j (A i a) = (ad s.L R (A i) *ᵥ A j) a
+  w076561 : IsUnit (Matrix.of fun i j =&gt; A i (s.low j).1).det
+  i : Fin (C.r 3)
+  f : Fin (C.r 3) → R
+  w344779 : ∃ T ∈ C.𝒯 3, ∀ j ∈ T, IsUnit (f j)
+  eta : ∃ h : Rˣ, h.1 ∈ Subring.closure (Set.range o ∪ Set.range f) ∧
+    (Subring.closure (insert h⁻¹.1 (Set.range o ∪ Set.range f))).subtype.Etale
+  w662836 : (R →+* ℂ) → w295602 D.n ℝ → Matrix (Fin s.N) (Fin D.n) ℂ → Prop
+  all : ∀ x, (∃ y E, w662836 x y E) ↔ ∀ a, x (o a) = (a : K)
+  fr : ∀ x y E, w662836 x y E → y ∈ D.X ∧ Frame s y E ∧ (∀ j, x (f j) * C.θ 3 y i = C.θ 3 y j) ∧ ∀ y&#x27; E&#x27;, w662836 x y&#x27; E&#x27; ↔
+    ∃ γ ∈ D.w499190 3, y&#x27; = v089970 γ y ∧ E&#x27; * γ.1.map (Int.cast : ℤ → ℂ) = E
+  w513605 : ∀ x y E w, w662836 x y E → D.w676963 w → w 0 = y → ∃ (ξ : ℂ → R →+* ℂ) (F : ℂ → Matrix (Fin s.N) (Fin D.n) ℂ), ξ 0 = x ∧ F 0 = E ∧
+    ∀ᶠ z in nhds (0 : ℂ), w662836 (ξ z) (w z) (F z) ∧ (∀ h, DifferentiableAt ℂ (ξ · h) z) ∧ ∀ c k, HasDerivAt (F · c k)
+      ((ad s.L ℂ (∑ j, deriv (ξ · (t j)) z • fun c&#x27; =&gt; ξ z (A j c&#x27;)) * F z) c k) z</pre></details><div class="docstring"><p class="stmt">A structure encoding étale algebras, derivations, frames, and analytic continuation data over a commutative ring R.</p><p class="mean">Bundles together étale-algebra, derivation, and analytic continuation data for p-adic Hodge theory.</p></div><div class="decl-meta small muted">lines 10–34 · sig 1499 B · tags: etale, derivation, p_adic, structure</div></section><section class="decl" id="u341180" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u341180">good_cover_properties</a><code class="decl-old">w581521.w933418.w176095</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M71388.lean&amp;line=38">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure good_cover_properties (𝒢 : Set (tale_data_structure C s K N)) : Prop where
+  fin : 𝒢.Finite ∧ FiniteDimensional ℚ K ∧ C.ζ 3 ∈ K
+  gen : ∀ y ∈ D.X, ∃ g ∈ 𝒢, ∃ x E, g.w662836 x y E
+  w511153 : ∀ p : ℕ, p.Prime → ¬ p ∣ N → ∀ (v : v921748 p) y, has_good_index v C y → ∃ g ∈ 𝒢, ∃ x E, g.w662836 x y E ∧ ∀ r, x r ∈ v.V
+  w670872 : ∀ g ∈ 𝒢, ∀ g&#x27; ∈ 𝒢, ∀ (σ : ℂ ≃+* ℂ) d α β x x&#x27; y y&#x27; E E&#x27; F F&#x27; u u&#x27; (c : w427199 s.N ℂ), (∀ a ∈ K, σ a = a) → w940399 D D d α →
+    C.is_Galois_equivariant_pair σ y y&#x27; u → C.is_Galois_equivariant_pair σ (v159054 α y) (v159054 β y&#x27;) u&#x27; → w502244 u u&#x27; α β → g.w662836 x y E → g&#x27;.w662836 x&#x27; (v159054 α y) E&#x27; →
+    g.w662836 (σ.toRingHom.comp x) y&#x27; F → g&#x27;.w662836 (σ.toRingHom.comp x&#x27;) (v159054 β y&#x27;) F&#x27; → E&#x27; * v083616 α = c * E → F&#x27; * v083616 β = c.map σ * F
+  int : ∀ p : ℕ, p.Prime → ¬ p ∣ N → ∀ (v : v921748 p), ∀ d ∈ w015331 D.n p, ∀ g ∈ 𝒢, ∀ g&#x27; ∈ 𝒢, ∀ α x x&#x27; y E E&#x27; (c : w427199 s.N ℂ),
+    w940399 D D d α → g.w662836 x y E → g&#x27;.w662836 x&#x27; (v159054 α y) E&#x27; → (∀ r, x r ∈ v.V) → (∀ r, x&#x27; r ∈ v.V) → E&#x27; * v083616 α = c * E → ∀ i j, c i j ∈ v.V</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w176095 (𝒢 : Set (w132440 C s K N)) : Prop where
+  fin : 𝒢.Finite ∧ FiniteDimensional ℚ K ∧ C.ζ 3 ∈ K
+  gen : ∀ y ∈ D.X, ∃ g ∈ 𝒢, ∃ x E, g.w662836 x y E
+  w511153 : ∀ p : ℕ, p.Prime → ¬ p ∣ N → ∀ (v : v921748 p) y, w605271 v C y → ∃ g ∈ 𝒢, ∃ x E, g.w662836 x y E ∧ ∀ r, x r ∈ v.V
+  w670872 : ∀ g ∈ 𝒢, ∀ g&#x27; ∈ 𝒢, ∀ (σ : ℂ ≃+* ℂ) d α β x x&#x27; y y&#x27; E E&#x27; F F&#x27; u u&#x27; (c : w427199 s.N ℂ), (∀ a ∈ K, σ a = a) → w940399 D D d α →
+    C.w180751 σ y y&#x27; u → C.w180751 σ (v159054 α y) (v159054 β y&#x27;) u&#x27; → w502244 u u&#x27; α β → g.w662836 x y E → g&#x27;.w662836 x&#x27; (v159054 α y) E&#x27; →
+    g.w662836 (σ.toRingHom.comp x) y&#x27; F → g&#x27;.w662836 (σ.toRingHom.comp x&#x27;) (v159054 β y&#x27;) F&#x27; → E&#x27; * v083616 α = c * E → F&#x27; * v083616 β = c.map σ * F
+  int : ∀ p : ℕ, p.Prime → ¬ p ∣ N → ∀ (v : v921748 p), ∀ d ∈ w015331 D.n p, ∀ g ∈ 𝒢, ∀ g&#x27; ∈ 𝒢, ∀ α x x&#x27; y E E&#x27; (c : w427199 s.N ℂ),
+    w940399 D D d α → g.w662836 x y E → g&#x27;.w662836 x&#x27; (v159054 α y) E&#x27; → (∀ r, x r ∈ v.V) → (∀ r, x&#x27; r ∈ v.V) → E&#x27; * v083616 α = c * E → ∀ i j, c i j ∈ v.V</pre></details><div class="docstring"><p class="stmt">A structure asserting a finite set of étale data covers X, with compatibility under Galois and p-adic conditions.</p><p class="mean">Defines a good cover with Galois-equivariance_probabilistic_independence_bounds and integrality conditions for étale patches.</p></div><div class="decl-meta small muted">lines 38–46 · sig 1194 B · tags: cover, galois, etale, p_adic</div></section><section class="decl" id="u341181" data-kind="structure"><div class="decl-head"><span class="kind-pill kind-structure">structure</span><a class="decl-name" href="#u341181">adic_lift_properties</a><code class="decl-old">w581521.w933418.w842727</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M71388.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">structure adic_lift_properties (𝒢 : Set (tale_data_structure C s K N)) (δ : w427199 D.n ℚ) (𝒜 : ∀ M, Set (w289150 v C s M))
+    (Φ : ∀ {M} (a : w289150 v C s M), (a.R →+* a.R) → w427199 s.N a.R) : Prop extends coherent_family_structure v C s H δ 𝒜 Φ where
+  w700060 : ∀ g ∈ 𝒢, ∀ (x : g.R →+* v.V) y E, g.w662836 (v.V.subtype.comp x) y E → ∃ a ∈ 𝒜 3, ∃ (j : g.R →+* a.R) (x&#x27; : a.R →+* v.V),
+    x&#x27;.comp j = x ∧ (∀ i, j (g.t i) = a.t i ∧ ∀ c, j (g.A i c) = a.A i c) ∧ (∀ r, ∃ r₀, (p : a.R) ∣ r - j r₀) ∧
+      ∀ ξ y&#x27; E&#x27;, a.w662836 ξ y&#x27; E&#x27; ↔ g.w662836 (v.V.subtype.comp (ξ.comp j)) y&#x27; E&#x27;
+  w955998 : ∀ a ∈ 𝒜 3, ∀ b ∈ 𝒜 3, ∀ i f f&#x27;, v209447 a i f → v209447 b i f&#x27; → ∀ (A : Type) [CommRing A] (ξ : a.R →+* A) (w005195 : b.R →+* A),
+    IsAdicComplete (Ideal.span {(p : A)}) A → IsDomain (A ⧸ Ideal.span {(p : A)}) → (∀ j, ξ (f j) = w005195 (f&#x27; j)) →
+    ∃ c ∈ 𝒜 3, ∃ η η&#x27; g g&#x27; ζ, Over c a η g 1 ∧ Over c b η&#x27; g&#x27; 1 ∧ RingHom.comp ζ η = ξ ∧ RingHom.comp ζ η&#x27; = w005195</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">structure w842727 (𝒢 : Set (w132440 C s K N)) (δ : w427199 D.n ℚ) (𝒜 : ∀ M, Set (w289150 v C s M))
+    (Φ : ∀ {M} (a : w289150 v C s M), (a.R →+* a.R) → w427199 s.N a.R) : Prop extends w768955 v C s H δ 𝒜 Φ where
+  w700060 : ∀ g ∈ 𝒢, ∀ (x : g.R →+* v.V) y E, g.w662836 (v.V.subtype.comp x) y E → ∃ a ∈ 𝒜 3, ∃ (j : g.R →+* a.R) (x&#x27; : a.R →+* v.V),
+    x&#x27;.comp j = x ∧ (∀ i, j (g.t i) = a.t i ∧ ∀ c, j (g.A i c) = a.A i c) ∧ (∀ r, ∃ r₀, (p : a.R) ∣ r - j r₀) ∧
+      ∀ ξ y&#x27; E&#x27;, a.w662836 ξ y&#x27; E&#x27; ↔ g.w662836 (v.V.subtype.comp (ξ.comp j)) y&#x27; E&#x27;
+  w955998 : ∀ a ∈ 𝒜 3, ∀ b ∈ 𝒜 3, ∀ i f f&#x27;, v209447 a i f → v209447 b i f&#x27; → ∀ (A : Type) [CommRing A] (ξ : a.R →+* A) (w005195 : b.R →+* A),
+    IsAdicComplete (Ideal.span {(p : A)}) A → IsDomain (A ⧸ Ideal.span {(p : A)}) → (∀ j, ξ (f j) = w005195 (f&#x27; j)) →
+    ∃ c ∈ 𝒜 3, ∃ η η&#x27; g g&#x27; ζ, Over c a η g 1 ∧ Over c b η&#x27; g&#x27; 1 ∧ RingHom.comp ζ η = ξ ∧ RingHom.comp ζ η&#x27; = w005195</pre></details><div class="docstring"><p class="stmt">Extends a base_lift_frame_transfer structure with conditions for lifting étale data to adic completions and finding common refinements.</p><p class="mean">Encodes adic lifting and common refinement properties for étale algebras.</p></div><div class="decl-meta small muted">lines 49–56 · sig 1060 B · tags: adic, lifting, etale, refinement</div></section><section class="decl" id="u341182" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u341182">main_conjecture_statement_adic_valuation_splitting</a><code class="decl-old">w581521.w933418.w769818</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M71388.lean&amp;line=58">source ↗</a></div><pre class="sig lean-code" data-lean="1">def main_conjecture_statement_adic_valuation_splitting (S : w911996) : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w769818 (S : w911996) : Prop</pre></details><div class="docstring"><p class="stmt">A large Prop asserting existence of étale covers, adic completions, and compatible systems for all parameters satisfying given hypotheses.</p><p class="mean">States the main conjecture or theorem requiring étale-local constructions with p-adic control.</p></div><div class="decl-meta small muted">lines 58–63 · proof 754 B · sig 33 B · tags: conjecture, etale, p_adic, existence</div></section><section class="decl" id="u341183" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u341183">p_adic_group_card_bound</a><code class="decl-old">w581521.w933418.w744272</code><a class="decl-src" href="../../../source.html?project=project-zilber-pink&amp;file=P/M71388.lean&amp;line=65">source ↗</a></div><pre class="sig lean-code" data-lean="1">def p_adic_group_card_bound : Prop</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">def w744272 : Prop</pre></details><div class="docstring"><p class="stmt">For prime p &gt; c, unit ϖ, and ν satisfying weight constraints, the encard of a certain set of translates is less than 2*p^|s|.</p><p class="mean">Cardinality bound on p-adic group translates arising in a sieve argument.</p></div><div class="decl-meta small muted">lines 65–68 · proof 415 B · sig 19 B · tags: p-adic, cardinality, sieve, group-theory</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Structures, classes and inductives</span><a href="#u341179" data-anchor="u341179">tale_data_structure</a><a href="#u341180" data-anchor="u341180">good_cover_properties</a><a href="#u341181" data-anchor="u341181">adic_lift_properties</a></div><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u341182" data-anchor="u341182">main_conjecture_statement_adic_valuation_splitting</a><a href="#u341183" data-anchor="u341183">p_adic_group_card_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

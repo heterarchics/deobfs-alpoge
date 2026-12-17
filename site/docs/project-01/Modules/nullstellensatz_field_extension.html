@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/nullstellensatz_field_extension.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/nullstellensatz_field_extension.lean (project-01; old path P/M04967.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M04967.lean" data-proposed="Modules/nullstellensatz_field_extension.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/nullstellensatz_field_extension.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/nullstellensatz_field_extension.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M04967.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/nullstellensatz_field_extension.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M04967.lean</code> · old module <code>P.M04967</code> · proposed module <code>Modules.nullstellensatz_field_extension</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">70 lines</span>
+    <span class="pill">4,174 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/linear_indep_implies_nonsingular_minor.html">Modules/linear_indep_implies_nonsingular_minor.lean</a> <span class="small muted">old: P/M72033.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/implication_chain_auxiliary_to_bounded_degree.html">Modules/implication_chain_auxiliary_to_bounded_degree.lean</a> <span class="small muted">old: P/M73016.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u6158"><span class="mini-kind">theorem</span> nullstellensatz_field_extension</a></li><li><a href="#u6159"><span class="mini-kind">theorem</span> euler_relation_jacobian_vanishing</a></li><li><a href="#u6160"><span class="mini-kind">theorem</span> rel_equality_under_weight_constraints</a></li><li><a href="#u6161"><span class="mini-kind">theorem</span> weight_relation_converse</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u6158" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6158">nullstellensatz_field_extension</a><code class="decl-old">w675311.E.w927262.null</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M04967.lean&amp;line=10">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem null {k K ι : Type} [Field k] [IsAlgClosed k] [Field K] {N : ℕ} (H : ι → v288669 N k) (f : v288669 N k)
+    (h : ∀ x : Fin N → k, x ≠ 0 → (∀ i, eval x (H i) = 0) → eval x f = 0) (φ : k →+* K) (x : Fin N → K) (h0 : x ≠ 0)
+    (hx : ∀ i, eval₂ φ x (H i) = 0) : eval₂ φ x f = 0</pre><div class="docstring"><p class="stmt">If a polynomial f vanishes on all common zeros of H over k_flat_polynomial_setup, then f also vanishes at_matrix_step_filtration_foundations any common zero of H over an extension field_witt_vector_filtration_main K via a ring homomorphism.</p><p class="mean">Nullstellensatz-type transfer from k_flat_polynomial_setup to extension field_witt_vector_filtration_main K.</p></div><div class="decl-meta small muted">lines 10–26 · proof 691 B · sig 316 B · tags: nullstellensatz, algebraically_closed, field_extension</div></section><section class="decl" id="u6159" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6159">euler_relation_jacobian_vanishing</a><code class="decl-old">w675311.E.w927262.v833398</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M04967.lean&amp;line=31">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem euler_relation_jacobian_vanishing (gb : graded_system_axioms) (cr : w199437) (ci : characterization_ideal_saturation_main_theorems) (hS : strong_effective_nullstellensatz_c (N - (n + 1)) G) (hN : n + 1 ≤ N)
+    (hx : w662836 (gen G) φ x) (ι : Fin (N - (n + 1)) → J) (κ : Fin (N - (n + 1)) → Fin N) (μ : Fin N) (j : J) :
+    ∑ m, eval₂ φ x (pderiv m (G j)) * eval₂ φ x (w627130 (G ∘ ι) κ μ (X m)) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v833398 (gb : w274341) (cr : w199437) (ci : w820184) (hS : w802996 (N - (n + 1)) G) (hN : n + 1 ≤ N)
+    (hx : w662836 (gen G) φ x) (ι : Fin (N - (n + 1)) → J) (κ : Fin (N - (n + 1)) → Fin N) (μ : Fin N) (j : J) :
+    ∑ m, eval₂ φ x (pderiv m (G j)) * eval₂ φ x (w627130 (G ∘ ι) κ μ (X m)) = 0</pre></details><div class="docstring"><p class="stmt">Under Gröbner basis and Jacobian hypotheses, a weighted sum of products of partial derivatives and Jacobian entries vanishes at_matrix_step_filtration_foundations a common zero.</p><p class="mean">Establishes a vanishing Euler-type relation from Gröbner/Jacobian data.</p></div><div class="decl-meta small muted">lines 31–46 · proof 774 B · sig 325 B · tags: groebner_basis, jacobian, derivation, vanishing</div></section><section class="decl" id="u6160" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6160">rel_equality_under_weight_constraints</a><code class="decl-old">w675311.E.w927262.v455516</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M04967.lean&amp;line=48">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem rel_equality_under_weight_constraints (gb : graded_system_axioms) {γ : w915440 N n a A} (h : w487496 n a b e (gen G) γ) (hx : w662836 (gen G) φ x)
+    (w : Fin (n + 1) → Fin N → k) (hw : ∀ i j, ∑ m, eval₂ φ x (pderiv m (G j)) * w i m = 0) (l l&#x27; : Fin N)
+    (S S&#x27; : Fin a → Fin (n + 1) → Fin N) :
+    x l&#x27; ^ e * (∏ t, (Matrix.of fun i j =&gt; w i (S&#x27; t j)).det) * eval₂ φ x (γ l S) =
+      x l ^ e * (∏ t, (Matrix.of fun i j =&gt; w i (S t j)).det) * eval₂ φ x (γ l&#x27; S&#x27;)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v455516 (gb : w274341) {γ : w915440 N n a A} (h : w487496 n a b e (gen G) γ) (hx : w662836 (gen G) φ x)
+    (w : Fin (n + 1) → Fin N → k) (hw : ∀ i j, ∑ m, eval₂ φ x (pderiv m (G j)) * w i m = 0) (l l&#x27; : Fin N)
+    (S S&#x27; : Fin a → Fin (n + 1) → Fin N) :
+    x l&#x27; ^ e * (∏ t, (Matrix.of fun i j =&gt; w i (S&#x27; t j)).det) * eval₂ φ x (γ l S) =
+      x l ^ e * (∏ t, (Matrix.of fun i j =&gt; w i (S t j)).det) * eval₂ φ x (γ l&#x27; S&#x27;)</pre></details><div class="docstring"><p class="stmt">Under weight constraints, x_l&#x27;^e * det_growth_bound_algebra(M(S&#x27;)) * eval(γ l S) equals x_l^e * det_growth_bound_algebra(M(S)) * eval(γ l&#x27; S&#x27;).</p><p class="mean">Shows weighted determinant-evaluation products are invariant under index/selection changes.</p></div><div class="decl-meta small muted">lines 48–58 · proof 255 B · sig 460 B · tags: multilinear-algebra, determinant, weight-constraint</div></section><section class="decl" id="u6161" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u6161">weight_relation_converse</a><code class="decl-old">w675311.E.w927262.v037707</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M04967.lean&amp;line=60">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem weight_relation_converse (gb : graded_system_axioms) (ci : characterization_ideal_saturation_main_theorems) [IsAlgClosed k] {G : J → v288669 N k} {γ : w915440 N n a k}
+    (hS : strong_effective_nullstellensatz_c (N - (n + 1)) G) (hN : n + 1 ≤ N) (hγ : ∀ l S, (γ l S).IsHomogeneous (e + a * (n + 1) + b))
+    (h : ∀ x : Fin N → k, x ≠ 0 → (∀ j, eval x (G j) = 0) → (∃ l S, eval x (γ l S) ≠ 0) ∧
+      ∀ (ι : Fin (N - (n + 1)) → J) κ μ l l&#x27; S S&#x27;, eval x (rel e γ (G ∘ ι) κ μ l l&#x27; S S&#x27;) = 0) :
+    w487496 n a b e (gen G) γ</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v037707 (gb : w274341) (ci : w820184) [IsAlgClosed k] {G : J → v288669 N k} {γ : w915440 N n a k}
+    (hS : w802996 (N - (n + 1)) G) (hN : n + 1 ≤ N) (hγ : ∀ l S, (γ l S).IsHomogeneous (e + a * (n + 1) + b))
+    (h : ∀ x : Fin N → k, x ≠ 0 → (∀ j, eval x (G j) = 0) → (∃ l S, eval x (γ l S) ≠ 0) ∧
+      ∀ (ι : Fin (N - (n + 1)) → J) κ μ l l&#x27; S S&#x27;, eval x (rel e γ (G ∘ ι) κ μ l l&#x27; S S&#x27;) = 0) :
+    w487496 n a b e (gen G) γ</pre></details><div class="docstring"><p class="stmt">If G is generic, γ is homogeneous, and certain non-vanishing/vanishing conditions hold, then γ satisfies the weight relation w.r.t. G.</p><p class="mean">Provides a sufficient condition for a family to satisfy a weight relation.</p></div><div class="decl-meta small muted">lines 60–73 · proof 586 B · sig 475 B · tags: generic-polynomials, homogeneous, weight-relation</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u6158" data-anchor="u6158">nullstellensatz_field_extension</a><a href="#u6159" data-anchor="u6159">euler_relation_jacobian_vanishing</a><a href="#u6160" data-anchor="u6160">rel_equality_under_weight_constraints</a><a href="#u6161" data-anchor="u6161">weight_relation_converse</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

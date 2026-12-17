@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/collatz_from_degree6_holds.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/collatz_from_degree6_holds.lean (project-03; old path P/M82022.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-03" data-file="P/M82022.lean" data-proposed="Modules/collatz_from_degree6_holds.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-03/index.html">project-03</a><span class="sep">/</span><span class="current">Modules/collatz_from_degree6_holds.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/collatz_from_degree6_holds.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-03&file=P/M82022.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-03/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/collatz_from_degree6_holds.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M82022.lean</code> · old module <code>P.M82022</code> · proposed module <code>Modules.collatz_from_degree6_holds</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">48 lines</span>
+    <span class="pill">1,802 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-03/Modules/squarefree_degree2_transcendental_extension.html">Modules/squarefree_degree2_transcendental_extension.lean</a> <span class="small muted">old: P/M76072.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-03/Modules/growth_condition_on_G.html">Modules/growth_condition_on_G.lean</a> <span class="small muted">old: P/M67976.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u194792"><span class="mini-kind">theorem</span> squarefree_not_perfect_square</a></li><li><a href="#u194793"><span class="mini-kind">theorem</span> squarefree_implies_irreducible_quadratic_extension</a></li><li><a href="#u194794"><span class="mini-kind">theorem</span> degree_six_quadratic_extension_bivariate_bound</a></li><li><a href="#u194795"><span class="mini-kind">theorem</span> quadratic_extension_zero_set_equals_root_graph</a></li><li><a href="#u194796"><span class="mini-kind">theorem</span> collatz_from_degree6_holds</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u194792" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u194792">squarefree_not_perfect_square</a><span class="pill private">private</span><code class="decl-old">w387988.w623502.w012753</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M82022.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem squarefree_not_perfect_square {f g : ℚ[X]} (hf : Squarefree f) (hd : 0 &lt; f.natDegree) :
+    g ^ 2 ≠ f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w012753 {f g : ℚ[X]} (hf : Squarefree f) (hd : 0 &lt; f.natDegree) :
+    g ^ 2 ≠ f</pre></details><div class="docstring"><p class="stmt">If f ∈ ℚ[X] is squarefree with positive degree, then no g ∈ ℚ[X] satisfies g² = f.</p><p class="mean">A squarefree polynomial cannot be a perfect square.</p></div><div class="decl-meta small muted">lines 13–18 · proof 116 B · sig 100 B · tags: polynomial, squarefree, irreducibility</div></section><section class="decl" id="u194793" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u194793">squarefree_implies_irreducible_quadratic_extension</a><span class="pill private">private</span><code class="decl-old">w387988.w623502.w019423</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M82022.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem squarefree_implies_irreducible_quadratic_extension {f : ℚ[X]} (hf : Squarefree f) (hd : 0 &lt; f.natDegree) :
+    Irreducible (X ^ 2 - C f : ℚ[X][X])</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w019423 {f : ℚ[X]} (hf : Squarefree f) (hd : 0 &lt; f.natDegree) :
+    Irreducible (X ^ 2 - C f : ℚ[X][X])</pre></details><div class="docstring"><p class="stmt">If f ∈ ℚ[X] is squarefree with positive degree, then X² - f is irreducible in ℚ[X][X].</p><p class="mean">Squarefree polynomials yield irreducible quadratic extensions.</p></div><div class="decl-meta small muted">lines 20–28 · proof 425 B · sig 124 B · tags: polynomial, irreducibility, field extension</div></section><section class="decl" id="u194794" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u194794">degree_six_quadratic_extension_bivariate_bound</a><span class="pill private">private</span><code class="decl-old">w387988.w623502.w734648</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M82022.lean&amp;line=30">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem degree_six_quadratic_extension_bivariate_bound {f : ℚ[X]} (hf : f.natDegree = 6) :
+    w027929 (X ^ 2 - C f : ℚ[X][X]) 6</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w734648 {f : ℚ[X]} (hf : f.natDegree = 6) :
+    w027929 (X ^ 2 - C f : ℚ[X][X]) 6</pre></details><div class="docstring"><p class="stmt">For f ∈ ℚ[X] of degree 6, the bivariate polynomial X² - f has degree at_matrix_step_filtration_foundations most 6 in each variable.</p><p class="mean">Establishes a degree bound for a specific bivariate polynomial arising from degree-6 extensions.</p></div><div class="decl-meta small muted">lines 30–35 · proof 139 B · sig 102 B · tags: polynomial degree, bivariate polynomials, field extensions</div></section><section class="decl" id="u194795" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u194795">quadratic_extension_zero_set_equals_root_graph</a><span class="pill private">private</span><code class="decl-old">w387988.w623502.w296859</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M82022.lean&amp;line=37">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem quadratic_extension_zero_set_equals_root_graph (f : ℚ[X]) :
+    {p : ℚ × ℚ | (X ^ 2 - C f : ℚ[X][X]).evalEval p.1 p.2 = 0} = mth_root_graph_set 2 f</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w296859 (f : ℚ[X]) :
+    {p : ℚ × ℚ | (X ^ 2 - C f : ℚ[X][X]).evalEval p.1 p.2 = 0} = w622199 2 f</pre></details><div class="docstring"><p class="stmt">The zero set of X² - f under iterated evaluation equals the set of pairs (x_algebraic_group_decomposition,y) satisfying y² = f(x_algebraic_group_decomposition).</p><p class="mean">Identifies the vanishing locus of a quadratic bivariate polynomial with an m-th root graph set.</p></div><div class="decl-meta small muted">lines 37–41 · proof 57 B · sig 123 B · tags: algebraic sets, zero sets, polynomial evaluation</div></section><section class="decl" id="u194796" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u194796">collatz_from_degree6_holds</a><code class="decl-old">w387988.w623502.w166619</code><a class="decl-src" href="../../../source.html?project=project-03&amp;file=P/M82022.lean&amp;line=43">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem collatz_from_degree6_holds : collatz_from_degree6_hypotheses</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w166619 : w745541</pre></details><div class="docstring"><p class="stmt">The proposition collatz_from_degree6 holds_free_lattice_evaluation, connecting the degree-6 polynomial property to an opaque sequence property at_matrix_step_filtration_foundations index 7.</p><p class="mean">Derives a Collatz-type result from the degree-6 bivariate polynomial framework.</p></div><div class="decl-meta small muted">lines 43–52 · proof 423 B · sig 26 B · tags: collatz, polynomial degree, opaque deduction</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u194792" data-anchor="u194792">squarefree_not_perfect_square</a><a href="#u194793" data-anchor="u194793">squarefree_implies_irreducible_quadratic_extension</a><a href="#u194794" data-anchor="u194794">degree_six_quadratic_extension_bivariate_bound</a><a href="#u194795" data-anchor="u194795">quadratic_extension_zero_set_equals_root_graph</a><a href="#u194796" data-anchor="u194796">collatz_from_degree6_holds</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/power_series_log_derivative.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/power_series_log_derivative.lean (project-04; old path P/M74496.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-04" data-file="P/M74496.lean" data-proposed="Modules/power_series_log_derivative.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-04/index.html">project-04</a><span class="sep">/</span><span class="current">Modules/power_series_log_derivative.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/power_series_log_derivative.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-04&file=P/M74496.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-04/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/power_series_log_derivative.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M74496.lean</code> · old module <code>P.M74496</code> · proposed module <code>Modules.power_series_log_derivative</code></p>
+  <div class="module-badges">
+    <span class="pill">7 declarations</span>
+    <span class="pill">56 lines</span>
+    <span class="pill">2,401 bytes</span>
+    <span class="pill">0 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><p class="small muted">No internal imports.</p><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib.RingTheory.PowerSeries.Derivative</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-04/Modules/log_coefficient_of_unit_one_minus_cXk.html">Modules/log_coefficient_of_unit_one_minus_cXk.lean</a> <span class="small muted">old: P/M42823.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Definitions and abbreviations <span class="count">2</span></h3><ul><li><a href="#u204264"><span class="mini-kind">def</span> power_series_log_derivative</a></li><li><a href="#u204268"><span class="mini-kind">def</span> log_derivative_monoid_hom</a></li></ul></div><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u204265"><span class="mini-kind">theorem</span> log_derivative_factorization</a></li><li><a href="#u204266"><span class="mini-kind">theorem</span> log_derivative_additive</a></li><li><a href="#u204267"><span class="mini-kind">theorem</span> log_derivative_one_zero</a></li><li><a href="#u204269"><span class="mini-kind">theorem</span> log_derivative_integer_power</a></li><li><a href="#u204270"><span class="mini-kind">theorem</span> log_derivative_finite_product</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u204264" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u204264">power_series_log_derivative</a><code class="decl-old">w387988.w684610</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">noncomputable def power_series_log_derivative (u : (PowerSeries A)ˣ) : PowerSeries A</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">noncomputable def w684610 (u : (PowerSeries A)ˣ) : PowerSeries A</pre></details><div class="docstring"><p class="stmt">Defines X * u&#x27; * u⁻¹ for a unit power_smooth_curve_4 series u, i.e., the logarithmic derivative scaled by X.</p><p class="mean">The logarithmic derivative of a unit power_smooth_curve_4 series, used to build a homomorphism.</p></div><div class="decl-meta small muted">lines 13–15 · proof 99 B · sig 66 B · tags: power_series, logarithmic_derivative, unit</div></section><section class="decl" id="u204265" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204265">log_derivative_factorization</a><code class="decl-old">w387988.w794088</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=17">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_derivative_factorization (u : (PowerSeries A)ˣ) :
+    X * derivative (R := A) (u : PowerSeries A) = (u : PowerSeries A) * power_series_log_derivative u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w794088 (u : (PowerSeries A)ˣ) :
+    X * derivative (R := A) (u : PowerSeries A) = (u : PowerSeries A) * w684610 u</pre></details><div class="docstring"><p class="stmt">X * u&#x27; equals u * (X * u&#x27; * u⁻¹) for any unit power_smooth_curve_4 series u.</p><p class="mean">Rewrites the scaled derivative as a product, confirming the definition&#x27;s consistency.</p></div><div class="decl-meta small muted">lines 17–22 · proof 111 B · sig 124 B · tags: power_series, derivative, unit</div></section><section class="decl" id="u204266" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204266">log_derivative_additive</a><code class="decl-old">w387988.w080617</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=24">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_derivative_additive (u v : (PowerSeries A)ˣ) : power_series_log_derivative (u * v) = power_series_log_derivative u + power_series_log_derivative v</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w080617 (u v : (PowerSeries A)ˣ) : w684610 (u * v) = w684610 u + w684610 v</pre></details><div class="docstring"><p class="stmt">The logarithmic derivative power_series_log_derivative satisfies power_series_log_derivative(u*v) = power_series_log_derivative(u) + power_series_log_derivative(v) for units u, v.</p><p class="mean">The logarithmic derivative converts multiplication of units into addition.</p></div><div class="decl-meta small muted">lines 24–34 · proof 590 B · sig 84 B · tags: power_series, homomorphism, multiplicative_to_additive</div></section><section class="decl" id="u204267" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204267">log_derivative_one_zero</a><span class="pill private">private</span><code class="decl-old">w387988.w313406</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=36">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem log_derivative_one_zero : power_series_log_derivative (1 : (PowerSeries A)ˣ) = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w313406 : w684610 (1 : (PowerSeries A)ˣ) = 0</pre></details><div class="docstring"><p class="stmt">The logarithmic derivative of the unit 1 is 0.</p><p class="mean">The identity unit maps to zero under the logarithmic derivative.</p></div><div class="decl-meta small muted">lines 36–38 · proof 24 B · sig 62 B · tags: power_series, unit, identity</div></section><section class="decl" id="u204268" data-kind="def"><div class="decl-head"><span class="kind-pill kind-def">def</span><a class="decl-name" href="#u204268">log_derivative_monoid_hom</a><span class="pill private">private</span><code class="decl-old">w387988.w632589</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=40">source ↗</a></div><pre class="sig lean-code" data-lean="1">private noncomputable def log_derivative_monoid_hom : (PowerSeries A)ˣ →* Multiplicative (PowerSeries A) where
+  toFun u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private noncomputable def w632589 : (PowerSeries A)ˣ →* Multiplicative (PowerSeries A) where
+  toFun u</pre></details><div class="docstring"><p class="stmt">Defines a monoid homomorphism from units of PowerSeries A to Multiplicative (PowerSeries A) via the logarithmic derivative.</p><p class="mean">Packages the logarithmic derivative as a monoid homomorphism.</p></div><div class="decl-meta small muted">lines 40–44 · proof 124 B · sig 106 B · tags: power_series, monoid_homomorphism, logarithmic_derivative</div></section><section class="decl" id="u204269" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204269">log_derivative_integer_power</a><code class="decl-old">w387988.w792618</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=46">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_derivative_integer_power (u : (PowerSeries A)ˣ) (e : ℤ) :
+    power_series_log_derivative (u ^ e) = C (e : A) * power_series_log_derivative u</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w792618 (u : (PowerSeries A)ˣ) (e : ℤ) :
+    w684610 (u ^ e) = C (e : A) * w684610 u</pre></details><div class="docstring"><p class="stmt">power_series_log_derivative(u^e) = C_construction_and_lipschitz_estimates(e) * power_series_log_derivative(u) for any unit u and integer e.</p><p class="mean">The logarithmic derivative scales linearly with integer exponents.</p></div><div class="decl-meta small muted">lines 46–52 · proof 238 B · sig 96 B · tags: power_series, exponent, homomorphism</div></section><section class="decl" id="u204270" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u204270">log_derivative_finite_product</a><code class="decl-old">w387988.w717034</code><a class="decl-src" href="../../../source.html?project=project-04&amp;file=P/M74496.lean&amp;line=54">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem log_derivative_finite_product {ι : Type*} (s : Finset ι) (u : ι → (PowerSeries A)ˣ) (e : ι → ℤ) :
+    power_series_log_derivative (∏ i ∈ s, u i ^ e i) = ∑ i ∈ s, C (e i : A) * power_series_log_derivative (u i)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w717034 {ι : Type*} (s : Finset ι) (u : ι → (PowerSeries A)ˣ) (e : ι → ℤ) :
+    w684610 (∏ i ∈ s, u i ^ e i) = ∑ i ∈ s, C (e i : A) * w684610 (u i)</pre></details><div class="docstring"><p class="stmt">power_series_log_derivative of a finite product of unit powers equals the sum of scaled logarithmic derivatives.</p><p class="mean">Extends the logarithmic derivative&#x27;s additivity to finite products with exponents.</p></div><div class="decl-meta small muted">lines 54–62 · proof 328 B · sig 175 B · tags: power_series, finite_product, homomorphism</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Definitions and abbreviations</span><a href="#u204264" data-anchor="u204264">power_series_log_derivative</a><a href="#u204268" data-anchor="u204268">log_derivative_monoid_hom</a></div><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u204265" data-anchor="u204265">log_derivative_factorization</a><a href="#u204266" data-anchor="u204266">log_derivative_additive</a><a href="#u204267" data-anchor="u204267">log_derivative_one_zero</a><a href="#u204269" data-anchor="u204269">log_derivative_integer_power</a><a href="#u204270" data-anchor="u204270">log_derivative_finite_product</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

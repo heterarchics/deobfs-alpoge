@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/algebraic_from_derivations.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/algebraic_from_derivations.lean (project-02; old path P/M29458.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-02" data-file="P/M29458.lean" data-proposed="Modules/algebraic_from_derivations.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-02/index.html">project-02</a><span class="sep">/</span><span class="current">Modules/algebraic_from_derivations.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/algebraic_from_derivations.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-02&file=P/M29458.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-02/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/algebraic_from_derivations.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M29458.lean</code> · old module <code>P.M29458</code> · proposed module <code>Modules.algebraic_from_derivations</code></p>
+  <div class="module-badges">
+    <span class="pill">2 declarations</span>
+    <span class="pill">123 lines</span>
+    <span class="pill">5,720 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">2 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-02/Modules/number_field_data_structure_derivations_and_power_series_independence.html">Modules/number_field_data_structure_derivations_and_power_series_independence.lean</a> <span class="small muted">old: P/M33429.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (2)</summary><ul class="import-list"><li><a href="../../../docs/project-02/Modules/existence_of_derivation_basis.html">Modules/existence_of_derivation_basis.lean</a> <span class="small muted">old: P/M60749.lean</span></li><li><a href="../../../docs/project-02/Modules/derivation_basis_from_transcendence_basis.html">Modules/derivation_basis_from_transcendence_basis.lean</a> <span class="small muted">old: P/M19427.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">2</span></h3><ul><li><a href="#u159050"><span class="mini-kind">theorem</span> derivation_extends_on_transcendence_basis</a></li><li><a href="#u152139"><span class="mini-kind">theorem</span> algebraic_from_derivations</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u159050" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u159050">derivation_extends_on_transcendence_basis</a><span class="pill private">private</span><code class="decl-old">w387988.w430892.w671996.w383939</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M29458.lean&amp;line=11">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem derivation_extends_on_transcendence_basis {K F : Type} [Field K] [CharZero K]
+    [Field F] [Algebra F K] {ι : Type} {x : ι → K} (hx : IsTranscendenceBasis F x) (v : ι → K) :
+    ∃ D : Derivation ℚ K K, (∀ c : F, D (algebraMap F K c) = 0) ∧ ∀ i, D (x i) = v i</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w383939 {K F : Type} [Field K] [CharZero K]
+    [Field F] [Algebra F K] {ι : Type} {x : ι → K} (hx : IsTranscendenceBasis F x) (v : ι → K) :
+    ∃ D : Derivation ℚ K K, (∀ c : F, D (algebraMap F K c) = 0) ∧ ∀ i, D (x i) = v i</pre></details><div class="docstring"><p class="stmt">Given a transcendence basis x_algebraic_group_decomposition over F, for any assignment v, there exists a derivation killing F and sending x_algebraic_group_decomposition i to v i.</p><p class="mean">Derivations can be freely prescribed on a transcendence basis while vanishing on the base.</p></div><div class="decl-meta small muted">lines 11–108 · proof 4650 B · sig 259 B · tags: derivation, transcendence-basis, existence</div></section><section class="decl" id="u152139" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u152139">algebraic_from_derivations</a><code class="decl-old">w387988.w607049.w505944</code><a class="decl-src" href="../../../source.html?project=project-02&amp;file=P/M29458.lean&amp;line=110">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem algebraic_from_derivations {K : Type} [Field K] [CharZero K]
+    (K&#x27; : IntermediateField ℚ K) {x : K}
+    (hx : ∀ D : Derivation ℚ K K, (∀ y ∈ K&#x27;, D y = 0) → D x = 0) :
+    IsAlgebraic K&#x27; x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w505944 {K : Type} [Field K] [CharZero K]
+    (K&#x27; : IntermediateField ℚ K) {x : K}
+    (hx : ∀ D : Derivation ℚ K K, (∀ y ∈ K&#x27;, D y = 0) → D x = 0) :
+    IsAlgebraic K&#x27; x</pre></details><div class="docstring"><p class="stmt">If every ℚ-derivation vanishing on an intermediate field_witt_vector_filtration_main K&#x27; also vanishes at_matrix_step_filtration_foundations x_algebraic_group_decomposition, then x_algebraic_group_decomposition is algebraic over K&#x27;.</p><p class="mean">Characterizes algebraic elements via the kernel of derivations.</p></div><div class="decl-meta small muted">lines 110–124 · proof 472 B · sig 191 B · tags: derivations, algebraic, intermediate field</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u159050" data-anchor="u159050">derivation_extends_on_transcendence_basis</a><a href="#u152139" data-anchor="u152139">algebraic_from_derivations</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

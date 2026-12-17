@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/norm_one_iff_double_triple.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/norm_one_iff_double_triple.lean (project-05; old path P/M22199.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-05" data-file="P/M22199.lean" data-proposed="Modules/norm_one_iff_double_triple.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-05/index.html">project-05</a><span class="sep">/</span><span class="current">Modules/norm_one_iff_double_triple.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/norm_one_iff_double_triple.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-05&file=P/M22199.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-05/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/norm_one_iff_double_triple.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M22199.lean</code> · old module <code>P.M22199</code> · proposed module <code>Modules.norm_one_iff_double_triple</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">283 lines</span>
+    <span class="pill">14,983 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-02/P/M22199.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-05/Modules/kernel_lattice_characterization.html">Modules/kernel_lattice_characterization.lean</a> <span class="small muted">old: P/M83929.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-05/Modules/integral_norm_equiv_congruence_condition.html">Modules/integral_norm_equiv_congruence_condition.lean</a> <span class="small muted">old: P/M46351.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u148747"><span class="mini-kind">theorem</span> norm_one_iff_double_triple</a></li><li><a href="#u148748"><span class="mini-kind">theorem</span> map_injective_matrix_quadratic_forms_3</a></li><li><a href="#u148749"><span class="mini-kind">theorem</span> divisibility_lift_matrix_quadratic_forms</a></li><li><a href="#u148750"><span class="mini-kind">theorem</span> main_equivalence_torsion</a></li><li><a href="#u148751"><span class="mini-kind">theorem</span> triple_norm_condition</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u148747" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u148747">norm_one_iff_double_triple</a><code class="decl-old">w595962.w253231</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M22199.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem norm_one_iff_double_triple {A : proper_integral_group_obj K} (x : 𝓞 K) :
+    (∀ (w : height_one_spectrum_of_ring_of_integers K) (E : prime_above_structure w), ‖E.e (x : K)‖ = 1 → w145920 A w) ↔
+    (∀ (w : height_one_spectrum_of_ring_of_integers K) (E : prime_above_structure w), ‖E.e ((2 * x : 𝓞 K) : K)‖ = 1 →
+      w145920 A w) ∧
+      ∀ (w : height_one_spectrum_of_ring_of_integers K) (E : prime_above_structure w), ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1 →
+        w145920 A w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w253231 {A : w440208 K} (x : 𝓞 K) :
+    (∀ (w : w745039 K) (E : w758628 w), ‖E.e (x : K)‖ = 1 → w145920 A w) ↔
+    (∀ (w : w745039 K) (E : w758628 w), ‖E.e ((2 * x : 𝓞 K) : K)‖ = 1 →
+      w145920 A w) ∧
+      ∀ (w : w745039 K) (E : w758628 w), ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1 →
+        w145920 A w</pre></details><div class="docstring"><p class="stmt">For x_algebraic_group_decomposition in the ring of integers, the norm-one condition at_matrix_step_filtration_foundations x_algebraic_group_decomposition is equivalent to it holding at_matrix_step_filtration_foundations 2x_algebraic_group_decomposition and 3x_algebraic_group_decomposition simultaneously.</p><p class="mean">Reduces a norm-one condition to checking multiples 2x_algebraic_group_decomposition and 3x.</p></div><div class="decl-meta small muted">lines 15–28 · proof 358 B · sig 342 B · tags: norm, ring of integers, equivalence</div></section><section class="decl" id="u148748" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u148748">map_injective_matrix_quadratic_forms_3</a><span class="pill private">private</span><code class="decl-old">w595962.w951904</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M22199.lean&amp;line=45">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem map_injective_matrix_quadratic_forms_3 :
+    Function.Injective (pair_nat_to_int_cast : pair_of_fin_functions (Fin g) m → _)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w951904 :
+    Function.Injective (w881019 : v892385 (Fin g) m → _)</pre></details><div class="docstring"><p class="stmt">The map pair_nat_to_int_cast from pair_of_fin_functions (Fin g) m is injective.</p><p class="mean">Establishes injectivity_derivations_and_valuations of a lattice or module_canonical_heights homomorphism.</p></div><div class="decl-meta small muted">lines 45–50 · proof 196 B · sig 85 B · tags: injectivity, module homomorphism, lattice</div></section><section class="decl" id="u148749" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u148749">divisibility_lift_matrix_quadratic_forms</a><span class="pill private">private</span><code class="decl-old">w595962.w702363</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M22199.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">private theorem divisibility_lift_matrix_quadratic_forms {r s t : ℕ} (s₀ : s ≠ 0) (h : s * r = t)
+    {a : pair_of_fin_functions (Fin g) t}
+    {x} (e : pair_nat_to_int_cast a = s • x) :
+    ∃ b : pair_of_fin_functions (Fin g) r, pair_nat_to_int_cast b = x</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">private theorem w702363 {r s t : ℕ} (s₀ : s ≠ 0) (h : s * r = t)
+    {a : v892385 (Fin g) t}
+    {x} (e : w881019 a = s • x) :
+    ∃ b : v892385 (Fin g) r, w881019 b = x</pre></details><div class="docstring"><p class="stmt">If s*r=t and the image of a is s•x_algebraic_group_decomposition, then x_algebraic_group_decomposition lifts to an element b with s*r=b mapped to x.</p><p class="mean">Shows divisibility in the image can be lifted to the domain.</p></div><div class="decl-meta small muted">lines 52–67 · proof 659 B · sig 180 B · tags: divisibility, lifting, module theory</div></section><section class="decl" id="u148750" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u148750">main_equivalence_torsion</a><code class="decl-old">w595962.w838412.v225906.w911203</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M22199.lean&amp;line=69">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w838412.v225906.main_equivalence_torsion [NumberField K] {c : w838412 g k m} (v : c.v225906 K n) :
+    ∃ (A : proper_integral_group_obj K) (e : algebraic_closure_Q_galois_scheme_definitions →+* ℂ) (F : abelian_var_structure A e g) (Ω : _) (κ : ℂ),
+      c.character_origin_condition A ∧
+      lattice_omega_condition F.exp.ker Ω k ∧ κ ≠ 0 ∧ (∀ l, pair_nat_to_int_cast l = 0 → ∀ b,
+        gauss_sum_shifted Ω (scale_lattice_point b) = κ * e (c.table l b)) ∧
+      ∀ r s : ℕ, r ≠ 0 → s * r = 16 * scaled_tower_exponent_bound g k → ∀ γ : intermediate_field_degree_as_set_function K,
+        (∀ P : admissible_prime_spectrum A, r • P = 0 → γ • P = P) ↔
+        ∀ l, ∀ a ∈ c.classes, ∀ t, pair_nat_to_int_cast l = s • (pair_nat_to_int_cast a + k • t) →
+          ∀ i j, γ.1 (c.value i l / c.value j l) = c.value i l / c.value j l</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w838412.v225906.w911203 [NumberField K] {c : w838412 g k m} (v : c.v225906 K n) :
+    ∃ (A : w440208 K) (e : w687479 →+* ℂ) (F : w683817 A e g) (Ω : _) (κ : ℂ),
+      c.w012522 A ∧
+      w041200 F.exp.ker Ω k ∧ κ ≠ 0 ∧ (∀ l, w881019 l = 0 → ∀ b,
+        w498431 Ω (w680086 b) = κ * e (c.table l b)) ∧
+      ∀ r s : ℕ, r ≠ 0 → s * r = 16 * w019135 g k → ∀ γ : w115993 K,
+        (∀ P : w620177 A, r • P = 0 → γ • P = P) ↔
+        ∀ l, ∀ a ∈ c.classes, ∀ t, w881019 l = s • (w881019 a + k • t) →
+          ∀ i j, γ.1 (c.value i l / c.value j l) = c.value i l / c.value j l</pre></details><div class="docstring"><p class="stmt">Under given hypotheses, a torsion condition on a module_canonical_heights is equivalent to a ratio condition on table entries.</p><p class="mean">Establishes a deep equivalence between algebraic torsion and ratio conditions.</p></div><div class="decl-meta small muted">lines 69–221 · proof 8511 B · sig 650 B · tags: torsion, equivalence, number field</div></section><section class="decl" id="u148751" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u148751">triple_norm_condition</a><code class="decl-old">w595962.w838412.v225906.w644295</code><a class="decl-src" href="../../../source.html?project=project-05&amp;file=P/M22199.lean&amp;line=223">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem w838412.v225906.triple_norm_condition {K : intermediate_field_Q_galois_scheme_definitions} [NumberField K] {g k m n : ℕ}
+    {c : w838412 g k m} (v : c.v225906 K n)
+    (nine : 9 ∣ k) (bounded_degree_polynomial_representation_height_integrality_etale_results : ∀ B : proper_integral_group_obj K, topological_krull_dim B = g → c.character_origin_condition B →
+      algebra_solvability_property B) {A : proper_integral_group_obj K} (d : c.character_origin_condition A)
+    (x : 𝓞 K) : c.table_class_structure K ((3 * x : 𝓞 K) : K) ↔
+      ∀ (w : height_one_spectrum_of_ring_of_integers K) (E : prime_above_structure w), ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1 →
+        w145920 A w</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w838412.v225906.w644295 {K : w158202} [NumberField K] {g k m n : ℕ}
+    {c : w838412 g k m} (v : c.v225906 K n)
+    (nine : 9 ∣ k) (w129731 : ∀ B : w440208 K, w752377 B = g → c.w012522 B →
+      w702416 B) {A : w440208 K} (d : c.w012522 A)
+    (x : 𝓞 K) : c.w367364 K ((3 * x : 𝓞 K) : K) ↔
+      ∀ (w : w745039 K) (E : w758628 w), ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1 →
+        w145920 A w</pre></details><div class="docstring"><p class="stmt">A certain predicate on 3x_algebraic_group_decomposition is equivalent to a norm-one condition at_matrix_step_filtration_foundations 3x_algebraic_group_decomposition for all places.</p><p class="mean">Characterizes a divisibility or integrality condition via local norms.</p></div><div class="decl-meta small muted">lines 223–285 · proof 3119 B · sig 420 B · tags: norm condition, local-global, number field</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u148747" data-anchor="u148747">norm_one_iff_double_triple</a><a href="#u148748" data-anchor="u148748">map_injective_matrix_quadratic_forms_3</a><a href="#u148749" data-anchor="u148749">divisibility_lift_matrix_quadratic_forms</a><a href="#u148750" data-anchor="u148750">main_equivalence_torsion</a><a href="#u148751" data-anchor="u148751">triple_norm_condition</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

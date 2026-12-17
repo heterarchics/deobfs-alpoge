@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/fourier_neg_symmetry.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/fourier_neg_symmetry.lean (project-07; old path P/M00339.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-07" data-file="P/M00339.lean" data-proposed="Modules/fourier_neg_symmetry.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-07/index.html">project-07</a><span class="sep">/</span><span class="current">Modules/fourier_neg_symmetry.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/fourier_neg_symmetry.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-07&file=P/M00339.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-07/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/fourier_neg_symmetry.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M00339.lean</code> · old module <code>P.M00339</code> · proposed module <code>Modules.fourier_neg_symmetry</code></p>
+  <div class="module-badges">
+    <span class="pill">5 declarations</span>
+    <span class="pill">50 lines</span>
+    <span class="pill">1,835 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-07/Modules/fourier_sum_cubic.html">Modules/fourier_sum_cubic.lean</a> <span class="small muted">old: P/M24388.lean</span></li></ul><details class="external-imports"><summary>External imports (1)</summary><div class="external-list"><code>Mathlib.MeasureTheory.Measure.Haar.Unique</code></div></details></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-07/Modules/property_783953_of_C.html">Modules/property_783953_of_C.lean</a> <span class="small muted">old: P/M34392.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">5</span></h3><ul><li><a href="#u218694"><span class="mini-kind">theorem</span> fourier_neg_symmetry</a></li><li><a href="#u218695"><span class="mini-kind">theorem</span> volume_is_probability_measure</a></li><li><a href="#u218696"><span class="mini-kind">theorem</span> volume_neg_invariant</a></li><li><a href="#u218697"><span class="mini-kind">theorem</span> dirichlet_kernel_negation_symmetry</a></li><li><a href="#u218698"><span class="mini-kind">theorem</span> negation_symmetry_integral_eighth_power_trivial</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u218694" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218694">fourier_neg_symmetry</a><code class="decl-old">w439130.w979832.w424628.v223217.w422307</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M00339.lean&amp;line=15">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem fourier_neg_symmetry {d : Type*} [Fintype d] (m : d → ℤ) (t : UnitAddTorus d) :
+    mFourier (-m) t = mFourier m (-t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w422307 {d : Type*} [Fintype d] (m : d → ℤ) (t : UnitAddTorus d) :
+    mFourier (-m) t = mFourier m (-t)</pre></details><div class="docstring"><p class="stmt">The Fourier function at_matrix_step_filtration_foundations −m evaluated at_matrix_step_filtration_foundations t equals the Fourier function at_matrix_step_filtration_foundations m evaluated at_matrix_step_filtration_foundations −t.</p><p class="mean">Establishes a sign-reversal symmetry for Fourier characters on the unit torus.</p></div><div class="decl-meta small muted">lines 15–18 · proof 101 B · sig 117 B · tags: fourier, symmetry, torus</div></section><section class="decl" id="u218695" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218695">volume_is_probability_measure</a><code class="decl-old">w439130.w979832.w424628.v223217.w555194</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M00339.lean&amp;line=20">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem volume_is_probability_measure {d : Type*} [Fintype d] :
+    IsProbabilityMeasure (volume : Measure (UnitAddTorus d))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w555194 {d : Type*} [Fintype d] :
+    IsProbabilityMeasure (volume : Measure (UnitAddTorus d))</pre></details><div class="docstring"><p class="stmt">The volume measure on the unit additive torus is a probability measure.</p><p class="mean">Confirms total mass one for the normalized Haar measure on the torus.</p></div><div class="decl-meta small muted">lines 20–23 · proof 73 B · sig 103 B · tags: measure, probability, torus</div></section><section class="decl" id="u218696" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218696">volume_neg_invariant</a><code class="decl-old">w439130.w979832.w424628.v223217.w636619</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M00339.lean&amp;line=25">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem volume_neg_invariant {d : Type*} [Fintype d] :
+    (volume : Measure (UnitAddTorus d)).neg = volume</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w636619 {d : Type*} [Fintype d] :
+    (volume : Measure (UnitAddTorus d)).neg = volume</pre></details><div class="docstring"><p class="stmt">The volume measure on the unit additive torus is invariant under negation.</p><p class="mean">Shows the Haar measure is preserved by the negation map on the torus.</p></div><div class="decl-meta small muted">lines 25–33 · proof 389 B · sig 95 B · tags: measure, invariance, torus</div></section><section class="decl" id="u218697" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218697">dirichlet_kernel_negation_symmetry</a><code class="decl-old">w439130.w979832.w424628.v223217.w800747</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M00339.lean&amp;line=35">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem dirichlet_kernel_negation_symmetry (I : Finset ℤ) (a : ℤ → ℂ) (t : UnitAddTorus (Fin 2)) :
+    fourier_sum_cubic (I.image fun n =&gt; -n) a t = fourier_sum_cubic I (fun n =&gt; a (-n)) (-t)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w800747 (I : Finset ℤ) (a : ℤ → ℂ) (t : UnitAddTorus (Fin 2)) :
+    w113133 (I.image fun n =&gt; -n) a t = w113133 I (fun n =&gt; a (-n)) (-t)</pre></details><div class="docstring"><p class="stmt">The Dirichlet kernel over negated indices with coefficients a at_matrix_step_filtration_foundations −t equals the kernel over I with negated coefficients at_matrix_step_filtration_foundations −t.</p><p class="mean">Symmetry identity for Dirichlet-type sums under index and argument negation.</p></div><div class="decl-meta small muted">lines 35–44 · proof 290 B · sig 153 B · tags: fourier-analysis, symmetry, dirichlet-kernel</div></section><section class="decl" id="u218698" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u218698">negation_symmetry_integral_eighth_power_trivial</a><code class="decl-old">w439130.w979832.w424628.w231273</code><a class="decl-src" href="../../../source.html?project=project-07&amp;file=P/M00339.lean&amp;line=49">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem negation_symmetry_integral_eighth_power_trivial : negation_symmetry_integral_eighth_power</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w231273 : v223217</pre></details><div class="docstring"><p class="stmt">The namespace marker for the negation-symmetry integral eighth-power_smooth_curve_4 result holds_free_lattice_evaluation trivially.</p><p class="mean">Namespace or trivial witness confirming the eighth-power_smooth_curve_4 negation symmetry lemma.</p></div><div class="decl-meta small muted">lines 49–54 · proof 209 B · sig 26 B · tags: namespace, trivial, integral</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u218694" data-anchor="u218694">fourier_neg_symmetry</a><a href="#u218695" data-anchor="u218695">volume_is_probability_measure</a><a href="#u218696" data-anchor="u218696">volume_neg_invariant</a><a href="#u218697" data-anchor="u218697">dirichlet_kernel_negation_symmetry</a><a href="#u218698" data-anchor="u218698">negation_symmetry_integral_eighth_power_trivial</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

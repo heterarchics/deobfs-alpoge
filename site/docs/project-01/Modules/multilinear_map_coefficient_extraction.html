@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/multilinear_map_coefficient_extraction.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/multilinear_map_coefficient_extraction.lean (project-01; old path P/M76665.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-01" data-file="P/M76665.lean" data-proposed="Modules/multilinear_map_coefficient_extraction.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-01/index.html">project-01</a><span class="sep">/</span><span class="current">Modules/multilinear_map_coefficient_extraction.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/multilinear_map_coefficient_extraction.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-01&file=P/M76665.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-01/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/multilinear_map_coefficient_extraction.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M76665.lean</code> · old module <code>P.M76665</code> · proposed module <code>Modules.multilinear_map_coefficient_extraction</code></p>
+  <div class="module-badges">
+    <span class="pill">3 declarations</span>
+    <span class="pill">119 lines</span>
+    <span class="pill">8,760 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-01/Modules/char_zero_extension.html">Modules/char_zero_extension.lean</a> <span class="small muted">old: P/M19154.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-01/Modules/implication_to_derivation_valuation_framework_2.html">Modules/implication_to_derivation_valuation_framework_2.lean</a> <span class="small muted">old: P/M42587.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">3</span></h3><ul><li><a href="#u98701"><span class="mini-kind">theorem</span> multilinear_map_coefficient_extraction</a></li><li><a href="#u98702"><span class="mini-kind">theorem</span> transcendence_basis_valuation_transfer_valuation_transfer_polynomials</a></li><li><a href="#u98703"><span class="mini-kind">theorem</span> transfer_polynomial_identity_valuation_transfer_polynomials</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u98701" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98701">multilinear_map_coefficient_extraction</a><code class="decl-old">w675311.K.w585574.w189907</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M76665.lean&amp;line=8">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem multilinear_map_coefficient_extraction {E W C A : Type} [Field E] [AddCommGroup W] [Module E W] [Fintype C] [Fintype A] [DecidableEq C] [DecidableEq A] {m : ℕ}
+    (M : MultilinearMap E (fun _ : Fin m =&gt; W) E) (B : C ⊕ A → W) (sp : ∀ x, ∃ c : _ → E, x = ∑ o, c o • B o) (n : ∃ x, M x ≠ 0) :
+    ∃ (m&#x27; : ℕ) (π : (Fin m&#x27; → A) → E) (ex : (Fin m&#x27; → A) → Fin m → C ⊕ A), π ≠ 0 ∧
+      (∀ I i, (Finset.univ.filter fun s =&gt; ex I s = .inr i).card = (Finset.univ.filter fun s =&gt; I s = i).card) ∧
+      ∀ (B&#x27; : C ⊕ A → W) (c : A → A → E), (∀ a, B&#x27; (.inr a) = ∑ a&#x27;, c a a&#x27; • B (.inr a&#x27;)) →
+        (∀ x, ∃ c : A → E, ∑ a, c a • B (.inr a) = B&#x27; (.inl x) - B (.inl x)) → ∀ I, ∑ I&#x27;, π I&#x27; * ∏ s, c (I s) (I&#x27; s) = M (B&#x27; ∘ ex I)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w189907 {E W C A : Type} [Field E] [AddCommGroup W] [Module E W] [Fintype C] [Fintype A] [DecidableEq C] [DecidableEq A] {m : ℕ}
+    (M : MultilinearMap E (fun _ : Fin m =&gt; W) E) (B : C ⊕ A → W) (sp : ∀ x, ∃ c : _ → E, x = ∑ o, c o • B o) (n : ∃ x, M x ≠ 0) :
+    ∃ (m&#x27; : ℕ) (π : (Fin m&#x27; → A) → E) (ex : (Fin m&#x27; → A) → Fin m → C ⊕ A), π ≠ 0 ∧
+      (∀ I i, (Finset.univ.filter fun s =&gt; ex I s = .inr i).card = (Finset.univ.filter fun s =&gt; I s = i).card) ∧
+      ∀ (B&#x27; : C ⊕ A → W) (c : A → A → E), (∀ a, B&#x27; (.inr a) = ∑ a&#x27;, c a a&#x27; • B (.inr a&#x27;)) →
+        (∀ x, ∃ c : A → E, ∑ a, c a • B (.inr a) = B&#x27; (.inl x) - B (.inl x)) → ∀ I, ∑ I&#x27;, π I&#x27; * ∏ s, c (I s) (I&#x27; s) = M (B&#x27; ∘ ex I)</pre></details><div class="docstring"><p class="stmt">Given a nonvanishing multilinear map and a spanning condition, one can extract a nonzero coefficient function π satisfying a counting condition.</p><p class="mean">Extracts coefficients from a multilinear map under spanning hypotheses.</p></div><div class="decl-meta small muted">lines 8–65 · proof 3630 B · sig 774 B · tags: multilinear, spanning, coefficient_extraction</div></section><section class="decl" id="u98702" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98702">transcendence_basis_valuation_transfer_valuation_transfer_polynomials</a><code class="decl-old">w675311.K.w585574.w553883</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M76665.lean&amp;line=69">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem transcendence_basis_valuation_transfer_valuation_transfer_polynomials [DecidableEq σ] [DecidableEq ι] {t : τ → Ω} (ht : IsTranscendenceBasis k t) {O : ValuationSubring E} {u : σ → E} {i : σ} (h : transcendence_basis_special_element Ω O u i)
+    (θ : τ ⊕ σ ≃ ι) : transcendence_basis_special_element k O (Sum.elim (algebraMap Ω E ∘ t) u ∘ θ.symm) (θ (.inr i))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w553883 [DecidableEq σ] [DecidableEq ι] {t : τ → Ω} (ht : IsTranscendenceBasis k t) {O : ValuationSubring E} {u : σ → E} {i : σ} (h : w220459 Ω O u i)
+    (θ : τ ⊕ σ ≃ ι) : w220459 k O (Sum.elim (algebraMap Ω E ∘ t) u ∘ θ.symm) (θ (.inr i))</pre></details><div class="docstring"><p class="stmt">If u_i is in a certain set relative to O, then after reindexing via θ, the corresponding element is also in that set.</p><p class="mean">Transfers a valuation-theoretic property across a transcendence basis reindexing.</p></div><div class="decl-meta small muted">lines 69–85 · proof 682 B · sig 275 B · tags: transcendence_basis, valuation, reindexing</div></section><section class="decl" id="u98703" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u98703">transfer_polynomial_identity_valuation_transfer_polynomials</a><code class="decl-old">w675311.K.w585574.v044035</code><a class="decl-src" href="../../../source.html?project=project-01&amp;file=P/M76665.lean&amp;line=87">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem transfer_polynomial_identity_valuation_transfer_polynomials [CharZero k] (w676138 : w846000) {n r m : ℕ} {z : Fin n → E} {D} {y : Fin r → E} (hz : w387038 (k := k) z D) (hy : IsTranscendenceBasis Ω y)
+    {π : (Fin m → Fin n) → E} (w837908 : π ≠ 0) : ∃ (m&#x27; : ℕ) (π&#x27; : (Fin m&#x27; → Fin r) → E), π&#x27; ≠ 0 ∧ ∀ O (u : Fin r → E) i D&#x27;, transcendence_basis_special_element Ω O u i → w387038 (k := Ω) u D&#x27; →
+      ∃ (u&#x27; : Fin n → E) (i&#x27; : _) (D&#x27;&#x27; : _), transcendence_basis_special_element k O u&#x27; i&#x27; ∧ u&#x27; i&#x27; = u i ∧ w387038 (k := k) u&#x27; D&#x27;&#x27; ∧ ∀ I : Fin m&#x27; → Fin r, ∃ J : Fin m → Fin n,
+        (Finset.univ.filter fun s =&gt; J s = i&#x27;).card = (Finset.univ.filter fun s =&gt; I s = i).card ∧
+        ∑ I&#x27;, π&#x27; I&#x27; * ∏ s, D&#x27; (I s) (y (I&#x27; s)) = ∑ J&#x27;, π J&#x27; * ∏ s, D&#x27;&#x27; (J s) (z (J&#x27; s))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem v044035 [CharZero k] (w676138 : w846000) {n r m : ℕ} {z : Fin n → E} {D} {y : Fin r → E} (hz : w387038 (k := k) z D) (hy : IsTranscendenceBasis Ω y)
+    {π : (Fin m → Fin n) → E} (w837908 : π ≠ 0) : ∃ (m&#x27; : ℕ) (π&#x27; : (Fin m&#x27; → Fin r) → E), π&#x27; ≠ 0 ∧ ∀ O (u : Fin r → E) i D&#x27;, w220459 Ω O u i → w387038 (k := Ω) u D&#x27; →
+      ∃ (u&#x27; : Fin n → E) (i&#x27; : _) (D&#x27;&#x27; : _), w220459 k O u&#x27; i&#x27; ∧ u&#x27; i&#x27; = u i ∧ w387038 (k := k) u&#x27; D&#x27;&#x27; ∧ ∀ I : Fin m&#x27; → Fin r, ∃ J : Fin m → Fin n,
+        (Finset.univ.filter fun s =&gt; J s = i&#x27;).card = (Finset.univ.filter fun s =&gt; I s = i).card ∧
+        ∑ I&#x27;, π&#x27; I&#x27; * ∏ s, D&#x27; (I s) (y (I&#x27; s)) = ∑ J&#x27;, π J&#x27; * ∏ s, D&#x27;&#x27; (J s) (z (J&#x27; s))</pre></details><div class="docstring"><p class="stmt">Given a nonzero polynomial π in variables indexed by Fin m, there exists a nonzero π&#x27; and index-preserving bijection preserving weighted sums.</p><p class="mean">Transfers polynomial identities between two transcendence bases.</p></div><div class="decl-meta small muted">lines 87–121 · proof 2382 B · sig 728 B · tags: transcendence, polynomial, algebraic-independence, transfer</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u98701" data-anchor="u98701">multilinear_map_coefficient_extraction</a><a href="#u98702" data-anchor="u98702">transcendence_basis_valuation_transfer_valuation_transfer_polynomials</a><a href="#u98703" data-anchor="u98703">transfer_polynomial_identity_valuation_transfer_polynomials</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

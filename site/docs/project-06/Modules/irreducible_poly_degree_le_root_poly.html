@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/irreducible_poly_degree_le_root_poly.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/irreducible_poly_degree_le_root_poly.lean (project-06; old path P/M90092.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-06" data-file="P/M90092.lean" data-proposed="Modules/irreducible_poly_degree_le_root_poly.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-06/index.html">project-06</a><span class="sep">/</span><span class="current">Modules/irreducible_poly_degree_le_root_poly.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/irreducible_poly_degree_le_root_poly.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-06&file=P/M90092.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-06/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/irreducible_poly_degree_le_root_poly.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M90092.lean</code> · old module <code>P.M90092</code> · proposed module <code>Modules.irreducible_poly_degree_le_root_poly</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">94 lines</span>
+    <span class="pill">4,978 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+     <span class="pill">canonical: project-01/P/M90092.lean</span>
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-06/Modules/eval_map_with_constants.html">Modules/eval_map_with_constants.lean</a> <span class="small muted">old: P/M39284.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-06/Modules/growth_hierarchy_bundle_construction.html">Modules/growth_hierarchy_bundle_construction.lean</a> <span class="small muted">old: P/M11716.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u114882"><span class="mini-kind">theorem</span> irreducible_poly_degree_le_root_poly</a></li><li><a href="#u114883"><span class="mini-kind">theorem</span> irreducible_factor_vanishing</a></li><li><a href="#u114884"><span class="mini-kind">theorem</span> option_equiv_eval_compat_irreducible_factor_vanishing_and_degree</a></li><li><a href="#u114885"><span class="mini-kind">theorem</span> main_auxiliary_field_extension_bound</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u114882" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u114882">irreducible_poly_degree_le_root_poly</a><code class="decl-old">w439130.v262029.w988133.w233111.w681319.w881683</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M90092.lean&amp;line=13">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem irreducible_poly_degree_le_root_poly {R K : Type} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Field K]
+    (f : R →+* K) (hf : Function.Injective f) {ϑ : K} {p b : Polynomial R} (hp : Irreducible p)
+    (hp0 : 0 &lt; p.natDegree) (w898904 : p.eval₂ f ϑ = 0) (hb : b ≠ 0) (w640696 : b.eval₂ f ϑ = 0) :
+    p.natDegree ≤ b.natDegree</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w881683 {R K : Type} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] [Field K]
+    (f : R →+* K) (hf : Function.Injective f) {ϑ : K} {p b : Polynomial R} (hp : Irreducible p)
+    (hp0 : 0 &lt; p.natDegree) (w898904 : p.eval₂ f ϑ = 0) (hb : b ≠ 0) (w640696 : b.eval₂ f ϑ = 0) :
+    p.natDegree ≤ b.natDegree</pre></details><div class="docstring"><p class="stmt">If irreducible p has positive degree and vanishes at_matrix_step_filtration_foundations ϑ under injective ring hom f, and b also vanishes at_matrix_step_filtration_foundations ϑ, then deg(p) ≤ deg(b).</p><p class="mean">An irreducible polynomial dividing any polynomial vanishing at_matrix_step_filtration_foundations the same point.</p></div><div class="decl-meta small muted">lines 13–37 · proof 1231 B · sig 333 B · tags: polynomial, irreducible, degree, algebraic</div></section><section class="decl" id="u114883" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u114883">irreducible_factor_vanishing</a><code class="decl-old">w439130.v262029.w988133.w233111.w681319.w809890</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M90092.lean&amp;line=39">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem irreducible_factor_vanishing {A K : Type} [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A]
+    [Field K] (φ : A →+* K) {W : A} (hW : W ≠ 0) (hφ : φ W = 0) :
+    ∃ V, Irreducible V ∧ V ∣ W ∧ φ V = 0</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w809890 {A K : Type} [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A]
+    [Field K] (φ : A →+* K) {W : A} (hW : W ≠ 0) (hφ : φ W = 0) :
+    ∃ V, Irreducible V ∧ V ∣ W ∧ φ V = 0</pre></details><div class="docstring"><p class="stmt">If vojta_zmod_two_field≠0 in a UFM and φ(vojta_zmod_two_field)=0 for ring hom φ to a field_witt_vector_filtration_main, then some irreducible factor V of vojta_zmod_two_field satisfies φ(V)=0.</p><p class="mean">A non-zero element vanishing under a hom has an irreducible factor that also vanishes.</p></div><div class="decl-meta small muted">lines 39–50 · proof 482 B · sig 208 B · tags: UFD, irreducible, ring homomorphism</div></section><section class="decl" id="u114884" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u114884">option_equiv_eval_compat_irreducible_factor_vanishing_and_degree</a><code class="decl-old">w439130.v262029.w988133.w233111.w681319.w468602</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M90092.lean&amp;line=52">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem option_equiv_eval_compat_irreducible_factor_vanishing_and_degree {s : ℕ} {F K : Type} [Field F] [Field K] [Algebra F K] (ϑ : K) (t : Fin s → K)
+    (V : MvPolynomial (Option (Fin s)) F) :
+    (optionEquivLeft F (Fin s) V).eval₂ (aeval t).toRingHom ϑ = aeval (fun o : Option (Fin s) =&gt; o.elim ϑ t) V</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w468602 {s : ℕ} {F K : Type} [Field F] [Field K] [Algebra F K] (ϑ : K) (t : Fin s → K)
+    (V : MvPolynomial (Option (Fin s)) F) :
+    (optionEquivLeft F (Fin s) V).eval₂ (aeval t).toRingHom ϑ = aeval (fun o : Option (Fin s) =&gt; o.elim ϑ t) V</pre></details><div class="docstring"><p class="stmt">Evaluating the optionEquivLeft-transformed multivariate polynomial at_matrix_step_filtration_foundations ϑ equals evaluating the original polynomial with ϑ substituted for the None variable.</p><p class="mean">Compatibility of optionEquivLeft with polynomial evaluation.</p></div><div class="decl-meta small muted">lines 52–61 · proof 445 B · sig 259 B · tags: multivariate polynomial, evaluation, equiv</div></section><section class="decl" id="u114885" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u114885">main_auxiliary_field_extension_bound</a><code class="decl-old">w439130.v262029.w988133.w233111.w711272</code><a class="decl-src" href="../../../source.html?project=project-06&amp;file=P/M90092.lean&amp;line=66">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem main_auxiliary_field_extension_bound : w681319</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w711272 : w681319</pre></details><div class="docstring"><p class="stmt">Establishes the main theorem on extending coefficient sets of multivariate polynomials over number fields while satisfying additional constraints.</p><p class="mean">Top-level alias for the auxiliary field_witt_vector_filtration_main extension bound theorem.</p></div><div class="decl-meta small muted">lines 66–97 · proof 1770 B · sig 26 B · tags: number-theory, polynomials, field-extension</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u114882" data-anchor="u114882">irreducible_poly_degree_le_root_poly</a><a href="#u114883" data-anchor="u114883">irreducible_factor_vanishing</a><a href="#u114884" data-anchor="u114884">option_equiv_eval_compat_irreducible_factor_vanishing_and_degree</a><a href="#u114885" data-anchor="u114885">main_auxiliary_field_extension_bound</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules/exists_local_function_product.lean · Deobfs Alpöge</title>
+<meta name="description" content="Docs for Modules/exists_local_function_product.lean (project-zeros; old path P/M67877.lean)">
+<link rel="icon" href="../../../assets/favicon.svg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/docs.css">
+</head>
+<body class="docs-body" data-root="../../../" data-project="project-zeros" data-file="P/M67877.lean" data-proposed="Modules/exists_local_function_product.lean">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-topbar">
+  <button id="docsMenuToggle" class="docs-menu-btn" type="button" aria-label="Toggle module list">☰</button>
+  <a class="docs-brand" href="../../../docs/index.html"><span class="docs-brand-mark">Deobfs</span> <span class="docs-brand-name">Alpöge</span><span class="docs-brand-tag">by Heterarchic</span></a>
+  <form class="docs-searchform" action="../../../search.html" method="get" role="search" autocomplete="off">
+    <input id="docsSearchInput" name="q" type="search" placeholder="Search declarations, modules, docstrings…" aria-label="Search the library">
+    <button type="submit" aria-label="Search">Search</button>
+    <div id="docsSearchDropdown" class="search-dropdown" hidden></div>
+  </form>
+  <nav class="docs-topnav" aria-label="Site sections"><a href="../../../index.html">Info</a><a href="../../../meta.html">Meta</a><a href="../../../hl.html">HL</a><a href="../../../docs/index.html" class="active">Docstr</a><a href="../../../source.html">Srcexp</a><a href="../../../glossary.html">Glossary</a><a href="../../../search.html">Search</a><button id="themeToggle" type="button" title="Toggle light/dark theme">Dark</button></nav>
+</header>
+<div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Modules">
+    <div class="sidebar-head">
+      <label class="sidebar-project"><span>Project</span><select id="docsProjectSelect" aria-label="Project"></select></label>
+      <input type="search" id="docsModuleFilter" placeholder="Filter modules (name, path, decl)…" aria-label="Filter modules" autocomplete="off">
+      <div class="sidebar-count" id="docsModuleCount">Loading module index…</div>
+    </div>
+    <div class="docs-module-list" id="docsModuleList" tabindex="0"></div>
+  </aside>
+  <main class="docs-main" id="main">
+
+<nav class="crumbs"><a href="../../../docs/index.html">Docs</a><span class="sep">/</span><a href="../../../docs/project-zeros/index.html">project-zeros</a><span class="sep">/</span><span class="current">Modules/exists_local_function_product.lean</span></nav>
+<header class="module-header">
+  <div class="module-title-row">
+    <h1 class="module-title">Modules/exists_local_function_product.lean</h1>
+    <div class="module-actions">
+      <a class="btnlike" href="../../../source.html?project=project-zeros&file=P/M67877.lean">View source</a>
+      <a class="btnlike" href="../../../docs/project-zeros/index.html">Project index</a>
+      <a class="btnlike" href="../../../filenames.html?q=Modules/exists_local_function_product.lean">Name provenance</a>
+    </div>
+  </div>
+  <p class="module-sub">old path <code>P/M67877.lean</code> · old module <code>P.M67877</code> · proposed module <code>Modules.exists_local_function_product</code></p>
+  <div class="module-badges">
+    <span class="pill">4 declarations</span>
+    <span class="pill">119 lines</span>
+    <span class="pill">7,624 bytes</span>
+    <span class="pill">1 internal imports</span>
+    <span class="pill">1 importers</span>
+    
+  </div>
+</header>
+<div class="module-grid">
+  <article class="module-content">
+    <section class="module-section" id="imports"><h2>Imports</h2><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/add_function_preserves_regularity.html">Modules/add_function_preserves_regularity.lean</a> <span class="small muted">old: P/M61676.lean</span></li></ul></section>
+    <section class="module-section" id="imported-by"><details><summary>Imported by (1)</summary><ul class="import-list"><li><a href="../../../docs/project-zeros/Modules/truncation_preserves_property_module_map_teichmuller.html">Modules/truncation_preserves_property_module_map_teichmuller.lean</a> <span class="small muted">old: P/M76533.lean</span></li></ul></details></section>
+    <section class="module-section" id="contents"><h2>Contents</h2>
+      <div class="contents-grid"><div class="content-group"><h3>Theorems and lemmas <span class="count">4</span></h3><ul><li><a href="#u285603"><span class="mini-kind">theorem</span> exists_local_function_product</a></li><li><a href="#u285604"><span class="mini-kind">theorem</span> map_equals_product_measure</a></li><li><a href="#u285605"><span class="mini-kind">theorem</span> exists_local_function_crt</a></li><li><a href="#u285606"><span class="mini-kind">theorem</span> conjugation_bound_noncongruence_measure</a></li></ul></div></div>
+    </section>
+    <section class="module-section" id="declarations"><h2>Declarations</h2>
+      <section class="decl" id="u285603" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u285603">exists_local_function_product</a><code class="decl-old">w357961.w075803.w150153.w822444</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M67877.lean&amp;line=14">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_local_function_product {π : Type} [Fintype π] [DecidableEq π] (q : π → ℕ) [∀ p, NeZero (q p)]
+    (hq : ∀ p, 2 ≤ q p) (idx : π ↪ ℕ) : uniform_random_variable fun ω p =&gt; v724479 (q p) (idx p) ω</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w822444 {π : Type} [Fintype π] [DecidableEq π] (q : π → ℕ) [∀ p, NeZero (q p)]
+    (hq : ∀ p, 2 ≤ q p) (idx : π ↪ ℕ) : w369767 fun ω p =&gt; v724479 (q p) (idx p) ω</pre></details><div class="docstring"><p class="stmt">Given a finite index type π with q p ≥ 2 and an injection idx, there exists a function satisfying property uniform_random_variable built from eval_at_index_probabilistic_independence_bounds components.</p><p class="mean">Constructs a structured function from component-wise data over a finite type.</p></div><div class="decl-meta small muted">lines 14–32 · proof 1038 B · sig 191 B · tags: construction, product-type, locality</div></section><section class="decl" id="u285604" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u285604">map_equals_product_measure</a><code class="decl-old">w357961.w075803.w150153.w609340</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M67877.lean&amp;line=34">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem map_equals_product_measure {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
+    {E : w131897 → ∀ α, ZMod (q α)} (h : uniform_random_variable E) :
+    w682678.map (fun ω α =&gt; ((E ω α).val : ℤ)) = Measure.pi fun α =&gt; uniform_on_integer_interval (q α)</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w609340 {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
+    {E : w131897 → ∀ α, ZMod (q α)} (h : w369767 E) :
+    w682678.map (fun ω α =&gt; ((E ω α).val : ℤ)) = Measure.pi fun α =&gt; w842384 (q α)</pre></details><div class="docstring"><p class="stmt">If E satisfies uniform_random_variable, then the pushforward of E under integer-valued projection equals the product measure of uniform distributions on zmod_gauss_sum (q α).</p><p class="mean">Identifies the distribution of a structured function as a product of uniform measures.</p></div><div class="decl-meta small muted">lines 34–58 · proof 1403 B · sig 250 B · tags: measure, distribution, product-measure</div></section><section class="decl" id="u285605" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u285605">exists_local_function_crt</a><code class="decl-old">w357961.w075803.w150153.w144128</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M67877.lean&amp;line=63">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem exists_local_function_crt (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b&#x27; =&gt; Nat.Coprime (Q b) (Q b&#x27;))
+    (idx : κ × σ ↪ ℕ) :
+    ∃ F : w131897 → σ → ℤ, Loc F ∧
+      (w682678.map F = Measure.pi fun α =&gt; uniform_on_integer_interval (∏ b with c b = w683382 α, Q b : ℕ)) ∧
+      ∀ b α, w683382 α = c b → ∀ ω ω&#x27; : w131897, ω (v558972 (Q b) (idx (b, α))) = ω&#x27; (v558972 (Q b) (idx (b, α))) →
+        F ω α ≡ F ω&#x27; α [ZMOD Q b]</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w144128 (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b&#x27; =&gt; Nat.Coprime (Q b) (Q b&#x27;))
+    (idx : κ × σ ↪ ℕ) :
+    ∃ F : w131897 → σ → ℤ, Loc F ∧
+      (w682678.map F = Measure.pi fun α =&gt; w842384 (∏ b with c b = w683382 α, Q b : ℕ)) ∧
+      ∀ b α, w683382 α = c b → ∀ ω ω&#x27; : w131897, ω (v558972 (Q b) (idx (b, α))) = ω&#x27; (v558972 (Q b) (idx (b, α))) →
+        F ω α ≡ F ω&#x27; α [ZMOD Q b]</pre></details><div class="docstring"><p class="stmt">Given pairwise coprime Q b ≥ 2 and an injection idx, there exists a locally computable function F whose pushforward is a product measure and which respects CRT congruences.</p><p class="mean">Constructs a CRT-compatible local function with prescribed distribution.</p></div><div class="decl-meta small muted">lines 63–94 · proof 1807 B · sig 440 B · tags: CRT, locality, product-measure, construction</div></section><section class="decl" id="u285606" data-kind="theorem"><div class="decl-head"><span class="kind-pill kind-theorem">theorem</span><a class="decl-name" href="#u285606">conjugation_bound_noncongruence_measure</a><code class="decl-old">w357961.w075803.w150153.w196662</code><a class="decl-src" href="../../../source.html?project=project-zeros&amp;file=P/M67877.lean&amp;line=96">source ↗</a></div><pre class="sig lean-code" data-lean="1">theorem conjugation_bound_noncongruence_measure {Z : σ → w131897 → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
+    (hc : Pairwise fun b b&#x27; =&gt; Nat.Coprime (Q b) (Q b&#x27;)) (idx : κ × σ ↪ ℕ) :
+    ∃ g : w354531, ∀ b α, w683382 α = c b → ∀ h : w354531,
+      (∀ ω, (g⁻¹ * h * g : w354531).1 ω (v558972 (Q b) (idx (b, α))) = ω (v558972 (Q b) (idx (b, α)))) →
+      w682678.real {ω | ¬ Z α ω ≡ w205776 h (Z α) ω [ZMOD Q b]} ≤
+        2 * total_variation_distance (w682678.map fun ω α =&gt; Z α ω % (∏ b with c b = w683382 α, Q b : ℕ))
+          (Measure.pi fun α =&gt; uniform_on_integer_interval (∏ b with c b = w683382 α, Q b : ℕ))</pre><details class="sig-orig"><summary>original Lean signature</summary><pre class="lean-code" data-lean="1">theorem w196662 {Z : σ → w131897 → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
+    (hc : Pairwise fun b b&#x27; =&gt; Nat.Coprime (Q b) (Q b&#x27;)) (idx : κ × σ ↪ ℕ) :
+    ∃ g : w354531, ∀ b α, w683382 α = c b → ∀ h : w354531,
+      (∀ ω, (g⁻¹ * h * g : w354531).1 ω (v558972 (Q b) (idx (b, α))) = ω (v558972 (Q b) (idx (b, α)))) →
+      w682678.real {ω | ¬ Z α ω ≡ w205776 h (Z α) ω [ZMOD Q b]} ≤
+        2 * w514042 (w682678.map fun ω α =&gt; Z α ω % (∏ b with c b = w683382 α, Q b : ℕ))
+          (Measure.pi fun α =&gt; w842384 (∏ b with c b = w683382 α, Q b : ℕ))</pre></details><div class="docstring"><p class="stmt">Given locally computable Z and coprime moduli, there exists a group element g conjugating any h_step_submodule_rank_defects so that the measure of non-congruence is bounded by twice a discrepancy term.</p><p class="mean">Bounds the measure of disagreement after conjugation in terms of discrepancy.</p></div><div class="decl-meta small muted">lines 96–122 · proof 1499 B · sig 620 B · tags: measure, conjugation, bound, CRT</div></section>
+    </section>
+    <nav class="prevnext-nav"></nav>
+  </article>
+  <aside class="docs-toc"><div class="toc-box"><strong>On this page</strong><div class="toc-group"><span class="toc-label">Theorems and lemmas</span><a href="#u285603" data-anchor="u285603">exists_local_function_product</a><a href="#u285604" data-anchor="u285604">map_equals_product_measure</a><a href="#u285605" data-anchor="u285605">exists_local_function_crt</a><a href="#u285606" data-anchor="u285606">conjugation_bound_noncongruence_measure</a></div>
+    <div class="toc-links"><a href="#imports">Imports</a><a href="#contents">Contents</a><a href="#declarations">Declarations</a></div>
+  </div></aside>
+</div>
+
+  </main>
+</div>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/lean-highlight.js"></script>
+<script src="../../../assets/docs.js"></script>
+<script src="../../../assets/docs.js"></script>
+</body>
+</html>
